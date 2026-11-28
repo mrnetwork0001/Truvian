@@ -1,0 +1,29 @@
+diff --git a/float_runtime/train_adapter.py b/float_runtime/train_adapter.py
+index dce5fad..d83b8c0 100644
+--- a/float_runtime/train_adapter.py
++++ b/float_runtime/train_adapter.py
+@@ -486,6 +486,9 @@ def pick_device():
+         dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+         log.info("device: cuda (%s)", torch.cuda.get_device_name(0))
+         return torch.device("cuda"), dtype
++    if torch.backends.mps.is_available():
++        log.info("device: mps (Apple GPU), fp32")
++        return torch.device("mps"), torch.float32
+     log.warning("no GPU: training on CPU in fp32. This is slow; a GPU runtime is recommended.")
+     return torch.device("cpu"), torch.float32
+ 
+diff --git a/pkg/scoring/catalog/catalog.go b/pkg/scoring/catalog/catalog.go
+index 36b4030..141babe 100644
+--- a/pkg/scoring/catalog/catalog.go
++++ b/pkg/scoring/catalog/catalog.go
+@@ -29,6 +29,10 @@ var judgmentOrHybrid = map[string]struct{}{
+ 	"SOCIAL_BOT_DETECTION":       {},
+ 	"SATELLITE_IMAGERY_ANALYSIS": {},
+ 	"SHIPMENT_DELAY_RISK":        {},
++	// Local patch (Truvian, 2026-11-28): the node classifies both as judgment
++	// (GET /engine/v1/intents/<ID> -> "class": "judgment"); this map predates them.
++	"SMART_CONTRACT_AUDIT":      {},
++	"CORPORATE_REGISTRY_LOOKUP": {},
+ 
+ 	// ── Hybrid (comparator + adapter) — 20 ────────────────────────
+ 	"KYC_BIOMETRIC_LIVENESS":    {},

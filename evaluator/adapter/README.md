@@ -547,6 +547,53 @@ the only candidate in the round. A later adapter takes the seat only by
 beating 83.33% by the replacement margin, 2 points. The status is at
 `GET https://devnode.telegraphprotocol.com/api/wasm/187`.
 
+## Version 4: the MiniCheck foundation (28 Nov 2026)
+
+On 27 Nov 2026 at 18:42 UTC the node replaced its foundation model:
+ModernBERT-base with the `lora-v1` ABI became **MiniCheck-DeBERTa-v3-Large**
+(435M parameters, 512 tokens) with `lora-v2` (foundation hash `675c4647…`,
+engine `7927d9c8…`, kit commit `a2f02cd`). Every adapter built for the old
+foundation was marked `replaced: foundation_updated`, 187 included, so the
+seat is empty until a new adapter wins it. The render template is unchanged.
+
+v4 is the v3 data trained again on the new foundation:
+
+- **Data:** 1,800 pairs from `generate_pairs_v3.py` (seed 31, `--tokenizer`
+  set to the new foundation's tokenizer). The longest is 347 tokens, so
+  nothing is cut at 512. The kit held out 270 for validation.
+- **Held-out test:** 240 more pairs, seed 97, none of them in the training
+  data.
+- **Training:** the kit's `float_runtime.train_adapter` with its defaults
+  (rank 8, alpha 16, lr 1e-4, grad-accum 16), 3 epochs. The kit trains on CUDA
+  or CPU only. The server's 6 CPUs took about 2.7 minutes a step, so it ran on
+  an Apple M5 Pro GPU instead, at about 7 seconds a step (285 steps, 35
+  minutes). `kit-v2.patch` adds that device to the kit.
+- **Packaging:** `tools/minicheck/export_adapter.py` exported the package, and
+  `adapterbuild lora --score` loaded it on the released foundation and scored
+  the same input twice with identical bits. The kit's compiled-in catalog
+  does not list `SMART_CONTRACT_AUDIT` or `CORPORATE_REGISTRY_LOOKUP`; both are
+  `judgment` on the node, and `kit-v2.patch` adds them.
+
+| | pairs | pairwise accuracy | length-only baseline |
+|---|---:|---:|---:|
+| Validation (the kit's gate: PASS) | 270 | 90.00% | 51.30% |
+| Held-out test | 240 | **88.33%** | 54.37% |
+
+The package is `package-v4/SMART_CONTRACT_AUDIT.safetensors`: 3,162,928
+bytes, keccak256 `0xa3059741d053bf371bad01096e89ad6f4658b09b9bacdc28f8b0a824bf95def0`.
+Its manifest and the training result are next to it.
+
+### The executor
+
+The executor runs on the scorer server as `truvian-scorer-sca-v2`, using the
+new kit's `adapterexec` with the four `FOUNDATION_*` values set to the
+released foundation and engine. The on-demand gate starts it when a request
+arrives, at `https://scorer.truvian.xyz/v2/sca/runnable`. An empty-batch
+request returns the v4 adapter hash, the foundation hash `675c4647…` and the
+tokenizer hash `8bfb874b…`. Each text of up to 512 tokens takes about 28
+seconds, so the node's 30-text batch takes about 14 minutes, inside its
+30-minute limit.
+
 ## Limits
 
 - Nothing asks this intent anything yet. On 2026-11-21 the node listed no
