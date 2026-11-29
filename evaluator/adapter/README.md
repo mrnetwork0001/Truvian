@@ -594,6 +594,42 @@ tokenizer hash `8bfb874b…`. Each text of up to 512 tokens takes about 28
 seconds, so the node's 30-text batch takes about 14 minutes, inside its
 30-minute limit.
 
+### Registration 306: rejected by the node's loader, not on score
+
+v4 was registered on 28 Nov at 17:56 UTC as **id 306** (tx
+`0x9c7258d87adfdaab270645712320ba44516aef0ae820c5375ee7ec73e01c2325`; the
+adapter bond is now 0.10 test USDC). The node sent its 29-text batch to the
+executor at 20:17 UTC, and the executor scored all 29 without error in 5 min
+44 s. At 21:50 UTC the node rejected 306 when it loaded the package in its
+own engine:
+
+> rejected in competition for SMART_CONTRACT_AUDIT: float adapter failed to
+> load: ... engine thread failed ... guest pointer outside linear memory
+
+Two other teams' registrations, 292 and 307, failed with the same backtrace.
+308, a package of the same format and from the same author as 307, loaded
+and was scored a minute after 306 failed. The contract refuses a package
+hash it has seen before
+(`IntentRegistryFacet: duplicate wasm hash`), so trying again needs a new
+package.
+
+## Version 5 (29 Nov 2026)
+
+The same data as v4, trained again with learning rate 2e-4 and seed 7 (v4
+used the defaults: 1e-4 and seed 42), 3 epochs on the Apple GPU.
+
+| | pairs | pairwise accuracy | length-only baseline |
+|---|---:|---:|---:|
+| Validation (the kit's gate: PASS) | 270 | 93.33% | 51.30% |
+| Held-out test | 240 | **92.08%** | 54.37% |
+
+Package: [`package-v5/SMART_CONTRACT_AUDIT.safetensors`](package-v5/),
+3,162,928 bytes, keccak256
+`0x7a6eb73d241b814386e77762741ad69d315b649393f5ba7cac60037f4bb20853`;
+`adapterbuild lora --score` passed. The executor `truvian-scorer-sca-v2`
+now serves v5 at `https://scorer.truvian.xyz/v2/sca/runnable`; v4 stays on
+the server.
+
 ## Limits
 
 - Nothing asks this intent anything yet. On 2026-11-21 the node listed no
