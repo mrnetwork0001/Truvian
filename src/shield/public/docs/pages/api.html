@@ -10,6 +10,11 @@
     <tr><td><code>GET /api/memo/:id</code></td><td>a stored desk memo with its sha256, message, signature and signer</td></tr>
     <tr><td><code>GET /api/memos?limit=n</code></td><td>the latest desk decisions (up to 50) and the signer</td></tr>
     <tr><td><code>GET /api/resolution/:id</code>, <code>GET /api/resolutions</code></td><td>a stored resolution with its Solana anchor; the latest resolutions (<code>?current=1</code> keeps only the latest run of each market)</td></tr>
+    <tr><td><code>POST /api/investigate</code></td><td><code>{brief, subject?}</code>: the agent reads a decision brief, Shield investigates the counterparty (sanctions, registry, wallets, follow-ups) and the agent writes the case; the rules decide PROCEED, REVIEW or DECLINE</td></tr>
+    <tr><td><code>POST /api/verify-work</code></td><td><code>{task, requirements, deliverable: {claims} or {text}, worker}</code>: checks another agent's work claim by claim against fresh Telegraph answers and chain reads; ACCEPTED, REJECTED, INCOMPLETE or REVIEW</td></tr>
+    <tr><td><code>POST /api/diligence</code></td><td><code>{entity, jurisdiction, wallets?, purpose?}</code>: a due diligence report (sanctions, registry, up to three wallet balances) in checkable claims</td></tr>
+    <tr><td><code>GET /api/work/:id</code>, <code>GET /api/works?kind=</code></td><td>a stored investigation, verification or report with its sha256, signature and signer; the latest ones by kind</td></tr>
+    <tr><td><code>GET /api/business</code></td><td>the books: jobs, revenue, Telegraph cost and margin, by channel (free, x402, ACP) and by product</td></tr>
     <tr><td><code>POST /api/memo/verify</code></td><td><code>{memo, signature}</code>: recomputes the digest and recovers the signer; free</td></tr>
     <tr><td><code>GET /api/signal/:hash</code></td><td>looks up a Telegraph signal hash on the node</td></tr>
     <tr><td><code>GET /api/stats</code></td><td>live counters, the free allowance left for you, the price, and the node's ledger for Shield's escrow</td></tr>

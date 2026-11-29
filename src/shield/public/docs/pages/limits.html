@@ -13,6 +13,9 @@
     <tr><td>Visitors paying Shield</td><td><span class="v rv">testnet</span></td><td>$0.05 test USDC on Base Sepolia over x402</td></tr>
     <tr><td>Settlements and anchors</td><td><span class="v rv">devnet</span></td><td>Solana devnet, Shield's own test tokens, at most 1 token per payment</td></tr>
     <tr><td>The trade in a token preflight</td><td><span class="v mu">simulated</span></td><td>the buy is never placed</td></tr>
+    <tr><td>Agents paying Truvian on Virtuals ACP</td><td><span class="v ok">real</span></td><td>USDC on Base mainnet, $0.01 per job while testing; so far only with Truvian's own labelled test agents</td></tr>
+    <tr><td>Deliverables in the verification examples</td><td><span class="v mu">test input</span></td><td>written for the runs and labelled as such, except a real model answer on USDC's supply</td></tr>
+    <tr><td>The agent model</td><td><span class="v rv">fallback</span></td><td>reads briefs and prose and writes cases; a fallback model until Tencent Hunyuan is connected, named in every memo</td></tr>
     <tr><td>Market data for resolutions</td><td><span class="v ok">real</span></td><td>Polymarket's and Kalshi's public APIs; a Solana-native source is not wired</td></tr>
   </tbody>
 </table></div>
@@ -21,6 +24,7 @@
 <ul>
   <li><b>Security reviews time out.</b> Since 22 Nov 2026 routed <code>SECURITY_REVIEW_GENERAL</code> asks have mostly ended in a gateway timeout, so token preflights and listing reviews usually end in REVIEW.</li>
   <li><b>Solana balances.</b> No miner on the node answered a Solana wallet balance on 25 Nov. Truvian's miner now can, but the node routes those questions to it only after its registration is updated.</li>
+  <li><b>ACP agent not listed yet.</b> Truvian's ACP agent runs 24/7 on our server, but it is in Virtuals' unlisted sandbox stage, so outside agents may not find it until Virtuals reviews it.</li>
   <li><b>Few resolvers.</b> Few miners resolve free-text events; most markets end in REVIEW.</li>
   <li><b>Scores move.</b> Miner scores change every epoch; the leaderboard, not this site, is the record.</li>
   <li><b>Season I check.</b> <a href="/app">/app</a> is the Season I pre-sign check, looser than the desks: it can say SAFE with checks unanswered.</li>

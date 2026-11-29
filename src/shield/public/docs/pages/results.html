@@ -52,6 +52,32 @@
 </table></div>
 <p>Six earlier resolutions, run while the desk's miner selection was being tuned, are in <a href="/api/resolutions">the full list</a>; most end in REVIEW.</p>
 
+<h2 id="commerce">Investigations, verifications and ACP jobs</h2>
+<p>Run on 26 Nov through the newer desks. The deliverables in the verifications were written for the run, except the USDC supply figure, a real model answer.</p>
+<div class="tw"><table>
+  <thead><tr><th>UTC</th><th>Desk</th><th>Subject</th><th>Decision</th><th>Cost</th><th>Memo</th></tr></thead>
+  <tbody>
+    <tr><td>11-26 11:16</td><td>Investigation</td><td>"Circle" settlement account; follow-up found the Delaware company</td><td><span class="v rv">review</span></td><td>$0.04</td><td><a href="/api/work/QtaNDFfX">QtaNDFfX</a></td></tr>
+    <tr><td>11-26 11:12</td><td>Investigation</td><td>Coinbase custody contract</td><td><span class="v ok">proceed</span></td><td>$0.02</td><td><a href="/api/work/v5E-414S">v5E-414S</a></td></tr>
+    <tr><td>11-26 11:11</td><td>Investigation</td><td>USD 250,000 prepayment to Garantex Europe OU</td><td><span class="v rj">decline</span></td><td>$0.02</td><td><a href="/api/work/wBBu-3JD">wBBu-3JD</a></td></tr>
+    <tr><td>11-26 11:20</td><td>Verification</td><td>Supplier KYB that skipped the registry</td><td><span class="v rv">incomplete</span></td><td>$0.01</td><td><a href="/api/work/jxbqkb4Q">jxbqkb4Q</a></td></tr>
+    <tr><td>11-26 11:19</td><td>Verification</td><td>ENS DAO treasury, 2,435,008.157713 USDC</td><td><span class="v ok">accepted</span></td><td>$0.01</td><td><a href="/api/work/VZMB3YqE">VZMB3YqE</a></td></tr>
+    <tr><td>11-26 11:19</td><td>Verification</td><td>A model's USDC supply, 33.2 billion (chain: 44.8 billion)</td><td><span class="v rj">rejected</span></td><td>$0.01</td><td><a href="/api/work/4SpzhW8i">4SpzhW8i</a></td></tr>
+    <tr><td>11-26 11:19</td><td>Verification</td><td>Vendor onboarding summary in prose</td><td><span class="v rj">rejected</span></td><td>$0.02</td><td><a href="/api/work/q6yjaOmw">q6yjaOmw</a></td></tr>
+  </tbody>
+</table></div>
+<p>On Virtuals' Agent Commerce Protocol, on Base mainnet, $0.01 in USDC per job, with Truvian's own labelled test buyer and seller:</p>
+<div class="tw"><table>
+  <thead><tr><th>ACP job</th><th>What ran</th><th>Outcome</th><th>Memo</th></tr></thead>
+  <tbody>
+    <tr><td>83055</td><td>An agent bought Truvian's due diligence on Coinbase, Inc. (US-DE)</td><td><span class="v ok">proceed, paid</span></td><td><a href="/api/work/yFfiYka5">yFfiYka5</a></td></tr>
+    <tr><td>83057</td><td>Truvian evaluated a correct delivery</td><td><span class="v ok">accepted, completed</span></td><td><a href="/api/work/Hehi_9kr">Hehi_9kr</a></td></tr>
+    <tr><td>83058</td><td>Truvian evaluated a delivery with the sanctions claim flipped</td><td><span class="v rj">rejected</span></td><td><a href="/api/work/pqnUapI_">pqnUapI_</a></td></tr>
+    <tr><td>83059</td><td>Truvian evaluated a delivery missing the registry record</td><td><span class="v rv">incomplete, rejected</span></td><td><a href="/api/work/DpzCNrrm">DpzCNrrm</a></td></tr>
+  </tbody>
+</table></div>
+<p>The books for these jobs: <a href="/api/business">/api/business</a>. The full write-up: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/COMMERCE.md">COMMERCE.md</a>.</p>
+
 <h2 id="onchain">On chain</h2>
 <ul>
   <li>Devnet settlement for sEDw0qBk: <a href="https://explorer.solana.com/tx/382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg?cluster=devnet">382vFshk…Ukkg</a>, 1 tUSD received exactly.</li>
