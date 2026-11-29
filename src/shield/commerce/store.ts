@@ -105,7 +105,7 @@ export function createWorkStore(file: string | null, max = 200): WorkStore {
 // The business ledger
 // ---------------------------------------------------------------------------
 
-export type Channel = 'free' | 'x402' | 'acp';
+export type Channel = 'free' | 'x402' | 'acp' | 'x402-monad';
 
 export interface LedgerEntry {
   at: string;
@@ -166,7 +166,7 @@ export function createLedger(file: string | null, max = 5000): Ledger {
     },
     summary() {
       const zero = () => ({ jobs: 0, revenueUsd: 0, telegraphUsd: 0, marginUsd: 0 });
-      const byChannel: LedgerSummary['byChannel'] = { free: zero(), x402: zero(), acp: zero() };
+      const byChannel: LedgerSummary['byChannel'] = { free: zero(), x402: zero(), acp: zero(), 'x402-monad': zero() };
       const byProduct: LedgerSummary['byProduct'] = {};
       let revenue = 0, tg = 0, tokens = 0, paidRevenue = 0, paidCost = 0, paid = 0;
       for (const e of items) {

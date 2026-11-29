@@ -26,7 +26,10 @@ import { readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { askIntent, escrowLedger, type EscrowLedger } from './telegraph.js';
+import { askIntent, askTypedIntent, escrowLedger, type EscrowLedger } from './telegraph.js';
+import { createAskLedger } from '../monad/ledger.js';
+import { createMonadPaywall, MONAD_MAINNET, MONAD_TESTNET } from '../monad/paywall.js';
+import { registerMonadRoutes } from '../monad/routes.js';
 import {
   assessTxVerification,
   buildCheckReport,
@@ -778,6 +781,34 @@ export function buildShieldServer() {
     checksLeft: (ip) => limiter.peek(ip).remainingForIp,
     save,
   });
+
+  // Telegraph intelligence over x402, settled in USDC on Monad (../monad/). On only when a payee is set.
+  const monadPayTo = process.env.MONAD_PAYTO_ADDRESS?.trim();
+  if (monadPayTo && /^0x[0-9a-fA-F]{40}$/.test(monadPayTo)) {
+    const price = (name: string, fallback: number) => {
+      const n = Number(process.env[name]);
+      return Number.isFinite(n) && n > 0 ? n : fallback;
+    };
+    registerMonadRoutes(app, {
+      paywall: createMonadPaywall({
+        payTo: monadPayTo as `0x${string}`,
+        network: process.env.MONAD_NETWORK === MONAD_MAINNET ? MONAD_MAINNET : MONAD_TESTNET,
+        ...(process.env.MONAD_FACILITATOR_URL ? { facilitatorUrl: process.env.MONAD_FACILITATOR_URL } : {}),
+      }),
+      ledger: createAskLedger(process.env.SHIELD_MONAD_LEDGER_FILE ?? resolve(process.cwd(), '.shield-monad-ledger.json')),
+      commerce,
+      ask: askTypedIntent,
+      recordSpend: (usd, requests) => {
+        stats.telegraphRequests += requests;
+        stats.paidUsd = Number((stats.paidUsd + usd).toFixed(6));
+        limiter.recordSpend(usd);
+      },
+      origin: (process.env.SHIELD_PUBLIC_URL ?? 'https://truvian.xyz').replace(/\/+$/, ''),
+      askPriceUsd: price('MONAD_ASK_PRICE_USD', 0.05),
+      diligencePriceUsd: price('MONAD_DILIGENCE_PRICE_USD', 0.1),
+      save,
+    });
+  }
 
   // Documentation at /docs (./docs.ts), rendered from public/docs/nav.json and public/docs/pages/*.html.
   registerDocsRoutes(app, PUBLIC_DIR);
