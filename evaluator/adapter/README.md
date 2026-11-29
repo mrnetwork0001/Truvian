@@ -640,7 +640,13 @@ release and every hash already matched. The node sent its 29-text batch at
 10:22 UTC and the executor scored all 29 without error in 4 min 52 s. At
 10:27 UTC the node rejected 312 with the backtrace that rejected 306
 (`guest pointer outside linear memory`). We sent the Telegraph team the
-details; they are looking into it.
+details, and they fixed the loader without a new registration.
+
+**Result: champion.** At 19:07 UTC on 29 Nov the node promoted 312 as the
+first canonical adapter for SMART_CONTRACT_AUDIT on the MiniCheck foundation:
+"first Canonical for SMART_CONTRACT_AUDIT at 79.31% on 29 pairs (floor 70%,
+corpus 6a65ace8b284)". It is listed at
+<https://anjoman.ai/dashboard/explore/wasm/312>.
 
 ## Limits
 
