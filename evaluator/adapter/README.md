@@ -630,6 +630,18 @@ Package: [`package-v5/SMART_CONTRACT_AUDIT.safetensors`](package-v5/),
 now serves v5 at `https://scorer.truvian.xyz/v2/sca/runnable`; v4 stays on
 the server.
 
+### Registration 312: the same loader failure
+
+v5 was registered on 29 Nov at 08:14 UTC as **id 312** (tx
+`0x170b92476d422970ee1d42f1407ccfa177dc68251d7ee9b7e3be05c2a1f5a775`). Before
+it, the executors gained `FOUNDATION_MODEL_VERSION=minicheck-deberta-v3-large`,
+the one setting on the docs' list they lacked; the kit (`a2f02cd`), the
+release and every hash already matched. The node sent its 29-text batch at
+10:22 UTC and the executor scored all 29 without error in 4 min 52 s. At
+10:27 UTC the node rejected 312 with the backtrace that rejected 306
+(`guest pointer outside linear memory`). We sent the Telegraph team the
+details; they are looking into it.
+
 ## Limits
 
 - Nothing asks this intent anything yet. On 2026-11-21 the node listed no

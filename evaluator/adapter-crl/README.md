@@ -219,3 +219,14 @@ Package: [`package-v4/CORPORATE_REGISTRY_LOOKUP.safetensors`](package-v4/),
 scored the same input twice with identical bits. The executor
 `truvian-scorer-crl-v2` serves it at
 `https://scorer.truvian.xyz/v2/crl/runnable`.
+
+### Registration 311: rejected by the node, not on score
+
+v4 was registered on 29 Nov at 07:16 UTC as **id 311** (tx
+`0x2be45c77c7b56986c94e497b8c3fecaa27c6235637cafb10339a67ef548700a6`). The
+node sent its 30-text batch at 10:22 UTC and the executor scored all 30
+without error in 3 min 25 s. At 10:27 UTC the node rejected 311 with
+"adapter failed its smoke score: foundation environment retired", although
+the docs still name this foundation (`675c4647…`) as the supported one. In
+the same minute it rejected the SMART_CONTRACT_AUDIT registration 312 at its
+loader, so we are treating both as failures on the node's side.
