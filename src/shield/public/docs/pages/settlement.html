@@ -24,7 +24,7 @@
     <tr><td>Payer can cover the payment</td><td>the payer's accounts of the mint on Solana</td><td>short or frozen: <span class="v rj">block</span></td></tr>
     <tr><td>Recipient</td><td>Solana</td><td>frozen account: <span class="v rj">block</span>; a program address, not a wallet: <span class="v rv">review</span></td></tr>
     <tr><td>Counterparty on a sanctions list</td><td><code>SANCTIONS_SCREENING_MATCH_GENERAL</code></td><td>match: <span class="v rj">block</span>; near match or unclear: <span class="v rv">review</span></td></tr>
-    <tr><td>Counterparty registered and active</td><td><code>CORPORATE_REGISTRY_LOOKUP_GENERAL</code>, whose champion evaluator is Truvian's adapter 242</td><td>inactive: <span class="v rj">block</span>; another entity, another country, no answer: <span class="v rv">review</span></td></tr>
+    <tr><td>Counterparty registered and active</td><td><code>CORPORATE_REGISTRY_LOOKUP_GENERAL</code>, judged by Truvian's adapter (242 until the 27 Nov foundation change; 311 is awaiting the node)</td><td>inactive: <span class="v rj">block</span>; another entity, another country, no answer: <span class="v rv">review</span></td></tr>
     <tr><td>Payer balance, independently</td><td><code>WALLET_BALANCE_CHECK_GENERAL</code></td><td>disagrees with the chain: <span class="v rv">review</span>; no answer is noted as info</td></tr>
   </tbody>
 </table></div>
