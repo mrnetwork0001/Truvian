@@ -186,3 +186,36 @@ scorer for CORPORATE_REGISTRY_LOOKUP**, at **76.67% on 30 hidden pairs**
 (23 of 30; floor 70%, corpus `0601b6784539`). Registration tx
 `0x389592818194ea1438018454451b81bb5d2d8e6ae0b63040926fa2e64ee49e8d`.
 Progress: `GET https://devnode.telegraphprotocol.com/api/wasm/242`.
+
+## Version 4: the MiniCheck foundation (28-29 Nov 2026)
+
+On 27 Nov 2026 the node replaced its foundation model with
+MiniCheck-DeBERTa-v3-Large (`lora-v2`, foundation `675c4647…`) and retired
+every adapter built for the old one, 242 included. See
+[the SMART_CONTRACT_AUDIT write-up](../adapter/README.md#version-4-the-minicheck-foundation-28-nov-2026)
+for the switch, the kit patch and why training ran on an Apple GPU.
+
+- **Data:** the v3 data, fitted again to the new tokenizer: 1,200 training
+  pairs (the kit held out 180 for validation) and 240 held-out test pairs.
+  The longest text is 452 tokens.
+- **First try (lr 1e-4, the kit's default):** 60.6% on validation after 3
+  epochs; the kit's gate failed it. Not packaged.
+- **Second try (lr 3e-4, 4 epochs):** validation 62.2%, 80.0% and 86.1% after
+  epochs 0 to 2. The run stopped during epoch 3 when the session ended; the
+  kit had already saved the epoch-2 adapter as its best, and that is the one
+  packaged. Log: [`package-v4/train.log`](package-v4/train.log).
+
+| | pairs | pairwise accuracy | length-only baseline |
+|---|---:|---:|---:|
+| Validation, epoch 2 | 180 | 86.11% | |
+| Held-out test | 240 | **87.08%** | 55.83% |
+
+Record: [`package-v4/test-eval.json`](package-v4/test-eval.json).
+
+Package: [`package-v4/CORPORATE_REGISTRY_LOOKUP.safetensors`](package-v4/),
+3,162,936 bytes, keccak256
+`0xd73b4d32896583e990c1e23b2ed60a7d2cc2732d86e99a818a22072ab647fa37`.
+`adapterbuild lora --score` loaded it on the released foundation and
+scored the same input twice with identical bits. The executor
+`truvian-scorer-crl-v2` serves it at
+`https://scorer.truvian.xyz/v2/crl/runnable`.
