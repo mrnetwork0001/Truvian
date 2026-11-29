@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./tokens.css">
-<link rel="stylesheet" href="./landing.css">
+<link rel="stylesheet" href="./landing.css?v=built-2">
 <link rel="stylesheet" href="./landing-motion.css">
 <link rel="stylesheet" href="./roadmap.css">
 <link rel="stylesheet" href="./footer.css">
@@ -69,13 +69,24 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Live on Telegraph's devnode · Season II · <b>Apps, Miner, Evaluator</b></p>
         <h1 id="hero-title">Decide before you <span class="accent">act.</span></h1>
         <p class="lede">Telegraph's specialist miners supply the evidence. The chain checks it. A signed memo records the decision, its receipts and its cost, before a token is bought, listed, held or paid.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="/preflight">Open the desks</a>
           <a class="btn" href="#agents">API for agents</a>
           <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">Source</a>
+        </div>
+        <div class="runs-on" aria-label="Runs on">
+          <span class="runs-on-label">Runs on</span>
+          <ul class="runs-on-list">
+            <li><img src="/brand/partners/telegraph.png" class="on-light-invert" alt="" width="41" height="48"><span>Telegraph</span></li>
+            <li><img src="/brand/partners/virtuals.png" class="sq" alt="" width="48" height="48"><span>Virtuals</span></li>
+            <li><img src="/brand/partners/solana.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Solana</span></li>
+            <li><img src="/brand/partners/base.png" class="sq" alt="" width="32" height="32"><span>Base</span></li>
+            <li><img src="/brand/partners/ethereum.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Ethereum</span></li>
+            <li class="wordmark"><img src="/brand/partners/x402.svg" class="on-dark-invert" alt="x402" width="486" height="187"></li>
+            <li><img src="/brand/partners/hunyuan.svg" alt="" width="31" height="30"><span>Tencent Hunyuan</span></li>
+          </ul>
         </div>
       </div>
 
@@ -116,7 +127,7 @@
         <div><dt>Desk decisions</dt><dd><span id="st-decisions">20</span> <small>incl. market resolutions since 25 Nov</small></dd></div>
         <div><dt>Telegraph requests</dt><dd id="st-requests">126</dd></div>
         <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $2.38 + unbilled $0.90, from the node's ledger for Shield's escrow">$3.28</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
-        <div><dt>Champion evaluators</dt><dd>2 <small>ids 187 · 242</small></dd></div>
+        <div><dt>Champion evaluator</dt><dd>1 <small>id 312 · SMART_CONTRACT_AUDIT</small></dd></div>
         <div><dt>Miner</dt><dd>6194 <small>EVM + Solana</small></dd></div>
       </dl>
       <p class="stats-note" id="stats-note">Counters from <a href="/api/stats">/api/stats</a>; nearly all decisions so far are our own test runs.</p>
@@ -149,42 +160,63 @@
         <p class="sub">Each desk reads the chain itself, buys what it cannot read through Telegraph, applies fixed rules and signs the result. Five free runs a day per IP, no wallet needed.</p>
       </header>
 
-      <div class="desks">
-        <article class="desk">
+      <div class="desks" data-switch>
+        <article class="desk" data-cat="trade">
           <p class="desk-no">D-01 <span>Mission 14</span></p>
           <h3><a href="/preflight?desk=trade">Token preflight</a></h3>
           <p>A trading agent asks: may I buy this token through this pool? Shield buys a security review, total supply, a wash-trading check and pool depth, and checks the supply against its own chain read.</p>
           <p class="vocab"><span class="stamp flat ok">Hold</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Reject</span></p>
           <p class="desk-foot"><span>Trading agents · 7 EVM chains · buy simulated</span><a href="/preflight?m=FKLfi2qT">FKLfi2qT</a></p>
         </article>
-        <article class="desk">
+        <article class="desk" data-cat="trade">
           <p class="desk-no">D-02 <span>Mission 01</span></p>
           <h3><a href="/preflight?desk=listing">Listing review</a></h3>
           <p>An exchange's listings desk checks a token, its issuer and its treasury: the token checks, the issuer's legal name screened against sanctions lists, the treasury balance matched to the chain within 5 bps.</p>
           <p class="vocab"><span class="stamp flat ok">List</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Reject</span></p>
           <p class="desk-foot"><span>Exchanges · sanctions · treasury</span><a href="/preflight?m=WOYbyG3x">WOYbyG3x</a></p>
         </article>
-        <article class="desk">
+        <article class="desk" data-cat="money">
           <p class="desk-no">D-03 <span>Mission 13</span></p>
           <h3><a href="/preflight?desk=holdings">Holdings proof</a></h3>
           <p>An investor checks what a fund or index says a custody wallet holds, without trusting the issuer. Every claim is read on chain at one block and compared with bought balances and supply; an overstated claim is rejected with the exact shortfall.</p>
           <p class="vocab"><span class="stamp flat ok">Verified</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Reject</span></p>
           <p class="desk-foot"><span>Funds &amp; custodians · EVM and Solana</span><a href="/preflight?m=JYjvJrmy">JYjvJrmy</a></p>
         </article>
-        <article class="desk desk-new">
-          <p class="desk-no">D-04 <span class="new">New · Solana</span></p>
+        <article class="desk" data-cat="money">
+          <p class="desk-no">D-04 <span>Solana</span></p>
           <h3><a href="/preflight?desk=settlement">Settlement assurance</a></h3>
           <p>A custodian is about to pay a counterparty in a Solana token. Shield screens the counterparty, looks it up in its registry, checks the payer's funds, and reads what the token's issuer can still do: freeze it, claw it back through a permanent delegate, tax it, hook it. On RELEASE it pays on devnet and confirms the exact amount arrived at finalized.</p>
           <p class="vocab"><span class="stamp flat ok">Release</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Reject</span></p>
           <p class="desk-foot"><span>Custodians · real devnet settlement, test tokens</span><a href="/preflight?m=sEDw0qBk">sEDw0qBk</a></p>
         </article>
-        <article class="desk desk-new">
-          <p class="desk-no">D-05 <span class="new">New · anchored on Solana</span></p>
+        <article class="desk" data-cat="trade">
+          <p class="desk-no">D-05 <span>Anchored on Solana</span></p>
           <h3><a href="/resolve">Prediction-market resolution</a></h3>
           <p>Before a market settles, several ranked miners from different operators are asked for the event's outcome. An answer counts only with a source that names the event; answers are compared with each other and with the market's own result. Every memo's digest is written to Solana devnet.</p>
           <p class="vocab"><span class="stamp flat ok">Resolved</span><span class="stamp flat review">Disputed</span><span class="stamp flat review">Review</span><span class="stamp flat muted">Too early</span></p>
           <p class="desk-foot"><span>Markets &amp; traders · Polymarket and Kalshi markets</span><a href="/resolve?r=UnLKfa5v">UnLKfa5v</a></p>
         </article>
+          <article class="desk desk-new" data-cat="agents">
+            <p class="desk-no">D-06 <span class="new">New · Tencent use case</span></p>
+            <h3><a href="/api/work/wBBu-3JD">Decision investigation</a></h3>
+            <p>A business asks in plain words: may we pay, sign or onboard this company? The agent reads the brief, Shield buys the sanctions screening and the registry record, follows up when the record is missing or from another country, and the agent writes the case. Fixed rules decide, and an identity the agent inferred always goes to a person.</p>
+            <p class="vocab"><span class="stamp flat ok">Proceed</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Decline</span></p>
+            <p class="desk-foot"><span>Enterprises · POST /api/investigate</span><a href="/api/work/wBBu-3JD">wBBu-3JD</a></p>
+          </article>
+          <article class="desk desk-new" data-cat="agents">
+            <p class="desk-no">D-07 <span class="new">New · Tencent use case</span></p>
+            <h3><a href="/api/work/4SpzhW8i">Agent work verification</a></h3>
+            <p>Any agent's deliverable, prose or structured, is read into claims, and each claim is checked against fresh Telegraph answers and the chain. Nothing is reused from the work being checked. A frontier model's USDC supply figure, 11.6 billion short, was rejected against the chain read.</p>
+            <p class="vocab"><span class="stamp flat ok">Accepted</span><span class="stamp flat review">Incomplete</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Rejected</span></p>
+            <p class="desk-foot"><span>Enterprises &amp; agent platforms · POST /api/verify-work</span><a href="/api/work/4SpzhW8i">4SpzhW8i</a></p>
+          </article>
+          <article class="desk desk-new" data-cat="agents">
+            <p class="desk-no">D-08 <span class="new">New · Virtuals ACP</span></p>
+            <h3><a href="/api/work/yFfiYka5">Counterparty due diligence</a></h3>
+            <p>Sold to other agents, one report at a time: over x402, and on Virtuals' Agent Commerce Protocol, where Truvian also evaluates other agents' deliveries and completes or rejects their jobs on chain. Every sale is booked with its Telegraph cost and margin.</p>
+            <p class="vocab"><span class="stamp flat ok">Proceed</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Decline</span></p>
+            <p class="desk-foot"><span>Agents · ACP jobs 83055–83059 on Base · /api/business</span><a href="/api/work/yFfiYka5">yFfiYka5</a></p>
+          </article>
       </div>
     </div>
   </section>
@@ -198,6 +230,9 @@
         <p class="sub">Each entry is a signed memo: the chain reads, every answer bought with its miner, cost and receipt, the findings and the decision.</p>
       </header>
       <ol class="cases">
+        <li><a href="/api/work/QtaNDFfX"><span class="stamp review">Review</span><span class="case-t">"Circle" was a French company</span><span class="case-d">Decision investigation: the registry's "Circle" was registered in France. The agent followed up with Circle Internet Financial, LLC in Delaware, screened that name too, and left the identity for a person to confirm.</span><span class="case-m">26 Nov · $0.04 · QtaNDFfX</span></a></li>
+        <li><a href="/api/work/4SpzhW8i"><span class="stamp reject">Reject</span><span class="case-t">A frontier model, 11.6 billion USDC short</span><span class="case-d">Agent work verification: gemini-3.1-pro-preview put USDC's supply at 33.2 billion; the chain read showed 44.8 billion, and the Telegraph miner agreed with the chain.</span><span class="case-m">26 Nov · $0.01 · 4SpzhW8i</span></a></li>
+        <li><a href="/api/work/pqnUapI_"><span class="stamp reject">Reject</span><span class="case-t">An agent's false claim, rejected on ACP</span><span class="case-d">As evaluator of ACP job 83058 on Base, Truvian checked a delivery that called Garantex "not sanctioned" against fresh evidence and rejected the job on chain.</span><span class="case-m">26 Nov · $0.02 · pqnUapI_</span></a></li>
         <li><a href="/preflight?m=Py5ehwTL"><span class="stamp reject">Reject</span><span class="case-t">Garantex payment blocked</span><span class="case-d">Settlement on Solana devnet: sanctions match (US OFAC SDN) and an inactive registry record. Not sent.</span><span class="case-m">25 Nov · $0.04 · Py5ehwTL</span></a></li>
         <li><a href="/preflight?m=HB7ZGFGr"><span class="stamp review">Review</span><span class="case-t">The issuer can claw it back</span><span class="case-d">Settlement in a devnet token whose issuer holds a permanent delegate: a person must accept that before release.</span><span class="case-m">25 Nov · $0.04 · HB7ZGFGr</span></a></li>
         <li><a href="/preflight?m=sEDw0qBk"><span class="stamp ok">Release</span><span class="case-t">Paid and verified on Solana</span><span class="case-d">Coinbase Global, Inc.: sanctions clear, registry active, payer funded. One test token sent on devnet and read back at finalized.</span><span class="case-m">25 Nov · answers reused · sEDw0qBk</span></a></li>
@@ -246,30 +281,71 @@
         </article>
         <article class="track">
           <p class="track-k">Evaluator</p>
-          <p class="track-fig">2 <span>champions</span></p>
-          <p>LoRA adapters that judge other teams' miners, each the first canonical scorer for its intent:</p>
+          <p class="track-fig">1 <span>champion</span></p>
+          <p>LoRA adapters that judge other teams' miners. On 27 Nov Telegraph changed its foundation model and retired every adapter, our champions 187 and 242 included; we retrained both:</p>
           <table class="mini">
-            <tr><th scope="row">SMART_CONTRACT_AUDIT</th><td>id 187</td><td class="num">83.33%</td></tr>
-            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 242</td><td class="num">76.67%</td></tr>
+            <tr><th scope="row">SMART_CONTRACT_AUDIT</th><td>id 312</td><td class="num">79.31%</td></tr>
+            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 311</td><td class="num">queued</td></tr>
           </table>
-          <p class="fine">On 30 hidden pairs each; 242 promoted 25 Nov. Our truth sources are also eligible in the node's evaluation pool.</p>
-          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/wasm/187" target="_blank" rel="noopener">187</a><a href="https://devnode.telegraphprotocol.com/api/wasm/242" target="_blank" rel="noopener">242</a></p>
+          <p class="fine">312 became the first champion on the new foundation on 29 Nov, on 29 hidden pairs. 311 waits for the node to score it again. Our truth sources are also eligible in the node's evaluation pool.</p>
+          <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/311" target="_blank" rel="noopener">311</a></p>
         </article>
         <article class="track">
           <p class="track-k">Apps</p>
-          <p class="track-fig">5 <span>desks live</span></p>
-          <p>Truvian Shield: four desks at <a href="/preflight">truvian.xyz/preflight</a> and market resolution at <a href="/resolve">/resolve</a>, plus the agent API below. The settlement desk's counterparty check buys CORPORATE_REGISTRY_LOOKUP answers, the intent our adapter 242 judges.</p>
+          <p class="track-fig">8 <span>desks live</span></p>
+          <p>Truvian Shield: four desks at <a href="/preflight">truvian.xyz/preflight</a>, market resolution at <a href="/resolve">/resolve</a>, and decision investigation, agent work verification and due diligence through the API below, also sold to other agents on Virtuals ACP. The counterparty checks buy CORPORATE_REGISTRY_LOOKUP answers, the intent our adapter 242 judges.</p>
           <p class="track-links"><a href="/preflight">Open the desks</a></p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ 05 ROADMAP ============ -->
+  <!-- ============ 05 BUILT ON TRUVIAN ============ -->
+  <!-- To add a project: copy one <article class="bw-card">, set its name, team, what it does,
+       the desks it calls (bw-uses), its status (bw-st talks | building | live) and its link. -->
+  <section class="sec" id="built" aria-labelledby="built-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>05</span> · Built on Truvian</p>
+        <h2 id="built-title">Other teams, deciding with <span class="accent">Truvian.</span></h2>
+        <p class="sub">Season II projects that call Truvian's desks from their own apps and agents. Each says what it uses Truvian for and how far along it is.</p>
+      </header>
+      <div class="bw-legend" aria-hidden="true"><span class="bw-st talks">In talks</span><span class="bw-st building">Integrating</span><span class="bw-st live">Live</span></div>
+      <div class="bw-grid">
+        <article class="bw-card bw-placeholder">
+          <div class="bw-top"><span class="bw-mono" aria-hidden="true">P1</span><span class="bw-st talks">In talks</span></div>
+          <h3>Project one <span class="bw-ph">placeholder</span></h3>
+          <p class="bw-by">Team name · Telegraph Season II</p>
+          <p class="bw-what">One or two lines on what the project does, and what it asks Truvian before acting: for example, whether a counterparty can be paid, or whether another agent's work holds up.</p>
+          <p class="bw-uses"><span>Settlement assurance</span><span>Agent work verification</span></p>
+          <div class="bw-gain"><p class="bw-gain-k">What they gain</p><ul><li>Sanctions and registry checks they did not have to build</li><li>A signed memo per decision, their audit trail</li></ul></div>
+          <p class="bw-foot"><span>Since Nov 2026</span><a href="#built">Project link</a></p>
+        </article>
+        <article class="bw-card bw-placeholder">
+          <div class="bw-top"><span class="bw-mono" aria-hidden="true">P2</span><span class="bw-st building">Integrating</span></div>
+          <h3>Project two <span class="bw-ph">placeholder</span></h3>
+          <p class="bw-by">Team name · Telegraph Season II</p>
+          <p class="bw-what">One or two lines on what the project does, and which decision it hands to Truvian, with the memo it gets back.</p>
+          <p class="bw-uses"><span>Decision investigation</span></p>
+          <div class="bw-gain"><p class="bw-gain-k">What they gain</p><ul><li>Fresh evidence from Telegraph's ranked miners on every call</li><li>A decision their users can re-verify, not a model's guess</li></ul></div>
+          <p class="bw-foot"><span>Since Nov 2026</span><a href="#built">Project link</a></p>
+        </article>
+        <article class="bw-card bw-invite">
+          <p class="bw-k">Your project here</p>
+          <h3>Building on Season II?</h3>
+          <p class="bw-what">Call any desk from your app or agent: one POST, a signed memo back. Agents on Virtuals ACP can hire Truvian directly.</p>
+          <div class="bw-gain"><p class="bw-gain-k">What you gain</p><ul><li>Sanctions, registry, token and wallet checks, ready to call</li><li>Answers from Telegraph's ranked miners, each with its receipt</li><li>A signed memo per decision that anyone can re-verify</li><li>Five free runs a day, then $0.05 per run over x402</li></ul></div>
+          <p class="bw-foot"><a href="/docs/api">Read the API</a><a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">Talk to us on GitHub</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ROADMAP ============ -->
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>05</span> · Roadmap</p>
+        <p class="sec-no"><span>06</span> · Roadmap</p>
         <h2 id="roadmap-title">Building on Telegraph <span class="accent">mainnet.</span></h2>
         <p class="sub">Truvian is built to be a paid decision service on Telegraph mainnet. Only the first phase is shipped; the rest are plans, in order, with no dates beyond the end of Season II on 1 Dec 2026. <a href="/docs/roadmap">Read the full roadmap</a></p>
       </header>
@@ -285,13 +361,13 @@
             <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
             <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
             <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Five desks: preflight, listing, holdings, settlement, resolution</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 187 and 242</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluator 312 (SMART_CONTRACT_AUDIT)</span><span class="chip live">Live</span></li><li><span class="ph-t">Truvian's ACP agent on Base, running 24/7</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: four jobs on Base, real USDC</span><span class="chip live">Live</span></li></ul>
           </li>
           <li class="ph ph-next" style="--p:1">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
             <p class="ph-k"><span>Next</span><span class="chip prog">In progress</span></p>
             <h3>Close the gaps the testnet showed</h3>
-            <ul class="ph-items"><li><span class="ph-t">Solana questions routed to our miner (registration update)</span><span class="chip prog">In progress</span></li><li><span class="ph-t">More evaluator adapters</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Second sources when a security review times out</span><span class="chip plan">Planned</span></li><li><span class="ph-t">A Solana-native market source</span><span class="chip plan">Planned</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Tencent Hunyuan as the agent model</span><span class="chip prog">In progress</span></li><li><span class="ph-t">More evaluator adapters</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Second sources when a security review times out</span><span class="chip plan">Planned</span></li><li><span class="ph-t">A Solana-native market source</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Truvian listed in the ACP marketplace after Virtuals' review</span><span class="chip plan">Planned</span></li></ul>
           </li>
           <li class="ph ph-launch" style="--p:2">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
@@ -310,13 +386,13 @@
     </div>
   </section>
 
-  <!-- ============ 06 AGENTS ============ -->
+  <!-- ============ 07 AGENTS ============ -->
   <section class="sec" id="agents" aria-labelledby="agents-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>06</span> · For agents</p>
+        <p class="sec-no"><span>07</span> · For agents</p>
         <h2 id="agents-title">One POST, one signed <span class="accent">decision.</span></h2>
-        <p class="sub">Same endpoint for every desk; <code>mode</code> picks the desk. Add <code>?stream=1</code> for newline-delimited events as each answer lands. Five free runs per IP a day (reset 00:00 UTC), then $0.05 in test USDC on Base Sepolia over x402: one EIP-3009 signature, settled only after the work succeeded.</p>
+        <p class="sub">The chain desks share one endpoint, where <code>mode</code> picks the desk; the three newer desks have their own. Add <code>?stream=1</code> to <code>/api/preflight</code> for newline-delimited events as each answer lands. Every POST draws on five free runs per IP a day (reset 00:00 UTC), then $0.05 in test USDC on Base Sepolia over x402: one EIP-3009 signature, settled only after the work succeeded.</p>
       </header>
       <div class="agents-grid">
         <figure class="fig-frame code" aria-label="Example requests">
@@ -341,6 +417,11 @@ curl -s https://truvian.xyz/api/preflight \
         <table class="endpoints">
           <caption class="fig-cap"><span><b>Endpoints</b></span></caption>
           <tr><th scope="row"><span class="m">POST</span><code>/api/preflight</code></th><td>modes <code>trade</code>, <code>listing</code>, <code>holdings</code>, <code>settlement</code>; returns the signed memo and its permalink</td></tr>
+          <tr><th scope="row"><span class="m">POST</span><code>/api/investigate</code></th><td>a decision brief in plain words; the agent investigates the counterparty and writes the case, the rules decide</td></tr>
+          <tr><th scope="row"><span class="m">POST</span><code>/api/verify-work</code></th><td>any agent's deliverable and what it had to cover; every claim checked against fresh evidence</td></tr>
+          <tr><th scope="row"><span class="m">POST</span><code>/api/diligence</code></th><td>a counterparty and up to three wallets; a due diligence report in checkable claims</td></tr>
+          <tr><th scope="row"><span class="m">GET</span><code>/api/work/&lt;id&gt;</code></th><td>a stored investigation, verification or report, signed like the desk memos</td></tr>
+          <tr><th scope="row"><span class="m">GET</span><code>/api/business</code></th><td>the books: revenue, Telegraph cost and margin per job, by channel (free, x402, ACP)</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/memo/&lt;id&gt;</code></th><td>a stored memo with its sha256, message and signature</td></tr>
           <tr><th scope="row"><span class="m">POST</span><code>/api/memo/verify</code></th><td>free: recompute the digest and recover who signed it</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/memos</code></th><td>the latest decisions across all desks</td></tr>
@@ -351,11 +432,11 @@ curl -s https://truvian.xyz/api/preflight \
     </div>
   </section>
 
-  <!-- ============ 07 LIMITS ============ -->
+  <!-- ============ 08 LIMITS ============ -->
   <section class="sec" id="limits" aria-labelledby="limits-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>07</span> · Limits</p>
+        <p class="sec-no"><span>08</span> · Limits</p>
         <h2 id="limits-title">What is not true <span class="accent">yet.</span></h2>
       </header>
       <ol class="limits">
@@ -363,6 +444,8 @@ curl -s https://truvian.xyz/api/preflight \
         <li><h3>Security reviews time out</h3><p>Since 22 Nov every routed SECURITY_REVIEW ask has ended in a gateway timeout, so token preflights and listing reviews usually end in REVIEW: nothing is cleared on a missing answer.</p></li>
         <li><h3>Solana balances</h3><p>On 25 Nov no miner on the node answered a Solana wallet balance. Ours now does, registered as 6194 the same day; while it is in its 7-day grace period the node's routed asks may still go to other miners, so the settlement desk's funds check also rests on its own two-provider chain read.</p></li>
         <li><h3>Prediction markets</h3><p>Resolution reads Polymarket and Kalshi markets; a Solana-native market API (DFlow) refused our requests, so the Solana part is the memo anchor. Few miners on the node resolve free-text events: of five settled markets tried on 25 Nov, one reached RESOLVED, one DISPUTED, three REVIEW.</p></li>
+        <li><h3>The agent model</h3><p>Decision investigation and the reading of prose deliverables use a language model. Until Tencent Hunyuan is connected they run on a fallback model, and each memo names the model that ran. The model reads and writes; it never decides.</p></li>
+        <li><h3>ACP, early</h3><p>Truvian's ACP agent runs on Base with real USDC but runs 24/7 on our server, but is still in Virtuals' unlisted sandbox stage, so outside agents may not find it yet. Its four jobs so far were with Truvian's own labelled test buyer and seller, at a $0.01 test price.</p></li>
         <li><h3>Season I check</h3><p>The <a href="/app">Season I pre-sign check</a> is still online at <code>/app</code>; it is looser than the desks and keeps its Season I wording.</p></li>
       </ol>
     </div>
@@ -428,5 +511,6 @@ curl -s https://truvian.xyz/api/preflight \
 <script src="./theme.js"></script>
 <script src="./field.js"></script>
 <script src="./landing.js"></script>
+<script src="./desk-switch.js?v=1"></script>
 </body>
 </html>
