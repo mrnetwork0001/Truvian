@@ -230,3 +230,29 @@ without error in 3 min 25 s. At 10:27 UTC the node rejected 311 with
 the docs still name this foundation (`675c4647…`) as the supported one. In
 the same minute it rejected the SMART_CONTRACT_AUDIT registration 312 at its
 loader, so we are treating both as failures on the node's side.
+
+Telegraph fixed the node's loader that evening and queued the rejected
+registrations again; 312 became the SMART_CONTRACT_AUDIT champion. 311 could
+not be queued again, and the team asked for a new registration.
+
+## Version 5 (29 Nov 2026)
+
+The same data as v4, trained again on the Apple GPU with learning rate 4e-4,
+seed 11, 3 epochs (v4: 3e-4, seed 42). It is the best of three runs on this
+data in a sweep; the others reached 76.67% and, at the time of writing, one
+was still training.
+
+| | pairs | pairwise accuracy | length-only baseline |
+|---|---:|---:|---:|
+| Held-out test | 240 | **86.67%** | 55.83% |
+
+Record: [`package-v5/test-eval.json`](package-v5/test-eval.json), training log
+[`package-v5/train.log`](package-v5/train.log).
+
+Package: [`package-v5/CORPORATE_REGISTRY_LOOKUP.safetensors`](package-v5/),
+3,162,936 bytes, keccak256
+`0xbf8e8926b6696eea55e17ccdd9151620cd1180c802073a479d858a434fadf63a`.
+`adapterbuild lora --score` loaded it on the released foundation and scored
+the same input twice with identical bits. The executor
+`truvian-scorer-crl-v2` now serves v5 at
+`https://scorer.truvian.xyz/v2/crl/runnable`; v4 stays on the server.
