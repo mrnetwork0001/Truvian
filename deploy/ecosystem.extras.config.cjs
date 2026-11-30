@@ -12,7 +12,7 @@ module.exports = {
       cwd: __dirname + '/..',
       script: 'node_modules/.bin/tsx',
       args: 'src/nvidia/translateMiner.ts',
-      env: { NVIDIA_MINER_PORT: 8798, NVIDIA_MINER_HOST: '127.0.0.1' },
+      env: { NVIDIA_MINER_PORT: 8798, NVIDIA_MINER_HOST: '127.0.0.1', NIM_TRANSLATE_MODEL: 'nvidia/nemotron-3.5-super-vl-120b-a12b' },
       instances: 1,
       autorestart: true,
     },

@@ -27,7 +27,14 @@ import { brief, findLanguage, LANGUAGES, plan, type Language } from './languages
 import { chatBackend, selectBackend, translationMessages, type ChatBackend } from './backends.js';
 
 const API = 'https://integrate.api.nvidia.com/v1/chat/completions';
-const TRANSLATE_MODEL = 'nvidia/riva-translate-4b-instruct-v2';
+// NIM_TRANSLATE_MODEL picks the NVIDIA translation model. Riva (the default) takes the
+// language pair as its system message and pivots through English; any other model is
+// a general chat model asked once, with thinking off. Since 1 Dec 2026 the server runs
+// nvidia/nemotron-3.5-super-vl-120b-a12b: Riva stopped answering calls from our server
+// (no response in 100 s) while answering a development machine, and the 120B scored
+// higher in our benchmark (nvidia/econ: chrF 51.25 against Riva's 47.89).
+const TRANSLATE_MODEL = process.env.NIM_TRANSLATE_MODEL?.trim() || 'nvidia/riva-translate-4b-instruct-v2';
+const RIVA = TRANSLATE_MODEL.includes('riva-translate');
 const DETECT_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 const MAX_CHARS = 4000;
 
@@ -37,7 +44,7 @@ const BACKEND = selectBackend(process.env.TRANSLATE_BACKEND);
 let chatCloud: ChatBackend | null = null;
 const cloud = () => (chatCloud ??= chatBackend(BACKEND.id as Exclude<typeof BACKEND.id, 'nim'>));
 
-async function chat(model: string, messages: Array<{ role: string; content: string }>, maxTokens: number): Promise<{ text: string; tokens: number | null }> {
+async function chat(model: string, messages: Array<{ role: string; content: string }>, maxTokens: number, extra: Record<string, unknown> = {}): Promise<{ text: string; tokens: number | null }> {
   const key = process.env.NVIDIA_API_KEY?.trim();
   if (!key) throw new Error('NVIDIA_API_KEY is not set');
   let lastErr = '';
@@ -45,7 +52,7 @@ async function chat(model: string, messages: Array<{ role: string; content: stri
     const res = await fetch(API, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0 }),
+      body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0, ...extra }),
       signal: AbortSignal.timeout(60_000),
     });
     if (res.ok) {
@@ -79,10 +86,15 @@ export async function translate(input: { text: unknown; target_language: unknown
   const source = named ? findLanguage(input.source_language) : await detect(text);
   if (!source) throw new MinerInputError(named ? `source_language "${String(input.source_language)}" is not supported` : 'could not tell which language the text is in; name it in source_language');
 
-  const steps = plan(source, target);
+  const steps = RIVA || source.code === target.code ? plan(source, target) : [{ system: `${source.name} to ${target.name}` }];
   let out = text;
   let tokens = 0;
-  for (const step of steps) {
+  if (!RIVA && steps.length === 1) {
+    const r = await chat(TRANSLATE_MODEL, translationMessages(source.name, target.name, text), 2048, { chat_template_kwargs: { enable_thinking: false } });
+    if (!r.text) throw new Error(`${TRANSLATE_MODEL} returned an empty translation from ${source.name} into ${target.name}`);
+    out = r.text;
+    tokens += r.tokens ?? 0;
+  } else for (const step of steps) {
     const r = await chat(TRANSLATE_MODEL, [{ role: 'system', content: step.system }, { role: 'user', content: out }], 2048);
     if (!r.text) throw new Error(`${TRANSLATE_MODEL} returned an empty translation for ${step.system}`);
     out = r.text;
