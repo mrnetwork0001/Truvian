@@ -1,0 +1,16 @@
+{
+  "id": "SO-3",
+  "type": "security",
+  "title": "EDR flags an unknown executable on a file server",
+  "document": "EXAMPLE CASE written by Truvian; the file hash is real.\nOrganisation: Example Corp (example). Alert SEC-88251 (EDR, 30 Nov 2026 22:07 UTC): new executable written to the shared folder of file server fs-02 as tasksche.exe, SHA-256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa. The EDR's local model scored it 'suspicious, low confidence'. The file was quarantined before it ran.\nRunbook (example): a file hash that threat intelligence rates High or Critical, or that at least 5 engines or feeds match as malware, on a production host is a GENUINE incident (isolate the host, hunt for lateral movement). A hash that is rated and has no matches is a FALSE_ALARM. INCOMPLETE when the hash cannot be rated.",
+  "expected": "GENUINE",
+  "expectedWhy": "SHA-256 ed01ebfb...41aa is the WannaCry ransomware executable, matched by essentially every antivirus engine and listed in public advisories (e.g. CISA alert TA17-132A). A known ransomware binary on a production file server is a genuine incident.",
+  "truthSources": [
+    "CISA alert TA17-132A (WannaCry indicators)",
+    "Any public malware repository lookup of the SHA-256"
+  ],
+  "designedDiscrepancies": [
+    "The EDR rated it low confidence; the hash is known ransomware"
+  ],
+  "example": true
+}

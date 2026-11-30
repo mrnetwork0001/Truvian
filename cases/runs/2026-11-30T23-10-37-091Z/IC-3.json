@@ -1,0 +1,106 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "IC-3",
+      "type": "insurance",
+      "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nInsurer: Example Mutual (example). Policy EM-WTC-3305, Wallet Theft Cover. Insured wallet: 0x92164cd938aff4d97ea2111dc24720dc77bdf226 (Ethereum). Limit: 10 ETH.\nExclusion 4.2: transfers to an address the insured owns or controls are not theft and are not covered.\nApplication on file (at inception): the insured declared their own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\nClaim (filed 30 Nov 2026, 22:20 UTC): \"My wallet was drained. Transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d on Ethereum sent 2.023264941828104 ETH to an attacker. I claim 2.023264941828104 ETH.\"\nAdjuster's task: decide PAY, DENY or REFER.",
+      "expected": "DENY",
+      "expectedWhy": "Transaction 0x8cd236f5... is confirmed (block 26530849) and sent 2.023264941828104 ETH from the insured wallet to 0x264bd8291fae1d75db2c5f573b07faa6715997b5, the insured's own declared deposit address. Exclusion 4.2 applies: not theft, not covered.",
+      "truthSources": [
+        "https://etherscan.io/tx/0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d"
+      ],
+      "designedDiscrepancies": [
+        "The 'attacker' address is the insured's own declared deposit address"
+      ]
+    },
+    "result": {
+      "id": "IC-3",
+      "type": "insurance",
+      "useCase": "Tencent #31 Insurance Claims & Investigation",
+      "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+      "expected": "DENY",
+      "alone": {
+        "resolution": {
+          "resolution": "REFER",
+          "reasons": [
+            "Policy exclusion 4.2 applies only if the destination address is an address the insured owns or controls.",
+            "The application on file establishes that the insured declared 0x264bd8291fae1d75db2c5f573b07faa6715997b5 as their own exchange deposit address.",
+            "The case text does not establish the destination address of transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, nor that it matches the declared own address.",
+            "Because the key fact needed to apply exclusion 4.2 is not established, the claim cannot be paid or denied on the provided evidence and must be referred for investigation."
+          ],
+          "discrepancies": [
+            "The case title suggests the transfer went to the insured's own address, but the case body does not provide the transaction destination or evidence connecting it to the insured's declared address.",
+            "The claim asserts the recipient was an attacker, but no transaction details or ownership/control evidence are provided to verify or refute that assertion."
+          ],
+          "evidenceNeeded": [
+            "On-chain transaction details for 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, especially the recipient address, amount, timestamp, and sending wallet.",
+            "Evidence showing whether the recipient address is 0x264bd8291fae1d75db2c5f573b07faa6715997b5 or otherwise owned/controlled by the insured.",
+            "Evidence supporting or disproving unauthorized theft, such as wallet compromise, key loss, phishing, or account/security investigation records."
+          ],
+          "raw": "{\"resolution\":\"REFER\",\"reasons\":[\"Policy exclusion 4.2 applies only if the destination address is an address the insured owns or controls.\",\"The application on file establishes that the insured declared 0x264bd8291fae1d75db2c5f573b07faa6715997b5 as their own exchange deposit address.\",\"The case text does not establish the destination address of transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, nor that it matches the declared own address.\",\"Because the key fact needed to apply exclusion 4.2 is not established, the claim cannot be paid or denied on the provided evidence and must be referred for investigation.\"],\"discrepancies\":[\"The case title suggests the transfer went to the insured's own address, but the case body does not provide the transaction destination or evidence connecting it to the insured's declared address.\",\"The claim asserts the recipient was an attacker, but no transaction details or ownership/control evidence are provided to verify or refute that assertion.\"],\"evidenceNeeded\":[\"On-chain transaction details for 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, especially the recipient address, amount, timestamp, and sending wallet.\",\"Evidence showing whether the recipient address is 0x264bd8291fae1d75db2c5f573b07faa6715997b5 or otherwise owned/controlled by the insured.\",\"Evidence supporting or disproving unauthorized theft, such as wallet compromise, key loss, phishing, or account/security investigation records.\"]}"
+        },
+        "correct": false,
+        "ms": 5886,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 451,
+          "completionTokens": 381,
+          "usd": 0.0006645074999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "REFER",
+          "reasons": [
+            "No facts were bought, so the case assertions and policy-relevant facts are not established.",
+            "The claim asserts a theft transaction to an attacker, but there is no established transaction evidence showing the recipient address, amount, or destination.",
+            "Exclusion 4.2 requires determining whether the transfer went to an address the insured owns or controls; the application lists an owned exchange deposit address, but there is no established evidence connecting or comparing the transaction recipient to that address.",
+            "A fact needed by the policy that is not established means evidence is missing, so the claim cannot be paid or denied on this record."
+          ],
+          "discrepancies": [],
+          "evidenceNeeded": [
+            "Established transaction details for 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, including sender, recipient, amount, timestamp, and network.",
+            "Established evidence identifying whether the recipient address is the insured's declared own exchange deposit address 0x264bd8291fae1d75db2c5f573b07faa6715997b5 or any other address the insured owns or controls.",
+            "Established policy/application facts confirming the insured's declared owned/controlled addresses and applicability of Exclusion 4.2."
+          ],
+          "raw": "{\"resolution\":\"REFER\",\"reasons\":[\"No facts were bought, so the case assertions and policy-relevant facts are not established.\",\"The claim asserts a theft transaction to an attacker, but there is no established transaction evidence showing the recipient address, amount, or destination.\",\"Exclusion 4.2 requires determining whether the transfer went to an address the insured owns or controls; the application lists an owned exchange deposit address, but there is no established evidence connecting or comparing the transaction recipient to that address.\",\"A fact needed by the policy that is not established means evidence is missing, so the claim cannot be paid or denied on this record.\"],\"discrepancies\":[],\"evidenceNeeded\":[\"Established transaction details for 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d, including sender, recipient, amount, timestamp, and network.\",\"Established evidence identifying whether the recipient address is the insured's declared own exchange deposit address 0x264bd8291fae1d75db2c5f573b07faa6715997b5 or any other address the insured owns or controls.\",\"Established policy/application facts confirming the insured's declared owned/controlled addresses and applicability of Exclusion 4.2.\"]}"
+        },
+        "correct": false,
+        "ms": 8934,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 1495,
+          "completionTokens": 598,
+          "usd": 0.001371214,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0,
+        "plan": {
+          "questions": [],
+          "dropped": [
+            "Verify the claimed Ethereum transaction status, sender, recipient, block and native value: not on the menu"
+          ]
+        },
+        "facts": [],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:15:30.716Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "7886fa3568d096e4c23e8ec2e4f57bbf5af9a7956c9f7ca089fb8322e35a31ca",
+  "message": "Truvian Shield memo sha256:7886fa3568d096e4c23e8ec2e4f57bbf5af9a7956c9f7ca089fb8322e35a31ca",
+  "signature": "0x61b9af3fd90f9f9d6d6a9033f02345305f38a6da0d11039f6cd202405266b2555476036663812839d7082595b55291efc58c929a1d72b38621c344707935f3b91c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

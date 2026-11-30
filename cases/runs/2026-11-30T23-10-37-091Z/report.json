@@ -1,0 +1,154 @@
+{
+  "report": {
+    "version": "truvian-case-investigator-run/1",
+    "startedAt": "2026-11-30T23:10:37.091Z",
+    "finishedAt": "2026-11-30T23:18:14.733Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "pinnedTo": "Tencent"
+    },
+    "telegraphBudgetUsd": 0.6,
+    "summary": {
+      "cases": 12,
+      "alone": {
+        "correct": 5,
+        "usd": 0.007524,
+        "avgMs": 5113
+      },
+      "withTelegraph": {
+        "correct": 7,
+        "usd": 0.137467,
+        "telegraphUsd": 0.12,
+        "llmUsd": 0.017467,
+        "avgMs": 33017,
+        "asks": 12,
+        "answered": 12,
+        "discrepanciesFound": 10
+      },
+      "costPerResolvedCase": {
+        "alone": 0.001505,
+        "withTelegraph": 0.019638
+      },
+      "byType": {
+        "customer": {
+          "cases": 4,
+          "aloneCorrect": 1,
+          "withCorrect": 4
+        },
+        "insurance": {
+          "cases": 4,
+          "aloneCorrect": 2,
+          "withCorrect": 1
+        },
+        "security": {
+          "cases": 4,
+          "aloneCorrect": 2,
+          "withCorrect": 2
+        }
+      },
+      "changed": {
+        "fixed": [
+          "CR-1",
+          "CR-2",
+          "CR-3",
+          "IC-4"
+        ],
+        "broke": [
+          "IC-1",
+          "IC-2"
+        ]
+      }
+    },
+    "cases": [
+      {
+        "id": "CR-1",
+        "expected": "OWED",
+        "alone": "NEEDS_EVIDENCE",
+        "withTelegraph": "OWED",
+        "record": "CR-1.json"
+      },
+      {
+        "id": "CR-2",
+        "expected": "OWED",
+        "alone": "NEEDS_EVIDENCE",
+        "withTelegraph": "OWED",
+        "record": "CR-2.json"
+      },
+      {
+        "id": "CR-3",
+        "expected": "NOT_OWED",
+        "alone": "NEEDS_EVIDENCE",
+        "withTelegraph": "NOT_OWED",
+        "record": "CR-3.json"
+      },
+      {
+        "id": "CR-4",
+        "expected": "NEEDS_EVIDENCE",
+        "alone": "NEEDS_EVIDENCE",
+        "withTelegraph": "NEEDS_EVIDENCE",
+        "record": "CR-4.json"
+      },
+      {
+        "id": "IC-1",
+        "expected": "PAY",
+        "alone": "PAY",
+        "withTelegraph": "REFER",
+        "record": "IC-1.json"
+      },
+      {
+        "id": "IC-2",
+        "expected": "DENY",
+        "alone": "DENY",
+        "withTelegraph": "REFER",
+        "record": "IC-2.json"
+      },
+      {
+        "id": "IC-3",
+        "expected": "DENY",
+        "alone": "REFER",
+        "withTelegraph": "REFER",
+        "record": "IC-3.json"
+      },
+      {
+        "id": "IC-4",
+        "expected": "REFER",
+        "alone": "DENY",
+        "withTelegraph": "REFER",
+        "record": "IC-4.json"
+      },
+      {
+        "id": "SO-1",
+        "expected": "GENUINE",
+        "alone": "INCOMPLETE",
+        "withTelegraph": "INCOMPLETE",
+        "record": "SO-1.json"
+      },
+      {
+        "id": "SO-2",
+        "expected": "FALSE_ALARM",
+        "alone": "FALSE_ALARM",
+        "withTelegraph": "FALSE_ALARM",
+        "record": "SO-2.json"
+      },
+      {
+        "id": "SO-3",
+        "expected": "GENUINE",
+        "alone": "INCOMPLETE",
+        "withTelegraph": "INCOMPLETE",
+        "record": "SO-3.json"
+      },
+      {
+        "id": "SO-4",
+        "expected": "INCOMPLETE",
+        "alone": "INCOMPLETE",
+        "withTelegraph": "INCOMPLETE",
+        "record": "SO-4.json"
+      }
+    ]
+  },
+  "sha256": "94ac62bfbad8b52efdc9cd30e786bcf44f01e5d2ecf2cdc729fa1da673edec06",
+  "message": "Truvian Shield memo sha256:94ac62bfbad8b52efdc9cd30e786bcf44f01e5d2ecf2cdc729fa1da673edec06",
+  "signature": "0x8c639cdc0699a0deb33e1e0b76481bc97e549d0487d7ca3b9cc3ec98e3bf1c2b15de0b7d660d8a8a4dd8242e7bc1ec2c159049f730f04f693cf1e33ed0ac4bed1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

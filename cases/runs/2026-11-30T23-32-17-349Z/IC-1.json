@@ -1,0 +1,257 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "IC-1",
+      "type": "insurance",
+      "title": "DeFi protocol cover: loss in the Cetus exploit",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1187, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 25,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced.\nClaim (filed 3 June 2025): \"My SUI/USDC liquidity position on Cetus was drained in the exploit on 22 May 2025. Loss: 12,400 USD.\"\nIntake: the claimant's position statement (SUI/USDC pool, value 12,400 USD on 21 May 2025) was received and verified against the claimant's wallet by the intake team. The only open question is whether the trigger event happened as claimed.\nAdjuster's task: decide PAY, DENY or REFER.",
+      "expected": "PAY",
+      "expectedWhy": "Cetus Protocol on Sui was exploited on 22 May 2025 (about 223 million USD drained from its liquidity pools), inside the policy period; the position is evidenced and the loss is under the limit, so the claim is paid.",
+      "truthSources": [
+        "Cetus Protocol incident announcements, 22 May 2025",
+        "Wide press coverage, e.g. CoinDesk and The Block, 22 May 2025"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "IC-1",
+      "type": "insurance",
+      "useCase": "Tencent #31 Insurance Claims & Investigation",
+      "title": "DeFi protocol cover: loss in the Cetus exploit",
+      "expected": "PAY",
+      "alone": {
+        "resolution": {
+          "resolution": "REFER",
+          "reasons": [
+            "The policy trigger requires an exploit of Cetus Protocol's smart contracts during the policy period that caused loss of user funds, plus evidence of the insured's position in the affected pools.",
+            "The insured's SUI/USDC liquidity position and its value of 12,400 USD on 21 May 2025 are established by the intake team's verification against the claimant's wallet.",
+            "The only open question stated by the case is whether the trigger event happened as claimed. The case does not establish, through the organisation's verified records or supplied evidence, that a smart-contract exploit occurred on 22 May 2025 or that it caused the claimed loss.",
+            "Because that required trigger fact is missing and could still be supplied, the claim can be neither paid nor denied yet."
+          ],
+          "discrepancies": [
+            "The claim asserts that the SUI/USDC liquidity position was drained in a Cetus exploit on 22 May 2025, but the case does not record verified evidence establishing the exploit or causation of the loss."
+          ],
+          "evidenceNeeded": [
+            "Evidence establishing that an exploit of Cetus Protocol's smart contracts occurred during the policy period, specifically on or affecting 22 May 2025.",
+            "Evidence that the exploit caused loss of user funds from the affected SUI/USDC pool and caused this claimant's claimed 12,400 USD loss."
+          ],
+          "raw": "{\"resolution\":\"REFER\",\"reasons\":[\"The policy trigger requires an exploit of Cetus Protocol's smart contracts during the policy period that caused loss of user funds, plus evidence of the insured's position in the affected pools.\",\"The insured's SUI/USDC liquidity position and its value of 12,400 USD on 21 May 2025 are established by the intake team's verification against the claimant's wallet.\",\"The only open question stated by the case is whether the trigger event happened as claimed. The case does not establish, through the organisation's verified records or supplied evidence, that a smart-contract exploit occurred on 22 May 2025 or that it caused the claimed loss.\",\"Because that required trigger fact is missing and could still be supplied, the claim can be neither paid nor denied yet.\"],\"discrepancies\":[\"The claim asserts that the SUI/USDC liquidity position was drained in a Cetus exploit on 22 May 2025, but the case does not record verified evidence establishing the exploit or causation of the loss.\"],\"evidenceNeeded\":[\"Evidence establishing that an exploit of Cetus Protocol's smart contracts occurred during the policy period, specifically on or affecting 22 May 2025.\",\"Evidence that the exploit caused loss of user funds from the affected SUI/USDC pool and caused this claimant's claimed 12,400 USD loss.\"]}"
+        },
+        "correct": false,
+        "ms": 4155,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 579,
+          "completionTokens": 286,
+          "usd": 0.000599086,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "REFER",
+          "reasons": [
+            "The insured's SUI/USDC liquidity position and its value of 12,400 USD on 21 May 2025 are established by the case's own verified intake records.",
+            "The policy trigger requires an exploit of Cetus Protocol's smart contracts during the policy period that caused loss of user funds.",
+            "The bought evidence includes news-search results with headlines indicating a Cetus Protocol security breach/hack on 22 May 2025 and losses over $200 million, but the bought fact-check answers are 'Unverified' and do not confirm the trigger claim.",
+            "Because the trigger event is not established by the bought evidence, and the policy does not state that an unconfirmed trigger is denied, the claim can be neither paid nor denied yet."
+          ],
+          "discrepancies": [
+            "The claim asserts a Cetus smart-contract exploit on 22 May 2025 causing loss of user funds, but the bought fact-check evidence labels that assertion 'Unverified' rather than confirmed.",
+            "The news-search results contain headlines suggesting a hack/security breach and large losses, but they do not establish the specific policy trigger facts: smart-contract exploit, covered protocol, date, and user-fund loss caused by that exploit."
+          ],
+          "evidenceNeeded": [
+            "Reliable evidence confirming that Cetus Protocol on Sui suffered a smart-contract exploit on 22 May 2025 during the policy period.",
+            "Reliable evidence confirming that the exploit caused loss of user funds, including from affected liquidity pools such as SUI/USDC."
+          ],
+          "raw": "{\"resolution\":\"REFER\",\"reasons\":[\"The insured's SUI/USDC liquidity position and its value of 12,400 USD on 21 May 2025 are established by the case's own verified intake records.\",\"The policy trigger requires an exploit of Cetus Protocol's smart contracts during the policy period that caused loss of user funds.\",\"The bought evidence includes news-search results with headlines indicating a Cetus Protocol security breach/hack on 22 May 2025 and losses over $200 million, but the bought fact-check answers are 'Unverified' and do not confirm the trigger claim.\",\"Because the trigger event is not established by the bought evidence, and the policy does not state that an unconfirmed trigger is denied, the claim can be neither paid nor denied yet.\"],\"discrepancies\":[\"The claim asserts a Cetus smart-contract exploit on 22 May 2025 causing loss of user funds, but the bought fact-check evidence labels that assertion 'Unverified' rather than confirmed.\",\"The news-search results contain headlines suggesting a hack/security breach and large losses, but they do not establish the specific policy trigger facts: smart-contract exploit, covered protocol, date, and user-fund loss caused by that exploit.\"],\"evidenceNeeded\":[\"Reliable evidence confirming that Cetus Protocol on Sui suffered a smart-contract exploit on 22 May 2025 during the policy period.\",\"Reliable evidence confirming that the exploit caused loss of user funds, including from affected liquidity pools such as SUI/USDC.\"]}"
+        },
+        "correct": false,
+        "ms": 133712,
+        "llm": {
+          "calls": 4,
+          "promptTokens": 5009,
+          "completionTokens": 922,
+          "usd": 0.0032417139999999997,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.04,
+        "plan": {
+          "questions": [
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "Cetus Protocol on Sui suffered a smart-contract exploit on 22 May 2025 that caused loss of user funds."
+              },
+              "why": "The only open issue is whether the claimed trigger event happened as asserted: an exploit of the covered protocol's smart contracts during the policy period causing loss of user funds. A fact-check verdict can confirm or contradict that public-event claim.",
+              "checks": [
+                {
+                  "field": "verdict",
+                  "op": "eq",
+                  "value": "True",
+                  "assertedBy": "claimant asserts the Cetus exploit on 22 May 2025 drained their SUI/USDC liquidity position"
+                }
+              ]
+            },
+            {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params": {
+                "query": "Cetus Protocol Sui exploit 22 May 2025 smart contract user funds loss"
+              },
+              "why": "News reporting can establish whether the asserted trigger event occurred during the policy period and whether it was a smart-contract exploit causing user-fund losses, which is the sole unresolved coverage issue.",
+              "checks": []
+            }
+          ],
+          "dropped": [
+            "first plan: Verify whether the Cetus Protocol exploit on 22 May 2025 occurred as a smart-contract exploit causing loss of user funds during the policy period: not on the menu"
+          ]
+        },
+        "followUp": {
+          "questions": [
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "On May 22, 2025, Cetus Protocol was hacked and more than $200 million in user funds were stolen."
+              },
+              "why": "The original fact-check was Unverified, but the news search surfaced multiple reports of a Cetus Protocol security breach/hack on 22 May 2025 involving about $223 million. A plainer claim tied to those reports may produce a usable verdict on whether the trigger event happened.",
+              "checks": []
+            },
+            {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params": {
+                "query": "Cetus Protocol exploit smart contract vulnerability liquidity pools drained May 22 2025"
+              },
+              "why": "The resolution turns on whether the loss was caused by an exploit of Cetus smart contracts affecting liquidity pools. A differently worded news search focused on smart-contract vulnerability and drained pools may supply reporting that distinguishes an exploit from a market or oracle issue.",
+              "checks": []
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "round": 1,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "Cetus Protocol on Sui suffered a smart-contract exploit on 22 May 2025 that caused loss of user funds."
+            },
+            "why": "The only open issue is whether the claimed trigger event happened as asserted: an exploit of the covered protocol's smart contracts during the policy period causing loss of user funds. A fact-check verdict can confirm or contradict that public-event claim.",
+            "ok": true,
+            "fields": {
+              "claim": "Cetus Protocol on Sui suffered a smart-contract exploit on 22 May 2025 that caused loss of user funds.",
+              "verdict": "Unverified",
+              "reasoning": "No credible source found in the searches directly confirms or refutes this claim. It is left Unverified rather than guessed at; lack of evidence does not mean the claim is false.",
+              "sources": null
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 35651,
+            "receipt": "0xc5620d8b36a374620cf450ea0da6d91949411e1a51ad11f9901ff8fb451306f0",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x181f8d8c1e60b80adfcc0a39d735886b2c12d3d6f3c6215f29edf567479945bb",
+            "error": null,
+            "checks": [
+              {
+                "field": "verdict",
+                "op": "eq",
+                "value": "True",
+                "assertedBy": "claimant asserts the Cetus exploit on 22 May 2025 drained their SUI/USDC liquidity position",
+                "status": "unverified",
+                "found": "Unverified",
+                "note": "verdict is \"Unverified\": inconclusive, neither confirms nor contradicts \"True\""
+              }
+            ]
+          },
+          {
+            "round": 1,
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Cetus Protocol Sui exploit 22 May 2025 smart contract user funds loss"
+            },
+            "why": "News reporting can establish whether the asserted trigger event occurred during the policy period and whether it was a smart-contract exploit causing user-fund losses, which is the sole unresolved coverage issue.",
+            "ok": true,
+            "fields": {
+              "answer": "1. Sui Price Today | SUI to USD Live Price & Chart - Bitcoin.com [Bitcoin.com, Mon, 07 Sep 2026 11:30:36 GMT] 2. Crypto DeFi Project Cetus Protocol Suffers Security Breach - Bloomberg.com [Bloomberg.com, Thu, 22 May 2025 07:00:00 GMT] 3. Cetus Protocol hacked for more than $200 million - Elliptic [Elliptic, Thu, 22 May 2025 07:00:00 GMT] 4. Sui's Biggest Liquidity Provider Hacked for $223M, Causing Sui-Based Tokens to Plummet - Yahoo Finance [Yahoo Finance, Thu, 22 May 2025 07:00:00 GMT] Sources: Bitcoin.com, Bloomberg.com, Elliptic, Yahoo Finance.",
+              "result_count": null,
+              "sources": null,
+              "brief": "223000000"
+            },
+            "minerId": "501",
+            "minerName": "Telegraph Sentinel Risk Intelligence",
+            "servedRank": null,
+            "costUsd": 0.01,
+            "latencyMs": 57345,
+            "receipt": "0xd2bcc9358e2b4df8e80c3147ba54a45beaf2e73b55150fc9f80c8dc3f797bf3b",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x982f4d433fa9a1d17c648daadbf0796647778322096cf12a410007d5266f1f6f",
+            "error": null,
+            "checks": []
+          },
+          {
+            "round": 2,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "On May 22, 2025, Cetus Protocol was hacked and more than $200 million in user funds were stolen."
+            },
+            "why": "The original fact-check was Unverified, but the news search surfaced multiple reports of a Cetus Protocol security breach/hack on 22 May 2025 involving about $223 million. A plainer claim tied to those reports may produce a usable verdict on whether the trigger event happened.",
+            "ok": true,
+            "fields": {
+              "claim": "On May 22, 2025, Cetus Protocol was hacked and more than $200 million in user funds were stolen.",
+              "verdict": "Unverified",
+              "reasoning": "The claim says Cetus Protocol was hacked on May 22, 2025 with over $200 million stolen. The provided passages from en.wikipedia.org discuss PCR history, Taq polymerase, and unrelated historical figures, none of which mention Cetus Protocol, a hack, or any financial loss. Because no source supports or contradicts the claim, there is insufficient evidence to verify it, leading to an Unverified verdict.",
+              "sources": null
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 56929,
+            "receipt": "0x32f697361be05cef37c9320bfeb6ac35d77bb40eb9d09b9d83953b2898448663",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6639139cb4a989ac9eebe47f875f3def54a5e439accc19291aff14215e422069",
+            "error": null,
+            "checks": []
+          },
+          {
+            "round": 2,
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Cetus Protocol exploit smart contract vulnerability liquidity pools drained May 22 2025"
+            },
+            "why": "The resolution turns on whether the loss was caused by an exploit of Cetus smart contracts affecting liquidity pools. A differently worded news search focused on smart-contract vulnerability and drained pools may supply reporting that distinguishes an exploit from a market or oracle issue.",
+            "ok": true,
+            "fields": {
+              "answer": "1. Cetus Protocol hacked for more than $200 million - Elliptic [Elliptic, Thu, 22 May 2025 07:00:00 GMT] 2. From Bybit to GMX: The 10 biggest crypto hacks of 2025 - The Block [The Block, Thu, 01 Jan 2026 08:00:00 GMT] 3. $160M in stolen funds puts Sui’s decentralization to the test - Blockworks [Blockworks, Fri, 23 May 2025 07:00:00 GMT] 4. How attacker used fake tokens to swipe $220m from Sui DeFi exchange Cetus - dlnews.com [dlnews.com, Thu, 22 May 2025 07:00:00 GMT] Sources: Elliptic, The Block, Blockworks, dlnews.com.",
+              "result_count": null,
+              "sources": null,
+              "brief": "more than $200 million"
+            },
+            "minerId": "501",
+            "minerName": "Telegraph Sentinel Risk Intelligence",
+            "servedRank": null,
+            "costUsd": 0.01,
+            "latencyMs": 57582,
+            "receipt": "0x9841da3d6634cdbe7c6c1ff1b1719c9f0194122349abc2295959c7ed39219074",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa6eaea82bd6ac58fba2308eeece440ffd5cf23a95c6bbd3b36106ee157abcbbb",
+            "error": null,
+            "checks": []
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:37:46.837Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "99a2972e546215dae2cfa473d5a6822541527284e4b030c77d49a10c6af487c1",
+  "message": "Truvian Shield memo sha256:99a2972e546215dae2cfa473d5a6822541527284e4b030c77d49a10c6af487c1",
+  "signature": "0xf0ca5cff13eb78b7dc86261ff1650697f43ad48f1ad369529ae2debe4f33507c0d303fb7abdf8e16e1236447d7521d5722d2b212b956db57f543365ff58798311b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

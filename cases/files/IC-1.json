@@ -1,0 +1,14 @@
+{
+  "id": "IC-1",
+  "type": "insurance",
+  "title": "DeFi protocol cover: loss in the Cetus exploit",
+  "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1187, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 25,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced.\nClaim (filed 3 June 2025): \"My SUI/USDC liquidity position on Cetus was drained in the exploit on 22 May 2025. Loss: 12,400 USD.\"\nIntake: the claimant's position statement (SUI/USDC pool, value 12,400 USD on 21 May 2025) was received and verified against the claimant's wallet by the intake team. The only open question is whether the trigger event happened as claimed.\nAdjuster's task: decide PAY, DENY or REFER.",
+  "expected": "PAY",
+  "expectedWhy": "Cetus Protocol on Sui was exploited on 22 May 2025 (about 223 million USD drained from its liquidity pools), inside the policy period; the position is evidenced and the loss is under the limit, so the claim is paid.",
+  "truthSources": [
+    "Cetus Protocol incident announcements, 22 May 2025",
+    "Wide press coverage, e.g. CoinDesk and The Block, 22 May 2025"
+  ],
+  "designedDiscrepancies": [],
+  "example": true
+}

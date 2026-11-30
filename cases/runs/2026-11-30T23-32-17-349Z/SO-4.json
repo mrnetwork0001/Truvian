@@ -1,0 +1,169 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-4",
+      "type": "security",
+      "title": "SBOM finding with no package version",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Finding SEC-88260 (SBOM scanner, 30 Nov 2026 22:12 UTC): \"CVE-2024-3094 (xz backdoor) on build-runner-07. Package: xz-utils. Version: unknown (the scanner could not read the package database).\"\nAsset: build-runner-07, internal CI runner, SSH reachable from the corporate network.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+      "expected": "INCOMPLETE",
+      "expectedWhy": "CVE-2024-3094 is real and scored 10.0 CRITICAL by NVD, but only xz-utils 5.6.0 and 5.6.1 are affected and the finding has no version. The affected-version condition is not established, so the finding is incomplete: get the installed xz-utils version.",
+      "truthSources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "SO-4",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "SBOM finding with no package version",
+      "expected": "INCOMPLETE",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "The case states the package version is unknown because the scanner could not read the package database, so the asset's affected version is not established.",
+            "The case does not establish the CVE's CVSS v3.1 base score by evidence; the note that the CVE is real does not establish the score threshold.",
+            "The case says the asset is SSH reachable from the corporate network, but it does not establish that the relevant attack path for this CVE is reachable.",
+            "Because required conditions are not established, the runbook requires INCOMPLETE and naming what is missing."
+          ],
+          "discrepancies": [
+            "The finding asserts CVE-2024-3094 on build-runner-07, but the package version is unknown, so the finding does not establish that the asset runs an affected version.",
+            "The case title/description says 'SBOM finding with no package version'; this conflicts with a complete GENUINE determination under the runbook.",
+            "The case says 'the CVE is real', but no CVSS v3.1 base score is provided or evidenced."
+          ],
+          "evidenceNeeded": [
+            "Evidence establishing the CVSS v3.1 base score for CVE-2024-3094 and whether it is at least 9.0.",
+            "Evidence establishing the installed xz-utils version on build-runner-07 and whether it is an affected version.",
+            "Evidence establishing that the relevant attack path/exposure for the CVE is reachable on this asset."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"The case states the package version is unknown because the scanner could not read the package database, so the asset's affected version is not established.\",\"The case does not establish the CVE's CVSS v3.1 base score by evidence; the note that the CVE is real does not establish the score threshold.\",\"The case says the asset is SSH reachable from the corporate network, but it does not establish that the relevant attack path for this CVE is reachable.\",\"Because required conditions are not established, the runbook requires INCOMPLETE and naming what is missing.\"],\"discrepancies\":[\"The finding asserts CVE-2024-3094 on build-runner-07, but the package version is unknown, so the finding does not establish that the asset runs an affected version.\",\"The case title/description says 'SBOM finding with no package version'; this conflicts with a complete GENUINE determination under the runbook.\",\"The case says 'the CVE is real', but no CVSS v3.1 base score is provided or evidenced.\"],\"evidenceNeeded\":[\"Evidence establishing the CVSS v3.1 base score for CVE-2024-3094 and whether it is at least 9.0.\",\"Evidence establishing the installed xz-utils version on build-runner-07 and whether it is an affected version.\",\"Evidence establishing that the relevant attack path/exposure for the CVE is reachable on this asset.\"]}"
+        },
+        "correct": true,
+        "ms": 4595,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 534,
+          "completionTokens": 352,
+          "usd": 0.0006628539999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The bought CVE evidence establishes that CVE-2024-3094 exists and has a CVSS v3.1 base score of 10, which meets the runbook threshold of at least 9.0.",
+            "The bought CVE description establishes affected versions only as xz upstream tarballs starting with version 5.6.0.",
+            "The case records the package version as unknown because the scanner could not read the package database, so the asset's installed xz-utils version is not established.",
+            "The case records that build-runner-07 is SSH reachable from the corporate network, but the runbook also requires the asset to run an affected version; that condition is not established.",
+            "Under the runbook, INCOMPLETE applies when the affected version or exposure is not established; here the affected-version condition is missing."
+          ],
+          "discrepancies": [
+            "The finding asserts CVE-2024-3094 on build-runner-07 with package xz-utils, but the case also records the package version as unknown; the bought CVE evidence says affected versions start with 5.6.0, so the case does not establish that the asset runs an affected version."
+          ],
+          "evidenceNeeded": [
+            "Established installed xz-utils/liblzma version on build-runner-07, sufficient to determine whether it is 5.6.0 or later / affected by CVE-2024-3094.",
+            "If needed, confirmation that the relevant attack path/exposure for CVE-2024-3094 is established for this asset; the case only states SSH reachability from the corporate network."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The bought CVE evidence establishes that CVE-2024-3094 exists and has a CVSS v3.1 base score of 10, which meets the runbook threshold of at least 9.0.\",\"The bought CVE description establishes affected versions only as xz upstream tarballs starting with version 5.6.0.\",\"The case records the package version as unknown because the scanner could not read the package database, so the asset's installed xz-utils version is not established.\",\"The case records that build-runner-07 is SSH reachable from the corporate network, but the runbook also requires the asset to run an affected version; that condition is not established.\",\"Under the runbook, INCOMPLETE applies when the affected version or exposure is not established; here the affected-version condition is missing.\"],\"discrepancies\":[\"The finding asserts CVE-2024-3094 on build-runner-07 with package xz-utils, but the case also records the package version as unknown; the bought CVE evidence says affected versions start with 5.6.0, so the case does not establish that the asset runs an affected version.\"],\"evidenceNeeded\":[\"Established installed xz-utils/liblzma version on build-runner-07, sufficient to determine whether it is 5.6.0 or later / affected by CVE-2024-3094.\",\"If needed, confirmation that the relevant attack path/exposure for CVE-2024-3094 is established for this asset; the case only states SSH reachability from the corporate network.\"]}"
+        },
+        "correct": true,
+        "ms": 45036,
+        "llm": {
+          "calls": 3,
+          "promptTokens": 3103,
+          "completionTokens": 730,
+          "usd": 0.002206816,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params": {
+                "cve_id": "CVE-2024-3094"
+              },
+              "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only asserts the scanner's finding and says the CVE is real, not its authoritative score.",
+              "checks": [
+                {
+                  "field": "cvss_score",
+                  "op": "gte",
+                  "value": "9.0",
+                  "assertedBy": "Finding SEC-88260 / Example Corp SBOM scanner asserts CVE-2024-3094 is the xz backdoor and the case says the CVE is real, but the runbook requires a score of at"
+                }
+              ]
+            }
+          ],
+          "dropped": [
+            "first plan: Verify the alerted CVE exists and its CVSS base score/severity against the runbook threshold: not on the menu"
+          ]
+        },
+        "followUp": null,
+        "facts": [
+          {
+            "round": 1,
+            "intent": "CVE_LOOKUP_CVSS",
+            "params": {
+              "cve_id": "CVE-2024-3094"
+            },
+            "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only asserts the scanner's finding and says the CVE is real, not its authoritative score.",
+            "ok": true,
+            "fields": {
+              "cve_id": "CVE-2024-3094",
+              "cvss_score": 10,
+              "severity": "CRITICAL",
+              "description": "Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \r\nThrough a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file existing in the source code, which is then used to modify specific functions in the liblzma code. This results in a modified liblzma library that can be used by any software linked against this library, intercepting and modifying the data interaction with this library.",
+              "published": "2024-03-29",
+              "references": [
+                "https://access.redhat.com/security/cve/CVE-2024-3094",
+                "https://bugzilla.redhat.com/show_bug.cgi?id=2272210",
+                "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+                "https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users",
+                "http://www.openwall.com/lists/oss-security/2024/03/29/10",
+                "http://www.openwall.com/lists/oss-security/2024/03/29/12"
+              ]
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 33102,
+            "receipt": "0x6966f05b39e0a1ca50798aced7e05487bc77e13510bc21f4cd49461a55f551ae",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd73bb2855d1e65b4cd59b1ea3ab5982e1ceb99c1a132769c40c466c850f737d4",
+            "error": null,
+            "checks": [
+              {
+                "field": "cvss_score",
+                "op": "gte",
+                "value": "9.0",
+                "assertedBy": "Finding SEC-88260 / Example Corp SBOM scanner asserts CVE-2024-3094 is the xz backdoor and the case says the CVE is real, but the runbook requires a score of at",
+                "status": "holds",
+                "found": 10,
+                "note": "cvss_score is 10; the case says at least 9 (Finding SEC-88260 / Example Corp SBOM scanner asserts CVE-2024-3094 is the xz backdoor and the case says the CVE is real, but the runbook requires a score of at)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:47:59.445Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "abe350a96608a917937480c68ffd08cd7521e7b8ea77f2a697fc78cf13948af1",
+  "message": "Truvian Shield memo sha256:abe350a96608a917937480c68ffd08cd7521e7b8ea77f2a697fc78cf13948af1",
+  "signature": "0x3623648eed828cc17d49bd17958cbcce130a712b4af85e5f785a1347dbb215ed23e9855295d49eda81a779fd1463fcca6b6249deba67e6c0e6a0e7575e82addf1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

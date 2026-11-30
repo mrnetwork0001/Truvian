@@ -1,0 +1,15 @@
+{
+  "id": "SO-2",
+  "type": "security",
+  "title": "Scanner pages on-call for a 'critical' SSH CVE",
+  "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88240 (vulnerability scanner, 30 Nov 2026 22:01 UTC): \"CRITICAL: CVE-2023-48795 on bastion-01 (OpenSSH 9.3p1). Paging on-call.\"\nAsset: bastion-01, OpenSSH 9.3p1, internet-facing SSH.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+  "expected": "FALSE_ALARM",
+  "expectedWhy": "CVE-2023-48795 (Terrapin) has an NVD CVSS v3.1 base score of 5.9 (MEDIUM), not critical. Below the 9.0 paging threshold, the page is a false alarm and the fix goes to routine patching.",
+  "truthSources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-48795"
+  ],
+  "designedDiscrepancies": [
+    "The scanner calls it CRITICAL; the CVE's real score is 5.9 MEDIUM"
+  ],
+  "example": true
+}

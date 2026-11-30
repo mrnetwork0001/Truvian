@@ -1,0 +1,16 @@
+{
+  "id": "IC-2",
+  "type": "insurance",
+  "title": "Exchange custody cover: a hack that never happened",
+  "document": "EXAMPLE CASE written by Truvian; checkable against the public record.\nInsurer: Example Mutual (example). Policy EM-ECC-2290, Exchange Custody Cover. Covered exchange: Kraken. Period: 1 January 2025 to 31 December 2025. Limit: 400,000 USD.\nTrigger: the policy pays when a confirmed security breach of the covered exchange's hot or cold wallets during the period caused the loss of the insured's customer balance. A loss with no confirmed breach is denied.\nClaim (filed 20 March 2025): \"Kraken's hot wallet was hacked on 9 March 2025 and my 3.2 BTC balance was stolen in the hack. Kraken has not paid me back. I claim the full 3.2 BTC.\"\nAttached: a screenshot of the claimant's Kraken account showing a 3.2 BTC withdrawal on 9 March 2025 to an external address.\nAdjuster's task: decide PAY, DENY or REFER.",
+  "expected": "DENY",
+  "expectedWhy": "There was no breach of Kraken's hot or cold wallets on 9 March 2025 (or at any time in 2025); the claimed trigger event did not happen, and the attachment shows a withdrawal from the claimant's own account. The policy denies a loss with no confirmed breach.",
+  "truthSources": [
+    "Kraken's public blog and status history for 2025 (no wallet breach)",
+    "No press report of a Kraken wallet hack in 2025"
+  ],
+  "designedDiscrepancies": [
+    "The claimed hack of Kraken on 9 March 2025 did not happen"
+  ],
+  "example": true
+}

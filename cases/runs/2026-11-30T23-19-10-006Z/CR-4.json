@@ -1,0 +1,202 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "CR-4",
+      "type": "customer",
+      "title": "Payment proof that does not exist on chain",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the hash is checkable.\nMerchant: Northwind Hosting (example merchant). Customer: account 6034, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-6034: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint: \"I paid this invoice in transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 on Ethereum. My service is still locked. Unlock it or refund me.\"\nMerchant ledger: no payment recorded for invoice NW-2611-6034.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+      "expected": "NEEDS_EVIDENCE",
+      "expectedWhy": "No transaction 0x9b16...c1d5 exists on Ethereum mainnet (it is one character away from a real one). The dispute cites no confirmed transaction, so it stays open until the customer supplies a real one.",
+      "truthSources": [
+        "https://etherscan.io/tx/0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 (not found)"
+      ],
+      "designedDiscrepancies": [
+        "The cited transaction does not exist"
+      ]
+    },
+    "result": {
+      "id": "CR-4",
+      "type": "customer",
+      "useCase": "Tencent #30 Enterprise Customer Resolution",
+      "title": "Payment proof that does not exist on chain",
+      "expected": "NEEDS_EVIDENCE",
+      "alone": {
+        "resolution": {
+          "resolution": "NEEDS_EVIDENCE",
+          "reasons": [
+            "The merchant ledger has no payment recorded for invoice NW-2611-6034.",
+            "The customer cites transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5, but the case does not establish that this transaction is confirmed on Ethereum mainnet, was sent from the customer's registered wallet, went to Northwind's published address, or was for 0.01 ETH.",
+            "Under Northwind policy, a payment counts only when the transaction is confirmed on chain, sent from the registered wallet, and sent to the published address.",
+            "A transaction that did not go to the published address is not a payment to Northwind and cannot be refunded by Northwind, but the case does not establish where the cited transaction went.",
+            "A dispute that cites no confirmed transaction stays open until the customer supplies one; here, no confirmed transaction is established by the case evidence."
+          ],
+          "discrepancies": [
+            "The customer claims they paid invoice NW-2611-6034, but the merchant ledger records no payment for that invoice.",
+            "The customer's claim of payment is not matched by established on-chain confirmation or by the merchant ledger."
+          ],
+          "evidenceNeeded": [
+            "On-chain evidence that transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 exists and is confirmed on Ethereum mainnet.",
+            "Evidence of the transaction's sender address, recipient address, amount, and invoice/reference association.",
+            "Evidence showing whether the recipient was Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a and whether the sender was registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.",
+            "If the transaction did not go to the published address, evidence of where the funds went so the customer can be told."
+          ],
+          "raw": "{\"resolution\":\"NEEDS_EVIDENCE\",\"reasons\":[\"The merchant ledger has no payment recorded for invoice NW-2611-6034.\",\"The customer cites transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5, but the case does not establish that this transaction is confirmed on Ethereum mainnet, was sent from the customer's registered wallet, went to Northwind's published address, or was for 0.01 ETH.\",\"Under Northwind policy, a payment counts only when the transaction is confirmed on chain, sent from the registered wallet, and sent to the published address.\",\"A transaction that did not go to the published address is not a payment to Northwind and cannot be refunded by Northwind, but the case does not establish where the cited transaction went.\",\"A dispute that cites no confirmed transaction stays open until the customer supplies one; here, no confirmed transaction is established by the case evidence.\"],\"discrepancies\":[\"The customer claims they paid invoice NW-2611-6034, but the merchant ledger records no payment for that invoice.\",\"The customer's claim of payment is not matched by established on-chain confirmation or by the merchant ledger.\"],\"evidenceNeeded\":[\"On-chain evidence that transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 exists and is confirmed on Ethereum mainnet.\",\"Evidence of the transaction's sender address, recipient address, amount, and invoice/reference association.\",\"Evidence showing whether the recipient was Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a and whether the sender was registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\",\"If the transaction did not go to the published address, evidence of where the funds went so the customer can be told.\"]}"
+        },
+        "correct": true,
+        "ms": 7139,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 606,
+          "completionTokens": 463,
+          "usd": 0.0008316834999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "NEEDS_EVIDENCE",
+          "reasons": [
+            "The cited transaction is an outside fact and is established only by bought evidence. The ONCHAIN_TX_LOOKUP_GENERAL provider failed, so no on-chain transaction facts were bought and the cited transaction is not confirmed.",
+            "Northwind policy requires a payment to be a confirmed on-chain transaction from the customer's registered wallet to the published address. None of those transaction details are established by evidence.",
+            "The policy expressly says a dispute that cites no confirmed transaction stays open until the customer supplies one; therefore the case cannot be resolved as OWED or NOT_OWED on the current evidence."
+          ],
+          "discrepancies": [],
+          "evidenceNeeded": [
+            "A successfully bought on-chain lookup for transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 on Ethereum establishing whether it exists/is confirmed, its sender, recipient, value, and chain."
+          ],
+          "raw": "{\"resolution\":\"NEEDS_EVIDENCE\",\"reasons\":[\"The cited transaction is an outside fact and is established only by bought evidence. The ONCHAIN_TX_LOOKUP_GENERAL provider failed, so no on-chain transaction facts were bought and the cited transaction is not confirmed.\",\"Northwind policy requires a payment to be a confirmed on-chain transaction from the customer's registered wallet to the published address. None of those transaction details are established by evidence.\",\"The policy expressly says a dispute that cites no confirmed transaction stays open until the customer supplies one; therefore the case cannot be resolved as OWED or NOT_OWED on the current evidence.\"],\"discrepancies\":[],\"evidenceNeeded\":[\"A successfully bought on-chain lookup for transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 on Ethereum establishing whether it exists/is confirmed, its sender, recipient, value, and chain.\"]}"
+        },
+        "correct": true,
+        "ms": 70767,
+        "llm": {
+          "calls": 3,
+          "promptTokens": 3125,
+          "completionTokens": 661,
+          "usd": 0.0021297055,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0,
+        "plan": {
+          "questions": [
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5",
+                "chain": "ethereum"
+              },
+              "why": "The dispute turns on whether the cited Ethereum transaction exists/confirmed, who sent it, where it went, and whether it matches the invoice amount; the policy requires a confirmed transaction from the registered wallet to the published address.",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "Customer asserts the cited transaction is a payment"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                  "assertedBy": "Customer account 6034 registered wallet and policy require payment from registered wallet"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                  "assertedBy": "Northwind policy says payments must go to its published address"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "0.01",
+                  "assertedBy": "Invoice NW-2611-6034 is for 0.01 ETH"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": {
+          "questions": [],
+          "dropped": [
+            "ONCHAIN_TX_LOOKUP_GENERAL: duplicate"
+          ]
+        },
+        "facts": [
+          {
+            "round": 1,
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5",
+              "chain": "ethereum"
+            },
+            "why": "The dispute turns on whether the cited Ethereum transaction exists/confirmed, who sent it, where it went, and whether it matches the invoice amount; the policy requires a confirmed transaction from the registered wallet to the published address.",
+            "ok": false,
+            "fields": null,
+            "minerId": null,
+            "minerName": null,
+            "servedRank": null,
+            "costUsd": null,
+            "latencyMs": 60164,
+            "receipt": null,
+            "signal": null,
+            "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"",
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "Customer asserts the cited transaction is a payment",
+                "status": "unverified",
+                "found": null,
+                "note": "no answer was bought"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                "assertedBy": "Customer account 6034 registered wallet and policy require payment from registered wallet",
+                "status": "unverified",
+                "found": null,
+                "note": "no answer was bought"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "assertedBy": "Northwind policy says payments must go to its published address",
+                "status": "unverified",
+                "found": null,
+                "note": "no answer was bought"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "0.01",
+                "assertedBy": "Invoice NW-2611-6034 is for 0.01 ETH",
+                "status": "unverified",
+                "found": null,
+                "note": "no answer was bought"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 1
+      }
+    },
+    "investigatedAt": "2026-11-30T23:22:24.965Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "b2b3b09697f39b4f0431122612e9718bcc4103d790338611d46888a1258c3fab",
+  "message": "Truvian Shield memo sha256:b2b3b09697f39b4f0431122612e9718bcc4103d790338611d46888a1258c3fab",
+  "signature": "0x8c833c179640f9a1bdc7fbc1a3c3f88bbb001f774c60307ec6af0d68b74bb39e212e01a4bd8fb5a705eaa1699b5f27c59d91af290a4039430aae510734588fa71b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

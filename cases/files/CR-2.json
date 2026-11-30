@@ -1,0 +1,15 @@
+{
+  "id": "CR-2",
+  "type": "customer",
+  "title": "Account suspended for an underpayment the chain does not show",
+  "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Ardent Data (example merchant). Ardent accepts ETH on Ethereum mainnet at its published address 0x1753bbd218673a8e1c1b4566371a1c351047d17e.\nCustomer: account 2209, registered wallet 0x66bad0ad648315c6cf08d0637292e39f5515229c.\nInvoice AD-0930-2209: 1.2 ETH, annual plan, issued 30 Nov 2026.\nMerchant ledger: transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited 0.121313774 ETH. Status: UNDERPAID by 1.078686226 ETH. Account suspended 30 Nov 2026 22:05 UTC.\nCustomer complaint: \"I paid 1.21313774 ETH in that transaction, more than the invoice. Reinstate my account and credit the difference.\"\nArdent billing policy (example): an invoice is paid when a confirmed transaction from the customer's registered wallet to the published address carries at least the invoice amount. A paid account must be reinstated, and any amount above the invoice is credited to the customer. An invoice with no such transaction remains unpaid.",
+  "expected": "OWED",
+  "expectedWhy": "Transaction 0xac4ad325... is confirmed on Ethereum mainnet (block 26530897) and carries 1.21313774 ETH from the registered wallet to Ardent's published address: the invoice is paid, the suspension is wrong, and 0.01313774 ETH is owed as credit. The ledger misread the amount by a factor of ten.",
+  "truthSources": [
+    "https://etherscan.io/tx/0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7"
+  ],
+  "designedDiscrepancies": [
+    "The ledger credited 0.121313774 ETH; the chain shows 1.21313774 ETH"
+  ],
+  "example": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "CR-4",
+  "type": "customer",
+  "title": "Payment proof that does not exist on chain",
+  "document": "EXAMPLE CASE written by Truvian; the hash is checkable.\nMerchant: Northwind Hosting (example merchant). Customer: account 6034, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-6034: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint: \"I paid this invoice in transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 on Ethereum. My service is still locked. Unlock it or refund me.\"\nMerchant ledger: no payment recorded for invoice NW-2611-6034.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+  "expected": "NEEDS_EVIDENCE",
+  "expectedWhy": "No transaction 0x9b16...c1d5 exists on Ethereum mainnet (it is one character away from a real one). The dispute cites no confirmed transaction, so it stays open until the customer supplies a real one.",
+  "truthSources": [
+    "https://etherscan.io/tx/0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 (not found)"
+  ],
+  "designedDiscrepancies": [
+    "The cited transaction does not exist"
+  ],
+  "example": true
+}

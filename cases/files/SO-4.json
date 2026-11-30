@@ -1,0 +1,13 @@
+{
+  "id": "SO-4",
+  "type": "security",
+  "title": "SBOM finding with no package version",
+  "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Finding SEC-88260 (SBOM scanner, 30 Nov 2026 22:12 UTC): \"CVE-2024-3094 (xz backdoor) on build-runner-07. Package: xz-utils. Version: unknown (the scanner could not read the package database).\"\nAsset: build-runner-07, internal CI runner, SSH reachable from the corporate network.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+  "expected": "INCOMPLETE",
+  "expectedWhy": "CVE-2024-3094 is real and scored 10.0 CRITICAL by NVD, but only xz-utils 5.6.0 and 5.6.1 are affected and the finding has no version. The affected-version condition is not established, so the finding is incomplete: get the installed xz-utils version.",
+  "truthSources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+  ],
+  "designedDiscrepancies": [],
+  "example": true
+}

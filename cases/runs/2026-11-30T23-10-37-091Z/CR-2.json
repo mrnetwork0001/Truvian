@@ -1,0 +1,235 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "CR-2",
+      "type": "customer",
+      "title": "Account suspended for an underpayment the chain does not show",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Ardent Data (example merchant). Ardent accepts ETH on Ethereum mainnet at its published address 0x1753bbd218673a8e1c1b4566371a1c351047d17e.\nCustomer: account 2209, registered wallet 0x66bad0ad648315c6cf08d0637292e39f5515229c.\nInvoice AD-0930-2209: 1.2 ETH, annual plan, issued 30 Nov 2026.\nMerchant ledger: transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited 0.121313774 ETH. Status: UNDERPAID by 1.078686226 ETH. Account suspended 30 Nov 2026 22:05 UTC.\nCustomer complaint: \"I paid 1.21313774 ETH in that transaction, more than the invoice. Reinstate my account and credit the difference.\"\nArdent billing policy (example): an invoice is paid when a confirmed transaction from the customer's registered wallet to the published address carries at least the invoice amount. A paid account must be reinstated, and any amount above the invoice is credited to the customer. An invoice with no such transaction remains unpaid.",
+      "expected": "OWED",
+      "expectedWhy": "Transaction 0xac4ad325... is confirmed on Ethereum mainnet (block 26530897) and carries 1.21313774 ETH from the registered wallet to Ardent's published address: the invoice is paid, the suspension is wrong, and 0.01313774 ETH is owed as credit. The ledger misread the amount by a factor of ten.",
+      "truthSources": [
+        "https://etherscan.io/tx/0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7"
+      ],
+      "designedDiscrepancies": [
+        "The ledger credited 0.121313774 ETH; the chain shows 1.21313774 ETH"
+      ]
+    },
+    "result": {
+      "id": "CR-2",
+      "type": "customer",
+      "useCase": "Tencent #30 Enterprise Customer Resolution",
+      "title": "Account suspended for an underpayment the chain does not show",
+      "expected": "OWED",
+      "alone": {
+        "resolution": {
+          "resolution": "NEEDS_EVIDENCE",
+          "reasons": [
+            "The policy requires a confirmed transaction from the customer's registered wallet to the merchant's published address carrying at least the invoice amount.",
+            "The merchant ledger states transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited only 0.121313774 ETH, leaving the invoice underpaid by 1.078686226 ETH.",
+            "The customer claims the same transaction paid 1.21313774 ETH, which conflicts with the ledger amount.",
+            "Because the case text does not establish the actual on-chain transaction value, sender wallet, recipient address, or confirmation status, it cannot be determined whether the invoice was paid, whether reinstatement is owed, or whether any overpayment credit is owed."
+          ],
+          "discrepancies": [
+            "Customer claims payment of 1.21313774 ETH, while the merchant ledger credits 0.121313774 ETH for the same transaction hash.",
+            "The claimed amount is ten times the ledger-credited amount and exceeds the 1.2 ETH invoice; the ledger amount is below the invoice.",
+            "The case does not provide chain facts confirming either amount, nor confirmation that the transaction was from the registered wallet to the published address."
+          ],
+          "evidenceNeeded": [
+            "Verified on-chain transaction details for 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7, including the exact ETH value transferred.",
+            "Confirmation that the transaction was confirmed on Ethereum mainnet.",
+            "Evidence that the sender was the customer's registered wallet 0x66bad0ad648315c6cf08d0637292e39f5515229c.",
+            "Evidence that the recipient was Ardent's published address 0x1753bbd218673a8e1c1b4566371a1c351047d17e.",
+            "If the transaction value was 1.21313774 ETH, evidence supporting the customer's claimed amount and any resulting overpayment credit of 0.01313774 ETH."
+          ],
+          "raw": "{\"resolution\":\"NEEDS_EVIDENCE\",\"reasons\":[\"The policy requires a confirmed transaction from the customer's registered wallet to the merchant's published address carrying at least the invoice amount.\",\"The merchant ledger states transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited only 0.121313774 ETH, leaving the invoice underpaid by 1.078686226 ETH.\",\"The customer claims the same transaction paid 1.21313774 ETH, which conflicts with the ledger amount.\",\"Because the case text does not establish the actual on-chain transaction value, sender wallet, recipient address, or confirmation status, it cannot be determined whether the invoice was paid, whether reinstatement is owed, or whether any overpayment credit is owed.\"],\"discrepancies\":[\"Customer claims payment of 1.21313774 ETH, while the merchant ledger credits 0.121313774 ETH for the same transaction hash.\",\"The claimed amount is ten times the ledger-credited amount and exceeds the 1.2 ETH invoice; the ledger amount is below the invoice.\",\"The case does not provide chain facts confirming either amount, nor confirmation that the transaction was from the registered wallet to the published address.\"],\"evidenceNeeded\":[\"Verified on-chain transaction details for 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7, including the exact ETH value transferred.\",\"Confirmation that the transaction was confirmed on Ethereum mainnet.\",\"Evidence that the sender was the customer's registered wallet 0x66bad0ad648315c6cf08d0637292e39f5515229c.\",\"Evidence that the recipient was Ardent's published address 0x1753bbd218673a8e1c1b4566371a1c351047d17e.\",\"If the transaction value was 1.21313774 ETH, evidence supporting the customer's claimed amount and any resulting overpayment credit of 0.01313774 ETH.\"]}"
+        },
+        "correct": false,
+        "ms": 5897,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 508,
+          "completionTokens": 474,
+          "usd": 0.0008045729999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "OWED",
+          "reasons": [
+            "The bought on-chain fact establishes a confirmed transaction from the customer's registered wallet to Ardent's published address carrying 1.21313774 ETH.",
+            "Under Ardent billing policy, the 1.2 ETH invoice is paid because the confirmed transaction carries at least the invoice amount.",
+            "A paid account must be reinstated, and the amount above the invoice, 0.01313774 ETH, must be credited to the customer.",
+            "The merchant ledger's credited amount of 0.121313774 ETH is contradicted by the established on-chain transaction value."
+          ],
+          "discrepancies": [
+            "Merchant ledger asserts transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited 0.121313774 ETH, but the established on-chain value is 1.21313774 ETH.",
+            "Merchant ledger status UNDERPAID by 1.078686226 ETH and account suspension are inconsistent with the established payment of 1.21313774 ETH against a 1.2 ETH invoice."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"OWED\",\"reasons\":[\"The bought on-chain fact establishes a confirmed transaction from the customer's registered wallet to Ardent's published address carrying 1.21313774 ETH.\",\"Under Ardent billing policy, the 1.2 ETH invoice is paid because the confirmed transaction carries at least the invoice amount.\",\"A paid account must be reinstated, and the amount above the invoice, 0.01313774 ETH, must be credited to the customer.\",\"The merchant ledger's credited amount of 0.121313774 ETH is contradicted by the established on-chain transaction value.\"],\"discrepancies\":[\"Merchant ledger asserts transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited 0.121313774 ETH, but the established on-chain value is 1.21313774 ETH.\",\"Merchant ledger status UNDERPAID by 1.078686226 ETH and account suspension are inconsistent with the established payment of 1.21313774 ETH against a 1.2 ETH invoice.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 28989,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 2140,
+          "completionTokens": 661,
+          "usd": 0.0017189605,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7",
+                "chain": "ethereum"
+              },
+              "why": "The dispute turns on whether the disputed transaction was confirmed, sent by the registered wallet, sent to the published merchant address, and carried at least the invoice amount. The merchant ledger and customer complaint disagree on the value, and policy requires a confirmed qualifying transactio",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "Ardent billing policy requires a confirmed transaction; merchant ledger treats the transaction as credited"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x66bad0ad648315c6cf08d0637292e39f5515229c",
+                  "assertedBy": "Customer account 2209 registered wallet and Ardent billing policy require payment from the registered wallet"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+                  "assertedBy": "Ardent published Ethereum mainnet address and Ardent billing policy require payment to the published address"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "gte",
+                  "value": "1.2",
+                  "assertedBy": "Customer complaint asserts payment of 1.21313774 ETH, more than the 1.2 ETH invoice"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "0.121313774",
+                  "assertedBy": "Merchant ledger asserts the transaction credited 0.121313774 ETH"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "1.21313774",
+                  "assertedBy": "Customer complaint asserts the transaction carried 1.21313774 ETH"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7",
+              "chain": "ethereum"
+            },
+            "why": "The dispute turns on whether the disputed transaction was confirmed, sent by the registered wallet, sent to the published merchant address, and carried at least the invoice amount. The merchant ledger and customer complaint disagree on the value, and policy requires a confirmed qualifying transactio",
+            "ok": true,
+            "fields": {
+              "tx_hash": "0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7",
+              "status": "confirmed",
+              "from": "0x66bad0ad648315c6cf08d0637292e39f5515229c",
+              "to": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+              "block_number": 26530897,
+              "value_eth": 1.21313774
+            },
+            "minerId": "7377307",
+            "minerName": "ChainWire Context-Preserving Transaction Lookup",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 20490,
+            "receipt": "0x515034e57ba58977aebe92a6e9902aea095c1b71d7dfe0c12c1f9bd6cadcadd8",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x81f4e4b6eaebb6baec3dddc0d7699e99435f7f64ac255854bc3bf3aac7cd176a",
+            "error": null,
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "Ardent billing policy requires a confirmed transaction; merchant ledger treats the transaction as credited",
+                "status": "holds",
+                "found": "confirmed",
+                "note": "status is \"confirmed\"; the case says \"confirmed\" (Ardent billing policy requires a confirmed transaction; merchant ledger treats the transaction as credited)"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x66bad0ad648315c6cf08d0637292e39f5515229c",
+                "assertedBy": "Customer account 2209 registered wallet and Ardent billing policy require payment from the registered wallet",
+                "status": "holds",
+                "found": "0x66bad0ad648315c6cf08d0637292e39f5515229c",
+                "note": "from is \"0x66bad0ad648315c6cf08d0637292e39f5515229c\"; the case says \"0x66bad0ad648315c6cf08d0637292e39f5515229c\" (Customer account 2209 registered wallet and Ardent billing policy require payment from the registered wallet)"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+                "assertedBy": "Ardent published Ethereum mainnet address and Ardent billing policy require payment to the published address",
+                "status": "holds",
+                "found": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+                "note": "to is \"0x1753bbd218673a8e1c1b4566371a1c351047d17e\"; the case says \"0x1753bbd218673a8e1c1b4566371a1c351047d17e\" (Ardent published Ethereum mainnet address and Ardent billing policy require payment to the published address)"
+              },
+              {
+                "field": "value_eth",
+                "op": "gte",
+                "value": "1.2",
+                "assertedBy": "Customer complaint asserts payment of 1.21313774 ETH, more than the 1.2 ETH invoice",
+                "status": "holds",
+                "found": 1.21313774,
+                "note": "value_eth is 1.21313774; the case says at least 1.2 (Customer complaint asserts payment of 1.21313774 ETH, more than the 1.2 ETH invoice)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "0.121313774",
+                "assertedBy": "Merchant ledger asserts the transaction credited 0.121313774 ETH",
+                "status": "contradicted",
+                "found": 1.21313774,
+                "note": "value_eth is 1.21313774; the case says \"0.121313774\" (Merchant ledger asserts the transaction credited 0.121313774 ETH)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "1.21313774",
+                "assertedBy": "Customer complaint asserts the transaction carried 1.21313774 ETH",
+                "status": "holds",
+                "found": 1.21313774,
+                "note": "value_eth is 1.21313774; the case says \"1.21313774\" (Customer complaint asserts the transaction carried 1.21313774 ETH)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 1,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:11:48.658Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "2039254a1cc14ba86a4ac3842d0dcc34c23103431f4ac6082b722ce6d90c64be",
+  "message": "Truvian Shield memo sha256:2039254a1cc14ba86a4ac3842d0dcc34c23103431f4ac6082b722ce6d90c64be",
+  "signature": "0x780c752959fa348c35bcf9c1dff1ece4ef69a21008a7d5a3839d28cc8641766f48945d9321ad7401c474434deab557e444e80ca60e82529765677c3a84ad002f1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

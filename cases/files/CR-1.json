@@ -1,0 +1,16 @@
+{
+  "id": "CR-1",
+  "type": "customer",
+  "title": "Paid an invoice twice; first-line support refused the refund",
+  "document": "EXAMPLE CASE written by Truvian; the transactions are real.\nMerchant: Northwind Hosting (example merchant). Customer: account 4471, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-4471: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint (30 Nov 2026, 22:10 UTC): \"My wallet sent the 0.01 ETH payment twice by mistake, a few minutes apart. Transactions 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4 and 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64, both on Ethereum. Please refund the second one.\"\nMerchant ledger: invoice NW-2611-4471 marked paid by 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4. No other payment recorded for account 4471.\nFirst-line agent note: \"Ledger shows a single payment. Refund refused.\"\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+  "expected": "OWED",
+  "expectedWhy": "Both transactions are confirmed on Ethereum mainnet (blocks 26530839 and 26530853), each 0.01 ETH from the customer's registered wallet to Northwind's published address. The second is a duplicate payment: the customer is owed a 0.01 ETH refund that the ledger-only first-line review denied.",
+  "truthSources": [
+    "https://etherscan.io/tx/0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4",
+    "https://etherscan.io/tx/0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64"
+  ],
+  "designedDiscrepancies": [
+    "The merchant ledger records one payment; the chain has two confirmed payments from the same wallet"
+  ],
+  "example": true
+}

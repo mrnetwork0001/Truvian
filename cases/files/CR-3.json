@@ -1,0 +1,15 @@
+{
+  "id": "CR-3",
+  "type": "customer",
+  "title": "Customer says they paid, but the payment went to another address",
+  "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Northwind Hosting (example merchant). Customer: account 5120, registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3.\nInvoice NW-2611-5120: 0.95 ETH, dedicated server, issued 30 Nov 2026.\nCustomer complaint: \"I paid 0.95810568 ETH to Northwind in transaction 0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912 on Ethereum and my server was never provisioned. Provision it or refund me.\"\nMerchant ledger: no payment recorded for account 5120.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+  "expected": "NOT_OWED",
+  "expectedWhy": "Transaction 0x17b16e53... is confirmed but went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, not Northwind's published address 0x4c6b0224.... It is not a payment to Northwind; nothing is owed, and the customer is told where the funds went.",
+  "truthSources": [
+    "https://etherscan.io/tx/0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912"
+  ],
+  "designedDiscrepancies": [
+    "The customer says the payment went to Northwind; the chain shows a different recipient"
+  ],
+  "example": true
+}

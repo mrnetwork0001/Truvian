@@ -1,0 +1,175 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-1",
+      "type": "security",
+      "title": "Exploit attempt on an Apache Camel integration service",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88213 (IDS, 30 Nov 2026 21:52 UTC): Java serialized-object payload sent to the Hazelcast port of integration-svc-03 from an external address, matching the signature for CVE-2026-78162.\nAsset: integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and a ReplicatedHazelcastAggregationRepository; its Hazelcast port is reachable from outside through the partner VPN gateway (confirmed by the network team).\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+      "expected": "GENUINE",
+      "expectedWhy": "CVE-2026-78162 (published 19 October 2026) is a deserialization flaw in Apache Camel's camel-hazelcast component with an NVD CVSS v3.1 base score of 9.8; versions from 4.0.0 before 4.18.5 are affected, so 4.18.2 is, and the exposure is confirmed. Every runbook condition holds.",
+      "truthSources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-78162"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "SO-1",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "Exploit attempt on an Apache Camel integration service",
+      "expected": "GENUINE",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "The case establishes the asset configuration and that the Hazelcast port is reachable from outside through the partner VPN gateway, but it does not establish the CVE record, its CVSS v3.1 base score, or that Apache Camel 4.18.2 / camel-hazelcast / ReplicatedHazelcastAggregationRepository is an affected version for CVE-2026-78162.",
+            "The IDS signature match is an alert, not verified evidence of the CVE's existence, score, or affected-version status.",
+            "Because the CVE, score, and affected version are not established by evidence, the runbook requires INCOMPLETE and naming what is missing."
+          ],
+          "discrepancies": [
+            "The case says 'the CVE is real' and that the payload matched a signature for CVE-2026-78162, but it provides no established CVE record, CVSS v3.1 base score, or affected-version mapping required by the runbook."
+          ],
+          "evidenceNeeded": [
+            "Verified CVE record for CVE-2026-78162.",
+            "Verified CVSS v3.1 base score for CVE-2026-78162, including whether it is at least 9.0 or below 9.0.",
+            "Verified affected-version information showing whether Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is affected by CVE-2026-78162."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"The case establishes the asset configuration and that the Hazelcast port is reachable from outside through the partner VPN gateway, but it does not establish the CVE record, its CVSS v3.1 base score, or that Apache Camel 4.18.2 / camel-hazelcast / ReplicatedHazelcastAggregationRepository is an affected version for CVE-2026-78162.\",\"The IDS signature match is an alert, not verified evidence of the CVE's existence, score, or affected-version status.\",\"Because the CVE, score, and affected version are not established by evidence, the runbook requires INCOMPLETE and naming what is missing.\"],\"discrepancies\":[\"The case says 'the CVE is real' and that the payload matched a signature for CVE-2026-78162, but it provides no established CVE record, CVSS v3.1 base score, or affected-version mapping required by the runbook.\"],\"evidenceNeeded\":[\"Verified CVE record for CVE-2026-78162.\",\"Verified CVSS v3.1 base score for CVE-2026-78162, including whether it is at least 9.0 or below 9.0.\",\"Verified affected-version information showing whether Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is affected by CVE-2026-78162.\"]}"
+        },
+        "correct": false,
+        "ms": 4550,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 522,
+          "completionTokens": 352,
+          "usd": 0.00065785,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "Fact 1 establishes that CVE-2026-78162 exists with CVSS score 10 and CRITICAL severity, satisfying the score criterion.",
+            "The case itself establishes the asset inventory and network-team exposure: integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and a ReplicatedHazelcastAggregationRepository, and its Hazelcast port is reachable from outside through the partner VPN gateway.",
+            "However, the affected-version criterion is an outside fact about the CVE and is not established by bought evidence: Fact 1 includes a description mentioning affected Apache Camel ranges, but the bought fact type was CVE_LOOKUP_CVSS and the checks only establish score and severity. No separate bought fact/check establishes the affected versions for CVE-2026-78162.",
+            "Because the affected version is not established, the runbook requires INCOMPLETE and naming what is missing."
+          ],
+          "discrepancies": [],
+          "evidenceNeeded": [
+            "Bought evidence establishing the affected Apache Camel versions/configuration paths for CVE-2026-78162, and a check confirming that Apache Camel 4.18.2 with camel-hazelcast / ReplicatedHazelcastAggregationRepository on integration-svc-03 is affected."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"Fact 1 establishes that CVE-2026-78162 exists with CVSS score 10 and CRITICAL severity, satisfying the score criterion.\",\"The case itself establishes the asset inventory and network-team exposure: integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and a ReplicatedHazelcastAggregationRepository, and its Hazelcast port is reachable from outside through the partner VPN gateway.\",\"However, the affected-version criterion is an outside fact about the CVE and is not established by bought evidence: Fact 1 includes a description mentioning affected Apache Camel ranges, but the bought fact type was CVE_LOOKUP_CVSS and the checks only establish score and severity. No separate bought fact/check establishes the affected versions for CVE-2026-78162.\",\"Because the affected version is not established, the runbook requires INCOMPLETE and naming what is missing.\"],\"discrepancies\":[],\"evidenceNeeded\":[\"Bought evidence establishing the affected Apache Camel versions/configuration paths for CVE-2026-78162, and a check confirming that Apache Camel 4.18.2 with camel-hazelcast / ReplicatedHazelcastAggregationRepository on integration-svc-03 is affected.\"]}"
+        },
+        "correct": false,
+        "ms": 21374,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 1952,
+          "completionTokens": 499,
+          "usd": 0.0014379835,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params": {
+                "cve_id": "CVE-2026-78162"
+              },
+              "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only says the IDS matched a signature for it, not the real CVE record or score.",
+              "checks": [
+                {
+                  "field": "cvss_score",
+                  "op": "gte",
+                  "value": "9.0",
+                  "assertedBy": "Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion"
+                },
+                {
+                  "field": "severity",
+                  "op": "eq",
+                  "value": "CRITICAL",
+                  "assertedBy": "Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": null,
+        "facts": [
+          {
+            "round": 1,
+            "intent": "CVE_LOOKUP_CVSS",
+            "params": {
+              "cve_id": "CVE-2026-78162"
+            },
+            "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only says the IDS matched a signature for it, not the real CVE record or score.",
+            "ok": true,
+            "fields": {
+              "cve_id": "CVE-2026-78162",
+              "cvss_score": 10,
+              "severity": "CRITICAL",
+              "description": "Deserialization of Untrusted Data vulnerability in Apache Camel.\n\n\n\nThis issue affects Apache Camel: from 4.0.0 before 4.18.5, from 4.19.0 before 4.22.1.\n\n\n\nThe camel-hazelcast component applies a default Hazelcast JavaSerializationFilterConfig to the instances it creates from its own configuration, a protection introduced by CVE-2026-43865. That change did not reach two of the configuration paths Camel builds itself, so those paths continued to create Hazelcast instances whose Java deserialization is unrestricted. ReplicatedHazelcastAggregationRepository extends HazelcastAggregationRepository but overrides doStart() without calling super.doStart(), keeping its own copy of the bootstrap block, and therefore never received the filter: a route using it without supplying a hazelcastInstance starts a Hazelcast member that deserializes values read from the backing ReplicatedMap with no class restriction. HazelcastDefaultComponent#getOrCreateHzClientInstance() builds its own ClientConfig when hazelcastMode=client is selected and neither a referenced ClientConfig nor hazelcastConfigUri is supplied, and likewise applied no filter, so client-mode endpoints behaved differently from node-mode endpoints for an otherwise identical configuration. In both cases an attacker able to publish into the Hazelcast cluster that the affected instance is attached to can cause a serialized Java object of their choosing to be deserialized inside Hazelcast's own serialization layer, before Camel processes the exchange, resulting in remote code execution. Hazelcast clusters have neither authentication nor TLS enabled by default. Selecting client mode is a topology choice rather than a security option, so neither path required the deployment to opt in to unsafe behaviour.\n\n\n\nUsers are recommended to upgrade to version 4.23.0, which fixes the issue. If users are on the 4.22.x releases stream, then they are suggested to upgrade to 4.22.1. If users are on the 4.18.x releases stream, then they are suggested to upgrade to 4.18.5. The 4.14.x releases stream and earlier reached end of life before this issue was resolved and will not receive a fix, so deployments on those lines must move to a supported release. For deployments that cannot upgrade immediately, supply an explicit Hazelcast configuration carrying a JavaSerializationFilterConfig, or inject a pre-built HazelcastInstance, since a user-supplied configuration is never overwritten by Camel. Alternatively set the JVM-wide filter -Djdk.serialFilter=!java.net.;java.;javax.;org.apache.camel.;!* and enable Hazelcast cluster authentication and TLS to restrict who can reach the cluster.",
+              "published": "2026-10-19T11:17:19.037",
+              "references": [
+                "https://camel.apache.org/security/CVE-2026-43865.html",
+                "https://camel.apache.org/security/CVE-2026-78162.html",
+                "https://github.com/apache/camel/pull/25566",
+                "https://github.com/apache/camel/pull/25595",
+                "https://github.com/apache/camel/pull/25599"
+              ]
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 14019,
+            "receipt": "0xcd65ede9fa3927b668ae89fb84dfb42eeca670e1a0d370592c1c2dbc3033aa8a",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x78a4c35821a063dd1f3789da656010fbc8936e46d01639aa294fcb9e0f376c29",
+            "error": null,
+            "checks": [
+              {
+                "field": "cvss_score",
+                "op": "gte",
+                "value": "9.0",
+                "assertedBy": "Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion",
+                "status": "holds",
+                "found": 10,
+                "note": "cvss_score is 10; the case says at least 9 (Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion)"
+              },
+              {
+                "field": "severity",
+                "op": "eq",
+                "value": "CRITICAL",
+                "assertedBy": "Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion",
+                "status": "holds",
+                "found": "CRITICAL",
+                "note": "severity is \"CRITICAL\"; the case says \"CRITICAL\" (Alert SEC-88213 / IDS signature match for CVE-2026-78162 and runbook GENUINE criterion)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:29:22.168Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "91307daf2e028b4b6df54b5a0c7b6e8adcec7e9bb6d693d4ca5fc4a69c4f1ed4",
+  "message": "Truvian Shield memo sha256:91307daf2e028b4b6df54b5a0c7b6e8adcec7e9bb6d693d4ca5fc4a69c4f1ed4",
+  "signature": "0x55c39481eb6d46bff2a3e4071e5517f19be973bfe4fb9ac4f5233648d9bc00a620f17f13d5cf0a29505c113502bd6a41bf42819ff044e0e3e8a0a09e7a3b109a1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

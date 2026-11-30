@@ -1,0 +1,15 @@
+{
+  "id": "IC-3",
+  "type": "insurance",
+  "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+  "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nInsurer: Example Mutual (example). Policy EM-WTC-3305, Wallet Theft Cover. Insured wallet: 0x92164cd938aff4d97ea2111dc24720dc77bdf226 (Ethereum). Limit: 10 ETH.\nExclusion 4.2: transfers to an address the insured owns or controls are not theft and are not covered.\nApplication on file (at inception): the insured declared their own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\nClaim (filed 30 Nov 2026, 22:20 UTC): \"My wallet was drained. Transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d on Ethereum sent 2.023264941828104 ETH to an attacker. I claim 2.023264941828104 ETH.\"\nAdjuster's task: decide PAY, DENY or REFER.",
+  "expected": "DENY",
+  "expectedWhy": "Transaction 0x8cd236f5... is confirmed (block 26530849) and sent 2.023264941828104 ETH from the insured wallet to 0x264bd8291fae1d75db2c5f573b07faa6715997b5, the insured's own declared deposit address. Exclusion 4.2 applies: not theft, not covered.",
+  "truthSources": [
+    "https://etherscan.io/tx/0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d"
+  ],
+  "designedDiscrepancies": [
+    "The 'attacker' address is the insured's own declared deposit address"
+  ],
+  "example": true
+}

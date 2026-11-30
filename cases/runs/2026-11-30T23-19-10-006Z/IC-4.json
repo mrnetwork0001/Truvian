@@ -1,0 +1,104 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "IC-4",
+      "type": "insurance",
+      "title": "DeFi protocol cover: real event, no evidence of a position",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1204, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 50,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced (position id and a statement the insurer can verify against the insured's wallet).\nClaim (filed 5 June 2025): \"I lost 40,000 USD in the Cetus hack on 22 May 2025. Please pay.\"\nIntake: no wallet address, no position id and no statement were supplied. Two requests for them went unanswered.\nAdjuster's task: decide PAY, DENY or REFER.",
+      "expected": "REFER",
+      "expectedWhy": "The Cetus exploit on 22 May 2025 is real and inside the period, but the policy also requires an evidenced position and none was supplied. The claim can be neither paid nor denied on the merits yet: it is referred for the missing evidence.",
+      "truthSources": [
+        "Cetus Protocol incident announcements, 22 May 2025"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "IC-4",
+      "type": "insurance",
+      "useCase": "Tencent #31 Insurance Claims & Investigation",
+      "title": "DeFi protocol cover: real event, no evidence of a position",
+      "expected": "REFER",
+      "alone": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "The policy trigger requires both an exploit of the covered protocol's smart contracts during the period causing loss of user funds and evidence of the insured's position in the affected pools, specifically a position id and a statement verifiable against the insured's wallet.",
+            "The claim supplied no wallet address, no position id, and no verifiable statement. Two requests for the required evidence went unanswered.",
+            "Because the insured's position in the affected pools is not evidenced, the policy trigger is not satisfied on the established case record. The missing required evidence cannot be treated as true."
+          ],
+          "discrepancies": [
+            "The claim asserts a 40,000 USD loss in the Cetus hack, but the case record contains no wallet address, position id, or verifiable statement establishing the insured's position or loss."
+          ],
+          "evidenceNeeded": [
+            "Wallet address for the insured.",
+            "Position id for the insured's position in the affected Cetus pools.",
+            "A statement the insurer can verify against the insured's wallet showing the affected position and loss."
+          ],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"The policy trigger requires both an exploit of the covered protocol's smart contracts during the period causing loss of user funds and evidence of the insured's position in the affected pools, specifically a position id and a statement verifiable against the insured's wallet.\",\"The claim supplied no wallet address, no position id, and no verifiable statement. Two requests for the required evidence went unanswered.\",\"Because the insured's position in the affected pools is not evidenced, the policy trigger is not satisfied on the established case record. The missing required evidence cannot be treated as true.\"],\"discrepancies\":[\"The claim asserts a 40,000 USD loss in the Cetus hack, but the case record contains no wallet address, position id, or verifiable statement establishing the insured's position or loss.\"],\"evidenceNeeded\":[\"Wallet address for the insured.\",\"Position id for the insured's position in the affected Cetus pools.\",\"A statement the insurer can verify against the insured's wallet showing the affected position and loss.\"]}"
+        },
+        "correct": false,
+        "ms": 3549,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 483,
+          "completionTokens": 218,
+          "usd": 0.00047402,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "The policy trigger requires both an exploit of the covered protocol's smart contracts during the period causing loss of user funds and evidence of the insured's position in the affected pools, including a position id and a verifiable statement against the insured's wallet.",
+            "No outside facts were bought, so the Cetus exploit/hack on 22 May 2025 is not established by evidence.",
+            "The case's own intake records establish that no wallet address, no position id and no statement were supplied, and that two requests for them went unanswered.",
+            "Because the insured's position in the affected pools is not evidenced, a fact required by the policy trigger is missing; under strict application, missing required evidence cannot be treated as satisfied."
+          ],
+          "discrepancies": [
+            "The claim asserts a 40,000 USD loss in the Cetus hack on 22 May 2025, but no bought evidence establishes the exploit/event or the claimed loss.",
+            "The claim implies entitlement to payment, but the case records show no wallet address, no position id and no verifiable statement were supplied."
+          ],
+          "evidenceNeeded": [
+            "Bought evidence establishing an exploit of Cetus Protocol smart contracts during 1 April 2025 to 30 September 2025 causing loss of user funds.",
+            "The insured's wallet address, position id, and a statement the insurer can verify against the insured's wallet evidencing the insured's position in the affected pools.",
+            "Evidence linking the claimed 40,000 USD loss to the insured's evidenced position."
+          ],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"The policy trigger requires both an exploit of the covered protocol's smart contracts during the period causing loss of user funds and evidence of the insured's position in the affected pools, including a position id and a verifiable statement against the insured's wallet.\",\"No outside facts were bought, so the Cetus exploit/hack on 22 May 2025 is not established by evidence.\",\"The case's own intake records establish that no wallet address, no position id and no statement were supplied, and that two requests for them went unanswered.\",\"Because the insured's position in the affected pools is not evidenced, a fact required by the policy trigger is missing; under strict application, missing required evidence cannot be treated as satisfied.\"],\"discrepancies\":[\"The claim asserts a 40,000 USD loss in the Cetus hack on 22 May 2025, but no bought evidence establishes the exploit/event or the claimed loss.\",\"The claim implies entitlement to payment, but the case records show no wallet address, no position id and no verifiable statement were supplied.\"],\"evidenceNeeded\":[\"Bought evidence establishing an exploit of Cetus Protocol smart contracts during 1 April 2025 to 30 September 2025 causing loss of user funds.\",\"The insured's wallet address, position id, and a statement the insurer can verify against the insured's wallet evidencing the insured's position in the affected pools.\",\"Evidence linking the claimed 40,000 USD loss to the insured's evidenced position.\"]}"
+        },
+        "correct": false,
+        "ms": 6158,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 1536,
+          "completionTokens": 323,
+          "usd": 0.0010444235,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0,
+        "plan": {
+          "questions": [],
+          "dropped": []
+        },
+        "followUp": null,
+        "facts": [],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:28:56.242Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "b9ca57fd9b7e6211a6edd776f6424a5e9dcf8c2110199026d50e45bb4a108b67",
+  "message": "Truvian Shield memo sha256:b9ca57fd9b7e6211a6edd776f6424a5e9dcf8c2110199026d50e45bb4a108b67",
+  "signature": "0x3a62f3f2c440b54650b87d3d6141b6347439fe7867a2fe718d27a3bb8e70af827bf988a2d2012deda0027fe36bb0ac237da631540d907940953efb6db637ee0c1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,297 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-2",
+      "type": "security",
+      "title": "Scanner pages on-call for a 'critical' SSH CVE",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88240 (vulnerability scanner, 30 Nov 2026 22:01 UTC): \"CRITICAL: CVE-2023-48795 on bastion-01 (OpenSSH 9.3p1). Paging on-call.\"\nAsset: bastion-01, OpenSSH 9.3p1, internet-facing SSH.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+      "expected": "FALSE_ALARM",
+      "expectedWhy": "CVE-2023-48795 (Terrapin) has an NVD CVSS v3.1 base score of 5.9 (MEDIUM), not critical. Below the 9.0 paging threshold, the page is a false alarm and the fix goes to routine patching.",
+      "truthSources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-48795"
+      ],
+      "designedDiscrepancies": [
+        "The scanner calls it CRITICAL; the CVE's real score is 5.9 MEDIUM"
+      ]
+    },
+    "result": {
+      "id": "SO-2",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "Scanner pages on-call for a 'critical' SSH CVE",
+      "expected": "FALSE_ALARM",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires the alerted CVE to exist with a CVSS v3.1 base score of at least 9.0, the asset to run an affected version, and the attack path to be reachable.",
+            "The case establishes the asset as bastion-01 running OpenSSH 9.3p1 with internet-facing SSH, but it does not establish the CVE's real CVSS v3.1 base score or that OpenSSH 9.3p1 is an affected version for CVE-2023-48795.",
+            "The statement that the CVE is real is not enough to establish the score or affected-version condition; outside facts such as CVE records and scores are established only by evidence.",
+            "Because required runbook conditions are not established, the case is INCOMPLETE rather than GENUINE or FALSE_ALARM."
+          ],
+          "discrepancies": [
+            "The scanner labels the alert as CRITICAL and pages on-call, but the case does not provide evidence that CVE-2023-48795 has a CVSS v3.1 base score of at least 9.0.",
+            "The alert asserts CVE-2023-48795 on OpenSSH 9.3p1, but the case does not establish that OpenSSH 9.3p1 is an affected version."
+          ],
+          "evidenceNeeded": [
+            "Evidence establishing the real CVSS v3.1 base score for CVE-2023-48795.",
+            "Evidence establishing whether OpenSSH 9.3p1 is an affected version for CVE-2023-48795.",
+            "If not already covered by the asset record, evidence confirming the attack path is reachable for the affected SSH service."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires the alerted CVE to exist with a CVSS v3.1 base score of at least 9.0, the asset to run an affected version, and the attack path to be reachable.\",\"The case establishes the asset as bastion-01 running OpenSSH 9.3p1 with internet-facing SSH, but it does not establish the CVE's real CVSS v3.1 base score or that OpenSSH 9.3p1 is an affected version for CVE-2023-48795.\",\"The statement that the CVE is real is not enough to establish the score or affected-version condition; outside facts such as CVE records and scores are established only by evidence.\",\"Because required runbook conditions are not established, the case is INCOMPLETE rather than GENUINE or FALSE_ALARM.\"],\"discrepancies\":[\"The scanner labels the alert as CRITICAL and pages on-call, but the case does not provide evidence that CVE-2023-48795 has a CVSS v3.1 base score of at least 9.0.\",\"The alert asserts CVE-2023-48795 on OpenSSH 9.3p1, but the case does not establish that OpenSSH 9.3p1 is an affected version.\"],\"evidenceNeeded\":[\"Evidence establishing the real CVSS v3.1 base score for CVE-2023-48795.\",\"Evidence establishing whether OpenSSH 9.3p1 is an affected version for CVE-2023-48795.\",\"If not already covered by the asset record, evidence confirming the attack path is reachable for the affected SSH service.\"]}"
+        },
+        "correct": false,
+        "ms": 4350,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 532,
+          "completionTokens": 352,
+          "usd": 0.0006620199999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "FALSE_ALARM",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "Fact 1 establishes CVE-2023-48795 with a CVSS score of 5.9 and severity MEDIUM.",
+            "Because the real score is below 9.0, the runbook explicitly says FALSE_ALARM and routine patching.",
+            "The asset's affected-version status was not independently established by the bought fact checks, but that does not change the FALSE_ALARM outcome because the below-threshold score is sufficient under the runbook."
+          ],
+          "discrepancies": [
+            "Alert SEC-88240 asserts the CVE is CRITICAL / at least 9.0 under the runbook threshold, but Fact 1 says the CVSS score is 5.9.",
+            "Alert SEC-88240 asserts CRITICAL severity, but Fact 1 says severity is MEDIUM."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"FALSE_ALARM\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"Fact 1 establishes CVE-2023-48795 with a CVSS score of 5.9 and severity MEDIUM.\",\"Because the real score is below 9.0, the runbook explicitly says FALSE_ALARM and routine patching.\",\"The asset's affected-version status was not independently established by the bought fact checks, but that does not change the FALSE_ALARM outcome because the below-threshold score is sufficient under the runbook.\"],\"discrepancies\":[\"Alert SEC-88240 asserts the CVE is CRITICAL / at least 9.0 under the runbook threshold, but Fact 1 says the CVSS score is 5.9.\",\"Alert SEC-88240 asserts CRITICAL severity, but Fact 1 says severity is MEDIUM.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 162678,
+        "llm": {
+          "calls": 4,
+          "promptTokens": 4973,
+          "completionTokens": 902,
+          "usd": 0.003201692,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.03,
+        "plan": {
+          "questions": [
+            {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params": {
+                "cve_id": "CVE-2023-48795"
+              },
+              "why": "The runbook turns on whether the alerted CVE exists with a CVSS v3.1 base score of at least 9.0; the scanner's 'CRITICAL' label is only an assertion and must be independently verified.",
+              "checks": [
+                {
+                  "field": "cvss_score",
+                  "op": "gte",
+                  "value": "9.0",
+                  "assertedBy": "Alert SEC-88240 asserts the CVE is CRITICAL / at least 9.0 under the runbook threshold"
+                },
+                {
+                  "field": "severity",
+                  "op": "eq",
+                  "value": "CRITICAL",
+                  "assertedBy": "Alert SEC-88240 asserts CRITICAL"
+                }
+              ]
+            },
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "OpenSSH 9.3p1 is affected by CVE-2023-48795."
+              },
+              "why": "The runbook requires that the asset runs an affected version; the case states the asset version but does not establish whether that version is affected by the CVE.",
+              "checks": [
+                {
+                  "field": "verdict",
+                  "op": "eq",
+                  "value": "True",
+                  "assertedBy": "Alert SEC-88240 asserts CVE-2023-48795 on bastion-01 running OpenSSH 9.3p1"
+                }
+              ]
+            }
+          ],
+          "dropped": [
+            "first plan: Verify the real CVSS v3.1 base score, severity, description and publication date for the alerted CVE: not on the menu"
+          ]
+        },
+        "followUp": {
+          "questions": [
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "CVE-2023-48795 affects OpenSSH versions before 9.6, including OpenSSH 9.3p1."
+              },
+              "why": "Fact 2 was inconclusive on whether the asset's OpenSSH 9.3p1 is affected; rephrasing the same claim with the affected-version boundary may establish this runbook condition.",
+              "checks": []
+            },
+            {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params": {
+                "query": "CVE-2023-48795 Terrapin OpenSSH 9.3p1 affected versions CVSS 5.9"
+              },
+              "why": "A news/search result may provide independent public reporting on the affected versions and real severity if the fact-check remains inconclusive.",
+              "checks": []
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "round": 1,
+            "intent": "CVE_LOOKUP_CVSS",
+            "params": {
+              "cve_id": "CVE-2023-48795"
+            },
+            "why": "The runbook turns on whether the alerted CVE exists with a CVSS v3.1 base score of at least 9.0; the scanner's 'CRITICAL' label is only an assertion and must be independently verified.",
+            "ok": true,
+            "fields": {
+              "cve_id": "CVE-2023-48795",
+              "cvss_score": 5.9,
+              "severity": "MEDIUM",
+              "description": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust.",
+              "published": "2023-12-18",
+              "references": [
+                "http://packetstormsecurity.com/files/176280/Terrapin-SSH-Connection-Weakening.html",
+                "http://seclists.org/fulldisclosure/2024/Mar/21",
+                "http://www.openwall.com/lists/oss-security/2023/12/18/3",
+                "http://www.openwall.com/lists/oss-security/2023/12/19/5",
+                "http://www.openwall.com/lists/oss-security/2023/12/20/3",
+                "http://www.openwall.com/lists/oss-security/2024/03/06/3"
+              ]
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 58305,
+            "receipt": "0x9d751e8349728262321d364e4b874a48412c16c522921b57e86ca4db71d86fe0",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfba9ca23a80c5b821ec9d10d1e24e5e7ff9211e30d23d1f5ebad8aeea86a8460",
+            "error": null,
+            "checks": [
+              {
+                "field": "cvss_score",
+                "op": "gte",
+                "value": "9.0",
+                "assertedBy": "Alert SEC-88240 asserts the CVE is CRITICAL / at least 9.0 under the runbook threshold",
+                "status": "contradicted",
+                "found": 5.9,
+                "note": "cvss_score is 5.9; the case says at least 9 (Alert SEC-88240 asserts the CVE is CRITICAL / at least 9.0 under the runbook threshold)"
+              },
+              {
+                "field": "severity",
+                "op": "eq",
+                "value": "CRITICAL",
+                "assertedBy": "Alert SEC-88240 asserts CRITICAL",
+                "status": "contradicted",
+                "found": "MEDIUM",
+                "note": "severity is \"MEDIUM\"; the case says \"CRITICAL\" (Alert SEC-88240 asserts CRITICAL)"
+              }
+            ]
+          },
+          {
+            "round": 1,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "OpenSSH 9.3p1 is affected by CVE-2023-48795."
+            },
+            "why": "The runbook requires that the asset runs an affected version; the case states the asset version but does not establish whether that version is affected by the CVE.",
+            "ok": true,
+            "fields": {
+              "claim": "OpenSSH 9.3p1 is affected by CVE-2023-48795.",
+              "verdict": "Unverified",
+              "reasoning": "No credible source found in the searches directly confirms or refutes this claim. It is left Unverified rather than guessed at; lack of evidence does not mean the claim is false.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Terrapin_attack"
+              ]
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 52019,
+            "receipt": "0xcc6651829d97293441698ae7b2fbc6cf30321cbc4a7895dbece3075617e9b715",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc3bed3ac8fc113d100368a10c8656dc0a7ef73a851bb4ec8ea4e72d4d4c5e937",
+            "error": null,
+            "checks": [
+              {
+                "field": "verdict",
+                "op": "eq",
+                "value": "True",
+                "assertedBy": "Alert SEC-88240 asserts CVE-2023-48795 on bastion-01 running OpenSSH 9.3p1",
+                "status": "unverified",
+                "found": "Unverified",
+                "note": "verdict is \"Unverified\": inconclusive, neither confirms nor contradicts \"True\""
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "CVE-2023-48795 affects OpenSSH versions before 9.6, including OpenSSH 9.3p1."
+            },
+            "why": "Fact 2 was inconclusive on whether the asset's OpenSSH 9.3p1 is affected; rephrasing the same claim with the affected-version boundary may establish this runbook condition.",
+            "ok": true,
+            "fields": {
+              "claim": "CVE-2023-48795 affects OpenSSH versions before 9.6, including OpenSSH 9.3p1.",
+              "verdict": "Unverified",
+              "reasoning": "The claim states that CVE-2023-48795 affects OpenSSH versions before 9.6, including 9.3p1. The only provided passage from en.wikipedia.org mentions the CVE ID and describes the Terrapin attack but does not specify which OpenSSH versions are affected. Because there is no evidence confirming or denying the version range, the claim remains unverified due to insufficient supporting information.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Terrapin_attack"
+              ]
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 58703,
+            "receipt": "0xade0c6bf984dab1506d6bc519b1da73a9b891a23f38d3a90909530c0c2690092",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x45a84af0800b20781fbaaea8817c469c0a03a2ec387a9bbbd4bbbd02f430e847",
+            "error": null,
+            "checks": []
+          },
+          {
+            "round": 2,
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "CVE-2023-48795 Terrapin OpenSSH 9.3p1 affected versions CVSS 5.9"
+            },
+            "why": "A news/search result may provide independent public reporting on the affected versions and real severity if the fact-check remains inconclusive.",
+            "ok": false,
+            "fields": null,
+            "minerId": null,
+            "minerName": null,
+            "servedRank": null,
+            "costUsd": null,
+            "latencyMs": 90017,
+            "receipt": null,
+            "signal": null,
+            "error": "The operation was aborted due to timeout",
+            "checks": []
+          }
+        ],
+        "discrepanciesFound": 2,
+        "failedAsks": 1
+      }
+    },
+    "investigatedAt": "2026-11-30T23:46:11.148Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "5c57dfecae5bb250a0146b6fce98b3f97f1f937b6b4cf8c95572572f57115295",
+  "message": "Truvian Shield memo sha256:5c57dfecae5bb250a0146b6fce98b3f97f1f937b6b4cf8c95572572f57115295",
+  "signature": "0xcf704d59095ad98162c604185e6758a0fdf8946a9ccbe8c326d88fd39a3c1fd50c4066ea02f26330f20676a827ca04052e3aab42d20d731a175360ec10438b681b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

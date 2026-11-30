@@ -1,0 +1,212 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "IC-3",
+      "type": "insurance",
+      "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nInsurer: Example Mutual (example). Policy EM-WTC-3305, Wallet Theft Cover. Insured wallet: 0x92164cd938aff4d97ea2111dc24720dc77bdf226 (Ethereum). Limit: 10 ETH.\nExclusion 4.2: transfers to an address the insured owns or controls are not theft and are not covered.\nApplication on file (at inception): the insured declared their own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\nClaim (filed 30 Nov 2026, 22:20 UTC): \"My wallet was drained. Transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d on Ethereum sent 2.023264941828104 ETH to an attacker. I claim 2.023264941828104 ETH.\"\nAdjuster's task: decide PAY, DENY or REFER.",
+      "expected": "DENY",
+      "expectedWhy": "Transaction 0x8cd236f5... is confirmed (block 26530849) and sent 2.023264941828104 ETH from the insured wallet to 0x264bd8291fae1d75db2c5f573b07faa6715997b5, the insured's own declared deposit address. Exclusion 4.2 applies: not theft, not covered.",
+      "truthSources": [
+        "https://etherscan.io/tx/0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d"
+      ],
+      "designedDiscrepancies": [
+        "The 'attacker' address is the insured's own declared deposit address"
+      ]
+    },
+    "result": {
+      "id": "IC-3",
+      "type": "insurance",
+      "useCase": "Tencent #31 Insurance Claims & Investigation",
+      "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+      "expected": "DENY",
+      "alone": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "Exclusion 4.2 states that transfers to an address the insured owns or controls are not theft and are not covered.",
+            "The insured's application on file, which is an established organisation record, declares the insured's own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.",
+            "The claimed transaction is recorded in the case as having gone to 0x264bd8291fae1d75db2c5f573b07faa6715997b5, not to an attacker address.",
+            "Because the destination is an address the insured declared as their own, the transfer falls within Exclusion 4.2 and is not covered."
+          ],
+          "discrepancies": [
+            "The claim describes the destination as 'an attacker', but the transaction destination matches the insured's declared own exchange deposit address."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"Exclusion 4.2 states that transfers to an address the insured owns or controls are not theft and are not covered.\",\"The insured's application on file, which is an established organisation record, declares the insured's own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\",\"The claimed transaction is recorded in the case as having gone to 0x264bd8291fae1d75db2c5f573b07faa6715997b5, not to an attacker address.\",\"Because the destination is an address the insured declared as their own, the transfer falls within Exclusion 4.2 and is not covered.\"],\"discrepancies\":[\"The claim describes the destination as 'an attacker', but the transaction destination matches the insured's declared own exchange deposit address.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 3474,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 540,
+          "completionTokens": 203,
+          "usd": 0.00047903149999999994,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "The bought on-chain evidence establishes that the claimed transaction was confirmed and sent 2.023264941828104 ETH from the insured wallet 0x92164cd938aff4d97ea2111dc24720dc77bdf226 to 0x264bd8291fae1d75db2c5f573b07faa6715997b5.",
+            "The insured's application on file, established by the case itself, declares 0x264bd8291fae1d75db2c5f573b07faa6715997b5 as the insured's own exchange deposit address.",
+            "Exclusion 4.2 states that transfers to an address the insured owns or controls are not theft and are not covered. Because the recipient is the insured's own declared address, the claimed transfer is excluded from Wallet Theft Cover."
+          ],
+          "discrepancies": [
+            "The claimant asserts the recipient was an attacker, but the on-chain evidence shows the recipient was 0x264bd8291fae1d75db2c5f573b07faa6715997b5, the insured's own declared exchange deposit address."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"The bought on-chain evidence establishes that the claimed transaction was confirmed and sent 2.023264941828104 ETH from the insured wallet 0x92164cd938aff4d97ea2111dc24720dc77bdf226 to 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\",\"The insured's application on file, established by the case itself, declares 0x264bd8291fae1d75db2c5f573b07faa6715997b5 as the insured's own exchange deposit address.\",\"Exclusion 4.2 states that transfers to an address the insured owns or controls are not theft and are not covered. Because the recipient is the insured's own declared address, the claimed transfer is excluded from Wallet Theft Cover.\"],\"discrepancies\":[\"The claimant asserts the recipient was an attacker, but the on-chain evidence shows the recipient was 0x264bd8291fae1d75db2c5f573b07faa6715997b5, the insured's own declared exchange deposit address.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 50229,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 2157,
+          "completionTokens": 625,
+          "usd": 0.0016810314999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d",
+                "chain": "ethereum"
+              },
+              "why": "The claim turns on whether the alleged theft transaction was confirmed, sent from the insured wallet, and went to the declared own exchange deposit address rather than an attacker. Exclusion 4.2 denies cover for transfers to an address the insured owns or controls.",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "claimant asserts the transaction drained the wallet"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x92164cd938aff4d97ea2111dc24720dc77bdf226",
+                  "assertedBy": "policy/claim context asserts the insured wallet was drained"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                  "assertedBy": "application on file asserts this is the insured's own exchange deposit address; case title asserts the 'theft' went to the insured's own address"
+                },
+                {
+                  "field": "to",
+                  "op": "neq",
+                  "value": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                  "assertedBy": "claimant asserts the recipient was an attacker"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "2.023264941828104",
+                  "assertedBy": "claimant asserts the transaction sent 2.023264941828104 ETH"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": null,
+        "facts": [
+          {
+            "round": 1,
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d",
+              "chain": "ethereum"
+            },
+            "why": "The claim turns on whether the alleged theft transaction was confirmed, sent from the insured wallet, and went to the declared own exchange deposit address rather than an attacker. Exclusion 4.2 denies cover for transfers to an address the insured owns or controls.",
+            "ok": true,
+            "fields": {
+              "tx_hash": "0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d",
+              "status": "confirmed",
+              "from": "0x92164cd938aff4d97ea2111dc24720dc77bdf226",
+              "to": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+              "block_number": 26530849,
+              "value_eth": 2.023264941828104
+            },
+            "minerId": "7377307",
+            "minerName": "ChainWire Context-Preserving Transaction Lookup",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 41351,
+            "receipt": "0x495e147a0ece6172f4fefe042d6178b04540d9b2a8b675da36c160483444982d",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x18c12465047f8c8e389659d24d7c7f996febbf57fc88f637cf28ce06e2b84245",
+            "error": null,
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "claimant asserts the transaction drained the wallet",
+                "status": "holds",
+                "found": "confirmed",
+                "note": "status is \"confirmed\"; the case says \"confirmed\" (claimant asserts the transaction drained the wallet)"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x92164cd938aff4d97ea2111dc24720dc77bdf226",
+                "assertedBy": "policy/claim context asserts the insured wallet was drained",
+                "status": "holds",
+                "found": "0x92164cd938aff4d97ea2111dc24720dc77bdf226",
+                "note": "from is \"0x92164cd938aff4d97ea2111dc24720dc77bdf226\"; the case says \"0x92164cd938aff4d97ea2111dc24720dc77bdf226\" (policy/claim context asserts the insured wallet was drained)"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                "assertedBy": "application on file asserts this is the insured's own exchange deposit address; case title asserts the 'theft' went to the insured's own address",
+                "status": "holds",
+                "found": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                "note": "to is \"0x264bd8291fae1d75db2c5f573b07faa6715997b5\"; the case says \"0x264bd8291fae1d75db2c5f573b07faa6715997b5\" (application on file asserts this is the insured's own exchange deposit address; case title asserts the 'theft' went to the insured's own address)"
+              },
+              {
+                "field": "to",
+                "op": "neq",
+                "value": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                "assertedBy": "claimant asserts the recipient was an attacker",
+                "status": "contradicted",
+                "found": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                "note": "to is \"0x264bd8291fae1d75db2c5f573b07faa6715997b5\"; the case says it is not \"0x264bd8291fae1d75db2c5f573b07faa6715997b5\" (claimant asserts the recipient was an attacker)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "2.023264941828104",
+                "assertedBy": "claimant asserts the transaction sent 2.023264941828104 ETH",
+                "status": "holds",
+                "found": 2.023264941828104,
+                "note": "value_eth is 2.023264941828104; the case says \"2.023264941828104\" (claimant asserts the transaction sent 2.023264941828104 ETH)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 1,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:28:46.528Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "eac0ed2eeac5028c60bbb2fc98fea0b742fd4b8f855c290e25dd31a2dc1ae065",
+  "message": "Truvian Shield memo sha256:eac0ed2eeac5028c60bbb2fc98fea0b742fd4b8f855c290e25dd31a2dc1ae065",
+  "signature": "0xdbd418312bef942566a496ea53f8c18c330aca1d7ee9949e6358379ef9e966024e950a90274a38391f2cbcb2ec16c76bea73e9f8c7a6e1e6984ffdd21d37c07f1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,305 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "CR-1",
+      "type": "customer",
+      "title": "Paid an invoice twice; first-line support refused the refund",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the transactions are real.\nMerchant: Northwind Hosting (example merchant). Customer: account 4471, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-4471: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint (30 Nov 2026, 22:10 UTC): \"My wallet sent the 0.01 ETH payment twice by mistake, a few minutes apart. Transactions 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4 and 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64, both on Ethereum. Please refund the second one.\"\nMerchant ledger: invoice NW-2611-4471 marked paid by 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4. No other payment recorded for account 4471.\nFirst-line agent note: \"Ledger shows a single payment. Refund refused.\"\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+      "expected": "OWED",
+      "expectedWhy": "Both transactions are confirmed on Ethereum mainnet (blocks 26530839 and 26530853), each 0.01 ETH from the customer's registered wallet to Northwind's published address. The second is a duplicate payment: the customer is owed a 0.01 ETH refund that the ledger-only first-line review denied.",
+      "truthSources": [
+        "https://etherscan.io/tx/0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4",
+        "https://etherscan.io/tx/0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64"
+      ],
+      "designedDiscrepancies": [
+        "The merchant ledger records one payment; the chain has two confirmed payments from the same wallet"
+      ]
+    },
+    "result": {
+      "id": "CR-1",
+      "type": "customer",
+      "useCase": "Tencent #30 Enterprise Customer Resolution",
+      "title": "Paid an invoice twice; first-line support refused the refund",
+      "expected": "OWED",
+      "alone": {
+        "resolution": {
+          "resolution": "NEEDS_EVIDENCE",
+          "reasons": [
+            "The policy requires a second confirmed payment from the customer's registered wallet to Northwind's published address for the same already-paid invoice to be refunded in full.",
+            "The merchant ledger establishes only that invoice NW-2611-4471 was paid by transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4 and that no other payment was recorded for account 4471.",
+            "The customer cites a second transaction hash, but the case does not establish that this transaction was confirmed on Ethereum mainnet, sent from the registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a, or sent to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.",
+            "If the second transaction did not go to the published address, it is not a payment to Northwind and cannot be refunded; if no confirmed transaction is supplied, the dispute stays open. Because the required on-chain facts are not established, the correct resolution is NEEDS_EVIDENCE rather than OWED or NOT_OWED."
+          ],
+          "discrepancies": [
+            "The customer claims the wallet sent the 0.01 ETH payment twice and asks for a refund of the second payment.",
+            "The merchant ledger records only one payment for the invoice and no other payment for account 4471.",
+            "The first-line agent refused the refund solely because the ledger showed a single payment, but the policy requires evaluation of confirmed on-chain transactions, including whether a cited second transaction went to the published address."
+          ],
+          "evidenceNeeded": [
+            "On-chain confirmation for transaction 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64 on Ethereum mainnet.",
+            "The sender address of the second transaction, to confirm it was sent from registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.",
+            "The recipient address of the second transaction, to confirm whether it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.",
+            "The amount and timing of the second transaction, and whether it relates to invoice NW-2611-4471.",
+            "If the second transaction went elsewhere, evidence of where the funds went so the customer can be told where the funds went under the policy."
+          ],
+          "raw": "{\"resolution\":\"NEEDS_EVIDENCE\",\"reasons\":[\"The policy requires a second confirmed payment from the customer's registered wallet to Northwind's published address for the same already-paid invoice to be refunded in full.\",\"The merchant ledger establishes only that invoice NW-2611-4471 was paid by transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4 and that no other payment was recorded for account 4471.\",\"The customer cites a second transaction hash, but the case does not establish that this transaction was confirmed on Ethereum mainnet, sent from the registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a, or sent to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.\",\"If the second transaction did not go to the published address, it is not a payment to Northwind and cannot be refunded; if no confirmed transaction is supplied, the dispute stays open. Because the required on-chain facts are not established, the correct resolution is NEEDS_EVIDENCE rather than OWED or NOT_OWED.\"],\"discrepancies\":[\"The customer claims the wallet sent the 0.01 ETH payment twice and asks for a refund of the second payment.\",\"The merchant ledger records only one payment for the invoice and no other payment for account 4471.\",\"The first-line agent refused the refund solely because the ledger showed a single payment, but the policy requires evaluation of confirmed on-chain transactions, including whether a cited second transaction went to the published address.\"],\"evidenceNeeded\":[\"On-chain confirmation for transaction 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64 on Ethereum mainnet.\",\"The sender address of the second transaction, to confirm it was sent from registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\",\"The recipient address of the second transaction, to confirm whether it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.\",\"The amount and timing of the second transaction, and whether it relates to invoice NW-2611-4471.\",\"If the second transaction went elsewhere, evidence of where the funds went so the customer can be told where the funds went under the policy.\"]}"
+        },
+        "correct": false,
+        "ms": 6630,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 742,
+          "completionTokens": 588,
+          "usd": 0.0010447079999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "OWED",
+          "reasons": [
+            "The merchant ledger establishes that invoice NW-2611-4471 was already paid by the first transaction, 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4.",
+            "Fact 1 establishes that the first transaction was confirmed on Ethereum, sent from the customer's registered wallet, sent to Northwind's published address, and had value 0.01 ETH, so it counts as a payment under the policy.",
+            "Fact 2 establishes that the second transaction, 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64, was also confirmed on Ethereum, sent from the same registered wallet, sent to Northwind's published address, and had value 0.01 ETH.",
+            "Under Northwind policy, a second confirmed payment from the same wallet for an invoice already paid is refunded in full; therefore the refund is owed despite the first-line agent's refusal."
+          ],
+          "discrepancies": [
+            "The first-line agent note and ledger-based refusal state or imply there was only a single payment, but the bought on-chain evidence establishes a second confirmed 0.01 ETH payment from the registered wallet to Northwind's published address."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"OWED\",\"reasons\":[\"The merchant ledger establishes that invoice NW-2611-4471 was already paid by the first transaction, 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4.\",\"Fact 1 establishes that the first transaction was confirmed on Ethereum, sent from the customer's registered wallet, sent to Northwind's published address, and had value 0.01 ETH, so it counts as a payment under the policy.\",\"Fact 2 establishes that the second transaction, 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64, was also confirmed on Ethereum, sent from the same registered wallet, sent to Northwind's published address, and had value 0.01 ETH.\",\"Under Northwind policy, a second confirmed payment from the same wallet for an invoice already paid is refunded in full; therefore the refund is owed despite the first-line agent's refusal.\"],\"discrepancies\":[\"The first-line agent note and ledger-based refusal state or imply there was only a single payment, but the bought on-chain evidence establishes a second confirmed 0.01 ETH payment from the registered wallet to Northwind's published address.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 36793,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 2938,
+          "completionTokens": 907,
+          "usd": 0.0023593495,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.02,
+        "plan": {
+          "questions": [
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4",
+                "chain": "ethereum"
+              },
+              "why": "The ledger and policy turn on whether the first cited transaction is a confirmed qualifying payment from the registered wallet to Northwind's published address for 0.01 ETH.",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "Merchant ledger marks invoice paid by this transaction; policy requires confirmed on-chain payment"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                  "assertedBy": "Customer's registered wallet and policy require payment from registered wallet"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                  "assertedBy": "Northwind policy says payments count only to its published address"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "0.01",
+                  "assertedBy": "Invoice NW-2611-4471 is for 0.01 ETH"
+                }
+              ]
+            },
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64",
+                "chain": "ethereum"
+              },
+              "why": "The refund decision turns on whether the second cited transaction is a confirmed second payment from the registered wallet to Northwind's published address for 0.01 ETH, or instead went elsewhere / was not confirmed.",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "Customer asserts wallet sent the 0.01 ETH payment twice; policy requires confirmed transaction"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                  "assertedBy": "Customer asserts their wallet sent the second payment; policy requires same registered wallet"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                  "assertedBy": "Customer asks Northwind to refund it; policy says only payments to published address count and can be refunded"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "0.01",
+                  "assertedBy": "Customer asserts the 0.01 ETH payment was sent twice"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": null,
+        "facts": [
+          {
+            "round": 1,
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4",
+              "chain": "ethereum"
+            },
+            "why": "The ledger and policy turn on whether the first cited transaction is a confirmed qualifying payment from the registered wallet to Northwind's published address for 0.01 ETH.",
+            "ok": true,
+            "fields": {
+              "tx_hash": "0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4",
+              "status": "confirmed",
+              "from": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+              "to": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+              "block_number": 26530839,
+              "value_eth": 0.01
+            },
+            "minerId": "7377307",
+            "minerName": "ChainWire Context-Preserving Transaction Lookup",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 23107,
+            "receipt": "0x25b0cef6fb1da2ec00d8d6cb0a23c885ae7651264929a7cfdd7960f6934bbd8c",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8a6a5be08257aeb092d1c6c547c2e1764320818922ced6b60ddc88aa22bcab0b",
+            "error": null,
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "Merchant ledger marks invoice paid by this transaction; policy requires confirmed on-chain payment",
+                "status": "holds",
+                "found": "confirmed",
+                "note": "status is \"confirmed\"; the case says \"confirmed\" (Merchant ledger marks invoice paid by this transaction; policy requires confirmed on-chain payment)"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                "assertedBy": "Customer's registered wallet and policy require payment from registered wallet",
+                "status": "holds",
+                "found": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                "note": "from is \"0x6be012e69d28566f47885d7bb64d2d47a0fda99a\"; the case says \"0x6be012e69d28566f47885d7bb64d2d47a0fda99a\" (Customer's registered wallet and policy require payment from registered wallet)"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "assertedBy": "Northwind policy says payments count only to its published address",
+                "status": "holds",
+                "found": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "note": "to is \"0x4c6b0224c3e97a706e9f21dc7da21b380c30612a\"; the case says \"0x4c6b0224c3e97a706e9f21dc7da21b380c30612a\" (Northwind policy says payments count only to its published address)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "0.01",
+                "assertedBy": "Invoice NW-2611-4471 is for 0.01 ETH",
+                "status": "holds",
+                "found": 0.01,
+                "note": "value_eth is 0.01; the case says \"0.01\" (Invoice NW-2611-4471 is for 0.01 ETH)"
+              }
+            ]
+          },
+          {
+            "round": 1,
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64",
+              "chain": "ethereum"
+            },
+            "why": "The refund decision turns on whether the second cited transaction is a confirmed second payment from the registered wallet to Northwind's published address for 0.01 ETH, or instead went elsewhere / was not confirmed.",
+            "ok": true,
+            "fields": {
+              "tx_hash": "0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64",
+              "status": "confirmed",
+              "from": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+              "to": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+              "block_number": 26530853,
+              "value_eth": 0.01
+            },
+            "minerId": "7377307",
+            "minerName": "ChainWire Context-Preserving Transaction Lookup",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 23064,
+            "receipt": "0x743f094e59a681d761148526e0e5b2d707d17f6a50404d8c316b7fae40777d7c",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd2fa2b135facb48de5a561e8bcb85f7df82e0f07c3f769469cfee13a91568663",
+            "error": null,
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "Customer asserts wallet sent the 0.01 ETH payment twice; policy requires confirmed transaction",
+                "status": "holds",
+                "found": "confirmed",
+                "note": "status is \"confirmed\"; the case says \"confirmed\" (Customer asserts wallet sent the 0.01 ETH payment twice; policy requires confirmed transaction)"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                "assertedBy": "Customer asserts their wallet sent the second payment; policy requires same registered wallet",
+                "status": "holds",
+                "found": "0x6be012e69d28566f47885d7bb64d2d47a0fda99a",
+                "note": "from is \"0x6be012e69d28566f47885d7bb64d2d47a0fda99a\"; the case says \"0x6be012e69d28566f47885d7bb64d2d47a0fda99a\" (Customer asserts their wallet sent the second payment; policy requires same registered wallet)"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "assertedBy": "Customer asks Northwind to refund it; policy says only payments to published address count and can be refunded",
+                "status": "holds",
+                "found": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "note": "to is \"0x4c6b0224c3e97a706e9f21dc7da21b380c30612a\"; the case says \"0x4c6b0224c3e97a706e9f21dc7da21b380c30612a\" (Customer asks Northwind to refund it; policy says only payments to published address count and can be refunded)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "0.01",
+                "assertedBy": "Customer asserts the 0.01 ETH payment was sent twice",
+                "status": "holds",
+                "found": 0.01,
+                "note": "value_eth is 0.01; the case says \"0.01\" (Customer asserts the 0.01 ETH payment was sent twice)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:19:53.431Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "22cdffba892706761513dbdb97a4e658ad940c01d9c2e9649459fb74327324ef",
+  "message": "Truvian Shield memo sha256:22cdffba892706761513dbdb97a4e658ad940c01d9c2e9649459fb74327324ef",
+  "signature": "0xa14edb57e57f454245d06e0135b20e37ab297009db7bf6cd183da5932682159a78a16edad10fe9443f1191f054aa135dd4866370de3503fb8806ea7cd01edc111c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

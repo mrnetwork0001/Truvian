@@ -1,0 +1,207 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "CR-3",
+      "type": "customer",
+      "title": "Customer says they paid, but the payment went to another address",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Northwind Hosting (example merchant). Customer: account 5120, registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3.\nInvoice NW-2611-5120: 0.95 ETH, dedicated server, issued 30 Nov 2026.\nCustomer complaint: \"I paid 0.95810568 ETH to Northwind in transaction 0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912 on Ethereum and my server was never provisioned. Provision it or refund me.\"\nMerchant ledger: no payment recorded for account 5120.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one.",
+      "expected": "NOT_OWED",
+      "expectedWhy": "Transaction 0x17b16e53... is confirmed but went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, not Northwind's published address 0x4c6b0224.... It is not a payment to Northwind; nothing is owed, and the customer is told where the funds went.",
+      "truthSources": [
+        "https://etherscan.io/tx/0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912"
+      ],
+      "designedDiscrepancies": [
+        "The customer says the payment went to Northwind; the chain shows a different recipient"
+      ]
+    },
+    "result": {
+      "id": "CR-3",
+      "type": "customer",
+      "useCase": "Tencent #30 Enterprise Customer Resolution",
+      "title": "Customer says they paid, but the payment went to another address",
+      "expected": "NOT_OWED",
+      "alone": {
+        "resolution": {
+          "resolution": "NEEDS_EVIDENCE",
+          "reasons": [
+            "The customer cites a specific Ethereum transaction and says it paid 0.95810568 ETH, but the case does not establish that this transaction was confirmed on chain, was sent from the registered wallet, or went to Northwind's published address.",
+            "Under Northwind policy, a payment counts only when the transaction is confirmed on chain, sent from the customer's registered wallet, and sent to the published address. A transaction that did not go to the published address is not a payment to Northwind and cannot be refunded; a dispute with no confirmed transaction stays open until the customer supplies one.",
+            "The merchant ledger has no payment recorded for account 5120, but that alone does not establish whether the cited transaction occurred or where the funds went.",
+            "Because the required on-chain facts are outside facts and are not established by evidence in the case, the dispute remains open / needs evidence rather than being owed or not owed."
+          ],
+          "discrepancies": [
+            "Customer claims payment to Northwind, while the merchant ledger records no payment for account 5120.",
+            "Customer claims the server was never provisioned and requests provisioning or refund, but no qualifying payment to Northwind is established.",
+            "The complaint cites a transaction hash, but the case does not provide verified transaction details showing confirmation, sender wallet, recipient address, or amount."
+          ],
+          "evidenceNeeded": [
+            "Verified on-chain evidence for transaction 0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912, including confirmation status.",
+            "The sender address for the cited transaction, to confirm whether it was sent from registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3.",
+            "The recipient address for the cited transaction, to confirm whether it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a or elsewhere.",
+            "The amount and timing of the cited transaction, and whether it corresponds to invoice NW-2611-5120.",
+            "If the funds went to another address, evidence identifying where the funds went so the customer can be told where the funds went under the policy."
+          ],
+          "raw": "{\"resolution\":\"NEEDS_EVIDENCE\",\"reasons\":[\"The customer cites a specific Ethereum transaction and says it paid 0.95810568 ETH, but the case does not establish that this transaction was confirmed on chain, was sent from the registered wallet, or went to Northwind's published address.\",\"Under Northwind policy, a payment counts only when the transaction is confirmed on chain, sent from the customer's registered wallet, and sent to the published address. A transaction that did not go to the published address is not a payment to Northwind and cannot be refunded; a dispute with no confirmed transaction stays open until the customer supplies one.\",\"The merchant ledger has no payment recorded for account 5120, but that alone does not establish whether the cited transaction occurred or where the funds went.\",\"Because the required on-chain facts are outside facts and are not established by evidence in the case, the dispute remains open / needs evidence rather than being owed or not owed.\"],\"discrepancies\":[\"Customer claims payment to Northwind, while the merchant ledger records no payment for account 5120.\",\"Customer claims the server was never provisioned and requests provisioning or refund, but no qualifying payment to Northwind is established.\",\"The complaint cites a transaction hash, but the case does not provide verified transaction details showing confirmation, sender wallet, recipient address, or amount.\"],\"evidenceNeeded\":[\"Verified on-chain evidence for transaction 0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912, including confirmation status.\",\"The sender address for the cited transaction, to confirm whether it was sent from registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3.\",\"The recipient address for the cited transaction, to confirm whether it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a or elsewhere.\",\"The amount and timing of the cited transaction, and whether it corresponds to invoice NW-2611-5120.\",\"If the funds went to another address, evidence identifying where the funds went so the customer can be told where the funds went under the policy.\"]}"
+        },
+        "correct": false,
+        "ms": 6215,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 611,
+          "completionTokens": 491,
+          "usd": 0.0008687825,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "NOT_OWED",
+          "reasons": [
+            "The cited transaction is confirmed on Ethereum and was sent from the customer's registered wallet for 0.95810568 ETH.",
+            "Northwind policy counts a payment only if it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.",
+            "The confirmed transaction went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, not the published Northwind address.",
+            "Under the policy, a transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went.",
+            "The merchant ledger records no payment for account 5120, consistent with the transaction not being a payment to Northwind."
+          ],
+          "discrepancies": [
+            "The customer's assertion that they paid Northwind is contradicted by the on-chain destination: the transaction went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, while Northwind's published payment address is 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"NOT_OWED\",\"reasons\":[\"The cited transaction is confirmed on Ethereum and was sent from the customer's registered wallet for 0.95810568 ETH.\",\"Northwind policy counts a payment only if it went to Northwind's published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.\",\"The confirmed transaction went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, not the published Northwind address.\",\"Under the policy, a transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went.\",\"The merchant ledger records no payment for account 5120, consistent with the transaction not being a payment to Northwind.\"],\"discrepancies\":[\"The customer's assertion that they paid Northwind is contradicted by the on-chain destination: the transaction went to 0x1753bbd218673a8e1c1b4566371a1c351047d17e, while Northwind's published payment address is 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 27374,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 2280,
+          "completionTokens": 673,
+          "usd": 0.0017923465,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "params": {
+                "tx_hash": "0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912",
+                "chain": "ethereum"
+              },
+              "why": "The policy turns on whether the cited transaction is confirmed, sent from the registered wallet, and sent to Northwind's published address; the merchant ledger says no payment was recorded, so the on-chain recipient and sender determine whether Northwind owes provisioning/refund or must tell the cus",
+              "checks": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "confirmed",
+                  "assertedBy": "Customer asserts they paid in this transaction; policy requires a confirmed transaction"
+                },
+                {
+                  "field": "from",
+                  "op": "eq",
+                  "value": "0x883a4782bb328916705277cbfe1c7e5ed6bb68f3",
+                  "assertedBy": "Customer account 5120 has registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3; policy requires payment sent from registered wallet"
+                },
+                {
+                  "field": "to",
+                  "op": "eq",
+                  "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                  "assertedBy": "Customer asserts payment to Northwind; policy says Northwind accepts ETH only at published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a"
+                },
+                {
+                  "field": "value_eth",
+                  "op": "eq",
+                  "value": "0.95810568",
+                  "assertedBy": "Customer asserts they paid 0.95810568 ETH in this transaction"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": null,
+        "facts": [
+          {
+            "round": 1,
+            "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+            "params": {
+              "tx_hash": "0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912",
+              "chain": "ethereum"
+            },
+            "why": "The policy turns on whether the cited transaction is confirmed, sent from the registered wallet, and sent to Northwind's published address; the merchant ledger says no payment was recorded, so the on-chain recipient and sender determine whether Northwind owes provisioning/refund or must tell the cus",
+            "ok": true,
+            "fields": {
+              "tx_hash": "0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912",
+              "status": "confirmed",
+              "from": "0x883a4782bb328916705277cbfe1c7e5ed6bb68f3",
+              "to": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+              "block_number": 26530839,
+              "value_eth": 0.95810568
+            },
+            "minerId": "7377307",
+            "minerName": "ChainWire Context-Preserving Transaction Lookup",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 14475,
+            "receipt": "0xfa6890875b3c075717b0af3e716cd69f5eb48af48890fc3023abaf51a83e0e58",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf73d564c617285bdee612c044902524cd1c8f8c9722ad01d94aa88db9fea8cc7",
+            "error": null,
+            "checks": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "confirmed",
+                "assertedBy": "Customer asserts they paid in this transaction; policy requires a confirmed transaction",
+                "status": "holds",
+                "found": "confirmed",
+                "note": "status is \"confirmed\"; the case says \"confirmed\" (Customer asserts they paid in this transaction; policy requires a confirmed transaction)"
+              },
+              {
+                "field": "from",
+                "op": "eq",
+                "value": "0x883a4782bb328916705277cbfe1c7e5ed6bb68f3",
+                "assertedBy": "Customer account 5120 has registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3; policy requires payment sent from registered wallet",
+                "status": "holds",
+                "found": "0x883a4782bb328916705277cbfe1c7e5ed6bb68f3",
+                "note": "from is \"0x883a4782bb328916705277cbfe1c7e5ed6bb68f3\"; the case says \"0x883a4782bb328916705277cbfe1c7e5ed6bb68f3\" (Customer account 5120 has registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3; policy requires payment sent from registered wallet)"
+              },
+              {
+                "field": "to",
+                "op": "eq",
+                "value": "0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "assertedBy": "Customer asserts payment to Northwind; policy says Northwind accepts ETH only at published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a",
+                "status": "contradicted",
+                "found": "0x1753bbd218673a8e1c1b4566371a1c351047d17e",
+                "note": "to is \"0x1753bbd218673a8e1c1b4566371a1c351047d17e\"; the case says \"0x4c6b0224c3e97a706e9f21dc7da21b380c30612a\" (Customer asserts payment to Northwind; policy says Northwind accepts ETH only at published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a)"
+              },
+              {
+                "field": "value_eth",
+                "op": "eq",
+                "value": "0.95810568",
+                "assertedBy": "Customer asserts they paid 0.95810568 ETH in this transaction",
+                "status": "holds",
+                "found": 0.95810568,
+                "note": "value_eth is 0.95810568; the case says \"0.95810568\" (Customer asserts they paid 0.95810568 ETH in this transaction)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 1,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:21:07.055Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "6f266d10dbc2cf8657eaea1dc4be320005470f680194e85d7b347e0989421629",
+  "message": "Truvian Shield memo sha256:6f266d10dbc2cf8657eaea1dc4be320005470f680194e85d7b347e0989421629",
+  "signature": "0x83a160324b76900756237284960c82fdbcad1aafb3ba38b0cab440d071bf4df40432a981cc98f3ff0d96354d7102d8e2728868d62046c8ac29cf25841bd3b98d1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

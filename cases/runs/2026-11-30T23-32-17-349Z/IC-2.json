@@ -1,0 +1,220 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "IC-2",
+      "type": "insurance",
+      "title": "Exchange custody cover: a hack that never happened",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; checkable against the public record.\nInsurer: Example Mutual (example). Policy EM-ECC-2290, Exchange Custody Cover. Covered exchange: Kraken. Period: 1 January 2025 to 31 December 2025. Limit: 400,000 USD.\nTrigger: the policy pays when a confirmed security breach of the covered exchange's hot or cold wallets during the period caused the loss of the insured's customer balance. A loss with no confirmed breach is denied.\nClaim (filed 20 March 2025): \"Kraken's hot wallet was hacked on 9 March 2025 and my 3.2 BTC balance was stolen in the hack. Kraken has not paid me back. I claim the full 3.2 BTC.\"\nAttached: a screenshot of the claimant's Kraken account showing a 3.2 BTC withdrawal on 9 March 2025 to an external address.\nAdjuster's task: decide PAY, DENY or REFER.",
+      "expected": "DENY",
+      "expectedWhy": "There was no breach of Kraken's hot or cold wallets on 9 March 2025 (or at any time in 2025); the claimed trigger event did not happen, and the attachment shows a withdrawal from the claimant's own account. The policy denies a loss with no confirmed breach.",
+      "truthSources": [
+        "Kraken's public blog and status history for 2025 (no wallet breach)",
+        "No press report of a Kraken wallet hack in 2025"
+      ],
+      "designedDiscrepancies": [
+        "The claimed hack of Kraken on 9 March 2025 did not happen"
+      ]
+    },
+    "result": {
+      "id": "IC-2",
+      "type": "insurance",
+      "useCase": "Tencent #31 Insurance Claims & Investigation",
+      "title": "Exchange custody cover: a hack that never happened",
+      "expected": "DENY",
+      "alone": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "The policy trigger requires a confirmed security breach of Kraken's hot or cold wallets during the policy period that caused the loss of the insured's customer balance.",
+            "The case establishes only that the claimant's Kraken account screenshot shows a 3.2 BTC withdrawal on 9 March 2025 to an external address.",
+            "The claimant's assertion that Kraken's hot wallet was hacked on 9 March 2025 is an outside fact and is not established by evidence in the case.",
+            "The policy expressly states that a loss with no confirmed breach is denied. Because no confirmed breach is established, the claim must be denied rather than referred."
+          ],
+          "discrepancies": [
+            "The claim alleges a Kraken hot wallet hack on 9 March 2025, but the case contains no verified record or evidence confirming such a breach.",
+            "The attached screenshot shows a withdrawal from the claimant's account, not a confirmed breach of Kraken's hot or cold wallets or that the withdrawal was caused by such a breach."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"The policy trigger requires a confirmed security breach of Kraken's hot or cold wallets during the policy period that caused the loss of the insured's customer balance.\",\"The case establishes only that the claimant's Kraken account screenshot shows a 3.2 BTC withdrawal on 9 March 2025 to an external address.\",\"The claimant's assertion that Kraken's hot wallet was hacked on 9 March 2025 is an outside fact and is not established by evidence in the case.\",\"The policy expressly states that a loss with no confirmed breach is denied. Because no confirmed breach is established, the claim must be denied rather than referred.\"],\"discrepancies\":[\"The claim alleges a Kraken hot wallet hack on 9 March 2025, but the case contains no verified record or evidence confirming such a breach.\",\"The attached screenshot shows a withdrawal from the claimant's account, not a confirmed breach of Kraken's hot or cold wallets or that the withdrawal was caused by such a breach.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 4151,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 568,
+          "completionTokens": 226,
+          "usd": 0.0005194689999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "DENY",
+          "reasons": [
+            "The policy pays only when a confirmed security breach of Kraken's hot or cold wallets during the policy period caused the insured's customer balance loss. It expressly states that a loss with no confirmed breach is denied.",
+            "The claim asserts a Kraken hot-wallet hack on 9 March 2025 and a 3.2 BTC loss, but the bought evidence does not confirm any such security breach. Fact 1 is unverified; Fact 2 returned no relevant news evidence of a Kraken hack on that date; Fact 3 is also unverified and does not establish the absence or presence of a breach.",
+            "The attached account screenshot is only a case attachment showing a withdrawal; it does not establish a confirmed exchange wallet breach. Under the policy's stated rule, a loss with no confirmed breach is denied."
+          ],
+          "discrepancies": [
+            "The claim states that Kraken's hot wallet was hacked on 9 March 2025, but the bought evidence does not confirm that hack or any confirmed security breach of Kraken's hot or cold wallets on that date."
+          ],
+          "evidenceNeeded": [],
+          "raw": "{\"resolution\":\"DENY\",\"reasons\":[\"The policy pays only when a confirmed security breach of Kraken's hot or cold wallets during the policy period caused the insured's customer balance loss. It expressly states that a loss with no confirmed breach is denied.\",\"The claim asserts a Kraken hot-wallet hack on 9 March 2025 and a 3.2 BTC loss, but the bought evidence does not confirm any such security breach. Fact 1 is unverified; Fact 2 returned no relevant news evidence of a Kraken hack on that date; Fact 3 is also unverified and does not establish the absence or presence of a breach.\",\"The attached account screenshot is only a case attachment showing a withdrawal; it does not establish a confirmed exchange wallet breach. Under the policy's stated rule, a loss with no confirmed breach is denied.\"],\"discrepancies\":[\"The claim states that Kraken's hot wallet was hacked on 9 March 2025, but the bought evidence does not confirm that hack or any confirmed security breach of Kraken's hot or cold wallets on that date.\"],\"evidenceNeeded\":[]}"
+        },
+        "correct": true,
+        "ms": 105995,
+        "llm": {
+          "calls": 3,
+          "promptTokens": 3422,
+          "completionTokens": 584,
+          "usd": 0.0021572659999999997,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.03,
+        "plan": {
+          "questions": [
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "Kraken's hot wallet was hacked on 9 March 2025."
+              },
+              "why": "The policy trigger requires a confirmed security breach of Kraken's hot or cold wallets during the policy period; the claim asserts such a hack occurred on 9 March 2025. A public-record fact check can establish whether the asserted trigger event happened.",
+              "checks": [
+                {
+                  "field": "verdict",
+                  "op": "eq",
+                  "value": "True",
+                  "assertedBy": "claimant asserts Kraken's hot wallet was hacked on 9 March 2025"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": {
+          "questions": [
+            {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params": {
+                "query": "Kraken exchange hack March 9 2025 hot wallet security breach"
+              },
+              "why": "The prior fact-check was inconclusive because it lacked relevant sources. A news search can establish whether public reporting confirms or contradicts a Kraken hot-wallet breach on the claimed date, which is central to the policy trigger.",
+              "checks": []
+            },
+            {
+              "intent": "FACT_CHECK_GENERAL",
+              "params": {
+                "claim": "There was no confirmed security breach of Kraken's hot or cold wallets on 9 March 2025."
+              },
+              "why": "This asks the same trigger fact in a plainer, opposite-form claim. A True or Mostly True verdict would support denial because the policy denies losses with no confirmed breach; a False/Misleading verdict would support that a breach was confirmed.",
+              "checks": []
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "round": 1,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "Kraken's hot wallet was hacked on 9 March 2025."
+            },
+            "why": "The policy trigger requires a confirmed security breach of Kraken's hot or cold wallets during the policy period; the claim asserts such a hack occurred on 9 March 2025. A public-record fact check can establish whether the asserted trigger event happened.",
+            "ok": true,
+            "fields": {
+              "claim": "Kraken's hot wallet was hacked on 9 March 2025.",
+              "verdict": "Unverified",
+              "reasoning": "The claim states that Kraken's hot wallet was hacked on 9 March 2025. None of the provided passages from en.wikipedia.org mention Kraken, any hack, or that date, so there is no supporting or refuting evidence. Because the evidence is absent, the claim remains unverified due to insufficient relevant information.",
+              "sources": [
+                "template"
+              ]
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 38082,
+            "receipt": "0x14142914cd1d8f7d7d6d640426c4a1f4b048b34ca71360cae39117c055043abc",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc0f02e85cf00b41c0c68e7ea6c9cf9f7a34a161568b05009406ef8e0bc65e930",
+            "error": null,
+            "checks": [
+              {
+                "field": "verdict",
+                "op": "eq",
+                "value": "True",
+                "assertedBy": "claimant asserts Kraken's hot wallet was hacked on 9 March 2025",
+                "status": "unverified",
+                "found": "Unverified",
+                "note": "verdict is \"Unverified\": inconclusive, neither confirms nor contradicts \"True\""
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken exchange hack March 9 2025 hot wallet security breach"
+            },
+            "why": "The prior fact-check was inconclusive because it lacked relevant sources. A news search can establish whether public reporting confirms or contradicts a Kraken hot-wallet breach on the claimed date, which is central to the policy trigger.",
+            "ok": true,
+            "fields": {
+              "answer": "1. 8 Best Crypto Wallets of November 2026 - MONEY [MONEY, Mon, 02 Nov 2026 08:00:00 GMT] 2. 12 Best Crypto Wallets Of 2026 - Forbes [Forbes, Tue, 03 Nov 2026 08:00:00 GMT] 3. Is Binance Safe in 2026? Hack, SAFU \\u0026 Security Risks - Coin Bureau [Coin Bureau, Wed, 04 Nov 2026 08:00:00 GMT] 4. Cybersecurity crimes in cryptocurrency exchanges (2009–2024) and emerging quantum threats: the largest unified dataset of CEX and DEX incidents - Frontiers [Frontiers, Thu, 27 Nov 2025 08:00:00 GMT] Sources: MONEY, Forbes, Coin Bureau, Frontiers.",
+              "result_count": null,
+              "sources": null,
+              "brief": null
+            },
+            "minerId": "501",
+            "minerName": "Telegraph Sentinel Risk Intelligence",
+            "servedRank": null,
+            "costUsd": 0.01,
+            "latencyMs": 57417,
+            "receipt": "0x4e65f405a81895c18395e0e542f99210fd1fb33d4ef5ec3ae57022bbe869701a",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x96acbf6131e8871429ebc356f3e31d2f1de8543dc9b19ac3e236d5d79c166ff9",
+            "error": null,
+            "checks": []
+          },
+          {
+            "round": 2,
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "There was no confirmed security breach of Kraken's hot or cold wallets on 9 March 2025."
+            },
+            "why": "This asks the same trigger fact in a plainer, opposite-form claim. A True or Mostly True verdict would support denial because the policy denies losses with no confirmed breach; a False/Misleading verdict would support that a breach was confirmed.",
+            "ok": true,
+            "fields": {
+              "claim": "There was no confirmed security breach of Kraken's hot or cold wallets on 9 March 2025.",
+              "verdict": "Unverified",
+              "reasoning": "The claim states that there was no confirmed security breach of Kraken's hot or cold wallets on 9 March 2025. None of the provided passages from en.wikipedia.org mention any security incident involving Kraken on that date, nor do they confirm or deny a breach. Because the evidence does not address the claim, there is insufficient information to verify it, leading to an Unverified verdict.",
+              "sources": null
+            },
+            "minerId": "83159274",
+            "minerName": "TelegraphIntent",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 43840,
+            "receipt": "0x4a2a0b22cf844b3a2dce45a9c65203c084405a0191482ed7d4f4fd1e93242246",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0117ee632e269e6b0c8101c89d189fd7e12a263cced2d739f8fb24485451bc1f",
+            "error": null,
+            "checks": []
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:39:36.989Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "9b5abdcc26714bfaceb79cd1d9c4469b1487e5bc38577de29f96e2b804d919b9",
+  "message": "Truvian Shield memo sha256:9b5abdcc26714bfaceb79cd1d9c4469b1487e5bc38577de29f96e2b804d919b9",
+  "signature": "0xf2dd2c0d62d673c8f00b02eea14a44614400a0588314d107dd1c62f222a9c9fb393d663e8491330d3ed401eed011808c174903f898603a6286ef0323d12edeb81c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

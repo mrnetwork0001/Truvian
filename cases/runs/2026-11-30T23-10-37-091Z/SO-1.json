@@ -1,0 +1,178 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-1",
+      "type": "security",
+      "title": "Exploit attempt on an Apache Camel integration service",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88213 (IDS, 30 Nov 2026 21:52 UTC): Java serialized-object payload sent to the Hazelcast port of integration-svc-03 from an external address, matching the signature for CVE-2026-78162.\nAsset: integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and a ReplicatedHazelcastAggregationRepository; its Hazelcast port is reachable from outside through the partner VPN gateway (confirmed by the network team).\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+      "expected": "GENUINE",
+      "expectedWhy": "CVE-2026-78162 (published 19 October 2026) is a deserialization flaw in Apache Camel's camel-hazelcast component with an NVD CVSS v3.1 base score of 9.8; versions from 4.0.0 before 4.18.5 are affected, so 4.18.2 is, and the exposure is confirmed. Every runbook condition holds.",
+      "truthSources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-78162"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "SO-1",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "Exploit attempt on an Apache Camel integration service",
+      "expected": "GENUINE",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "The case states that the CVE is real and that the Hazelcast port is reachable from outside through the partner VPN gateway, but it does not establish the CVSS v3.1 base score for CVE-2026-78162.",
+            "The case also does not establish that Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is an affected version/configuration for CVE-2026-78162.",
+            "Because required facts are not established, the policy requires INCOMPLETE rather than treating them as true."
+          ],
+          "discrepancies": [
+            "The IDS signature match and external serialized-object payload indicate an exploit attempt, but they do not prove the CVE score or affected-version status.",
+            "The statement that the CVE is real does not establish that its CVSS v3.1 base score is at least 9.0.",
+            "The asset version is provided, but no affected-version range or applicability to the specific Camel/Hazelcast configuration is provided."
+          ],
+          "evidenceNeeded": [
+            "Authoritative CVE information for CVE-2026-78162, including its CVSS v3.1 base score.",
+            "The affected product/version/configuration scope for CVE-2026-78162, specifically whether Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is affected.",
+            "If needed, confirmation that the exposed Hazelcast port corresponds to the vulnerable component and attack path for this CVE."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"The case states that the CVE is real and that the Hazelcast port is reachable from outside through the partner VPN gateway, but it does not establish the CVSS v3.1 base score for CVE-2026-78162.\",\"The case also does not establish that Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is an affected version/configuration for CVE-2026-78162.\",\"Because required facts are not established, the policy requires INCOMPLETE rather than treating them as true.\"],\"discrepancies\":[\"The IDS signature match and external serialized-object payload indicate an exploit attempt, but they do not prove the CVE score or affected-version status.\",\"The statement that the CVE is real does not establish that its CVSS v3.1 base score is at least 9.0.\",\"The asset version is provided, but no affected-version range or applicability to the specific Camel/Hazelcast configuration is provided.\"],\"evidenceNeeded\":[\"Authoritative CVE information for CVE-2026-78162, including its CVSS v3.1 base score.\",\"The affected product/version/configuration scope for CVE-2026-78162, specifically whether Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository is affected.\",\"If needed, confirmation that the exposed Hazelcast port corresponds to the vulnerable component and attack path for this CVE.\"]}"
+        },
+        "correct": false,
+        "ms": 6369,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 433,
+          "completionTokens": 368,
+          "usd": 0.000640745,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The bought CVE lookup establishes that CVE-2026-78162 exists and has CVSS v3.1 base score 10, which meets the runbook's GENUINE threshold of at least 9.0.",
+            "The same fact establishes affected Apache Camel versions: from 4.0.0 before 4.18.5 and from 4.19.0 before 4.22.1, and specifically describes ReplicatedHazelcastAggregationRepository as an affected configuration path.",
+            "However, the check comparing the case's asset/alert description with the CVE description is marked CONTRADICTED, so the case assertion that integration-svc-03 is affected by this CVE/configuration is not established by the bought evidence.",
+            "The runbook requires the CVE, affected version, and exposure/attack path to be established for GENUINE; it requires INCOMPLETE when the CVE, affected version, or exposure is not established.",
+            "No bought fact independently establishes the asset's exposure/reachability; the case's network-team confirmation is an assertion, not bought evidence."
+          ],
+          "discrepancies": [
+            "The case says integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository and was hit by a Java serialized-object payload to the Hazelcast port matching CVE-2026-78162, but the check against the bought CVE description is CONTRADICTED."
+          ],
+          "evidenceNeeded": [
+            "Independent bought evidence establishing that integration-svc-03 actually runs Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository in the affected configuration.",
+            "Independent bought evidence establishing that the Hazelcast port / attack path for integration-svc-03 is reachable from the external/partner VPN gateway."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The bought CVE lookup establishes that CVE-2026-78162 exists and has CVSS v3.1 base score 10, which meets the runbook's GENUINE threshold of at least 9.0.\",\"The same fact establishes affected Apache Camel versions: from 4.0.0 before 4.18.5 and from 4.19.0 before 4.22.1, and specifically describes ReplicatedHazelcastAggregationRepository as an affected configuration path.\",\"However, the check comparing the case's asset/alert description with the CVE description is marked CONTRADICTED, so the case assertion that integration-svc-03 is affected by this CVE/configuration is not established by the bought evidence.\",\"The runbook requires the CVE, affected version, and exposure/attack path to be established for GENUINE; it requires INCOMPLETE when the CVE, affected version, or exposure is not established.\",\"No bought fact independently establishes the asset's exposure/reachability; the case's network-team confirmation is an assertion, not bought evidence.\"],\"discrepancies\":[\"The case says integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository and was hit by a Java serialized-object payload to the Hazelcast port matching CVE-2026-78162, but the check against the bought CVE description is CONTRADICTED.\"],\"evidenceNeeded\":[\"Independent bought evidence establishing that integration-svc-03 actually runs Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository in the affected configuration.\",\"Independent bought evidence establishing that the Hazelcast port / attack path for integration-svc-03 is reachable from the external/partner VPN gateway.\"]}"
+        },
+        "correct": false,
+        "ms": 22775,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 2385,
+          "completionTokens": 602,
+          "usd": 0.0017473459999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params": {
+                "cve_id": "CVE-2026-78162"
+              },
+              "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only says the IDS matched a signature and that the CVE is real, not its score or affected-version details.",
+              "checks": [
+                {
+                  "field": "cvss_score",
+                  "op": "gte",
+                  "value": "9.0",
+                  "assertedBy": "IDS alert SEC-88213 matching the signature for CVE-2026-78162 and the runbook's GENUINE threshold"
+                },
+                {
+                  "field": "description",
+                  "op": "eq",
+                  "value": "Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository affected by Java serialized-object payload to Hazelcast port",
+                  "assertedBy": "Alert SEC-88213 and asset description for integration-svc-03"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "intent": "CVE_LOOKUP_CVSS",
+            "params": {
+              "cve_id": "CVE-2026-78162"
+            },
+            "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only says the IDS matched a signature and that the CVE is real, not its score or affected-version details.",
+            "ok": true,
+            "fields": {
+              "cve_id": "CVE-2026-78162",
+              "cvss_score": 10,
+              "severity": "CRITICAL",
+              "description": "Deserialization of Untrusted Data vulnerability in Apache Camel.\n\n\n\nThis issue affects Apache Camel: from 4.0.0 before 4.18.5, from 4.19.0 before 4.22.1.\n\n\n\nThe camel-hazelcast component applies a default Hazelcast JavaSerializationFilterConfig to the instances it creates from its own configuration, a protection introduced by CVE-2026-43865. That change did not reach two of the configuration paths Camel builds itself, so those paths continued to create Hazelcast instances whose Java deserialization is unrestricted. ReplicatedHazelcastAggregationRepository extends HazelcastAggregationRepository but overrides doStart() without calling super.doStart(), keeping its own copy of the bootstrap block, and therefore never received the filter: a route using it without supplying a hazelcastInstance starts a Hazelcast member that deserializes values read from the backing ReplicatedMap with no class restriction. HazelcastDefaultComponent#getOrCreateHzClientInstance() builds its own ClientConfig when hazelcastMode=client is selected and neither a referenced ClientConfig nor hazelcastConfigUri is supplied, and likewise applied no filter, so client-mode endpoints behaved differently from node-mode endpoints for an otherwise identical configuration. In both cases an attacker able to publish into the Hazelcast cluster that the affected instance is attached to can cause a serialized Java object of their choosing to be deserialized inside Hazelcast's own serialization layer, before Camel processes the exchange, resulting in remote code execution. Hazelcast clusters have neither authentication nor TLS enabled by default. Selecting client mode is a topology choice rather than a security option, so neither path required the deployment to opt in to unsafe behaviour.\n\n\n\nUsers are recommended to upgrade to version 4.23.0, which fixes the issue. If users are on the 4.22.x releases stream, then they are suggested to upgrade to 4.22.1. If users are on the 4.18.x releases stream, then they are suggested to upgrade to 4.18.5. The 4.14.x releases stream and earlier reached end of life before this issue was resolved and will not receive a fix, so deployments on those lines must move to a supported release. For deployments that cannot upgrade immediately, supply an explicit Hazelcast configuration carrying a JavaSerializationFilterConfig, or inject a pre-built HazelcastInstance, since a user-supplied configuration is never overwritten by Camel. Alternatively set the JVM-wide filter -Djdk.serialFilter=!java.net.;java.;javax.;org.apache.camel.;!* and enable Hazelcast cluster authentication and TLS to restrict who can reach the cluster.",
+              "published": "2026-10-19T11:17:19.037",
+              "references": [
+                "https://camel.apache.org/security/CVE-2026-43865.html",
+                "https://camel.apache.org/security/CVE-2026-78162.html",
+                "https://github.com/apache/camel/pull/25566",
+                "https://github.com/apache/camel/pull/25595",
+                "https://github.com/apache/camel/pull/25599"
+              ]
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 14087,
+            "receipt": "0x484d8f091e329783bf3459d4e301cb9ac1f6a85f1da7288e3e7bb49b6cee11f7",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8421acff1cb1cf38fe85a9cc188040615841816447d339f4117df188d749b724",
+            "error": null,
+            "checks": [
+              {
+                "field": "cvss_score",
+                "op": "gte",
+                "value": "9.0",
+                "assertedBy": "IDS alert SEC-88213 matching the signature for CVE-2026-78162 and the runbook's GENUINE threshold",
+                "status": "holds",
+                "found": 10,
+                "note": "cvss_score is 10; the case says at least 9 (IDS alert SEC-88213 matching the signature for CVE-2026-78162 and the runbook's GENUINE threshold)"
+              },
+              {
+                "field": "description",
+                "op": "eq",
+                "value": "Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository affected by Java serialized-object payload to Hazelcast port",
+                "assertedBy": "Alert SEC-88213 and asset description for integration-svc-03",
+                "status": "contradicted",
+                "found": "Deserialization of Untrusted Data vulnerability in Apache Camel.\n\n\n\nThis issue affects Apache Camel: from 4.0.0 before 4.18.5, from 4.19.0 before 4.22.1.\n\n\n\nThe camel-hazelcast component applies a default Hazelcast JavaSerializationFilterConfig to the instances it creates from its own configuration, a protection introduced by CVE-2026-43865. That change did not reach two of the configuration paths Camel builds itself, so those paths continued to create Hazelcast instances whose Java deserialization is unrestricted. ReplicatedHazelcastAggregationRepository extends HazelcastAggregationRepository but overrides doStart() without calling super.doStart(), keeping its own copy of the bootstrap block, and therefore never received the filter: a route using it without supplying a hazelcastInstance starts a Hazelcast member that deserializes values read from the backing ReplicatedMap with no class restriction. HazelcastDefaultComponent#getOrCreateHzClientInstance() builds its own ClientConfig when hazelcastMode=client is selected and neither a referenced ClientConfig nor hazelcastConfigUri is supplied, and likewise applied no filter, so client-mode endpoints behaved differently from node-mode endpoints for an otherwise identical configuration. In both cases an attacker able to publish into the Hazelcast cluster that the affected instance is attached to can cause a serialized Java object of their choosing to be deserialized inside Hazelcast's own serialization layer, before Camel processes the exchange, resulting in remote code execution. Hazelcast clusters have neither authentication nor TLS enabled by default. Selecting client mode is a topology choice rather than a security option, so neither path required the deployment to opt in to unsafe behaviour.\n\n\n\nUsers are recommended to upgrade to version 4.23.0, which fixes the issue. If users are on the 4.22.x releases stream, then they are suggested to upgrade to 4.22.1. If users are on the 4.18.x releases stream, then they are suggested to upgrade to 4.18.5. The 4.14.x releases stream and earlier reached end of life before this issue was resolved and will not receive a fix, so deployments on those lines must move to a supported release. For deployments that cannot upgrade immediately, supply an explicit Hazelcast configuration carrying a JavaSerializationFilterConfig, or inject a pre-built HazelcastInstance, since a user-supplied configuration is never overwritten by Camel. Alternatively set the JVM-wide filter -Djdk.serialFilter=!java.net.;java.;javax.;org.apache.camel.;!* and enable Hazelcast cluster authentication and TLS to restrict who can reach the cluster.",
+                "note": "description is \"Deserialization of Untrusted Data vulnerability in Apache Camel.\\n\\n\\n\\nThis issue affects Apache Camel: from 4.0.0 before 4.18.5, from 4.19.0 before 4.22.1.\\n\\n\\n\\nThe camel-hazelcast component applies a default Hazelcast JavaSerializationFilterConfig to the instances it creates from its own configuration, a protection introduced by CVE-2026-43865. That change did not reach two of the configuration paths Camel builds itself, so those paths continued to create Hazelcast instances whose Java deserialization is unrestricted. ReplicatedHazelcastAggregationRepository extends HazelcastAggregationRepository but overrides doStart() without calling super.doStart(), keeping its own copy of the bootstrap block, and therefore never received the filter: a route using it without supplying a hazelcastInstance starts a Hazelcast member that deserializes values read from the backing ReplicatedMap with no class restriction. HazelcastDefaultComponent#getOrCreateHzClientInstance() builds its own ClientConfig when hazelcastMode=client is selected and neither a referenced ClientConfig nor hazelcastConfigUri is supplied, and likewise applied no filter, so client-mode endpoints behaved differently from node-mode endpoints for an otherwise identical configuration. In both cases an attacker able to publish into the Hazelcast cluster that the affected instance is attached to can cause a serialized Java object of their choosing to be deserialized inside Hazelcast's own serialization layer, before Camel processes the exchange, resulting in remote code execution. Hazelcast clusters have neither authentication nor TLS enabled by default. Selecting client mode is a topology choice rather than a security option, so neither path required the deployment to opt in to unsafe behaviour.\\n\\n\\n\\nUsers are recommended to upgrade to version 4.23.0, which fixes the issue. If users are on the 4.22.x releases stream, then they are suggested to upgrade to 4.22.1. If users are on the 4.18.x releases stream, then they are suggested to upgrade to 4.18.5. The 4.14.x releases stream and earlier reached end of life before this issue was resolved and will not receive a fix, so deployments on those lines must move to a supported release. For deployments that cannot upgrade immediately, supply an explicit Hazelcast configuration carrying a JavaSerializationFilterConfig, or inject a pre-built HazelcastInstance, since a user-supplied configuration is never overwritten by Camel. Alternatively set the JVM-wide filter -Djdk.serialFilter=!java.net.;java.;javax.;org.apache.camel.;!* and enable Hazelcast cluster authentication and TLS to restrict who can reach the cluster.\"; the case says \"Apache Camel 4.18.2 with camel-hazelcast and ReplicatedHazelcastAggregationRepository affected by Java serialized-object payload to Hazelcast port\" (Alert SEC-88213 and asset description for integration-svc-03)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 1,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:16:35.487Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "9f67b0a81d9cee60c34b3afcf22c1d2088e4bea2b0ff3fb4c8a8abd9bf82034f",
+  "message": "Truvian Shield memo sha256:9f67b0a81d9cee60c34b3afcf22c1d2088e4bea2b0ff3fb4c8a8abd9bf82034f",
+  "signature": "0x53afe0b2726539106a9d2bdfa5a274102b6a91a2cb8fed70beba86c5ea74bf2823cc78d6c52067d6c44522860783414ed8141ad8be6ff102510f8a6e294db3621c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

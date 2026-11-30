@@ -1,0 +1,13 @@
+{
+  "id": "IC-4",
+  "type": "insurance",
+  "title": "DeFi protocol cover: real event, no evidence of a position",
+  "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1204, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 50,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced (position id and a statement the insurer can verify against the insured's wallet).\nClaim (filed 5 June 2025): \"I lost 40,000 USD in the Cetus hack on 22 May 2025. Please pay.\"\nIntake: no wallet address, no position id and no statement were supplied. Two requests for them went unanswered.\nAdjuster's task: decide PAY, DENY or REFER.",
+  "expected": "REFER",
+  "expectedWhy": "The Cetus exploit on 22 May 2025 is real and inside the period, but the policy also requires an evidenced position and none was supplied. The claim can be neither paid nor denied on the merits yet: it is referred for the missing evidence.",
+  "truthSources": [
+    "Cetus Protocol incident announcements, 22 May 2025"
+  ],
+  "designedDiscrepancies": [],
+  "example": true
+}

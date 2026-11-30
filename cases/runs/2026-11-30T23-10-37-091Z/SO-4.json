@@ -1,0 +1,175 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-4",
+      "type": "security",
+      "title": "SBOM finding with no package version",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Finding SEC-88260 (SBOM scanner, 30 Nov 2026 22:12 UTC): \"CVE-2024-3094 (xz backdoor) on build-runner-07. Package: xz-utils. Version: unknown (the scanner could not read the package database).\"\nAsset: build-runner-07, internal CI runner, SSH reachable from the corporate network.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing.",
+      "expected": "INCOMPLETE",
+      "expectedWhy": "CVE-2024-3094 is real and scored 10.0 CRITICAL by NVD, but only xz-utils 5.6.0 and 5.6.1 are affected and the finding has no version. The affected-version condition is not established, so the finding is incomplete: get the installed xz-utils version.",
+      "truthSources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+      ],
+      "designedDiscrepancies": []
+    },
+    "result": {
+      "id": "SO-4",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "SBOM finding with no package version",
+      "expected": "INCOMPLETE",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "The case states the package version is unknown because the scanner could not read the package database, so it is not established that build-runner-07 runs an affected version of xz-utils.",
+            "Because a required fact is not established, the policy requires INCOMPLETE and naming what is missing, not treating the finding as genuine or false alarm."
+          ],
+          "discrepancies": [
+            "Finding reports package xz-utils with version unknown, so the affected-version condition is not established.",
+            "The case says the CVE is real but does not provide the CVSS v3.1 base score, so the score threshold is not established from the case text.",
+            "SSH reachability from the corporate network is stated, but the runbook's required attack path reachability for this CVE is not established."
+          ],
+          "evidenceNeeded": [
+            "Evidence establishing the installed xz-utils package version on build-runner-07 and whether it is affected by CVE-2024-3094.",
+            "Evidence establishing the CVE-2024-3094 CVSS v3.1 base score and whether it is at least 9.0.",
+            "Evidence establishing that the attack path for CVE-2024-3094 is reachable on this asset."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"The case states the package version is unknown because the scanner could not read the package database, so it is not established that build-runner-07 runs an affected version of xz-utils.\",\"Because a required fact is not established, the policy requires INCOMPLETE and naming what is missing, not treating the finding as genuine or false alarm.\"],\"discrepancies\":[\"Finding reports package xz-utils with version unknown, so the affected-version condition is not established.\",\"The case says the CVE is real but does not provide the CVSS v3.1 base score, so the score threshold is not established from the case text.\",\"SSH reachability from the corporate network is stated, but the runbook's required attack path reachability for this CVE is not established.\"],\"evidenceNeeded\":[\"Evidence establishing the installed xz-utils package version on build-runner-07 and whether it is affected by CVE-2024-3094.\",\"Evidence establishing the CVE-2024-3094 CVSS v3.1 base score and whether it is at least 9.0.\",\"Evidence establishing that the attack path for CVE-2024-3094 is reachable on this asset.\"]}"
+        },
+        "correct": true,
+        "ms": 4835,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 403,
+          "completionTokens": 302,
+          "usd": 0.0005457019999999999,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.",
+            "The bought CVSS lookup establishes CVE-2024-3094 with score 10, which satisfies the score threshold.",
+            "The case states the package version is unknown because the scanner could not read the package database, so the asset's affected version is not established.",
+            "No bought fact establishes the exposure/attack path reachability beyond the case assertion that the asset is SSH reachable from the corporate network.",
+            "Under the runbook, when the affected version or exposure is not established, the resolution is INCOMPLETE and the missing items must be named."
+          ],
+          "discrepancies": [],
+          "evidenceNeeded": [
+            "Established installed version of xz-utils/liblzma on build-runner-07 and whether it is an affected version for CVE-2024-3094.",
+            "Established exposure/attack path reachability for build-runner-07, including whether the relevant SSH/network path is reachable and exploitable for this CVE."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires GENUINE only when the alerted CVE exists with CVSS v3.1 base score at least 9.0, the asset runs an affected version, and the attack path is reachable.\",\"The bought CVSS lookup establishes CVE-2024-3094 with score 10, which satisfies the score threshold.\",\"The case states the package version is unknown because the scanner could not read the package database, so the asset's affected version is not established.\",\"No bought fact establishes the exposure/attack path reachability beyond the case assertion that the asset is SSH reachable from the corporate network.\",\"Under the runbook, when the affected version or exposure is not established, the resolution is INCOMPLETE and the missing items must be named.\"],\"discrepancies\":[],\"evidenceNeeded\":[\"Established installed version of xz-utils/liblzma on build-runner-07 and whether it is an affected version for CVE-2024-3094.\",\"Established exposure/attack path reachability for build-runner-07, including whether the relevant SSH/network path is reachable and exploitable for this CVE.\"]}"
+        },
+        "correct": true,
+        "ms": 27010,
+        "llm": {
+          "calls": 2,
+          "promptTokens": 1749,
+          "completionTokens": 418,
+          "usd": 0.001252042,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.01,
+        "plan": {
+          "questions": [
+            {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params": {
+                "cve_id": "CVE-2024-3094"
+              },
+              "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only asserts the CVE is real and does not give its score.",
+              "checks": [
+                {
+                  "field": "cvss_score",
+                  "op": "gte",
+                  "value": "9.0",
+                  "assertedBy": "SBOM finding SEC-88260 implies a high-severity xz backdoor alert, but does not state the score"
+                },
+                {
+                  "field": "severity",
+                  "op": "eq",
+                  "value": "CRITICAL",
+                  "assertedBy": "SBOM finding SEC-88260 labels it as the xz backdoor, but does not state severity"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "facts": [
+          {
+            "intent": "CVE_LOOKUP_CVSS",
+            "params": {
+              "cve_id": "CVE-2024-3094"
+            },
+            "why": "The runbook turns on whether the alerted CVE exists and has a CVSS v3.1 base score of at least 9.0; the case only asserts the CVE is real and does not give its score.",
+            "ok": true,
+            "fields": {
+              "cve_id": "CVE-2024-3094",
+              "cvss_score": 10,
+              "severity": "CRITICAL",
+              "description": "Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \r\nThrough a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file existing in the source code, which is then used to modify specific functions in the liblzma code. This results in a modified liblzma library that can be used by any software linked against this library, intercepting and modifying the data interaction with this library.",
+              "published": "2024-03-29T17:15:21.150",
+              "references": [
+                "https://access.redhat.com/security/cve/CVE-2024-3094",
+                "https://bugzilla.redhat.com/show_bug.cgi?id=2272210",
+                "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+                "https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users",
+                "http://www.openwall.com/lists/oss-security/2024/03/29/10"
+              ]
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "servedRank": 1,
+            "costUsd": 0.01,
+            "latencyMs": 20338,
+            "receipt": "0x2ec524bcfaa699b139e153a5f6c3ce08419b82624bdf55aac84ef65141b9dee0",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf25e36446a9fc51b28b19298b4f420ea2ae061eccfc540efb29e816adb4ff0e5",
+            "error": null,
+            "checks": [
+              {
+                "field": "cvss_score",
+                "op": "gte",
+                "value": "9.0",
+                "assertedBy": "SBOM finding SEC-88260 implies a high-severity xz backdoor alert, but does not state the score",
+                "status": "holds",
+                "found": 10,
+                "note": "cvss_score is 10; the case says at least 9 (SBOM finding SEC-88260 implies a high-severity xz backdoor alert, but does not state the score)"
+              },
+              {
+                "field": "severity",
+                "op": "eq",
+                "value": "CRITICAL",
+                "assertedBy": "SBOM finding SEC-88260 labels it as the xz backdoor, but does not state severity",
+                "status": "holds",
+                "found": "CRITICAL",
+                "note": "severity is \"CRITICAL\"; the case says \"CRITICAL\" (SBOM finding SEC-88260 labels it as the xz backdoor, but does not state severity)"
+              }
+            ]
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:18:14.723Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "66327a7cb86f430f8033ceab3239b5b275c5060efd55e126a8624f0e238a5ffc",
+  "message": "Truvian Shield memo sha256:66327a7cb86f430f8033ceab3239b5b275c5060efd55e126a8624f0e238a5ffc",
+  "signature": "0xdeb6619f0882066ebd8cd260dc5ff19d60f25cedc022537a2401b0eabe5b7dc3463cd1702294faba5a9b9970a6f4993106f0ae09fbae1527c49aff1adcecc07f1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

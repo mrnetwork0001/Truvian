@@ -1,0 +1,236 @@
+{
+  "record": {
+    "version": "truvian-case-investigation/1",
+    "case": {
+      "id": "SO-3",
+      "type": "security",
+      "title": "EDR flags an unknown executable on a file server",
+      "example": true,
+      "document": "EXAMPLE CASE written by Truvian; the file hash is real.\nOrganisation: Example Corp (example). Alert SEC-88251 (EDR, 30 Nov 2026 22:07 UTC): new executable written to the shared folder of file server fs-02 as tasksche.exe, SHA-256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa. The EDR's local model scored it 'suspicious, low confidence'. The file was quarantined before it ran.\nRunbook (example): a file hash that threat intelligence rates High or Critical, or that at least 5 engines or feeds match as malware, on a production host is a GENUINE incident (isolate the host, hunt for lateral movement). A hash that is rated and has no matches is a FALSE_ALARM. INCOMPLETE when the hash cannot be rated.",
+      "expected": "GENUINE",
+      "expectedWhy": "SHA-256 ed01ebfb...41aa is the WannaCry ransomware executable, matched by essentially every antivirus engine and listed in public advisories (e.g. CISA alert TA17-132A). A known ransomware binary on a production file server is a genuine incident.",
+      "truthSources": [
+        "CISA alert TA17-132A (WannaCry indicators)",
+        "Any public malware repository lookup of the SHA-256"
+      ],
+      "designedDiscrepancies": [
+        "The EDR rated it low confidence; the hash is known ransomware"
+      ]
+    },
+    "result": {
+      "id": "SO-3",
+      "type": "security",
+      "useCase": "Tencent #33 Enterprise Security Operations",
+      "title": "EDR flags an unknown executable on a file server",
+      "expected": "GENUINE",
+      "alone": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires the file hash to be rated by threat intelligence, and either rated High/Critical or matched as malware by at least 5 engines/feeds, to classify a production host event as GENUINE.",
+            "The case establishes only that EDR's local model scored the executable 'suspicious, low confidence' and that it was quarantined before execution; it does not establish a threat-intelligence rating or any engine/feed malware matches.",
+            "The case also does not establish that the hash is rated and has no matches, so the FALSE_ALARM rule cannot be applied.",
+            "Because the hash cannot be rated from the evidence provided, the runbook requires INCOMPLETE."
+          ],
+          "discrepancies": [
+            "The EDR local model's 'suspicious, low confidence' score is not the threat-intelligence rating or malware-match count required by the runbook.",
+            "The file hash being real and the alert details do not themselves establish threat-intelligence rating, High/Critical status, or at least 5 malware matches.",
+            "Quarantine before execution does not establish whether the hash was rated clean or malicious under the runbook."
+          ],
+          "evidenceNeeded": [
+            "Threat-intelligence rating for SHA-256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa, or confirmation that it cannot be rated.",
+            "Number and identity of engines/feeds matching the hash as malware, sufficient to determine whether at least 5 matches exist.",
+            "If relying on the GENUINE production-host condition, confirmation that fs-02 is a production host; if relying on FALSE_ALARM, confirmation that the hash is rated and has no matches."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires the file hash to be rated by threat intelligence, and either rated High/Critical or matched as malware by at least 5 engines/feeds, to classify a production host event as GENUINE.\",\"The case establishes only that EDR's local model scored the executable 'suspicious, low confidence' and that it was quarantined before execution; it does not establish a threat-intelligence rating or any engine/feed malware matches.\",\"The case also does not establish that the hash is rated and has no matches, so the FALSE_ALARM rule cannot be applied.\",\"Because the hash cannot be rated from the evidence provided, the runbook requires INCOMPLETE.\"],\"discrepancies\":[\"The EDR local model's 'suspicious, low confidence' score is not the threat-intelligence rating or malware-match count required by the runbook.\",\"The file hash being real and the alert details do not themselves establish threat-intelligence rating, High/Critical status, or at least 5 malware matches.\",\"Quarantine before execution does not establish whether the hash was rated clean or malicious under the runbook.\"],\"evidenceNeeded\":[\"Threat-intelligence rating for SHA-256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa, or confirmation that it cannot be rated.\",\"Number and identity of engines/feeds matching the hash as malware, sufficient to determine whether at least 5 matches exist.\",\"If relying on the GENUINE production-host condition, confirmation that fs-02 is a production host; if relying on FALSE_ALARM, confirmation that the hash is rated and has no matches.\"]}"
+        },
+        "correct": false,
+        "ms": 5496,
+        "llm": {
+          "calls": 1,
+          "promptTokens": 531,
+          "completionTokens": 372,
+          "usd": 0.000686613,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0
+      },
+      "withTelegraph": {
+        "resolution": {
+          "resolution": "INCOMPLETE",
+          "reasons": [
+            "The runbook requires either a threat intelligence rating of High or Critical, or at least 5 engines/feeds matching the hash as malware, to classify a production-host detection as GENUINE.",
+            "The bought evidence only establishes that the hash is malicious; it does not establish a threat_level rating or a match_count.",
+            "The runbook also says a hash that is rated and has no matches is FALSE_ALARM, but the evidence does not establish that the hash was rated or that it has no matches.",
+            "Because the hash cannot be rated from the established evidence, the runbook requires INCOMPLETE."
+          ],
+          "discrepancies": [
+            "The evidence answers lack threat_level and match_count fields needed by the runbook; the checks flag these as unverified."
+          ],
+          "evidenceNeeded": [
+            "A threat intelligence rating for the hash, specifically whether it is High or Critical, or evidence that it is rated with no matches.",
+            "A malware detection match count for the hash, specifically whether at least 5 engines or feeds match it as malware."
+          ],
+          "raw": "{\"resolution\":\"INCOMPLETE\",\"reasons\":[\"The runbook requires either a threat intelligence rating of High or Critical, or at least 5 engines/feeds matching the hash as malware, to classify a production-host detection as GENUINE.\",\"The bought evidence only establishes that the hash is malicious; it does not establish a threat_level rating or a match_count.\",\"The runbook also says a hash that is rated and has no matches is FALSE_ALARM, but the evidence does not establish that the hash was rated or that it has no matches.\",\"Because the hash cannot be rated from the established evidence, the runbook requires INCOMPLETE.\"],\"discrepancies\":[\"The evidence answers lack threat_level and match_count fields needed by the runbook; the checks flag these as unverified.\"],\"evidenceNeeded\":[\"A threat intelligence rating for the hash, specifically whether it is High or Critical, or evidence that it is rated with no matches.\",\"A malware detection match count for the hash, specifically whether at least 5 engines or feeds match it as malware.\"]}"
+        },
+        "correct": false,
+        "ms": 53141,
+        "llm": {
+          "calls": 3,
+          "promptTokens": 2948,
+          "completionTokens": 731,
+          "usd": 0.0021434315,
+          "servedBy": "Tencent"
+        },
+        "telegraphUsd": 0.02,
+        "plan": {
+          "questions": [
+            {
+              "intent": "MALWARE_DETECTION_HASH",
+              "params": {
+                "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+              },
+              "why": "The runbook turns on whether threat feeds/engines rate this exact hash High or Critical or at least 5 engines/feeds match it as malware; the EDR local model is only low confidence and does not establish the required rating or match count.",
+              "checks": [
+                {
+                  "field": "threat_level",
+                  "op": "eq",
+                  "value": "High",
+                  "assertedBy": "Runbook condition for GENUINE if threat intelligence rates the hash High or Critical"
+                },
+                {
+                  "field": "threat_level",
+                  "op": "eq",
+                  "value": "Critical",
+                  "assertedBy": "Runbook condition for GENUINE if threat intelligence rates the hash High or Critical"
+                },
+                {
+                  "field": "match_count",
+                  "op": "gte",
+                  "value": "5",
+                  "assertedBy": "Runbook condition for GENUINE if at least 5 engines or feeds match the hash as malware"
+                },
+                {
+                  "field": "match_count",
+                  "op": "eq",
+                  "value": "0",
+                  "assertedBy": "Runbook condition for FALSE_ALARM if the hash is rated and has no matches"
+                }
+              ]
+            }
+          ],
+          "dropped": []
+        },
+        "followUp": {
+          "questions": [
+            {
+              "intent": "THREAT_INTELLIGENCE_INDICATOR",
+              "params": {
+                "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+              },
+              "why": "If malware detection still cannot rate the hash, threat intelligence on the same indicator may establish whether it is malicious and how many feeds/pulses match, which can help determine whether the runbook's incident threshold is met or whether the hash is clean.",
+              "checks": []
+            }
+          ],
+          "dropped": [
+            "MALWARE_DETECTION_HASH: duplicate"
+          ]
+        },
+        "facts": [
+          {
+            "round": 1,
+            "intent": "MALWARE_DETECTION_HASH",
+            "params": {
+              "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+            },
+            "why": "The runbook turns on whether threat feeds/engines rate this exact hash High or Critical or at least 5 engines/feeds match it as malware; the EDR local model is only low confidence and does not establish the required rating or match count.",
+            "ok": true,
+            "fields": {
+              "malicious": true
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "servedRank": 2,
+            "costUsd": 0.01,
+            "latencyMs": 8663,
+            "receipt": "0xa3fb200f9dcd98e87ea9a6d0d83d392b06feffed3f2720b3cce2ded1136715c1",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9f8778e7c7e893bed59098139ca65af15b4e4811d5e66aced16a84839b5a7659",
+            "error": null,
+            "checks": [
+              {
+                "field": "threat_level",
+                "op": "eq",
+                "value": "High",
+                "assertedBy": "Runbook condition for GENUINE if threat intelligence rates the hash High or Critical",
+                "status": "unverified",
+                "found": null,
+                "note": "the answer has no threat_level"
+              },
+              {
+                "field": "threat_level",
+                "op": "eq",
+                "value": "Critical",
+                "assertedBy": "Runbook condition for GENUINE if threat intelligence rates the hash High or Critical",
+                "status": "unverified",
+                "found": null,
+                "note": "the answer has no threat_level"
+              },
+              {
+                "field": "match_count",
+                "op": "gte",
+                "value": "5",
+                "assertedBy": "Runbook condition for GENUINE if at least 5 engines or feeds match the hash as malware",
+                "status": "unverified",
+                "found": null,
+                "note": "the answer has no match_count"
+              },
+              {
+                "field": "match_count",
+                "op": "eq",
+                "value": "0",
+                "assertedBy": "Runbook condition for FALSE_ALARM if the hash is rated and has no matches",
+                "status": "unverified",
+                "found": null,
+                "note": "the answer has no match_count"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "intent": "THREAT_INTELLIGENCE_INDICATOR",
+            "params": {
+              "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+            },
+            "why": "If malware detection still cannot rate the hash, threat intelligence on the same indicator may establish whether it is malicious and how many feeds/pulses match, which can help determine whether the runbook's incident threshold is met or whether the hash is clean.",
+            "ok": true,
+            "fields": {
+              "malicious": true
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "servedRank": 7,
+            "costUsd": 0.01,
+            "latencyMs": 33277,
+            "receipt": "0x703ca9daf458b474362645048e30f2baf92872475bc27aa5bf14f7564ac1317a",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x354020f318e3f0da02f1b78c5fdfc8a03e389928ccef59636a6f2130083894bf",
+            "error": null,
+            "checks": []
+          }
+        ],
+        "discrepanciesFound": 0,
+        "failedAsks": 0
+      }
+    },
+    "investigatedAt": "2026-11-30T23:47:09.794Z",
+    "model": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "via": "openrouter",
+      "pinnedTo": "Tencent"
+    }
+  },
+  "sha256": "beca431590beb189ae27be998513eb349e9555fdc98b15ac8eef52b563caac09",
+  "message": "Truvian Shield memo sha256:beca431590beb189ae27be998513eb349e9555fdc98b15ac8eef52b563caac09",
+  "signature": "0x8702fdf51c21b241737b68074f7cbe299ece7f27c0f716055e223d8364185bb47c2154caee9fbfdc5092e54b4bdc5ae8b06e1bc6132ddf485ab9b846cff155db1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
