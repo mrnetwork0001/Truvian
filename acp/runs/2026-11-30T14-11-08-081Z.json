@@ -1,0 +1,39 @@
+{
+ "network": "mainnet",
+ "chainId": 8453,
+ "buyer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+ "truvian": "0x68c06925413593c1f374a4875e0a4fc2c7700e7e",
+ "results": [
+  {
+   "scenario": "intelligence: ETH price",
+   "jobId": "83096",
+   "provider": "0x68c06925413593c1f374a4875e0a4fc2c7700e7e",
+   "evaluator": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "status": "completed",
+   "reason": "0xa59430604d3db01931656687c581edd05b41275ca33baa6570cdae0e7680ff0b",
+   "deliverable": {
+    "product": "telegraphIntelligence",
+    "intent": "CRYPTO_PRICE_USD",
+    "params": {
+     "symbol": "ETH"
+    },
+    "answer": {
+     "price_usd": 1629.76
+    },
+    "fieldStatus": {
+     "price_usd": "ok"
+    },
+    "telegraph": {
+     "minerId": "20260828",
+     "minerName": "PREFLIGHT Infrastructure Signals",
+     "servedRank": 1,
+     "costUsd": 0.01,
+     "receipt": "0xafd58342c6fc312ef9aef61649931d363e0cca109b4604a1257e58afc052dd46",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x25dffa7a1814dc8de073e4fcb7ed13d6d54d043231541891c2b4ab4835a0a8c8",
+     "latencyMs": 9978
+    },
+    "note": "Bought from Telegraph's ranked miners through Truvian's escrow; the signal URL is the node's record of the answer."
+   }
+  }
+ ]
+}
