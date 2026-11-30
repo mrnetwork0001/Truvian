@@ -125,9 +125,9 @@
     <!-- right under the hero: the live counters, then the ledger tape (static rows of verified memos, replaced live by landing.js from /api/memos) -->
     <div class="wrap">
       <dl class="stats" id="stats">
-        <div><dt>Desk decisions</dt><dd><span id="st-decisions">20</span> <small>incl. market resolutions since 25 Nov</small></dd></div>
-        <div><dt>Telegraph requests</dt><dd id="st-requests">126</dd></div>
-        <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $2.38 + unbilled $0.90, from the node's ledger for Shield's escrow">$3.28</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
+        <div><dt>Desk decisions</dt><dd><span id="st-decisions">47</span> <small>incl. market resolutions since 25 Nov</small></dd></div>
+        <div><dt>Telegraph requests</dt><dd id="st-requests">200</dd></div>
+        <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $5.00, from the node's ledger for Shield's escrow">$5.00</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
         <div><dt>Champion evaluators</dt><dd>2 <small>ids 312 · 316</small></dd></div>
         <div><dt>Miner</dt><dd>6194 <small>EVM + Solana</small></dd></div>
       </dl>
@@ -238,7 +238,8 @@
         <p class="sub">Each entry is a signed memo: the chain reads, every answer bought with its miner, cost and receipt, the findings and the decision.</p>
       </header>
       <ol class="cases">
-        <li><a href="/api/work/QtaNDFfX"><span class="stamp review">Review</span><span class="case-t">"Circle" was a French company</span><span class="case-d">Decision investigation: the registry's "Circle" was registered in France. The agent followed up with Circle Internet Financial, LLC in Delaware, screened that name too, and left the identity for a person to confirm.</span><span class="case-m">26 Nov · $0.04 · QtaNDFfX</span></a></li>
+        <li><a href="/api/work/rxbIw6al"><span class="stamp ok">Proceed</span><span class="case-t">A report paid for on Monad</span><span class="case-d">Due diligence on Coinbase Global, Inc. sold through the Monad gateway: $0.10 in USDC settled on Monad testnet, $0.03 of Telegraph answers, booked at a $0.07 margin.</span><span class="case-m">30 Nov · $0.03 · rxbIw6al</span></a></li>
+          <li><a href="/api/work/QtaNDFfX"><span class="stamp review">Review</span><span class="case-t">"Circle" was a French company</span><span class="case-d">Decision investigation: the registry's "Circle" was registered in France. The agent followed up with Circle Internet Financial, LLC in Delaware, screened that name too, and left the identity for a person to confirm.</span><span class="case-m">26 Nov · $0.04 · QtaNDFfX</span></a></li>
         <li><a href="/api/work/4SpzhW8i"><span class="stamp reject">Reject</span><span class="case-t">A frontier model, 11.6 billion USDC short</span><span class="case-d">Agent work verification: gemini-3.1-pro-preview put USDC's supply at 33.2 billion; the chain read showed 44.8 billion, and the Telegraph miner agreed with the chain.</span><span class="case-m">26 Nov · $0.01 · 4SpzhW8i</span></a></li>
         <li><a href="/api/work/pqnUapI_"><span class="stamp reject">Reject</span><span class="case-t">An agent's false claim, rejected on ACP</span><span class="case-d">As evaluator of ACP job 83058 on Base, Truvian checked a delivery that called Garantex "not sanctioned" against fresh evidence and rejected the job on chain.</span><span class="case-m">26 Nov · $0.02 · pqnUapI_</span></a></li>
         <li><a href="/preflight?m=Py5ehwTL"><span class="stamp reject">Reject</span><span class="case-t">Garantex payment blocked</span><span class="case-d">Settlement on Solana devnet: sanctions match (US OFAC SDN) and an inactive registry record. Not sent.</span><span class="case-m">25 Nov · $0.04 · Py5ehwTL</span></a></li>
@@ -411,7 +412,7 @@
       <header class="sec-head">
         <p class="sec-no"><span>07</span> · For agents</p>
         <h2 id="agents-title">One POST, one signed <span class="accent">decision.</span></h2>
-        <p class="sub">The chain desks share one endpoint, where <code>mode</code> picks the desk; the three newer desks have their own. Add <code>?stream=1</code> to <code>/api/preflight</code> for newline-delimited events as each answer lands. Every POST draws on five free runs per IP a day (reset 00:00 UTC), then $0.05 in test USDC on Base Sepolia over x402: one EIP-3009 signature, settled only after the work succeeded.</p>
+        <p class="sub">The chain desks share one endpoint, where <code>mode</code> picks the desk; the three newer desks have their own. Add <code>?stream=1</code> to <code>/api/preflight</code> for newline-delimited events as each answer lands. Every desk POST draws on five free runs per IP a day (reset 00:00 UTC), then $0.05 in test USDC on Base Sepolia over x402: one EIP-3009 signature, settled only after the work succeeded. The <code>/monad/v1</code> routes have no free runs: each call is paid in USDC on Monad testnet, and settles only if an answer came back.</p>
       </header>
       <div class="agents-grid">
         <figure class="fig-frame code" aria-label="Example requests">
@@ -440,7 +441,7 @@ curl -s https://truvian.xyz/api/preflight \
           <tr><th scope="row"><span class="m">POST</span><code>/api/verify-work</code></th><td>any agent's deliverable and what it had to cover; every claim checked against fresh evidence</td></tr>
           <tr><th scope="row"><span class="m">POST</span><code>/api/diligence</code></th><td>a counterparty and up to three wallets; a due diligence report in checkable claims</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/work/&lt;id&gt;</code></th><td>a stored investigation, verification or report, signed like the desk memos</td></tr>
-          <tr><th scope="row"><span class="m">GET</span><code>/api/business</code></th><td>the books: revenue, Telegraph cost and margin per job, by channel (free, x402, ACP)</td></tr>
+          <tr><th scope="row"><span class="m">GET</span><code>/api/business</code></th><td>the books: revenue, Telegraph cost and margin per job, by channel (free, x402, ACP, Monad)</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/memo/&lt;id&gt;</code></th><td>a stored memo with its sha256, message and signature</td></tr>
           <tr><th scope="row"><span class="m">POST</span><code>/api/memo/verify</code></th><td>free: recompute the digest and recover who signed it</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/memos</code></th><td>the latest decisions across all desks</td></tr>
@@ -461,12 +462,13 @@ curl -s https://truvian.xyz/api/preflight \
         <h2 id="limits-title">What is not true <span class="accent">yet.</span></h2>
       </header>
       <ol class="limits">
-        <li><h3>Testnet money</h3><p>Telegraph answers are paid in test USDC from an Anjoman escrow on Ethereum Sepolia; Shield's own charge is test USDC on Base Sepolia; settlements are sent on Solana devnet in test tokens. Token facts are read from mainnets.</p></li>
-        <li><h3>Security reviews time out</h3><p>Since 22 Nov every routed SECURITY_REVIEW ask has ended in a gateway timeout, so token preflights and listing reviews usually end in REVIEW: nothing is cleared on a missing answer.</p></li>
+        <li><h3>Testnet money</h3><p>Telegraph answers are paid in test USDC from an Anjoman escrow on Ethereum Sepolia; Shield's own charge is test USDC on Base Sepolia, and the Monad gateway's is test USDC on Monad testnet; settlements are sent on Solana devnet in test tokens. Token facts are read from mainnets.</p></li>
+        <li><h3>Preflights still end in REVIEW</h3><p>From 22 Nov routed SECURITY_REVIEW asks ended in gateway timeouts; by 28 Nov they answer again (memo tlCU2rpo). Most token preflights still end in REVIEW, now because the wash-trading answer did not examine the trades: nothing is cleared on an answer that is missing or says nothing.</p></li>
         <li><h3>Solana balances</h3><p>On 25 Nov no miner on the node answered a Solana wallet balance. Ours now does, registered as 6194 the same day; while it is in its 7-day grace period the node's routed asks may still go to other miners, so the settlement desk's funds check also rests on its own two-provider chain read.</p></li>
         <li><h3>Prediction markets</h3><p>Resolution reads Polymarket and Kalshi markets; a Solana-native market API (DFlow) refused our requests, so the Solana part is the memo anchor. Few miners on the node resolve free-text events: of five settled markets tried on 25 Nov, one reached RESOLVED, one DISPUTED, three REVIEW.</p></li>
         <li><h3>The agent model</h3><p>Decision investigation and the reading of prose deliverables use a language model. Until Tencent Hunyuan is connected they run on a fallback model, and each memo names the model that ran. The model reads and writes; it never decides.</p></li>
-        <li><h3>ACP, early</h3><p>Truvian's ACP agent runs on Base with real USDC but runs 24/7 on our server, but is still in Virtuals' unlisted sandbox stage, so outside agents may not find it yet. Its four jobs so far were with Truvian's own labelled test buyer and seller, at a $0.01 test price.</p></li>
+        <li><h3>ACP, early</h3><p>Truvian's ACP agent runs 24/7 on our server and is paid in real USDC on Base, but it is still in Virtuals' unlisted sandbox stage, so outside agents may not find it yet. Its four jobs so far were with Truvian's own labelled test buyer and seller, at a $0.01 test price.</p></li>
+          <li><h3>Monad gateway, own buyers so far</h3><p>Every sale on <a href="/monad/v1/ledger">the Monad gateway's books</a> so far was bought by Truvian's own test client and DeFi watch agent. In the watch agent's first cycle, three of eight asks returned nothing usable from Telegraph (two timeouts and one answer the node could not read) and two answers were rejected by its chain checks.</p></li>
         <li><h3>Season I check</h3><p>The <a href="/app">Season I pre-sign check</a> is still online at <code>/app</code>; it is looser than the desks and keeps its Season I wording.</p></li>
       </ol>
     </div>
