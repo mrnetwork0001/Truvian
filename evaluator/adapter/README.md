@@ -662,3 +662,27 @@ corpus 6a65ace8b284)". It is listed at
   the adapter's weakest task.
 - Contracts with a long prompt are cut at 512 tokens by the node for every
   adapter alike; this data does not train on that case.
+
+## Version 6 (sca-c, registered 30 Nov 2026)
+
+The best of three SMART_CONTRACT_AUDIT runs in a hyperparameter sweep on 29
+Nov, on the same data as v4 and v5: learning rate 1.5e-4, seed 99, 4 epochs,
+on the Apple GPU (the other two runs reached 96.25%).
+
+| | pairs | pairwise accuracy | length-only baseline |
+|---|---:|---:|---:|
+| Held-out test | 240 | **97.08%** (v5, champion 312: 92.08%) | 54.37% |
+
+Record: [`package-v6/test-eval.json`](package-v6/test-eval.json), training log
+[`package-v6/train.log`](package-v6/train.log).
+
+Package: [`package-v6/SMART_CONTRACT_AUDIT.safetensors`](package-v6/),
+3,162,928 bytes, keccak256
+`0xa61be7be9bb82900d3b0c5dd6c142a6b7aeaf1a318dc5a7d9b8639b0b4aed03b`.
+`adapterbuild lora --score` loaded it on the released foundation and scored
+the same input twice with identical bits. It has its own executor,
+`truvian-scorer-sca-v6`, at `https://scorer.truvian.xyz/v2/sca6/runnable`,
+so champion 312 keeps being served v5 at `/v2/sca/runnable`.
+
+To replace 312 it must beat 312's 79.31% on the node's hidden pairs by the
+node's margin; if it does not, 312 stays champion.

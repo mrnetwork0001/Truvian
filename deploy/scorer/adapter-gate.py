@@ -25,6 +25,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROUTES = [
     # (path prefix, systemd unit, executor port, strip the prefix before forwarding)
+    ("/v2/sca6/", "truvian-scorer-sca-v6", 8088, True),
+    ("/v2/sca/", "truvian-scorer-sca-v2", 8086, True),
+    ("/v2/crl/", "truvian-scorer-crl-v2", 8087, True),
     ("/oer/", "truvian-scorer-oer", 8082, True),
     ("/lle/", "truvian-scorer-lle", 8083, True),
     ("/coa/", "truvian-scorer-coa", 8084, True),
