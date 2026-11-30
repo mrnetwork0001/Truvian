@@ -16,10 +16,15 @@
  * cannot translate is refused with the reason, never guessed.
  *
  *   NVIDIA_API_KEY=... npx tsx src/nvidia/translateMiner.ts   (port NVIDIA_MINER_PORT, default 8796)
+ *
+ * TRANSLATE_BACKEND=hunyuan|seed runs the same miner, same request and
+ * response fields, on Tencent Hunyuan or ByteDance Seed instead (backends.ts).
+ * Unset (or nim), everything below behaves exactly as before.
  */
 import 'dotenv/config';
 import Fastify from 'fastify';
 import { brief, findLanguage, LANGUAGES, plan, type Language } from './languages.js';
+import { chatBackend, selectBackend, translationMessages, type ChatBackend } from './backends.js';
 
 const API = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const TRANSLATE_MODEL = 'nvidia/riva-translate-4b-instruct-v2';
@@ -27,6 +32,10 @@ const DETECT_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
 const MAX_CHARS = 4000;
 
 class MinerInputError extends Error {}
+
+const BACKEND = selectBackend(process.env.TRANSLATE_BACKEND);
+let chatCloud: ChatBackend | null = null;
+const cloud = () => (chatCloud ??= chatBackend(BACKEND.id as Exclude<typeof BACKEND.id, 'nim'>));
 
 async function chat(model: string, messages: Array<{ role: string; content: string }>, maxTokens: number): Promise<{ text: string; tokens: number | null }> {
   const key = process.env.NVIDIA_API_KEY?.trim();
@@ -66,6 +75,7 @@ export async function translate(input: { text: unknown; target_language: unknown
   const target = findLanguage(input.target_language);
   if (!target) throw new MinerInputError(`target_language "${String(input.target_language ?? '')}" is not a language this miner translates (GET /health lists them)`);
   const named = input.source_language !== undefined && input.source_language !== null && String(input.source_language).trim() !== '';
+  if (BACKEND.id !== 'nim') return translateOnCloud(cloud(), text, target, named ? input.source_language : null, startedAt);
   const source = named ? findLanguage(input.source_language) : await detect(text);
   if (!source) throw new MinerInputError(named ? `source_language "${String(input.source_language)}" is not supported` : 'could not tell which language the text is in; name it in source_language');
 
@@ -100,6 +110,46 @@ export async function translate(input: { text: unknown; target_language: unknown
   };
 }
 
+/** The same response, from one call to a Tencent Hunyuan or ByteDance Seed model (any pair, no English pivot). */
+async function translateOnCloud(b: ChatBackend, text: string, target: Language, namedSource: unknown, startedAt: number) {
+  const named = namedSource !== null;
+  let source: Language | null;
+  if (named) source = findLanguage(namedSource);
+  else {
+    const { text: code } = await b.chat([
+      { role: 'system', content: 'Identify the language of the user text. Reply with its ISO 639-1 code only, lowercase, nothing else.' },
+      { role: 'user', content: text.slice(0, 500) },
+    ], 8);
+    source = findLanguage(code.replace(/[^a-z-]/gi, ''));
+  }
+  if (!source) throw new MinerInputError(named ? `source_language "${String(namedSource)}" is not supported` : 'could not tell which language the text is in; name it in source_language');
+  const same = source.code === target.code;
+  let out = text;
+  let tokens = 0;
+  if (!same) {
+    const r = await b.chat(translationMessages(source.name, target.name, text), 2048);
+    if (!r.text) throw new Error(`${b.model} returned an empty translation from ${source.name} into ${target.name}`);
+    out = r.text;
+    tokens = r.tokens ?? 0;
+  }
+  return {
+    answer: same ? `The text is already in ${target.name}: ${out}` : `Translation from ${source.name} into ${target.name}: ${out}`,
+    translation: out,
+    target_language: target.name,
+    source_language: source.name,
+    brief: brief(out),
+    source_detected: !named,
+    pivot_through_english: false,
+    models: { translate: b.model, ...(named ? {} : { detect: b.model }) },
+    completion_tokens: tokens,
+    latency_ms: Date.now() - startedAt,
+    provenance: b.provenance,
+    signal: same ? 'unchanged' : 'translated',
+    confidence: 1,
+    source: b.model,
+  };
+}
+
 export function buildTranslateMiner() {
   const app = Fastify({ logger: true });
   const handle = async (raw: Record<string, unknown>, reply: { status: (n: number) => { send: (b: unknown) => unknown } }) => {
@@ -112,7 +162,9 @@ export function buildTranslateMiner() {
   };
   app.get('/translate', async (req, reply) => handle((req.query ?? {}) as Record<string, unknown>, reply));
   app.post('/translate', async (req, reply) => handle((req.body ?? {}) as Record<string, unknown>, reply));
-  app.get('/health', async () => ({ ok: true, models: [TRANSLATE_MODEL, DETECT_MODEL], languages: LANGUAGES.map((l) => l.name) }));
+  app.get('/health', async () => (BACKEND.id === 'nim'
+    ? { ok: true, models: [TRANSLATE_MODEL, DETECT_MODEL], languages: LANGUAGES.map((l) => l.name) }
+    : { ok: true, backend: BACKEND.id, cloud: cloud().cloud, models: [cloud().model], languages: LANGUAGES.map((l) => l.name) }));
   return app;
 }
 
