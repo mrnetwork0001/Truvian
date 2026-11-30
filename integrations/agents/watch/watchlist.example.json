@@ -1,0 +1,44 @@
+{
+  "about": "Example watchlist for telegraph-watch. Each item is one Telegraph intent with its typed params (see telegraph_intents), the response field to read, and when to alert. A per-run budget (WATCH_MAX_USD) caps spending; each answer is about $0.01.",
+  "items": [
+    {
+      "id": "base-gas",
+      "label": "Gas on Base (gwei)",
+      "intent": "GAS_PRICE_GENERAL",
+      "params": { "chain": "base" },
+      "field": "gas_price_gwei",
+      "above": 0.05,
+      "movePct": 200,
+      "suffix": " gwei",
+      "check": { "method": "evm-gas", "rpc": "https://mainnet.base.org", "factor": 3 }
+    },
+    {
+      "id": "eth-usd",
+      "label": "ETH price (USD)",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": { "symbol": "ETH" },
+      "field": "price_usd",
+      "movePct": 3,
+      "below": 1500,
+      "check": { "method": "univ3-usdc-weth-price", "rpc": "https://ethereum-rpc.publicnode.com", "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640", "tolerancePct": 1 }
+    },
+    {
+      "id": "aave-usdc-apy",
+      "label": "Aave v3 USDC supply APY (%)",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": { "project": "aave-v3", "symbol": "USDC", "chain": "Ethereum" },
+      "field": "supply_apy",
+      "unit": "pct-from-bps",
+      "moveAbs": 0.25,
+      "suffix": "%"
+    },
+    {
+      "id": "counterparty-sanctions",
+      "label": "Garantex Europe OU on a sanctions list",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "params": { "name": "Garantex Europe OU" },
+      "field": "matched",
+      "alertWhen": true
+    }
+  ]
+}

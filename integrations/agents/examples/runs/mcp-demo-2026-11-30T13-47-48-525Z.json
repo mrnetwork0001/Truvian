@@ -1,0 +1,291 @@
+[
+  {
+    "step": "list tools",
+    "at": "2026-11-30T13:45:33.936Z",
+    "result": [
+      "telegraph_intents",
+      "telegraph_ask",
+      "telegraph_balance",
+      "truvian_preflight",
+      "truvian_memo"
+    ]
+  },
+  {
+    "step": "find gas intents",
+    "at": "2026-11-30T13:45:53.949Z",
+    "result": {
+      "tool": "telegraph_intents",
+      "args": {
+        "search": "gas"
+      },
+      "isError": true,
+      "ms": 20012,
+      "output": {
+        "error": "The operation was aborted due to timeout"
+      }
+    }
+  },
+  {
+    "step": "GAS_PRICE_GENERAL schema",
+    "at": "2026-11-30T13:45:58.885Z",
+    "result": {
+      "tool": "telegraph_intents",
+      "args": {
+        "intent": "GAS_PRICE_GENERAL"
+      },
+      "isError": false,
+      "ms": 4936,
+      "output": {
+        "intent": "GAS_PRICE_GENERAL",
+        "family": "GAS_PRICE",
+        "miners": 34,
+        "params": [
+          {
+            "name": "chain",
+            "type": "string",
+            "required": true,
+            "description": "Blockchain network, e.g. ethereum"
+          }
+        ],
+        "response_fields": [
+          {
+            "name": "chain",
+            "type": "string",
+            "scored": false,
+            "description": "The chain the gas price is for"
+          },
+          {
+            "name": "gas_price_gwei",
+            "type": "number",
+            "unit": "gwei",
+            "scored": true,
+            "description": "Current gas price in gwei"
+          },
+          {
+            "name": "transfer_fee_usd",
+            "type": "number",
+            "unit": "USD",
+            "scored": false,
+            "description": "Estimated US dollar cost of a standard 21,000-gas transfer"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "scored": false,
+            "description": "Timestamp of the reading"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "buy: gas price on Base",
+    "at": "2026-11-30T13:46:32.993Z",
+    "result": {
+      "tool": "telegraph_ask",
+      "args": {
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "base"
+        }
+      },
+      "isError": false,
+      "ms": 34108,
+      "output": {
+        "ok": true,
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "base"
+        },
+        "fields": {
+          "chain": "base",
+          "gas_price_gwei": 0.006,
+          "transfer_fee_usd": 0.0002,
+          "as_of": "2026-11-30T13:46:28.911Z"
+        },
+        "field_status": {
+          "chain": "ok",
+          "gas_price_gwei": "ok",
+          "transfer_fee_usd": "ok",
+          "as_of": "ok"
+        },
+        "miner": {
+          "id": "190172",
+          "name": "Gas Publicnode Rpc",
+          "served_rank": 1
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xf3d756d31b3f1e9b813b80c89cc0c0301e0b04134c6c319eeed201d732b46465",
+        "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf3d756d31b3f1e9b813b80c89cc0c0301e0b04134c6c319eeed201d732b46465",
+        "receipt": {
+          "hash": "0xbba5ee335e120bbf9bb5e399ceb89cfe0ffd705346d23b998b7adeed66794619",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner_registration": "4756",
+          "amount_usd": 0.01,
+          "epoch": 87,
+          "settlement": "epoch"
+        },
+        "latency_ms": 34105,
+        "session": {
+          "asks": 1,
+          "spent_usd": 0.01,
+          "cap_usd": 0.05
+        },
+        "network": "Telegraph devnode, paid in test USDC (Season II)"
+      }
+    }
+  },
+  {
+    "step": "escrow balance",
+    "at": "2026-11-30T13:46:34.845Z",
+    "result": {
+      "tool": "telegraph_balance",
+      "args": {},
+      "isError": false,
+      "ms": 1851,
+      "output": {
+        "balance_usd": 15.12,
+        "session_spent_usd": 0.01,
+        "cap_usd": 0.05,
+        "note": "test USDC on the Season II devnode"
+      }
+    }
+  },
+  {
+    "step": "Truvian listing review: UNI on Ethereum, issuer screened",
+    "at": "2026-11-30T13:47:48.209Z",
+    "result": {
+      "tool": "truvian_preflight",
+      "args": {
+        "mode": "listing",
+        "chain": "ethereum",
+        "token": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+        "issuer": "Uniswap Labs"
+      },
+      "isError": false,
+      "ms": 73363,
+      "output": {
+        "decision": "REVIEW",
+        "rule": "no blocking finding, but at least one finding needs a person",
+        "findings": [
+          {
+            "severity": "review",
+            "rule": "security.not_examined",
+            "title": "Security review did not examine the contract"
+          },
+          {
+            "severity": "pass",
+            "rule": "supply.agrees",
+            "title": "Total supply agrees with the chain"
+          },
+          {
+            "severity": "review",
+            "rule": "wash.missing",
+            "title": "Wash trading: no figure"
+          },
+          {
+            "severity": "info",
+            "rule": "liquidity.not_checked",
+            "title": "Liquidity not checked"
+          },
+          {
+            "severity": "pass",
+            "rule": "sanctions.clear",
+            "title": "Issuer not on the sanctions lists checked"
+          },
+          {
+            "severity": "info",
+            "rule": "security.second_opinion",
+            "title": "Second opinion not used: LiveCert — Sourced Answers for Agents"
+          },
+          {
+            "severity": "info",
+            "rule": "wash.second_opinion",
+            "title": "Second opinion not used: ChainSight — Universal Intelligence & Data Oracle"
+          }
+        ],
+        "bought": [
+          {
+            "fact": "security",
+            "intent": "SECURITY_REVIEW_GENERAL",
+            "ok": true,
+            "miner": "TxLens",
+            "cost_usd": 0.02,
+            "signal": "0x4355945af5660436b349897b51184f093873105ce62cf97b9d2eb24df22a04a8",
+            "receipt": "0x677c7955641e8c4e8acba123ed61aed9e6e1d05c91de6c28780afc51bd3ff966"
+          },
+          {
+            "fact": "supply",
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "ok": true,
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "cost_usd": 0.01,
+            "signal": "0x9eb04fb05dd19fea51419a7caff0214f29ad63ea0bdee28d436673eeb4ad3200",
+            "receipt": "0x29e3daf9d4e8c839529fcffdf1851a9655b07bd02456978819c1b8c565fb6ec1"
+          },
+          {
+            "fact": "wash",
+            "intent": "WASH_TRADING_DETECTION_GENERAL",
+            "ok": true,
+            "miner": "TxLens",
+            "cost_usd": 0.02,
+            "signal": "0x8d67b18c35e9184c89913205f923dac8b3df090a22b9f0ed47745a3d93436a28",
+            "receipt": "0xd89c675f6e878dac51ffe84871b07de2ad40069acd337d2f96edc08e028e9717"
+          },
+          {
+            "fact": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "ok": true,
+            "miner": "OpenSanctions EU FSF Index",
+            "cost_usd": 0.01,
+            "signal": "0x984c9ae32985781bc63569ddc6d0cb8bdcf0d09487b0d383e5be9c01a0fbf409",
+            "receipt": "0x30e181e06322ca547fd03956b9ac4a9db85dfef33e94b16fdc999ce0d8631047"
+          }
+        ],
+        "cost": {
+          "telegraphUsd": 0.06,
+          "paidRequests": 5,
+          "reusedRequests": 0,
+          "failedRequests": 1,
+          "secondOpinions": 2,
+          "budgetUsd": 0.1,
+          "escrowBeforeUsd": 15.12
+        },
+        "memo": {
+          "id": "KCuNceVo",
+          "url": "https://truvian.xyz/preflight?m=KCuNceVo",
+          "sha256": "3a0a74a51ea4885aa86e43e86cbb8879c38adde5188b7aa11607baba67b01279",
+          "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+          "signature": "0x24ad4f1ebc06d072e4e3cd09fb1ca35d80475a6370239cc268bf3434aa5a1be57840cc487d1c415ef45e35af628697f9d00eab1c632717d3f3054a44a34e50ab1c"
+        }
+      }
+    }
+  },
+  {
+    "step": "verify the memo",
+    "at": "2026-11-30T13:47:48.509Z",
+    "result": {
+      "tool": "truvian_memo",
+      "args": {
+        "id": "KCuNceVo"
+      },
+      "isError": false,
+      "ms": 299,
+      "output": {
+        "id": "KCuNceVo",
+        "kind": "listing-review",
+        "decision": "REVIEW",
+        "createdAt": "2026-11-30T13:46:35.279Z",
+        "verification": {
+          "sha256": "3a0a74a51ea4885aa86e43e86cbb8879c38adde5188b7aa11607baba67b01279",
+          "message": "Truvian Shield memo sha256:3a0a74a51ea4885aa86e43e86cbb8879c38adde5188b7aa11607baba67b01279",
+          "recoveredSigner": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+          "signedByThisShield": true,
+          "shieldSigner": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+        },
+        "published_signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      }
+    }
+  }
+]

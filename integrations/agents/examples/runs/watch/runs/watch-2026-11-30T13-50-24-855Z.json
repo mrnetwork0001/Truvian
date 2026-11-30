@@ -1,0 +1,101 @@
+{
+  "startedAt": "2026-11-30T13:50:24.855Z",
+  "finishedAt": "2026-11-30T13:52:09.928Z",
+  "watchlist": "watch/watchlist.example.json",
+  "budgetUsd": 0.05,
+  "spentUsd": 0.04,
+  "results": [
+    {
+      "id": "base-gas",
+      "intent": "GAS_PRICE_GENERAL",
+      "params": {
+        "chain": "base"
+      },
+      "ok": true,
+      "value": 0.006,
+      "chainCheck": {
+        "status": "agrees",
+        "chainValue": 0.006,
+        "note": "agrees with the chain"
+      },
+      "miner": "Gas Publicnode Rpc",
+      "costUsd": 0.01,
+      "signal": "0xd8141111bd6d40d0d848e1af91ce5d1563a37ad6382c0ce188a1100dd2b0ad4f",
+      "receipt": "0x393055039d1f2c9672f7c3dc884168e3fa53df6962a95d8cb1c632bfa6f8c094",
+      "latencyMs": 27147,
+      "error": null,
+      "alerts": []
+    },
+    {
+      "id": "eth-usd",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "ETH"
+      },
+      "ok": true,
+      "value": 1644.8268114,
+      "chainCheck": {
+        "status": "agrees",
+        "chainValue": 1645.53,
+        "note": "agrees with the chain"
+      },
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "costUsd": 0.01,
+      "signal": "0xd0d0c92d2db4169a79b117d3cef9694c840f0932e3f5add82a1d2c198441c808",
+      "receipt": "0xf5df5c1d54eae482bb7956924a69eae408edbcc49f2fb46b56a7ad49323ae5f4",
+      "latencyMs": 12379,
+      "error": null,
+      "alerts": []
+    },
+    {
+      "id": "aave-usdc-apy",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": {
+        "project": "aave-v3",
+        "symbol": "USDC",
+        "chain": "Ethereum"
+      },
+      "ok": true,
+      "value": 3.04,
+      "chainCheck": {
+        "status": "unchecked",
+        "chainValue": null,
+        "note": "no chain read for this fact"
+      },
+      "miner": "TxLens",
+      "costUsd": 0.01,
+      "signal": "0x90ee04649f9cea996779b2d86be8325bd8e4dfbea0da2130e57d3badb59294d8",
+      "receipt": "0x0ba03543471edf73d03ec42c16cb597633a44e4d2b53a2d09b748b5bfa308978",
+      "latencyMs": 11563,
+      "error": null,
+      "alerts": []
+    },
+    {
+      "id": "counterparty-sanctions",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "params": {
+        "name": "Garantex Europe OU"
+      },
+      "ok": true,
+      "value": true,
+      "chainCheck": {
+        "status": "unchecked",
+        "chainValue": null,
+        "note": "not numeric or no answer"
+      },
+      "miner": "OpenSanctions EU FSF Index",
+      "costUsd": 0.01,
+      "signal": "0xbb780bc852a6053f51d0c1b8c0490fdcb8d0f8627ed10fc51c5fc3c940b27e86",
+      "receipt": "0x0977b3af826be79341263c1fc5719504a6fc2e37321aa7b4b814513bb406cd71",
+      "latencyMs": 53649,
+      "error": null,
+      "alerts": [
+        "Garantex Europe OU on a sanctions list is now true"
+      ]
+    }
+  ],
+  "alerts": [
+    "Garantex Europe OU on a sanctions list is now true. Verified: Telegraph answer, no chain read. Proof: https://devnode.telegraphprotocol.com/engine/v1/signal/0xbb780bc852a6053f51d0c1b8c0490fdcb8d0f8627ed10fc51c5fc3c940b27e86"
+  ],
+  "network": "Telegraph devnode, test USDC (Season II)"
+}
