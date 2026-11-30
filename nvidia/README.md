@@ -34,3 +34,11 @@ our test.
 Reproduce: `sacrebleu -t wmt23 -l <pair> --echo src > src.<pair>` (and `ref`),
 then `python nvidia/bench/mt_bench.py <that dir> 40`. Per-request outputs,
 latency and token counts are in [`bench/results/`](bench/results/).
+
+## Where latency is measured
+
+The benchmark's timings were taken from our development machine. From our
+servers the same API answers Riva Translate in about 13 seconds instead of
+about 0.6 (30 Nov 2026, same key, same request, both servers), so the miner,
+which runs on a server, answers in about 14 to 16 seconds. The quality and
+token figures do not depend on where the call is made.
