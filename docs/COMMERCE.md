@@ -41,7 +41,7 @@ The agent model reads the brief into a subject (who, where, which wallets). Truv
 | Sign a 3-year custody contract with Coinbase (Delaware) | **PROCEED** | Active registry record, no sanctions match | $0.02, 2 answers | [v5E-414S](https://truvian.xyz/api/work/v5E-414S) |
 | Open a settlement account with "Circle" (United States) | **REVIEW** | The registry's record for "Circle" was French. The agent followed up with "Circle Internet Financial, LLC" (Delaware), found it active, screened that name too, and left the identity for a person to confirm. | $0.04, 4 answers | [QtaNDFfX](https://truvian.xyz/api/work/QtaNDFfX) |
 
-Agent model: `openai-compatible/gpt-6.1-sol` (the Hunyuan slot is wired and waiting for its key), about 700 to 1,300 tokens per investigation.
+Agent model: the memos above ran on a fallback model (`openai-compatible/gpt-6.1-sol`), about 700 to 1,300 tokens per investigation. Since 30 Nov it is Tencent Hunyuan, `tencent/hy4`, through OpenRouter and pinned to the Tencent provider: [FDcRTBF_](https://truvian.xyz/api/work/FDcRTBF_) (Stripe, Inc., PROCEED, 910 tokens, served by Tencent).
 
 ## Independent Enterprise Agent Verification (Tencent)
 
