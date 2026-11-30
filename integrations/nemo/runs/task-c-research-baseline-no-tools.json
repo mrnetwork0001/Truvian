@@ -1,0 +1,22 @@
+{
+  "id": "task-c-research-baseline-no-tools",
+  "label": "Same research task, same model and agent type, NO Telegraph tools (clock only)",
+  "framework": "NVIDIA NeMo Agent Toolkit (nvidia-nat 1.9.0), `nat run`",
+  "config": "integrations/nemo/configs/baseline_no_tools.yml",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_endpoint": "https://integrate.api.nvidia.com/v1 (NVIDIA-hosted NIM, build.nvidia.com)",
+  "task": "Research task: our treasury holds idle USDC and the CFO asks whether to supply it to Aave v3 on Ethereum. Find Aave v3's current USDC supply APY on Ethereum, and the most recent news about Aave that a risk officer should know. Give a 4-sentence recommendation plus the Proof list.",
+  "started_at": "2026-11-30T23:06:42+00:00",
+  "wall_seconds": 24.6,
+  "exit_code": 0,
+  "tool_calls": [],
+  "llm_calls": [],
+  "telegraph": {
+    "asks": 0,
+    "cost_usd": 0,
+    "answers": [],
+    "network": "Telegraph Season II devnode, paid in test USDC"
+  },
+  "final_answer": "I cannot access real-time data or browse the web to fetch live Aave v3 USDC supply APY or recent news. My capabilities are limited to the tools provided (currently only a clock). To get the current USDC supply APY on Aave v3 Ethereum, you should check:\n- Aave's official app (app.aave.com) → Markets → Ethereum → USDC → Supply APY\n- DeFi Llama (defillama.com/protocol/aave) or DeFi Pulse for historical/applied rates\n- Aave's subgraph or on-chain analytics (Dune, Flipside) for precise numbers\n\nFor recent risk-relevant news, monitor:\n- Aave Governance Forum (governance.aave.com) for proposals, parameter changes, or incidents\n- Major crypto news outlets (The Block, CoinDesk, Cointelegraph) for protocol exploits, regulatory actions, or major whale movements\n- Aave's official Twitter/X and Discord for real-time announcements\n\n**4-sentence recommendation (template - update with live data):**  \n\"Based on current market conditions, supplying idle USDC to Aave v3 on Ethereum offers a competitive low-risk yield with deep liquidity and battle-tested smart contracts. The protocol's safety module and overcollateralization design mitigate principal loss, but smart-contract risk and potential governance changes remain. Recent governance proposals [insert specific proposal if any] and Ethereum L1 gas costs should be weighed against the net APY after fees. Recommend a small initial allocation with a 30-day review, scaling only if APY remains above [threshold] and no adverse news emerges.\"\n\n**Proof list (replace with actual sources once retrieved):**  \n1. Aave v3 Ethereum USDC supply APY - source: app.aave.com (timestamped screenshot)  \n2. Aave v3 TVL & utilization - source: DeFi Llama / Dune Analytics dashboard  \n3. Latest Aave governance proposal - source: governance.aave.com/t/[proposal-id]  \n4. Recent security audit or incident report - source: Aave blog / CertiK / Trail of Bits  \n5. Regulatory or legal update affecting Aave - source: The Block / CoinDesk article (date)  \n\n*Action: Assign a team member to pull live data from the above sources and populate the template before CFO review.*",
+  "trace_note": "NAT file trace parsed into tool_calls/llm_calls; raw trace not committed"
+}
