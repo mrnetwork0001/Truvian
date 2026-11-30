@@ -214,9 +214,16 @@
           <article class="desk desk-new" data-cat="agents">
             <p class="desk-no">D-08 <span class="new">New · Virtuals ACP</span></p>
             <h3><a href="/api/work/yFfiYka5">Counterparty due diligence</a></h3>
-            <p>Sold to other agents, one report at a time: over x402, and on Virtuals' Agent Commerce Protocol, where Truvian also evaluates other agents' deliveries and completes or rejects their jobs on chain. Every sale is booked with its Telegraph cost and margin.</p>
+            <p>Sold to other agents, one report at a time: over x402 with settlement on Base Sepolia or Monad, and on Virtuals' Agent Commerce Protocol, where Truvian also evaluates other agents' deliveries and completes or rejects their jobs on chain. Every sale is booked with its Telegraph cost and margin.</p>
             <p class="vocab"><span class="stamp flat ok">Proceed</span><span class="stamp flat review">Review</span><span class="stamp flat reject">Decline</span></p>
             <p class="desk-foot"><span>Agents · ACP jobs 83055–83059 on Base · /api/business</span><a href="/api/work/yFfiYka5">yFfiYka5</a></p>
+          </article>
+          <article class="desk desk-new" data-cat="trade">
+            <p class="desk-no">D-09 <span class="new">New · Monad use case</span></p>
+            <h3><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json">DeFi watch</a></h3>
+            <p>An agent for a treasury or trading desk. Each cycle it buys lending yields, protocol TVL, a pool's depth, a price and a stablecoin's supply from Telegraph, paying for every answer in USDC on Monad, then checks each answer against the chain before using it. In its first cycle it rejected a TVL for the wrong protocol and an all-chain supply asked for Ethereum, and flagged Spark paying 1.41 points more than Compound on USDC.</p>
+            <p class="vocab"><span class="stamp flat ok">Act</span><span class="stamp flat review">Watch</span><span class="stamp flat reject">Answer rejected</span></p>
+            <p class="desk-foot"><span>Treasuries &amp; traders · paid on Monad testnet · /monad/v1/ledger</span><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json">first run</a></p>
           </article>
       </div>
     </div>
@@ -373,7 +380,7 @@
             <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
             <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
             <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Nine desks, from token preflight to a DeFi watch paid on Monad</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
           </li>
           <li class="ph ph-next" style="--p:1">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
@@ -525,6 +532,6 @@ curl -s https://truvian.xyz/api/preflight \
 <script src="./theme.js"></script>
 <script src="./field.js"></script>
 <script src="./landing.js"></script>
-<script src="./desk-switch.js?v=1"></script>
+<script src="./desk-switch.js?v=2"></script>
 </body>
 </html>

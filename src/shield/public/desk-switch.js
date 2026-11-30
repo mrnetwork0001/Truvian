@@ -23,7 +23,8 @@
     if (link && !d.querySelector('.desk-cta')) {
       var live = /^\/api\/work\//.test(link.getAttribute('href'));
       var cta = el('p', 'desk-cta');
-      cta.appendChild(Object.assign(el('a', 'btn btn-gold', live ? 'See a live memo' : 'Open this desk'), { href: link.getAttribute('href') }));
+      var ext = /^https?:/.test(link.getAttribute('href'));
+      cta.appendChild(Object.assign(el('a', 'btn btn-gold', live ? 'See a live memo' : ext ? 'See its latest run' : 'Open this desk'), { href: link.getAttribute('href') }));
       d.appendChild(cta);
     }
     return { no: no, name: text(d.querySelector('h3')), who: who, cat: d.getAttribute('data-cat') || 'all', isNew: d.classList.contains('desk-new'), desk: d, i: i };
