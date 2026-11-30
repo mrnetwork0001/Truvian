@@ -1,0 +1,65 @@
+{
+  "ranAt": "2026-11-30T23:25:32.301Z",
+  "from": "development machine (not the miner server)",
+  "tasks": "first 10 sentences, en->de, one call at a time",
+  "systems": {
+    "riva-4b": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 2399,
+      "p95Ms": 33661,
+      "maxMs": 33661
+    },
+    "nemotron-30b": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 488,
+      "p95Ms": 702,
+      "maxMs": 702
+    },
+    "nemotron-120b": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 566,
+      "p95Ms": 854,
+      "maxMs": 854
+    },
+    "nemotron-550b": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 950,
+      "p95Ms": 3315,
+      "maxMs": 3315
+    },
+    "hy4": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 1836,
+      "p95Ms": 2429,
+      "maxMs": 2429
+    },
+    "hy-mt2-7b": {
+      "calls": 10,
+      "failed": 1,
+      "errors": [
+        "HTTP 429 {\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"tencent/hy-mt2-7b is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: ht"
+      ],
+      "p50Ms": 1127,
+      "p95Ms": 3416,
+      "maxMs": 3416
+    },
+    "seed-2.0-lite": {
+      "calls": 10,
+      "failed": 0,
+      "errors": [],
+      "p50Ms": 1213,
+      "p95Ms": 2073,
+      "maxMs": 2073
+    }
+  }
+}
