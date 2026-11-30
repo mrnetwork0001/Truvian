@@ -46,6 +46,11 @@ function clientName(req: FastifyRequest): string | null {
   return typeof s === 'string' && s.trim() ? s.trim().slice(0, 60) : null;
 }
 
+/** True when the buyer is gone (a proxy timed out or the client hung up): never charge for an answer nobody received. */
+function buyerLeft(req: FastifyRequest): boolean {
+  return req.raw.destroyed || req.raw.socket?.destroyed === true;
+}
+
 function paymentView(s: Settlement, priceUsd: number) {
   return { network: s.network, asset: 'USDC', priceUsd, payer: s.payer, transaction: s.transaction, explorer: explorerTx(s.network, s.transaction) };
 }
@@ -93,6 +98,10 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     if (!answer.ok) {
       return reply.status(502).send({ error: 'NO_ANSWER', message: answer.error ?? 'Telegraph returned no answer for this intent', charged: false, intent });
     }
+    if (buyerLeft(req)) {
+      app.log.warn({ intent }, 'buyer disconnected before the answer arrived; not settling');
+      return reply;
+    }
     const settlement = await paywall.settle(admitted.paid);
     reply.header('PAYMENT-RESPONSE', settlement.header);
     if (!settlement.success) {
@@ -134,6 +143,12 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     if ('challenge' in admitted) return challenge(reply, admitted.challenge);
 
     const stored = await deps.commerce.diligence(parsed);
+    if (buyerLeft(req)) {
+      deps.commerce.book(stored, { channel: 'free', priceUsd: 0, payment: null, acpJobId: null });
+      deps.save();
+      app.log.warn('buyer disconnected before the report was written; not settling');
+      return reply;
+    }
     const settlement = await paywall.settle(admitted.paid);
     reply.header('PAYMENT-RESPONSE', settlement.header);
     if (!settlement.success) {

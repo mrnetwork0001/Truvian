@@ -162,10 +162,17 @@ export function createMonadPaywall(config: PaywallConfig): MonadPaywall {
     },
     async settle(paid) {
       let res: SettleResponse;
-      try {
-        res = await server.settlePayment(paid.payload, paid.requirements);
-      } catch (err) {
-        res = { success: false, errorReason: err instanceof Error ? err.message : String(err), transaction: '', network: paid.requirements.network } as SettleResponse;
+      // One retry for a transport failure (e.g. "fetch failed"). The authorization's nonce
+      // makes a double settlement impossible: a second submit of the same one is refused on chain.
+      for (let attempt = 1; ; attempt++) {
+        try {
+          res = await server.settlePayment(paid.payload, paid.requirements);
+          break;
+        } catch (err) {
+          res = { success: false, errorReason: err instanceof Error ? err.message : String(err), transaction: '', network: paid.requirements.network } as SettleResponse;
+          if (attempt >= 2) break;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
       }
       return {
         success: res.success,
