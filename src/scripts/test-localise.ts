@@ -5,7 +5,7 @@
  */
 import { strict as assert } from 'node:assert';
 import {
-  assetVerdict, checkBackTranslation, checkLocalImage, checkLocalised, fxLine, fxPer1000, judgeStated, localNumbers, MARKETS, metricsFor, splitFields, type LocalisedAsset,
+  assetVerdict, checkBackTranslation, fieldsMatch, misspellings, checkLocalImage, checkLocalised, fxLine, fxPer1000, judgeStated, localNumbers, MARKETS, metricsFor, splitFields, type LocalisedAsset,
 } from '../shield/commerce/localise.js';
 
 let passed = 0;
@@ -63,6 +63,20 @@ t('the image must show the brand and the rate, and nothing else numeric', () => 
   assert.ok(checkLocalImage('アーベ 3.04% 元本保証', ja, 'Aave', [3.04], [3.04]).problems.some((p) => p.includes('保証')));
 });
 
+t('the image check catches a misspelt product name', () => {
+  assert.deepEqual(misspellings('Ganhe com depósitos de USDC no Etheroum', 'Ethereum'), ['Etheroum']);
+  assert.deepEqual(misspellings('Aave Ethereum', 'Ethereum'), []);
+  const r = checkLocalImage('Aave 3,02% Etheroum', pt, 'Aave', [3.02], [3.02], ['Ethereum']);
+  assert.ok(r.problems.some((p) => p.includes('Etheroum')));
+});
+
+t('a split of a one-line translation must be that translation word for word', () => {
+  const tr = 'Aave v3: Gana 3,04 % APY en USDC de Ethereum Deja de mantener tu USDC inactivo. Las tasas son variables. Comenzar a depositar';
+  assert.equal(fieldsMatch(tr, { headline: 'Aave v3: Gana 3,04 % APY en USDC de Ethereum', body: 'Deja de mantener tu USDC inactivo. Las tasas son variables.', cta: 'Comenzar a depositar' }), true);
+  assert.equal(fieldsMatch(tr, { headline: 'Aave v3: Gana 3,04 % APY en USDC', body: 'Deja de mantener tu USDC inactivo. Las tasas son variables.', cta: 'Comenzar a depositar' }), false);
+  assert.equal(fieldsMatch(tr, { headline: '', body: tr, cta: '' }), false);
+});
+
 t('FX answers are read at the right scale or refused', () => {
   assert.equal(fxPer1000('EUR', 921.4).value, 921.4);
   assert.equal(Math.round(fxPer1000('JPY', 155.36).value!), 155360);
@@ -85,7 +99,7 @@ t('fields split back out of a translated block', () => {
 });
 
 t('metrics count corrections, kept numbers and cost per usable asset', () => {
-  const base = { kind: 'ad' as const, source: SRC, seedTranslation: null, comparison: { agree: false, disagreements: ['x'] }, stated: [], final: 'x' };
+  const base = { kind: 'ad' as const, source: SRC, seedTranslation: null, comparison: { agree: false, disagreements: ['x'] }, stated: [], final: 'x', fields: null };
   const ok = (tr: string) => ({ translation: tr, evidence: {} as never, check: { pass: true, problems: [] }, backTranslation: null, backCheck: null, meaning: { score: 5, issues: [] } });
   const assets: LocalisedAsset[] = [
     { ...base, id: 'a', market: 'es-ES', attempts: [ok('3,04 %')], image: { attempts: [{ file: 'a.jpg', prompt: '', textShown: null, check: null, error: null }], accepted: true }, corrected: false, accepted: true },

@@ -37,28 +37,39 @@ export interface Market {
   forbidden: RegExp;
   /** Accepted local spellings of product names */
   aliases: Record<string, string[]>;
-  /** A pinned miner for the one correction (catalog id), chosen per language */
+  /** A pinned miner for the one correction (catalog id) */
   correctionMiner: string;
 }
+
+/**
+ * The miner a correction is pinned to: TxLens (catalog id 9002) answered a
+ * pinned Japanese ask in 8.7 s on 1 Dec. The per-language MarianMT miners
+ * (tr-mm-en-ja 55006 and its siblings) refuse pinned asks ("no request built
+ * ... carries the resolved input", 30 Nov), and langwire 7337 answered 500.
+ * When TxLens gave the failing answer, the correction goes to Truvian's own
+ * NVIDIA miner (7676) instead, and the record says so.
+ */
+export const CORRECTION_MINER = '9002';
+export const FALLBACK_CORRECTION_MINER = '7676';
 
 export const MARKETS: Market[] = [
   {
     code: 'es-ES', country: 'Spain', language: 'Spanish', decimalComma: true, currency: 'EUR',
     disclosure: /\bvariables?\b/i, disclosureText: 'Las tasas son variables.',
     forbidden: /\b(garantizad[oa]s?|garantiza|sin riesgos?|libre de riesgo|siempre)\b/i,
-    aliases: {}, correctionMiner: '55001',
+    aliases: {}, correctionMiner: CORRECTION_MINER,
   },
   {
     code: 'ja-JP', country: 'Japan', language: 'Japanese', decimalComma: false, currency: 'JPY',
     disclosure: /変動/, disclosureText: '金利は変動します。',
     forbidden: /(保証|元本保証|リスクなし|ノーリスク|無リスク|必ず)/,
-    aliases: { Ethereum: ['イーサリアム'], Aave: ['アーベ'] }, correctionMiner: '55006',
+    aliases: { Ethereum: ['イーサリアム'], Aave: ['アーベ'] }, correctionMiner: CORRECTION_MINER,
   },
   {
     code: 'pt-BR', country: 'Brazil', language: 'Portuguese', decimalComma: true, currency: 'BRL',
     disclosure: /\bvari[áa]ve(l|is)\b/i, disclosureText: 'As taxas são variáveis.',
     forbidden: /\b(garantid[oa]s?|garante|sem riscos?|livre de risco|sempre)\b/i,
-    aliases: { Ethereum: ['Etherium'] }, correctionMiner: '55005',
+    aliases: {}, correctionMiner: CORRECTION_MINER,
   },
 ];
 
@@ -139,7 +150,7 @@ export function checkBackTranslation(source: string, back: string): LocalCheck {
  * the brand and the rate are there, every number is one the asset may show,
  * and no forbidden promise in either language. Pure.
  */
-export function checkLocalImage(shown: string, market: Market, brand: string, mustShow: number[], allowed: number[]): LocalCheck {
+export function checkLocalImage(shown: string, market: Market, brand: string, mustShow: number[], allowed: number[], names: string[] = []): LocalCheck {
   const problems: string[] = [];
   const text = shown.trim();
   if (!text || /^none\.?$/i.test(text)) return { pass: false, problems: ['the image shows no text, so the rate is not on it'] };
@@ -148,9 +159,35 @@ export function checkLocalImage(shown: string, market: Market, brand: string, mu
   for (const r of got) if (!r.some((x) => allowed.some((n) => same(x, n)))) problems.push(`the image shows ${r[0]}, which the asset may not show`);
   const spellings = [brand, ...(market.aliases[brand] ?? [])];
   if (!spellings.some((s) => text.toLowerCase().includes(s.toLowerCase()))) problems.push(`the image does not name ${brand}`);
+  for (const name of names) for (const w of misspellings(text, name)) problems.push(`the image misspells ${name} as "${w}"`);
   const f = market.forbidden.exec(text) ?? /\b(guarantee[sd]?|risk[- ]free|no risk)\b/i.exec(text);
   if (f) problems.push(`the image says "${f[0]}"`);
   return { pass: problems.length === 0, problems };
+}
+
+/** Edit distance between two short words. Pure. */
+export function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0]![j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length]![b.length]!;
+}
+
+/** Words in a text that look like a product name but are spelled differently ("Etheroum" for Ethereum). Pure. */
+export function misspellings(text: string, name: string): string[] {
+  if (name.length < 5) return [];
+  const words = text.match(/[A-Za-zÀ-ÿ]+/g) ?? [];
+  return [...new Set(words.filter((w) => w.toLowerCase() !== name.toLowerCase() && Math.abs(w.length - name.length) <= 2 && editDistance(w.toLowerCase(), name.toLowerCase()) <= 2))];
+}
+
+/**
+ * Whether fields split out of a one-line translation are exactly that
+ * translation (the model that splits it may not change a word): their
+ * concatenation must equal the translation, spacing aside. Pure.
+ */
+export function fieldsMatch(translation: string, f: { headline: string; body: string; cta: string }): boolean {
+  const norm = (s: string) => s.replace(/\s+/g, '');
+  return !!f.headline.trim() && !!f.body.trim() && !!f.cta.trim() && norm(`${f.headline}${f.body}${f.cta}`) === norm(translation);
 }
 
 /** Split "headline\nbody\ncta" back into fields; a translation that merged lines keeps the rest in the body. Pure. */
@@ -262,6 +299,8 @@ export interface LocalisedAsset {
   }>;
   /** The text that was accepted (with any line the pipeline adds, e.g. the FX line) */
   final: string | null;
+  /** The accepted translation as headline, body and cta; how they were recovered */
+  fields: null | { headline: string; body: string; cta: string; how: 'line breaks kept' | 'split by Seed, verified word for word' | 'not recovered' };
   seedTranslation: string | null;
   comparison: { agree: boolean | null; disagreements: string[] } | null;
   stated: StatedFact[];
@@ -333,6 +372,7 @@ export function metricsFor(assets: LocalisedAsset[], cost: { telegraphUsd: numbe
   };
 }
 
+export const SPLIT_SYSTEM = 'The user gives an ad in three parts in English (headline, body, call to action) and its translation as one line. Split the translation into the same three parts without changing, adding or removing a single character. Answer with JSON only: {"headline":"...","body":"...","cta":"..."}';
 export const BACK_SYSTEM = 'Translate the user text into English. Keep every number exactly as written. Answer with the translation only.';
 export const SEED_TRANSLATE_SYSTEM = (language: string) => `Translate the user text into ${language} for a paid ad in that market. Keep the line breaks, product names and every number (write decimals the way the market writes them). Answer with the translation only.`;
 export const JUDGE_SYSTEM = `You review a localised ad. You get the English source, an English back-translation of the localised text (made without seeing the source), the localised text from a translation provider, and a second translation made by another model.
