@@ -414,3 +414,39 @@
     if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 })();
+
+/* ---------------- Evidence: five entries a page ----------------
+   The list is plain HTML, so without this script every entry shows. With it,
+   entries are shown five at a time with Previous / Next; the numbering carries
+   across pages (the CSS counter is offset per page, since hidden rows do not count). */
+(function () {
+  'use strict';
+  var list = document.querySelector('.cases');
+  if (!list) return;
+  var rows = Array.prototype.slice.call(list.children);
+  var PER = 5, pages = Math.ceil(rows.length / PER), page = 0;
+  if (pages < 2) return;
+
+  var nav = document.createElement('nav');
+  nav.className = 'cases-pager';
+  nav.setAttribute('aria-label', 'Evidence pages');
+  var prev = document.createElement('button'), next = document.createElement('button'), info = document.createElement('span');
+  prev.type = next.type = 'button';
+  prev.textContent = '← Newer'; next.textContent = 'Older →';
+  info.className = 'cases-info'; info.setAttribute('aria-live', 'polite');
+  nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
+  list.parentNode.insertBefore(nav, list.nextSibling);
+
+  function show(p, focus) {
+    page = Math.max(0, Math.min(pages - 1, p));
+    rows.forEach(function (li, i) { li.hidden = Math.floor(i / PER) !== page; });
+    list.style.counterReset = 'c ' + page * PER;
+    var from = page * PER + 1, to = Math.min(rows.length, from + PER - 1);
+    info.textContent = from + '–' + to + ' of ' + rows.length;
+    prev.disabled = page === 0; next.disabled = page === pages - 1;
+    if (focus) { var a = rows[page * PER].querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+  }
+  prev.addEventListener('click', function () { show(page - 1, true); });
+  next.addEventListener('click', function () { show(page + 1, true); });
+  show(0, false);
+})();
