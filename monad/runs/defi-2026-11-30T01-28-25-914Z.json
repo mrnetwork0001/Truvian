@@ -1,0 +1,211 @@
+{
+  "version": "truvian-defi-watch/1",
+  "startedAt": "2026-11-30T01:28:25.914Z",
+  "finishedAt": "2026-11-30T01:31:42.351Z",
+  "gateway": "https://truvian.xyz",
+  "network": "eip155:10143",
+  "buyer": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+  "readings": [
+    {
+      "key": "aave-v3 USDC Ethereum",
+      "kind": "yield",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": {
+        "project": "aave-v3",
+        "symbol": "USDC",
+        "chain": "Ethereum"
+      },
+      "answered": 303,
+      "value": 303,
+      "unit": "bps",
+      "check": null,
+      "minerId": "501",
+      "telegraphReceipt": "0xd7500a081909f3a666031cff96193d0a318878c617b60ce8a2da4b0999a0d603",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc2398ac10fe3f49bf36b9a427770123651f410670df2f6829fe8a7e86371988a",
+      "telegraphUsd": 0.01,
+      "paidUsd": 0.02,
+      "monadTx": "0xa302fb6e8e03c7916aeaa2f11d86334cac78333990826665742aa7a1a4565e76",
+      "monadExplorer": "https://testnet.monadscan.com/tx/0xa302fb6e8e03c7916aeaa2f11d86334cac78333990826665742aa7a1a4565e76",
+      "error": null
+    },
+    {
+      "key": "compound-v3 USDC Ethereum",
+      "kind": "yield",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": {
+        "project": "compound-v3",
+        "symbol": "USDC",
+        "chain": "Ethereum"
+      },
+      "answered": 294,
+      "value": 294,
+      "unit": "bps",
+      "check": null,
+      "minerId": "501",
+      "telegraphReceipt": "0x1eedbaf0636b99d9ec60ece24879976d54ba7b01d817d9373d23baa749106049",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6743800a3a4a70fd788306bd50679a1fc50a4e9ffa52dc5ba4e2c807455bd620",
+      "telegraphUsd": 0.01,
+      "paidUsd": 0.02,
+      "monadTx": "0xe5fa5f98c65083c2734f66bc7a52a25d766c791edeac35dc7d32bc882e7d2bc2",
+      "monadExplorer": "https://testnet.monadscan.com/tx/0xe5fa5f98c65083c2734f66bc7a52a25d766c791edeac35dc7d32bc882e7d2bc2",
+      "error": null
+    },
+    {
+      "key": "spark USDC Ethereum",
+      "kind": "yield",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": {
+        "project": "sparklend",
+        "symbol": "USDC",
+        "chain": "Ethereum"
+      },
+      "answered": 435,
+      "value": 435,
+      "unit": "bps",
+      "check": null,
+      "minerId": "501",
+      "telegraphReceipt": "0x3d5448505ad5fe26d958347eda504500f1bb4732164d8757d9b9875ccdd240f5",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x93c7cc367a36e24bb2d99b8d068793b98ed8b632d0ac45192e2b636022d2e18c",
+      "telegraphUsd": 0.01,
+      "paidUsd": 0.02,
+      "monadTx": "0xd8d9a889f6de6dc27bae92ea0ca3d1d3efe7af2c0095955eb59150ad3a3a6ee4",
+      "monadExplorer": "https://testnet.monadscan.com/tx/0xd8d9a889f6de6dc27bae92ea0ca3d1d3efe7af2c0095955eb59150ad3a3a6ee4",
+      "error": null
+    },
+    {
+      "key": "Aave TVL",
+      "kind": "tvl",
+      "intent": "TVL_LOOKUP_GENERAL",
+      "params": {
+        "protocol": "aave"
+      },
+      "answered": null,
+      "value": null,
+      "unit": "USD",
+      "check": null,
+      "minerId": null,
+      "telegraphReceipt": null,
+      "signal": null,
+      "telegraphUsd": null,
+      "paidUsd": null,
+      "monadTx": null,
+      "monadExplorer": null,
+      "error": "504: {\"message\":\"<html>\\r\\n<head><title>504 Gateway Time-out</title></head>\\r\\n<body>\\r\\n<center><h1>504 Gateway Time-out</h1></center>\\r\\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\\r\\n</body>\\r\\n</html>\\r"
+    },
+    {
+      "key": "Lido TVL",
+      "kind": "tvl",
+      "intent": "TVL_LOOKUP_GENERAL",
+      "params": {
+        "protocol": "lido"
+      },
+      "answered": 2333941,
+      "value": null,
+      "unit": "USD",
+      "check": {
+        "method": "answer-names-subject",
+        "chainValue": null,
+        "deviationPct": null,
+        "status": "disagrees",
+        "source": null,
+        "note": "asked about lido, but the answer is for \"0G\""
+      },
+      "minerId": "7312",
+      "telegraphReceipt": "0xddc5e3eabc7ef74abff824ab25f7c36fbe7d3de6668900d25b7a779b64437eda",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd50d46c1b9b4b86d68157ced69835de40b60aa6a1ffeb8720a4858f25989a177",
+      "telegraphUsd": 0.01,
+      "paidUsd": 0.02,
+      "monadTx": "0xa770b3b5e7da2d61e8e3330904a4270ba8a5a07e5559afc7952f0cb84f9abf9b",
+      "monadExplorer": "https://testnet.monadscan.com/tx/0xa770b3b5e7da2d61e8e3330904a4270ba8a5a07e5559afc7952f0cb84f9abf9b",
+      "error": "rejected: asked about lido, but the answer is for \"0G\""
+    },
+    {
+      "key": "ETH price",
+      "kind": "price",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "ETH"
+      },
+      "answered": null,
+      "value": null,
+      "unit": "USD",
+      "check": null,
+      "minerId": null,
+      "telegraphReceipt": null,
+      "signal": null,
+      "telegraphUsd": null,
+      "paidUsd": null,
+      "monadTx": null,
+      "monadExplorer": null,
+      "error": "402: {\"error\":\"SETTLEMENT_FAILED\",\"message\":\"fetch failed\",\"charged\":false}"
+    },
+    {
+      "key": "Uniswap v3 USDC/WETH 0.05%",
+      "kind": "liquidity",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "params": {
+        "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+        "chain": "ethereum"
+      },
+      "answered": null,
+      "value": null,
+      "unit": "USD",
+      "check": null,
+      "minerId": null,
+      "telegraphReceipt": null,
+      "signal": null,
+      "telegraphUsd": null,
+      "paidUsd": null,
+      "monadTx": null,
+      "monadExplorer": null,
+      "error": "502: {\"error\":\"NO_ANSWER\",\"message\":\"the node could not read the answer into LIQUIDITY_DEPTH_VERIFY_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)\",\"charged\":false,\"intent\":\"L"
+    },
+    {
+      "key": "USDC supply (Ethereum)",
+      "kind": "supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on Ethereum"
+      },
+      "answered": 69444848472.69026,
+      "value": null,
+      "unit": "tokens",
+      "check": {
+        "method": "erc20-total-supply",
+        "chainValue": 45198349520.75123,
+        "deviationPct": 53.645,
+        "status": "disagrees",
+        "source": "totalSupply() of 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on Ethereum",
+        "note": "differs from the chain by 53.6% (tolerance 0.5%)"
+      },
+      "minerId": "154005",
+      "telegraphReceipt": "0xd7ce315d7d66b2fdf9fa895b524888ad7fb99fa9a010455af85b40759269c2e3",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x572960adfbe97142a687eab62af657149f7f89e69ccaa0f612284c45b017fdb9",
+      "telegraphUsd": 0.01,
+      "paidUsd": 0.02,
+      "monadTx": "0xea26133101c4dd32d711a4f91818e0cd989513731e468057698b30e570c80090",
+      "monadExplorer": "https://testnet.monadscan.com/tx/0xea26133101c4dd32d711a4f91818e0cd989513731e468057698b30e570c80090",
+      "error": "rejected: differs from the chain by 53.6% (tolerance 0.5%)"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "act",
+      "kind": "yield-spread",
+      "subject": "USDC on Ethereum",
+      "text": "USDC on Ethereum: sparklend pays 4.35%, 141 bps more than compound-v3 at 2.94%. Funds in compound-v3 would earn more in sparklend.",
+      "evidence": [
+        "spark USDC Ethereum",
+        "compound-v3 USDC Ethereum"
+      ]
+    }
+  ],
+  "comparedWith": null,
+  "cost": {
+    "asks": 8,
+    "answered": 5,
+    "rejected": 2,
+    "paidUsd": 0.1,
+    "telegraphUsd": 0.05
+  }
+}
