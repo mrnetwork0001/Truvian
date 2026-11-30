@@ -17,6 +17,30 @@ module.exports = {
       autorestart: true,
     },
     {
+      // Translation miner on Tencent Hunyuan (HY-MT2 7B through OpenRouter, pinned to
+      // Tencent): same code as 6234 with TRANSLATE_BACKEND=hunyuan. Served at
+      // https://miner.truvian.xyz/hunyuan/ (telegraph/truvian-hunyuan-miner.yaml).
+      name: 'truvian-hunyuan-miner',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/nvidia/translateMiner.ts',
+      env: { NVIDIA_MINER_PORT: 8803, NVIDIA_MINER_HOST: '127.0.0.1', TRANSLATE_BACKEND: 'hunyuan' },
+      instances: 1,
+      autorestart: true,
+    },
+    {
+      // Translation miner on ByteDance Seed 2.0 Lite (BytePlus ModelArk): same code
+      // with TRANSLATE_BACKEND=seed. Served at https://miner.truvian.xyz/seed/
+      // (telegraph/truvian-seed-miner.yaml).
+      name: 'truvian-seed-miner',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/nvidia/translateMiner.ts',
+      env: { NVIDIA_MINER_PORT: 8804, NVIDIA_MINER_HOST: '127.0.0.1', TRANSLATE_BACKEND: 'seed' },
+      instances: 1,
+      autorestart: true,
+    },
+    {
       // The DeFi watch agent: one cycle every two hours, each answer bought
       // through the Monad gateway and checked against the chain. Reports go
       // to monad/runs/.
