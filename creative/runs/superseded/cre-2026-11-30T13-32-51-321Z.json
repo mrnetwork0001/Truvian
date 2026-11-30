@@ -1,0 +1,317 @@
+{
+  "report": {
+    "version": "truvian-creative-watch/1",
+    "startedAt": "2026-11-30T13:32:51.321Z",
+    "finishedAt": "2026-11-30T13:33:58.840Z",
+    "model": {
+      "provider": "bytedance-modelark",
+      "model": "seed-2-0-lite-260428",
+      "calls": 2,
+      "tokens": 981
+    },
+    "facts": [
+      {
+        "key": "aave-usdc-apy",
+        "value": 3.04,
+        "display": "3.04%",
+        "answered": 3.04,
+        "note": "answered 3.04, read as percent",
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact",
+          "chainValue": null
+        },
+        "evidence": {
+          "minerId": "9002",
+          "minerName": "TxLens",
+          "receipt": "0x67bea691548ffc625569c372973f768f9a0b03e8b53489ff3d97ebecc5019028",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1fc4c3a82b4fc5a89110b92e825be8a31e36ab1add7e8ee7a6e9e72d9b81dda1",
+          "costUsd": 0.01,
+          "latencyMs": 15603,
+          "error": null
+        }
+      },
+      {
+        "key": "compound-usdc-apy",
+        "value": 2.97,
+        "display": "2.97%",
+        "answered": 297,
+        "note": null,
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact",
+          "chainValue": null
+        },
+        "evidence": {
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "receipt": "0x4f5c2c8d6f9e00c662063c092a0c0e25b3d3822799145d410d8de71ad41b0fa4",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3be921cce98dcb27420664b62c863be4043653c4e21e912e7bedc869a1bff31d",
+          "costUsd": 0.01,
+          "latencyMs": 19904,
+          "error": null
+        }
+      },
+      {
+        "key": "eth-usd",
+        "value": null,
+        "display": null,
+        "answered": null,
+        "note": null,
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact",
+          "chainValue": null
+        },
+        "evidence": {
+          "minerId": null,
+          "minerName": null,
+          "receipt": null,
+          "signal": null,
+          "costUsd": null,
+          "latencyMs": 61056,
+          "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\""
+        }
+      },
+      {
+        "key": "base-gas-gwei",
+        "value": 0.006014,
+        "display": "0.00601 gwei",
+        "answered": 0.006014,
+        "note": null,
+        "check": {
+          "status": "agrees",
+          "note": "eth_gasPrice on Base is 0.00606 gwei; within a factor of 3",
+          "chainValue": 0.006064504
+        },
+        "evidence": {
+          "minerId": "20260828",
+          "minerName": "PREFLIGHT Infrastructure Signals",
+          "receipt": "0xddbabb07733c7c87b49b6874e49678a816256d25b97c7690c7b22fdaa4924fe4",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x370cb460dca2aaf5906ce141ceb776726983267c7e9ddf305303a794e9d3a095",
+          "costUsd": 0.01,
+          "latencyMs": 34708,
+          "error": null
+        }
+      },
+      {
+        "key": "base-transfer-usd",
+        "value": 0.0002,
+        "display": "$0.0002",
+        "answered": 0.0002,
+        "note": null,
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact",
+          "chainValue": null
+        },
+        "evidence": {
+          "minerId": "20260828",
+          "minerName": "PREFLIGHT Infrastructure Signals",
+          "receipt": "0xddbabb07733c7c87b49b6874e49678a816256d25b97c7690c7b22fdaa4924fe4",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x370cb460dca2aaf5906ce141ceb776726983267c7e9ddf305303a794e9d3a095",
+          "costUsd": 0.01,
+          "latencyMs": 34708,
+          "error": null
+        }
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "savings-aave",
+        "advertiser": "A DeFi savings app (example)",
+        "verdict": "outdated",
+        "claims": [
+          {
+            "claim": {
+              "kind": "equals",
+              "fact": "aave-usdc-apy",
+              "stated": 4.5
+            },
+            "status": "outdated",
+            "text": "the ad says 4.50%; aave-usdc-apy is now 3.04% (beyond the 0.25 point tolerance)"
+          }
+        ],
+        "before": {
+          "headline": "Earn 4.5% on your USDC",
+          "body": "Put idle USDC to work on Aave v3 and earn 4.5% a year, withdraw any time.",
+          "cta": "Start earning",
+          "claims": [
+            {
+              "kind": "equals",
+              "fact": "aave-usdc-apy",
+              "stated": 4.5
+            }
+          ]
+        },
+        "after": {
+          "headline": "Earn 3.04% APY on your USDC via Aave v3 on Ethereum",
+          "body": "Put idle USDC to work through Aave v3 on Ethereum, with a current 3.04% supply APY for USDC holders. Compare rates and explore your stablecoin savings options today.",
+          "cta": "Sign up now",
+          "claims": [
+            {
+              "kind": "equals",
+              "fact": "aave-usdc-apy",
+              "stated": 3.04
+            }
+          ]
+        },
+        "drafts": [
+          {
+            "headline": "Earn 3.04% APY on your USDC via Aave v3 on Ethereum",
+            "body": "Put idle USDC to work through Aave v3 on Ethereum, with a current 3.04% supply APY for USDC holders. Compare rates and explore your stablecoin savings options today.",
+            "cta": "Sign up now",
+            "qa": {
+              "pass": true,
+              "problems": [],
+              "cites": [
+                "aave-usdc-apy"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "compare-compound",
+        "advertiser": "A lending aggregator (example)",
+        "verdict": "outdated",
+        "claims": [
+          {
+            "claim": {
+              "kind": "greater",
+              "fact": "compound-usdc-apy",
+              "than": "aave-usdc-apy"
+            },
+            "status": "outdated",
+            "text": "the ad says compound-usdc-apy (2.97%) is greater than aave-usdc-apy (3.04%); it no longer is"
+          }
+        ],
+        "before": {
+          "headline": "Compound pays more on USDC than Aave",
+          "body": "Our router sends your USDC to Compound v3, the better-paying market on Ethereum.",
+          "cta": "Deposit now",
+          "claims": [
+            {
+              "kind": "greater",
+              "fact": "compound-usdc-apy",
+              "than": "aave-usdc-apy"
+            }
+          ]
+        },
+        "after": {
+          "headline": "Route your USDC to Compound v3 via our lending aggregator",
+          "body": "Our platform routes your USDC deposits to Compound v3 on Ethereum, with a 2.97% supply APY. Aave v3 USDC supply APY on Ethereum is 3.04%. Base gas price is 0.00601 gwei, equal to $0.0002.",
+          "cta": "Deposit now",
+          "claims": [
+            {
+              "kind": "equals",
+              "fact": "compound-usdc-apy",
+              "stated": 2.97
+            },
+            {
+              "kind": "equals",
+              "fact": "aave-usdc-apy",
+              "stated": 3.04
+            },
+            {
+              "kind": "equals",
+              "fact": "base-gas-gwei",
+              "stated": 0.006014
+            },
+            {
+              "kind": "equals",
+              "fact": "base-transfer-usd",
+              "stated": 0.0002
+            }
+          ]
+        },
+        "drafts": [
+          {
+            "headline": "Route your USDC to Compound v3 via our lending aggregator",
+            "body": "Our platform routes your USDC deposits to Compound v3 on Ethereum, with a 2.97% supply APY. Aave v3 USDC supply APY on Ethereum is 3.04%. Base gas price is 0.00601 gwei, equal to $0.0002.",
+            "cta": "Deposit now",
+            "qa": {
+              "pass": true,
+              "problems": [],
+              "cites": [
+                "compound-usdc-apy",
+                "aave-usdc-apy",
+                "base-gas-gwei",
+                "base-transfer-usd"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "exchange-eth",
+        "advertiser": "A crypto exchange (example)",
+        "verdict": "unverified",
+        "claims": [
+          {
+            "claim": {
+              "kind": "below",
+              "fact": "eth-usd",
+              "limit": 2000
+            },
+            "status": "unverified",
+            "text": "eth-usd: no usable answer this cycle, so the claim is neither confirmed nor refuted"
+          }
+        ],
+        "before": {
+          "headline": "ETH under $2,000",
+          "body": "ETH is trading under $2,000. Buy in minutes with your card.",
+          "cta": "Buy ETH",
+          "claims": [
+            {
+              "kind": "below",
+              "fact": "eth-usd",
+              "limit": 2000
+            }
+          ]
+        },
+        "after": null,
+        "drafts": []
+      },
+      {
+        "id": "wallet-base",
+        "advertiser": "A self-custody wallet (example)",
+        "verdict": "current",
+        "claims": [
+          {
+            "claim": {
+              "kind": "below",
+              "fact": "base-transfer-usd",
+              "limit": 0.001
+            },
+            "status": "holds",
+            "text": "the ad says base-transfer-usd is below 0.001; it is now $0.0002"
+          }
+        ],
+        "before": {
+          "headline": "Send money on Base for under a tenth of a cent",
+          "body": "A transfer on Base costs less than $0.001 in network fees.",
+          "cta": "Get the wallet",
+          "claims": [
+            {
+              "kind": "below",
+              "fact": "base-transfer-usd",
+              "limit": 0.001
+            }
+          ]
+        },
+        "after": null,
+        "drafts": []
+      }
+    ],
+    "cost": {
+      "answers": 4,
+      "answered": 3,
+      "telegraphUsd": 0.03
+    }
+  },
+  "sha256": "b9b0149b4e5b1c28c7339361880cdfa65ad3f698afcfd03b45bd378f14b9f4e5",
+  "message": "Truvian Shield memo sha256:b9b0149b4e5b1c28c7339361880cdfa65ad3f698afcfd03b45bd378f14b9f4e5",
+  "signature": "0x1e2e616a28870e9893dced0da0c54c115fcd596024f1c2225dd2e11906ddf25e40fb9e71ec2f067b707cf7fbc1b41b98adef961914028c4101896bda9fc01e411c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

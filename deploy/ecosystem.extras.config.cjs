@@ -39,5 +39,17 @@ module.exports = {
       instances: 1,
       autorestart: true,
     },
+    {
+      // Continuous creative intelligence (ByteDance use case #06): a cycle every
+      // six hours; outdated ads get new copy from Seed (ARK_API_KEY), checked
+      // against the facts bought from Telegraph.
+      name: 'truvian-creative-watch',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/scripts/creative-watch.ts',
+      env: { CREATIVE_WATCH_CYCLES: 100000, CREATIVE_WATCH_MINUTES: 360 },
+      instances: 1,
+      autorestart: true,
+    },
   ],
 };
