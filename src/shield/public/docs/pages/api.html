@@ -19,6 +19,10 @@
     <tr><td><code>GET /api/signal/:hash</code></td><td>looks up a Telegraph signal hash on the node</td></tr>
     <tr><td><code>GET /api/stats</code></td><td>live counters, the free allowance left for you, the price, and the node's ledger for Shield's escrow</td></tr>
     <tr><td><code>POST /api/check</code>, <code>GET /api/report/:id</code>, <code>GET /api/recent</code>, <code>GET /api/verify/:txHash</code></td><td>the Season I pre-sign check behind <a href="/app">/app</a></td></tr>
+    <tr><td><code>GET /monad/v1</code></td><td>the Monad gateway: what it sells, the price, the payee, the network (eip155:10143) and the facilitator</td></tr>
+    <tr><td><code>POST /monad/v1/ask</code></td><td><code>{intent, params, question?}</code>: one answer to any Telegraph V2 intent from its top-ranked miner, paid $0.02 in USDC on Monad over x402 v2; returns the answer, its Telegraph receipt and the Monad transaction. Settles only if an answer came back.</td></tr>
+    <tr><td><code>POST /monad/v1/diligence</code></td><td><code>{entity, jurisdiction, wallets?, purpose?}</code>: the due diligence report, paid $0.10 in USDC on Monad</td></tr>
+    <tr><td><code>GET /monad/v1/ledger</code></td><td>every paid ask and report: price, Telegraph cost, margin, and both receipts</td></tr>
     <tr><td><code>GET /healthz</code></td><td><code>{ok: true}</code></td></tr>
   </tbody>
 </table></div>
@@ -70,6 +74,15 @@ curl -s https://truvian.xyz/api/resolve -H 'content-type: application/json' \
    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e", "maxTimeoutSeconds": 300,
    "extra": {"name": "USDC", "version": "2"}}]}</code></pre>
 <p>Sign an EIP-3009 <code>TransferWithAuthorization</code> for that amount and send the same request again with <code>X-PAYMENT: base64({x402Version, scheme, network, payload: {signature, authorization}})</code>. Shield verifies it with the facilitator before running and settles it <b>only after the run succeeds</b>; the caller pays no gas. On the website this is automatic: <code>pay.js</code> shows the price and <code>wallet.js</code> asks the visitor's browser wallet for the signature. A malformed header counts as no payment; a well-formed one with a bad signature is refused with <code>402</code> and nothing runs.</p>
+
+<h2 id="monad">Settled on Monad</h2>
+<p>The <code>/monad/v1</code> routes sell Telegraph intelligence over x402 version 2, settled in USDC on Monad testnet through Monad's facilitator, which pays the gas: the buyer needs USDC only. Without a <code>PAYMENT-SIGNATURE</code> header the route answers <code>402</code> with a base64 <code>PAYMENT-REQUIRED</code> header (scheme <code>exact</code>, network <code>eip155:10143</code>, USDC <code>0x534b2f3A21130d7a60830c2Df862319e593943A3</code>, EIP-712 domain <code>USDC</code> / <code>2</code>). Any x402 v2 client can pay it; <code>src/monad/client.ts</code> in the repository is a reusable one with a spending cap per call:</p>
+<pre><code>const tg = createTelegraphMonadClient({ privateKey, client: 'my-agent', maxUsdPerCall: 0.10 });
+const r = await tg.ask('CRYPTO_PRICE_USD', { symbol: 'ETH' });
+r.answer             // { price_usd: ... } from Telegraph's top-ranked miner
+r.telegraph.receipt  // the escrow receipt for that answer
+r.payment.explorer   // the Monad settlement</code></pre>
+<p>The payment settles only after an answer came back and while the buyer is still connected, so an unanswered or abandoned ask costs nothing. Every sale is in <a href="/monad/v1/ledger">/monad/v1/ledger</a>. Testnet only: test USDC, no real money.</p>
 
 <h2 id="verify">Verifying a memo</h2>
 <p>A memo's digest is SHA-256 over its canonical JSON (keys sorted, no spaces; <code>canonicalJson</code> in <code>src/shield/memo.ts</code>). The signed message is <code>Truvian Shield memo sha256:&lt;digest&gt;</code> under EIP-191. <code>POST /api/memo/verify</code> answers <code>{sha256, message, recoveredSigner, signedByThisShield, shieldSigner}</code>; any EIP-191 library recovers the same signer offline. Change one field and it fails.</p>

@@ -83,6 +83,7 @@
             <li><img src="/brand/partners/virtuals.png" class="sq" alt="" width="48" height="48"><span>Virtuals</span></li>
             <li><img src="/brand/partners/solana.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Solana</span></li>
             <li><img src="/brand/partners/base.png" class="sq" alt="" width="32" height="32"><span>Base</span></li>
+            <li><img src="/brand/partners/monad.svg" alt="" width="24" height="24"><span>Monad</span></li>
             <li><img src="/brand/partners/ethereum.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Ethereum</span></li>
             <li class="wordmark"><img src="/brand/partners/x402.svg" class="on-dark-invert" alt="x402" width="486" height="187"></li>
             <!-- Tencent Hunyuan joins this row once HUNYUAN_API_KEY is set and it runs: /brand/partners/hunyuan.svg, width 31 height 30 -->
@@ -372,7 +373,7 @@
             <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
             <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
             <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
           </li>
           <li class="ph ph-next" style="--p:1">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
@@ -437,6 +438,8 @@ curl -s https://truvian.xyz/api/preflight \
           <tr><th scope="row"><span class="m">POST</span><code>/api/memo/verify</code></th><td>free: recompute the digest and recover who signed it</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/memos</code></th><td>the latest decisions across all desks</td></tr>
           <tr><th scope="row"><span class="m">GET</span><code>/api/stats</code></th><td>live counters, spend and remaining free runs</td></tr>
+          <tr><th scope="row"><span class="m">POST</span><code>/monad/v1/ask</code></th><td>any Telegraph intent, $0.02 in USDC settled on Monad testnet over x402 v2; the answer comes back with its Telegraph receipt and the Monad transaction</td></tr>
+          <tr><th scope="row"><span class="m">POST</span><code>/monad/v1/diligence</code></th><td>the due diligence report, $0.10 settled on Monad; <a href="/monad/v1/ledger">/monad/v1/ledger</a> shows every sale, its Telegraph cost and the margin</td></tr>
           <tr><th scope="row"><span class="m">TS</span><code>guard(wallet)</code></th><td>wraps a viem wallet so <code>sendTransaction</code> throws on a BLOCK from the Season I pre-sign check; fails closed (<code>src/agent/guard.ts</code>)</td></tr>
         </table>
       </div>
