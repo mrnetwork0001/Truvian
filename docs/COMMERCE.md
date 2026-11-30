@@ -1,6 +1,6 @@
 # Truvian for commercial agents
 
-Four of Telegraph's commercial use cases run on the same engine: buy each fact from Telegraph's ranked miners with a receipt, read the chain where the fact is on-chain, decide under fixed rules, and sign the memo. Every memo below is live on truvian.xyz and verifiable with `POST /api/memo/verify`.
+Telegraph's commercial use cases for Tencent, Virtuals, Monad and NVIDIA run on the same engine: buy each fact from Telegraph's ranked miners with a receipt, read the chain where the fact is on-chain, decide under fixed rules, and sign the memo. Every memo below is live on truvian.xyz and verifiable with `POST /api/memo/verify`.
 
 | Use case | What runs | Endpoint |
 |---|---|---|
@@ -8,6 +8,11 @@ Four of Telegraph's commercial use cases run on the same engine: buy each fact f
 | Tencent: Independent Enterprise Agent Verification | Any agent's deliverable is reduced to claims; each is checked against fresh evidence. ACCEPTED, REJECTED, INCOMPLETE or REVIEW. | `POST /api/verify-work` |
 | Virtuals: Independent Agent Commerce Evaluation | The same verifier as the evaluator of ACP jobs: it completes or rejects the job on chain. | `acp/` (`npm run truvian`) |
 | Virtuals: Autonomous Intelligence Businesses | Truvian sells counterparty due diligence on ACP and over x402, and keeps books: revenue, Telegraph cost and margin per job. | `POST /api/diligence`, `GET /api/business`, `acp/` |
+| Monad: Telegraph x402 Settlement Integration | Any Telegraph intent sold over x402 version 2, settled in USDC on Monad testnet through Monad's facilitator. The buyer is charged only if an answer came back. A reusable buyer client with a spending cap is in `src/monad/client.ts`. | `POST /monad/v1/ask`, `GET /monad/v1` |
+| Monad: Autonomous Financial Intelligence | A DeFi watch agent buys yields, TVL, a price, pool depth and stablecoin supply through the gateway every two hours and checks each answer against the chain before using it. | `src/scripts/monad-defi-watch.ts`, reports in `monad/runs/` |
+| Monad: Machine-Operated Intelligence Businesses | The due diligence desk sold with settlement on Monad, each sale booked with its Telegraph cost and margin. | `POST /monad/v1/diligence`, `GET /monad/v1/ledger` |
+| NVIDIA: Specialist Miners | A second Telegraph miner (registration 6234) translating on two NVIDIA-hosted models: Nemotron 3.5 Bolt names the language, Riva Translate 4B translates. | `https://miner.truvian.xyz/nvidia/translate`, `src/nvidia/` |
+| NVIDIA: Commercialisation of Specialist Models | Riva Translate 4B against Nemotron 3 Ultra 550B on 160 WMT23 sentences: the 550B model is better on every pair; the specialist reaches about 94% of its chrF with 6 times fewer tokens. | [`nvidia/README.md`](../nvidia/README.md) |
 
 ## What is real, and what is not yet
 
@@ -16,6 +21,15 @@ Four of Telegraph's commercial use cases run on the same engine: buy each fact f
 - **Mainnet:** the ACP jobs below ran on Base with real USDC ($0.01 each), through agents registered on app.virtuals.io (still in Virtuals' unlisted sandbox stage).
 - **Test inputs:** the deliverables in the verification cases were written for the run, and their task text says so. The exception is the USDC supply figure, a real answer gemini-3.1-pro-preview gave on 23 Nov. The decision briefs are written for the demo.
 - **Demo fixtures:** the Truvian Demo Buyer and Truvian Demo Seller are Truvian's own test agents. The seller delivers the same real report correct, with the sanctions claim flipped, or with the registry claim left out, and says so in its delivery (`demoFixture: true`); Truvian's evaluator does not read that label. The agent model is Hunyuan when `HUNYUAN_API_KEY`, `HUNYUAN_BASE_URL` and `HUNYUAN_MODEL` are set; until then the fallback model is used and each memo names the model that ran (`llm.provider`, `llm.model`).
+
+## Monad and NVIDIA (30 Nov 2026)
+
+- **First paid ask on Monad:** ETH price, 0.02 USDC, transaction `0x8dc5e0c4c7b6c0a08a63ec350e0136ee9ba7c60ffd065d2fe420418d8165458c` (Monad testnet block 83963040); the Telegraph answer cost $0.01.
+- **First report sold on Monad:** memo [`rxbIw6al`](https://truvian.xyz/api/work/rxbIw6al), Coinbase Global, Inc., PROCEED; $0.10 paid in transaction `0x71c4aa2720db853570fcef5250b085780a7917a7d4bd56e255e1f4a081a2542e`, $0.03 of Telegraph answers.
+- **DeFi watch, first cycles:** [`monad/runs/`](../monad/runs). The chain checks rejected a TVL answered for another protocol and a USDC supply for "Ethereum" that was the all-chain total (69.4 billion against 45.2 billion on the contract). Finding: Spark paid 1.41 points more than Compound on USDC.
+- **NVIDIA miner:** registered in transaction `0x034db79cc61748b55c51eeceeec2be520924eec443759130d806836aef973f02` (Ethereum Sepolia); first paid call through the node read all four fields, receipt `0xa8f7ea0b60165867c9ea2e04d801d2a0e06019a94269a62af44ed92bc59aeeb5`.
+- **Not yet:** every Monad sale so far was bought by Truvian's own test client and watch agent; all of it is test USDC. The NVIDIA miner is in its 7-day grace period, so it has no rank, and from our servers it answers in about 15 to 20 seconds. Of NVIDIA's three use cases, "Performance-Based Intelligence Distribution" is not shown: it needs the rank.
+- **A bug we shipped and fixed:** from 01:32 to 02:30 UTC on 30 Nov a wrong disconnect check made every paid ask on the gateway hang without settling. Nobody was charged.
 
 ## Enterprise Decision Assurance (Tencent)
 

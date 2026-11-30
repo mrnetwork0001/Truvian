@@ -33,6 +33,12 @@ curl -s https://truvian.xyz/api/preflight \
 - Each IP address gets 5 free runs a day (reset at 00:00 UTC). Beyond that the
   endpoint answers HTTP 402 with an x402 payment request (test USDC on Base
   Sepolia) that your agent can pay to run it at once.
+- **Pay on Monad instead.** `POST https://truvian.xyz/monad/v1/ask` with
+  `{"intent": "...", "params": {...}}` sells one answer to any Telegraph
+  intent for $0.02 in USDC on Monad testnet (x402 version 2; you are charged
+  only if an answer came back), and `POST /monad/v1/diligence` sells the due
+  diligence report for $0.10. `GET /monad/v1` lists the price, asset and
+  payee; `src/monad/client.ts` is a ready buyer with a spending cap per call.
 
 **Gate your agent on it.** Act only on `HOLD`; send `REVIEW` to a human. A
 missing fact is never read as safe.

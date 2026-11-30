@@ -2,7 +2,7 @@
 
 **Truvian decides about a token before anyone acts on it: Telegraph miners supply the evidence, and the chain checks it.**
 
-Truvian enters three tracks of Telegraph Protocol's Season II hackathon from one codebase: **Truvian Shield**, two decision desks for trading agents and exchange listings; a miner that answers four onchain questions; and reference data the node may score other miners against (three sources eligible in its evaluation pool, none yet seen in use). Everything is measured by one rule: **no token is cleared on an answer nobody checked**.
+Truvian enters three tracks of Telegraph Protocol's Season II hackathon from one codebase: **Truvian Shield**, nine decision desks (token preflight, listing review, holdings proof, Solana settlement, market resolution, decision investigation, agent work verification, due diligence, and a DeFi watch paid on Monad); two miners (six on-chain intents, and translation on NVIDIA models); and two champion evaluator adapters plus reference data in the node's evaluation pool. Everything is measured by one rule: **nothing is cleared on an answer nobody checked**.
 
 Built for Telegraph Protocol Season II (Nov 1 to Dec 1, 2026) · **Independent entry, not affiliated with Telegraph Protocol or Anjoman** · App: [truvian.xyz/preflight](https://truvian.xyz/preflight) · Miner: [miner.truvian.xyz](https://miner.truvian.xyz) · Truth source: [truth.truvian.xyz](https://truth.truvian.xyz) · Demo: `<VIDEO_URL>` · Code: [github.com/mrnetwork0001/Truvian](https://github.com/mrnetwork0001/Truvian)
 
@@ -19,6 +19,27 @@ Built for Telegraph Protocol Season II (Nov 1 to Dec 1, 2026) · **Independent e
 | **Evaluator**, truth sources | [`truth.truvian.xyz/balance?…`](https://truth.truvian.xyz/balance?chain=polygon&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&block=81555727) | `agreed_by` names the two archive endpoints that agreed | our pool rows for [`ONCHAIN_METRIC_VERIFY_GENERAL`](https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0xcd0a2370f2dc12c1802707b7d9ab3fec891e3c02&intent_id=ONCHAIN_METRIC_VERIFY_GENERAL) and [`GAS_PRICE_GENERAL`](https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0xcd0a2370f2dc12c1802707b7d9ab3fec891e3c02&intent_id=GAS_PRICE_GENERAL) | [a block beyond the tip](https://truth.truvian.xyz/balance?chain=ethereum&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&block=999999999): refused with status 422 | `npm run verify:truth` |
 
 ---
+
+## Where things stand (30 Nov 2026)
+
+This section is the current state; the sections below it describe the first three desks in depth and were written on 21 to 25 Nov. Where they differ, this section is right. The live site, [truvian.xyz](https://truvian.xyz), and its [docs](https://truvian.xyz/docs) carry the same facts.
+
+| | Now | Proof |
+| --- | --- | --- |
+| **Desks** | Nine: token preflight, listing review, holdings proof (EVM and Solana), settlement assurance on Solana devnet, prediction-market resolution, decision investigation, agent work verification, counterparty due diligence, and the DeFi watch | [truvian.xyz](https://truvian.xyz/#desks), [`docs/COMMERCE.md`](docs/COMMERCE.md), [`/api/memos`](https://truvian.xyz/api/memos), [`/api/works`](https://truvian.xyz/api/works) |
+| **Miners** | Two registrations. **6194**: six on-chain intents on 14 EVM chains and Solana. **6234** (30 Nov, own wallet): `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA-hosted models; in its 7-day grace period | [`/api/miners/6194`](https://devnode.telegraphprotocol.com/api/miners/6194), [`/api/miners/6234`](https://devnode.telegraphprotocol.com/api/miners/6234), [`nvidia/README.md`](nvidia/README.md) |
+| **Evaluators** | Two champions on Telegraph's MiniCheck foundation: **312** `SMART_CONTRACT_AUDIT` (79.31% on 29 hidden pairs) and **316** `CORPORATE_REGISTRY_LOOKUP` (76.67% on 30). The earlier champions 187 and 242 were retired with every other adapter when the foundation changed on 27 Nov; both were retrained | [312](https://anjoman.ai/dashboard/explore/wasm/312), [316](https://anjoman.ai/dashboard/explore/wasm/316), [`evaluator/adapter/`](evaluator/adapter), [`evaluator/adapter-crl/`](evaluator/adapter-crl) |
+| **Evaluation material** | 42 preference pairs for `SLA_COMPLIANCE_GENERAL` from seven vendors' status pages; they took the pool from 2 contributors to 3, so its miners are scored again | [`evaluator/README.md`](evaluator/README.md) |
+| **Monad** | Telegraph intelligence sold over x402 version 2 with settlement in USDC on Monad testnet: any intent at $0.02 an answer, due diligence at $0.10. The buyer is charged only if an answer came back. A reusable buyer client with a spending cap is in the repo | [`/monad/v1`](https://truvian.xyz/monad/v1), [`/monad/v1/ledger`](https://truvian.xyz/monad/v1/ledger), [`src/monad/`](src/monad) |
+| **DeFi watch** | An agent that buys yields, TVL, a price, pool depth and stablecoin supply through the Monad gateway every two hours and checks each answer against the chain before using it. It has rejected a TVL answered for the wrong protocol and an all-chain supply given for Ethereum | [`monad/runs/`](monad/runs), [`src/monad/defiWatch.ts`](src/monad/defiWatch.ts), [`src/monad/chainCheck.ts`](src/monad/chainCheck.ts) |
+| **NVIDIA** | Riva Translate 4B against Nemotron 3 Ultra 550B on 160 WMT23 sentences: the 550B model translates better on every pair (chrF 49.3 against 46.3); the 4B specialist reaches about 94% of it with 6 times fewer tokens | [`nvidia/README.md`](nvidia/README.md) |
+| **Virtuals ACP** | Truvian's agent sells due diligence and evaluates other agents' deliveries on Base mainnet, running 24/7. Four jobs so far, all with our own labelled test buyer and seller, $0.01 each in real USDC | [`docs/COMMERCE.md`](docs/COMMERCE.md), [`acp/`](acp) |
+| **Built on Truvian** | Acceptor (disclosed: a friend's Season II entry) judges ERC-8183 jobs with four Truvian checks; two Base Sepolia jobs settled on chain with our transfer check, one paid and one refunded | [Acceptor's proof](https://github.com/Sireadell/acceptor/tree/main/proof/truvian) |
+
+**What is not true yet.** Every sale on the Monad gateway so far was bought by our own test client and watch agent. No outside wallet has paid Shield. The NVIDIA miner answers in about 15 to 20 seconds because NVIDIA's API is slow from our servers, and it has no rank while in grace. Acceptor's use is a disclosed friend's integration, not counted as outside adoption. The full list is on the site under [Limits](https://truvian.xyz/#limits).
+
+---
+
 
 ## Five verbs, no wallet needed
 
@@ -42,13 +63,13 @@ Built for Telegraph Protocol Season II (Nov 1 to Dec 1, 2026) · **Independent e
 | **Agent guard** | `guard()` wraps a viem wallet so `sendTransaction` throws `ShieldBlockedError` on BLOCK and `ShieldUnavailableError` when Shield cannot be reached (it fails closed; `timeoutMs` defaults to 30,000). | [`src/agent/guard.ts`](src/agent/guard.ts), `npm run demo:guard` |
 | **Pay per run** | Past the free allowance Shield answers with HTTP status 402, Payment Required, and a price under x402, a protocol for paying per request over that status: $0.05 test USDC on Base Sepolia (`SHIELD_PRICE_USD`). `/app` signs it in the visitor's own browser wallet; agents send an `X-PAYMENT` header. Nobody has paid yet: `earnedUsd` was 0 on Nov 21. | `/app` after 5 runs, or any client |
 | **Live stats** | Counters across both seasons. On Nov 21 at 10:07 UTC: 15 pre-sign checks (10 of them from September), 8 preflights, 73 Telegraph requests and $0.57 recorded as paid. Nearly all are our own test runs: every preflight, and at least 4 of the 5 checks since September. Costs recorded before Nov 21 at 08:20 UTC understate what the node billed (see below). | [`/api/stats`](https://truvian.xyz/api/stats) |
-| **Adapter** | A `SMART_CONTRACT_AUDIT` adapter, a low-rank adaptation (LoRA) layer on Telegraph's ModernBERT-base model, trained on the evaluation pool's three answer formats. Registered on Nov 22 as id 187, it is the intent's **first Canonical adapter and its champion**: the node ranked 83.33% of 30 hidden pairs correctly (floor 70%). Nothing calls the intent yet, because `SMART_CONTRACT_AUDIT_GENERAL` has not opened ([bounties#224](https://github.com/telegraphprotocol/bounties/issues/224)). | [`evaluator/adapter/`](evaluator/adapter), [`/api/wasm/187`](https://devnode.telegraphprotocol.com/api/wasm/187) |
+| **Adapter** | A `SMART_CONTRACT_AUDIT` adapter, a low-rank adaptation (LoRA) layer on Telegraph's foundation model, trained on the evaluation pool's three answer formats. Registered on Nov 22 as id 187, it became the intent's first Canonical adapter and its champion at 83.33% of 30 hidden pairs. Telegraph retired every adapter when it changed the foundation model on 27 Nov; the retrained version, id **312**, is the champion again since 29 Nov (79.31% on 29 hidden pairs, floor 70%). Nothing calls the intent yet, because `SMART_CONTRACT_AUDIT_GENERAL` has not opened ([bounties#224](https://github.com/telegraphprotocol/bounties/issues/224)). | [`evaluator/adapter/`](evaluator/adapter), [312 on the explorer](https://anjoman.ai/dashboard/explore/wasm/312) |
 | **Second adapter** | An `OPTIMAL_EXECUTION_ROUTE` adapter for an intent with no champion and an intent our miner does not serve, so it scores other teams' miners only. Trained on pairs where the worse answer has one fault a judge can check in the text (units, direction, token, chain, a contradiction, no figure), it ranked 96.67% of 240 held-out pairs correctly. Registered on Nov 23 as id 209 with its own executor at `scorer.truvian.xyz/oer/runnable`; on Nov 23 at 12:44 UTC the node had it pending, `awaiting_compatible_material`. | [`evaluator/adapter-oer/`](evaluator/adapter-oer), [`/api/wasm/209`](https://devnode.telegraphprotocol.com/api/wasm/209) |
 | **Model comparison** | Four frontier models (Claude Opus 5.5, GPT-6.1, Gemini 3.1 Pro, DeepSeek V4 Pro, no tools) against our chain reads on the facts the desks buy. No model gave a correct live figure. Allowed to decline, they declined 36 of 40; asked for a bare number, Gemini got 9 of 10 wrong (a $290M pool that holds $71M, 245.5 ETH in a wallet that holds 5.80). Small sample: read it as an illustration, not a rate. | [`docs/FRONTIER-COMPARISON.md`](docs/FRONTIER-COMPARISON.md) |
 
 The `/preflight` header carries the Truvian logo, a *Telegraph Season II · Apps & Agents* badge and links to the pre-sign check and the method. Two tabs pick the desk; **Try one:** fills the form with a fixture, and nothing runs until **Run preflight** is pressed. No login or wallet code loads. Answers stream in as they land (newline-delimited JSON, or NDJSON, with `?stream=1`), each with its miner, rank, cost, latency, receipt and node signal. Then come the decision and its cost line, the findings sorted block, review, info, pass, Shield's chain read under the label *Truvian's own JSON-RPC reads, not Telegraph* (JSON-RPC: the remote procedure call interface every Ethereum node serves), and **Verify signature**, **Download memo (JSON)** and **Permalink**.
 
-The landing page (`/`) and `/app` still carry Season I copy: `/app`'s badge reads *Telegraph Season I · Track 3*, and the landing page's pricing, timing and miner names describe the Season I setup. One fixture label is out of date too: *WETH → expect HOLD* came back REVIEW on Nov 21 ([`B4k2AxbY`](https://truvian.xyz/preflight?m=B4k2AxbY)).
+`/app` still carries Season I copy: its badge reads *Telegraph Season I · Track 3*. The landing page (`/`) was rebuilt for Season II in late November. One fixture label is out of date: *WETH → expect HOLD* came back REVIEW on Nov 21 ([`B4k2AxbY`](https://truvian.xyz/preflight?m=B4k2AxbY)).
 
 **Agents** call `POST /api/preflight`. These two requests are copied from [`telegraph/PREFLIGHT.md`](telegraph/PREFLIGHT.md); each uses one of your 5 free runs:
 
@@ -88,7 +109,7 @@ The five answers the rules ask of an app. Every figure comes from testnet runs.
 
 - **Submitted.** Both desks went onto anjoman.ai on Nov 20 and were in review, per our posts that day ([bounties#202](https://github.com/telegraphprotocol/bounties/issues/202#issuecomment-7050353996), [bounties#189](https://github.com/telegraphprotocol/bounties/issues/189#issuecomment-7050354397)). The truth sources went to the Evaluator track the same day ([bounties#190](https://github.com/telegraphprotocol/bounties/issues/190#issuecomment-7043517917)).
 - **Dated public updates.** Nov 14: the truth sources' progress on [bounties#87](https://github.com/telegraphprotocol/bounties/issues/87#issuecomment-6884566299) and [bounties#179](https://github.com/telegraphprotocol/bounties/issues/179#issuecomment-6884566459). Nov 20: two reports to Telegraph, [bounties#223](https://github.com/telegraphprotocol/bounties/issues/223) (the adapter kit refuses adapters trained on its default tokenizer) and [bounties#224](https://github.com/telegraphprotocol/bounties/issues/224) (`SMART_CONTRACT_AUDIT_GENERAL` stuck in `registered`), then the desks' progress posts ([bounties#202](https://github.com/telegraphprotocol/bounties/issues/202#issuecomment-7050330386), [bounties#189](https://github.com/telegraphprotocol/bounties/issues/189#issuecomment-7050330781)). Nov 22: the miner's 1.0 scores, on [bounties#202](https://github.com/telegraphprotocol/bounties/issues/202#issuecomment-7076512870) and [bounties#189](https://github.com/telegraphprotocol/bounties/issues/189#issuecomment-7076513068). Nov 23: the adapter becoming the first Canonical scorer for `SMART_CONTRACT_AUDIT`, on [X](https://x.com/encrypt_wizard/status/2124767717165019298) with [its flier](docs/social/2026-11-23-adapter-champion.png), and on [bounties#202](https://github.com/telegraphprotocol/bounties/issues/202#issuecomment-7094215327) and [bounties#189](https://github.com/telegraphprotocol/bounties/issues/189#issuecomment-7094215784); the holdings-proof desk's claim on Mission 13 ([bounties#201](https://github.com/telegraphprotocol/bounties/issues/201#issuecomment-7114725200)). Nov 24: the new miner intents, the frontier-model runs, the three adapters' results (one rejected, two pending) and the truth sources opened for co-ownership, on [bounties#202](https://github.com/telegraphprotocol/bounties/issues/202#issuecomment-7117721649) and [bounties#189](https://github.com/telegraphprotocol/bounties/issues/189#issuecomment-7117722158).
-- **Adoption.** No independent use is confirmed yet, and nobody has paid.
+- **Adoption.** No independent paying use is confirmed. One other Season II entry, Acceptor (disclosed: a friend's), calls four Truvian checks from its own app; we do not count it as outside adoption. The only payments so far are our own test agents' (ACP jobs on Base, Monad gateway sales).
 - **Try it on your own token.** Run the first `curl` with your token and pool, and open an issue here if Shield clears something it should not.
 
 ## Why Telegraph is essential
@@ -390,7 +411,7 @@ The memo says **REVIEW** after 37.4 s for $0.04, and its simulated buy was not p
 | Miner registration 6194 on the Diamond [`0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b`](https://sepolia.etherscan.io/address/0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b) (Ethereum Sepolia, chain 11155111), bonded with 1.50 test USDC ([`0xcc194e1a843B658526D0D5C431f670028582Ae17`](https://sepolia.etherscan.io/token/0xcc194e1a843B658526D0D5C431f670028582Ae17)) | The bond and escrow token is test USDC that anyone can mint, and 20.00 of the escrow's 22.00 deposited was minted by our own miner wallet; neither has market value |
 | The miner's answers: live reads on 12 mainnets and 2 testnets | The adapter's 83.33% is on 30 hidden pairs from a pool of 4 contributors, and the intent is not callable yet, so no live answer has been scored by it. The second adapter's 96.67% is on our own held-out pairs, not the node's; the node has not tested it yet |
 | Three truth sources `eligible` in the node's evaluation pool, checked against archive nodes by `npm run verify:truth` | Unit tests replay answers recorded live on Nov 20 (`test:preflight`) and Sep 5 (`test:shield`), each labelled with its capture date |
-| 8 preflights and 15 pre-sign checks on the live service ([`/api/stats`](https://truvian.xyz/api/stats)) | All on testnet settlement and nearly all our own test runs; nobody has paid Shield (`earnedUsd` 0) |
+| 47 desk decisions and 19 pre-sign checks on the live service on 30 Nov ([`/api/stats`](https://truvian.xyz/api/stats)) | All on testnet settlement and nearly all our own test runs; no outside wallet has paid Shield; the Monad gateway's 14 sales ($0.36) were all bought by our own agents |
 | | The `direct` transport, for local development, asks real miners' public endpoints without paying; every result says `transport: direct` |
 
 ## Tech stack
@@ -441,7 +462,13 @@ npm run test:preflight   # rules over answers recorded live on Nov 20, memo sign
 npm run test:truth       # truth API rules with stand-in endpoints, live archive reads, HTTP
 npm run verify:truth     # each truth-source descriptor built and compared with the chain
 npm run test:miner       # live public-RPC checks on all 14 chains; free
+npm run test:resolve     # market resolution rules; free
+npm run test:commerce    # work verification, due diligence, the ledger; free (COMMERCE_LIVE=1 is paid)
+npm run test:monad       # Monad paywall price conversion and the DeFi watch rules; free
+npm run test:nvidia      # NVIDIA miner language table and call plan; free
 ```
+
+**On 30 Nov 2026 (`d5048ef`) all eight suites and `npm run typecheck` passed:** `test:miner` 282 checks, `test:resolve` 49, `test:commerce` 15, `test:monad` 8, `test:nvidia` 6, and `test:shield`, `test:preflight`, `test:truth` in full. The older record below is kept for its detail.
 
 **Test status on main (`cf7de92`), Nov 21, between 09:56 and 09:58 UTC:**
 - **typecheck:** exit 0, no errors.
@@ -473,6 +500,13 @@ src/shield/            Shield: server.ts (routes, admit), preflight.ts (desks, e
                        types.ts, X402-NOTES.md (x402 payments to the node, measured Sep 5)
 src/shield/public/     /preflight (preflight.html, preflight.js), /app (app.html, app.js, wallet.js),
                        the landing page (index.html), brand/truvian-header.png
+src/shield/commerce/   the commerce desks: diligence.ts, investigate.ts, verifyWork.ts, claims.ts, service.ts, store.ts (books)
+src/monad/             the Monad gateway: paywall.ts (x402 v2 on Monad), routes.ts, client.ts (reusable buyer), ledger.ts,
+                       defiWatch.ts and chainCheck.ts (the DeFi watch and its checks against the chain)
+src/nvidia/            the NVIDIA translation miner (registration 6234): translateMiner.ts, languages.ts
+nvidia/                the translation benchmark (bench/mt_bench.py, results) and its write-up
+monad/runs/            the DeFi watch's cycle reports
+acp/                   Truvian's Virtuals ACP agent (seller and evaluator), its runs and README
 src/miner/             the miner: server.ts (routes), txLookup.ts, gasPrice.ts, holdings.ts (balance, total supply),
                        tokenList.ts (CoinGecko's token lists, cached), tokenNames.ts (does a question's name fit the token)
 src/config/chains.ts   14-chain registry: endpoints in order, full-history flags, failover
@@ -483,9 +517,9 @@ src/types/index.ts     intent payload types and IntentError (answer text on ever
 src/scripts/           test-*.ts, verify-truth-sources.ts, readiness.ts (spends test USDC), demo-guard.ts,
                        pay-check.ts (a reference x402 client), frontier-compare.ts, capture, narration and probe tools
 evaluator/             truth-sources/ (3 descriptors), upload-truth-source.sh, adapter/ and adapter-oer/ (pair generators, packages, runbooks)
-telegraph/             PREFLIGHT.md, REGISTRATION.md, TRACK3.md (Season I), truvian-miner.yaml (registration 6194),
+telegraph/             PREFLIGHT.md, REGISTRATION.md, TRACK3.md (Season I), truvian-miner.yaml (registration 6194), truvian-nvidia-miner.yaml (registration 6234),
                        truvian-miner.registered.yaml (Season I), 13 Season I scorer .wasm builds
-deploy/                pm2 apps (truvian-miner, truvian-shield) and nginx sites (truvian.xyz, miner.truvian.xyz)
+deploy/                pm2 apps (truvian-miner, truvian-shield, and in ecosystem.extras: truvian-nvidia-miner, truvian-defi-watch), nginx sites, scorer/ (the adapter gate)
 scorer/                the Season I Rust scorer (rank_answer), fixtures and harnesses
 docs/                  INTEGRATE.md (outside-developer guide), FRONTIER-COMPARISON.md, SEASON-II.md (network study, Sep 30), shield-build-plan.md, X drafts, social/ fliers
 video/                 the Remotion project for the Season I demo video

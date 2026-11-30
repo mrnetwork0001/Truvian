@@ -1,0 +1,32 @@
+// pm2 process definitions for the two apps added on 30 Nov 2026. Separate from
+// the miner's and Shield's files so each can be started or reloaded alone:
+//   pm2 start deploy/ecosystem.extras.config.cjs && pm2 save
+// Both read /opt/truvian/.env (dotenv): NVIDIA_API_KEY for the miner, and
+// MONAD_TESTNET_KEY (a buyer key holding test USDC only) for the watch.
+module.exports = {
+  apps: [
+    {
+      // Telegraph miner registration 6234: translation on NVIDIA-hosted models.
+      // nginx serves it at https://miner.truvian.xyz/nvidia/ (deploy/nginx-miner.conf).
+      name: 'truvian-nvidia-miner',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/nvidia/translateMiner.ts',
+      env: { NVIDIA_MINER_PORT: 8798, NVIDIA_MINER_HOST: '127.0.0.1' },
+      instances: 1,
+      autorestart: true,
+    },
+    {
+      // The DeFi watch agent: one cycle every two hours, each answer bought
+      // through the Monad gateway and checked against the chain. Reports go
+      // to monad/runs/.
+      name: 'truvian-defi-watch',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/scripts/monad-defi-watch.ts',
+      env: { MONAD_WATCH_CYCLES: 100000, MONAD_WATCH_MINUTES: 120 },
+      instances: 1,
+      autorestart: true,
+    },
+  ],
+};
