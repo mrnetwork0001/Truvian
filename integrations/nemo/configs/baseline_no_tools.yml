@@ -1,0 +1,37 @@
+# Baseline for comparison: the same NVIDIA-hosted model, the same agent type
+# (tool_calling_agent) and the same task, with NO Telegraph tools. Its only
+# tool is NAT's built-in clock, so it knows today's date but has no way to
+# buy live facts.
+#   integrations/nemo/.venv/bin/nat run --config_file integrations/nemo/configs/baseline_no_tools.yml --input "..."
+
+general:
+  telemetry:
+    logging:
+      console:
+        _type: console
+        level: WARN
+    tracing:
+      file:
+        _type: file
+        output_path: ${NAT_TRACE_PATH:-integrations/nemo/runs/trace.jsonl}
+        project: truvian-telegraph-nemo-baseline
+
+llms:
+  nemotron:
+    _type: nim
+    base_url: https://integrate.api.nvidia.com/v1
+    model_name: ${NIM_MODEL:-nvidia/nemotron-3-ultra-550b-a55b}
+    api_key: ${NVIDIA_API_KEY}
+    temperature: 0.0
+    max_tokens: 4096
+
+functions:
+  clock:
+    _type: current_datetime
+
+workflow:
+  _type: tool_calling_agent
+  llm_name: nemotron
+  tool_names: [clock]
+  max_iterations: 4
+  system_prompt: You are a business agent built on NVIDIA NeMo Agent Toolkit. Answer the task as well as you can.

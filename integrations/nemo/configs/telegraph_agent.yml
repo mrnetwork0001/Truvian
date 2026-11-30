@@ -1,0 +1,61 @@
+# NeMo Agent Toolkit workflow: an NVIDIA-hosted Nemotron agent that buys
+# independently ranked intelligence from Telegraph's miners through the
+# truvian-telegraph MCP server (stdio), via NAT's built-in `mcp_client`.
+#
+# Run from the repository root:
+#   integrations/nemo/.venv/bin/nat run --config_file integrations/nemo/configs/telegraph_agent.yml --input "..."
+#
+# Needs NVIDIA_API_KEY (build.nvidia.com) and TELEGRAPH_API_KEY (anjoman.ai,
+# escrow funded) in the environment. TELEGRAPH_MAX_USD caps what one run may
+# spend (default 0.10 here; about $0.01 per answer on the Season II devnode).
+
+general:
+  telemetry:
+    logging:
+      console:
+        _type: console
+        level: WARN
+    tracing:
+      file:
+        _type: file
+        output_path: ${NAT_TRACE_PATH:-integrations/nemo/runs/trace.jsonl}
+        project: truvian-telegraph-nemo
+
+llms:
+  nemotron:
+    _type: nim
+    base_url: https://integrate.api.nvidia.com/v1
+    model_name: ${NIM_MODEL:-nvidia/nemotron-3-ultra-550b-a55b}
+    api_key: ${NVIDIA_API_KEY}
+    temperature: 0.0
+    max_tokens: 4096
+
+function_groups:
+  telegraph:
+    _type: mcp_client
+    server:
+      transport: stdio
+      command: integrations/agents/mcp/node_modules/.bin/tsx
+      args: ["integrations/agents/mcp/server.ts"]
+      env:
+        TELEGRAPH_API_KEY: "${TELEGRAPH_API_KEY}"
+        TELEGRAPH_MAX_USD: "${TELEGRAPH_MAX_USD:-0.10}"
+    tool_call_timeout: 300   # seconds
+    reconnect_max_attempts: 1
+
+workflow:
+  _type: tool_calling_agent
+  llm_name: nemotron
+  tool_names: [telegraph]
+  max_iterations: 10
+  handle_tool_errors: true
+  system_prompt: |
+    You are a business agent built on NVIDIA NeMo Agent Toolkit. You have Telegraph tools that BUY live facts from
+    independently ranked specialist miners (about $0.01 each, test USDC on Telegraph's Season II devnode).
+    Rules:
+    - Never state a live number (price, gas, fee, yield, balance) or a sanctions/registry status from memory. Buy it with
+      telegraph_ask. If you are unsure of an intent's exact name or params, call telegraph_intents first.
+    - Buy only what the task needs; do not repeat an ask that already answered. Call one tool at a time.
+    - If an ask fails or returns nothing, say so plainly; do not fill the gap with a guess.
+    - Finish with a short answer to the task, then a "Proof" list: for each fact bought, the intent, the value,
+      the miner, cost_usd, signal_url and receipt hash.
