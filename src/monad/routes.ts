@@ -89,10 +89,12 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     if (!params) return reply.status(400).send({ error: 'INVALID_INPUT', message: 'params must be an object of the intent\'s request params' });
     const question = typeof b.question === 'string' && b.question.trim() ? b.question.trim().slice(0, 500) : `${intent} ${JSON.stringify(params)}`;
 
+    const t0 = Date.now();
     const admitted = await paywall.admit(req.headers as Record<string, unknown>, {
       priceUsd: deps.askPriceUsd, resource: `${deps.origin}/monad/v1/ask`, description: `One Telegraph answer to ${intent}`,
     });
     if ('challenge' in admitted) return challenge(reply, admitted.challenge);
+    app.log.info({ intent, verifyMs: Date.now() - t0 }, 'monad ask: payment verified');
 
     // A deadline of our own: a Telegraph ask may retry and queue for minutes, and the buyer
     // must get a clear "not charged" well before any proxy gives up on the request.
@@ -106,6 +108,7 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     }
     deps.recordSpend(answer.costUsd ?? 0, 1);
     deps.save();
+    app.log.info({ intent, ok: answer.ok, answerMs: answer.latencyMs, elapsedMs: Date.now() - t0 }, 'monad ask: Telegraph answered');
     if (!answer.ok) {
       return reply.status(502).send({ error: 'NO_ANSWER', message: answer.error ?? 'Telegraph returned no answer for this intent', charged: false, intent });
     }
@@ -114,6 +117,7 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
       return reply;
     }
     const settlement = await paywall.settle(admitted.paid);
+    app.log.info({ intent, success: settlement.success, elapsedMs: Date.now() - t0 }, 'monad ask: settlement done');
     reply.header('PAYMENT-RESPONSE', settlement.header);
     if (!settlement.success) {
       app.log.warn({ reason: settlement.reason, intent }, 'Monad settlement failed after the answer was bought');

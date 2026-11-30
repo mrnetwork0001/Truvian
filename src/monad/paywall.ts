@@ -44,6 +44,8 @@ export interface PaywallConfig {
   facilitatorUrl?: string;
   /** How long a signed authorization stays usable */
   maxTimeoutSeconds?: number;
+  /** Per-call limit on the facilitator (verify, settle, supported); the SDK's default is 90 s */
+  facilitatorTimeoutMs?: number;
 }
 
 export interface Offer {
@@ -114,7 +116,7 @@ export function createMonadPaywall(config: PaywallConfig): MonadPaywall {
     if (!known) return null;
     return { amount: usdToAtomic(Number(amount)), asset: known.address, extra: { name: known.name, version: known.version } };
   });
-  const server = new x402ResourceServer(new HTTPFacilitatorClient({ url: facilitatorUrl })).register(network, scheme);
+  const server = new x402ResourceServer(new HTTPFacilitatorClient({ url: facilitatorUrl, timeoutMs: config.facilitatorTimeoutMs ?? 30_000 })).register(network, scheme);
   let ready: Promise<void> | null = null;
   const init = () => (ready ??= server.initialize().catch((err) => { ready = null; throw err; }));
 
