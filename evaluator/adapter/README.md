@@ -689,3 +689,11 @@ Registered on 30 Nov 2026 as **id 336** (tx
 12243773, bond 0.10 test USDC), the package URL pinned at commit `f03b02b`.
 To replace 312 it must beat 312's 79.31% on the node's hidden pairs by the
 node's margin; if it does not, 312 stays champion.
+
+**Result: rejected (30 Nov 2026, 16:16 UTC).** The node scored 336 at a 68.97%
+win rate on 29 hidden pairs (20 of 29), below its absolute floor of 70.00%:
+"lost the competition for SMART_CONTRACT_AUDIT". Our own held-out 97.08% did
+not carry over to the node's corpus, where v5 (312) scored 79.31%; a better
+score on our test split is not evidence of a better adapter on theirs. 312
+stays champion. The v6 executor can be stopped; the package stays here as the
+record.
