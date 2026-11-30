@@ -42,3 +42,21 @@ servers the same API answers Riva Translate in about 13 seconds instead of
 about 0.6 (30 Nov 2026, same key, same request, both servers), so the miner,
 which runs on a server, answers in about 14 to 16 seconds. The quality and
 token figures do not depend on where the call is made.
+
+## The miner on Telegraph (registration 6234)
+
+Registered on 30 Nov 2026 as a second miner, from its own wallet
+(`0x72E01BA23b7403DEE97093F269fF4545C201db63`), so registration 6194 and its
+grace period are untouched; the Telegraph team confirmed one operator may run
+several miners.
+
+- Transaction: `0x034db79cc61748b55c51eeceeec2be520924eec443759130d806836aef973f02`
+  (Ethereum Sepolia, block 12240770), bond 1 test USDC, floor price $0.01.
+- YAML: [`telegraph/truvian-nvidia-miner.yaml`](../telegraph/truvian-nvidia-miner.yaml),
+  pinned at commit `dab7314` (sha256 `0b93a2dd…bab6`); node id 7676.
+- Active at 02:48 UTC, `LANGUAGE_TRANSLATION_GENERAL` routable.
+- First paid call through the node, pinned to node 7676: all four fields read
+  (`translation`, `target_language`, `source_language`, `brief`), $0.01,
+  escrow receipt `0xa8f7ea0b60165867c9ea2e04d801d2a0e06019a94269a62af44ed92bc59aeeb5`,
+  21.5 s end to end.
+- Code: [`src/nvidia/`](../src/nvidia/), tests `npx tsx src/scripts/test-nvidia.ts`.

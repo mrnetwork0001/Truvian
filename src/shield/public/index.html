@@ -84,6 +84,7 @@
             <li><img src="/brand/partners/solana.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Solana</span></li>
             <li><img src="/brand/partners/base.png" class="sq" alt="" width="32" height="32"><span>Base</span></li>
             <li><img src="/brand/partners/monad.svg" alt="" width="24" height="24"><span>Monad</span></li>
+            <li><img src="/brand/partners/nvidia.svg" alt="" width="24" height="24"><span>NVIDIA</span></li>
             <li><img src="/brand/partners/ethereum.svg" class="on-dark-invert" alt="" width="24" height="24"><span>Ethereum</span></li>
             <li class="wordmark"><img src="/brand/partners/x402.svg" class="on-dark-invert" alt="x402" width="486" height="187"></li>
             <!-- Tencent Hunyuan joins this row once HUNYUAN_API_KEY is set and it runs: /brand/partners/hunyuan.svg, width 31 height 30 -->
@@ -129,7 +130,7 @@
         <div><dt>Telegraph requests</dt><dd id="st-requests">200</dd></div>
         <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $5.00, from the node's ledger for Shield's escrow">$5.00</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
         <div><dt>Champion evaluators</dt><dd>2 <small>ids 312 · 316</small></dd></div>
-        <div><dt>Miner</dt><dd>6194 <small>EVM + Solana</small></dd></div>
+        <div><dt>Miners</dt><dd>2 <small>6194 on-chain · 6234 NVIDIA</small></dd></div>
       </dl>
       <p class="stats-note" id="stats-note">Counters from <a href="/api/stats">/api/stats</a>; nearly all decisions so far are our own test runs.</p>
       <div class="ledger fig-frame" id="ledger">
@@ -283,10 +284,10 @@
       </header>
       <div class="tracks">
         <article class="track">
-          <p class="track-k">Miner</p>
-          <p class="track-fig">6194</p>
-          <p>Six intents on Telegraph's devnode: transaction lookup, gas price, wallet balance, total supply, transfer verification and pool liquidity, across 14 EVM chains. On 25 Nov it added Solana balances, supply and transfers, when no miner on the node answered a Solana balance. Scores move every epoch.</p>
-          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">Status on the node</a><a href="https://miner.truvian.xyz" target="_blank" rel="noopener">miner.truvian.xyz</a></p>
+          <p class="track-k">Miners</p>
+          <p class="track-fig">2 <span>miners</span></p>
+          <p><b>6194</b> answers six on-chain intents on Telegraph's devnode: transaction lookup, gas price, wallet balance, total supply, transfer verification and pool liquidity, across 14 EVM chains and, since 25 Nov, Solana. <b>6234</b>, since 30 Nov, translates on two NVIDIA models: Nemotron 3.5 Bolt names the language and Riva Translate 4B translates, at about 94% of a 550B model's quality on WMT23 with 6 times fewer tokens. It is in its grace period until 7 Dec.</p>
+          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6194 on the node</a><a href="https://devnode.telegraphprotocol.com/api/miners/6234" target="_blank" rel="noopener">6234 on the node</a><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md" target="_blank" rel="noopener">NVIDIA results</a></p>
         </article>
         <article class="track">
           <p class="track-k">Evaluator</p>
@@ -381,7 +382,7 @@
             <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
             <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
             <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Nine desks, from token preflight to a DeFi watch paid on Monad</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Nine desks, from token preflight to a DeFi watch paid on Monad</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6234: translation on NVIDIA models, in its grace period until 7 Dec</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
           </li>
           <li class="ph ph-next" style="--p:1">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
@@ -468,6 +469,7 @@ curl -s https://truvian.xyz/api/preflight \
         <li><h3>Prediction markets</h3><p>Resolution reads Polymarket and Kalshi markets; a Solana-native market API (DFlow) refused our requests, so the Solana part is the memo anchor. Few miners on the node resolve free-text events: of five settled markets tried on 25 Nov, one reached RESOLVED, one DISPUTED, three REVIEW.</p></li>
         <li><h3>The agent model</h3><p>Decision investigation and the reading of prose deliverables use a language model. Until Tencent Hunyuan is connected they run on a fallback model, and each memo names the model that ran. The model reads and writes; it never decides.</p></li>
         <li><h3>ACP, early</h3><p>Truvian's ACP agent runs 24/7 on our server and is paid in real USDC on Base, but it is still in Virtuals' unlisted sandbox stage, so outside agents may not find it yet. Its four jobs so far were with Truvian's own labelled test buyer and seller, at a $0.01 test price.</p></li>
+          <li><h3>The NVIDIA miner is slow from our servers</h3><p>NVIDIA's hosted API answers our servers in about 13 seconds against about 0.6 from a development machine, same key and request, so miner 6234 takes about 15 to 20 seconds per translation. Its quality figures do not depend on where the call is made; its speed does.</p></li>
           <li><h3>Monad gateway, own buyers so far</h3><p>Every sale on <a href="/monad/v1/ledger">the Monad gateway's books</a> so far was bought by Truvian's own test client and DeFi watch agent. In the watch agent's first cycle, three of eight asks returned nothing usable from Telegraph (two timeouts and one answer the node could not read) and two answers were rejected by its chain checks.</p></li>
         <li><h3>Season I check</h3><p>The <a href="/app">Season I pre-sign check</a> is still online at <code>/app</code>; it is looser than the desks and keeps its Season I wording.</p></li>
       </ol>
