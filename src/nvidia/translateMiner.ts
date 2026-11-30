@@ -93,6 +93,10 @@ export async function translate(input: { text: unknown; target_language: unknown
     completion_tokens: tokens,
     latency_ms: Date.now() - startedAt,
     provenance: 'NVIDIA-hosted models (integrate.api.nvidia.com); temperature 0',
+    // The node's signal_mapping fields
+    signal: steps.length === 0 ? 'unchanged' : 'translated',
+    confidence: 1,
+    source: named ? TRANSLATE_MODEL : `${DETECT_MODEL} (language), ${TRANSLATE_MODEL} (translation)`,
   };
 }
 

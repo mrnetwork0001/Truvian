@@ -1,0 +1,123 @@
+version: "1"
+kind: miner
+id: 7676
+slug: truvian-nvidia-translate
+protocol: generic
+name: Truvian NVIDIA Translation Specialist
+base_url: https://miner.truvian.xyz/nvidia
+description: >
+  Fast, economical translation from two NVIDIA-hosted specialist models.
+  NVIDIA Nemotron 3.5 Bolt names the source language when the request does
+  not, and NVIDIA Riva Translate 4B translates, between English and 36 other
+  languages (German, French, Spanish, Portuguese, Italian, Dutch, Polish,
+  Czech, Russian, Ukrainian, Turkish, Arabic, Hindi, Chinese simplified and
+  traditional, Japanese, Korean, Vietnamese, Thai, Indonesian and more); two
+  non-English languages are translated through English. Temperature 0, about
+  one second per answer. Measured on 160 WMT23 sentences it reaches about 94%
+  of the chrF of a 550B general model at about 4.4 times the speed. A text in
+  an unsupported language is refused with the reason, never guessed. Every
+  response carries the intent's fields by name and a plain-language answer.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /translate
+    external_path: /translate
+    method: GET
+    description: >
+      Translate one text into a target language. The source language is
+      detected unless named.
+    intents: [LANGUAGE_TRANSLATION_GENERAL]
+    params:
+      query:
+        required:
+          - name: text
+            type: string
+            intents: ["*"]
+            description: "The text to translate, exactly as given, up to 4000 characters."
+          - name: target_language
+            type: string
+            intents: ["*"]
+            description: "The language to translate into, as a name (French, Simplified Chinese) or a code (fr, zh-CN)."
+        optional:
+          - name: source_language
+            type: string
+            intents: ["*"]
+            description: "The language the text is in, when the request names it; otherwise it is detected."
+
+input_schema:
+  type: object
+  properties:
+    text:
+      type: string
+      description: The text to translate.
+    target_language:
+      type: string
+      description: The language to translate into.
+    source_language:
+      type: string
+      description: The language the text is in, if known.
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: Plain-language statement of the translation, naming both languages.
+    translation:
+      type: string
+      description: The translated text alone.
+    target_language:
+      type: string
+      description: The language translated into.
+    source_language:
+      type: string
+      description: The language translated from.
+    brief:
+      type: string
+      description: The translation if at most 80 characters, otherwise its opening cut to 80 characters.
+    signal:
+      type: string
+      enum: [translated, unchanged]
+      description: Whether the text was translated or was already in the target language.
+    source:
+      type: string
+      description: The NVIDIA models that produced the answer.
+    confidence:
+      type: number
+      description: 1 when a translation was produced.
+      minimum: 0
+      maximum: 1
+
+intent_mapping:
+  LANGUAGE_TRANSLATION_GENERAL:
+    endpoint: /translate
+    input:
+      text:
+        from: text
+        how: "Copy the text to translate exactly, without the instruction around it or its quotation marks."
+      target_language:
+        from: target_language
+        how: "The language to translate into, as named in the request, such as French or Simplified Chinese."
+    output:
+      translation: { path: translation }
+      target_language: { path: target_language }
+      source_language: { path: source_language }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: signal
+    reason_field: source
+  supported_intents:
+    - LANGUAGE_TRANSLATION_GENERAL
