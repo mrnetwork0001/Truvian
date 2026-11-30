@@ -345,6 +345,8 @@
 .runs-on-list { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.15rem; list-style: none; margin: 0; padding: 0; }
 .runs-on-list li { display: inline-flex; align-items: center; gap: .45rem; font: 600 .82rem/1 var(--sans); color: var(--bone-dim); opacity: .85; transition: opacity .2s, color .2s; }
 .runs-on-list li:hover { opacity: 1; color: var(--bone); }
+.runs-on-list a { display: inline-flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; }
+.runs-on-list a:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 .runs-on-list img { height: 18px; width: auto; }
 .runs-on-list img.sq { border-radius: 4px; }
 .runs-on-list .wordmark img { height: 15px; }
