@@ -33,6 +33,9 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
+// Truvian's do-not-ask list: miner ids the operator chose not to buy from, and the intents they serve.
+const BLOCKED_MINERS = new Set(['2611217', ...(process.env.TELEGRAPH_BLOCKED_MINERS ?? '').split(',').map((s) => s.trim()).filter(Boolean)]);
+const BLOCKED_INTENTS = new Set(['SLA_COMPLIANCE_GENERAL', 'SERVER_UPTIME_MONITOR_GENERAL', 'API_HEALTH_CHECK_GENERAL', 'CONTRACT_OBLIGATION_AUDIT_GENERAL']);
 const API = (process.env.TELEGRAPH_API_URL ?? 'https://backend.telegraphprotocol.com').replace(/\/+$/, '');
 const NODE = (process.env.TELEGRAPH_NODE_URL ?? 'https://devnode.telegraphprotocol.com').replace(/\/+$/, '');
 const TRUVIAN = (process.env.TRUVIAN_URL ?? 'https://truvian.xyz').replace(/\/+$/, '');
@@ -92,6 +95,7 @@ server.registerTool('telegraph_ask', {
 }, async ({ intent, params, miner }) => {
   const key = process.env.TELEGRAPH_API_KEY?.trim();
   if (!key) return fail('TELEGRAPH_API_KEY is not set. Create one at https://anjoman.ai (Dashboard -> API keys) and fund its escrow.');
+  if ((miner && BLOCKED_MINERS.has(miner)) || BLOCKED_INTENTS.has(intent)) return fail(`${miner && BLOCKED_MINERS.has(miner) ? `miner ${miner}` : intent} is on Truvian's do-not-ask list (TELEGRAPH_BLOCKED_MINERS adds miner ids)`);
   if (spentUsd + 0.01 > MAX_USD + 1e-9) return fail(`spend cap reached: $${spentUsd.toFixed(2)} of TELEGRAPH_MAX_USD=$${MAX_USD} spent in this session`);
   const started = Date.now();
   try {

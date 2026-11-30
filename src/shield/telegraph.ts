@@ -1336,8 +1336,27 @@ function toReceipt(raw: Record<string, unknown> | undefined): PaymentReceipt | u
  * Paid from the API key's escrow. The x402 route is not used here because its
  * settlement has failed since 17 November (bounties#214). Never throws.
  */
+/**
+ * Miners Truvian never asks, by the operator's decision (1 Dec 2026), by node
+ * catalog id. The intents such a miner serves are not asked at all, because a
+ * routed ask could land on it; an answer from it that arrives anyway is
+ * discarded. TELEGRAPH_BLOCKED_MINERS adds ids (comma list).
+ */
+export const BLOCKED_MINER_IDS = new Set(['2611217', ...(process.env.TELEGRAPH_BLOCKED_MINERS ?? '').split(',').map((s) => s.trim()).filter(Boolean)]);
+export const BLOCKED_INTENTS = new Set(['SLA_COMPLIANCE_GENERAL', 'SERVER_UPTIME_MONITOR_GENERAL', 'API_HEALTH_CHECK_GENERAL', 'CONTRACT_OBLIGATION_AUDIT_GENERAL']);
+export function blockedAsk(intent: string, minerId?: string | null): string | null {
+  if (minerId && BLOCKED_MINER_IDS.has(String(minerId))) return `miner ${minerId} is on Truvian's do-not-ask list`;
+  if (BLOCKED_INTENTS.has(intent)) return `${intent} is not asked by Truvian: a routed ask could reach a miner on its do-not-ask list`;
+  return null;
+}
+function blockedAnswer(intent: string, params: Record<string, unknown>, reason: string): TypedAnswer {
+  return { intent, params, ok: false, fields: null, fieldStatus: {}, latencyMs: 0, error: reason, refused: true };
+}
+
 export async function askTypedIntent(intent: string, params: Record<string, unknown>, question: string): Promise<TypedAnswer> {
   const startedAt = Date.now();
+  const blocked = blockedAsk(intent);
+  if (blocked) return blockedAnswer(intent, params, blocked);
   const key = apiKey();
   if (!key) return noKeyAnswer(intent, params);
   try {
@@ -1391,6 +1410,9 @@ export function typedAnswerFrom(intent: string, params: Record<string, unknown>,
       ? `the node could not read the answer into ${intent}'s response fields (result_shape raw${typeof record.shape_error === 'string' ? `, shape_error ${record.shape_error}` : ''})`
       : `the node returned no ${intent} response fields`;
   }
+  if (out.minerId && BLOCKED_MINER_IDS.has(out.minerId)) {
+    return { ...out, ok: false, fields: null, error: `answer from miner ${out.minerId}, on Truvian's do-not-ask list, discarded` };
+  }
   return out;
 }
 
@@ -1417,6 +1439,8 @@ export function typedAnswerFrom(intent: string, params: Record<string, unknown>,
  */
 export async function askPinnedIntent(minerId: string, intent: string, params: Record<string, unknown>): Promise<TypedAnswer> {
   const startedAt = Date.now();
+  const blocked = blockedAsk(intent, minerId);
+  if (blocked) return blockedAnswer(intent, params, blocked);
   const key = apiKey();
   if (!key) return noKeyAnswer(intent, params);
   try {

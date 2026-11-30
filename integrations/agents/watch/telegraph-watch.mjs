@@ -47,7 +47,11 @@ const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')
 
 if (!KEY) { console.log('telegraph-watch: TELEGRAPH_API_KEY is not set, nothing was bought.'); process.exit(1); }
 
+// Truvian's do-not-ask list: intents served by a miner the operator chose not to buy from.
+const BLOCKED_INTENTS = new Set(['SLA_COMPLIANCE_GENERAL', 'SERVER_UPTIME_MONITOR_GENERAL', 'API_HEALTH_CHECK_GENERAL', 'CONTRACT_OBLIGATION_AUDIT_GENERAL']);
+
 async function ask(intent, params) {
+  if (BLOCKED_INTENTS.has(intent)) throw new Error(`${intent} is on Truvian's do-not-ask list`);
   const t0 = Date.now();
   const res = await fetch(`${API}/engine/ask`, {
     method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
