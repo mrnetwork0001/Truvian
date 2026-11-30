@@ -1,0 +1,196 @@
+# Season II submission: field by field
+
+The answers for the Telegraph Season II submission form (closes Tue 1 Dec 2026, 23:59:59 GMT), one block per field, ready to paste. Figures were checked on 30 Nov 2026 and each one links to where it can be checked.
+
+---
+
+## 1. Your entry
+
+| Field | Answer |
+| --- | --- |
+| Team or project name | Truvian |
+| Contact | @encrypt_wizard on X |
+| GitHub username | mrnetwork0001 |
+| What may Telegraph share publicly? | Text, Images, Recordings, Tutorials, Anjoman experiences |
+| Buyer introductions | Agree |
+
+---
+
+## Track 1: Miners
+
+Two registrations, both in the public repository https://github.com/mrnetwork0001/Truvian
+
+| Miner | What it serves | Code |
+| --- | --- | --- |
+| **6194** (node id 8453) | Six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification, pool liquidity; 14 EVM chains and Solana, read live over public JSON-RPC | `src/miner/`, descriptor `telegraph/truvian-miner.yaml` |
+| **6234** (node id 7676) | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Riva Translate 4B translates | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
+
+## Track 2: WASM
+
+| Module | What it judges | Code |
+| --- | --- | --- |
+| **312** | `SMART_CONTRACT_AUDIT`: LoRA adapter on the MiniCheck foundation, champion (79.31% of the node's 29 hidden pairs) | `evaluator/adapter/` |
+| **316** | `CORPORATE_REGISTRY_LOOKUP`: LoRA adapter on the MiniCheck foundation, champion (76.67% of 30) | `evaluator/adapter-crl/` |
+
+---
+
+## Track 3: Apps
+
+### Project name
+
+Truvian Shield
+
+### GitHub repository
+
+https://github.com/mrnetwork0001/Truvian
+
+### Working or reviewer-access link
+
+https://truvian.xyz
+
+No login and no wallet: open a desk, press **Try one**, then **Run**. Any memo's **Verify signature** button recomputes the hash and recovers the signer in the browser.
+
+### Demo video link
+
+`<VIDEO_URL>`
+
+### Live app link
+
+https://truvian.xyz/preflight
+
+### Missions it serves
+
+- **Web3 Native and DeFi** (14): token preflight before a trade, and the DeFi watch agent
+- **Exchange** (01): listing review, a signed listing risk memo with its costs
+- **Asset Management** (13): holdings proof, a fund's claimed custody holdings checked against the chain
+- **Model Economy** (10): agent work verification. Truvian evaluates ACP jobs, sells into ERC-8183 jobs, and benchmarks a 4B NVIDIA model against a 550B one
+- **Legal** (04): decision investigation and the continuous enterprise watch, covering sanctions, registry, regulatory filings and news, with a signed record
+
+### Who is it for?
+
+Anyone about to move money on a fact they cannot check alone:
+
+- **Trading agents and desks** before buying a token, every trade.
+- **Exchanges** before listing a token, every listing.
+- **Funds and their investors** checking claimed holdings, daily.
+- **Businesses** before paying, signing or onboarding a company, every new counterparty, then continuously while they depend on it.
+- **Agent marketplaces** before accepting a delivered piece of work, every job.
+
+### What does it improve?
+
+Today these decisions rest on one vendor's word, a model's memory, or a person reading several dashboards. Truvian buys each fact from Telegraph's ranked specialist miners at about $0.01 an answer, checks it against the chain wherever the fact lives on a chain, and applies fixed public rules.
+
+- **Same evidence, same decision.** An answer that is missing, about someone else, or contradicts the chain can never clear anything.
+- **Cost:** a full token preflight costs $0.04 in Telegraph answers. A company investigation costs $0.02 to $0.04.
+- **Quality, measured:** four frontier models answering without tools gave no correct live figure on the facts the desks buy ([docs/FRONTIER-COMPARISON.md](https://github.com/mrnetwork0001/Truvian/blob/main/docs/FRONTIER-COMPARISON.md)). One put USDC's supply 11.6 billion short. Truvian's chain read rejected it ([4SpzhW8i](https://truvian.xyz/api/work/4SpzhW8i)).
+
+### What does it do today?
+
+Ten desks are live on truvian.xyz, and each one returns a memo signed under EIP-191:
+
+- **Token preflight, listing review, holdings proof and settlement on Solana devnet.** For example, [B4k2AxbY](https://truvian.xyz/preflight?m=B4k2AxbY) records four answers, each with its miner, node signal, escrow receipt and latency.
+- **Prediction-market resolution.** Several ranked miners are asked for the outcome, and each memo is anchored on Solana devnet.
+- **Decision investigation, agent work verification and due diligence.** The agent model is Tencent Hunyuan (hy4), through OpenRouter and served by Tencent. In [cez-LgYY](https://truvian.xyz/api/work/cez-LgYY), the registry answered for Stripe Global Holdings Inc. when asked about Stripe, Inc., so the rules held a $40,000 contract for review.
+- **Two watch agents.**
+  - The DeFi watch pays for every answer in USDC on Monad, then checks it against the chain. It rejected a TVL answered for the wrong protocol.
+  - The enterprise watch declined Garantex Europe OU ([YWdtjjnQ](https://truvian.xyz/api/work/YWdtjjnQ)).
+- **Selling to other agents** over three rails:
+  - x402 on Base Sepolia.
+  - x402 v2 on Monad testnet: 14 sales so far.
+  - Virtuals ACP on Base mainnet in real USDC: 4 jobs.
+
+**Use of Telegraph so far:** 260 Telegraph requests and $6.41 paid to Telegraph, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
+
+Each answer's latency is recorded in its memo. The sample listing review below bought its answers and decided in 80 seconds end to end ([vqIwW-wF](https://truvian.xyz/preflight?m=vqIwW-wF), 30 Nov).
+
+### Why would someone adopt it?
+
+Truvian sells the decision with its evidence attached, not a score. Every memo shows:
+- what was bought, from which miner, and what it cost;
+- what the chain said;
+- which rule decided.
+
+A counterparty or auditor can therefore check the decision without trusting Truvian.
+
+Other agents already use it:
+- **Acceptor** judges paid ERC-8183 jobs with four Truvian checks. In job 10, Truvian sold Acceptor a due diligence check. Acceptor's judge checked it against Telegraph answers it bought itself and paid 9.90 test USDC ([acceptor-job/](https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job)).
+- **Steady** confirms its Solana loan rescues with Truvian's transfer verification. Its first live rescue on mainnet was checked by our miner through Telegraph.
+
+**What remains before production:**
+- Telegraph mainnet, with real USDC instead of test USDC.
+- Mainnet settlement in place of Solana devnet.
+- Outside paying customers. Today's buyers are other Season II entries and our own test agents.
+
+### How can someone try it, and who maintains it?
+
+Try it at https://truvian.xyz: no wallet or login, five free desk runs a day per IP address. Agents can use the HTTP API (https://truvian.xyz/docs) or pay per call through x402 on Monad at https://truvian.xyz/monad/v1.
+
+It is maintained by @encrypt_wizard (GitHub mrnetwork0001), who placed 2nd in the Season I Applications track.
+
+### Purchased intelligence and outcome
+
+| Bought through Telegraph | What came back and what it decided |
+| --- | --- |
+| `SECURITY_REVIEW`, `TOKEN_TOTAL_SUPPLY_VERIFY`, `WASH_TRADING_DETECTION`, `LIQUIDITY_DEPTH_VERIFY` | Token preflight. A miner rated SQUID, a 2021 rug pull, "Secure"; the chain read caught a supply 514 bps off, so it was not cleared ([FKLfi2qT](https://truvian.xyz/preflight?m=FKLfi2qT)) |
+| `SANCTIONS_SCREENING_MATCH`, `CORPORATE_REGISTRY_LOOKUP` | Garantex Europe OU matched the OFAC SDN list and was inactive in its registry. The listing was rejected and the payment not sent ([WOYbyG3x](https://truvian.xyz/preflight?m=WOYbyG3x), [Py5ehwTL](https://truvian.xyz/preflight?m=Py5ehwTL)) |
+| `WALLET_BALANCE_CHECK`, `ONCHAIN_METRIC_VERIFY` | Holdings proof. An overstated claim was rejected with the exact shortfall. A balance miner that answered for another address counted as no evidence ([JYjvJrmy](https://truvian.xyz/preflight?m=JYjvJrmy)) |
+| `REGULATORY_FILING_MONITOR`, `NEWS_SEARCH` | Enterprise watch, every 6 hours. Filings and news are compared with the last cycle |
+| `CRYPTO_YIELD_RATE`, `TVL_LOOKUP`, `LIQUIDITY_DEPTH_VERIFY`, `TOKEN_TOTAL_SUPPLY_VERIFY` | DeFi watch, paid on Monad. Two wrong answers were caught by chain checks |
+| Event outcomes | Market resolution: RESOLVED, DISPUTED or TOO_EARLY, anchored on Solana devnet ([UnLKfa5v](https://truvian.xyz/resolve?r=UnLKfa5v)) |
+
+### How to run it
+
+**Prerequisites:** Node 22 or later, and a Telegraph API key with an escrow balance (test USDC on Ethereum Sepolia).
+
+```
+git clone https://github.com/mrnetwork0001/Truvian && cd Truvian
+npm install
+cp .env.example .env    # TELEGRAPH_API_KEY, SHIELD_MEMO_KEY; optional HUNYUAN_* for the agent model
+npm run shield          # http://localhost:8788
+```
+
+**Sample request:**
+
+```
+curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/json' \
+  -d '{"mode":"listing","chain":"ethereum","token":"0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984","issuer":"Garantex Europe OU"}'
+```
+
+**Expected result:** a signed memo with the decision, here REJECT because the issuer matches a sanctions list. It lists each answer bought, with its miner, receipt and cost. Run on 30 Nov, it took 80 seconds: [vqIwW-wF](https://truvian.xyz/preflight?m=vqIwW-wF).
+
+- **Network:** Telegraph's devnode on Ethereum Sepolia; chain reads from mainnets.
+- **Cost:** $0.01 per Telegraph answer.
+- **Tests:** `npm run test:preflight`, `test:commerce`, `test:monad` and five more suites, all passing.
+- **Known limitations:** listed in the README section "What's real and what's simulated" and at https://truvian.xyz/docs.
+
+### Evidence
+
+- Signed memos and their verifier: https://truvian.xyz/api/memos, https://truvian.xyz/api/works, `POST https://truvian.xyz/api/memo/verify`
+- Telegraph payer ledger: https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
+- Sales with both receipts: https://truvian.xyz/monad/v1/ledger, https://truvian.xyz/api/business
+- Acceptor job 10, every transaction: https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
+- Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234
+- Champion evaluators: https://anjoman.ai/dashboard/explore/wasm/312, https://anjoman.ai/dashboard/explore/wasm/316
+- Judges' table, with a run, check, break and reproduce step for each part: https://github.com/mrnetwork0001/Truvian#readme
+
+### Short public summary
+
+Truvian Shield decides before money moves. Ten desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
+
+- **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and two watch agents.
+- **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
+- **Partner use cases:** Tencent Hunyuan is the agent model; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
+- **Same repository:** two miners and two champion evaluators.
+- **Try it:** https://truvian.xyz, no wallet needed.
+- **Contribute:** https://github.com/mrnetwork0001/Truvian
+
+### Links to H2 updates, demos, tutorials or independent testing
+
+```
+https://truvian.xyz/docs
+https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
+https://github.com/Sireadell/acceptor/tree/main/proof/truvian
+https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3
+https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md
+https://github.com/mrnetwork0001/Truvian/blob/main/docs/FRONTIER-COMPARISON.md
+```
