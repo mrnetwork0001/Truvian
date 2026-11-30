@@ -195,6 +195,11 @@ export function registryJudge(p: Purchase, name: string, jurisdiction: string): 
   if (legal && want && got && !(got === want || got.includes(want) || want.includes(got))) {
     return [{ rule: 'registry.other_entity', severity: 'review', title: 'Registry record is for another entity', detail: `Asked for "${name}", the record names "${legal}"${id ? ` (${id})` : ''}. It is no evidence about the counterparty.`, source: 'telegraph', evidence: ['registry'] }];
   }
+  // One name inside the other is not the same entity: "Stripe Global Holdings Inc." is not "Stripe, Inc."
+  // (a parent, a subsidiary or a namesake). Its status says nothing certain about the counterparty.
+  if (legal && want && got && got !== want) {
+    return [{ rule: 'registry.name_differs', severity: 'review', title: 'Registry record names a different entity', detail: `Asked for "${name}", the record names "${legal}"${id ? ` (${id})` : ''}${typeof f.jurisdiction === 'string' ? `, ${f.jurisdiction}` : ''}. It may be a parent, a subsidiary or a namesake; a person must confirm it is the counterparty before it counts.`, source: 'telegraph', evidence: ['registry'] }];
+  }
   const out: Finding[] = [];
   const at = [legal, id ? `registration ${id}` : null, typeof f.jurisdiction === 'string' ? f.jurisdiction : null, typeof f.incorporated === 'string' ? `incorporated ${f.incorporated}` : null].filter(Boolean).join(', ');
   if (f.active === false) out.push({ rule: 'registry.inactive', severity: 'block', title: 'Counterparty is not active in its registry', detail: `${at}: the registry shows it inactive, dissolved or lapsed. A payment to an entity that no longer exists cannot be authorised.`, source: 'telegraph', evidence: ['registry'] });

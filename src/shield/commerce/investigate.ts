@@ -114,8 +114,8 @@ const FOLLOW_SYSTEM = `A corporate registry lookup found no usable record for a 
 
 /** The registry finding is no evidence: nothing came back, or it is about someone else. */
 const registryLacking = (f: Finding): boolean => ['registry.unavailable', 'registry.missing', 'registry.other_entity'].includes(f.rule);
-/** Worth a follow-up: no evidence, or a record from another country (often another company with a similar short name). */
-const registryUnsettled = (f: Finding): boolean => registryLacking(f) || f.rule === 'registry.jurisdiction_conflict';
+/** Worth a follow-up: no evidence, a record from another country, or one naming a different entity (often a parent or a namesake). */
+const registryUnsettled = (f: Finding): boolean => registryLacking(f) || f.rule === 'registry.jurisdiction_conflict' || f.rule === 'registry.name_differs';
 
 async function followUps(subject: DiligenceRequest, brief: string, d: DiligenceMemo, use: LlmUse): Promise<FollowUp[]> {
   const lacking = d.findings.find(registryUnsettled);

@@ -34,6 +34,7 @@ import { createLedger } from '../shield/commerce/store.js';
 import { normalizeVerifyRequest, runVerifyWork } from '../shield/commerce/verifyWork.js';
 import { runDiligence } from '../shield/commerce/diligence.js';
 import type { Purchase } from '../shield/preflight.js';
+import { registryJudge } from '../shield/settlement.js';
 
 let passed = 0;
 const test = async (name: string, fn: () => void | Promise<void>) => {
@@ -154,6 +155,14 @@ async function unit() {
     for (const c of claims) normalizeClaim(c); // every report claim is well formed
     assert.equal(recommend([{ rule: 'sanctions.match', severity: 'block', title: '', detail: '', source: 'telegraph', evidence: [] }]).recommendation, 'DECLINE');
     assert.equal(recommend([{ rule: 'registry.active', severity: 'pass', title: '', detail: '', source: 'telegraph', evidence: [] }]).recommendation, 'PROCEED');
+  });
+
+  await test('registry: a record naming a parent or namesake is a review, not a pass (Stripe Global Holdings is not Stripe, Inc.)', () => {
+    const rec = (legal: string) => purchase('registry', 'CORPORATE_REGISTRY_LOOKUP_GENERAL', { legal_name: legal, registration_id: '254900VYCQ4K0SLSXF22', active: true, jurisdiction: 'US-DE', incorporated: '2025-09-30' });
+    assert.deepEqual(registryJudge(rec('STRIPE GLOBAL HOLDINGS INC.'), 'Stripe, Inc.', 'United States').map((f) => f.rule), ['registry.name_differs']);
+    assert.deepEqual(registryJudge(rec('STRIPE, INC.'), 'Stripe, Inc.', 'United States').map((f) => f.rule), ['registry.active']);
+    assert.deepEqual(registryJudge(rec('Coinbase Global, Inc.'), 'Coinbase Global Inc', 'United States').map((f) => f.rule), ['registry.active']);
+    assert.equal(recommend(registryJudge(rec('STRIPE GLOBAL HOLDINGS INC.'), 'Stripe, Inc.', 'United States')).recommendation, 'REVIEW');
   });
 
   await test('diligence: a close sanctions match or another entity\'s record is left out of the report', () => {
