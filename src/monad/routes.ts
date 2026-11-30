@@ -48,9 +48,16 @@ function clientName(req: FastifyRequest): string | null {
   return typeof s === 'string' && s.trim() ? s.trim().slice(0, 60) : null;
 }
 
-/** True when the buyer is gone (a proxy timed out or the client hung up): never charge for an answer nobody received. */
-function buyerLeft(req: FastifyRequest): boolean {
-  return req.raw.destroyed || req.raw.socket?.destroyed === true;
+/**
+ * Watch for the buyer going away (a proxy timed out or the client hung up) before
+ * we answer: never charge for an answer nobody received. The response's 'close'
+ * before it finished is the signal. (Not req.raw.destroyed: Node sets that as soon
+ * as the request body has been read, while the buyer is still waiting.)
+ */
+function watchBuyer(reply: FastifyReply): () => boolean {
+  let gone = false;
+  reply.raw.once('close', () => { if (!reply.raw.writableFinished) gone = true; });
+  return () => gone || reply.raw.destroyed;
 }
 
 function paymentView(s: Settlement, priceUsd: number) {
@@ -90,6 +97,7 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     const question = typeof b.question === 'string' && b.question.trim() ? b.question.trim().slice(0, 500) : `${intent} ${JSON.stringify(params)}`;
 
     const t0 = Date.now();
+    const buyerLeft = watchBuyer(reply);
     const admitted = await paywall.admit(req.headers as Record<string, unknown>, {
       priceUsd: deps.askPriceUsd, resource: `${deps.origin}/monad/v1/ask`, description: `One Telegraph answer to ${intent}`,
     });
@@ -112,7 +120,7 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     if (!answer.ok) {
       return reply.status(502).send({ error: 'NO_ANSWER', message: answer.error ?? 'Telegraph returned no answer for this intent', charged: false, intent });
     }
-    if (buyerLeft(req)) {
+    if (buyerLeft()) {
       app.log.warn({ intent }, 'buyer disconnected before the answer arrived; not settling');
       return reply;
     }
@@ -152,13 +160,14 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
       if (err instanceof DiligenceInputError) return reply.status(400).send({ error: 'INVALID_INPUT', message: err.message });
       throw err;
     }
+    const buyerLeft = watchBuyer(reply);
     const admitted = await paywall.admit(req.headers as Record<string, unknown>, {
       priceUsd: deps.diligencePriceUsd, resource: `${deps.origin}/monad/v1/diligence`, description: `Due diligence report on ${parsed.entity}`,
     });
     if ('challenge' in admitted) return challenge(reply, admitted.challenge);
 
     const stored = await deps.commerce.diligence(parsed);
-    if (buyerLeft(req)) {
+    if (buyerLeft()) {
       deps.commerce.book(stored, { channel: 'free', priceUsd: 0, payment: null, acpJobId: null });
       deps.save();
       app.log.warn('buyer disconnected before the report was written; not settling');
