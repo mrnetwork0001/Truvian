@@ -446,3 +446,16 @@ html[data-theme="light"] .runs-on-list img.on-light-invert { filter: invert(1); 
 .bw-foot-links { justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; }
 .bw-tg { display: inline-flex; align-items: center; gap: .35rem; }
 .bw-tg img { width: 13px; height: 13px; }
+
+/* Sponsor use cases */
+.uc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.uc { display: grid; grid-template-columns: 5.5rem 11rem minmax(0, 1fr) 10rem; gap: 1.2rem; align-items: start; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
+.uc-no { font: 600 .9rem/1.4 var(--mono); color: var(--gold-soft); letter-spacing: .04em; }
+.uc-sp { display: flex; align-items: center; gap: .5rem; font: 500 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+.uc-sp img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.uc-body h3 { margin: 0 0 .3rem; font-weight: 400; font-size: 1.15rem; letter-spacing: -.01em; line-height: 1.25; }
+.uc-body p { margin: 0; color: var(--bone-dim); font-size: .92rem; }
+.uc-links { margin: 0; display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; font-size: .85rem; }
+.uc-links a { color: var(--bone); text-decoration: none; border-bottom: 1px solid var(--gold); }
+.uc-links a:hover { color: var(--gold-soft); }
+@media (max-width: 980px) { .uc { grid-template-columns: 5rem minmax(0, 1fr); } .uc-body, .uc-links { grid-column: 2; } .uc-links { flex-direction: row; flex-wrap: wrap; gap: 1rem; } }

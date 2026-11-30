@@ -64,6 +64,19 @@ Built for Telegraph Protocol Season II (Nov 1 to Dec 1, 2026) · **2nd place, Se
 
 The landing page shows the live counters, the latest signed decisions, the twelve desks in a switcher, the three tracks and the limits. `/preflight` carries the four chain desks: **Try one** fills the form with a fixture, nothing runs until **Run** is pressed, and answers stream in as they land, each with its miner, rank, cost, latency, receipt and node signal. There is no login anywhere. The three commerce desks and the Monad gateway are API-only today.
 
+## Sponsor use cases
+
+The commercial use cases Telegraph's team set for Season II, numbered as in their list. Only what has actually run is listed; examples and our own test runs are labelled.
+
+| # | Sponsor | What runs | Record |
+|---|---|---|---|
+| #23 | NVIDIA | NeMo Agent Toolkit workflow (Nemotron 3 Ultra on NVIDIA-hosted NIM) buying from Telegraph through the toolkit's own `mcp_client` and our MCP server, no plugin code. Four real tasks (paying on Base, vetting a counterparty, yield research, port weather) for $0.08 test USDC, every fact with a receipt and signal. Without Telegraph the same model guessed ETH at about $3,500 (it was $1,659) or returned a template with blanks. AI Blueprints are not wired up yet. | [`integrations/nemo`](integrations/nemo/README.md) |
+| #21 | OpenClaw, Hermes | MCP server `truvian-telegraph` and two SKILL.md skills; one real Hermes Agent run; OpenClaw not run. | [`integrations/agents`](integrations/agents) |
+| #07 | Virtuals | `telegraphIntelligence` on ACP: any agent buys one Telegraph answer. Job 83096 on Base mainnet, $0.02, bought by our own test agent. | [`acp/runs`](acp/runs), [`/api/intelligence/ledger`](https://truvian.xyz/api/intelligence/ledger) |
+| #04, #06 | ByteDance | Ad campaign agent (Seed 2.0 Lite + Seedream, every number researched through Telegraph) and the creative watch (rewrites outdated ads; example campaigns). | [`campaigns/`](campaigns), [`creative/runs`](creative/runs) |
+| #01, #02 | Tencent | Hunyuan (hy4, through OpenRouter pinned to Tencent) is the model in decision investigation and the enterprise watch. | [memo `YWdtjjnQ`](https://truvian.xyz/api/work/YWdtjjnQ), [memo `cez-LgYY`](https://truvian.xyz/api/work/cez-LgYY) |
+| #13–15 | Monad | x402 gateway selling Telegraph answers and due diligence for USDC on Monad testnet; mostly our own buyers, four asks from Steady. | [`/monad/v1/ledger`](https://truvian.xyz/monad/v1/ledger) |
+
 ## Why Telegraph is essential
 
 Without Telegraph there is no evidence to weigh, no record of who gave it, nothing to sell and no score for the miners or the adapters.
@@ -452,6 +465,7 @@ The memo says **REVIEW** after 37.4 s for $0.04, and its simulated buy was not p
 | The translation benchmark: 160 WMT23 sentences scored against professional references | Timings were taken from a development machine; quality and token counts do not depend on where the call is made |
 | The ad campaign agent's research, ads and images (Seed and Seedream, real API calls) | Aave did not commission the campaign; it is a demonstration on a real product, and the ads are not placed anywhere |
 | Telegraph answers sold on ACP through the `telegraphIntelligence` offering: job 83096 on Base mainnet, $0.02 in real USDC, ETH price from the rank-1 miner, accepted after the buyer found the answer's signal on the node ([record](acp/runs/2026-11-30T14-11-08-081Z.json)) | The buyer was Truvian's own labelled test buyer; no outside agent has bought one yet |
+| NeMo Agent Toolkit agent buying from Telegraph (Nemotron on NVIDIA NIM) | Four tasks we wrote and ran ourselves, not a customer's; the preflight tool was not exercised from the toolkit and NVIDIA AI Blueprints are not wired up |
 | Hermes Agent running Telegraph through our MCP server | One real run with a small OpenRouter model; OpenClaw was not run |
 | The creative watch's facts, bought from Telegraph, with the ETH price and Base gas checked against the chain | Its four campaigns are examples written for the watch, not a real advertiser's ads, and the new copy is not placed anywhere |
 | Tencent Hunyuan (hy4) as the agent model since 30 Nov: memo [`cez-LgYY`](https://truvian.xyz/api/work/cez-LgYY) | Reached through OpenRouter, pinned to Tencent as the provider, not through a Tencent Cloud account; earlier memos ran on a fallback model and say so. The model never decides |

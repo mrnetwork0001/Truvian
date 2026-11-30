@@ -37,6 +37,7 @@
     <nav class="topnav" aria-label="Page sections">
       <a href="#desks">Desks</a>
       <a href="#evidence">Evidence</a>
+      <a href="#usecases">Use cases</a>
       <a href="#agents">API</a>
       <a href="/docs">Docs</a>
     </nav>
@@ -55,6 +56,7 @@
   <p class="mlabel">Menu</p>
   <a class="mlink" href="#desks">Desks</a>
   <a class="mlink" href="#evidence">Evidence</a>
+  <a class="mlink" href="#usecases">Use cases</a>
   <a class="mlink" href="#agents">API</a>
   <a class="mlink" href="/docs">Docs</a>
   <p class="mlabel">Also</p>
@@ -337,10 +339,29 @@
   <!-- ============ 05 BUILT ON TRUVIAN ============ -->
   <!-- To add a project: copy one <article class="bw-card">, set its name, team, what it does,
        the desks it calls (bw-uses), its status (bw-st talks | building | live) and its link. -->
+  <section class="sec" id="usecases" aria-labelledby="usecases-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>05</span> · Sponsor use cases</p>
+        <h2 id="usecases-title">Built for the companies backing <span class="accent">Telegraph.</span></h2>
+        <p class="sub">The commercial use cases Telegraph's team set for Season II, numbered as in their list. Each one listed here has run for real and links to its record; what is an example or a test is said on the line.</p>
+      </header>
+      <ol class="uc-list">
+          <li class="uc"><span class="uc-no">#23</span><span class="uc-sp"><img src="/brand/partners/nvidia.svg" alt="" width="20" height="20">NVIDIA</span><div class="uc-body"><h3>NeMo Agent Toolkit buys from Telegraph</h3><p>One YAML block plugs any NeMo Agent Toolkit agent into Telegraph through the toolkit's own MCP client and our MCP server. A Nemotron agent on NVIDIA-hosted NIM did four business tasks (paying on Base, vetting a counterparty, researching a yield, a weather call for port operations) for $0.08 of test USDC, each fact with a receipt. Without Telegraph the same model guessed ETH at about $3,500 when it was $1,659.</p></div><p class="uc-links"><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/nemo" target="_blank" rel="noopener">Runs and setup</a></p></li>
+          <li class="uc"><span class="uc-no">#21</span><span class="uc-sp"><img src="/brand/partners/telegraph.png" alt="" width="20" height="20">OpenClaw · Hermes</span><div class="uc-body"><h3>Telegraph as an installable agent skill</h3><p>An MCP server and two portable skills: ask any intent with a spend cap, and a budgeted watch that checks facts against the chain and notifies only on change. One real Hermes Agent run; the OpenClaw setup follows its docs but was not run.</p></div><p class="uc-links"><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents" target="_blank" rel="noopener">Integration</a></p></li>
+          <li class="uc"><span class="uc-no">#07</span><span class="uc-sp"><img src="/brand/partners/virtuals.png" alt="" width="20" height="20">Virtuals</span><div class="uc-body"><h3>Telegraph answers sold on ACP</h3><p>Any agent on Virtuals ACP can buy one answer to any Telegraph intent from Truvian. First sale on Base mainnet, job 83096: an ETH price from the rank-1 miner for $0.02, accepted after the buyer checked the node signal. The buyer was our own test agent.</p></div><p class="uc-links"><a href="/api/intelligence/ledger">Books</a><a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp/runs" target="_blank" rel="noopener">Run</a></p></li>
+          <li class="uc"><span class="uc-no">#04</span><span class="uc-sp"><img src="/brand/partners/bytedance.svg" alt="" width="20" height="20">ByteDance</span><div class="uc-body"><h3>Checked ad campaigns</h3><p>Researches a real product through Telegraph, plans the ads with Seed 2.0 Lite, renders them with Seedream, and refuses any number that was not researched or any comparison that does not hold against every competitor.</p></div><p class="uc-links"><a href="https://github.com/mrnetwork0001/Truvian/tree/main/campaigns/2026-11-30T13-57-49-938Z" target="_blank" rel="noopener">First campaign</a></p></li>
+          <li class="uc"><span class="uc-no">#06</span><span class="uc-sp"><img src="/brand/partners/bytedance.svg" alt="" width="20" height="20">ByteDance</span><div class="uc-body"><h3>Creative watch</h3><p>Checks live ad claims against fresh Telegraph answers every six hours and rewrites an outdated ad with Seed. The four campaigns are examples.</p></div><p class="uc-links"><a href="https://github.com/mrnetwork0001/Truvian/tree/main/creative/runs" target="_blank" rel="noopener">Runs</a></p></li>
+          <li class="uc"><span class="uc-no">#01 #02</span><span class="uc-sp"><img src="/brand/partners/hunyuan.svg" alt="" width="20" height="20">Tencent</span><div class="uc-body"><h3>Hunyuan runs the agent desks</h3><p>Tencent's Hunyuan (hy4) is the model in decision investigation and the enterprise watch, which re-checks a business's counterparties every six hours.</p></div><p class="uc-links"><a href="/api/work/YWdtjjnQ">Enterprise watch</a><a href="/api/work/cez-LgYY">Investigation</a></p></li>
+          <li class="uc"><span class="uc-no">#13–15</span><span class="uc-sp"><img src="/brand/partners/monad.svg" alt="" width="20" height="20">Monad</span><div class="uc-body"><h3>Telegraph intelligence paid on Monad</h3><p>An x402 gateway sells Telegraph answers and due diligence for USDC on Monad testnet, with both receipts per sale. Most buyers so far are our own agents; Steady, another Season II entry, bought four.</p></div><p class="uc-links"><a href="/monad/v1/ledger">Books</a></p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="sec" id="built" aria-labelledby="built-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>05</span> · Built on Truvian</p>
+        <p class="sec-no"><span>06</span> · Built on Truvian</p>
         <h2 id="built-title">Other teams, deciding with <span class="accent">Truvian.</span></h2>
         <p class="sub">Season II projects that call Truvian's desks from their own apps and agents. Each says what it uses Truvian for and how far along it is, and links to its own proof.</p>
       </header>
@@ -399,7 +420,7 @@
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>06</span> · Roadmap</p>
+        <p class="sec-no"><span>07</span> · Roadmap</p>
         <h2 id="roadmap-title">Building on Telegraph <span class="accent">mainnet.</span></h2>
         <p class="sub">Truvian is built to be a paid decision service on Telegraph mainnet. Only the first phase is shipped; the rest are plans, in order, with no dates beyond the end of Season II on 1 Dec 2026. <a href="/docs/roadmap">Read the full roadmap</a></p>
       </header>
@@ -444,7 +465,7 @@
   <section class="sec" id="agents" aria-labelledby="agents-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>07</span> · For agents</p>
+        <p class="sec-no"><span>08</span> · For agents</p>
         <h2 id="agents-title">One POST, one signed <span class="accent">decision.</span></h2>
         <p class="sub">The chain desks share one endpoint, where <code>mode</code> picks the desk; the three newer desks have their own. Add <code>?stream=1</code> to <code>/api/preflight</code> for newline-delimited events as each answer lands. Every desk POST draws on five free runs per IP a day (reset 00:00 UTC), then $0.05 in test USDC on Base Sepolia over x402: one EIP-3009 signature, settled only after the work succeeded. The <code>/monad/v1</code> routes have no free runs: each call is paid in USDC on Monad testnet, and settles only if an answer came back.</p>
       </header>
@@ -492,7 +513,7 @@ curl -s https://truvian.xyz/api/preflight \
   <section class="sec" id="limits" aria-labelledby="limits-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no"><span>08</span> · Limits</p>
+        <p class="sec-no"><span>09</span> · Limits</p>
         <h2 id="limits-title">What is not true <span class="accent">yet.</span></h2>
       </header>
       <ol class="limits">
