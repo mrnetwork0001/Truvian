@@ -74,13 +74,31 @@ async function postJson(url: string, key: string, body: unknown, timeoutMs = 120
   return { res, json };
 }
 
-/** One chat completion with up to 3 attempts on 429/5xx/network errors. Throws with the last error. */
+/**
+ * NVIDIA's hosted API rate-limits per key, and the live miner 6234 uses the
+ * same key, so NIM calls are spaced to ECON_NIM_RPM per minute (default 30)
+ * across every NIM system, leaving the miner headroom. Latency is timed from
+ * the moment a call is sent, not while it waits for its slot.
+ */
+const NIM_RPM = Number(process.env.ECON_NIM_RPM) > 0 ? Number(process.env.ECON_NIM_RPM) : 30;
+let nimNext = 0;
+async function nimSlot() {
+  const now = Date.now();
+  const at = Math.max(now, nimNext);
+  nimNext = at + 60_000 / NIM_RPM;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
+/** One chat completion with up to 4 attempts on 429/5xx/network errors. Throws with the last error. */
 async function completion(url: string, keyName: string, body: Record<string, unknown>): Promise<CallResult> {
   const key = process.env[keyName]?.trim();
   if (!key) throw new Error(`${keyName} is not set`);
+  const nim = url.startsWith('https://integrate.api.nvidia.com');
+  if (nim) await nimSlot();
   const t0 = Date.now();
   let last = '';
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    if (nim && attempt > 1) await nimSlot();
     try {
       const { res, json } = await postJson(url, key, body);
       if (res.ok) {
@@ -101,7 +119,7 @@ async function completion(url: string, keyName: string, body: Record<string, unk
     } catch (err) {
       last = err instanceof Error ? err.message : String(err);
     }
-    await new Promise((r) => setTimeout(r, 1500 * attempt));
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
   }
   throw new Error(last);
 }

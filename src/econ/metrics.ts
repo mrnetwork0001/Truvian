@@ -7,10 +7,11 @@
  *    the sacrebleu 2.x formulation. Sentence scores and a corpus score from
  *    summed n-gram statistics. Checked against sacrebleu 2.6.0 in the test.
  *  - completeness checks: non-empty, right script for the target language,
- *    numbers and names kept (only those the human reference also keeps
- *    verbatim, so a transliterated name in Japanese is not counted against a
- *    model), and a sane length against the reference (no commentary, no
- *    truncation).
+ *    numbers kept as digits (those the human reference also keeps as digits:
+ *    a business text's "4 months" spelled "vier Monate" counts as a miss),
+ *    names kept in Latin-script targets (those the reference keeps verbatim;
+ *    a transliteration into Chinese or Japanese is correct and not checked),
+ *    and a sane length against the reference (no commentary, no truncation).
  *
  * A task is "fulfilled" when every completeness check passes. Correctness is
  * chrF, reported separately.
@@ -109,13 +110,20 @@ export function names(s: string): string[] {
   return words.filter((w) => /^[A-Z][A-Za-z\-']+$/.test(w) || /^[A-Z]{2,}\d*$/.test(w));
 }
 
-/** The source tokens the reference keeps verbatim: an output must keep them too. */
-export function anchors(source: string, reference: string): { numbers: string[]; names: string[] } {
+/**
+ * The source tokens the reference keeps verbatim: an output must keep them too.
+ * Names are only required for Latin-script targets: the FLORES Chinese and
+ * Japanese references often add the Latin name in brackets after a
+ * transliteration ("莫尔 (Moll)"), and a transliteration alone is a correct
+ * translation, so it is not counted against a model.
+ */
+export function anchors(source: string, reference: string, target?: Target): { numbers: string[]; names: string[] } {
   const refNums = new Set(numbers(reference));
   const refLower = reference.toLowerCase();
+  const latin = target === undefined || target === 'de' || target === 'es';
   return {
     numbers: [...new Set(numbers(source).filter((n) => refNums.has(n)))],
-    names: [...new Set(names(source).filter((w) => refLower.includes(w.toLowerCase())))],
+    names: latin ? [...new Set(names(source).filter((w) => refLower.includes(w.toLowerCase())))] : [],
   };
 }
 
@@ -131,7 +139,7 @@ export interface Checks {
 
 export function checkOutput(output: string, source: string, reference: string, target: Target): Checks {
   const out = output.trim();
-  const a = anchors(source, reference);
+  const a = anchors(source, reference, target);
   const outNums = new Set(numbers(out));
   const outLower = out.toLowerCase();
   const missing = [

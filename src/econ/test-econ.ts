@@ -32,6 +32,7 @@ test('numbers drop separators', () => assert.deepEqual(numbers('It cost 1,200.50
 test('anchors keep only what the reference keeps verbatim', () => {
   const a = anchors('The NASA probe launched in 2021 from Florida.', 'NASAの探査機は2021年にフロリダから打ち上げられた。');
   assert.deepEqual(a, { numbers: ['2021'], names: ['NASA'] }); // Florida is transliterated by the reference, so not required
+  assert.deepEqual(anchors('The NASA probe launched in 2021 from Florida.', 'NASAの探査機は2021年にフロリダから打ち上げられた。', 'ja').names, [], 'names are not required in Japanese');
 });
 test('script checks', () => {
   assert.ok(rightScript('Das ist gut.', 'de', 'That is good.'));
