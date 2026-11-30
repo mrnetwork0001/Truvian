@@ -1,0 +1,101 @@
+{
+  "test_set": "WMT23 general (sacrebleu)",
+  "per_pair": 40,
+  "pairs": [
+    "en-de",
+    "en-zh",
+    "en-ja",
+    "en-ru"
+  ],
+  "models": {
+    "riva-translate-4b": {
+      "model": "nvidia/riva-translate-4b-instruct-v2",
+      "pairs": {
+        "en-de": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 64.86,
+          "BLEU": 41.88,
+          "p50_seconds": 1.05,
+          "p95_seconds": 2.17,
+          "mean_completion_tokens": 48.3
+        },
+        "en-zh": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 37.29,
+          "BLEU": 38.05,
+          "p50_seconds": 0.87,
+          "p95_seconds": 1.29,
+          "mean_completion_tokens": 34.3
+        },
+        "en-ja": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 27.76,
+          "BLEU": 31.85,
+          "p50_seconds": 0.96,
+          "p95_seconds": 1.61,
+          "mean_completion_tokens": 39.5
+        },
+        "en-ru": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 56.35,
+          "BLEU": 32.09,
+          "p50_seconds": 0.99,
+          "p95_seconds": 1.74,
+          "mean_completion_tokens": 39.0
+        }
+      },
+      "mean_chrF": 46.56,
+      "mean_p50_seconds": 0.97,
+      "mean_completion_tokens": 40.3
+    },
+    "nemotron-3-ultra-550b": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "pairs": {
+        "en-de": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 68.21,
+          "BLEU": 46.88,
+          "p50_seconds": 4.42,
+          "p95_seconds": 12.02,
+          "mean_completion_tokens": 214.2
+        },
+        "en-zh": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 39.43,
+          "BLEU": 44.04,
+          "p50_seconds": 4.94,
+          "p95_seconds": 16.12,
+          "mean_completion_tokens": 305.6
+        },
+        "en-ja": {
+          "n": 40,
+          "errors": 0,
+          "chrF": 33.02,
+          "BLEU": 38.19,
+          "p50_seconds": 3.91,
+          "p95_seconds": 12.88,
+          "mean_completion_tokens": 224.4
+        },
+        "en-ru": {
+          "n": 40,
+          "errors": 1,
+          "chrF": 54.57,
+          "BLEU": 30.77,
+          "p50_seconds": 3.94,
+          "p95_seconds": 9.9,
+          "mean_completion_tokens": 222.2
+        }
+      },
+      "mean_chrF": 48.81,
+      "mean_p50_seconds": 4.3,
+      "mean_completion_tokens": 241.6
+    }
+  },
+  "note": "Nemotron had one request refused with HTTP 429 (en-ru line 971), scored as an empty answer above. Re-scored on the 39 en-ru sentences both models answered: Riva chrF 55.40, Nemotron 56.46. With that, the means are Riva 46.33 and Nemotron 49.28: the 4B specialist reaches about 94% of the 550B model's chrF, at about 4.4x lower median latency and 6x fewer completion tokens (Nemotron's include hidden reasoning). Committed outputs omit the WMT23 source and reference text; get them with sacrebleu -t wmt23 -l <pair> --echo src|ref. Run 2026-11-30."
+}
