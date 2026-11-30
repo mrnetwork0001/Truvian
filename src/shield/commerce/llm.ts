@@ -76,7 +76,9 @@ export async function chat(system: string, user: string, use?: LlmUse, maxTokens
   const body = (temperature: boolean) => JSON.stringify({
     model: c.model, max_tokens: maxTokens, ...(temperature ? { temperature: 0 } : {}),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-    ...(c.pinProvider ? { provider: { order: [c.pinProvider], allow_fallbacks: false } } : {}),
+    // hy4 reasons by default and can spend the whole token budget thinking (2,000 tokens, no answer, 27 s on
+    // 2026-11-30); the model only reads and writes here, so reasoning is off (an answer in about 1.5 s)
+    ...(c.pinProvider ? { provider: { order: [c.pinProvider], allow_fallbacks: false }, reasoning: { enabled: false } } : {}),
   });
   const post = (temperature: boolean) => fetch(`${c.baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
