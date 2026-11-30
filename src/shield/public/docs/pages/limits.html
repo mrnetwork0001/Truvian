@@ -11,6 +11,7 @@
     <tr><td>Signed memos</td><td><span class="v ok">real</span></td><td>EIP-191 signatures anyone can verify</td></tr>
     <tr><td>Paying Telegraph</td><td><span class="v rv">testnet</span></td><td>test USDC from an Anjoman escrow on Ethereum Sepolia</td></tr>
     <tr><td>Visitors paying Shield</td><td><span class="v rv">testnet</span></td><td>$0.05 test USDC on Base Sepolia over x402</td></tr>
+    <tr><td>Agents paying the Monad gateway</td><td><span class="v rv">testnet</span></td><td>$0.02 an answer or $0.10 a report, test USDC on Monad testnet over x402 v2; so far only Truvian's own agents</td></tr>
     <tr><td>Settlements and anchors</td><td><span class="v rv">devnet</span></td><td>Solana devnet, Shield's own test tokens, at most 1 token per payment</td></tr>
     <tr><td>The trade in a token preflight</td><td><span class="v mu">simulated</span></td><td>the buy is never placed</td></tr>
     <tr><td>Agents paying Truvian on Virtuals ACP</td><td><span class="v ok">real</span></td><td>USDC on Base mainnet, $0.01 per job while testing; so far only with Truvian's own labelled test agents</td></tr>
@@ -22,8 +23,10 @@
 
 <h2 id="known">Known limitations</h2>
 <ul>
-  <li><b>Security reviews time out.</b> Since 22 Nov 2026 routed <code>SECURITY_REVIEW_GENERAL</code> asks have mostly ended in a gateway timeout, so token preflights and listing reviews usually end in REVIEW.</li>
-  <li><b>Solana balances.</b> No miner on the node answered a Solana wallet balance on 25 Nov. Truvian's miner now can, but the node routes those questions to it only after its registration is updated.</li>
+  <li><b>Preflights still end in REVIEW.</b> From 22 Nov 2026 routed <code>SECURITY_REVIEW_GENERAL</code> asks mostly ended in a gateway timeout; by 28 Nov they answer again. Most token preflights still end in REVIEW, now because the wash-trading answer did not examine the trades.</li>
+  <li><b>Solana balances.</b> No miner on the node answered a Solana wallet balance on 25 Nov. Truvian's miner has since (registration 6194, the same day); until its 7-day grace period ends on 2 Dec the node may still route those questions elsewhere, so the settlement desk also relies on its own two-provider chain read.</li>
+  <li><b>Monad gateway: own buyers so far.</b> Every sale on <a href="/monad/v1/ledger">the gateway's books</a> was bought by Truvian's own test client and DeFi watch agent, in test USDC. On 30 Nov a bug of ours made paid asks hang for about an hour; nobody was charged.</li>
+  <li><b>The NVIDIA miner is slow and unranked.</b> NVIDIA's API answers our servers in about 13 seconds, so miner 6234 takes 15 to 20 seconds per translation, and it has no rank during its grace period (to 7 Dec). On our benchmark the larger general model translated better on every language pair.</li>
   <li><b>ACP agent not listed yet.</b> Truvian's ACP agent runs 24/7 on our server, but it is in Virtuals' unlisted sandbox stage, so outside agents may not find it until Virtuals reviews it.</li>
   <li><b>Few resolvers.</b> Few miners resolve free-text events; most markets end in REVIEW.</li>
   <li><b>Scores move.</b> Miner scores change every epoch; the leaderboard, not this site, is the record.</li>

@@ -2,6 +2,7 @@
 <p class="lead"><strong>Every decision below is a stored, signed memo; open any one and press <i>Verify signature</i>.</strong> This list was read from <code>/api/memos</code> and <code>/api/resolutions</code> on 25 Nov 2026 at 12:20 UTC; the live lists are at <a href="/api/memos">/api/memos</a> and <a href="/api/resolutions">/api/resolutions</a>. Costs are test USDC.</p>
 
 <h2 id="spend">What Telegraph charged</h2>
+<p><b>30 Nov 2026:</b> the node's ledger shows about $5.40 spent (charged plus not yet billed) of 22.00 deposited, over 216 requests and 49 desk decisions; <a href="/api/stats">/api/stats</a> has the live figures. The table below is the 25 Nov snapshot.</p>
 <p>The node keeps its own ledger for Shield's escrow, and <code>/api/stats</code> reads it at most once a minute. On 25 Nov 2026 at 12:19 UTC:</p>
 <div class="tw narrow"><table>
   <thead><tr><th>Ledger</th><th>Test USDC</th></tr></thead>
@@ -80,6 +81,9 @@
 
 <h2 id="onchain">On chain</h2>
 <ul>
+  <li>First paid ask on the Monad gateway (30 Nov): <code>0x8dc5e0c4c7b6c0a08a63ec350e0136ee9ba7c60ffd065d2fe420418d8165458c</code> on Monad testnet, 0.02 USDC for an ETH price that cost $0.01 on Telegraph.</li>
+  <li>First report sold on Monad: memo <a href="/api/work/rxbIw6al">rxbIw6al</a>, $0.10 in <code>0x71c4aa2720db853570fcef5250b085780a7917a7d4bd56e255e1f4a081a2542e</code>, $0.03 of Telegraph answers.</li>
+  <li>NVIDIA miner registration 6234: <a href="https://sepolia.etherscan.io/tx/0x034db79cc61748b55c51eeceeec2be520924eec443759130d806836aef973f02">0x034db79c…3f02</a> on Ethereum Sepolia.</li>
   <li>Devnet settlement for sEDw0qBk: <a href="https://explorer.solana.com/tx/382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg?cluster=devnet">382vFshk…Ukkg</a>, 1 tUSD received exactly.</li>
   <li>Anchor for f0rHop0u: <a href="https://explorer.solana.com/tx/pSc2seaLDyAeHLNRper9M8S3EaPwiKNSxFJ5Z7wWwzhCXSFKVHbW5rsFLzrkunic1VQQKGF8snS2fvk5wAcGNBZ?cluster=devnet">pSc2seaL…GNBZ</a>; its memo text is the resolution's sha256.</li>
   <li>Every answer's escrow receipt is inside its memo (<code>purchases[].receipt</code>: hash, payer, miner, amount, epoch).</li>
