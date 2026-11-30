@@ -61,7 +61,8 @@ export const MARKETS: Market[] = [
   },
   {
     code: 'ja-JP', country: 'Japan', language: 'Japanese', decimalComma: false, currency: 'JPY',
-    disclosure: /変動/, disclosureText: '金利は変動します。',
+    // 変動 (fluctuating) or 可変 (variable): run 2 refused "金利は可変です", a correct rendering, because only 変動 was accepted
+    disclosure: /変動|可変/, disclosureText: '金利は変動します。',
     forbidden: /(保証|元本保証|リスクなし|ノーリスク|無リスク|必ず)/,
     aliases: { Ethereum: ['イーサリアム'], Aave: ['アーベ'] }, correctionMiner: CORRECTION_MINER,
   },

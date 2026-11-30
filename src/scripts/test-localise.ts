@@ -45,6 +45,8 @@ t('Japanese accepts the katakana spelling of Ethereum and needs 変動', () => {
   assert.equal(ok.pass, true, ok.problems.join('; '));
   const bad = checkLocalised(SRC, '眠っているUSDCで3.04%のAPYを。Aave v3イーサリアム。', ja, NAMES);
   assert.ok(bad.problems.some((p) => p.includes('disclosure')));
+  // Run 2's Japanese listing, refused by the narrower rule
+  assert.equal(checkLocalised('Aave v3 USDC supply APY: 3.02%. Rates are variable.', 'Aave v3のイーサリアムUSDC供給APYは3.02％です。金利は可変です。', ja, NAMES).pass, true);
 });
 
 t('an untranslated text fails', () => {
