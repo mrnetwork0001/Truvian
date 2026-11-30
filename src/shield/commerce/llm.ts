@@ -3,8 +3,11 @@
  * fallback otherwise. Every use is recorded (provider, model, tokens, time) in
  * the memo it served, so a memo always says which model did the work.
  *
- *   HUNYUAN_API_KEY, HUNYUAN_BASE_URL, HUNYUAN_MODEL   Tencent Cloud (TokenHub,
- *       OpenAI-compatible /chat/completions). All three are required.
+ *   HUNYUAN_API_KEY, HUNYUAN_BASE_URL, HUNYUAN_MODEL   Tencent Hunyuan on any
+ *       OpenAI-compatible /chat/completions: Tencent Cloud TokenHub, or OpenRouter
+ *       (model tencent/hy4), where every request is pinned to the Tencent provider
+ *       with no fallback, so the model is always served by Tencent itself
+ *       (HUNYUAN_PROVIDER overrides the provider name). All three are required.
  *   AGENT_LLM_MODEL (or the first of LLM_MODELS), LLM_BASE_URL, LLM_API_KEY
  *       the fallback, used only when Hunyuan is not configured.
  *
@@ -18,6 +21,8 @@ export interface LlmConfig {
   baseUrl: string;
   model: string;
   key: string;
+  /** OpenRouter only: the provider every request is pinned to */
+  pinProvider?: string;
 }
 
 export interface LlmUse {
@@ -28,13 +33,20 @@ export interface LlmUse {
   completionTokens: number | null;
   totalTokens: number | null;
   latencyMs: number;
+  /** Who served the calls, when the endpoint reports it (OpenRouter does) */
+  servedBy?: string;
+  /** The endpoint the calls went to, when it is not the model maker's own */
+  via?: string;
 }
 
 export class LlmUnavailableError extends Error {}
 
 export function llmConfig(): LlmConfig | null {
   const hk = process.env.HUNYUAN_API_KEY?.trim(), hb = process.env.HUNYUAN_BASE_URL?.trim(), hm = process.env.HUNYUAN_MODEL?.trim();
-  if (hk && hb && hm) return { provider: 'tencent-hunyuan', baseUrl: hb, model: hm, key: hk };
+  if (hk && hb && hm) {
+    const openrouter = /openrouter\.ai/i.test(hb);
+    return { provider: 'tencent-hunyuan', baseUrl: hb, model: hm, key: hk, ...(openrouter ? { pinProvider: process.env.HUNYUAN_PROVIDER?.trim() || 'Tencent' } : {}) };
+  }
   const k = process.env.LLM_API_KEY?.trim(), b = process.env.LLM_BASE_URL?.trim();
   const m = process.env.AGENT_LLM_MODEL?.trim() || (process.env.LLM_MODELS ?? '').split(',').map((s) => s.trim()).filter(Boolean)[0];
   if (k && b && m) return { provider: 'openai-compatible', baseUrl: b, model: m, key: k };
@@ -42,13 +54,13 @@ export function llmConfig(): LlmConfig | null {
 }
 
 /** Which model the agent uses, without the key: for /api/stats and the pages. */
-export function llmInfo(): { provider: LlmConfig['provider']; model: string } | null {
+export function llmInfo(): { provider: LlmConfig['provider']; model: string; via?: string; servedBy?: string } | null {
   const c = llmConfig();
-  return c ? { provider: c.provider, model: c.model } : null;
+  return c ? { provider: c.provider, model: c.model, ...(c.pinProvider ? { via: 'openrouter', servedBy: c.pinProvider } : {}) } : null;
 }
 
 export function newUse(c: LlmConfig): LlmUse {
-  return { provider: c.provider, model: c.model, calls: 0, promptTokens: 0, completionTokens: 0, totalTokens: 0, latencyMs: 0 };
+  return { provider: c.provider, model: c.model, calls: 0, promptTokens: 0, completionTokens: 0, totalTokens: 0, latencyMs: 0, ...(c.pinProvider ? { via: 'openrouter' } : {}) };
 }
 
 const add = (a: number | null, b: unknown): number | null => (a === null || typeof b !== 'number' ? null : a + b);
@@ -64,6 +76,7 @@ export async function chat(system: string, user: string, use?: LlmUse, maxTokens
   const body = (temperature: boolean) => JSON.stringify({
     model: c.model, max_tokens: maxTokens, ...(temperature ? { temperature: 0 } : {}),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+    ...(c.pinProvider ? { provider: { order: [c.pinProvider], allow_fallbacks: false } } : {}),
   });
   const post = (temperature: boolean) => fetch(`${c.baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
@@ -89,6 +102,7 @@ export async function chat(system: string, user: string, use?: LlmUse, maxTokens
   u.promptTokens = add(u.promptTokens, json?.usage?.prompt_tokens);
   u.completionTokens = add(u.completionTokens, json?.usage?.completion_tokens);
   u.totalTokens = add(u.totalTokens, json?.usage?.total_tokens);
+  if (typeof json?.provider === 'string') u.servedBy = json.provider;
   const text = String(json?.choices?.[0]?.message?.content ?? '');
   const finish = json?.choices?.[0]?.finish_reason;
   if (!text.trim()) throw new LlmUnavailableError(`${c.provider} ${c.model} returned an empty answer${finish ? ` (finish_reason ${finish}${finish === 'content_filter' ? ': the provider filtered the topic' : ''})` : ''}`);
