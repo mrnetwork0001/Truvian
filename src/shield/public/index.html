@@ -127,7 +127,7 @@
         <div><dt>Desk decisions</dt><dd><span id="st-decisions">20</span> <small>incl. market resolutions since 25 Nov</small></dd></div>
         <div><dt>Telegraph requests</dt><dd id="st-requests">126</dd></div>
         <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $2.38 + unbilled $0.90, from the node's ledger for Shield's escrow">$3.28</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
-        <div><dt>Champion evaluator</dt><dd>1 <small>id 312 · SMART_CONTRACT_AUDIT</small></dd></div>
+        <div><dt>Champion evaluators</dt><dd>2 <small>ids 312 · 316</small></dd></div>
         <div><dt>Miner</dt><dd>6194 <small>EVM + Solana</small></dd></div>
       </dl>
       <p class="stats-note" id="stats-note">Counters from <a href="/api/stats">/api/stats</a>; nearly all decisions so far are our own test runs.</p>
@@ -281,14 +281,14 @@
         </article>
         <article class="track">
           <p class="track-k">Evaluator</p>
-          <p class="track-fig">1 <span>champion</span></p>
+          <p class="track-fig">2 <span>champions</span></p>
           <p>LoRA adapters that judge other teams' miners. On 27 Nov Telegraph changed its foundation model and retired every adapter, our champions 187 and 242 included; we retrained both:</p>
           <table class="mini">
             <tr><th scope="row">SMART_CONTRACT_AUDIT</th><td>id 312</td><td class="num">79.31%</td></tr>
-            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 311</td><td class="num">queued</td></tr>
+            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 316</td><td class="num">76.67%</td></tr>
           </table>
-          <p class="fine">312 became the first champion on the new foundation on 29 Nov, on 29 hidden pairs. 311 waits for the node to score it again. Our truth sources are also eligible in the node's evaluation pool.</p>
-          <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/311" target="_blank" rel="noopener">311</a></p>
+          <p class="fine">Both are the first champions for their intents on the new foundation: 312 on 29 hidden pairs, 316 on 30, both promoted 29 Nov. Our truth sources are also eligible in the node's evaluation pool.</p>
+          <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/316" target="_blank" rel="noopener">316</a></p>
         </article>
         <article class="track">
           <p class="track-k">Apps</p>
@@ -363,13 +363,13 @@
             <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
             <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
             <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluator 312 (SMART_CONTRACT_AUDIT), first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Eight desks, from token preflight to agent work verification</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, four jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
           </li>
           <li class="ph ph-next" style="--p:1">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
             <p class="ph-k"><span>Next</span><span class="chip prog">In progress</span></p>
             <h3>Close the gaps the testnet showed</h3>
-            <ul class="ph-items"><li><span class="ph-t">Registry-lookup adapter retrained for the new foundation, registered again 29 Nov</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Tencent Hunyuan as the agent model</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Second sources when a security review times out</span><span class="chip plan">Planned</span></li><li><span class="ph-t">A Solana-native market source</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Truvian listed in the ACP marketplace after Virtuals' review</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Desk screens for investigation, work verification and due diligence</span><span class="chip plan">Planned</span></li></ul>
+            <ul class="ph-items"><li><span class="ph-t">Evaluator adapters for more of the intents the desks buy</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Tencent Hunyuan as the agent model</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Second sources when a security review times out</span><span class="chip plan">Planned</span></li><li><span class="ph-t">A Solana-native market source</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Truvian listed in the ACP marketplace after Virtuals' review</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Desk screens for investigation, work verification and due diligence</span><span class="chip plan">Planned</span></li></ul>
           </li>
           <li class="ph ph-launch" style="--p:2">
             <span class="node" aria-hidden="true"><span class="pulse"></span></span>
