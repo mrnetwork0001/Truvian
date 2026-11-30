@@ -28,7 +28,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { AssetToken, type AcpAgent, type JobRoomEntry, type JobSession } from '@virtuals-protocol/acp-node-v2';
 import { createAgent, log } from './agent.js';
-import { chain, DILIGENCE_OFFERING, network, shieldUrl, wallet } from './config.js';
+import { chain, DILIGENCE_OFFERING, INTEL_OFFERING, network, shieldUrl, wallet } from './config.js';
 import { diligence } from './shield.js';
 
 export const DEMO_OFFERING = process.env.ACP_DEMO_OFFERING?.trim() || 'counterpartyDueDiligenceDemo';
@@ -103,7 +103,14 @@ function buyer(agent: AcpAgent) {
         // The paid job: the buyer is its own evaluator and checks the memo's signature on Shield
         if (session.roles.includes('evaluator') && !judged.has(session.jobId)) {
           judged.add(session.jobId);
-          const d = JSON.parse(ev.deliverable) as { evidence?: { memoId?: string } };
+          const d = JSON.parse(ev.deliverable) as { product?: string; answer?: unknown; telegraph?: { signal?: string | null }; evidence?: { memoId?: string } };
+          // A Telegraph answer: accept it when it carries an answer and the node has a record of it
+          if (d.product === INTEL_OFFERING) {
+            const signalOk = d.telegraph?.signal ? (await fetch(d.telegraph.signal).catch(() => null))?.ok === true : false;
+            if (d.answer && signalOk) await session.complete(`Answer received; the node has its signal at ${d.telegraph!.signal}.`);
+            else await session.reject(d.answer ? 'The answer has no signal on the Telegraph node.' : 'No answer was delivered.');
+            return;
+          }
           const id = d.evidence?.memoId;
           const stored = id ? await (await fetch(`${shieldUrl()}/api/work/${id}`)).json() as { memo?: unknown; signature?: string } : null;
           const v = stored?.memo ? await (await fetch(`${shieldUrl()}/api/memo/verify`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ memo: stored.memo, signature: stored.signature }) })).json() as { signedByThisShield?: boolean } : null;
@@ -139,7 +146,7 @@ async function main() {
   const buyerAddress = await b.getAddress();
   const results: Outcome[] = [];
 
-  if (only !== 'sale') {
+  if (only !== 'sale' && only !== 'intelligence') {
     const p = await createAgent('DEMO_PROVIDER');
     demoProvider(p);
     await p.start(() => log('demo-provider', 'connected'));
@@ -150,8 +157,12 @@ async function main() {
     }
     await p.stop();
   }
-  if (only !== 'evaluation') {
+  if (only !== 'evaluation' && only !== 'intelligence') {
     results.push(await run(b, 'sale: Truvian due diligence', DILIGENCE_OFFERING, truvian, { entity: 'Coinbase, Inc.', jurisdiction: 'US-DE' }, buyerAddress));
+  }
+  if (only === undefined || only === 'intelligence') {
+    // Use case #07: one Telegraph answer bought on ACP, no Telegraph integration on the buyer's side
+    results.push(await run(b, 'intelligence: ETH price', INTEL_OFFERING, truvian, { intent: 'CRYPTO_PRICE_USD', params: { symbol: 'ETH' }, question: 'ETH price in USD' }, buyerAddress));
   }
   await b.stop();
 

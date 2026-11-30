@@ -10,6 +10,13 @@
  * it books the sale in Shield's ledger: what the buyer paid, what the
  * Telegraph answers cost, and the margin.
  *
+ * SELLER of "Telegraph intelligence" (Virtuals "Telegraph Intelligence
+ * Marketplace for ACP"). A buyer sends {intent, params, question?}: any
+ * Telegraph V2 intent. Truvian quotes, and once the job is funded it buys the
+ * answer from Telegraph's ranked miners and delivers it with the miner, the
+ * escrow receipt and the node signal, so the buyer never integrates Telegraph
+ * or any provider. The sale is booked at GET /api/intelligence/ledger.
+ *
  * EVALUATOR of other agents' work (Virtuals "Independent Agent Commerce
  * Evaluation"). When a job names Truvian as its evaluator, Truvian checks the
  * delivery on Shield's verifier: each claim is bought fresh from Telegraph or
@@ -22,8 +29,8 @@
  */
 import { AssetToken, type JobRoomEntry, type JobSession } from '@virtuals-protocol/acp-node-v2';
 import { createAgent, log } from './agent.js';
-import { diligencePriceUsd, DILIGENCE_OFFERING, network, settlementNetwork } from './config.js';
-import { book, diligence, memoUrl, ShieldError, verifyWork } from './shield.js';
+import { diligencePriceUsd, DILIGENCE_OFFERING, INTEL_OFFERING, intelPriceUsd, network, settlementNetwork } from './config.js';
+import { book, bookIntelligence, diligence, intelligence, memoUrl, ShieldError, verifyWork } from './shield.js';
 
 const ROLE = 'truvian';
 const done = new Set<string>();
@@ -67,7 +74,91 @@ function subjectOf(req: Record<string, unknown> | null): { entity: string; juris
   return { entity, jurisdiction, ...(Array.isArray(req.wallets) ? { wallets: req.wallets.slice(0, 3) } : {}) };
 }
 
+const INTENT = /^[A-Z][A-Z0-9_]{2,80}$/;
+
+/** A Telegraph intelligence request: {intent, params, question?}; null when the job is not one. */
+export function intelOf(req: Record<string, unknown> | null): { intent: string; params: Record<string, unknown>; question?: string } | string | null {
+  if (!req || typeof req.intent !== 'string') return null;
+  const intent = req.intent.trim();
+  if (!INTENT.test(intent)) return 'intent must be a Telegraph V2 intent name, e.g. CRYPTO_PRICE_USD';
+  const params = req.params && typeof req.params === 'object' && !Array.isArray(req.params) ? (req.params as Record<string, unknown>) : null;
+  if (!params) return "params must be an object of the intent's request params, e.g. {\"symbol\": \"ETH\"}";
+  return { intent, params, ...(typeof req.question === 'string' && req.question.trim() ? { question: req.question.trim().slice(0, 500) } : {}) };
+}
+
+/** The intelligence answer Truvian delivered, from the job room. */
+function deliveredIntel(session: JobSession): Record<string, any> | null {
+  const sub = session.entries.find((e) => e.kind === 'system' && e.event.type === 'job.submitted');
+  const raw = sub && sub.kind === 'system' && sub.event.type === 'job.submitted' ? sub.event.deliverable : session.job?.deliverable ?? null;
+  if (!raw) return null;
+  try {
+    const d = JSON.parse(raw) as Record<string, any>;
+    return d.product === INTEL_OFFERING ? d : null;
+  } catch {
+    return null;
+  }
+}
+
+async function asIntelSeller(session: JobSession, entry: JobRoomEntry, ask: { intent: string; params: Record<string, unknown>; question?: string }): Promise<void> {
+  if (entry.kind === 'message' && entry.contentType === 'requirement' && session.status === 'open' && once(`${session.jobId}:budget`)) {
+    const price = intelPriceUsd();
+    log(ROLE, `job ${session.jobId}: quoting $${price} for one ${ask.intent} answer`);
+    await session.setBudget(AssetToken.usdc(price, session.chainId));
+    return;
+  }
+  if (entry.kind !== 'system') return;
+  const t = entry.event.type;
+  if (t === 'job.funded' && session.status === 'funded' && once(`${session.jobId}:submit`)) {
+    log(ROLE, `job ${session.jobId}: funded; buying ${ask.intent} ${JSON.stringify(ask.params)} from Telegraph`);
+    let a = null;
+    try {
+      a = await intelligence(ask);
+    } catch (err) {
+      log(ROLE, `job ${session.jobId}: Telegraph ask failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    const note = "Bought from Telegraph's ranked miners through Truvian's escrow; the signal URL is the node's record of the answer.";
+    const deliverable = a && a.ok
+      ? {
+          product: INTEL_OFFERING, intent: ask.intent, params: ask.params, answer: a.answer, fieldStatus: a.fieldStatus,
+          telegraph: { minerId: a.telegraph.minerId, minerName: a.telegraph.minerName, servedRank: a.telegraph.servedRank, costUsd: a.telegraph.costUsd, receipt: a.telegraph.receipt?.hash ?? null, signal: a.telegraph.signal, latencyMs: a.telegraph.latencyMs },
+          note,
+        }
+      : { product: INTEL_OFFERING, intent: ask.intent, params: ask.params, answer: null, error: a?.error ?? 'Telegraph did not answer', note: 'No answer came back, so there is nothing to accept: reject the job to get the funds back.' };
+    await session.submit(JSON.stringify(deliverable));
+    log(ROLE, `job ${session.jobId}: delivered ${a && a.ok ? `an answer from ${a.telegraph.minerName ?? a.telegraph.minerId} (Telegraph $${a.telegraph.costUsd})` : 'no answer'}`);
+    return;
+  }
+  if ((t === 'job.completed' || t === 'job.rejected') && once(`${session.jobId}:book`)) {
+    const d = deliveredIntel(session);
+    if (!d || !d.answer) return;
+    const job = session.job ?? (await session.fetchJob().catch(() => null));
+    const price = t === 'job.completed' ? (job ? job.budget.amount : intelPriceUsd()) : 0;
+    const signal = typeof d.telegraph?.signal === 'string' ? (d.telegraph.signal.split('/').pop() ?? null) : null;
+    try {
+      await bookIntelligence({
+        acpJobId: String(session.jobId), intent: ask.intent, priceUsd: price, telegraphUsd: Number(d.telegraph?.costUsd ?? 0),
+        minerId: d.telegraph?.minerId ?? null, telegraphReceipt: d.telegraph?.receipt ?? null, signalHash: signal,
+        network: settlementNetwork(), payer: job?.clientAddress ?? null, client: job?.clientAddress ?? null,
+      });
+      log(ROLE, `job ${session.jobId}: ${t === 'job.completed' ? `paid $${price}` : 'rejected, nothing paid'}; booked ${ask.intent}`);
+    } catch (err) {
+      log(ROLE, `job ${session.jobId}: booking failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
 async function asSeller(session: JobSession, entry: JobRoomEntry): Promise<void> {
+  const intel = intelOf(requirementOf(session));
+  if (intel !== null) {
+    if (typeof intel === 'string') {
+      if (entry.kind === 'message' && entry.contentType === 'requirement' && session.status === 'open' && once(`${session.jobId}:budget`)) {
+        log(ROLE, `job ${session.jobId}: cannot quote: ${intel}`);
+        await session.sendMessage(`Truvian cannot take this job: ${intel}.`);
+      }
+      return;
+    }
+    return asIntelSeller(session, entry, intel);
+  }
   if (entry.kind === 'message' && entry.contentType === 'requirement' && session.status === 'open' && once(`${session.jobId}:budget`)) {
     const subject = subjectOf(requirementOf(session));
     if (typeof subject === 'string') {

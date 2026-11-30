@@ -64,4 +64,23 @@ export function book(memoId: string, priceUsd: number, acpJobId: string, network
   return call('POST', '/api/business/book', { memoId, priceUsd, acpJobId, network });
 }
 
+export interface IntelligenceAnswer {
+  intent: string;
+  params: Record<string, unknown>;
+  ok: boolean;
+  answer: Record<string, unknown> | null;
+  fieldStatus: Record<string, string>;
+  error: string | null;
+  telegraph: { minerId: string | null; minerName: string | null; servedRank: number | null; costUsd: number | null; receipt: { hash?: string } | null; signalHash: string | null; signal: string | null; latencyMs: number };
+}
+
+/** One Telegraph answer to any intent, bought from Truvian's escrow (use case #07). */
+export function intelligence(req: { intent: string; params: Record<string, unknown>; question?: string }): Promise<IntelligenceAnswer> {
+  return call('POST', '/api/intelligence', req);
+}
+
+export function bookIntelligence(sale: { acpJobId: string; intent: string; priceUsd: number; telegraphUsd: number; minerId: string | null; telegraphReceipt: string | null; signalHash: string | null; network: string; payer: string | null; client: string | null }): Promise<unknown> {
+  return call('POST', '/api/intelligence/book', sale);
+}
+
 export const memoUrl = (id: string) => `${shieldUrl()}/api/work/${id}`;

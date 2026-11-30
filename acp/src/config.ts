@@ -90,5 +90,14 @@ export function diligencePriceUsd(): number {
   return n;
 }
 
+/** The offering name registered on app.virtuals.io for one Telegraph answer (use case #07) */
+export const INTEL_OFFERING = process.env.ACP_INTEL_OFFERING?.trim() || 'telegraphIntelligence';
+
+export function intelPriceUsd(): number {
+  const n = Number(process.env.ACP_INTEL_PRICE_USD ?? '0.02');
+  if (!Number.isFinite(n) || n <= 0 || n > 100) throw new ConfigError('ACP_INTEL_PRICE_USD must be between 0 and 100');
+  return n;
+}
+
 /** The offering name registered on app.virtuals.io for the report */
 export const DILIGENCE_OFFERING = process.env.ACP_DILIGENCE_OFFERING?.trim() || 'counterpartyDueDiligence';

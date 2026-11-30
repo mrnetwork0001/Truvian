@@ -28,6 +28,7 @@ import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { askIntent, askTypedIntent, escrowLedger, type EscrowLedger } from './telegraph.js';
 import { createAskLedger } from '../monad/ledger.js';
+import { registerIntelligenceRoutes } from './intelligenceRoutes.js';
 import { createMonadPaywall, MONAD_MAINNET, MONAD_TESTNET } from '../monad/paywall.js';
 import { registerMonadRoutes } from '../monad/routes.js';
 import {
@@ -779,6 +780,19 @@ export function buildShieldServer() {
     },
     priceUsd,
     checksLeft: (ip) => limiter.peek(ip).remainingForIp,
+    save,
+  });
+
+  // Telegraph intelligence sold on Virtuals ACP by Truvian's agent (./intelligenceRoutes.ts, use case #07).
+  registerIntelligenceRoutes(app, {
+    ask: askTypedIntent,
+    ledger: createAskLedger(process.env.SHIELD_ACP_INTEL_LEDGER_FILE ?? resolve(process.cwd(), '.shield-acp-intel-ledger.json')),
+    recordSpend: (usd, requests) => {
+      stats.telegraphRequests += requests;
+      stats.paidUsd = Number((stats.paidUsd + usd).toFixed(6));
+      limiter.recordSpend(usd);
+    },
+    deadlineMs: 150_000,
     save,
   });
 
