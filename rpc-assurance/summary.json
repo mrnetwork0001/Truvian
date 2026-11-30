@@ -1,0 +1,1439 @@
+{
+  "record": {
+    "version": "truvian-rpc-assurance-summary/1",
+    "at": "2026-11-30T23:52:33.425Z",
+    "window": {
+      "from": "2026-11-30T23:09:40.377Z",
+      "to": "2026-11-30T23:52:21.642Z",
+      "cycles": 7,
+      "files": [
+        "2026-11-30T23-09-40-377Z.json",
+        "2026-11-30T23-14-06-420Z.json",
+        "2026-11-30T23-17-34-797Z.json",
+        "2026-11-30T23-29-34-805Z.json",
+        "2026-11-30T23-32-58-914Z.json",
+        "2026-11-30T23-44-58-937Z.json",
+        "2026-11-30T23-48-38-261Z.json"
+      ]
+    },
+    "providers": [
+      {
+        "chain": "arbitrum",
+        "provider": "Arbitrum Foundation",
+        "url": "https://arb1.arbitrum.io/rpc",
+        "cycles": 7,
+        "calls": 217,
+        "availability": 1,
+        "errors": {},
+        "freshShare": 1,
+        "maxLagBlocks": 3,
+        "meanLagBlocks": 2.1,
+        "p50ms": 158,
+        "p95ms": 607,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10000,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 1,
+        "score": 98.9
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "Nodies (POKT)",
+        "url": "https://arb-pokt.nodies.app",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 21
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.1,
+        "p50ms": 177,
+        "p95ms": 538,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 50,
+        "minRangeRefused": 100,
+        "stateAtFinalizedShare": 1,
+        "score": 96.1
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "Blast API",
+        "url": "https://arbitrum-one.public.blastapi.io",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 28
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.14,
+        "p50ms": 165,
+        "p95ms": 502,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10,
+        "minRangeRefused": 50,
+        "stateAtFinalizedShare": 1,
+        "score": 95.3
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "drpc",
+        "url": "https://arbitrum.drpc.org",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 49
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.14,
+        "p50ms": 123,
+        "p95ms": 282,
+        "judged": 28,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 100,
+        "minRangeRefused": 1000,
+        "stateAtFinalizedShare": 0,
+        "score": 93
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "PublicNode",
+        "url": "https://arbitrum-one-rpc.publicnode.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 84
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.19,
+        "p50ms": 103,
+        "p95ms": 224,
+        "judged": 14,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": 10,
+        "stateAtFinalizedShare": 0,
+        "score": 90
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "thirdweb",
+        "url": "https://42161.rpc.thirdweb.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.6114,
+        "errors": {
+          "rate_limited": 80,
+          "unsupported": 1
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 314,
+        "p95ms": 801,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 1000,
+        "minRangeRefused": 10000,
+        "stateAtFinalizedShare": 1,
+        "score": 86.3
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "MeowRPC",
+        "url": "https://arbitrum.meowrpc.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.2182,
+        "errors": {
+          "rate_limited": 163,
+          "unsupported": 11
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 3,
+        "meanLagBlocks": 0.33,
+        "p50ms": 204,
+        "p95ms": 352,
+        "judged": 11,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": 10,
+        "stateAtFinalizedShare": 0.1429,
+        "score": 67.1
+      },
+      {
+        "chain": "arbitrum",
+        "provider": "1RPC",
+        "url": "https://1rpc.io/arb",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0,
+        "errors": {
+          "rate_limited": 210
+        },
+        "freshShare": 0,
+        "maxLagBlocks": null,
+        "meanLagBlocks": null,
+        "p50ms": null,
+        "p95ms": null,
+        "judged": 0,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 0,
+        "score": 0
+      },
+      {
+        "chain": "base",
+        "provider": "PublicNode",
+        "url": "https://base-rpc.publicnode.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {},
+        "freshShare": 0.619,
+        "maxLagBlocks": 4,
+        "meanLagBlocks": 1.95,
+        "p50ms": 71,
+        "p95ms": 223,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10000,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 1,
+        "score": 92.4
+      },
+      {
+        "chain": "base",
+        "provider": "drpc",
+        "url": "https://base.drpc.org",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 14
+        },
+        "freshShare": 0.619,
+        "maxLagBlocks": 4,
+        "meanLagBlocks": 1.9,
+        "p50ms": 85,
+        "p95ms": 258,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 100,
+        "minRangeRefused": 1000,
+        "stateAtFinalizedShare": 1,
+        "score": 90.4
+      },
+      {
+        "chain": "base",
+        "provider": "Nodies (POKT)",
+        "url": "https://base-pokt.nodies.app",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 21
+        },
+        "freshShare": 0.7143,
+        "maxLagBlocks": 5,
+        "meanLagBlocks": 1.71,
+        "p50ms": 169,
+        "p95ms": 528,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 50,
+        "minRangeRefused": 100,
+        "stateAtFinalizedShare": 1,
+        "score": 90.4
+      },
+      {
+        "chain": "base",
+        "provider": "Blast API",
+        "url": "https://base-mainnet.public.blastapi.io",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 28
+        },
+        "freshShare": 0.6667,
+        "maxLagBlocks": 4,
+        "meanLagBlocks": 1.81,
+        "p50ms": 161,
+        "p95ms": 525,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10,
+        "minRangeRefused": 50,
+        "stateAtFinalizedShare": 1,
+        "score": 88.5
+      },
+      {
+        "chain": "base",
+        "provider": "Base (Coinbase)",
+        "url": "https://mainnet.base.org",
+        "cycles": 7,
+        "calls": 217,
+        "availability": 0.9615,
+        "errors": {
+          "rate_limited": 42
+        },
+        "freshShare": 0.7619,
+        "maxLagBlocks": 4,
+        "meanLagBlocks": 1.52,
+        "p50ms": 140,
+        "p95ms": 491,
+        "judged": 49,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 1,
+        "score": 88.4
+      },
+      {
+        "chain": "base",
+        "provider": "thirdweb",
+        "url": "https://8453.rpc.thirdweb.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.6457,
+        "errors": {
+          "rate_limited": 70,
+          "unsupported": 1
+        },
+        "freshShare": 0.5714,
+        "maxLagBlocks": 4,
+        "meanLagBlocks": 1.7,
+        "p50ms": 264,
+        "p95ms": 888,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 1000,
+        "minRangeRefused": 10000,
+        "stateAtFinalizedShare": 1,
+        "score": 78.4
+      },
+      {
+        "chain": "base",
+        "provider": "OnFinality",
+        "url": "https://base.api.onfinality.io/public",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.1371,
+        "errors": {
+          "rate_limited": 186
+        },
+        "freshShare": 0.5238,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 921,
+        "p95ms": 1585,
+        "judged": 10,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 0.1429,
+        "score": 50.5
+      },
+      {
+        "chain": "base",
+        "provider": "1RPC",
+        "url": "https://1rpc.io/base",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0,
+        "errors": {
+          "rate_limited": 210
+        },
+        "freshShare": 0,
+        "maxLagBlocks": null,
+        "meanLagBlocks": null,
+        "p50ms": null,
+        "p95ms": null,
+        "judged": 0,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 0,
+        "score": 0
+      },
+      {
+        "chain": "ethereum",
+        "provider": "PublicNode",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 7
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 81,
+        "p95ms": 224,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 1000,
+        "minRangeRefused": 10000,
+        "stateAtFinalizedShare": 1,
+        "score": 99
+      },
+      {
+        "chain": "ethereum",
+        "provider": "Flashbots",
+        "url": "https://rpc.flashbots.net",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 42
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 253,
+        "p95ms": 579,
+        "judged": 42,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 1000,
+        "minRangeRefused": 10000,
+        "stateAtFinalizedShare": 1,
+        "score": 98
+      },
+      {
+        "chain": "ethereum",
+        "provider": "Nodies (POKT)",
+        "url": "https://eth-pokt.nodies.app",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 21
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.14,
+        "p50ms": 185,
+        "p95ms": 581,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 50,
+        "minRangeRefused": 100,
+        "stateAtFinalizedShare": 1,
+        "score": 96
+      },
+      {
+        "chain": "ethereum",
+        "provider": "BlockRazor",
+        "url": "https://eth.blockrazor.xyz",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 21,
+          "rate_limited": 7
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 166,
+        "p95ms": 497,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10,
+        "minRangeRefused": 50,
+        "stateAtFinalizedShare": 1,
+        "score": 95.5
+      },
+      {
+        "chain": "ethereum",
+        "provider": "MEV Blocker",
+        "url": "https://rpc.mevblocker.io",
+        "cycles": 7,
+        "calls": 213,
+        "availability": 0.8427,
+        "errors": {
+          "timeout": 29
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 73,
+        "p95ms": 242,
+        "judged": 53,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10000,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 1,
+        "score": 95.3
+      },
+      {
+        "chain": "ethereum",
+        "provider": "Blast API",
+        "url": "https://eth-mainnet.public.blastapi.io",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 1,
+        "errors": {
+          "unsupported": 28
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 172,
+        "p95ms": 579,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 10,
+        "minRangeRefused": 50,
+        "stateAtFinalizedShare": 1,
+        "score": 95
+      },
+      {
+        "chain": "ethereum",
+        "provider": "ZAN",
+        "url": "https://api.zan.top/eth-mainnet",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.9097,
+        "errors": {
+          "rpc_error": 23,
+          "unsupported": 56
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.1,
+        "p50ms": 57,
+        "p95ms": 237,
+        "judged": 33,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": 10,
+        "stateAtFinalizedShare": 1,
+        "score": 92.3
+      },
+      {
+        "chain": "ethereum",
+        "provider": "thirdweb",
+        "url": "https://1.rpc.thirdweb.com",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0.5429,
+        "errors": {
+          "rate_limited": 91
+        },
+        "freshShare": 1,
+        "maxLagBlocks": 1,
+        "meanLagBlocks": 0.33,
+        "p50ms": 264,
+        "p95ms": 1288,
+        "judged": 56,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 1000,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 1,
+        "score": 82.6
+      },
+      {
+        "chain": "ethereum",
+        "provider": "drpc",
+        "url": "https://eth.drpc.org",
+        "cycles": 7,
+        "calls": 217,
+        "availability": 0.4451,
+        "errors": {
+          "rate_limited": 114,
+          "unsupported": 14
+        },
+        "freshShare": 0.8571,
+        "maxLagBlocks": 0,
+        "meanLagBlocks": 0,
+        "p50ms": 105,
+        "p95ms": 256,
+        "judged": 24,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": 100,
+        "minRangeRefused": 1000,
+        "stateAtFinalizedShare": 0.4286,
+        "score": 74.5
+      },
+      {
+        "chain": "ethereum",
+        "provider": "1RPC",
+        "url": "https://1rpc.io/eth",
+        "cycles": 7,
+        "calls": 210,
+        "availability": 0,
+        "errors": {
+          "rate_limited": 210
+        },
+        "freshShare": 0,
+        "maxLagBlocks": null,
+        "meanLagBlocks": null,
+        "p50ms": null,
+        "p95ms": null,
+        "judged": 0,
+        "dissents": 0,
+        "dissentChecks": [],
+        "logsMismatches": 0,
+        "maxRangeServed": null,
+        "minRangeRefused": null,
+        "stateAtFinalizedShare": 0,
+        "score": 0
+      }
+    ],
+    "discrepancies": [],
+    "telegraph": [
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:09:40.377Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xabd74960d2a620d8006c0a4d4bf4297392aae56f2f21fe43a53cca31a9d361de",
+          "chain": "ethereum"
+        },
+        "field": "block_number",
+        "answered": "26531208",
+        "majority": "26531208",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "receipt": "0x0797e0818a94dc43a5d7753c5c96275107a1e9cce249e8357bbef88f10f27da2",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x27062d24b66521eb5aafe571b36e84a53b880241e88dca7923d0fa547838732e",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:09:40.377Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "ethereum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 26531283. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "5.801590281237777884",
+        "confirmsMajority": true,
+        "answered": "5.80159",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0x5eedbd4c5539e61bdbb9919b48bda84a342561bc16d6664e0a49fa63cfaf02a6",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x00a857d84a701e7f61a7af5656b72fa01e8ba5cf9f8ffbde940f7f45514e303d",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:09:40.377Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDC on Ethereum"
+        },
+        "field": "total_supply",
+        "majority": "45080520270.140193",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "answered": "69294247463.6819",
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "receipt": "0x375dcf5b3c9e7499e44c8fecc557cd779277792aea6f3888c983f8c9f5df8264",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2b5e2162a74b0f39a8340fa13da6affeec0c15fef785a7afc106999eed1e7404",
+        "costUsd": 0.01,
+        "error": null,
+        "note": "USDC supply moves every few minutes, so this is not judged as confirmation; gap to the providers' majority at block 26531283: 24213727193.54 USDC (53.7122%)"
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:10:46.035Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x9820a77934869a3a6abcd63cedb02372b9ddbfa836f7d0ead175690642b851cb",
+          "chain": "base"
+        },
+        "field": "block_number",
+        "answered": "64443873",
+        "majority": "64443873",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "receipt": "0x925d46ace4645bdab6e29bfda6f79830ebc2113ef3f2a82bb5df06c9e1f02001",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfa68dc34b6eab911da7ba43dca86e5bd54315c1c8c331bb2df2c31ac769c3619",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:10:46.035Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "base",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 64449481. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "3.129008190364306792",
+        "confirmsMajority": true,
+        "answered": "3.129008",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0xf7b30f295d2f4750f4293c789bb91c431dd365f7f4dbb70333377a0b70f8436a",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xceecac4e708a3dbee64e015cfd53e0b211221f0d1009f491168875a8db99457c",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:10:46.035Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDC on Base"
+        },
+        "field": "total_supply",
+        "majority": "4233731964.960189",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "answered": "69295125419.6287",
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "receipt": "0x1780fc80223d79c1f4a77758cdac7bbd26f91feb2812d4aa6129b590fcbecd7a",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x654460cd00968c02f6b86c21d100ff1e63c0720069c2cddf04189c6810057808",
+        "costUsd": 0.01,
+        "error": null,
+        "note": "USDC supply moves every few minutes, so this is not judged as confirmation; gap to the providers' majority at block 64449481: 65061393454.67 USDC (1536.7386%)"
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:11:40.141Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xf6f61511d567025ceb7039e88c390add5b76180d90233983f5b6909e430af7ed",
+          "chain": "arbitrum"
+        },
+        "field": "block_number",
+        "answered": "528975430",
+        "majority": "528975430",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "receipt": "0x0a7ad13ec2ee5f85b8f93eab46f39d3ca5d6ea79a19ccb904f70b9b03771f12b",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x76b014e53301717933f5c2b9ce1158b71d750ed1882ff4438d0c490bfacf32fe",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:11:40.141Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "arbitrum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 528979282. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "0.159411760907900921",
+        "confirmsMajority": true,
+        "answered": "0.159412",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0xf53224ede185bca147a45ab5f7a490b7d9a81b1c5772d19658b4d21708ec718d",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4521ad6555395d59d53ec0ce32a9c1e17924505627811e4b2f5b8dc75cdd0e47",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 1,
+        "at": "2026-11-30T23:11:40.141Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDC on Arbitrum One"
+        },
+        "field": "total_supply",
+        "majority": "2539671769.345903",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "answered": "69295125419.6287",
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "receipt": "0x389f36af4660c73cfbaa84adc6f02e88a5cfc25e28fda3c85600cc07799027e6",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x001f6e60f6dc0805e66cc0a68d91dfd5f612a3ad6eb11fe873c6e8ce722dc0da",
+        "costUsd": 0.01,
+        "error": null,
+        "note": "USDC supply moves every few minutes, so this is not judged as confirmation; gap to the providers' majority at block 528979282: 66755453650.28 USDC (2628.5071%)"
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:29:34.806Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xd9d79c3240374a9a9750ea6947f475540ede2958afdacac3bf52d6d86a54da5c",
+          "chain": "ethereum"
+        },
+        "field": "block_number",
+        "answered": null,
+        "majority": "26531303",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "minerId": null,
+        "minerName": "zk-txcontext (rank 1, epoch 90)",
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "error": "http 422: {\"error\":\"request is predicted to fail\",\"proceed_anyway\":{\"field\":\"acknowledge_warnings\",\"note\":\"resend with this field set to run the request regardless; you are charged only if it runs\",\"v"
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:29:34.806Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "ethereum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 26531383. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "5.801590281237777884",
+        "confirmsMajority": true,
+        "answered": "5.80159",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0xee7be0c91d8515dad774a130ea969242e09fa396e03896a927a85df1119906b2",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb9a27107d952e855af8b38079c04f4909cf2f5884c6ba789b0ffcfa2806d071c",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:30:17.308Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x992e9080ada688b9fa4581aedd00c3d283225619a76fe0439c341768bbb43fa9",
+          "chain": "base"
+        },
+        "field": "block_number",
+        "answered": null,
+        "majority": "64449765",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "minerId": null,
+        "minerName": "zk-txcontext (rank 1, epoch 90)",
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "error": "http 422: {\"error\":\"request is predicted to fail\",\"proceed_anyway\":{\"field\":\"acknowledge_warnings\",\"note\":\"resend with this field set to run the request regardless; you are charged only if it runs\",\"v"
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:30:17.308Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "base",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 64455340. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "3.129008190364306792",
+        "confirmsMajority": true,
+        "answered": "3.129008",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0xa4187774e6532cb4e5b2e799a9e677471f41183340748863c8a6d4569d4f33db",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xab355a635e33579f1ff9d2fd04382b78986b9cd3556868b3fadbf05a44f2d7ed",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:31:10.110Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x91ea2e76802bd0d7d74972fd5f5f78dab0d1b24cec102e7b556815f81d53fece",
+          "chain": "arbitrum"
+        },
+        "field": "block_number",
+        "answered": null,
+        "majority": "528979291",
+        "confirmsMajority": null,
+        "contradicts": [],
+        "minerId": null,
+        "minerName": "zk-txcontext (rank 1, epoch 90)",
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "error": "http 422: {\"error\":\"request is predicted to fail\",\"proceed_anyway\":{\"field\":\"acknowledge_warnings\",\"note\":\"resend with this field set to run the request regardless; you are charged only if it runs\",\"v"
+      },
+      {
+        "cycle": 4,
+        "at": "2026-11-30T23:31:10.110Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "arbitrum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 528983383. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "0.159411760907900921",
+        "confirmsMajority": true,
+        "answered": "0.159412",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0x2a6c1ed28d369623c2c55bcdaa88033134f493dd83a4404fe0d7afb9634d2bf5",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8636a6fea7bed3808a11d721f7fd7164327b748a7b9229df643059a0dc174b62",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:48:38.262Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xe57733ec56cd99fae5f27a4b0ee197c5a461e90933d51aff5b005a5ddbe5b18f",
+          "chain": "ethereum"
+        },
+        "field": "block_number",
+        "answered": "26531399",
+        "majority": "26531399",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377343",
+        "minerName": "ChainWire Canonical Transaction Lookup",
+        "receipt": "0x2cec240794b718c528e0c822be628280d8fc0388fbacd9fc3cb92aa345d47333",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc9b320d1eb160eca1312ef7f13bc6ab4d8610ca670bd9623fec559b387d496c4",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:48:38.262Z",
+        "chain": "ethereum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "ethereum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 26531478. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "5.801590281237777884",
+        "confirmsMajority": true,
+        "answered": "5.80159",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0xfe4989d4ab87b356f9b30eb205ee0770a7aec7a0c525f531e682160a53b04cac",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x352f945b732feadc08d682b853b925972c9c2934add4908cacfb220a05a803d9",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:49:30.774Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x29ab763e92ce80b320c08a5ab42208e6c327be552cf5b79223cd6dd776b148af",
+          "chain": "base"
+        },
+        "field": "block_number",
+        "answered": "64455470",
+        "majority": "64455470",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377343",
+        "minerName": "ChainWire Canonical Transaction Lookup",
+        "receipt": "0xc1776d2ad50c007d38fc97f1a4829ea465846ba383dbd1efb44f5e3492fbda32",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcc2d56d60903eef2cd55d51aa98d05cebde941cf6e10f2a727a3b1ec7bf30095",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:49:30.774Z",
+        "chain": "base",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "base",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 64461105. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "3.129008190364306792",
+        "confirmsMajority": true,
+        "answered": "3.129008",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0x8abe08ef6908c4d627e6548b30fb85c2a8af51a8c356790728ce7489f8276798",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0895c69c3e16c0d1a5c22f33681b1aaa6899439c9486b9a76ffcd980b33bd005",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:50:16.956Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x264e58ed48f59ff824e0df10a71ef153c53f50c486697bcbdd21704768df43dc",
+          "chain": "arbitrum"
+        },
+        "field": "block_number",
+        "answered": "528983438",
+        "majority": "528983438",
+        "confirmsMajority": true,
+        "contradicts": [],
+        "minerId": "7377343",
+        "minerName": "ChainWire Canonical Transaction Lookup",
+        "receipt": "0xadc1d05704517188c053f01934528a7e72e8ce958a0b646046ef369a07533ed7",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6610bdec1afe0f4d08d854e5a74d2eaf799f703ab154adfbfd6f881198a8544e",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "cycle": 7,
+        "at": "2026-11-30T23:50:16.956Z",
+        "chain": "arbitrum",
+        "reason": "spot audit",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "chain": "arbitrum",
+          "token": ""
+        },
+        "field": "balance",
+        "contradicts": [],
+        "note": "Telegraph answers the balance now; the providers were read at block 528987333. The address seldom moves, so a match is exact unless it moved in between.",
+        "majority": "0.159411760907900921",
+        "confirmsMajority": true,
+        "answered": "0.159412",
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "receipt": "0x574041e40779850af6511cd775f8fa1c1a8a2b870942e5b2f5694214e6e23b73",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xef7eff101b800561a80203532d85ef71b4f35d8b62889298f78a8afafbb699ef",
+        "costUsd": 0.01,
+        "error": null
+      }
+    ],
+    "truth": {
+      "reads": 84,
+      "agreedWithMajority": 84,
+      "disagreed": 0,
+      "unavailable": 0
+    },
+    "finality": [
+      {
+        "chain": "ethereum",
+        "cycle": 1,
+        "finalized": 26531208,
+        "maxHead": 26531291,
+        "behind": 83,
+        "finalizedVotes": {
+          "majority": 26531208,
+          "votes": 8,
+          "answered": 8
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 1,
+        "finalized": 64443873,
+        "maxHead": 64449512,
+        "behind": 5639,
+        "finalizedVotes": {
+          "majority": 64443873,
+          "votes": 6,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 1,
+        "finalized": 528975430,
+        "maxHead": 528979523,
+        "behind": 4093,
+        "finalizedVotes": {
+          "majority": 528975430,
+          "votes": 6,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 2,
+        "finalized": 26531240,
+        "maxHead": 26531314,
+        "behind": 74,
+        "finalizedVotes": {
+          "majority": 26531240,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 2,
+        "finalized": 64445867,
+        "maxHead": 64450795,
+        "behind": 4928,
+        "finalizedVotes": {
+          "majority": 64445867,
+          "votes": 5,
+          "answered": 7
+        },
+        "laggingFinality": [
+          {
+            "provider": "Nodies (POKT)",
+            "blocksBehind": 1994
+          },
+          {
+            "provider": "PublicNode",
+            "blocksBehind": 1994
+          }
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 2,
+        "finalized": 528976300,
+        "maxHead": 528980430,
+        "behind": 4130,
+        "finalizedVotes": {
+          "majority": 528976300,
+          "votes": 6,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 3,
+        "finalized": 26531240,
+        "maxHead": 26531331,
+        "behind": 91,
+        "finalizedVotes": {
+          "majority": 26531240,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 3,
+        "finalized": 64445867,
+        "maxHead": 64451789,
+        "behind": 5922,
+        "finalizedVotes": {
+          "majority": 64445867,
+          "votes": 5,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 3,
+        "finalized": 528977994,
+        "maxHead": 528981147,
+        "behind": 3153,
+        "finalizedVotes": {
+          "majority": 528977994,
+          "votes": 6,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 4,
+        "finalized": 26531303,
+        "maxHead": 26531391,
+        "behind": 88,
+        "finalizedVotes": {
+          "majority": 26531303,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 4,
+        "finalized": 64449765,
+        "maxHead": 64455373,
+        "behind": 5608,
+        "finalizedVotes": {
+          "majority": 64449765,
+          "votes": 5,
+          "answered": 6
+        },
+        "laggingFinality": [
+          {
+            "provider": "PublicNode",
+            "blocksBehind": 1916
+          }
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 4,
+        "finalized": 528979291,
+        "maxHead": 528983624,
+        "behind": 4333,
+        "finalizedVotes": {
+          "majority": 528979291,
+          "votes": 5,
+          "answered": 7
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 5,
+        "finalized": 26531335,
+        "maxHead": 26531408,
+        "behind": 73,
+        "finalizedVotes": {
+          "majority": 26531335,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 5,
+        "finalized": 64449765,
+        "maxHead": 64456501,
+        "behind": 6736,
+        "finalizedVotes": {
+          "majority": null,
+          "votes": 3,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 5,
+        "finalized": 528980620,
+        "maxHead": 528984382,
+        "behind": 3762,
+        "finalizedVotes": {
+          "majority": 528980620,
+          "votes": 6,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 6,
+        "finalized": 26531399,
+        "maxHead": 26531468,
+        "behind": 69,
+        "finalizedVotes": {
+          "majority": 26531399,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 6,
+        "finalized": 64453561,
+        "maxHead": 64460108,
+        "behind": 6547,
+        "finalizedVotes": {
+          "majority": null,
+          "votes": 3,
+          "answered": 6
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 6,
+        "finalized": 528983438,
+        "maxHead": 528986925,
+        "behind": 3487,
+        "finalizedVotes": {
+          "majority": 528983438,
+          "votes": 7,
+          "answered": 7
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "ethereum",
+        "cycle": 7,
+        "finalized": 26531399,
+        "maxHead": 26531486,
+        "behind": 87,
+        "finalizedVotes": {
+          "majority": 26531399,
+          "votes": 9,
+          "answered": 9
+        },
+        "laggingFinality": []
+      },
+      {
+        "chain": "base",
+        "cycle": 7,
+        "finalized": 64455470,
+        "maxHead": 64461136,
+        "behind": 5666,
+        "finalizedVotes": {
+          "majority": 64455470,
+          "votes": 5,
+          "answered": 6
+        },
+        "laggingFinality": [
+          {
+            "provider": "PublicNode",
+            "blocksBehind": 1909
+          }
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "cycle": 7,
+        "finalized": 528983438,
+        "maxHead": 528987573,
+        "behind": 4135,
+        "finalizedVotes": {
+          "majority": 528983438,
+          "votes": 5,
+          "answered": 6
+        },
+        "laggingFinality": []
+      }
+    ],
+    "cost": {
+      "telegraphAsks": 21,
+      "telegraphUsd": 0.18
+    }
+  },
+  "sha256": "432ba7f7024d93469588e9791685c177420300ccaed28c60d997da65961d8d9a",
+  "message": "Truvian Shield memo sha256:432ba7f7024d93469588e9791685c177420300ccaed28c60d997da65961d8d9a",
+  "signature": "0x2ce77e4d4c7e3545aa3f3210720e7d34ca3341fda9995109f283df6affc82d82622ba77c57966f55f8b3a31bb2acb2652902af80cded9ca13f6177c94fa438271b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

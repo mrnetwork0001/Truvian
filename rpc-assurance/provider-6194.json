@@ -1,0 +1,820 @@
+{
+  "record": {
+    "version": "truvian-provider-profile/1",
+    "at": "2026-11-30T23:52:33.758Z",
+    "registration": 6194,
+    "nodeId": "8453",
+    "slug": "truvian-onchain-truth",
+    "name": "Truvian Exact On-Chain Truth Engine",
+    "baseUrl": "https://miner.truvian.xyz",
+    "activation": "active",
+    "registeredAt": "2026-11-25T13:28:03Z",
+    "yaml": {
+      "url": "https://raw.githubusercontent.com/mrnetwork0001/Truvian/3c3b94a7960243f1dcb4641dc3f808f0070e38bc/telegraph/truvian-miner.yaml",
+      "sha256": "8e8e87300b1f2bd2e712c6b5c273bd94bbec7abc280bcb737dd5350a81b35532"
+    },
+    "intents": [
+      "ONCHAIN_TX_LOOKUP_GENERAL",
+      "GAS_PRICE_GENERAL",
+      "WALLET_BALANCE_CHECK_GENERAL",
+      "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "CRYPTO_TRANSFER_VERIFY_GENERAL",
+      "LIQUIDITY_DEPTH_VERIFY_GENERAL"
+    ],
+    "validation": [
+      {
+        "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      },
+      {
+        "intent_id": "GAS_PRICE_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      },
+      {
+        "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      },
+      {
+        "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      },
+      {
+        "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      },
+      {
+        "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "state": "not_queued",
+        "routable": true
+      }
+    ],
+    "priceUsd": 0.01,
+    "totalRequestsServed": 181,
+    "lastScoredEpoch": 90,
+    "lastScoredAt": "2026-11-30T23:04:35Z",
+    "catalogScores": [
+      {
+        "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "epoch_id": 90,
+        "rank": 6,
+        "score": 0.1529,
+        "scored_at": "2026-11-30T23:04:35.411119Z"
+      },
+      {
+        "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "epoch_id": 90,
+        "rank": 7,
+        "score": 0.1212,
+        "scored_at": "2026-11-30T22:42:28.842773Z"
+      },
+      {
+        "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+        "epoch_id": 90,
+        "rank": 7,
+        "score": 0.1141,
+        "scored_at": "2026-11-30T21:55:26.130328Z"
+      },
+      {
+        "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+        "epoch_id": 90,
+        "rank": 8,
+        "score": 0.1503,
+        "scored_at": "2026-11-30T21:53:07.405191Z"
+      },
+      {
+        "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "epoch_id": 90,
+        "rank": 9,
+        "score": 0.1369,
+        "scored_at": "2026-11-30T21:55:56.738996Z"
+      },
+      {
+        "intent_id": "GAS_PRICE_GENERAL",
+        "epoch_id": 90,
+        "rank": 12,
+        "score": 0.0633,
+        "scored_at": "2026-11-30T22:45:48.516688Z"
+      }
+    ],
+    "standing": [
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 15,
+          "rank": 6,
+          "score": 0.1529,
+          "bestScore": 0.1572,
+          "ofBest": 0.973,
+          "leader": "zk-txcontext"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 15,
+            "rank": 6,
+            "score": 0.1529,
+            "bestScore": 0.1572,
+            "ofBest": 0.973,
+            "leader": "zk-txcontext"
+          },
+          {
+            "epoch": 89,
+            "ranked": 15,
+            "rank": 9,
+            "score": 0.136,
+            "bestScore": 0.1576,
+            "ofBest": 0.863,
+            "leader": "zk-txcontext"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 9,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.238,
+            "ofBest": null,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 86,
+            "ranked": 8,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.2258,
+            "ofBest": null,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 85,
+            "ranked": 11,
+            "rank": 7,
+            "score": 0.1334,
+            "bestScore": 0.1928,
+            "ofBest": 0.692,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 84,
+            "ranked": 16,
+            "rank": 5,
+            "score": 0.1575,
+            "bestScore": 0.1578,
+            "ofBest": 0.998,
+            "leader": "zk-chainproof"
+          },
+          {
+            "epoch": 83,
+            "ranked": 7,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.224,
+            "ofBest": null,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 82,
+            "ranked": 16,
+            "rank": 9,
+            "score": 0.1401,
+            "bestScore": 0.1601,
+            "ofBest": 0.875,
+            "leader": "zk-txcontext"
+          },
+          {
+            "epoch": 81,
+            "ranked": 16,
+            "rank": 16,
+            "score": 0,
+            "bestScore": 0.1543,
+            "ofBest": 0,
+            "leader": "zk-txcontext"
+          },
+          {
+            "epoch": 80,
+            "ranked": 17,
+            "rank": 5,
+            "score": 0.1569,
+            "bestScore": 0.1855,
+            "ofBest": 0.846,
+            "leader": "a1-preflight"
+          }
+        ]
+      },
+      {
+        "intent": "GAS_PRICE_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 15,
+          "rank": 12,
+          "score": 0.0633,
+          "bestScore": 0.1906,
+          "ofBest": 0.332,
+          "leader": "gas-publicnode-rpc"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 15,
+            "rank": 12,
+            "score": 0.0633,
+            "bestScore": 0.1906,
+            "ofBest": 0.332,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 89,
+            "ranked": 15,
+            "rank": 7,
+            "score": 0.1299,
+            "bestScore": 0.1952,
+            "ofBest": 0.665,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 15,
+            "rank": 2,
+            "score": 0.2104,
+            "bestScore": 0.2263,
+            "ofBest": 0.93,
+            "leader": "livecert"
+          },
+          {
+            "epoch": 86,
+            "ranked": 15,
+            "rank": 6,
+            "score": 0.1397,
+            "bestScore": 0.2429,
+            "ofBest": 0.575,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 85,
+            "ranked": 14,
+            "rank": 3,
+            "score": 0.1732,
+            "bestScore": 0.1922,
+            "ofBest": 0.901,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 84,
+            "ranked": 14,
+            "rank": 7,
+            "score": 0.1316,
+            "bestScore": 0.2433,
+            "ofBest": 0.541,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 83,
+            "ranked": 14,
+            "rank": 7,
+            "score": 0.1232,
+            "bestScore": 0.1972,
+            "ofBest": 0.625,
+            "leader": "livecert"
+          },
+          {
+            "epoch": 82,
+            "ranked": 14,
+            "rank": 6,
+            "score": 0.1315,
+            "bestScore": 0.2041,
+            "ofBest": 0.644,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 81,
+            "ranked": 14,
+            "rank": 2,
+            "score": 0.1818,
+            "bestScore": 0.1948,
+            "ofBest": 0.933,
+            "leader": "gas-publicnode-rpc"
+          },
+          {
+            "epoch": 80,
+            "ranked": 15,
+            "rank": 7,
+            "score": 0.1281,
+            "bestScore": 0.1909,
+            "ofBest": 0.671,
+            "leader": "livecert"
+          }
+        ]
+      },
+      {
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 8,
+          "rank": 7,
+          "score": 0.1141,
+          "bestScore": 0.2137,
+          "ofBest": 0.534,
+          "leader": "txlens"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 8,
+            "rank": 7,
+            "score": 0.1141,
+            "bestScore": 0.2137,
+            "ofBest": 0.534,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 89,
+            "ranked": 8,
+            "rank": 4,
+            "score": 0.1312,
+            "bestScore": 0.1561,
+            "ofBest": 0.84,
+            "leader": "praman-compliance-miner"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 8,
+            "rank": 8,
+            "score": 0.1029,
+            "bestScore": 0.1509,
+            "ofBest": 0.682,
+            "leader": "chainsight-oracle"
+          },
+          {
+            "epoch": 86,
+            "ranked": 8,
+            "rank": 8,
+            "score": 0.1122,
+            "bestScore": 0.153,
+            "ofBest": 0.733,
+            "leader": "chainsight-oracle"
+          },
+          {
+            "epoch": 85,
+            "ranked": 7,
+            "rank": 6,
+            "score": 0.108,
+            "bestScore": 0.1362,
+            "ofBest": 0.793,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 84,
+            "ranked": 8,
+            "rank": 8,
+            "score": 0.1035,
+            "bestScore": 0.155,
+            "ofBest": 0.668,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 83,
+            "ranked": 8,
+            "rank": 7,
+            "score": 0.1161,
+            "bestScore": 0.2203,
+            "ofBest": 0.527,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 82,
+            "ranked": 8,
+            "rank": 3,
+            "score": 0.1281,
+            "bestScore": 0.1525,
+            "ofBest": 0.84,
+            "leader": "praman-compliance-miner"
+          },
+          {
+            "epoch": 81,
+            "ranked": 8,
+            "rank": 8,
+            "score": 0.102,
+            "bestScore": 0.1616,
+            "ofBest": 0.631,
+            "leader": "chainsight-oracle"
+          },
+          {
+            "epoch": 80,
+            "ranked": 9,
+            "rank": 8,
+            "score": 0.108,
+            "bestScore": 0.1727,
+            "ofBest": 0.625,
+            "leader": "chainsight-oracle"
+          }
+        ]
+      },
+      {
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 12,
+          "rank": 7,
+          "score": 0.1212,
+          "bestScore": 0.1829,
+          "ofBest": 0.663,
+          "leader": "tsup-circle"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 12,
+            "rank": 7,
+            "score": 0.1212,
+            "bestScore": 0.1829,
+            "ofBest": 0.663,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 89,
+            "ranked": 12,
+            "rank": 6,
+            "score": 0.1201,
+            "bestScore": 0.1721,
+            "ofBest": 0.698,
+            "leader": "tsup-llama"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 12,
+            "rank": 8,
+            "score": 0.1193,
+            "bestScore": 0.1865,
+            "ofBest": 0.64,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 86,
+            "ranked": 12,
+            "rank": 11,
+            "score": 0.0621,
+            "bestScore": 0.1817,
+            "ofBest": 0.342,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 85,
+            "ranked": 12,
+            "rank": 7,
+            "score": 0.1202,
+            "bestScore": 0.1738,
+            "ofBest": 0.692,
+            "leader": "tsup-llama"
+          },
+          {
+            "epoch": 84,
+            "ranked": 12,
+            "rank": 7,
+            "score": 0.1165,
+            "bestScore": 0.1781,
+            "ofBest": 0.654,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 83,
+            "ranked": 13,
+            "rank": 10,
+            "score": 0.0706,
+            "bestScore": 0.1664,
+            "ofBest": 0.424,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 82,
+            "ranked": 13,
+            "rank": 6,
+            "score": 0.1309,
+            "bestScore": 0.1531,
+            "ofBest": 0.855,
+            "leader": "livecert"
+          },
+          {
+            "epoch": 81,
+            "ranked": 13,
+            "rank": 12,
+            "score": 0.0758,
+            "bestScore": 0.182,
+            "ofBest": 0.416,
+            "leader": "tsup-circle"
+          },
+          {
+            "epoch": 80,
+            "ranked": 13,
+            "rank": 6,
+            "score": 0.1248,
+            "bestScore": 0.1786,
+            "ofBest": 0.699,
+            "leader": "tsup-circle"
+          }
+        ]
+      },
+      {
+        "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 19,
+          "rank": 8,
+          "score": 0.1503,
+          "bestScore": 0.1917,
+          "ofBest": 0.784,
+          "leader": "xfer-publicnode-rpc"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 19,
+            "rank": 8,
+            "score": 0.1503,
+            "bestScore": 0.1917,
+            "ofBest": 0.784,
+            "leader": "xfer-publicnode-rpc"
+          },
+          {
+            "epoch": 89,
+            "ranked": 19,
+            "rank": 16,
+            "score": 0.1363,
+            "bestScore": 0.2137,
+            "ofBest": 0.638,
+            "leader": "xfer-publicnode-rpc"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 19,
+            "rank": 13,
+            "score": 0.137,
+            "bestScore": 0.1736,
+            "ofBest": 0.789,
+            "leader": "xfer-publicnode-rpc"
+          },
+          {
+            "epoch": 86,
+            "ranked": 19,
+            "rank": 16,
+            "score": 0.1368,
+            "bestScore": 0.1853,
+            "ofBest": 0.738,
+            "leader": "ctx-circle"
+          },
+          {
+            "epoch": 85,
+            "ranked": 19,
+            "rank": 15,
+            "score": 0.1409,
+            "bestScore": 0.1902,
+            "ofBest": 0.741,
+            "leader": "ctx-llama-chains"
+          },
+          {
+            "epoch": 84,
+            "ranked": 19,
+            "rank": 16,
+            "score": 0.1368,
+            "bestScore": 0.1877,
+            "ofBest": 0.729,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 83,
+            "ranked": 19,
+            "rank": 15,
+            "score": 0.136,
+            "bestScore": 0.2014,
+            "ofBest": 0.675,
+            "leader": "a1-preflight"
+          },
+          {
+            "epoch": 82,
+            "ranked": 19,
+            "rank": 15,
+            "score": 0.1386,
+            "bestScore": 0.1777,
+            "ofBest": 0.78,
+            "leader": "xfer-publicnode-rpc"
+          },
+          {
+            "epoch": 81,
+            "ranked": 19,
+            "rank": 16,
+            "score": 0.1278,
+            "bestScore": 0.2297,
+            "ofBest": 0.556,
+            "leader": "xfer-publicnode-rpc"
+          },
+          {
+            "epoch": 80,
+            "ranked": 19,
+            "rank": 11,
+            "score": 0.1367,
+            "bestScore": 0.1825,
+            "ofBest": 0.749,
+            "leader": "chainsight-oracle"
+          }
+        ]
+      },
+      {
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "latest": {
+          "epoch": 90,
+          "ranked": 20,
+          "rank": 9,
+          "score": 0.1369,
+          "bestScore": 0.1787,
+          "ofBest": 0.766,
+          "leader": "chainsight-oracle"
+        },
+        "history": [
+          {
+            "epoch": 90,
+            "ranked": 20,
+            "rank": 9,
+            "score": 0.1369,
+            "bestScore": 0.1787,
+            "ofBest": 0.766,
+            "leader": "chainsight-oracle"
+          },
+          {
+            "epoch": 89,
+            "ranked": 20,
+            "rank": 9,
+            "score": 0.1378,
+            "bestScore": 0.1787,
+            "ofBest": 0.771,
+            "leader": "chainsight-oracle"
+          },
+          {
+            "epoch": 88,
+            "ranked": 0,
+            "rank": null,
+            "score": null,
+            "bestScore": null,
+            "ofBest": null,
+            "leader": null
+          },
+          {
+            "epoch": 87,
+            "ranked": 17,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.1788,
+            "ofBest": null,
+            "leader": "liq-bitstamp-book"
+          },
+          {
+            "epoch": 86,
+            "ranked": 19,
+            "rank": 12,
+            "score": 0.0867,
+            "bestScore": 0.1879,
+            "ofBest": 0.461,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 85,
+            "ranked": 19,
+            "rank": 11,
+            "score": 0.0864,
+            "bestScore": 0.1679,
+            "ofBest": 0.515,
+            "leader": "liq-dex-search"
+          },
+          {
+            "epoch": 84,
+            "ranked": 19,
+            "rank": 11,
+            "score": 0.0797,
+            "bestScore": 0.1624,
+            "ofBest": 0.491,
+            "leader": "liq-dex-search"
+          },
+          {
+            "epoch": 83,
+            "ranked": 17,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.1632,
+            "ofBest": null,
+            "leader": "liq-dex-search"
+          },
+          {
+            "epoch": 82,
+            "ranked": 18,
+            "rank": 13,
+            "score": 0.0675,
+            "bestScore": 0.1944,
+            "ofBest": 0.347,
+            "leader": "liq-gemini-book"
+          },
+          {
+            "epoch": 81,
+            "ranked": 21,
+            "rank": 18,
+            "score": 0.0597,
+            "bestScore": 0.1909,
+            "ofBest": 0.313,
+            "leader": "txlens"
+          },
+          {
+            "epoch": 80,
+            "ranked": 18,
+            "rank": null,
+            "score": null,
+            "bestScore": 0.1884,
+            "ofBest": null,
+            "leader": "liq-kucoin-book"
+          }
+        ]
+      }
+    ],
+    "ledgerAccount": {
+      "active_root": {
+        "balance": "0",
+        "charged": "0",
+        "credited": "0",
+        "cutoff": 1796075244,
+        "epoch_id": 89,
+        "seq": 89
+      },
+      "address": "0xcd0a2370f2dc12c1802707b7d9ab3fec891e3c02",
+      "available": "0",
+      "balance": "0",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "0",
+      "charged_this_block": "0",
+      "credited": "0",
+      "deposited": "0",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "0",
+      "withdrawn": "0"
+    },
+    "sources": [
+      "https://devnode.telegraphprotocol.com/api/miners/6194",
+      "https://devnode.telegraphprotocol.com/api/miners?intent=ONCHAIN_TX_LOOKUP_GENERAL",
+      "https://devnode.telegraphprotocol.com/leaderboard/miners",
+      "https://devnode.telegraphprotocol.com/leaderboard/miners/epoch/<n>",
+      "https://devnode.telegraphprotocol.com/v1/ledger/account/0xcd0a2370f2dc12c1802707b7d9ab3fec891e3c02"
+    ]
+  },
+  "sha256": "2358b036d8fd5511bc53d5839f4f2b1dd830e287b5f92eb71019beaa57aa03f5",
+  "message": "Truvian Shield memo sha256:2358b036d8fd5511bc53d5839f4f2b1dd830e287b5f92eb71019beaa57aa03f5",
+  "signature": "0x3fa1e32f24e8d9f850ec820c0d8a0661b2a61e3af084b1afa38461a3c9ce24cb5767caa3837fd2e53bbccfd906b811afe881562621b93cce0d965d957ca6b8551b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,486 @@
+{
+  "record": {
+    "version": "truvian-rpc-assurance-eval/1",
+    "at": "2026-11-30T23:52:33.441Z",
+    "note": "Ground truth for ONCHAIN_TX_LOOKUP_GENERAL (scored field block_number): each case is a finalized transaction whose inclusion block the provider majority and two archive endpoints of different operators (src/truth) gave identically. Not uploaded to the node: an evalpool submission is signed by the contributor wallet, which this run does not use.",
+    "cases": [
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xabd74960d2a620d8006c0a4d4bf4297392aae56f2f21fe43a53cca31a9d361de",
+          "chain": "ethereum"
+        },
+        "expected": {
+          "block_number": 26531208
+        },
+        "evidence": {
+          "cycle": 1,
+          "readAt": "2026-11-30T23:09:40.377Z",
+          "providersAgreeing": "8/8",
+          "archiveTruthAgreedBy": [
+            "rpc.mevblocker.io",
+            "eth-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "drpc: rpc 15: You reached Public endpoint rate limit, please upgrade to paid plan"
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Context-Preserving Transaction Lookup",
+              "minerId": "7377307",
+              "answered": "26531208",
+              "confirms": true,
+              "receipt": "0x0797e0818a94dc43a5d7753c5c96275107a1e9cce249e8357bbef88f10f27da2",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x27062d24b66521eb5aafe571b36e84a53b880241e88dca7923d0fa547838732e"
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x9820a77934869a3a6abcd63cedb02372b9ddbfa836f7d0ead175690642b851cb",
+          "chain": "base"
+        },
+        "expected": {
+          "block_number": 64443873
+        },
+        "evidence": {
+          "cycle": 1,
+          "readAt": "2026-11-30T23:10:46.035Z",
+          "providersAgreeing": "6/6",
+          "archiveTruthAgreedBy": [
+            "mainnet.base.org",
+            "base.drpc.org"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "OnFinality: rpc -32029: Too Many Requests, Please apply an OnFinality API key or contact us "
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Context-Preserving Transaction Lookup",
+              "minerId": "7377307",
+              "answered": "64443873",
+              "confirms": true,
+              "receipt": "0x925d46ace4645bdab6e29bfda6f79830ebc2113ef3f2a82bb5df06c9e1f02001",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfa68dc34b6eab911da7ba43dca86e5bd54315c1c8c331bb2df2c31ac769c3619"
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xf6f61511d567025ceb7039e88c390add5b76180d90233983f5b6909e430af7ed",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528975430
+        },
+        "evidence": {
+          "cycle": 1,
+          "readAt": "2026-11-30T23:11:40.141Z",
+          "providersAgreeing": "5/5",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "MeowRPC: HTTP 429, not JSON",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Context-Preserving Transaction Lookup",
+              "minerId": "7377307",
+              "answered": "528975430",
+              "confirms": true,
+              "receipt": "0x0a7ad13ec2ee5f85b8f93eab46f39d3ca5d6ea79a19ccb904f70b9b03771f12b",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x76b014e53301717933f5c2b9ce1158b71d750ed1882ff4438d0c490bfacf32fe"
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xed9a78e0cebb02d01af81c7835e8e18bb80bd7b44c81f88b319a60f9d5c1dcc6",
+          "chain": "ethereum"
+        },
+        "expected": {
+          "block_number": 26531240
+        },
+        "evidence": {
+          "cycle": 3,
+          "readAt": "2026-11-30T23:17:34.798Z",
+          "providersAgreeing": "8/8",
+          "archiveTruthAgreedBy": [
+            "rpc.mevblocker.io",
+            "eth-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "drpc: rpc 15: You reached Public endpoint rate limit, please upgrade to paid plan"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x70133f4a250a57d78b8569e8ba05d9258c1aa82ee7c5ad89f6807d2187aa9355",
+          "chain": "base"
+        },
+        "expected": {
+          "block_number": 64445867
+        },
+        "evidence": {
+          "cycle": 3,
+          "readAt": "2026-11-30T23:18:20.865Z",
+          "providersAgreeing": "7/7",
+          "archiveTruthAgreedBy": [
+            "mainnet.base.org",
+            "base.drpc.org"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xd5f95826c56385df8b8aa286b7fc0f2fef6918d42f5dd392e205065df1aaedc9",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528976300
+        },
+        "evidence": {
+          "cycle": 2,
+          "readAt": "2026-11-30T23:16:02.104Z",
+          "providersAgreeing": "5/5",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "MeowRPC: HTTP 429, not JSON",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x41c183701975ac17329fa0ff0a0c2ba877d4b697783643216251f8c288ef87ca",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528977994
+        },
+        "evidence": {
+          "cycle": 3,
+          "readAt": "2026-11-30T23:19:24.229Z",
+          "providersAgreeing": "5/5",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "MeowRPC: HTTP 429, not JSON",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xd9d79c3240374a9a9750ea6947f475540ede2958afdacac3bf52d6d86a54da5c",
+          "chain": "ethereum"
+        },
+        "expected": {
+          "block_number": 26531303
+        },
+        "evidence": {
+          "cycle": 4,
+          "readAt": "2026-11-30T23:29:34.806Z",
+          "providersAgreeing": "9/9",
+          "archiveTruthAgreedBy": [
+            "rpc.mevblocker.io",
+            "eth-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi"
+          ],
+          "telegraph": [
+            {
+              "miner": "zk-txcontext (rank 1, epoch 90)",
+              "minerId": null,
+              "answered": null,
+              "confirms": null,
+              "receipt": null,
+              "signal": null
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x992e9080ada688b9fa4581aedd00c3d283225619a76fe0439c341768bbb43fa9",
+          "chain": "base"
+        },
+        "expected": {
+          "block_number": 64449765
+        },
+        "evidence": {
+          "cycle": 5,
+          "readAt": "2026-11-30T23:34:03.330Z",
+          "providersAgreeing": "7/7",
+          "archiveTruthAgreedBy": [
+            "mainnet.base.org",
+            "base.drpc.org"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x91ea2e76802bd0d7d74972fd5f5f78dab0d1b24cec102e7b556815f81d53fece",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528979291
+        },
+        "evidence": {
+          "cycle": 4,
+          "readAt": "2026-11-30T23:31:10.110Z",
+          "providersAgreeing": "6/6",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": [
+            {
+              "miner": "zk-txcontext (rank 1, epoch 90)",
+              "minerId": null,
+              "answered": null,
+              "confirms": null,
+              "receipt": null,
+              "signal": null
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x5063b16b03e11afddd1e046ca497c5214883eff093beb671d01da718d8df6c40",
+          "chain": "ethereum"
+        },
+        "expected": {
+          "block_number": 26531335
+        },
+        "evidence": {
+          "cycle": 5,
+          "readAt": "2026-11-30T23:32:58.915Z",
+          "providersAgreeing": "9/9",
+          "archiveTruthAgreedBy": [
+            "eth-pokt.nodies.app",
+            "1.rpc.thirdweb.com"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x434e73a252a3efa766b22e3a4d5998b6a6178a6c968e407729f9f83b6185d25c",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528980620
+        },
+        "evidence": {
+          "cycle": 5,
+          "readAt": "2026-11-30T23:34:51.135Z",
+          "providersAgreeing": "5/5",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "MeowRPC: HTTP 429, not JSON",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xe57733ec56cd99fae5f27a4b0ee197c5a461e90933d51aff5b005a5ddbe5b18f",
+          "chain": "ethereum"
+        },
+        "expected": {
+          "block_number": 26531399
+        },
+        "evidence": {
+          "cycle": 7,
+          "readAt": "2026-11-30T23:48:38.262Z",
+          "providersAgreeing": "8/8",
+          "archiveTruthAgreedBy": [
+            "eth.drpc.org",
+            "rpc.mevblocker.io"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "drpc: rpc 15: You reached Public endpoint rate limit, please upgrade to paid plan"
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Canonical Transaction Lookup",
+              "minerId": "7377343",
+              "answered": "26531399",
+              "confirms": true,
+              "receipt": "0x2cec240794b718c528e0c822be628280d8fc0388fbacd9fc3cb92aa345d47333",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc9b320d1eb160eca1312ef7f13bc6ab4d8610ca670bd9623fec559b387d496c4"
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x0aa62d28db44e1fe4106f6b0f60bfb3019b41c773e49df44c7e2a0eec66c06bd",
+          "chain": "base"
+        },
+        "expected": {
+          "block_number": 64453561
+        },
+        "evidence": {
+          "cycle": 6,
+          "readAt": "2026-11-30T23:46:04.206Z",
+          "providersAgreeing": "6/6",
+          "archiveTruthAgreedBy": [
+            "mainnet.base.org",
+            "base.drpc.org"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "OnFinality: rpc -32029: Too Many Requests, Please apply an OnFinality API key or contact us "
+          ],
+          "telegraph": []
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x264e58ed48f59ff824e0df10a71ef153c53f50c486697bcbdd21704768df43dc",
+          "chain": "arbitrum"
+        },
+        "expected": {
+          "block_number": 528983438
+        },
+        "evidence": {
+          "cycle": 7,
+          "readAt": "2026-11-30T23:50:16.956Z",
+          "providersAgreeing": "5/5",
+          "archiveTruthAgreedBy": [
+            "arb1.arbitrum.io",
+            "arb-pokt.nodies.app"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "MeowRPC: HTTP 429, not JSON",
+            "PublicNode: rpc -32602: Archive requests require a personal token. Get one at: https://www.a"
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Canonical Transaction Lookup",
+              "minerId": "7377343",
+              "answered": "528983438",
+              "confirms": true,
+              "receipt": "0xadc1d05704517188c053f01934528a7e72e8ce958a0b646046ef369a07533ed7",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6610bdec1afe0f4d08d854e5a74d2eaf799f703ab154adfbfd6f881198a8544e"
+            }
+          ]
+        }
+      },
+      {
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x29ab763e92ce80b320c08a5ab42208e6c327be552cf5b79223cd6dd776b148af",
+          "chain": "base"
+        },
+        "expected": {
+          "block_number": 64455470
+        },
+        "evidence": {
+          "cycle": 7,
+          "readAt": "2026-11-30T23:49:30.774Z",
+          "providersAgreeing": "6/6",
+          "archiveTruthAgreedBy": [
+            "mainnet.base.org",
+            "base.drpc.org"
+          ],
+          "providersThatDiffered": [],
+          "providersThatFailed": [
+            "1RPC: rpc -32001: You've reached the usage limit for your current plan. To continue wi",
+            "OnFinality: rpc -32029: Too Many Requests, Please apply an OnFinality API key or contact us "
+          ],
+          "telegraph": [
+            {
+              "miner": "ChainWire Canonical Transaction Lookup",
+              "minerId": "7377343",
+              "answered": "64455470",
+              "confirms": true,
+              "receipt": "0xc1776d2ad50c007d38fc97f1a4829ea465846ba383dbd1efb44f5e3492fbda32",
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcc2d56d60903eef2cd55d51aa98d05cebde941cf6e10f2a727a3b1ec7bf30095"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "sha256": "fd736e853c99feead0c23ec8c632819291ce36eed5cc705cd0126f4046d7e8dc",
+  "message": "Truvian Shield memo sha256:fd736e853c99feead0c23ec8c632819291ce36eed5cc705cd0126f4046d7e8dc",
+  "signature": "0x89fc80df110dcfdc201f72b4252c50b0d86a6e7dfa77f5ffea3c10c6a8fe93f00b94d169e15ed1015cc8691f77f417dbb20f7b25464b5129de2b578224450e9a1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
