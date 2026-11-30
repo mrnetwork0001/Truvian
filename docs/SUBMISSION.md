@@ -86,7 +86,7 @@ Today these decisions rest on one vendor's word, a model's memory, or a person r
 
 ### What does it do today?
 
-Eleven desks are live on truvian.xyz, and each one returns a memo signed under EIP-191:
+Twelve desks are live on truvian.xyz, and each one returns a memo signed under EIP-191:
 
 - **Token preflight, listing review, holdings proof and settlement on Solana devnet.** For example, [B4k2AxbY](https://truvian.xyz/preflight?m=B4k2AxbY) records four answers, each with its miner, node signal, escrow receipt and latency.
 - **Prediction-market resolution.** Several ranked miners are asked for the outcome, and each memo is anchored on Solana devnet.
@@ -176,11 +176,11 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 
 ### Short public summary
 
-Truvian Shield decides before money moves. Eleven desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
+Truvian Shield decides before money moves. Twelve desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
 
 - **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
 - **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
-- **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed rewrites outdated ads in the creative watch; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
+- **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
 - **Same repository:** two miners and two champion evaluators.
 - **Try it:** https://truvian.xyz, no wallet needed.
 - **Contribute:** https://github.com/mrnetwork0001/Truvian
