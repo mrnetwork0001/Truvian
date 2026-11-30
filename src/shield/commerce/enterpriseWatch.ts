@@ -1,0 +1,153 @@
+/**
+ * Continuous enterprise intelligence (Tencent use case #02).
+ *
+ * A business names the companies it depends on: suppliers, customers,
+ * counterparties, competitors. Each cycle the watch buys, from Telegraph's
+ * ranked miners, a sanctions screen, the registry record, recent regulatory
+ * filings and a news search for each one, compares them with the last cycle,
+ * and turns what changed into events. A significant event (newly sanctioned,
+ * no longer active in the registry) goes to the decision-investigation desk,
+ * which investigates the company and writes the case under fixed rules, in a
+ * signed memo the business can act on.
+ *
+ * Measured on 2026-11-30: sanctions and registry answers were reliable (they
+ * flagged Garantex Europe OU and cleared Coinbase), filings answered for one of
+ * two companies, and news search timed out or returned unrelated sources, so
+ * news only counts when its answer names the company.
+ *
+ * The rules here are pure, so they can be tested without the network.
+ */
+
+export type Role = 'supplier' | 'customer' | 'counterparty' | 'competitor';
+
+export interface WatchedCompany {
+  company: string;
+  jurisdiction: string;
+  role: Role;
+}
+
+export const DEFAULT_COMPANIES: WatchedCompany[] = [
+  { company: 'Coinbase Global, Inc.', jurisdiction: 'United States', role: 'counterparty' },
+  { company: 'Circle Internet Financial, LLC', jurisdiction: 'United States', role: 'supplier' },
+  { company: 'Kraken (Payward, Inc.)', jurisdiction: 'United States', role: 'counterparty' },
+  { company: 'Garantex Europe OU', jurisdiction: 'Estonia', role: 'counterparty' },
+];
+
+/** What one cycle learned about one company. null = that answer did not come back. */
+export interface Snapshot {
+  company: string;
+  jurisdiction: string;
+  role: Role;
+  sanctioned: boolean | null;
+  sanctionMatches: string[];
+  registryActive: boolean | null;
+  legalName: string | null;
+  filingCount: number | null;
+  filings: string[];
+  newsMentions: string | null;
+  /** Telegraph receipts and signals for the answers, by fact */
+  evidence: Record<string, { minerId: string | null; receipt: string | null; signal: string | null; costUsd: number | null; error: string | null }>;
+}
+
+export interface WatchEvent {
+  company: string;
+  severity: 'act' | 'watch';
+  kind: 'sanctioned' | 'sanction-cleared' | 'registry-inactive' | 'registry-restored' | 'new-filings' | 'news';
+  text: string;
+  /** Whether it goes to the investigation desk */
+  investigate: boolean;
+}
+
+const asBool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : v === 'true' ? true : v === 'false' ? false : null);
+const asList = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => String(x)).filter(Boolean) : []);
+const asNum = (v: unknown): number | null => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : null;
+};
+
+/** The words of a company name that identify it ("Coinbase" from "Coinbase Global, Inc."). */
+export function nameTokens(company: string): string[] {
+  const stop = new Set(['inc', 'llc', 'ltd', 'ou', 'plc', 'gmbh', 'corp', 'corporation', 'company', 'co', 'global', 'group', 'holdings', 'the', 'sa', 'ag', 'bv', 'europe', 'financial', 'internet']);
+  return company.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !stop.has(w));
+}
+
+/** Build a snapshot from the four answers' fields (null when an answer is missing). Pure. */
+export function snapshotFrom(w: WatchedCompany, f: {
+  sanctions: Record<string, unknown> | null;
+  registry: Record<string, unknown> | null;
+  filings: Record<string, unknown> | null;
+  news: Record<string, unknown> | null;
+}, evidence: Snapshot['evidence']): Snapshot {
+  const newsText = typeof f.news?.answer === 'string' ? f.news.answer : typeof f.news?.brief === 'string' ? f.news.brief : null;
+  const tokens = nameTokens(w.company);
+  // "No matching reports for <query> were found" names the company because it repeats the query: not a mention.
+  const nothing = newsText ? /\b(no (dated |matching |relevant )*(reports|results|articles|news|coverage)|not found|were not found|no matches|nothing (was )?found)\b/i.test(newsText) : true;
+  const mentions = newsText && !nothing && tokens.some((t) => newsText.toLowerCase().includes(t)) ? newsText.slice(0, 400) : null;
+  return {
+    company: w.company,
+    jurisdiction: w.jurisdiction,
+    role: w.role,
+    sanctioned: f.sanctions ? asBool(f.sanctions.matched) : null,
+    sanctionMatches: asList(f.sanctions?.matches).slice(0, 5),
+    registryActive: f.registry ? asBool(f.registry.active) : null,
+    legalName: typeof f.registry?.legal_name === 'string' ? f.registry.legal_name : null,
+    filingCount: f.filings ? asNum(f.filings.filing_count) : null,
+    filings: asList(f.filings?.filings).slice(0, 10),
+    newsMentions: mentions,
+    evidence,
+  };
+}
+
+/**
+ * Events from this cycle against the last. A company seen for the first time
+ * raises an event only for a state that already needs action (sanctioned,
+ * inactive), so the first cycle is a baseline, not a flood. Pure.
+ */
+export function events(now: Snapshot[], before: Snapshot[] | null): WatchEvent[] {
+  const prev = new Map((before ?? []).map((s) => [s.company, s]));
+  const out: WatchEvent[] = [];
+  for (const s of now) {
+    const p = prev.get(s.company);
+    const who = `${s.company} (${s.role}, ${s.jurisdiction})`;
+    if (s.sanctioned === true && p?.sanctioned !== true) {
+      out.push({ company: s.company, severity: 'act', kind: 'sanctioned', investigate: true,
+        text: `${who} ${p ? 'is now' : 'is'} on a sanctions list${s.sanctionMatches[0] ? `: ${s.sanctionMatches[0].slice(0, 160)}` : ''}. Stop payments and new business until a person reviews it.` });
+    }
+    if (p?.sanctioned === true && s.sanctioned === false) {
+      out.push({ company: s.company, severity: 'watch', kind: 'sanction-cleared', investigate: false, text: `${who} no longer matches a sanctions list. Confirm the delisting before resuming business.` });
+    }
+    if (s.registryActive === false && p?.registryActive !== false) {
+      out.push({ company: s.company, severity: 'act', kind: 'registry-inactive', investigate: true,
+        text: `${who} ${p ? 'is no longer' : 'is not'} active in its corporate registry. A contract or payment may go to an entity that cannot perform.` });
+    }
+    if (p?.registryActive === false && s.registryActive === true) {
+      out.push({ company: s.company, severity: 'watch', kind: 'registry-restored', investigate: false, text: `${who} is active in its registry again.` });
+    }
+    if (p && s.filingCount !== null && p.filingCount !== null && s.filingCount > p.filingCount) {
+      const fresh = s.filings.filter((x) => !p.filings.includes(x));
+      out.push({ company: s.company, severity: 'watch', kind: 'new-filings', investigate: false,
+        text: `${who} has ${s.filingCount - p.filingCount} new regulatory filing(s)${fresh.length ? `: ${fresh.slice(0, 3).join(', ')}` : ''}.` });
+    }
+    if (s.newsMentions && s.newsMentions !== p?.newsMentions) {
+      out.push({ company: s.company, severity: 'watch', kind: 'news', investigate: false, text: `News naming ${s.company}: ${s.newsMentions.slice(0, 200)}` });
+    }
+  }
+  return out;
+}
+
+/** The brief the investigation desk reads for a company's events in one cycle (one investigation per company). */
+export function briefFor(es: WatchEvent[], s: Snapshot): string {
+  return `Continuous monitoring flagged one of our ${s.role}s. ${es.map((e) => e.text).join(' ')} We need to decide whether to keep paying, contracting with or onboarding ${s.company}, registered in ${s.jurisdiction}. Investigate the company and recommend whether we proceed.`;
+}
+
+export interface CycleReport {
+  version: 'truvian-enterprise-watch/1';
+  startedAt: string;
+  finishedAt: string;
+  companies: Snapshot[];
+  events: WatchEvent[];
+  /** Investigations opened for significant events, with their signed memos */
+  investigations: Array<{ company: string; kinds: Array<WatchEvent['kind']>; memoId: string | null; recommendation: string | null; url: string | null; error: string | null }>;
+  comparedWith: string | null;
+  cost: { answers: number; answered: number; telegraphUsd: number };
+}

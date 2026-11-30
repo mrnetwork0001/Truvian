@@ -28,5 +28,16 @@ module.exports = {
       instances: 1,
       autorestart: true,
     },
+    {
+      // Continuous enterprise intelligence (Tencent use case #02): a cycle every
+      // six hours over the watchlist; significant events go to /api/investigate.
+      name: 'truvian-enterprise-watch',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/scripts/enterprise-watch.ts',
+      env: { ENTERPRISE_WATCH_CYCLES: 100000, ENTERPRISE_WATCH_MINUTES: 360 },
+      instances: 1,
+      autorestart: true,
+    },
   ],
 };
