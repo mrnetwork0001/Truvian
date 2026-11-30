@@ -1,0 +1,192 @@
+{
+  "report": {
+    "version": "truvian-ad-campaign/1",
+    "startedAt": "2026-11-30T13:54:29.890Z",
+    "finishedAt": "2026-11-30T13:57:14.832Z",
+    "brief": {
+      "product": "Aave v3: deposit USDC on Ethereum and earn the variable supply rate",
+      "brand": "Aave",
+      "objective": "Win new USDC depositors among stablecoin holders who leave USDC idle in wallets or exchanges",
+      "audience": "Stablecoin holders, 25 to 45, already using a self-custody wallet",
+      "competitors": {
+        "Compound": "compound-usdc-apy",
+        "Spark": "spark-usdc-apy"
+      },
+      "priceKey": "aave-usdc-apy",
+      "mustInclude": [
+        "Rates are variable"
+      ],
+      "ads": 3
+    },
+    "research": [
+      {
+        "key": "aave-usdc-apy",
+        "label": "Aave v3 USDC supply APY on Ethereum",
+        "evidence": {
+          "minerId": "9002",
+          "minerName": "TxLens",
+          "receipt": "0xb21506532b2a3f7c0bb6e2c79c6ec810ea96a849677558a93f76fa46904aff31",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0c6e34d8a76a6002ca994976bd20c0029b4b69cbc9139e759c0adc03fbb4e068",
+          "costUsd": 0.01,
+          "error": null
+        },
+        "text": null,
+        "note": "answered 3.04, read as percent",
+        "value": 3.04,
+        "display": "3.04%"
+      },
+      {
+        "key": "compound-usdc-apy",
+        "label": "Compound v3 USDC supply APY on Ethereum",
+        "evidence": {
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "receipt": "0xd9f78a5e8a0304b96eb66d6224a1400791cb4026cc0ec1c98591b1fa8bdccc25",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8b1e07563f66d4f65c49f817f5f1fbd78915e973400363bbded42e7fdca6280d",
+          "costUsd": 0.01,
+          "error": null
+        },
+        "text": null,
+        "note": null,
+        "value": 2.97,
+        "display": "2.97%"
+      },
+      {
+        "key": "spark-usdc-apy",
+        "label": "Spark USDC supply APY on Ethereum",
+        "evidence": {
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "receipt": "0x950ce604b8b0411b0066830e2f78f99fc6219e3ef1aaac317b688404683f8b5e",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4e94c496c0acfbb2b2f4ac9fd99c4d960ae31099c4497eb9fa82c79e73d155fd",
+          "costUsd": 0.01,
+          "error": null
+        },
+        "text": null,
+        "note": null,
+        "value": 4.52,
+        "display": "4.52%"
+      },
+      {
+        "key": "aave-tvl",
+        "label": "Aave total value locked",
+        "evidence": {
+          "minerId": "7312",
+          "minerName": "Optivis TVL Oracle",
+          "receipt": "0x0f525fdf4b17b955648dd98c11efd495fa19ba07097facff91069b2e04af79d6",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc671c480869aed562aa3d27488842cef422d6a0c8a1b1de754f6781a18f92ee7",
+          "costUsd": 0.01,
+          "error": null
+        },
+        "text": null,
+        "note": "answer is for \"Uniswap\", not aave: rejected",
+        "value": null,
+        "display": null
+      },
+      {
+        "key": "aave-news",
+        "label": "Recent news about Aave",
+        "evidence": {
+          "minerId": null,
+          "minerName": null,
+          "receipt": null,
+          "signal": null,
+          "costUsd": null,
+          "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\""
+        },
+        "text": null,
+        "note": "no usable news",
+        "value": null,
+        "display": null
+      }
+    ],
+    "models": {
+      "plan": "seed-2-0-lite-260428",
+      "image": "dola-seedream-5-0-flash-260915",
+      "vision": "seed-2-0-lite-260428",
+      "calls": 4,
+      "tokens": 4997,
+      "images": 3
+    },
+    "positioning": "Aave v3 offers a 3.04% variable supply APY for USDC deposits on Ethereum, targeted at self-custody stablecoin holders with idle USDC, competing against Compound v3's 2.97% APY.",
+    "ads": [
+      {
+        "format": "feed",
+        "headline": "Earn 3.04% APY on your idle USDC with Aave v3",
+        "body": "Deposit USDC on Ethereum via Aave v3 to earn the variable supply rate. Aave v3 USDC supply APY on Ethereum is 3.04%, higher than Compound v3's 2.97% APY. Rates are variable.",
+        "cta": "Deposit USDC now",
+        "imagePrompt": "Clean, brand-safe visual showing the Aave logo, USDC token graphic, and text displaying '3.04% APY' next to a Ethereum network icon, no other text.",
+        "copyCheck": {
+          "pass": true,
+          "problems": []
+        },
+        "image": {
+          "file": "ad-1.jpg",
+          "url": null,
+          "textShown": "USDC\n3.04% APY",
+          "check": {
+            "pass": true,
+            "problems": []
+          },
+          "error": null
+        },
+        "accepted": true
+      },
+      {
+        "format": "story",
+        "headline": "Your idle USDC could earn 3.04% APY on Aave v3",
+        "body": "If you hold USDC in your self-custody wallet, deposit it on Aave v3 Ethereum to earn the variable supply rate. Aave v3 USDC supply APY on Ethereum is 3.04%. Rates are variable.",
+        "cta": "Learn more",
+        "imagePrompt": "Vertical, clean story visual showing a self-custody wallet interface graphic, Aave logo, and clear text stating '3.04% APY' for USDC deposits on Ethereum, no extra clutter.",
+        "copyCheck": {
+          "pass": true,
+          "problems": []
+        },
+        "image": {
+          "file": "ad-2.jpg",
+          "url": null,
+          "textShown": "USDC\nAave\n3.04% APY\nfor USDC deposits on\nEthereum",
+          "check": {
+            "pass": true,
+            "problems": []
+          },
+          "error": null
+        },
+        "accepted": true
+      },
+      {
+        "format": "banner",
+        "headline": "Aave v3: Earn 3.04% APY on Ethereum USDC deposits",
+        "body": "Deposit USDC on Ethereum with Aave v3 to earn the variable supply rate. Aave v3 USDC supply APY on Ethereum is 3.04%. Rates are variable.",
+        "cta": "Start earning",
+        "imagePrompt": "Horizontal, clean banner visual featuring the Aave brand logo, USDC and Ethereum icons side by side, and prominent text showing '3.04% APY' for USDC supply, no additional text.",
+        "copyCheck": {
+          "pass": true,
+          "problems": []
+        },
+        "image": {
+          "file": "ad-3.jpg",
+          "url": null,
+          "textShown": "Aave\nUSDC\n3.04% APY",
+          "check": {
+            "pass": true,
+            "problems": []
+          },
+          "error": null
+        },
+        "accepted": true
+      }
+    ],
+    "attempts": 1,
+    "cost": {
+      "telegraphUsd": 0.04,
+      "answers": 5,
+      "answered": 4,
+      "imageUsdEstimate": 0.054
+    }
+  },
+  "sha256": "401e3f951c1c245dc81ef1e0d02ad494d4b7c963cd2a378661f62d5d1a269398",
+  "message": "Truvian Shield memo sha256:401e3f951c1c245dc81ef1e0d02ad494d4b7c963cd2a378661f62d5d1a269398",
+  "signature": "0x7239c07abf9be0e8f981e1ce45c6f4feeea2d4e8ed6eecd2512b688f97ffa08d303e2cf31c36c0c104afc5d2bc53fadea9ad9135e6e90f081edd337d284adb7f1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
