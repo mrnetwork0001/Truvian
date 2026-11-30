@@ -684,5 +684,8 @@ the same input twice with identical bits. It has its own executor,
 `truvian-scorer-sca-v6`, at `https://scorer.truvian.xyz/v2/sca6/runnable`,
 so champion 312 keeps being served v5 at `/v2/sca/runnable`.
 
+Registered on 30 Nov 2026 as **id 336** (tx
+`0x169ac027a8e1d6362bce47fa91763e1d6bdc93ab644802ce6dd860fbe543be24`, block
+12243773, bond 0.10 test USDC), the package URL pinned at commit `f03b02b`.
 To replace 312 it must beat 312's 79.31% on the node's hidden pairs by the
 node's margin; if it does not, 312 stays champion.
