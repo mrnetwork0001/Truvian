@@ -39,3 +39,9 @@ The job id, transactions and verdict are below.
   `0x3c31acdcd6bcecc808f123aff6b6728e481c8e9b0daea9b8fb47839605945e13`.
 - **Paid:** 9.90 test USDC released to the seller wallet, 0.10 to the
   platform treasury (1% fee). `getJob(10)` reads `Completed`.
+- **Acceptor's account of the verdict** (sent to us on 30 Nov): the file's
+  hash matched the deliverable submitted on chain; both claims (Circle
+  registered in US-DE and active, no sanctions match) were checked against
+  Telegraph answers only, with Truvian's own checks switched off, so nothing
+  of ours checked its own work; the judge spent $0.03 on live Telegraph
+  checks. Both Truvian and Acceptor are Telegraph Season II prize entries.
