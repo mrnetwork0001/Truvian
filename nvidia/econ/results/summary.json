@@ -1,0 +1,198 @@
+{
+  "ranAt": "2026-11-30T23:00:59.781Z",
+  "workload": "FLORES-200 devtest, 40 sentences x en->de/es/zh/ja (nvidia/econ/data)",
+  "metric": "corpus chrF (char 6-grams, beta 2, sacrebleu 2.x formulation); fulfilled = non-empty, right script, numbers and names the reference keeps verbatim kept, length 0.4x-2.5x of the reference",
+  "prices": {
+    "riva-4b": null,
+    "nemotron-30b": {
+      "inUsdPerM": 0.07,
+      "outUsdPerM": 0.2,
+      "source": "OpenRouter list price for nvidia/nemotron-3.5-lightning, https://openrouter.ai/api/v1/models (read 2026-11-30)",
+      "billed": false
+    },
+    "nemotron-120b": {
+      "inUsdPerM": 0.15,
+      "outUsdPerM": 0.45,
+      "source": "OpenRouter list price for nvidia/nemotron-3.5-super-vl, https://openrouter.ai/api/v1/models (read 2026-11-30)",
+      "billed": false
+    },
+    "nemotron-550b": {
+      "inUsdPerM": 0.5,
+      "outUsdPerM": 2.15,
+      "source": "OpenRouter list price for nvidia/nemotron-3-ultra-550b-a55b, https://openrouter.ai/api/v1/models (read 2026-11-30)",
+      "billed": false
+    },
+    "hy4": {
+      "inUsdPerM": 0.417,
+      "outUsdPerM": 1.2505,
+      "source": "OpenRouter list price for tencent/hy4, https://openrouter.ai/api/v1/models (read 2026-11-30); per-call billed cost from usage.cost",
+      "billed": true
+    },
+    "hy-mt2-7b": {
+      "inUsdPerM": 0.074,
+      "outUsdPerM": 0.295,
+      "source": "OpenRouter list price for tencent/hy-mt2-7b, https://openrouter.ai/api/v1/models (read 2026-11-30); per-call billed cost from usage.cost",
+      "billed": true
+    },
+    "seed-2.0-lite": {
+      "inUsdPerM": 0.25,
+      "outUsdPerM": 2,
+      "source": "OpenRouter list price for bytedance-seed/seed-2.0-lite (prompts under 128K tokens), https://openrouter.ai/api/v1/models (read 2026-11-30); stand-in for ModelArk",
+      "billed": false
+    }
+  },
+  "pricesNote": [
+    "NVIDIA: build.nvidia.com hosts these NIM endpoints as \"Free inference with leading models\" for prototyping, with no per-token price (read 2026-11-30); our NVIDIA calls cost nothing. For the cost columns, NVIDIA models use the OpenRouter list price for the same model id where OpenRouter lists one; Riva Translate 4B is not listed anywhere we found, so its price is unknown (self-hosted NIM cost is GPU time, not tokens).",
+    "Tencent: OpenRouter reports the billed cost of every call (usage.cost); those are the figures used, pinned to the Tencent provider.",
+    "ByteDance: the BytePlus ModelArk pricing page did not render a price table for seed-2-0-lite when read on 2026-11-30, so the OpenRouter list price for bytedance-seed/seed-2.0-lite is used as a stand-in; our calls went to ModelArk, whose bill is not reported per call."
+  ],
+  "systems": [
+    {
+      "system": "seed-2.0-lite",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 154,
+      "fulfilledRate": 0.9625,
+      "chrf": {
+        "de": 71.67,
+        "es": 58.12,
+        "zh": 40.15,
+        "ja": 38.36
+      },
+      "chrfMean": 52.08,
+      "p50Ms": 5645,
+      "p95Ms": 7087,
+      "completionTokensPerTask": 38.6,
+      "totalCostUsd": 0.015307,
+      "costPerFulfilledUsd": 0.0000994,
+      "relativeToBest": 1
+    },
+    {
+      "system": "nemotron-550b",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 156,
+      "fulfilledRate": 0.975,
+      "chrf": {
+        "de": 68.4,
+        "es": 56.62,
+        "zh": 41.32,
+        "ja": 39.86
+      },
+      "chrfMean": 51.55,
+      "p50Ms": 29335,
+      "p95Ms": 62867,
+      "completionTokensPerTask": 36.2,
+      "totalCostUsd": 0.017235,
+      "costPerFulfilledUsd": 0.00011048,
+      "relativeToBest": 0.99
+    },
+    {
+      "system": "nemotron-120b",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 155,
+      "fulfilledRate": 0.9688,
+      "chrf": {
+        "de": 70.96,
+        "es": 56.65,
+        "zh": 39.45,
+        "ja": 37.95
+      },
+      "chrfMean": 51.25,
+      "p50Ms": 28775,
+      "p95Ms": 59715,
+      "completionTokensPerTask": 36.5,
+      "totalCostUsd": 0.004062,
+      "costPerFulfilledUsd": 0.0000262,
+      "relativeToBest": 0.984
+    },
+    {
+      "system": "hy-mt2-7b",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 154,
+      "fulfilledRate": 0.9625,
+      "chrf": {
+        "de": 69.64,
+        "es": 57.36,
+        "zh": 37.55,
+        "ja": 37.07
+      },
+      "chrfMean": 50.41,
+      "p50Ms": 11204,
+      "p95Ms": 18684,
+      "completionTokensPerTask": 40,
+      "totalCostUsd": 0.002427,
+      "costPerFulfilledUsd": 0.00001576,
+      "relativeToBest": 0.968
+    },
+    {
+      "system": "hy4",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 154,
+      "fulfilledRate": 0.9625,
+      "chrf": {
+        "de": 69.14,
+        "es": 57.35,
+        "zh": 33.29,
+        "ja": 35.32
+      },
+      "chrfMean": 48.78,
+      "p50Ms": 11001,
+      "p95Ms": 14052,
+      "completionTokensPerTask": 36,
+      "totalCostUsd": 0.011703,
+      "costPerFulfilledUsd": 0.00007599,
+      "relativeToBest": 0.937
+    },
+    {
+      "system": "riva-4b",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 154,
+      "fulfilledRate": 0.9625,
+      "chrf": {
+        "de": 65.13,
+        "es": 55.42,
+        "zh": 33.08,
+        "ja": 37.93
+      },
+      "chrfMean": 47.89,
+      "p50Ms": 31078,
+      "p95Ms": 62481,
+      "completionTokensPerTask": 36.6,
+      "totalCostUsd": null,
+      "costPerFulfilledUsd": null,
+      "relativeToBest": 0.92
+    },
+    {
+      "system": "nemotron-30b",
+      "tasks": 160,
+      "failed": 0,
+      "failureRate": 0,
+      "fulfilled": 154,
+      "fulfilledRate": 0.9625,
+      "chrf": {
+        "de": 62.77,
+        "es": 54.3,
+        "zh": 33.03,
+        "ja": 36.21
+      },
+      "chrfMean": 46.58,
+      "p50Ms": 31395,
+      "p95Ms": 62413,
+      "completionTokensPerTask": 35.5,
+      "totalCostUsd": 0.001805,
+      "costPerFulfilledUsd": 0.00001172,
+      "relativeToBest": 0.894
+    }
+  ]
+}

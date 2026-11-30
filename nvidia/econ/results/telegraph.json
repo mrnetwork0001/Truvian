@@ -1,0 +1,446 @@
+{
+  "ranAt": "2026-11-30T23:14:59.040Z",
+  "intent": "LANGUAGE_TRANSLATION_GENERAL",
+  "ranking": {
+    "intent": "LANGUAGE_TRANSLATION_GENERAL",
+    "epoch": 90,
+    "miners": [
+      {
+        "minerId": "9002",
+        "slug": "txlens",
+        "name": "TxLens",
+        "rank": 1,
+        "score": 0.1879,
+        "priceUsd": 0.01
+      },
+      {
+        "minerId": "20260828",
+        "slug": "a1-preflight",
+        "name": "PREFLIGHT Infrastructure Signals",
+        "rank": 2,
+        "score": 0.1405,
+        "priceUsd": 0.01
+      },
+      {
+        "minerId": "4433",
+        "slug": "livecert",
+        "name": "LiveCert — Sourced Answers for Agents",
+        "rank": 3,
+        "score": 0.1145,
+        "priceUsd": 0.01
+      },
+      {
+        "minerId": "190084",
+        "slug": "tr-popcat",
+        "name": "Tr Popcat",
+        "rank": 4,
+        "score": 0.104,
+        "priceUsd": 0.01
+      },
+      {
+        "minerId": "302",
+        "slug": "chainsight-oracle",
+        "name": "ChainSight — Universal Intelligence & Data Oracle",
+        "rank": 5,
+        "score": 0.1017,
+        "priceUsd": 0.01
+      },
+      {
+        "minerId": "7676",
+        "slug": "truvian-nvidia-translate",
+        "name": "Truvian NVIDIA Translation Specialist",
+        "rank": 6,
+        "score": 0,
+        "priceUsd": 0.01
+      }
+    ]
+  },
+  "paidUsd": 0.04,
+  "asks": [
+    {
+      "id": "flores200-devtest-76",
+      "target": "de",
+      "params": {
+        "text": "According to the latest bulletin, sea level readings indicated a tsunami was generated. There was some definite tsunami activity recorded near Pago Pago and Niue.",
+        "target_language": "German"
+      },
+      "reference": "Laut dem aktuellen Bulletin deuteten die Messungen des Meeresspiegels darauf hin, dass ein Tsunami ausgelöst wurde. In der Nähe von Pago Pago und Niue wurde eine eindeutige Tsunami-Aktivität aufgezeichnet.",
+      "routed": {
+        "ok": true,
+        "error": null,
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "costUsd": 0.01,
+        "receipt": {
+          "hash": "0x82b91383b6c69ba96030b25a0d6b00331f881a69d076536ed45ab2ebc36c79e3",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 90,
+          "settlement": "epoch"
+        },
+        "signalHash": "0x88fb8628c45d59180c173164dd6b9fe512fb0fff83d4bee2421343a160da7f18",
+        "latencyMs": 43796,
+        "fieldStatus": {
+          "translation": "ok",
+          "target_language": "ok",
+          "source_language": "ok",
+          "brief": "ok"
+        },
+        "fields": {
+          "translation": "Laut dem neuesten Bulletin deuten die Messungen des Meeresspiegels darauf hin, dass ein Tsunami ausgelöst wurde. Es wurden eindeutige Tsunami-Aktivitäten in der Nähe von Pago Pago und Niue aufgezeichnet.",
+          "target_language": "German",
+          "source_language": "en",
+          "brief": "Laut dem neuesten Bulletin deuten die Messungen des Meeresspiegels darauf hin, dass ein Tsunami ausgelöst wurde. Es wurden eindeutige Tsunami-Aktivitäten in der Nähe von Pago Pago und Niue aufgezeichnet."
+        },
+        "chrf": 85.42,
+        "checks": {
+          "nonEmpty": true,
+          "rightLanguage": true,
+          "numbersKept": true,
+          "namesKept": true,
+          "saneLength": true,
+          "missing": []
+        },
+        "fulfilled": true
+      },
+      "pinned7676": {
+        "ok": false,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"",
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": null,
+        "receipt": null,
+        "signalHash": null,
+        "latencyMs": 60083,
+        "fieldStatus": {},
+        "fields": null,
+        "chrf": null,
+        "checks": null,
+        "fulfilled": false
+      },
+      "direct": {
+        "hy-mt2-7b": {
+          "output": "Laut dem neuesten Bulletin deuteten die Meeresspiegelmessungen darauf hin, dass ein Tsunami entstanden war. In der Nähe von Pago Pago und Niue wurde eine gewisse eindeutige Tsunamiaktivität registriert.",
+          "chrf": 71.79
+        },
+        "hy4": {
+          "output": "Laut dem neuesten Bulletin deuteten die Pegelmessungen darauf hin, dass ein Tsunami ausgelöst wurde. In der Nähe von Pago Pago und Niue wurde eindeutige Tsunami-Aktivität registriert.",
+          "chrf": 76.09
+        },
+        "nemotron-120b": {
+          "output": "Laut dem neuesten Bulletin deuteten Pegelstände darauf hin, dass ein Tsunami ausgelöst wurde. Es wurde eindeutige Tsunami-Aktivität in der Nähe von Pago Pago und Niue aufgezeichnet.",
+          "chrf": 74.1
+        },
+        "nemotron-30b": {
+          "output": "Laut dem neuesten Bulletin zeigten die Pegelstandsmeldungen, dass ein Tsunami generiert wurde. Es wurde definitiv Tsunami-Aktivität in der Nähe von Pago Pago und Niue registriert.",
+          "chrf": 53.13
+        },
+        "nemotron-550b": {
+          "output": "Laut dem neuesten Bulletin zeigten die Meeresspiegelmessungen, dass ein Tsunami erzeugt wurde. In der Nähe von Pago Pago und Niue wurde eine gewisse Tsunami-Aktivität aufgezeichnet.",
+          "chrf": 70.77
+        },
+        "riva-4b": {
+          "output": "Nach dem letzten Bulletin zeigten die Meeresspiegelmessungen an, dass ein Tsunami erzeugt wurde. In der Nähe von Pago Pago und Niue wurden einige eindeutige Tsunami-Aktivitäten registriert.",
+          "chrf": 65.23
+        },
+        "seed-2.0-lite": {
+          "output": "Laut dem neuesten Bulletin zeigten die Messwerte des Meeresspiegels, dass ein Tsunami entstanden ist. In der Nähe von Pago Pago und Niue wurde eindeutige Tsunami-Aktivität aufgezeichnet.",
+          "chrf": 72
+        }
+      }
+    },
+    {
+      "id": "flores200-devtest-320",
+      "target": "zh",
+      "params": {
+        "text": "Fellow wrestlers also paid tribute to Luna.",
+        "target_language": "Simplified Chinese"
+      },
+      "reference": "其他摔跤选手也纷纷悼念露娜 (Luna) 。",
+      "routed": {
+        "ok": true,
+        "error": null,
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 2,
+        "costUsd": 0.01,
+        "receipt": {
+          "hash": "0x8177375fb3bd935c5428caf850abdb1746067cd5b965b3bbfa08c4425a0f6c99",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6255",
+          "amountUsd": 0.01,
+          "epochId": 90,
+          "settlement": "epoch"
+        },
+        "signalHash": "0x14eb52ca468f150b974b751c7ead2f20a797b6d8a6eef5ed4d00fed98eea0b06",
+        "latencyMs": 9932,
+        "fieldStatus": {
+          "translation": "ok",
+          "target_language": "ok",
+          "source_language": "ok",
+          "brief": "ok"
+        },
+        "fields": {
+          "translation": "其他摔跤手也向卢娜致敬。",
+          "target_language": "Simplified Chinese",
+          "source_language": "en",
+          "brief": "其他摔跤手也向卢娜致敬。"
+        },
+        "chrf": 14.19,
+        "checks": {
+          "nonEmpty": true,
+          "rightLanguage": true,
+          "numbersKept": true,
+          "namesKept": true,
+          "saneLength": true,
+          "missing": []
+        },
+        "fulfilled": true
+      },
+      "pinned7676": {
+        "ok": false,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"",
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": null,
+        "receipt": null,
+        "signalHash": null,
+        "latencyMs": 60072,
+        "fieldStatus": {},
+        "fields": null,
+        "chrf": null,
+        "checks": null,
+        "fulfilled": false
+      },
+      "direct": {
+        "hy-mt2-7b": {
+          "output": "其他摔跤手也向卢娜致敬。",
+          "chrf": 14.19
+        },
+        "hy4": {
+          "output": "同僚摔角手们也向露娜致以了敬意。",
+          "chrf": 6.12
+        },
+        "nemotron-120b": {
+          "output": "摔跤手们也向露娜致敬。",
+          "chrf": 8.35
+        },
+        "nemotron-30b": {
+          "output": "同事摔跤手也向Luna致敬。",
+          "chrf": 15.7
+        },
+        "nemotron-550b": {
+          "output": "其他摔跤手也向露娜致敬。",
+          "chrf": 16.06
+        },
+        "riva-4b": {
+          "output": "其他摔跤手也向卢娜表示敬意。",
+          "chrf": 13.88
+        },
+        "seed-2.0-lite": {
+          "output": "其他摔跤选手也向卢娜致以敬意。",
+          "chrf": 28.24
+        }
+      }
+    },
+    {
+      "id": "flores200-devtest-566",
+      "target": "ja",
+      "params": {
+        "text": "We can start living more friendly to the environment, we can join to the environmental movement, and we can even be activists in order to reduce the future suffering in some degree.",
+        "target_language": "Japanese"
+      },
+      "reference": "もっと環境に優しい生活を始めてもいいし、環境運動に参加してもいいし、将来の苦しみをある程度軽減するために活動家になってもいいのです。",
+      "routed": {
+        "ok": true,
+        "error": null,
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "costUsd": 0.01,
+        "receipt": {
+          "hash": "0x069504527b654c64f5ddf2f5dd259c3d0871f370b70f6c468a57e13ff501e5b6",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 90,
+          "settlement": "epoch"
+        },
+        "signalHash": "0xaa0e1d1f9a80a33a74cd4c36b81f7d2c1a1ebeedd063f69b44c229c5a85a6b61",
+        "latencyMs": 34765,
+        "fieldStatus": {
+          "translation": "ok",
+          "target_language": "ok",
+          "source_language": "ok",
+          "brief": "ok"
+        },
+        "fields": {
+          "translation": "環境にやさしく暮らし始めることができ、環境運動に参加することができ、さらには将来の苦しみをある程度減らすために活動家になることさえできます。",
+          "target_language": "Japanese",
+          "source_language": "en",
+          "brief": "環境にやさしく暮らし始めることができ、環境運動に参加することができ、さらには将来の苦しみをある程度減らすために活動家になることさえできます。"
+        },
+        "chrf": 35.4,
+        "checks": {
+          "nonEmpty": true,
+          "rightLanguage": true,
+          "numbersKept": true,
+          "namesKept": true,
+          "saneLength": true,
+          "missing": []
+        },
+        "fulfilled": true
+      },
+      "pinned7676": {
+        "ok": false,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"",
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": null,
+        "receipt": null,
+        "signalHash": null,
+        "latencyMs": 60084,
+        "fieldStatus": {},
+        "fields": null,
+        "chrf": null,
+        "checks": null,
+        "fulfilled": false
+      },
+      "direct": {
+        "hy-mt2-7b": {
+          "output": "私たちはより環境に優しい暮らしを始めることができ、環境運動に参加することもでき、さらには将来の苦しみをある程度減らすために活動家になることさえできます。",
+          "chrf": 39.3
+        },
+        "hy4": {
+          "output": "環境にやさしい暮らしを始めることも、環境保護の活動に参加することも、さらには将来の苦しみを少しでも減らすために活動家になることだってできます。",
+          "chrf": 28.41
+        },
+        "nemotron-120b": {
+          "output": "環境にやさしい生活を始め、環境運動に参加し、将来の苦しみをいくらかでも軽減するために活動家になることもできます。",
+          "chrf": 47.29
+        },
+        "nemotron-30b": {
+          "output": "環境に優しい生活を始め、環境運動に参加し、将来の苦しみを少しでも軽減するために活動家になることもできます。",
+          "chrf": 52.74
+        },
+        "nemotron-550b": {
+          "output": "私たちは環境に優しい生活を始めることができます。環境運動に参加することができます。そして、将来の苦しみをある程度減らすために、活動家になることさえできます。",
+          "chrf": 42.35
+        },
+        "riva-4b": {
+          "output": "私たちは、環境にやさしい生活を始めることができ、環境運動に参加することができ、さらには、将来の苦しみをある程度軽減するために活動家になることもできます。",
+          "chrf": 50.88
+        },
+        "seed-2.0-lite": {
+          "output": "私たちはより環境に優しい生活を始めることができ、環境運動に参加することができ、将来の苦しみをある程度和らげるために活動家になることさえできます。",
+          "chrf": 47.86
+        }
+      }
+    },
+    {
+      "id": "flores200-devtest-807",
+      "target": "es",
+      "params": {
+        "text": "On the other hand, icy and snowy conditions are normal in many countries, and traffic goes on mostly uninterrupted all year round.",
+        "target_language": "Spanish"
+      },
+      "reference": "Por otra parte, en muchos países las condiciones de hielo y nieve son normales y el tránsito fluye casi sin ninguna interrupción durante todo el año.",
+      "routed": {
+        "ok": true,
+        "error": null,
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "costUsd": 0.01,
+        "receipt": {
+          "hash": "0x5abb3cc0209787555dd1772ef2e9d8fa388c39db95e72988e08d4924d11c85c1",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 90,
+          "settlement": "epoch"
+        },
+        "signalHash": "0x862695cb320b36b604c17254218c0cc5a4bf25ee7cd6f2d43223f90429997148",
+        "latencyMs": 46751,
+        "fieldStatus": {
+          "translation": "ok",
+          "target_language": "ok",
+          "source_language": "ok",
+          "brief": "ok"
+        },
+        "fields": {
+          "translation": "Por otro lado, las condiciones heladas y nevadas son normales en muchos países, y el tráfico continúa mayormente sin interrupciones durante todo el año.",
+          "target_language": "Spanish",
+          "source_language": "en",
+          "brief": "Por otro lado, las condiciones heladas y nevadas son normales en muchos países, y el tráfico continúa mayormente sin interrupciones durante todo el año."
+        },
+        "chrf": 56.49,
+        "checks": {
+          "nonEmpty": true,
+          "rightLanguage": true,
+          "numbersKept": true,
+          "namesKept": true,
+          "saneLength": true,
+          "missing": []
+        },
+        "fulfilled": true
+      },
+      "pinned7676": {
+        "ok": false,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"",
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": null,
+        "receipt": null,
+        "signalHash": null,
+        "latencyMs": 60064,
+        "fieldStatus": {},
+        "fields": null,
+        "chrf": null,
+        "checks": null,
+        "fulfilled": false
+      },
+      "direct": {
+        "hy-mt2-7b": {
+          "output": "Por otro lado, las condiciones gélidas y nevadas son normales en muchos países, y el tráfico continúa mayormente sin interrupciones durante todo el año.",
+          "chrf": 56.36
+        },
+        "hy4": {
+          "output": "Por otro lado, las condiciones de hielo y nieve son normales en muchos países, y el tráfico transcurre prácticamente sin interrupciones durante todo el año.",
+          "chrf": 66.43
+        },
+        "nemotron-120b": {
+          "output": "Por otro lado, las condiciones de hielo y nieve son normales en muchos países, y el tráfico continúa en su mayoría sin interrupciones durante todo el año.",
+          "chrf": 66.72
+        },
+        "nemotron-30b": {
+          "output": "Por otro lado, las condiciones heladas y nevadas son normales en muchos países y el tráfico sigue en su mayor parte sin interrupciones durante todo el año.",
+          "chrf": 59.35
+        },
+        "nemotron-550b": {
+          "output": "Por otra parte, las condiciones de hielo y nieve son normales en muchos países, y el tráfico continúa casi sin interrupciones durante todo el año.",
+          "chrf": 74.02
+        },
+        "riva-4b": {
+          "output": "Por otro lado, las condiciones heladas y nevadas son normales en muchos países, y el tráfico sigue siendo mayormente ininterrumpido durante todo el año.",
+          "chrf": 54.03
+        },
+        "seed-2.0-lite": {
+          "output": "Por otro lado, las condiciones de hielo y nieve son normales en muchos países, y el tráfico transcurre mayormente sin interrupciones durante todo el año.",
+          "chrf": 66.49
+        }
+      }
+    }
+  ],
+  "directNote": "direct: the same task in the benchmark run (results/raw), joined after the asks"
+}
