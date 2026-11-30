@@ -256,3 +256,13 @@ Package: [`package-v5/CORPORATE_REGISTRY_LOOKUP.safetensors`](package-v5/),
 the same input twice with identical bits. The executor
 `truvian-scorer-crl-v2` now serves v5 at
 `https://scorer.truvian.xyz/v2/crl/runnable`; v4 stays on the server.
+
+### Registration 316: champion
+
+v5 was registered on 29 Nov at about 19:35 UTC as **id 316** (tx
+`0x4ab6e435c3ba7258b3f62edae3b2b33339169f794368b8aae26c6c9dbb71ef9d`). At
+23:12 UTC the node promoted it as the first canonical adapter for
+CORPORATE_REGISTRY_LOOKUP on the MiniCheck foundation: "first Canonical for
+CORPORATE_REGISTRY_LOOKUP at 76.67% on 30 pairs (floor 70%, corpus
+4986cd1af03c)". It is listed at
+<https://anjoman.ai/dashboard/explore/wasm/316>.
