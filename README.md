@@ -446,7 +446,7 @@ The memo says **REVIEW** after 37.4 s for $0.04, and its simulated buy was not p
 | Acceptor's two Base Sepolia jobs judged with our transfer check, and job 10, where Acceptor's judge approved Truvian's delivery and paid it | Test USDC on Base Sepolia, one job; an integration between two Season II entries, not counted as outside adoption or revenue |
 | 49 desk decisions and 19 pre-sign checks on the live service ([`/api/stats`](https://truvian.xyz/api/stats)) | Nearly all are our own test runs; no outside wallet has paid Shield |
 | The translation benchmark: 160 WMT23 sentences scored against professional references | Timings were taken from a development machine; quality and token counts do not depend on where the call is made |
-| Tencent Hunyuan (hy4) as the agent model since 30 Nov: first memo [`FDcRTBF_`](https://truvian.xyz/api/work/FDcRTBF_) | Reached through OpenRouter, pinned to Tencent as the provider, not through a Tencent Cloud account; earlier memos ran on a fallback model and say so. The model never decides |
+| Tencent Hunyuan (hy4) as the agent model since 30 Nov: memo [`cez-LgYY`](https://truvian.xyz/api/work/cez-LgYY) | Reached through OpenRouter, pinned to Tencent as the provider, not through a Tencent Cloud account; earlier memos ran on a fallback model and say so. The model never decides |
 
 ## Tech stack
 
