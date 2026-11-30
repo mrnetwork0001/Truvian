@@ -23,7 +23,7 @@ Two registrations, both in the public repository https://github.com/mrnetwork000
 | Miner | What it serves | Code |
 | --- | --- | --- |
 | **6194** (node id 8453) | Six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification, pool liquidity; 14 EVM chains and Solana, read live over public JSON-RPC | `src/miner/`, descriptor `telegraph/truvian-miner.yaml` |
-| **6234** (node id 7676) | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Riva Translate 4B translates | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
+| **6234** (node id 7676) | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Nemotron 3.5 Super 120B translates (Riva Translate 4B until 1 Dec) | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
 
 ## Track 2: WASM
 
@@ -180,7 +180,7 @@ Truvian Shield decides before money moves. Twelve desks buy each fact from Teleg
 
 - **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
 - **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
-- **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
+- **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner on Nemotron, a NeMo Agent Toolkit agent buying from Telegraph (#23), and a benchmark of one translation task on NVIDIA, Tencent and ByteDance models with cost per fulfilled task (#22, #25, #32, #38)); ByteDance localisation of ads and listings into three markets, checked (#35, #36). Full list, numbered as in the team's use cases: README, Sponsor use cases.
 - **Same repository:** two miners and two champion evaluators.
 - **Try it:** https://truvian.xyz, no wallet needed.
 - **Contribute:** https://github.com/mrnetwork0001/Truvian
