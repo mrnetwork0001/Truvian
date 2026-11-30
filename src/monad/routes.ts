@@ -29,6 +29,8 @@ export interface MonadRouteDeps {
   /** Public origin, e.g. https://truvian.xyz, for the resource URLs buyers see */
   origin: string;
   askPriceUsd: number;
+  /** Give up on a Telegraph ask after this long, uncharged */
+  askDeadlineMs: number;
   diligencePriceUsd: number;
   save(): void;
 }
@@ -92,7 +94,16 @@ export function registerMonadRoutes(app: FastifyInstance, deps: MonadRouteDeps):
     });
     if ('challenge' in admitted) return challenge(reply, admitted.challenge);
 
-    const answer = await deps.ask(intent, params, question);
+    // A deadline of our own: a Telegraph ask may retry and queue for minutes, and the buyer
+    // must get a clear "not charged" well before any proxy gives up on the request.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), deps.askDeadlineMs); });
+    const answer = await Promise.race([deps.ask(intent, params, question), deadline]);
+    clearTimeout(timer);
+    if (!answer) {
+      app.log.warn({ intent }, 'Telegraph did not answer within the gateway deadline; not settling');
+      return reply.status(504).send({ error: 'NO_ANSWER_IN_TIME', message: `Telegraph did not answer within ${Math.round(deps.askDeadlineMs / 1000)} s`, charged: false, intent });
+    }
     deps.recordSpend(answer.costUsd ?? 0, 1);
     deps.save();
     if (!answer.ok) {

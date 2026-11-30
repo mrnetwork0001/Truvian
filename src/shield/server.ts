@@ -805,6 +805,7 @@ export function buildShieldServer() {
       },
       origin: (process.env.SHIELD_PUBLIC_URL ?? 'https://truvian.xyz').replace(/\/+$/, ''),
       askPriceUsd: price('MONAD_ASK_PRICE_USD', 0.02),
+      askDeadlineMs: price('MONAD_ASK_DEADLINE_SECONDS', 100) * 1000,
       diligencePriceUsd: price('MONAD_DILIGENCE_PRICE_USD', 0.1),
       save,
     });
