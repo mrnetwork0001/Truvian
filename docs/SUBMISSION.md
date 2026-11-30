@@ -86,14 +86,15 @@ Today these decisions rest on one vendor's word, a model's memory, or a person r
 
 ### What does it do today?
 
-Ten desks are live on truvian.xyz, and each one returns a memo signed under EIP-191:
+Eleven desks are live on truvian.xyz, and each one returns a memo signed under EIP-191:
 
 - **Token preflight, listing review, holdings proof and settlement on Solana devnet.** For example, [B4k2AxbY](https://truvian.xyz/preflight?m=B4k2AxbY) records four answers, each with its miner, node signal, escrow receipt and latency.
 - **Prediction-market resolution.** Several ranked miners are asked for the outcome, and each memo is anchored on Solana devnet.
 - **Decision investigation, agent work verification and due diligence.** The agent model is Tencent Hunyuan (hy4), through OpenRouter and served by Tencent. In [cez-LgYY](https://truvian.xyz/api/work/cez-LgYY), the registry answered for Stripe Global Holdings Inc. when asked about Stripe, Inc., so the rules held a $40,000 contract for review.
-- **Two watch agents.**
+- **Three watch agents.**
   - The DeFi watch pays for every answer in USDC on Monad, then checks it against the chain. It rejected a TVL answered for the wrong protocol.
   - The enterprise watch declined Garantex Europe OU ([YWdtjjnQ](https://truvian.xyz/api/work/YWdtjjnQ)).
+  - The creative watch finds live ads whose claims no longer hold and has ByteDance's Seed 2.0 Lite rewrite them from fresh Telegraph facts; copy with any number that was not bought is refused ([first cycle](https://github.com/mrnetwork0001/Truvian/blob/main/creative/runs/cre-2026-11-30T13-34-21-902Z.json)).
 - **Selling to other agents** over three rails:
   - x402 on Base Sepolia.
   - x402 v2 on Monad testnet: 14 sales so far.
@@ -175,11 +176,11 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 
 ### Short public summary
 
-Truvian Shield decides before money moves. Ten desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
+Truvian Shield decides before money moves. Eleven desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
 
-- **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and two watch agents.
+- **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
 - **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
-- **Partner use cases:** Tencent Hunyuan is the agent model; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
+- **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed rewrites outdated ads in the creative watch; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner).
 - **Same repository:** two miners and two champion evaluators.
 - **Try it:** https://truvian.xyz, no wallet needed.
 - **Contribute:** https://github.com/mrnetwork0001/Truvian
