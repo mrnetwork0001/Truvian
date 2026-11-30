@@ -18,7 +18,7 @@ t('usdToAtomic: USDC 6 decimals, no float drift', () => {
 });
 
 const r = (key: string, kind: Reading['kind'], value: number | null, params: Record<string, unknown> = {}): Reading => ({
-  key, kind, intent: 'X', params, answered: value, value, unit: '', check: null, minerId: null, telegraphReceipt: null, signal: null, telegraphUsd: null, paidUsd: null, monadTx: null, monadExplorer: null, error: null,
+  key, kind, intent: 'X', params, answered: value, value, unit: '', check: null, unitNote: null, minerId: null, telegraphReceipt: null, signal: null, telegraphUsd: null, paidUsd: null, monadTx: null, monadExplorer: null, error: null,
 });
 
 t('yield spread across protocols for the same asset is an action', () => {
@@ -85,6 +85,22 @@ t('an answer the chain check rejects is kept as answered but not used', () => {
   assert.match(got.error ?? '', /^rejected: differs from the chain/);
   // and a rejected reading never feeds a finding
   assert.equal(findings([got], [{ ...got, value: 40e9 }]).length, 0);
+});
+
+t('a yield answered in percent is converted to basis points, and says so', () => {
+  const w = DEFAULT_WATCHLIST.find((x) => x.kind === 'yield')!;
+  const mk = (v: number): AskResponse => ({
+    intent: w.intent, params: w.params, answer: { supply_apy: v }, fieldStatus: {},
+    telegraph: { minerId: '9002', minerName: null, servedRank: 1, costUsd: 0.01, receipt: null, signalHash: null, signal: null, latencyMs: 1 },
+    payment: { network: 'eip155:10143', asset: 'USDC', priceUsd: 0.02, payer: null, transaction: '0xt', explorer: null },
+    marginUsd: 0.01,
+  });
+  const pct = readingFrom(w, mk(3.03), null);
+  assert.equal(pct.value, 303);
+  assert.match(pct.unitNote ?? '', /percent/);
+  const bps = readingFrom(w, mk(303), null);
+  assert.equal(bps.value, 303);
+  assert.equal(bps.unitNote, null);
 });
 
 console.log(`\n${passed} passed`);

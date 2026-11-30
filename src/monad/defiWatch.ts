@@ -73,6 +73,8 @@ export interface Reading {
   unit: string;
   /** The check against the chain, or null when this fact has no on-chain reference here */
   check: CheckResult | null;
+  /** Set when the answer came in another unit and was converted (e.g. a yield in percent) */
+  unitNote: string | null;
   minerId: string | null;
   telegraphReceipt: string | null;
   signal: string | null;
@@ -94,9 +96,17 @@ export interface Finding {
 
 export function readingFrom(w: Watch, r: AskResponse | null, error: string | null, check: CheckResult | null = null): Reading {
   const raw = r?.answer?.[FIELD[w.kind].field];
-  const answered = typeof raw === 'number' && Number.isFinite(raw) ? raw : typeof raw === 'string' && raw.trim() !== '' && Number.isFinite(Number(raw)) ? Number(raw) : null;
+  let answered = typeof raw === 'number' && Number.isFinite(raw) ? raw : typeof raw === 'string' && raw.trim() !== '' && Number.isFinite(Number(raw)) ? Number(raw) : null;
+  // supply_apy is specified in basis points, but some miners answer in percent (3.03 for 303 bps,
+  // seen 30 Nov from miner 9002). A lending yield under 50 bps (0.5%) is far below any real one,
+  // so such a figure is read as percent and converted, and the reading says so.
+  let unitNote: string | null = null;
+  if (w.kind === 'yield' && answered !== null && answered > 0 && answered < 50) {
+    unitNote = `answered ${answered} (percent); converted to ${Number((answered * 100).toFixed(4))} bps`;
+    answered = Number((answered * 100).toFixed(4));
+  }
   return {
-    key: w.key, kind: w.kind, intent: w.intent, params: w.params, answered, value: check?.status === 'disagrees' ? null : answered, unit: FIELD[w.kind].unit, check,
+    key: w.key, kind: w.kind, intent: w.intent, params: w.params, answered, value: check?.status === 'disagrees' ? null : answered, unit: FIELD[w.kind].unit, check, unitNote,
     minerId: r?.telegraph.minerId ?? null, telegraphReceipt: r?.telegraph.receipt?.hash ?? null, signal: r?.telegraph.signal ?? null,
     telegraphUsd: r?.telegraph.costUsd ?? null, paidUsd: r?.payment.priceUsd ?? null,
     monadTx: r?.payment.transaction ?? null, monadExplorer: r?.payment.explorer ?? null,
