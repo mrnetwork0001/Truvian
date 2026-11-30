@@ -1,0 +1,350 @@
+{
+  "id": "task-d-logistics",
+  "label": "Logistics/operations (non-crypto): weather go/no-go for outdoor port loading tomorrow",
+  "framework": "NVIDIA NeMo Agent Toolkit (nvidia-nat 1.9.0), `nat run`",
+  "config": "integrations/nemo/configs/telegraph_agent.yml",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "model_endpoint": "https://integrate.api.nvidia.com/v1 (NVIDIA-hosted NIM, build.nvidia.com)",
+  "task": "Operations task: a container ship is scheduled for outdoor crane loading at the Port of Rotterdam tomorrow (1 December 2026). Get tomorrow's weather forecast for Rotterdam, Netherlands (wind and precipitation especially). Crane operations stop above about 15 m/s (54 km/h) sustained wind. Decide GO, WATCH or RESCHEDULE in 3 sentences plus the Proof list.",
+  "started_at": "2026-11-30T23:07:30+00:00",
+  "wall_seconds": 119.9,
+  "exit_code": 0,
+  "tool_calls": [
+    {
+      "tool": "telegraph__telegraph_intents",
+      "input": {
+        "intent": null,
+        "search": "weather"
+      },
+      "output": {
+        "count": 7,
+        "intents": [
+          {
+            "intent": "GAS_PRICE_GENERAL",
+            "miners": 34,
+            "about": "Query asks for the current or recent transaction fee level on a named blockchain network"
+          },
+          {
+            "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+            "miners": 16,
+            "about": "Query names a shipment, container or lane in transit and asks for the forward-looking probability that it arrives late, weighing customs, port congestion, weath"
+          },
+          {
+            "intent": "STORM_ALERT_GENERAL",
+            "miners": 22,
+            "about": "Query names a specific, resolvable location and asks specifically about active or upcoming storm systems, high winds, or disruption risk from severe weather the"
+          },
+          {
+            "intent": "TRAVEL_DISRUPTION_GENERAL",
+            "miners": 19,
+            "about": "Query names a flight, route or airport and asks about current operational disruption: delays, cancellations, gate changes, ground stops"
+          },
+          {
+            "intent": "WEATHER_CHECK_TEMPERATURE",
+            "miners": 37,
+            "about": "Query names a specific, resolvable city and asks for the CURRENT air temperature there"
+          },
+          {
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "miners": 29,
+            "about": "Query names a specific, resolvable location and asks for FUTURE weather conditions over a stated time window (e.g"
+          },
+          {
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "miners": 29,
+            "about": "Query supplies a previously issued forecast and asks whether it verified against what was actually observed"
+          }
+        ]
+      },
+      "seconds": 2.07
+    },
+    {
+      "tool": "telegraph__telegraph_intents",
+      "input": {
+        "intent": "WEATHER_FORECAST_GENERAL",
+        "search": null
+      },
+      "output": {
+        "intent": "WEATHER_FORECAST_GENERAL",
+        "family": "WEATHER_FORECAST",
+        "miners": 29,
+        "params": [
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "description": "City or place name"
+          },
+          {
+            "name": "window_hours",
+            "type": "integer",
+            "description": "Forecast window"
+          }
+        ],
+        "response_fields": [
+          {
+            "name": "location",
+            "type": "string",
+            "scored": false,
+            "description": "The place the forecast is for"
+          },
+          {
+            "name": "when",
+            "type": "string",
+            "scored": false,
+            "description": "The day or window the forecast covers"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "unit": "degrees Celsius",
+            "scored": true,
+            "description": "Forecast high temperature, degrees Celsius"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "unit": "degrees Celsius",
+            "scored": false,
+            "description": "Forecast low temperature, degrees Celsius"
+          },
+          {
+            "name": "precipitation_probability_pct",
+            "type": "number",
+            "unit": "percent",
+            "scored": false,
+            "description": "Peak chance of precipitation, percent"
+          },
+          {
+            "name": "condition",
+            "type": "string",
+            "scored": false,
+            "description": "Expected weather condition in plain words"
+          }
+        ]
+      },
+      "seconds": 1.65
+    },
+    {
+      "tool": "telegraph__telegraph_intents",
+      "input": {
+        "intent": "STORM_ALERT_GENERAL",
+        "search": null
+      },
+      "output": {
+        "intent": "STORM_ALERT_GENERAL",
+        "family": "STORM_ALERT",
+        "miners": 22,
+        "params": [
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "description": "The place"
+          },
+          {
+            "name": "window_hours",
+            "type": "integer",
+            "description": "Window to assess"
+          }
+        ],
+        "response_fields": [
+          {
+            "name": "location",
+            "type": "string",
+            "scored": false,
+            "description": "The place the storm risk is for"
+          },
+          {
+            "name": "risk_score",
+            "type": "number",
+            "unit": "fraction (0-1)",
+            "scored": true,
+            "description": "Overall storm or weather-disruption risk from 0 to 1"
+          },
+          {
+            "name": "risk_level",
+            "type": "enum",
+            "scored": false,
+            "description": "Named storm risk grade"
+          },
+          {
+            "name": "peak_gust_kmh",
+            "type": "number",
+            "unit": "km/h",
+            "scored": false,
+            "description": "Strongest wind gust in the window, km/h"
+          },
+          {
+            "name": "precipitation_mm",
+            "type": "number",
+            "unit": "mm",
+            "scored": false,
+            "description": "Total precipitation in the window, millimetres"
+          },
+          {
+            "name": "window",
+            "type": "string",
+            "scored": false,
+            "description": "The time window assessed"
+          }
+        ]
+      },
+      "seconds": 0.67
+    },
+    {
+      "tool": "telegraph__telegraph_ask",
+      "input": {
+        "intent": "STORM_ALERT_GENERAL",
+        "miner": null,
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 24
+        }
+      },
+      "output": {
+        "ok": true,
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 24
+        },
+        "fields": {
+          "location": null,
+          "risk_score": null,
+          "risk_level": "LOW",
+          "peak_gust_kmh": null,
+          "precipitation_mm": null,
+          "window": null
+        },
+        "field_status": {
+          "location": "missing",
+          "risk_score": "missing",
+          "risk_level": "ok",
+          "peak_gust_kmh": "missing",
+          "precipitation_mm": "missing",
+          "window": "missing"
+        },
+        "miner": {
+          "id": "37004",
+          "name": "NOAA Space Weather Scales",
+          "served_rank": 2
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xea5014b18dc8da86679cf41c5fed24a54fa8f744364077cdd74bb80c08538789",
+        "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xea5014b18dc8da86679cf41c5fed24a54fa8f744364077cdd74bb80c08538789",
+        "receipt": {
+          "hash": "0xeab253ac4df434a1aa7589203fbfc8229cea2d0e8df9b43978ab0ad37d5793cf",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner_registration": "3981",
+          "amount_usd": 0.01,
+          "epoch": 90,
+          "settlement": "epoch"
+        },
+        "latency_ms": 52859,
+        "session": {
+          "asks": 1,
+          "spent_usd": 0.01,
+          "cap_usd": 0.1
+        },
+        "network": "Telegraph devnode, paid in test USDC (Season II)"
+      },
+      "seconds": 52.87
+    },
+    {
+      "tool": "telegraph__telegraph_ask",
+      "input": {
+        "intent": "WEATHER_FORECAST_GENERAL",
+        "miner": null,
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 24
+        }
+      },
+      "output": {
+        "ok": true,
+        "intent": "WEATHER_FORECAST_GENERAL",
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 24
+        },
+        "fields": {
+          "location": "Rotterdam, South Holland, The Netherlands",
+          "when": "the next 24 hours",
+          "temp_max_c": 6.9,
+          "temp_min_c": 5.2,
+          "precipitation_probability_pct": 86,
+          "condition": "overcast"
+        },
+        "field_status": {
+          "location": "ok",
+          "when": "ok",
+          "temp_max_c": "ok",
+          "temp_min_c": "ok",
+          "precipitation_probability_pct": "ok",
+          "condition": "ok"
+        },
+        "miner": {
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "served_rank": 1
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xd084674861cd259ac7c2d8a669ceeb79f940d40235446bc1607d229480663c6b",
+        "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd084674861cd259ac7c2d8a669ceeb79f940d40235446bc1607d229480663c6b",
+        "receipt": {
+          "hash": "0x82bd82875ad0f6031a2b6a239bcb42079fd317f1207859dbb12e1a89c8d9d5fd",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner_registration": "6255",
+          "amount_usd": 0.01,
+          "epoch": 90,
+          "settlement": "epoch"
+        },
+        "latency_ms": 18421,
+        "session": {
+          "asks": 2,
+          "spent_usd": 0.02,
+          "cap_usd": 0.1
+        },
+        "network": "Telegraph devnode, paid in test USDC (Season II)"
+      },
+      "seconds": 18.43
+    }
+  ],
+  "llm_calls": [],
+  "telegraph": {
+    "asks": 2,
+    "cost_usd": 0.02,
+    "answers": [
+      {
+        "intent": "STORM_ALERT_GENERAL",
+        "ok": true,
+        "miner": {
+          "id": "37004",
+          "name": "NOAA Space Weather Scales",
+          "served_rank": 2
+        },
+        "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xea5014b18dc8da86679cf41c5fed24a54fa8f744364077cdd74bb80c08538789",
+        "receipt_hash": "0xeab253ac4df434a1aa7589203fbfc8229cea2d0e8df9b43978ab0ad37d5793cf",
+        "latency_ms": 52859
+      },
+      {
+        "intent": "WEATHER_FORECAST_GENERAL",
+        "ok": true,
+        "miner": {
+          "id": "20260828",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "served_rank": 1
+        },
+        "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd084674861cd259ac7c2d8a669ceeb79f940d40235446bc1607d229480663c6b",
+        "receipt_hash": "0x82bd82875ad0f6031a2b6a239bcb42079fd317f1207859dbb12e1a89c8d9d5fd",
+        "latency_ms": 18421
+      }
+    ],
+    "network": "Telegraph Season II devnode, paid in test USDC"
+  },
+  "final_answer": "**Decision: WATCH** - The 24-hour storm-risk assessment for Rotterdam returns a **LOW** risk level, suggesting sustained winds are well below the 15 m/s (54 km/h) crane-stop threshold, but the peak-gust field was not populated so gust certainty is incomplete. Meanwhile, the general forecast shows an **86 % precipitation probability** with overcast skies and temperatures 5-7 °C, meaning wet conditions are likely. Proceed with loading only if real-time anemometer readings stay comfortably under 15 m/s sustained; otherwise pause.\n\n**Proof**  \n1. **STORM_ALERT_GENERAL** - risk_level: **LOW**; peak_gust_kmh: *missing*; precipitation_mm: *missing*; miner: **NOAA Space Weather Scales** (id 37004); cost: **$0.01**; signal: `0xea5014b18dc8da86679cf41c5fed24a54fa8f744364077cdd74bb80c08538789`; receipt: `0xeab253ac4df434a1aa7589203fbfc8229cea2d0e8df9b43978ab0ad37d5793cf`  \n2. **WEATHER_FORECAST_GENERAL** - precipitation_probability_pct: **86 %**; condition: **overcast**; temp_max_c: **6.9 °C**; temp_min_c: **5.2 °C**; miner: **PREFLIGHT Infrastructure Signals** (id 20260828); cost: **$0.01**; signal: `0xd084674861cd259ac7c2d8a669ceeb79f940d40235446bc1607d229480663c6b`; receipt: `0x82bd82875ad0f6031a2b6a239bcb42079fd317f1207859dbb12e1a89c8d9d5fd`",
+  "trace_note": "NAT file trace parsed into tool_calls/llm_calls; raw trace not committed"
+}
