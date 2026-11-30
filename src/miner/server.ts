@@ -78,7 +78,7 @@ a{color:#7db4ff;text-decoration:none}a:hover{text-decoration:underline}
 <li><code>GET /liquidity?pool=0x…&amp;chain=ethereum</code> - a DEX pool's liquidity in USD from its on-chain reserves at one block, priced by DefiLlama and checked against GeckoTerminal; a pool may also be given by name, as in <code>WETH / USDC 0.05%</code></li>
 <li><code>GET /health</code> - liveness</li>
 </ul>
-<p><a href="https://github.com/mrnetwork0001/Truvian">source &amp; methodology</a> · <a href="https://explorer.telegraphprotocol.com/">telegraph explorer</a> · 3rd place, Miner track, Telegraph Season I</p>
+<p><a href="https://github.com/mrnetwork0001/Truvian">source &amp; methodology</a> · <a href="https://explorer.telegraphprotocol.com/">telegraph explorer</a> · Truvian Shield: 2nd place, Applications track, Telegraph Season I</p>
 </main></body></html>`);
   });
 
