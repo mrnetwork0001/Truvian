@@ -87,7 +87,7 @@ export interface InvestigationMemo {
 }
 
 const READ_SYSTEM = `You read a business decision brief and pull out the counterparty to investigate. Use only what the brief says; never use your own knowledge of the company. Answer with JSON only:
-{"decision":"<one sentence: what the business is about to decide>","proposedAction":"<what the brief proposes, e.g. pay, sign, onboard, invest>","amountUsd":<number or null>,"entity":"<the counterparty's legal name as written>","jurisdiction":"<where the brief says it is registered (country, or ISO code); null if not said>","wallets":[{"chain":"ethereum|base|arbitrum|optimism|polygon|bsc|solana|solana-devnet","address":"<as written>","token":"<token contract or mint, as written>"}]}
+{"decision":"<one sentence: what the business is about to decide>","proposedAction":"<what the brief proposes, e.g. pay, sign, onboard, invest>","amountUsd":<number or null>,"entity":"<the counterparty's legal name as written>","jurisdiction":"<where the brief says it is registered, incorporated or based (a country, a US state such as Delaware, or an ISO code such as US-DE); null only if the brief names no place for it>","wallets":[{"chain":"ethereum|base|arbitrum|optimism|polygon|bsc|solana|solana-devnet","address":"<as written>","token":"<token contract or mint, as written>"}]}
 List a wallet only if the brief gives its chain, address and token.`;
 
 async function readBrief(brief: string, use: LlmUse): Promise<{ subject: DiligenceRequest; reading: InvestigationMemo['reading'] }> {
