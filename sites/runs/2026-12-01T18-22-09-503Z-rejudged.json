@@ -1,0 +1,560 @@
+{
+  "report": {
+    "kind": "truvian.sites.rejudge",
+    "of": {
+      "file": "sites/runs/2026-12-01T18-22-09-503Z.json",
+      "sha256": "2438ff6ada794d34578cd62314c49154bb1733663a3073a2d4fb447eb44a3083"
+    },
+    "at": "2026-12-01T20:20:31.211Z",
+    "changes": [
+      "a location echo must name the site's state or country when it names more than the town (src/sites/impact.ts placeMatches): \"Newman, California, United States\" is not Newman, WA",
+      "a Telegraph answer far from both models is reported as doubtful and not used; it holds a near-term impact at WATCH (src/sites/decide.ts)"
+    ],
+    "runs": [
+      {
+        "site": "moree-grain",
+        "checks": [
+          {
+            "key": "moree-grain-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 6.9,
+            "reference": 35.55,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7d5e2cb1aaa28843d3a2e182420d29e423e85f919a18c0524c2733a1ec74f4b",
+            "receipt": "0x561ad629423b43f9165bbfcc05ee61b89cf28c384c520c349065f3163ffa1392",
+            "costUsd": 0.01,
+            "latencyMs": 10936,
+            "error": null
+          },
+          {
+            "key": "moree-grain-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 4.1,
+            "reference": 18.1,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7d5e2cb1aaa28843d3a2e182420d29e423e85f919a18c0524c2733a1ec74f4b",
+            "receipt": "0x561ad629423b43f9165bbfcc05ee61b89cf28c384c520c349065f3163ffa1392",
+            "costUsd": 0.01,
+            "latencyMs": 10936,
+            "error": null
+          },
+          {
+            "key": "moree-grain-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 0.15,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "agrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4937fc0dbd79053d18004e0e342718b5582dceeaef4575e0a7d7bdc444b56039",
+            "receipt": "0x8d1f359a29c79034f236e1997304795bc9ac8fa19aac2a145b9835ad0a232ee4",
+            "costUsd": 0.01,
+            "latencyMs": 11454,
+            "error": null
+          },
+          {
+            "key": "moree-grain-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 16.2,
+            "reference": 46.3,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4937fc0dbd79053d18004e0e342718b5582dceeaef4575e0a7d7bdc444b56039",
+            "receipt": "0x8d1f359a29c79034f236e1997304795bc9ac8fa19aac2a145b9835ad0a232ee4",
+            "costUsd": 0.01,
+            "latencyMs": 11454,
+            "error": null
+          },
+          {
+            "key": "moree-grain-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 31,
+            "reference": 31.6,
+            "reference_from": "Moree Aero (BOM 95527) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Moree, New South Wales, Australia (-29.4628, 149.8416)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa5e661996d03c91f61bbc6d7697f3b0fb638664f1bc48beabc34f940da64e0bf",
+            "receipt": "0xae1f2b54573801239bdf8f70e6fa81b32d097037ea0e7d0af619ac5720762748",
+            "costUsd": 0.01,
+            "latencyMs": 18070,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "harvest-rain",
+            "daysToImpact": 6,
+            "impactDate": "2026-12-08",
+            "hoursOfWarning": 139,
+            "status": "WATCH",
+            "action": "prepare: harvest ready paddocks before the impact day; line up storage and drying for wet grain; confirm on the next run (impact 2026-12-08)",
+            "why": [
+              "harvest-stopping rain, 5 mm or more in a day: in 6 day(s) (2026-12-08, 5.4), forecast by one model only (watch)",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821: precipitation_mm 0 over 72 h"
+            ]
+          },
+          {
+            "threshold": "harvest-heat",
+            "daysToImpact": 12,
+            "impactDate": "2026-12-14",
+            "hoursOfWarning": 283,
+            "status": "WATCH",
+            "action": "prepare: harvest early mornings only; fire unit on standby in the paddock; confirm on the next run (impact 2026-12-14)",
+            "why": [
+              "heat, 40 °C or more: in 12 day(s) (2026-12-14, 41.4), forecast by one model only (watch)",
+              "not used, doubtful: WEATHER_FORECAST_GENERAL from miner 20260821: temp_max_c 6.9 over 72 h, the models say 35.55 (±3 °C)"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "threshold": "harvest-rain",
+            "status": "WATCH"
+          },
+          {
+            "threshold": "harvest-heat",
+            "status": "WATCH"
+          }
+        ]
+      },
+      {
+        "site": "newman-mine",
+        "checks": [
+          {
+            "key": "newman-mine-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 16.9,
+            "reference": 41.7,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "wrong-place",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffbe4264056023652dd561aa09882cf465ec7e8f3d4588d886ef71e34d2d7a52",
+            "receipt": "0x392b8c5ccb743ebf8e460cef3b5df23fde3fda736df7b5609a45050748ecdfbe",
+            "costUsd": 0.01,
+            "latencyMs": 12851,
+            "error": null
+          },
+          {
+            "key": "newman-mine-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 12.4,
+            "reference": 27.65,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "wrong-place",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffbe4264056023652dd561aa09882cf465ec7e8f3d4588d886ef71e34d2d7a52",
+            "receipt": "0x392b8c5ccb743ebf8e460cef3b5df23fde3fda736df7b5609a45050748ecdfbe",
+            "costUsd": 0.01,
+            "latencyMs": 12851,
+            "error": null
+          },
+          {
+            "key": "newman-mine-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 5.45,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "wrong-place",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2ee96c3491acb3a547fad14c8b5706a15d5f25cfa1d3f81cd667698d125cb5b",
+            "receipt": "0xf09b6bcd38b4112b5f71ffe768f16f50ecfbc8848ce79345f66034badb689f53",
+            "costUsd": 0.01,
+            "latencyMs": 24576,
+            "error": null
+          },
+          {
+            "key": "newman-mine-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 25.9,
+            "reference": 44.1,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "wrong-place",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2ee96c3491acb3a547fad14c8b5706a15d5f25cfa1d3f81cd667698d125cb5b",
+            "receipt": "0xf09b6bcd38b4112b5f71ffe768f16f50ecfbc8848ce79345f66034badb689f53",
+            "costUsd": 0.01,
+            "latencyMs": 24576,
+            "error": null
+          },
+          {
+            "key": "newman-mine-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 41.1,
+            "reference": 40.6,
+            "reference_from": "Newman Airport (BOM 94317) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Newman, Western Australia, Australia (-23.3564, 119.7355)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7f94585c21d4877c4e8834d800986d251b2f401d470ca18f01b81208e35ebbf8",
+            "receipt": "0x3e0af3343d62bf97e05ad8ada578c1da6c6ad7f58438574d3c9f1140b7695d45",
+            "costUsd": 0.01,
+            "latencyMs": 29827,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "heat-stress",
+            "daysToImpact": 1,
+            "impactDate": "2026-12-03",
+            "hoursOfWarning": 22,
+            "status": "WATCH",
+            "action": "prepare: switch outdoor crews to the heat work/rest roster from the impact day; move heavy outdoor tasks to night shift; confirm on the next run (impact 2026-12-03)",
+            "why": [
+              "heat, 42 °C or more: in 1 day(s) (2026-12-03, 43), forecast by one model only (watch)",
+              "not used: WEATHER_FORECAST_GENERAL from miner 20260821: temp_max_c 16.9 over 72 h was answered for \"Newman, California, United States\""
+            ]
+          },
+          {
+            "threshold": "lifting-wind",
+            "daysToImpact": 12,
+            "impactDate": "2026-12-14",
+            "hoursOfWarning": 286,
+            "status": "WATCH",
+            "action": "prepare: reschedule crane and elevated work away from the impact day; confirm on the next run (impact 2026-12-14)",
+            "why": [
+              "gusts of 70 km/h or more: in 12 day(s) (2026-12-14, 85.7), forecast by one model only (watch)",
+              "not used: STORM_ALERT_GENERAL from miner 20260821: peak_gust_kmh 25.9 over 72 h was answered for \"Newman, California, United States\""
+            ]
+          }
+        ],
+        "before": [
+          {
+            "threshold": "heat-stress",
+            "status": "WATCH"
+          },
+          {
+            "threshold": "lifting-wind",
+            "status": "WATCH"
+          }
+        ]
+      },
+      {
+        "site": "longreach-cattle",
+        "checks": [
+          {
+            "key": "longreach-cattle-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 35.7,
+            "reference": 36.95,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8faacae53a518ca5d963c3b53257f450cc6b8a7997aaa43970a5619a8f67c496",
+            "receipt": "0x7fe9ea5831962de37504c1bd0881572ff0208a26193ac30f86df5d3844fec083",
+            "costUsd": 0.01,
+            "latencyMs": 11648,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 24.3,
+            "reference": 23.85,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8faacae53a518ca5d963c3b53257f450cc6b8a7997aaa43970a5619a8f67c496",
+            "receipt": "0x7fe9ea5831962de37504c1bd0881572ff0208a26193ac30f86df5d3844fec083",
+            "costUsd": 0.01,
+            "latencyMs": 11648,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 7.55,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "disagrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xad909e6411aa6d8496804f873f9ab8595cf9afdfac27310d3cde1231ecc4fdcc",
+            "receipt": "0xc3c4843b61fa1d6bcb87856f4591e77c457a8d7a83825ed16781628c2b01cea7",
+            "costUsd": 0.01,
+            "latencyMs": 27715,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 44.6,
+            "reference": 51.15,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xad909e6411aa6d8496804f873f9ab8595cf9afdfac27310d3cde1231ecc4fdcc",
+            "receipt": "0xc3c4843b61fa1d6bcb87856f4591e77c457a8d7a83825ed16781628c2b01cea7",
+            "costUsd": 0.01,
+            "latencyMs": 27715,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 35.7,
+            "reference": 37.1,
+            "reference_from": "Longreach Aero (BOM 94346) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia (-23.4421, 144.2492)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x50fc073438d69edb8620789663f0ae39db4ad03861d0d0ce03871b6455c7453a",
+            "receipt": "0x5c9bbb254f15e2fb6734c06edeff710c8654fa21963966e194ff5ec2882b01f2",
+            "costUsd": 0.01,
+            "latencyMs": 33540,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "water-heat",
+            "daysToImpact": 5,
+            "impactDate": "2026-12-07",
+            "hoursOfWarning": 116,
+            "status": "ACT",
+            "action": "daily water-point runs from the day before impact (impact 2026-12-07, 5 day(s), about 116 h of warning)",
+            "why": [
+              "heat, 40 °C or more: in 5 day(s) (2026-12-07, 40.3), forecast by both models",
+              "consistent: WEATHER_FORECAST_GENERAL from miner 20260821: temp_max_c 35.7 over 72 h"
+            ]
+          },
+          {
+            "threshold": "road-cut",
+            "daysToImpact": null,
+            "impactDate": null,
+            "hoursOfWarning": null,
+            "status": "CLEAR",
+            "action": "no change to plans",
+            "why": [
+              "no road-cutting rain, 25 mm or more in a day forecast through 2026-12-15",
+              "not used, doubtful: STORM_ALERT_GENERAL from miner 20260821: precipitation_mm 0 over 72 h, the models say 7.55 (±max(5 mm, 50%))"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "threshold": "water-heat",
+            "status": "ACT"
+          },
+          {
+            "threshold": "road-cut",
+            "status": "CLEAR"
+          }
+        ]
+      },
+      {
+        "site": "dodge-feedlot",
+        "checks": [
+          {
+            "key": "dodge-feedlot-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 16,
+            "reference": 20.05,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35a637eef6cdfbcef54b4958efaf35cd6375fc38a7602a095961ac23e3d23e48",
+            "receipt": "0x1634c5cdac46a5240b466861e364f3d2cbba4073a126687d3c27e21598b11f92",
+            "costUsd": 0.01,
+            "latencyMs": 12538,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": -2.9,
+            "reference": -1.4,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35a637eef6cdfbcef54b4958efaf35cd6375fc38a7602a095961ac23e3d23e48",
+            "receipt": "0x1634c5cdac46a5240b466861e364f3d2cbba4073a126687d3c27e21598b11f92",
+            "costUsd": 0.01,
+            "latencyMs": 12538,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 1.71,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "agrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x269b0a8d42a6426415d401b15c4ebb69d0af0c3c4fc0a0d394f70f90758721f7",
+            "receipt": "0x970e41cd39b28f8ee5ce15d766fdcdad894bb7bd5afe6c7f1e57ba22f61d5f86",
+            "costUsd": 0.01,
+            "latencyMs": 23173,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 19.1,
+            "reference": 48.05,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "disagrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x269b0a8d42a6426415d401b15c4ebb69d0af0c3c4fc0a0d394f70f90758721f7",
+            "receipt": "0x970e41cd39b28f8ee5ce15d766fdcdad894bb7bd5afe6c7f1e57ba22f61d5f86",
+            "costUsd": 0.01,
+            "latencyMs": 23173,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": null,
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 1707705,
+            "error": "The operation was aborted due to timeout"
+          },
+          {
+            "key": "dodge-feedlot-verify-170041",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "170041",
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 993881,
+            "error": "fetch failed"
+          },
+          {
+            "key": "dodge-feedlot-verify-9603",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "9603",
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 4,
+            "error": "fetch failed"
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "cold-stress",
+            "daysToImpact": null,
+            "impactDate": null,
+            "hoursOfWarning": null,
+            "status": "CLEAR",
+            "action": "no change to plans",
+            "why": [
+              "no cold, minimum of -10 °C or lower forecast through 2026-12-14",
+              "consistent: WEATHER_FORECAST_GENERAL from miner 20260821: temp_min_c -2.9 over 72 h"
+            ]
+          },
+          {
+            "threshold": "wet-pens",
+            "daysToImpact": 5,
+            "impactDate": "2026-12-06",
+            "hoursOfWarning": 108,
+            "status": "WATCH",
+            "action": "prepare: scrape pens and stock feed before the impact day; confirm on the next run (impact 2026-12-06)",
+            "why": [
+              "wet pens, 10 mm or more of precipitation in a day: in 5 day(s) (2026-12-06, 29.3), forecast by one model only (watch)",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821: precipitation_mm 0 over 72 h"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "threshold": "cold-stress",
+            "status": "CLEAR"
+          },
+          {
+            "threshold": "wet-pens",
+            "status": "WATCH"
+          }
+        ]
+      }
+    ]
+  },
+  "signature": {
+    "sha256": "4bb1cab7f59542a93fbc238400d8431db39d987ae13c41dc8f6bf9baa7f6d90b",
+    "message": "Truvian Shield memo sha256:4bb1cab7f59542a93fbc238400d8431db39d987ae13c41dc8f6bf9baa7f6d90b",
+    "signature": null,
+    "signer": null
+  }
+}

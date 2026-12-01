@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truvian check: claim, link and product verdicts with Telegraph evidence</title>
+<style>
+  :root { --ink:#16181d; --muted:#5b6170; --line:#e3e5ea; --bg:#f7f8fa; --card:#fff;
+          --ok:#1f7a4d; --warn:#9a5b00; --bad:#b3261e; --unk:#4a5160; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:920px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .lede { color:var(--muted); margin:0 0 20px; }
+  form { display:none; gap:8px; margin:0 0 20px; flex-wrap:wrap; }
+  form.live { display:flex; }
+  form select, form input, form button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  form input { flex:1 1 320px; }
+  form button { background:var(--ink); color:#fff; border-color:var(--ink); cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 16px; }
+  .head { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  .kind { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .input { font-weight:600; word-break:break-word; margin:2px 0 6px; }
+  .label { color:var(--muted); font-size:13px; }
+  .badge { border-radius:999px; padding:4px 12px; font-weight:600; font-size:14px; white-space:nowrap; border:1px solid currentColor; }
+  .confident.bad, .disputed { color:var(--bad); } .confident.good { color:var(--ok); }
+  .tentative { color:var(--warn); } .unknown { color:var(--unk); }
+  .verdict { font-size:17px; font-weight:700; margin:10px 0 4px; }
+  .price { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; }
+  ul.why { margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:13px; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; font-weight:600; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { text-align:left; padding:6px 6px; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td.ans { max-width:300px; word-break:break-word; }
+  .no { color:var(--bad); } .yes { color:var(--ok); }
+  code { font-size:12px; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:24px; }
+  .compact main { padding:0; } .compact h1, .compact .lede, .compact footer { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Is it true? Is it safe? Is that the real price?</h1>
+  <p class="lede">Each verdict below was bought through Telegraph: every answer shows the miner that gave it, whether it counted, its receipt, its signal and what it cost. When the evidence is missing, unsourced or comes from a miner with a known problem, the check says <b>Unknown</b> instead of guessing.</p>
+
+  <form id="ask" aria-label="Run a new check">
+    <select id="kind"><option value="claim">Claim</option><option value="url">Link</option><option value="product">Product listing</option></select>
+    <input id="text" placeholder="Paste a claim, a link or a product listing" required>
+    <button type="submit">Check (about $0.02)</button>
+  </form>
+
+  <div id="cards"><p class="lede">Loading…</p></div>
+
+  <footer>
+    Truvian consumer check (Telegraph Season II, Mission 07). Answers are paid from Truvian's Telegraph escrow in test USDC on Ethereum Sepolia; prices are what each answer was billed. A link with no warning is never called safe. Rules: <code>src/consumerCheck/check.ts</code>; known miner problems: <code>src/consumerCheck/trust.ts</code>. Signals resolve at devnode.telegraphprotocol.com.
+  </footer>
+</main>
+<script src="latest.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('compact')) document.body.className = 'compact';
+  var only = params.get('id');
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  // Links under test are shown as text, never as clickable links, and phishing hosts are defanged.
+  function shownInput(r) {
+    var i = r.input;
+    if (i.kind === 'url') return (r.verdict.label.indexOf('Dangerous') === 0 || r.verdict.label.indexOf('Caution') === 0) ? i.url.replace(/\./g, '[.]').replace(/^http/, 'hxxp') : i.url;
+    return i.kind === 'claim' ? '“' + i.text + '”' : i.listing;
+  }
+  function tone(r) {
+    var c = r.verdict.confidence, l = r.verdict.label;
+    if (c !== 'confident') return c;
+    return 'confident ' + (/^(Dangerous|Likely false|Price does not match)/.test(l) ? 'bad' : 'good');
+  }
+  function short(ans) {
+    if (!ans) return '';
+    var keep = {};
+    ['verdict', 'safe', 'detections', 'price', 'currency', 'product', 'in_stock', 'authentic'].forEach(function (k) { if (ans[k] !== undefined && ans[k] !== null) keep[k] = ans[k]; });
+    var s = JSON.stringify(Object.keys(keep).length ? keep : ans);
+    return s.length > 220 ? s.slice(0, 220) + '…' : s;
+  }
+  function card(c) {
+    var r = c.result;
+    var rows = (r.evidence || []).map(function (e) {
+      var sig = e.signal ? el('a', { href: e.signal, target: '_blank', rel: 'noopener', text: 'signal' }) : '–';
+      return el('tr', {}, [
+        el('td', { text: e.intent + (e.route === 'pinned' ? ' (2nd opinion)' : '') }),
+        el('td', { text: (e.minerId || '?') + (e.minerName ? ' ' + e.minerName : '') }),
+        el('td', { 'class': 'ans', text: e.error ? 'failed: ' + e.error.slice(0, 160) : short(e.answer) }),
+        el('td', { 'class': e.usable ? 'yes' : 'no', text: e.usable ? 'counted' : 'not counted: ' + (e.notUsable || '') }),
+        el('td', {}, [sig, e.receipt ? el('div', {}, [el('code', { text: e.receipt.slice(0, 10) + '…', title: e.receipt })]) : null]),
+        el('td', { text: e.costUsd === null || e.costUsd === undefined ? '–' : '$' + e.costUsd.toFixed(2) })
+      ]);
+    });
+    var table = el('table', {}, [el('tr', {}, ['Intent', 'Miner', 'Answer', 'Used?', 'Proof', 'Cost'].map(function (h) { return el('th', { text: h }); }))].concat(rows));
+    var indep = (r.independent || []).map(function (x) { return el('li', { text: x.name + ' (read ' + x.readAt + '): ' + x.finding }); });
+    return el('div', { 'class': 'card', id: r.input.id }, [
+      el('div', { 'class': 'head' }, [
+        el('div', {}, [
+          el('div', { 'class': 'kind', text: r.input.kind + (r.label ? ' · ' + r.label : '') }),
+          el('div', { 'class': 'input', text: shownInput(r) })
+        ]),
+        el('span', { 'class': 'badge ' + tone(r), text: r.verdict.confidence })
+      ]),
+      el('div', { 'class': 'verdict ' + tone(r), text: r.verdict.label }),
+      el('div', { 'class': 'price', text: 'Price of this check: $' + Number(r.priceUsd).toFixed(2) + ' for ' + r.asks + ' Telegraph answer(s) · ' + (r.latencyMs / 1000).toFixed(1) + ' s · checked ' + r.checkedAt }),
+      el('ul', { 'class': 'why' }, (r.verdict.why || []).map(function (w) { return el('li', { text: w }); })),
+      el('details', {}, [el('summary', { text: 'Telegraph evidence (' + (r.evidence || []).length + ')' }), table,
+        indep.length ? el('div', {}, [el('p', { 'class': 'label', text: 'Checked independently by Truvian:' }), el('ul', { 'class': 'why' }, indep)]) : null,
+        r.source ? el('p', { 'class': 'label', text: 'About this example: ' + r.source }) : null,
+        c.runFile ? el('p', { 'class': 'label', text: 'Signed record: ' + c.runFile + (c.runSha256 ? ' (sha256 ' + c.runSha256.slice(0, 16) + '…)' : '') }) : null])
+    ]);
+  }
+  function render(cards) {
+    var box = document.getElementById('cards');
+    box.textContent = '';
+    cards.filter(function (c) { return !only || c.result.input.id === only; }).forEach(function (c) { box.appendChild(card(c)); });
+    if (!box.childNodes.length) box.appendChild(el('p', { 'class': 'lede', text: 'No checks to show.' }));
+  }
+  var data = window.TRUVIAN_CHECK_CARDS;
+  render(data ? data.cards : []);
+
+  // Live mode: only when this page is served by src/scripts/consumer-check-serve.ts (same origin /api/check).
+  fetch('api/health').then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+    if (!h || !h.live) return;
+    var form = document.getElementById('ask');
+    form.className = 'live';
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var kind = document.getElementById('kind').value, text = document.getElementById('text').value.trim();
+      var body = kind === 'url' ? { kind: kind, url: text } : kind === 'claim' ? { kind: kind, text: text } : { kind: kind, listing: text };
+      form.querySelector('button').textContent = 'Checking…';
+      fetch('api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          form.querySelector('button').textContent = 'Check (about $0.02)';
+          if (res.error) { alert(res.error); return; }
+          var box = document.getElementById('cards');
+          box.insertBefore(card({ result: res }), box.firstChild);
+        });
+    });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
