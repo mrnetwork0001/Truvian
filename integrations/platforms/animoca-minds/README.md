@@ -123,5 +123,4 @@ live: liquidity and news have therefore not yet been shown working end to end.
   a Skill from a conversation, and its internal schema for the four parts is not
   published, so the JSON files are the content to give the Mind, not a format
   Minds is known to import. Whether **My Connections** lists a custom HTTP API is
-  unknown. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec, so external apps with a key can call
-  it until the operator deploys it.
+  unknown. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec, so external apps with a key can call it.
