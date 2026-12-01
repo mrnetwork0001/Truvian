@@ -342,7 +342,10 @@ export class Desk {
   /** One extra answer from the best-ranked miner not already asked. */
   async secondOpinion(tool: string, intent: string, params: Record<string, unknown>, exclude: string[], maxUsd?: number): Promise<AskResult> {
     checkIntentName(intent);
-    const second = await this.secondMiner(intent, exclude, maxUsd);
+    // A second opinion is from someone else: every miner that already answered this question in the session is excluded too
+    const same = JSON.stringify(params);
+    const asked = this.guard.evidence.filter((e) => e.intent === intent && JSON.stringify(e.params) === same && e.minerId).map((e) => e.minerId!);
+    const second = await this.secondMiner(intent, [...exclude, ...asked], maxUsd);
     if (typeof second === 'string') return { intent, ok: false, fields: null, used: null, evidence: [], recovery: null, refused: second, error: second };
     const got = await this.one(tool, intent, params, maxUsd === undefined ? {} : { maxUsd }, 'second-opinion', { minerId: second.minerId, priceUsd: second.priceUsd });
     if ('refused' in got) return { intent, ok: false, fields: null, used: null, evidence: [], recovery: null, refused: got.refused, error: got.refused };

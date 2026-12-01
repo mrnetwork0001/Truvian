@@ -102,6 +102,15 @@ t('desk: an answer without the scored field is recovered from the best-ranked ot
   assert.equal(a.evidence[1]!.purpose, 'second-opinion');
 });
 
+t('desk: a second opinion never goes back to a miner that already answered the same question', async () => {
+  const { port, calls } = fakePort((_i, _p, miner) => ({ minerId: miner ?? 'm1', fields: { price_usd: 1700 } }));
+  const d = new Desk(port, guard());
+  await d.ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });
+  const s = await d.secondOpinion('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' }, []);
+  assert.equal(s.ok, true);
+  assert.deepEqual(calls.map((c) => c.miner), [null, 'm2'], 'm1 answered first, so the caller need not name it');
+});
+
 t('desk: a refused request is not retried on another miner', async () => {
   const { port, calls } = fakePort(() => ({ ok: false, refused: true, error: 'http 402' }));
   const a = await new Desk(port, guard()).ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });
