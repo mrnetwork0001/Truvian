@@ -84,6 +84,15 @@ r.telegraph.receipt  // the escrow receipt for that answer
 r.payment.explorer   // the Monad settlement</code></pre>
 <p>The payment settles only after an answer came back and while the buyer is still connected, so an unanswered or abandoned ask costs nothing. Every sale is in <a href="/monad/v1/ledger">/monad/v1/ledger</a>. Testnet only: test USDC, no real money.</p>
 
+<h2 id="solana">Settled on Solana</h2>
+<p>The <code>/solana/v1</code> routes sell the same intelligence over x402 version 2 on Solana devnet (network <code>solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1</code>, scheme <code>exact</code>, settled through the x402.org facilitator, which pays the fee). <code>POST /solana/v1/ask</code> is $0.02 an answer; <code>POST /solana/v1/pretrade</code> is $0.05 for a GO / REVIEW / BLOCK check before a swap, combining Steady's pool-liquidity miner, Truvian's supply miner and the mint's issuer powers. A payment settles only after an answer came back, is read back on chain before the answer is returned, cannot be used twice, and each wallet has a daily cap. Every sale is in <a href="/solana/v1/ledger">/solana/v1/ledger</a>. Devnet only.</p>
+
+<h2 id="platform">Tools for agent platforms</h2>
+<p><code>/api/platform/v1</code> exposes seven tools for Coze, Tencent Cloud ADP, Animoca Minds and any HTTP client: <code>list-intents</code> (free), <code>ask-intent</code>, <code>second-opinion</code>, <code>verify-claim</code>, <code>counterparty-check</code>, <code>payment-check</code> and <code>token-intel</code>. Paid tools need a platform key in <code>X-Api-Key</code>; each key has a daily spend cap and every call a per-call cap. Every answer returns its miner, rank, cost and escrow receipt. OpenAPI documents: <a href="/api/platform/v1/openapi/full">full</a>, <a href="/api/platform/v1/openapi/coze">Coze</a>, <a href="/api/platform/v1/openapi/adp">ADP</a>, <a href="/api/platform/v1/openapi/minds">Minds</a>.</p>
+
+<h2 id="erc8004">Find Truvian on ERC-8004</h2>
+<p>Truvian is agent 11510 in the ERC-8004 identity registry on Ethereum Sepolia (<code>0x8004A818BFB912233c491871b3d84c89A494BD9e</code>), registered on 1 Dec 2026. Its registration file, with the services above, is at <a href="/agent-registration.json">/agent-registration.json</a>.</p>
+
 <h2 id="verify">Verifying a memo</h2>
 <p>A memo's digest is SHA-256 over its canonical JSON (keys sorted, no spaces; <code>canonicalJson</code> in <code>src/shield/memo.ts</code>). The signed message is <code>Truvian Shield memo sha256:&lt;digest&gt;</code> under EIP-191. <code>POST /api/memo/verify</code> answers <code>{sha256, message, recoveredSigner, signedByThisShield, shieldSigner}</code>; any EIP-191 library recovers the same signer offline. Change one field and it fails.</p>
 
