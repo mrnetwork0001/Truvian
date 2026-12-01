@@ -9,7 +9,7 @@
  * receipt and the node's signal URL. Asks go through askTypedIntent (one
  * routed, paid ask per question). Never throws.
  */
-import { BLOCKED_MINER_IDS, askTypedIntent, type TypedAnswer } from '../shield/telegraph.js';
+import { BLOCKED_MINER_IDS, askPinnedIntent, askTypedIntent, type TypedAnswer } from '../shield/telegraph.js';
 
 export const SIGNAL_URL = 'https://devnode.telegraphprotocol.com/engine/v1/signal/';
 /** What one routed ask has cost since 21 Nov (one miner call). Used to reserve budget before an ask. */
@@ -30,6 +30,8 @@ export interface Bought {
   costUsd: number | null;
   latencyMs: number;
   error: string | null;
+  /** Set when the ask named its miner (POST /engine/ask/{minerId}) instead of being routed */
+  pinnedTo?: string;
 }
 
 /** Miners on Truvian's do-not-ask list (BLOCKED_MINER_IDS in telegraph.ts): their answers are never used as evidence. */
@@ -56,15 +58,19 @@ export function boughtFrom(key: string, label: string, a: TypedAnswer): Bought {
 
 export interface Buyer {
   ask(key: string, label: string, intent: string, params: Record<string, unknown>, question?: string): Promise<Bought>;
+  /** One pinned ask to a named miner (catalog id), within the same budget; `priceUsd` is that miner's listed price */
+  askPinned(key: string, label: string, minerId: string, intent: string, params: Record<string, unknown>, priceUsd?: number): Promise<Bought>;
   readonly bought: Bought[];
   spentUsd(): number;
 }
 
 type AskFn = (intent: string, params: Record<string, unknown>, question: string) => Promise<TypedAnswer>;
+type PinnedFn = (minerId: string, intent: string, params: Record<string, unknown>) => Promise<TypedAnswer>;
 
-export function createBuyer(opts: { budgetUsd: number; maxInFlight?: number; askFn?: AskFn; log?: (line: string) => void }): Buyer {
+export function createBuyer(opts: { budgetUsd: number; maxInFlight?: number; askFn?: AskFn; pinnedFn?: PinnedFn; log?: (line: string) => void }): Buyer {
   const max = Math.max(1, Math.min(2, opts.maxInFlight ?? 2));
   const askFn = opts.askFn ?? askTypedIntent;
+  const pinnedFn = opts.pinnedFn ?? askPinnedIntent;
   const bought: Bought[] = [];
   let open = 0;
   let reserved = 0;
@@ -78,28 +84,39 @@ export function createBuyer(opts: { budgetUsd: number; maxInFlight?: number; ask
     open--;
     waiting.shift()?.();
   };
+  const run = async (key: string, label: string, intent: string, params: Record<string, unknown>, priceUsd: number, call: () => Promise<TypedAnswer>, pinnedTo?: string) => {
+    await slot();
+    try {
+      if (spent + reserved + priceUsd > opts.budgetUsd + 1e-9) {
+        const b: Bought = { key, label, intent, params, ok: false, fields: null, minerId: pinnedTo ?? null, minerName: null, servedRank: null, receipt: null, signal: null, costUsd: null, latencyMs: 0, error: `not asked: the run's Telegraph budget of $${opts.budgetUsd} would be exceeded` };
+        if (pinnedTo) b.pinnedTo = pinnedTo;
+        bought.push(b);
+        return b;
+      }
+      reserved += priceUsd;
+      const a = await call();
+      reserved -= priceUsd;
+      spent += a.costUsd ?? 0;
+      const b = boughtFrom(key, label, a);
+      if (pinnedTo) {
+        b.pinnedTo = pinnedTo;
+        if (!b.minerId) b.minerId = pinnedTo;
+      }
+      bought.push(b);
+      opts.log?.(`  telegraph ${key}${pinnedTo ? ` (pinned ${pinnedTo})` : ''}: ${b.ok ? `miner ${b.minerId} ${JSON.stringify(b.fields).slice(0, 120)}` : `FAILED ${b.error}`}`);
+      return b;
+    } finally {
+      release();
+    }
+  };
   return {
     bought,
     spentUsd: () => Number(spent.toFixed(6)),
-    async ask(key, label, intent, params, question) {
-      await slot();
-      try {
-        if (spent + reserved + ASK_USD > opts.budgetUsd + 1e-9) {
-          const b: Bought = { key, label, intent, params, ok: false, fields: null, minerId: null, minerName: null, servedRank: null, receipt: null, signal: null, costUsd: null, latencyMs: 0, error: `not asked: the run's Telegraph budget of $${opts.budgetUsd} would be exceeded` };
-          bought.push(b);
-          return b;
-        }
-        reserved += ASK_USD;
-        const a = await askFn(intent, params, question ?? label);
-        reserved -= ASK_USD;
-        spent += a.costUsd ?? 0;
-        const b = boughtFrom(key, label, a);
-        bought.push(b);
-        opts.log?.(`  telegraph ${key}: ${b.ok ? `miner ${b.minerId} ${JSON.stringify(b.fields).slice(0, 120)}` : `FAILED ${b.error}`}`);
-        return b;
-      } finally {
-        release();
-      }
+    ask(key, label, intent, params, question) {
+      return run(key, label, intent, params, ASK_USD, () => askFn(intent, params, question ?? label));
+    },
+    askPinned(key, label, minerId, intent, params, priceUsd = ASK_USD) {
+      return run(key, label, intent, params, priceUsd, () => pinnedFn(minerId, intent, params), minerId);
     },
   };
 }
