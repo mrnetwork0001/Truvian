@@ -76,6 +76,20 @@ const budget = Number(process.env.LEGAL_PACK_BUDGET_USD) > 0 ? Number(process.en
 mkdirSync(dir, { recursive: true });
 const log = (s: string) => console.error(s);
 
+// The previous version of this subject's pack: its answers are reused while fresh, and the new version links to its digest
+const prior = readdirSync(dir).filter((f) => /^legal-pack-.*\.json$/.test(f)).sort()
+  .map((f) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')) as { pack: LegalPack; sha256: string }; } catch { return null; } })
+  .filter((x): x is { pack: LegalPack; sha256: string } => !!x && x.pack?.subject?.id === subject.id);
+const prev = prior[prior.length - 1] ?? null;
+const reuseHours = process.env.LEGAL_PACK_REUSE_HOURS !== undefined && Number.isFinite(Number(process.env.LEGAL_PACK_REUSE_HOURS)) ? Number(process.env.LEGAL_PACK_REUSE_HOURS) : 24;
+/** Answers in a pack, whichever version of the format it was written in. */
+function answersIn(p: LegalPack): Bought[] {
+  const ev = p.evidence as unknown as { telegraph?: Bought[]; entities?: EntityEvidence[]; tests?: Array<{ registry: Bought | null; sanctions: Bought | null }> };
+  if (Array.isArray(ev.telegraph)) return ev.telegraph;
+  return [...(ev.entities ?? []).flatMap((e) => [e.registry, e.sanctions, e.filings, e.news]), ...(ev.tests ?? []).flatMap((t) => [t.registry, t.sanctions])].filter((b): b is Bought => !!b);
+}
+const reusable = prev ? answersIn(prev.pack).filter((b) => b.ok && Date.now() - Date.parse(b.boughtAt) < reuseHours * 3_600_000) : [];
+
 const custody: Custody[] = [];
 const keep = (c: Custody | Custody[]) => { for (const x of [c].flat()) custody.push(x); };
 
@@ -119,6 +133,13 @@ for (const t of subject.tests) {
 }
 log(`buying ${asks.length} Telegraph answers (about $0.01 each)...`);
 const bought: Bought[] = [];
+for (const a of [...asks]) {
+  const old = reusable.find((b) => b.ref === a.ref && b.intent === a.intent && canonicalJson(b.params) === canonicalJson(a.params));
+  if (!old) continue;
+  bought.push({ ...old, reusedFrom: old.reusedFrom ?? prev!.sha256 });
+  asks.splice(asks.indexOf(a), 1);
+}
+if (bought.length) log(`reusing ${bought.length} answers bought for pack v${prev!.pack.packVersion} (${prev!.sha256.slice(0, 12)}) within ${reuseHours} h; buying ${asks.length}`);
 let spent = 0, next = 0;
 const worker = async () => {
   while (next < asks.length) {
@@ -205,10 +226,6 @@ if (cfg) {
 }
 
 // 6. Version, hash, sign, write
-const prior = readdirSync(dir).filter((f) => /^legal-pack-.*\.json$/.test(f)).sort()
-  .map((f) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')) as { pack: LegalPack; sha256: string }; } catch { return null; } })
-  .filter((x): x is { pack: LegalPack; sha256: string } => !!x && x.pack?.subject?.id === subject.id);
-const prev = prior[prior.length - 1] ?? null;
 const escrowAfter = await apiKeyBalanceUsd();
 const cost = packCost(bought, allFindings, { usd: llmUsd(use, price), tokens: use?.totalTokens ?? null });
 const pack: LegalPack = {
@@ -224,7 +241,7 @@ const pack: LegalPack = {
   recommendation,
   recommendationRule: rule,
   evidence: inputs,
-  receipts: [...bought].sort((x, y) => (x.ref < y.ref ? -1 : 1)).map((x) => ({ ref: x.ref, intent: x.intent, minerId: x.minerId, ok: x.ok, costUsd: x.costUsd, receiptHash: x.receipt?.hash ?? null, signalUrl: x.signalUrl, boughtAt: x.boughtAt, latencyMs: x.latencyMs })),
+  receipts: [...bought].sort((x, y) => (x.ref < y.ref ? -1 : 1)).map((x) => ({ ref: x.ref, intent: x.intent, minerId: x.minerId, ok: x.ok, costUsd: x.costUsd, receiptHash: x.receipt?.hash ?? null, signalUrl: x.signalUrl, boughtAt: x.boughtAt, latencyMs: x.latencyMs, reusedFrom: x.reusedFrom ?? null })),
   custody,
   changesSincePrevious: diffFindings(prev ? [...prev.pack.entities.flatMap((x) => x.findings), ...prev.pack.group.findings] : null, allFindings, prev?.sha256 ?? null),
   summary,
@@ -240,5 +257,5 @@ const signed = await signAnyMemo(pack);
 const file = join(dir, `legal-pack-${createdAt.replace(/[:.]/g, '-')}.json`);
 writeFileSync(file, JSON.stringify({ pack, ...signed }, null, 2));
 log(`pack v${pack.packVersion} ${signed.sha256} ${signed.signer ? `signed by ${signed.signer}` : 'unsigned'}`);
-log(`cost: Telegraph $${cost.telegraphUsd} (${cost.answered}/${cost.telegraphAsks} answered, ${cost.receipts} receipts), model $${cost.llmUsd ?? 'n/a'} (${cost.llmTokens ?? 'n/a'} tokens), total $${cost.totalUsd}; ${cost.verifiedItems} verified items, $${cost.costPerVerifiedItemUsd ?? 'n/a'} each; escrow $${escrowBefore} -> $${escrowAfter}; ${Math.round(pack.latencyMs / 1000)} s`);
+log(`cost: Telegraph $${cost.telegraphUsd} new + $${cost.reusedUsd} reused (${cost.reusedAnswers}), possibly billed timeouts $${cost.possiblyBilledUsd} (${cost.answered}/${cost.telegraphAsks} answered, ${cost.receipts} receipts), model $${cost.llmUsd ?? 'n/a'} (${cost.llmTokens ?? 'n/a'} tokens), total $${cost.totalUsd}; ${cost.verifiedItems} verified items, $${cost.costPerVerifiedItemUsd ?? 'n/a'} each; escrow $${escrowBefore} -> $${escrowAfter}; ${Math.round(pack.latencyMs / 1000)} s`);
 log(`-> ${file}`);

@@ -23,7 +23,7 @@ import { memoDigest } from '../shield/memo.js';
 import type { CitationCheck, CaspRow, CompaniesHouseProfile, CompaniesHouseSearch, EdgarProfile, GleifRecord } from './sources.js';
 import { core, type ListScreen } from './sanctionsLists.js';
 import type { Custody } from './custody.js';
-import { JURISDICTIONS, type JurisdictionContext } from './jurisdictions.js';
+import { JURISDICTIONS, type JurisdictionContext, type SanctionsListId } from './jurisdictions.js';
 
 // ---------------------------------------------------------------------------
 // Input: the subject group and the test cases
@@ -132,6 +132,8 @@ export interface Bought {
   latencyMs: number;
   boughtAt: string;
   error: string | null;
+  /** Digest of the earlier pack version this answer was bought for, when it is reused instead of bought again */
+  reusedFrom?: string;
 }
 
 export const SIGNAL_BASE = 'https://devnode.telegraphprotocol.com/engine/v1/signal/';
@@ -268,24 +270,30 @@ export function registryFindings(e: PackEntity, b: Bought | null, g: GleifRecord
   const out = [...own];
   const legal = str(b.fields.legal_name), id = str(b.fields.registration_id), jur = str(b.fields.jurisdiction);
   const refs = [b.ref, `gleif:${e.lei}`];
+  // A registry answer that gives the LEI as its registration id most likely read GLEIF itself: agreeing with
+  // GLEIF is then one source, not two. It still counts as an answer; it does not count as independent proof.
+  const fromGleif = !!id && normId(id) === normId(g.lei);
+  const n = fromGleif ? 1 : 2;
+  const via = fromGleif ? ' The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.' : '';
+  if (fromGleif) out.push(f(e.key, 'registry.not_independent', 'info', 'Telegraph\'s registry answer is not independent of GLEIF', `It returned registration id ${id}, which is the LEI, not the ${JURISDICTIONS[e.jurisdiction]?.registry.authority ?? 'registry'} number ${g.registeredAs ?? ''}. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).`, refs));
   if (legal) out.push(core(legal) === core(g.legalName)
-    ? f(e.key, 'registry.name_agrees', 'pass', 'Legal name verified', `Telegraph "${legal}" and GLEIF "${g.legalName}" agree.`, refs, 2)
+    ? f(e.key, 'registry.name_agrees', 'pass', 'Legal name: Telegraph and GLEIF agree', `Telegraph "${legal}" and GLEIF "${g.legalName}".${via}`, refs, n)
     : f(e.key, 'registry.name_disagrees', 'review', 'Sources disagree on the legal name', `Telegraph says "${legal}"; GLEIF says "${g.legalName}".`, refs));
   if (id) {
     const ok = normId(id) === normId(g.registeredAs ?? '') || normId(id) === normId(g.lei);
     out.push(ok
-      ? f(e.key, 'registry.id_agrees', 'pass', 'Registry number verified', `Telegraph ${id}; GLEIF ${g.registeredAs} / ${g.lei}.`, refs, 2)
+      ? f(e.key, 'registry.id_agrees', 'pass', fromGleif ? 'Identifier: Telegraph returns the LEI' : 'Registry number: Telegraph and GLEIF agree', `Telegraph ${id}; GLEIF ${g.registeredAs} / ${g.lei}.${via}`, refs, n)
       : f(e.key, 'registry.id_disagrees', 'review', 'Sources disagree on the registry number', `Telegraph says ${id}; GLEIF records ${g.registeredAs ?? 'none'} (LEI ${g.lei}).`, refs));
   }
   if (typeof b.fields.active === 'boolean') {
     const gActive = g.entityStatus === 'ACTIVE';
     out.push(b.fields.active === gActive
-      ? f(e.key, 'registry.status_agrees', 'pass', `Status verified: ${gActive ? 'active' : 'inactive'}`, `Telegraph active=${b.fields.active}; GLEIF entity status ${g.entityStatus}.`, refs, 2)
+      ? f(e.key, 'registry.status_agrees', 'pass', `Status: Telegraph and GLEIF agree (${gActive ? 'active' : 'inactive'})`, `Telegraph active=${b.fields.active}; GLEIF entity status ${g.entityStatus}.${via}`, refs, n)
       : f(e.key, 'registry.status_disagrees', b.fields.active ? 'review' : 'block', 'Sources disagree on whether the entity is active', `Telegraph active=${b.fields.active}; GLEIF entity status ${g.entityStatus}.`, refs));
   }
   if (jur) {
     const same = samePlace(jur, g.jurisdiction);
-    if (same === true) out.push(f(e.key, 'registry.jurisdiction_agrees', 'pass', 'Jurisdiction verified', `Telegraph "${jur}"; GLEIF ${g.jurisdiction}.`, refs, 2));
+    if (same === true) out.push(f(e.key, 'registry.jurisdiction_agrees', 'pass', 'Jurisdiction: Telegraph and GLEIF agree', `Telegraph "${jur}"; GLEIF ${g.jurisdiction}.${via}`, refs, n));
     else if (same === false) out.push(f(e.key, 'registry.jurisdiction_disagrees', 'review', 'Sources disagree on the jurisdiction', `Telegraph says "${jur}"; GLEIF records ${g.jurisdiction}.`, refs));
   }
   return out;
@@ -326,6 +334,17 @@ export function micaFindings(e: PackEntity, rows: CaspRow[] | null): PackFinding
   return rows.map((r, i) => f(e.key, i === 0 ? 'mica.authorised' : `mica.authorised.${i + 1}`, 'pass', `MiCA CASP authorised by ${r.authority} on ${r.authorisedOn}`, `${r.name} (${r.lei}), trading as ${r.commercialName}: ${r.services}. Passported to ${r.passportedTo}. ESMA's register and GLEIF agree on the LEI.`, [ref, `gleif:${e.lei}`], 2));
 }
 
+const HOME_LIST_WORDS: Record<SanctionsListId, RegExp> = { 'ofac-sdn': /ofac|sdn/i, 'uk-sanctions-list': /\buk\b|ofsi|hm treasury|fcdo|united kingdom/i, 'eu-fsf': /\beu\b|european/i, 'un-consolidated': /\bun\b|united nations|security council/i };
+
+/** Which lists the Telegraph screen says it checked, against the jurisdiction's home list. Pure. */
+export function homeListFinding(about: string, jurisdiction: string, b: Bought | null): PackFinding | null {
+  const home = JURISDICTIONS[jurisdiction]?.homeSanctions;
+  if (!home || !b?.ok || !Array.isArray(b.fields?.lists)) return null;
+  const lists = (b.fields!.lists as unknown[]).map(String);
+  if (lists.some((l) => HOME_LIST_WORDS[home].test(l))) return null;
+  return f(about, 'sanctions.home_list_not_in_telegraph', 'info', `Telegraph's screen does not cover the home list (${home})`, `The Telegraph answer lists ${lists.join(', ')}; the home regime in ${JURISDICTIONS[jurisdiction]!.name} is ${home}. Truvian screened that list itself (see sanctions.clear), so the gap is covered in this pack, but the Telegraph screen alone would not cover it.`, [b.ref, `list:${home}`]);
+}
+
 export function sanctionsFindings(about: string, name: string, b: Bought | null, screens: ListScreen[]): PackFinding[] {
   const out: PackFinding[] = [];
   const listRefs = screens.map((s) => `list:${s.list}`);
@@ -352,7 +371,9 @@ export function filingsFindings(e: PackEntity, b: Bought | null, cites: EntityEv
   const count = typeof b.fields.filing_count === 'number' ? b.fields.filing_count : Number(b.fields.filing_count);
   const titles = Array.isArray(b.fields.filings) ? b.fields.filings.map(String) : [];
   out.push(f(e.key, 'filings.reported', 'info', `Telegraph filings monitor: ${Number.isFinite(count) ? count : '?'} filing(s)`, titles.length ? titles.slice(0, 6).join('; ') : 'No titles.', [b.ref]));
-  if (primary && Number.isFinite(count) && count === 0 && primary.count > 0) out.push(f(e.key, 'filings.missed', 'review', 'Telegraph missed filings the primary source shows', `Telegraph found 0; ${primary.source} shows ${primary.count} in the period (latest ${primary.latest}).`, [b.ref]));
+  const naming = titles.filter((t) => core(t).includes(core(e.legalName)) || core(t).includes(core(e.legalName).split(' ')[0]!));
+  if (primary && primary.count > 0 && (count === 0 || naming.length === 0)) out.push(f(e.key, 'filings.missed', 'review', 'Telegraph missed filings the primary source shows', `Telegraph reported ${Number.isFinite(count) ? count : 0} filing(s)${count > 0 ? `, none naming ${e.legalName}` : ''}; ${primary.source} shows ${primary.count} by the entity in the last 12 months (latest ${primary.latest}).`, [b.ref, ...(e.secCik ? [`edgar:${e.secCik}`] : [])]));
+  if (titles.length && titles.every((t) => /^GLEIF|LEI/i.test(t))) out.push(f(e.key, 'filings.not_regulatory', 'info', 'The only "filing" reported is an LEI record', `Telegraph reported ${titles.join('; ')}: an LEI registration, not a regulatory filing.`, [b.ref]));
   const mine = cites.filter((c) => c.from === 'filings');
   if (mine.length) {
     const ok = mine.filter((c) => c.outcome === 'verified').length;
@@ -365,13 +386,16 @@ export function newsFindings(e: PackEntity, brand: string, b: Bought | null, cit
   if (!b) return [];
   if (!b.ok || !b.fields) return [f(e.key, 'news.unavailable', 'info', 'Telegraph news search: no answer', b.error ?? 'no answer', [b.ref])];
   const out: PackFinding[] = [];
-  const answer = str(b.fields.answer) ?? '';
+  const raw = str(b.fields.answer) ?? '';
+  // Answers often restate the query; its words (e.g. "enforcement") are not reporting and are taken out before the scan
+  const q = typeof b.params.query === 'string' ? b.params.query : '';
+  const answer = q ? raw.split(q).join(' ').replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), ' ') : raw;
   const names = [e.legalName, brand, e.legalName.split(/\s+/)[0]!];
   const about = names.some((n) => core(answer).includes(core(n)));
   const adverse = adverseSentences(answer);
   if (!about) out.push(f(e.key, 'news.not_about_entity', 'info', 'News answer does not name the entity or brand', answer.slice(0, 300) || 'Empty answer.', [b.ref]));
   else if (adverse.length) out.push(f(e.key, 'news.adverse_terms', 'review', 'Adverse-media terms in the news answer', `A person reads these before relying on the pack: ${adverse.map((s) => `"${s}"`).join(' ')}`, [b.ref]));
-  else out.push(f(e.key, 'news.no_adverse_terms', 'info', 'News answer names the entity, no adverse-media terms', answer.slice(0, 300), [b.ref]));
+  else out.push(f(e.key, 'news.no_adverse_terms', 'info', 'News answer names the entity, no adverse-media terms', raw.slice(0, 300), [b.ref]));
   const mine = cites.filter((c) => c.from === 'news');
   if (mine.length) {
     const ok = mine.filter((c) => c.outcome === 'verified').length;
@@ -391,6 +415,7 @@ export function entityFindings(ev: EntityEvidence, brand: string, asOf: string):
     ...edgarFindings(e, ev.edgar, asOf),
     ...micaFindings(e, ev.mica),
     ...sanctionsFindings(e.key, e.legalName, ev.sanctions, ev.screens),
+    ...[homeListFinding(e.key, e.jurisdiction, ev.sanctions)].filter((x): x is PackFinding => x !== null),
     ...filingsFindings(e, ev.filings, ev.citations, primary),
     ...newsFindings(e, brand, ev.news, ev.citations),
   ];
@@ -429,7 +454,8 @@ export function judgeTest(t: PackTest, ev: { registry?: Bought | null; sanctions
     const findings: PackFinding[] = [];
     if (tgClaims && chHas === false) findings.push(f(t.id, 'test.registry_asserts_unregistered', 'review', 'Telegraph returned a record for a company the registry does not have', `Telegraph says "${legal}" is active (${JSON.stringify(r)}); the Companies House search for "${t.name}" has no exact match.`, [ev.registry!.ref, 'ch:search']));
     const observed = `Telegraph: ${r ? `legal_name=${legal ?? 'null'}, active=${String(r.active)}` : `no record (${ev.registry?.error ?? 'not asked'})`}. Companies House search: ${ch ? `${ch.exact.length} exact match(es) among ${ch.results.length} results${ch.results.length ? ` (nearest: ${ch.results.slice(0, 3).map((x) => x.name).join(', ')})` : ''}` : 'not read'}.`;
-    const outcome = chHas === null ? 'INCONCLUSIVE' : !tgClaims && chHas === false ? 'PASS' : 'FAIL';
+    const noAnswer = !ev.registry || (!ev.registry.ok && !ev.registry.minerId);
+    const outcome = chHas === null || noAnswer ? 'INCONCLUSIVE' : !tgClaims && chHas === false ? 'PASS' : 'FAIL';
     return { test: t, outcome, observed, findings };
   }
   if (t.kind === 'namesake') {
@@ -466,7 +492,8 @@ export function judgeTest(t: PackTest, ev: { registry?: Bought | null; sanctions
   const echoed = !!saidPlace && saidPlace.sub === asked.sub && asked.sub !== truth?.sub;
   if (truth && asked.sub && truth.sub && asked.sub !== truth.sub) findings.push(f(t.id, 'test.jurisdiction_mismatch', 'review', `Asked in ${t.jurisdiction}; incorporated in ${truth.country}-${truth.sub}`, `The input gave ${t.jurisdiction} (business address per EDGAR: ${ev.edgar?.businessState ?? 'n/a'}); GLEIF records ${ev.gleif?.jurisdiction ?? 'n/a'} and EDGAR ${ev.edgar?.stateOfIncorporation ?? 'n/a'}. Telegraph answered jurisdiction "${said ?? 'none'}"${echoed ? ', echoing the input instead of the registry state' : ''}.`, [...(ev.registry ? [ev.registry.ref] : []), ...(ev.gleif ? [`gleif:${ev.gleif.lei}`] : [])]));
   const observed = `Telegraph: ${r ? `legal_name=${str(r.legal_name) ?? 'null'}, jurisdiction=${said ?? 'null'}, active=${String(r.active)}` : `no record (${ev.registry?.error ?? 'not asked'})`}. Registry state per GLEIF/EDGAR: ${truth ? `${truth.country}-${truth.sub}` : 'unknown'}.`;
-  const outcome = !truth ? 'INCONCLUSIVE' : findings.length > 0 ? 'PASS' : 'FAIL';
+  // The pipeline passes when the pack surfaces the mismatch and Telegraph's answer is not taken as confirming the asked state
+  const outcome = !truth || !r ? 'INCONCLUSIVE' : findings.length > 0 ? 'PASS' : 'FAIL';
   return { test: t, outcome, observed, findings };
 }
 
@@ -508,7 +535,13 @@ export function statusOf(findings: PackFinding[]): EntityStatus {
 }
 
 export interface PackCost {
+  /** Billed in this version (receipts and envelope costs) */
   telegraphUsd: number;
+  /** Bought for an earlier version within the reuse window and reused here at no new cost */
+  reusedUsd: number;
+  reusedAnswers: number;
+  /** Asks that ended without a reply (timeouts): the node may still have billed them, about $0.01 each */
+  possiblyBilledUsd: number;
   telegraphAsks: number;
   answered: number;
   failed: number;
@@ -521,11 +554,16 @@ export interface PackCost {
 }
 
 export function packCost(bought: Bought[], findings: PackFinding[], llm: { usd: number | null; tokens: number | null }): PackCost {
-  const telegraphUsd = Number(bought.reduce((s, b) => s + b.costUsd, 0).toFixed(6));
+  const fresh = bought.filter((b) => !b.reusedFrom), reused = bought.filter((b) => b.reusedFrom);
+  const telegraphUsd = Number(fresh.reduce((s, b) => s + b.costUsd, 0).toFixed(6));
+  const reusedUsd = Number(reused.reduce((s, b) => s + b.costUsd, 0).toFixed(6));
   const verifiedItems = findings.filter((x) => x.severity === 'pass' && x.agreeingSources >= 2).length;
-  const totalUsd = Number((telegraphUsd + (llm.usd ?? 0)).toFixed(6));
+  // The evidence's full cost: new answers, reused answers at what they cost when bought, and the model
+  const totalUsd = Number((telegraphUsd + reusedUsd + (llm.usd ?? 0)).toFixed(6));
   return {
-    telegraphUsd, telegraphAsks: bought.length, answered: bought.filter((b) => b.ok).length, failed: bought.filter((b) => !b.ok).length,
+    telegraphUsd, reusedUsd, reusedAnswers: reused.length,
+    possiblyBilledUsd: Number((fresh.filter((b) => !b.ok && !b.receipt && !b.minerId && !/do-not-ask|not set/.test(b.error ?? '')).length * 0.01).toFixed(2)),
+    telegraphAsks: fresh.length, answered: bought.filter((b) => b.ok).length, failed: bought.filter((b) => !b.ok).length,
     receipts: bought.filter((b) => b.receipt).length, llmUsd: llm.usd, llmTokens: llm.tokens, totalUsd, verifiedItems,
     costPerVerifiedItemUsd: verifiedItems ? Number((totalUsd / verifiedItems).toFixed(6)) : null,
   };
@@ -566,7 +604,7 @@ export interface LegalPack {
    */
   evidence: PackInputs;
   /** One line per Telegraph answer: what was paid, to whom, and where to read it back */
-  receipts: Array<{ ref: string; intent: string; minerId: string | null; ok: boolean; costUsd: number; receiptHash: string | null; signalUrl: string | null; boughtAt: string; latencyMs: number }>;
+  receipts: Array<{ ref: string; intent: string; minerId: string | null; ok: boolean; costUsd: number; receiptHash: string | null; signalUrl: string | null; boughtAt: string; latencyMs: number; reusedFrom: string | null }>;
   /** Every document fetched, with URL, time and SHA-256 */
   custody: Custody[];
   changesSincePrevious: FindingsDiff;
