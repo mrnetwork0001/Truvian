@@ -25,15 +25,17 @@ const diamond = parseAbi(['function depositUSDCFor(address,uint256)']);
 const ledger = async () => (await (await fetch(`https://devnode.telegraphprotocol.com/v1/ledger/account/${ESCROW}`)).json()) as Record<string, unknown>;
 
 console.log(JSON.stringify({ from: account.address, amountUsd: Number(amount) / 1e6, escrowBefore: await ledger() }));
-async function step(label: string, req: Parameters<typeof pub.simulateContract>[0]) {
-  const sim = await pub.simulateContract({ ...req, account } as never);
-  const hash = await wallet.writeContract((sim as { request: never }).request);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function step(label: string, req: any) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const sim: any = await pub.simulateContract({ ...req, account });
+  const hash = await wallet.writeContract(sim.request);
   const rc = await pub.waitForTransactionReceipt({ hash, timeout: 180_000 });
   console.log(JSON.stringify({ step: label, hash, block: rc.blockNumber.toString(), status: rc.status }));
   if (rc.status !== 'success') throw new Error(`${label} reverted`);
 }
-await step('mint', { address: USDC, abi: erc20, functionName: 'mint', args: [account.address, amount] } as never);
-await step('approve', { address: USDC, abi: erc20, functionName: 'approve', args: [DIAMOND, amount] } as never);
-await step('depositUSDCFor', { address: DIAMOND, abi: diamond, functionName: 'depositUSDCFor', args: [ESCROW, amount] } as never);
+await step('mint', { address: USDC, abi: erc20, functionName: 'mint', args: [account.address, amount] });
+await step('approve', { address: USDC, abi: erc20, functionName: 'approve', args: [DIAMOND, amount] });
+await step('depositUSDCFor', { address: DIAMOND, abi: diamond, functionName: 'depositUSDCFor', args: [ESCROW, amount] });
 await new Promise((r) => setTimeout(r, 8000));
 console.log(JSON.stringify({ escrowAfter: await ledger() }));

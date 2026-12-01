@@ -99,7 +99,7 @@ registered in [`src/shield/server.ts`](../../../src/shield/server.ts) only when
   ([`src/platforms/workflow.ts`](../../../src/platforms/workflow.ts)), not Coze's
   engine. Coze's importer has not seen `openapi.json`; it avoids the constructs
   importers commonly reject (OpenAPI 3.1, `oneOf`, non-object response bodies), but
-  its acceptance is untested. The route is not yet deployed on truvian.xyz.
+  its acceptance is untested. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec.
 - **Found:** Shield's legal-name rule treats "Gesellschaft mit beschränkter Haftung"
   and "GmbH" as different names, and a registry record in Cyrillic as another
   entity; both send the supplier to a person (REVIEW), never to PROCEED.

@@ -25,4 +25,4 @@ DOTENV_CONFIG_PATH=.env npx tsx src/scripts/platforms-minds-eval.ts [--full-only
 
 The HTTP route ([`src/platforms/routes.ts`](../../src/platforms/routes.ts),
 `/api/platform/v1`) is registered in Shield only when `PLATFORM_API_KEYS` is set;
-it is not yet deployed. Nothing has been published to Coze, ADP or Minds.
+it is deployed at https://truvian.xyz/api/platform/v1 since 1 Dec (one key and one daily cap per platform). Nothing has been published to Coze, ADP or Minds yet.
