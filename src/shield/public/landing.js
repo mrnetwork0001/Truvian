@@ -29,6 +29,55 @@
   var DESK_LONG = { 'token-preflight': 'Token preflight', 'listing-review': 'Listing review', 'holdings-proof': 'Holdings proof', 'settlement-assurance': 'Settlement assurance' };
   var STAMP = { HOLD: 'ok', LIST: 'ok', VERIFIED: 'ok', RELEASE: 'ok', REVIEW: 'review', REJECT: 'reject' };
 
+  /* ---------------- sponsor use cases: filter chips and a short first view ----------------
+     Without this script every row shows. With it, sponsor chips filter the list and
+     "All" shows the first FIRST rows until the reader asks for the rest. */
+  function useCases() {
+    var list = document.querySelector('.uc-list[data-uc]');
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll('.uc'));
+    var FIRST = 6;
+    var SP = [['all', 'All'], ['nvidia', 'NVIDIA'], ['tencent', 'Tencent'], ['bytedance', 'ByteDance'], ['statseeker', 'Statseeker'], ['p2p', 'P2P.org'], ['ethereum', 'Ethereum'], ['other', 'Virtuals · Monad · agents']];
+    var tags = function (r) { return (r.getAttribute('data-sp') || '').split(/\s+/); };
+    var chips = document.createElement('div');
+    chips.className = 'uc-chips';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Filter use cases by sponsor');
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'uc-showall';
+    var current = 'all', expanded = false;
+    function render() {
+      var shown = 0, total = 0;
+      rows.forEach(function (r) {
+        var match = current === 'all' || tags(r).indexOf(current) !== -1;
+        if (match) total++;
+        var show = match && (current !== 'all' || expanded || total <= FIRST);
+        r.hidden = !show;
+        if (show) shown++;
+      });
+      more.hidden = shown >= total;
+      more.textContent = 'Show all ' + total + ' use cases';
+      Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === current)); });
+    }
+    SP.forEach(function (s) {
+      var n = s[0] === 'all' ? rows.length : rows.filter(function (r) { return tags(r).indexOf(s[0]) !== -1; }).length;
+      if (!n) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'uc-chip';
+      b.setAttribute('data-k', s[0]);
+      b.textContent = s[1];
+      var c = document.createElement('span'); c.textContent = n; b.appendChild(c);
+      b.addEventListener('click', function () { current = s[0]; render(); });
+      chips.appendChild(b);
+    });
+    more.addEventListener('click', function () { expanded = true; render(); });
+    list.parentNode.insertBefore(chips, list);
+    list.parentNode.insertBefore(more, list.nextSibling);
+    render();
+  }
+
   /* ---------------- stats strip: GET /api/stats ---------------- */
   function stats() {
     json('/api/stats').then(function (s) {
@@ -273,6 +322,7 @@
     if (!timer) timer = setInterval(tick, 7000);
   }
 
+  useCases();
   stats();
   tape(true);
   setInterval(stats, 30000);
