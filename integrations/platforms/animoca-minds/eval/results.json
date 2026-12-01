@@ -1,0 +1,854 @@
+{
+  "run": "minds-2026-12-01T18-18-17-724Z",
+  "set": "game-token-intel labelled set v1",
+  "startedAt": "2026-12-01T18:18:17.725Z",
+  "finishedAt": "2026-12-01T18:21:47.921Z",
+  "honesty": "Run locally through the skill's tool (the same code the HTTP route serves), not inside Minds: publishing a Skill needs the operator's Minds account. Telegraph answers are real and paid in test USDC (Season II devnode). Labels come from the chain at block 26536931 and were written before any Telegraph answer was bought; claims are ours. Supply, decimals and upgradeability verdicts rest on the chain, so the skill's accuracy there measures its plumbing and tolerance rules, not a model; the comparison that matters is with Telegraph-only judgement. Holder counts and prices have no ground truth in this set.",
+  "metrics": {
+    "skillClaimAccuracy": {
+      "correct": 11,
+      "of": 11
+    },
+    "telegraphOnlySupplyClaimAccuracy": {
+      "correct": 7,
+      "of": 7,
+      "note": "the same supply claims judged on Telegraph's supply answer alone (UNVERIFIED when there was none)"
+    },
+    "skillSupplyClaimAccuracy": {
+      "correct": 7,
+      "of": 7
+    },
+    "telegraphSupplyAgreesWithChain": {
+      "agrees": 7,
+      "disagrees": 0,
+      "noAnswer": 0,
+      "of": 7,
+      "toleranceBps": 50
+    },
+    "holdersAnswered": {
+      "answered": 7,
+      "of": 7
+    },
+    "priceAnswered": {
+      "answered": 7,
+      "of": 7
+    },
+    "notATokenSpentUsd": 0,
+    "notATokenRating": [
+      "NOT_A_TOKEN"
+    ],
+    "secondOpinions": 0,
+    "telegraphUsd": 0.21,
+    "answers": 21,
+    "costPerTokenProfileUsd": 0.03,
+    "secondsPerProfile": 21.7
+  },
+  "claims": [
+    {
+      "item": "SAND",
+      "field": "total_supply",
+      "value": "3000000000",
+      "label": "TRUE",
+      "skill": "TRUE",
+      "basis": "chain",
+      "telegraphOnly": "TRUE",
+      "detail": "chain totalSupply() 3000000000 at block 26537005; 0.00 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "SAND",
+      "field": "upgradeable",
+      "value": "true",
+      "label": "FALSE",
+      "skill": "FALSE",
+      "basis": "chain",
+      "telegraphOnly": "UNVERIFIED",
+      "detail": "no proxy implementation slot is set"
+    },
+    {
+      "item": "MANA",
+      "field": "total_supply",
+      "value": "10000000000",
+      "label": "FALSE",
+      "skill": "FALSE",
+      "basis": "chain",
+      "telegraphOnly": "FALSE",
+      "detail": "chain totalSupply() 2193179327.320146244857883456 at block 26537007; 35595.90 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "AXS",
+      "field": "total_supply",
+      "value": "270000000",
+      "label": "TRUE",
+      "skill": "TRUE",
+      "basis": "chain",
+      "telegraphOnly": "TRUE",
+      "detail": "chain totalSupply() 270000000 at block 26537009; 0.00 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "APE",
+      "field": "total_supply",
+      "value": "1000000000",
+      "label": "TRUE",
+      "skill": "TRUE",
+      "basis": "chain",
+      "telegraphOnly": "TRUE",
+      "detail": "chain totalSupply() 1000000000 at block 26537010; 0.00 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "GALA",
+      "field": "total_supply",
+      "value": "50000000000",
+      "label": "FALSE",
+      "skill": "FALSE",
+      "basis": "chain",
+      "telegraphOnly": "FALSE",
+      "detail": "chain totalSupply() 46264069400.59914092 at block 26537012; 807.52 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "GALA",
+      "field": "decimals",
+      "value": "18",
+      "label": "FALSE",
+      "skill": "FALSE",
+      "basis": "chain",
+      "telegraphOnly": "UNVERIFIED",
+      "detail": "chain decimals() 8"
+    },
+    {
+      "item": "GALA",
+      "field": "upgradeable",
+      "value": "true",
+      "label": "TRUE",
+      "skill": "TRUE",
+      "basis": "chain",
+      "telegraphOnly": "UNVERIFIED",
+      "detail": "an EIP-1967 or ZeppelinOS implementation slot is set"
+    },
+    {
+      "item": "ILV",
+      "field": "total_supply",
+      "value": "10000000",
+      "label": "FALSE",
+      "skill": "FALSE",
+      "basis": "chain",
+      "telegraphOnly": "FALSE",
+      "detail": "chain totalSupply() 9178509.862957967251321975 at block 26537013; 895.01 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "REVV",
+      "field": "total_supply",
+      "value": "3000000000",
+      "label": "TRUE",
+      "skill": "TRUE",
+      "basis": "chain",
+      "telegraphOnly": "TRUE",
+      "detail": "chain totalSupply() 3000000000 at block 26537016; 0.00 bps from the claim (tolerance 100)"
+    },
+    {
+      "item": "NOT-A-TOKEN",
+      "field": "total_supply",
+      "value": "1000000000",
+      "label": "UNVERIFIED",
+      "skill": "UNVERIFIED",
+      "basis": "none",
+      "telegraphOnly": null,
+      "detail": "the chain did not return a total supply"
+    }
+  ],
+  "supply": [
+    {
+      "id": "SAND",
+      "chain": "3000000000",
+      "answer": 3000000000,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)"
+      }
+    },
+    {
+      "id": "MANA",
+      "chain": "2193179327.320146244857883456",
+      "answer": 2193179327.320146,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 2193179327.320146 agrees with the chain's 2193179327.320146244857883456 (0.00 bps)"
+      }
+    },
+    {
+      "id": "AXS",
+      "chain": "270000000",
+      "answer": 270000000,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 270000000 agrees with the chain's 270000000 (0.00 bps)"
+      }
+    },
+    {
+      "id": "APE",
+      "chain": "1000000000",
+      "answer": 1000000000,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 1000000000 agrees with the chain's 1000000000 (0.00 bps)"
+      }
+    },
+    {
+      "id": "GALA",
+      "chain": "46264069400.59914092",
+      "answer": 46264069400.599144,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 46264069400.599144 agrees with the chain's 46264069400.59914092 (0.00 bps)"
+      }
+    },
+    {
+      "id": "ILV",
+      "chain": "9178509.862957967251321975",
+      "answer": 9178509.862957967,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 9178509.862957967 agrees with the chain's 9178509.862957967251321975 (0.00 bps)"
+      }
+    },
+    {
+      "id": "REVV",
+      "chain": "3000000000",
+      "answer": 3000000000,
+      "check": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "SAND",
+      "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+      "rating": "CLEAR",
+      "flags": [],
+      "holders": 217376,
+      "priceUsd": 0.034385,
+      "marketCapUsd": 103155000,
+      "costUsd": 0.03,
+      "ms": 27920,
+      "summary": "SAND on ethereum: CLEAR. Supply 3000000000 (chain, block 26537005; Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)); holders 217376 [E1: PREFLIGHT Infrastructure Signals, signal 0xac8bea0e…]; price $0.034385, market cap about $103,155,000",
+      "refusals": []
+    },
+    {
+      "id": "MANA",
+      "token": "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942",
+      "rating": "WATCH",
+      "flags": [
+        "owner"
+      ],
+      "holders": 293059,
+      "priceUsd": 0.05654,
+      "marketCapUsd": 124002359,
+      "costUsd": 0.03,
+      "ms": 16755,
+      "summary": "MANA on ethereum: WATCH. Supply 2193179327.320146244857883456 (chain, block 26537007; Telegraph's 2193179327.320146 agrees with the chain's 2193179327.320146244857883456 (0.00 bps)); holders 293059 [E3: PREFLIGHT Infrastructure Signals, signal 0xba13c308…]; price $0.05654, market cap about $124,002,359. Flags: owner",
+      "refusals": []
+    },
+    {
+      "id": "AXS",
+      "token": "0xBB0E17EF65F82Ab018d8EDd776e8DD940327B28b",
+      "rating": "CLEAR",
+      "flags": [],
+      "holders": 82577,
+      "priceUsd": 0.6541,
+      "marketCapUsd": 176607000,
+      "costUsd": 0.03,
+      "ms": 18346,
+      "summary": "AXS on ethereum: CLEAR. Supply 270000000 (chain, block 26537009; Telegraph's 270000000 agrees with the chain's 270000000 (0.00 bps)); holders 82577 [E2: PREFLIGHT Infrastructure Signals, signal 0x55488a6a…]; price $0.6541, market cap about $176,607,000",
+      "refusals": []
+    },
+    {
+      "id": "APE",
+      "token": "0x4d224452801ACEd8B2F0aebE155379bb5D594381",
+      "rating": "CLEAR",
+      "flags": [],
+      "holders": 191910,
+      "priceUsd": 0.07190750000000001,
+      "marketCapUsd": 71907500,
+      "costUsd": 0.03,
+      "ms": 17848,
+      "summary": "APE on ethereum: CLEAR. Supply 1000000000 (chain, block 26537010; Telegraph's 1000000000 agrees with the chain's 1000000000 (0.00 bps)); holders 191910 [E3: PREFLIGHT Infrastructure Signals, signal 0xe57f7ed1…]; price $0.07190750000000001, market cap about $71,907,500",
+      "refusals": []
+    },
+    {
+      "id": "GALA",
+      "token": "0xd1d2Eb1B1e90B638588728b4130137D262C87cae",
+      "rating": "WATCH",
+      "flags": [
+        "upgradeable"
+      ],
+      "holders": 208652,
+      "priceUsd": 0.001398120002390704,
+      "marketCapUsd": 64682721,
+      "costUsd": 0.03,
+      "ms": 16350,
+      "summary": "GALA on ethereum: WATCH. Supply 46264069400.59914092 (chain, block 26537012; Telegraph's 46264069400.599144 agrees with the chain's 46264069400.59914092 (0.00 bps)); holders 208652 [E2: LiveCert — Sourced Answers for Agents, signal 0x8103571c…]; price $0.001398120002390704, market cap about $64,682,721. Flags: upgradeable",
+      "refusals": []
+    },
+    {
+      "id": "ILV",
+      "token": "0x767FE9EDC9E0dF98E07454847909b5E959D7ca0E",
+      "rating": "CLEAR",
+      "flags": [],
+      "holders": 54327,
+      "priceUsd": 2.25275,
+      "marketCapUsd": 20676888,
+      "costUsd": 0.03,
+      "ms": 31745,
+      "summary": "ILV on ethereum: CLEAR. Supply 9178509.862957967251321975 (chain, block 26537013; Telegraph's 9178509.862957967 agrees with the chain's 9178509.862957967251321975 (0.00 bps)); holders 54327 [E2: PREFLIGHT Infrastructure Signals, signal 0x4ef9ddee…]; price $2.25275, market cap about $20,676,888",
+      "refusals": []
+    },
+    {
+      "id": "REVV",
+      "token": "0x557B933a7C2c45672B610F8954A3deB39a51A8Ca",
+      "rating": "CLEAR",
+      "flags": [],
+      "holders": 9948,
+      "priceUsd": 0.0000714771019478,
+      "marketCapUsd": 214431,
+      "costUsd": 0.03,
+      "ms": 43815,
+      "summary": "REVV on ethereum: CLEAR. Supply 3000000000 (chain, block 26537016; Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)); holders 9948 [E2: PREFLIGHT Infrastructure Signals, signal 0x3980b935…]; price $0.0000714771019478, market cap about $214,431",
+      "refusals": []
+    },
+    {
+      "id": "NOT-A-TOKEN",
+      "token": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "rating": "NOT_A_TOKEN",
+      "flags": [
+        "not_a_token"
+      ],
+      "holders": null,
+      "priceUsd": null,
+      "marketCapUsd": null,
+      "costUsd": 0,
+      "ms": 553,
+      "summary": "NOT_A_TOKEN: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 on ethereum holds no ERC-20 contract at block 26537019; nothing was bought",
+      "refusals": []
+    }
+  ],
+  "fullProfile": {
+    "summary": "SAND on ethereum: CLEAR. Supply 3000000000 (chain, block 26537020; Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)); holders 217372 [E2: PREFLIGHT Infrastructure Signals, signal 0x4044f910…]; price $0.034385, market cap about $103,155,000",
+    "costUsd": 0.04,
+    "ms": 36862,
+    "result": {
+      "rating": "CLEAR",
+      "chain": {
+        "chain": "ethereum",
+        "address": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+        "block": "26537020",
+        "blockTime": "2026-12-01T18:21:11.000Z",
+        "symbol": "SAND",
+        "name": "SAND",
+        "decimals": 18,
+        "totalSupply": "3000000000",
+        "upgradeable": false,
+        "proxy": null,
+        "owner": null,
+        "source": "Ethereum JSON-RPC (Truvian chain registry, not Telegraph)"
+      },
+      "telegraph": {
+        "totalSupply": {
+          "answer": {
+            "total_supply": 3000000000
+          },
+          "usedEvidence": "E3",
+          "recovery": null,
+          "error": null
+        },
+        "holders": {
+          "answer": {
+            "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+            "chain": "ethereum",
+            "holders_count": 217372,
+            "token_symbol": "SAND"
+          },
+          "usedEvidence": "E2",
+          "recovery": null,
+          "error": null
+        },
+        "price": {
+          "answer": {
+            "price_usd": 0.034385
+          },
+          "usedEvidence": "E1",
+          "recovery": null,
+          "error": null
+        },
+        "liquidity": {
+          "answer": null,
+          "usedEvidence": null,
+          "recovery": null,
+          "error": "LIQUIDITY_DEPTH_VERIFY_GENERAL can cost up to $0.01; only $0.00 of the $0.04 cap is left"
+        },
+        "news": {
+          "answer": {
+            "answer": "Recent coverage of SAND (SAND) token from the last 30 days includes: \"SAND trades at $0.035, CoinPredict sets 2026 scenarios from $0.0194 to $0.0523\" (en.coin-turk.com, 27 November 2026); \"The Sandbox Studio provides multiplayer and creator funds forward of public launch on 1st December\" (cryptogurlz.net, 30 November 2026); \"Selling ☆ -- [s] spirit tokens\" (belltreeforums.com, 11 November 2026); \"Bitcoin Dips to $81,400 Amid Asian Chip Stock Slump & ETF Inflows | Crypto Market Update (2026)\" (fixbetci.com, 18 November 2026).",
+            "result_count": 4,
+            "sources": [
+              "en.coin-turk.com",
+              "cryptogurlz.net",
+              "belltreeforums.com",
+              "fixbetci.com"
+            ],
+            "brief": "Recent coverage of SAND (SAND) token from the last 30 days includes: \"SAND trades at $0.035, CoinPredict sets 2026 scenarios from $0.0194 to $0.0523\" (en.coin-turk.com, 27 November 2026); \"The Sandbox Studio provides multiplayer and creator funds forward of public launch on 1st December\" (cryptogurlz.net, 30 November 2026); \"Selling ☆ -- [s] spirit tokens\" (belltreeforums.com, 11 November 2026); \"Bitcoin Dips to $81,400 Amid Asian Chip Stock Slump & ETF Inflows | Crypto Market Update (2026)\" (fixbetci.com, 18 November 2026)."
+          },
+          "usedEvidence": "E4",
+          "recovery": null,
+          "error": null
+        }
+      },
+      "supplyCheck": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)"
+      },
+      "marketCapUsd": 103155000,
+      "holdersCount": 217372,
+      "priceUsd": 0.034385,
+      "liquidityUsd": null,
+      "walletShares": [
+        {
+          "address": "0x28C6c06298d514Db089934071355E5743bf21d60",
+          "whole": "3.00088098",
+          "pctOfSupply": 0
+        }
+      ],
+      "flags": [],
+      "claims": [],
+      "news": {
+        "brief": "Recent coverage of SAND (SAND) token from the last 30 days includes: \"SAND trades at $0.035, CoinPredict sets 2026 scenarios from $0.0194 to $0.0523\" (en.coin-turk.com, 27 November 2026); \"The Sandbox Studio provides multiplayer and creator funds forward of public launch on 1st December\" (cryptogurlz.net, 30 November 2026); \"Selling ☆ -- [s] spirit tokens\" (belltreeforums.com, 11 November 2026); \"Bitcoin Dips to $81,400 Amid Asian Chip Stock Slump & ETF Inflows | Crypto Market Update (2026)\" (fixbetci.com, 18 November 2026).",
+        "answer": "Recent coverage of SAND (SAND) token from the last 30 days includes: \"SAND trades at $0.035, CoinPredict sets 2026 scenarios from $0.0194 to $0.0523\" (en.coin-turk.com, 27 November 2026); \"The Sandbox Studio provides multiplayer and creator funds forward of public launch on 1st December\" (cryptogurlz.net, 30 November 2026); \"Selling ☆ -- [s] spirit tokens\" (belltreeforums.com, 11 November 2026); \"Bitcoin Dips to $81,400 Amid Asian Chip Stock Slump & ETF Inflows | Crypto Market Update (2026)\" (fixbetci.com, 18 November 2026).",
+        "sources": [
+          "en.coin-turk.com",
+          "cryptogurlz.net",
+          "belltreeforums.com",
+          "fixbetci.com"
+        ]
+      },
+      "rule": "chain decides supply, decimals, upgradeability, owner and named-wallet balances; Telegraph supplies holders, price, liquidity and news and is cross-checked on supply; RISK if any risk flag, WATCH if any watch flag, else CLEAR"
+    }
+  },
+  "receipts": [
+    {
+      "item": "SAND",
+      "evidenceId": "E1",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xac8bea0e913f6a774723f1bc7de7283bc977620e7f8d33d55f408acb164cd9e9",
+      "receipt": "0x3353e9cac4aeab9d49be4c2bf95cdd2a6294716e2768f88e563200e9d79dfcc3",
+      "error": null
+    },
+    {
+      "item": "SAND",
+      "evidenceId": "E2",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "SAND"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VeriReceipt Deterministic Oracle",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x45993852154fc83871f18a87a5d251f49015dddbaf31829d5d5732a7201851ba",
+      "receipt": "0x8c364f0931ea8e289fa55f83db510c235c97bb3af30fe4f3483236aa272497a6",
+      "error": null
+    },
+    {
+      "item": "SAND",
+      "evidenceId": "E3",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "SAND (0x3845badAde8e6dFF049820680d1F14bD3903a5d0) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Pinned Token Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5d085004ead990c1ce257a215df708cd0d7b9eb3a664dbf88ebd4275d0175144",
+      "receipt": "0xdbe594c75034aec3adab62ef0982de9c952d97da8a17d6e5ed73e61d80727e96",
+      "error": null
+    },
+    {
+      "item": "MANA",
+      "evidenceId": "E1",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "MANA"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Cp Kraken",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x471d1f249b949c2cdf21599707743adcc35aff86796e061bed1bb401d8db2c29",
+      "receipt": "0xb39a0ada066b2965fa0b6e3ec380c20e35d32682f42f63e9577125e4dde61131",
+      "error": null
+    },
+    {
+      "item": "MANA",
+      "evidenceId": "E2",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "Decentraland MANA (0x0F5D2fB29fb7d3CFeE444a200298f468908cC942) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3c8adb320610101285a6a6ee9ee8de788b084c9dc4bcf69b21cab092a62e6d57",
+      "receipt": "0xb434af583aeacf7e2ea2289ea581456b773ee51e5f073be6ba4aa01a715b41e4",
+      "error": null
+    },
+    {
+      "item": "MANA",
+      "evidenceId": "E3",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xba13c3085e576429e77f0963555879b221a99c3e3eceeb997a6e25e357bd312f",
+      "receipt": "0x347922582ec397fc8020a42bde253706eed2edebeb51c617a786198ffd85f55e",
+      "error": null
+    },
+    {
+      "item": "AXS",
+      "evidenceId": "E1",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "Axie Infinity Shard (0xBB0E17EF65F82Ab018d8EDd776e8DD940327B28b) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd14f69b956dfa07481ac9b154f48084508c99e9f0e98a90584b51e5ec4623088",
+      "receipt": "0x910d5ff62a0ee3e95ba2f271f5ed56a85f6236f1d30c2fdb2eedd9898dc353f2",
+      "error": null
+    },
+    {
+      "item": "AXS",
+      "evidenceId": "E2",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0xBB0E17EF65F82Ab018d8EDd776e8DD940327B28b",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x55488a6a28bbd763027b8a823c3e01fb9caed70afc8099003598a5fb91c397d4",
+      "receipt": "0xbc37148949e83bcd7e2c2fa66941c1b84a30538eea59856ad1523d8193429d39",
+      "error": null
+    },
+    {
+      "item": "AXS",
+      "evidenceId": "E3",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "AXS"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "ZK USD Spot Price (alias)",
+      "servedRank": 4,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1eccaae626196953eb1511ae444ec92737be8508066ca43893f965bfffaf0e98",
+      "receipt": "0x9976858380e0867dbfca51a89b1414107c11978ceb4d1d8a28aa14a76b390633",
+      "error": null
+    },
+    {
+      "item": "APE",
+      "evidenceId": "E1",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "APE"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VeriReceipt Deterministic Oracle",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x56ce9967e99c1b084720feb9e5c1bb7bd305e32d7bc61285e4ba10bfc024d15d",
+      "receipt": "0xb9382100dcc0dfdaf3753b11a5b68c5e323cc9025707a71c909c67ba0dfc5c44",
+      "error": null
+    },
+    {
+      "item": "APE",
+      "evidenceId": "E2",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "ApeCoin (0x4d224452801ACEd8B2F0aebE155379bb5D594381) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3112349cdf0a1643f1128745e3ae150432728c84481f6bdb56dd7b0ef97a244e",
+      "receipt": "0x0ebc34b6cc6c20fa63a81c7fe4618ecc178d395eff578288657ceb8d7d68508c",
+      "error": null
+    },
+    {
+      "item": "APE",
+      "evidenceId": "E3",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x4d224452801ACEd8B2F0aebE155379bb5D594381",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe57f7ed1dee5eda3daae0e8c2bafe0ad83007890fe47a305d9392dc4ae6b5ab2",
+      "receipt": "0x27280146844032f3de5bde91cf4c526b19ac243517439ab068686e38d15bf34a",
+      "error": null
+    },
+    {
+      "item": "GALA",
+      "evidenceId": "E1",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "GALA"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VeriReceipt Deterministic Oracle",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4145cadebf10ad70cd7aa780851fb5168f2a02ded8bdca17d02cd434d3dadecf",
+      "receipt": "0xce04c718601111d1aa86e2fd886c5129d48a58e5dd965b24dd28c49ccf4f3325",
+      "error": null
+    },
+    {
+      "item": "GALA",
+      "evidenceId": "E2",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0xd1d2Eb1B1e90B638588728b4130137D262C87cae",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "LiveCert — Sourced Answers for Agents",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8103571c5f40d4de22c4e11455eef7f9f833be2be33e317358acd8e703d0f752",
+      "receipt": "0xe9d221ffd524f939d3d67ca275458f6602e10a777e523b4e1e767dd723029bc1",
+      "error": null
+    },
+    {
+      "item": "GALA",
+      "evidenceId": "E3",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "Gala (0xd1d2Eb1B1e90B638588728b4130137D262C87cae) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x55dd633ace6f90ec6cca2112d359425555f3cb2a4c20338593aeaf0ae8ffa2f5",
+      "receipt": "0xef77db2c8934e64be17bad74babf2c28dc16a0eab1884e6ce0ec90e1cda2d49c",
+      "error": null
+    },
+    {
+      "item": "ILV",
+      "evidenceId": "E1",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "Illuvium (0x767FE9EDC9E0dF98E07454847909b5E959D7ca0E) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3352b5e8eafc506aed7db064e5d7e7b3e983a4e13538821da9c80d02a746cfe1",
+      "receipt": "0x6416ec4bcf3a19884f619f9019c7e4b25b01f687a99d33bdad80beecf487d6b5",
+      "error": null
+    },
+    {
+      "item": "ILV",
+      "evidenceId": "E2",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x767FE9EDC9E0dF98E07454847909b5E959D7ca0E",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4ef9ddee39ce56c8208b5757d1b84796ec6272a56c964a3c104c393ed9c13a0e",
+      "receipt": "0xa25de060f8088fe09df23654be29edf0b252128ba6dfae4a20a820a71ba9d99b",
+      "error": null
+    },
+    {
+      "item": "ILV",
+      "evidenceId": "E3",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "ILV"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VeriReceipt Deterministic Oracle",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4b742a833bdad4dfc68f35dd81c6429451d5c192bb56ba6cb83a80ccc79ad6f0",
+      "receipt": "0xbfbc4bfbaab97de77befc3b338596b6d73a38893dcba13c0380553f347f62615",
+      "error": null
+    },
+    {
+      "item": "REVV",
+      "evidenceId": "E1",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "REVV (0x557B933a7C2c45672B610F8954A3deB39a51A8Ca) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Token Total Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x460620fb2c471209bd4e194e6489211da09fc39d0709ebe41a2c0bd199bb4520",
+      "receipt": "0xb3bd016935179cbed491385194c0e92496670901655761a780bc07ac425882b1",
+      "error": null
+    },
+    {
+      "item": "REVV",
+      "evidenceId": "E2",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x557B933a7C2c45672B610F8954A3deB39a51A8Ca",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3980b935376e382b15b2bb73aee2f707718078bc2a265804734cb563dc989491",
+      "receipt": "0x9a929fc8a0b5e07c4569fd3d9ae84cbaf2899928bcf24662d8e9649c0b3c9e8b",
+      "error": null
+    },
+    {
+      "item": "REVV",
+      "evidenceId": "E3",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "REVV"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Coinbase Spot Price",
+      "servedRank": 5,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4912870031eec8666c1591655b728665568998946eb993a31410cd33559d17c9",
+      "receipt": "0x8abc69a379f20ba005318d4f65d1b64c483eac0ab058f5789d479215cb01aabf",
+      "error": null
+    },
+    {
+      "item": "full-profile",
+      "evidenceId": "E1",
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "SAND"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VeriReceipt Deterministic Oracle",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbd0bcbe0405bc161ecaff6cb38fc1328800ce6663a3dc58573acfb1e7d331463",
+      "receipt": "0x32e37639311414818d16c40eded11de0000d0247d7e91a9e9b413dcd014ced9c",
+      "error": null
+    },
+    {
+      "item": "full-profile",
+      "evidenceId": "E2",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "params": {
+        "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+        "chain": "ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4044f91044418e3e88b1e63ff2ba8c98db158378ab4a2a2261bacb2240ee04bd",
+      "receipt": "0x8faa0c25c0b424b1286cf970da958248014b8b3246847d5b0aba90171c7bbb21",
+      "error": null
+    },
+    {
+      "item": "full-profile",
+      "evidenceId": "E3",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "params": {
+        "token": "SAND (0x3845badAde8e6dFF049820680d1F14bD3903a5d0) on Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "VerifyWire Pinned Token Supply",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbb6254a22644f56444bba2fc69df63de83732442d674e83d8e5e7d5c04e09c29",
+      "receipt": "0x7461ddd6f954ed2e85f92aaab0af8a0af8f184befe3fc2daafe3732ad1df8007",
+      "error": null
+    },
+    {
+      "item": "full-profile",
+      "evidenceId": "E4",
+      "intent": "NEWS_SEARCH_GENERAL",
+      "params": {
+        "query": "SAND (SAND) token"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x644e08eee156b00ee35396f8e0b83ca00daaaad176c661e004a2f7acfa0b4348",
+      "receipt": "0x09d04735748c95d2b2cc985020804129975c66d9599f0310ca66895c1fef3c46",
+      "error": null
+    }
+  ]
+}

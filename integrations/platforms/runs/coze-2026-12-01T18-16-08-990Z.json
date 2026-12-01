@@ -1,0 +1,2466 @@
+{
+  "run": "coze-2026-12-01T18-16-08-990Z",
+  "platform": "coze",
+  "useCase": "ByteDance #34 Coze Intelligence Marketplace Integration",
+  "startedAt": "2026-12-01T18:16:09.041Z",
+  "finishedAt": "2026-12-01T18:19:11.291Z",
+  "honesty": "Run locally against the plugin's HTTP route (the same code truvian.xyz serves once deployed), not inside Coze: publishing to Coze needs the operator's Coze account. Telegraph answers and chain reads are real; Telegraph is paid in test USDC (Season II devnode). Suppliers, orders and the ad are examples; the Base transactions are real (settlement records S-1 and S-4).",
+  "capUsd": 0.15,
+  "spentUsd": 0.09,
+  "answers": 9,
+  "answered": 9,
+  "secondOpinions": 0,
+  "conformance": {
+    "calls": 8,
+    "conforming": 8,
+    "problems": []
+  },
+  "smoke": {
+    "listIntents": "8 of 136 live intents match \"fact\""
+  },
+  "runs": [
+    {
+      "workflow": "ad_claim_fact_check",
+      "label": "an example crypto-wallet ad with three claims (one deliberately false)",
+      "input": {
+        "brand": "Example wallet app (not a real advertiser)",
+        "claims": [
+          "Aave V3 is deployed on the Base network.",
+          "Bitcoin's supply is capped at 21 million coins.",
+          "USDC is issued by Tether."
+        ]
+      },
+      "ms": 57781,
+      "output": {
+        "result": {
+          "brand": "Example wallet app (not a real advertiser)",
+          "decision": "BLOCK",
+          "must_fix": [
+            "USDC is issued by Tether."
+          ],
+          "needs_review": [],
+          "claims": [
+            {
+              "claim": "Aave V3 is deployed on the Base network.",
+              "status": "SUPPORTED",
+              "verdicts": [
+                "True"
+              ],
+              "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+              "sources": [
+                "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+              ],
+              "receipts": [
+                {
+                  "id": "E1",
+                  "miner": "TxLens",
+                  "verdict": "True",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7"
+                }
+              ],
+              "error": null
+            },
+            {
+              "claim": "Bitcoin's supply is capped at 21 million coins.",
+              "status": "SUPPORTED",
+              "verdicts": [
+                "True"
+              ],
+              "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+              "sources": [
+                "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+              ],
+              "receipts": [
+                {
+                  "id": "E1",
+                  "miner": "TxLens",
+                  "verdict": "True",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63"
+                }
+              ],
+              "error": null
+            },
+            {
+              "claim": "USDC is issued by Tether.",
+              "status": "CONTRADICTED",
+              "verdicts": [
+                "False"
+              ],
+              "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+              "sources": [
+                "achivx.org/stablecoins/usdc",
+                "usdc.org/compare/usdc-vs-tusd",
+                "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+              ],
+              "receipts": [
+                {
+                  "id": "E1",
+                  "miner": "TxLens",
+                  "verdict": "False",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7"
+                }
+              ],
+              "error": null
+            }
+          ],
+          "telegraph_spend_usd": 0.03,
+          "rule": "BLOCK if any claim is CONTRADICTED or DISPUTED; HOLD_FOR_REVIEW if any is UNVERIFIED; APPROVE only when every claim is SUPPORTED"
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "brand": "Example wallet app (not a real advertiser)",
+            "claims": [
+              "Aave V3 is deployed on the Base network.",
+              "Bitcoin's supply is capped at 21 million coins.",
+              "USDC is issued by Tether."
+            ]
+          }
+        },
+        {
+          "id": "check",
+          "type": "loop",
+          "ms": 57780,
+          "calls": [
+            {
+              "tool": "verify_claim",
+              "args": {
+                "claim": "Aave V3 is deployed on the Base network.",
+                "max_usd": 0.03
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "SUPPORTED: \"Aave V3 is deployed on the Base network.\" (verdicts True) [E1: TxLens, signal 0xfbeeb89d…]",
+                "result": {
+                  "claim": "Aave V3 is deployed on the Base network.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                  "sources": [
+                    "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "Aave V3 is deployed on the Base network."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "Aave V3 is deployed on the Base network.",
+                      "verdict": "True",
+                      "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                      "sources": [
+                        "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                        "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                        "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7",
+                    "receipt": {
+                      "hash": "0x422ff01c8c8d88e573fc6567851f3ce90a9f4d886f49f1ddfffd4816f0494c87",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 19808,
+                    "error": null,
+                    "at": "2026-12-01T18:16:31.257Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 21468
+            },
+            {
+              "tool": "verify_claim",
+              "args": {
+                "claim": "Bitcoin's supply is capped at 21 million coins.",
+                "max_usd": 0.03
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "SUPPORTED: \"Bitcoin's supply is capped at 21 million coins.\" (verdicts True) [E1: TxLens, signal 0x0876a9a5…]",
+                "result": {
+                  "claim": "Bitcoin's supply is capped at 21 million coins.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                  "sources": [
+                    "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                    "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                    "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "Bitcoin's supply is capped at 21 million coins."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "Bitcoin's supply is capped at 21 million coins.",
+                      "verdict": "True",
+                      "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                      "sources": [
+                        "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                        "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                        "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63",
+                    "receipt": {
+                      "hash": "0x5017a4fe3b2ecf3140d1e38979f36a20054c7a818c39fcfd2313bc55f8202083",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 18568,
+                    "error": null,
+                    "at": "2026-12-01T18:16:50.648Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 18573
+            },
+            {
+              "tool": "verify_claim",
+              "args": {
+                "claim": "USDC is issued by Tether.",
+                "max_usd": 0.03
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "CONTRADICTED: \"USDC is issued by Tether.\" (verdicts False) [E1: TxLens, signal 0xc79737bf…]",
+                "result": {
+                  "claim": "USDC is issued by Tether.",
+                  "status": "CONTRADICTED",
+                  "verdicts": [
+                    "False"
+                  ],
+                  "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                  "sources": [
+                    "achivx.org/stablecoins/usdc",
+                    "usdc.org/compare/usdc-vs-tusd",
+                    "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "USDC is issued by Tether."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "USDC is issued by Tether.",
+                      "verdict": "False",
+                      "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                      "sources": [
+                        "achivx.org/stablecoins/usdc",
+                        "usdc.org/compare/usdc-vs-tusd",
+                        "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7",
+                    "receipt": {
+                      "hash": "0x8fa07839dcdf72472b44f27f1dd435acb9fcf2780ebe86f39ea9cdac807fd5ea",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 17731,
+                    "error": null,
+                    "at": "2026-12-01T18:17:08.384Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 17739
+            }
+          ],
+          "output": {
+            "outputs": [
+              {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "SUPPORTED: \"Aave V3 is deployed on the Base network.\" (verdicts True) [E1: TxLens, signal 0xfbeeb89d…]",
+                "result": {
+                  "claim": "Aave V3 is deployed on the Base network.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                  "sources": [
+                    "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "Aave V3 is deployed on the Base network."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "Aave V3 is deployed on the Base network.",
+                      "verdict": "True",
+                      "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                      "sources": [
+                        "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                        "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                        "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7",
+                    "receipt": {
+                      "hash": "0x422ff01c8c8d88e573fc6567851f3ce90a9f4d886f49f1ddfffd4816f0494c87",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 19808,
+                    "error": null,
+                    "at": "2026-12-01T18:16:31.257Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "SUPPORTED: \"Bitcoin's supply is capped at 21 million coins.\" (verdicts True) [E1: TxLens, signal 0x0876a9a5…]",
+                "result": {
+                  "claim": "Bitcoin's supply is capped at 21 million coins.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                  "sources": [
+                    "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                    "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                    "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "Bitcoin's supply is capped at 21 million coins."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "Bitcoin's supply is capped at 21 million coins.",
+                      "verdict": "True",
+                      "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                      "sources": [
+                        "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                        "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                        "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63",
+                    "receipt": {
+                      "hash": "0x5017a4fe3b2ecf3140d1e38979f36a20054c7a818c39fcfd2313bc55f8202083",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 18568,
+                    "error": null,
+                    "at": "2026-12-01T18:16:50.648Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              {
+                "ok": true,
+                "tool": "verify_claim",
+                "summary": "CONTRADICTED: \"USDC is issued by Tether.\" (verdicts False) [E1: TxLens, signal 0xc79737bf…]",
+                "result": {
+                  "claim": "USDC is issued by Tether.",
+                  "status": "CONTRADICTED",
+                  "verdicts": [
+                    "False"
+                  ],
+                  "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                  "sources": [
+                    "achivx.org/stablecoins/usdc",
+                    "usdc.org/compare/usdc-vs-tusd",
+                    "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                  ],
+                  "recovery": null,
+                  "rule": "SUPPORTED: True or Mostly True; CONTRADICTED: False, Mostly False or Misleading; DISPUTED: Mixed, or sources disagree; UNVERIFIED: no answer settles it"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "verify_claim",
+                    "intent": "FACT_CHECK_GENERAL",
+                    "params": {
+                      "claim": "USDC is issued by Tether."
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "claim": "USDC is issued by Tether.",
+                      "verdict": "False",
+                      "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                      "sources": [
+                        "achivx.org/stablecoins/usdc",
+                        "usdc.org/compare/usdc-vs-tusd",
+                        "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                      ]
+                    },
+                    "minerId": "9002",
+                    "minerName": "TxLens",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7",
+                    "receipt": {
+                      "hash": "0x8fa07839dcdf72472b44f27f1dd435acb9fcf2780ebe86f39ea9cdac807fd5ea",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6121",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 17731,
+                    "error": null,
+                    "at": "2026-12-01T18:17:08.384Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.03,
+                  "remainingUsd": 0.02,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "decide",
+          "type": "code",
+          "ms": 1,
+          "calls": [],
+          "output": {
+            "brand": "Example wallet app (not a real advertiser)",
+            "decision": "BLOCK",
+            "must_fix": [
+              "USDC is issued by Tether."
+            ],
+            "needs_review": [],
+            "claims": [
+              {
+                "claim": "Aave V3 is deployed on the Base network.",
+                "status": "SUPPORTED",
+                "verdicts": [
+                  "True"
+                ],
+                "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                "sources": [
+                  "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                  "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                  "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                ],
+                "receipts": [
+                  {
+                    "id": "E1",
+                    "miner": "TxLens",
+                    "verdict": "True",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "claim": "Bitcoin's supply is capped at 21 million coins.",
+                "status": "SUPPORTED",
+                "verdicts": [
+                  "True"
+                ],
+                "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                "sources": [
+                  "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                  "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                  "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                ],
+                "receipts": [
+                  {
+                    "id": "E1",
+                    "miner": "TxLens",
+                    "verdict": "True",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "claim": "USDC is issued by Tether.",
+                "status": "CONTRADICTED",
+                "verdicts": [
+                  "False"
+                ],
+                "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                "sources": [
+                  "achivx.org/stablecoins/usdc",
+                  "usdc.org/compare/usdc-vs-tusd",
+                  "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                ],
+                "receipts": [
+                  {
+                    "id": "E1",
+                    "miner": "TxLens",
+                    "verdict": "False",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7"
+                  }
+                ],
+                "error": null
+              }
+            ],
+            "telegraph_spend_usd": 0.03,
+            "rule": "BLOCK if any claim is CONTRADICTED or DISPUTED; HOLD_FOR_REVIEW if any is UNVERIFIED; APPROVE only when every claim is SUPPORTED"
+          }
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "result": {
+              "brand": "Example wallet app (not a real advertiser)",
+              "decision": "BLOCK",
+              "must_fix": [
+                "USDC is issued by Tether."
+              ],
+              "needs_review": [],
+              "claims": [
+                {
+                  "claim": "Aave V3 is deployed on the Base network.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Aave V3 is deployed on the Base network, as confirmed by Aave governance forums and news reports. The deployment was approved and launched in 2024, with ongoing updates and support documented in 2026.",
+                  "sources": [
+                    "Aave V3 Goes Live on Base Network: What You Need to Know | Fat Pig Signals (https://www.fatpigsignals.com/blog/aave-v3-goes-live-on-base-network)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/al-development-update-september-2026/25744)",
+                    "AL Development Update | September 2026 - Development - Aave (https://governance.aave.com/t/25744)"
+                  ],
+                  "receipts": [
+                    {
+                      "id": "E1",
+                      "miner": "TxLens",
+                      "verdict": "True",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7"
+                    }
+                  ],
+                  "error": null
+                },
+                {
+                  "claim": "Bitcoin's supply is capped at 21 million coins.",
+                  "status": "SUPPORTED",
+                  "verdicts": [
+                    "True"
+                  ],
+                  "reasoning": "Bitcoin's protocol caps total issuance at 21 million BTC, a limit derived from the block reward and halving schedule. Sources from 2026 confirm this hard cap, noting that approximately 19.95 million BTC had been issued by April 2026.",
+                  "sources": [
+                    "How Many Bitcoins Are Left to Mine? 2026 Complete Guide | Libertex.org (https://libertex.org/blog/how-many-bitcoins-are-left-mine)",
+                    "How Many Bitcoin Are Left to Mine? 2026 Supply Data | SolCard (https://www.solcard.cc/blog/how-many-bitcoin-are-left-to-mine)",
+                    "Bitcoin's 21 Million Supply Cap: What It Means and How It Works | BloFin (https://blofin.com/pt/academy/education/what-is-bitcoin-21-million-supply)"
+                  ],
+                  "receipts": [
+                    {
+                      "id": "E1",
+                      "miner": "TxLens",
+                      "verdict": "True",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63"
+                    }
+                  ],
+                  "error": null
+                },
+                {
+                  "claim": "USDC is issued by Tether.",
+                  "status": "CONTRADICTED",
+                  "verdicts": [
+                    "False"
+                  ],
+                  "reasoning": "USDC is issued by Circle Internet Financial, LLC, not Tether, which issues the USDT stablecoin, as confirmed by multiple sources including a September 2026 examination report and 2026 comparison guides.",
+                  "sources": [
+                    "achivx.org/stablecoins/usdc",
+                    "usdc.org/compare/usdc-vs-tusd",
+                    "coinunited.io/en/research/crypto/usdc-stablecoin-complete-traders-guide-2026"
+                  ],
+                  "receipts": [
+                    {
+                      "id": "E1",
+                      "miner": "TxLens",
+                      "verdict": "False",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7"
+                    }
+                  ],
+                  "error": null
+                }
+              ],
+              "telegraph_spend_usd": 0.03,
+              "rule": "BLOCK if any claim is CONTRADICTED or DISPUTED; HOLD_FOR_REVIEW if any is UNVERIFIED; APPROVE only when every claim is SUPPORTED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "crypto_payment_verification",
+      "label": "EXAMPLE order paid with a real Base USDC transfer (settlement record S-1)",
+      "input": {
+        "order_id": "ORDER-EXAMPLE-S1",
+        "chain": "base",
+        "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+        "payee": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+        "amount_usdc": "3007.588864"
+      },
+      "ms": 19271,
+      "output": {
+        "result": {
+          "order": "ORDER-EXAMPLE-S1",
+          "action": "RELEASE_ORDER",
+          "verdict": "delivered",
+          "reasons": [
+            "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+            "block 64441254 is final (finalized head 64787712)"
+          ],
+          "paid_usdc": "3007.588864",
+          "telegraph_agrees_with_chain": true,
+          "telegraph_note": "miner answer agrees with the chain",
+          "receipts": [
+            {
+              "id": "E1",
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "miner": "Paydate Treasury Intelligence",
+              "costUsd": 0.01,
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+              "receipt": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108"
+            }
+          ],
+          "telegraph_spend_usd": 0.01,
+          "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "order_id": "ORDER-EXAMPLE-S1",
+            "chain": "base",
+            "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+            "payee": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+            "amount_usdc": "3007.588864"
+          }
+        },
+        {
+          "id": "verify",
+          "type": "plugin",
+          "ms": 19271,
+          "calls": [
+            {
+              "tool": "payment_check",
+              "args": {
+                "chain": "base",
+                "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                "payee": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+                "min_usdc": "3007.588864",
+                "max_usd": 0.1
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "payment_check",
+                "summary": "DELIVERED: the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z Telegraph [E1: Paydate Treasury Intelligence, signal 0x75233ff5…]: miner answer agrees with the chain.",
+                "result": {
+                  "verdict": "delivered",
+                  "reasons": [
+                    "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+                    "block 64441254 is final (finalized head 64787712)"
+                  ],
+                  "paidUsdc": "3007.588864",
+                  "agreed": {
+                    "chain": "base",
+                    "payee": "0x264bd8291fAE1D75DB2c5F573b07faA6715997B5",
+                    "minUsdc": "3007.588864",
+                    "deadline": null
+                  },
+                  "chain": {
+                    "chain": "base",
+                    "found": true,
+                    "asked": [
+                      "https://mainnet.base.org"
+                    ],
+                    "status": "success",
+                    "blockNumber": "64441254",
+                    "blockTime": "2026-11-30T22:43:46.000Z",
+                    "finalizedBlock": "64787712",
+                    "final": true,
+                    "transfers": [
+                      {
+                        "from": "0xbD149B1e915D5A6A70D1aCEC0A198aFb43A29681",
+                        "to": "0x264bd8291fAE1D75DB2c5F573b07faA6715997B5",
+                        "raw": "3007588864"
+                      }
+                    ],
+                    "feeWei": "220585544361",
+                    "foundOn": [],
+                    "source": "https://mainnet.base.org",
+                    "error": null
+                  },
+                  "telegraphCheck": {
+                    "status": "confirmed",
+                    "blockNumber": "64441254",
+                    "consistent": true,
+                    "note": "miner answer agrees with the chain"
+                  },
+                  "telegraph": {
+                    "answer": {
+                      "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                      "status": "confirmed",
+                      "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+                      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "block_number": 64441254,
+                      "value_eth": 0
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "rule": "the chain decides (receipt archives, USDC Transfer logs, finality); Telegraph's transaction lookup is a recorded second opinion"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "payment_check",
+                    "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                    "params": {
+                      "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                      "chain": "base"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                      "status": "confirmed",
+                      "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+                      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "block_number": 64441254,
+                      "value_eth": 0
+                    },
+                    "minerId": "7310742",
+                    "minerName": "Paydate Treasury Intelligence",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                    "receipt": {
+                      "hash": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6301",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 15066,
+                    "error": null,
+                    "at": "2026-12-01T18:17:26.523Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.1,
+                  "remainingUsd": 0.09,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 19271
+            }
+          ],
+          "output": {
+            "ok": true,
+            "tool": "payment_check",
+            "summary": "DELIVERED: the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z Telegraph [E1: Paydate Treasury Intelligence, signal 0x75233ff5…]: miner answer agrees with the chain.",
+            "result": {
+              "verdict": "delivered",
+              "reasons": [
+                "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+                "block 64441254 is final (finalized head 64787712)"
+              ],
+              "paidUsdc": "3007.588864",
+              "agreed": {
+                "chain": "base",
+                "payee": "0x264bd8291fAE1D75DB2c5F573b07faA6715997B5",
+                "minUsdc": "3007.588864",
+                "deadline": null
+              },
+              "chain": {
+                "chain": "base",
+                "found": true,
+                "asked": [
+                  "https://mainnet.base.org"
+                ],
+                "status": "success",
+                "blockNumber": "64441254",
+                "blockTime": "2026-11-30T22:43:46.000Z",
+                "finalizedBlock": "64787712",
+                "final": true,
+                "transfers": [
+                  {
+                    "from": "0xbD149B1e915D5A6A70D1aCEC0A198aFb43A29681",
+                    "to": "0x264bd8291fAE1D75DB2c5F573b07faA6715997B5",
+                    "raw": "3007588864"
+                  }
+                ],
+                "feeWei": "220585544361",
+                "foundOn": [],
+                "source": "https://mainnet.base.org",
+                "error": null
+              },
+              "telegraphCheck": {
+                "status": "confirmed",
+                "blockNumber": "64441254",
+                "consistent": true,
+                "note": "miner answer agrees with the chain"
+              },
+              "telegraph": {
+                "answer": {
+                  "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                  "status": "confirmed",
+                  "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+                  "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "block_number": 64441254,
+                  "value_eth": 0
+                },
+                "usedEvidence": "E1",
+                "recovery": null,
+                "error": null
+              },
+              "rule": "the chain decides (receipt archives, USDC Transfer logs, finality); Telegraph's transaction lookup is a recorded second opinion"
+            },
+            "evidence": [
+              {
+                "id": "E1",
+                "tool": "payment_check",
+                "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                "params": {
+                  "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                  "chain": "base"
+                },
+                "mode": "routed",
+                "purpose": "answer",
+                "ok": true,
+                "fields": {
+                  "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+                  "status": "confirmed",
+                  "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+                  "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "block_number": 64441254,
+                  "value_eth": 0
+                },
+                "minerId": "7310742",
+                "minerName": "Paydate Treasury Intelligence",
+                "servedRank": 1,
+                "costUsd": 0.01,
+                "signalHash": "0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                "receipt": {
+                  "hash": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108",
+                  "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                  "minerRegistration": "6301",
+                  "amountUsd": 0.01,
+                  "epoch": 96,
+                  "rail": "escrow",
+                  "settlement": "epoch"
+                },
+                "latencyMs": 15066,
+                "error": null,
+                "at": "2026-12-01T18:17:26.523Z"
+              }
+            ],
+            "spend": {
+              "callUsd": 0.01,
+              "sessionSpentUsd": 0.01,
+              "sessionCapUsd": 0.1,
+              "remainingUsd": 0.09,
+              "refusals": []
+            },
+            "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+          }
+        },
+        {
+          "id": "decide",
+          "type": "code",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "order": "ORDER-EXAMPLE-S1",
+            "action": "RELEASE_ORDER",
+            "verdict": "delivered",
+            "reasons": [
+              "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+              "block 64441254 is final (finalized head 64787712)"
+            ],
+            "paid_usdc": "3007.588864",
+            "telegraph_agrees_with_chain": true,
+            "telegraph_note": "miner answer agrees with the chain",
+            "receipts": [
+              {
+                "id": "E1",
+                "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                "miner": "Paydate Treasury Intelligence",
+                "costUsd": 0.01,
+                "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                "receipt": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108"
+              }
+            ],
+            "telegraph_spend_usd": 0.01,
+            "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+          }
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "result": {
+              "order": "ORDER-EXAMPLE-S1",
+              "action": "RELEASE_ORDER",
+              "verdict": "delivered",
+              "reasons": [
+                "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+                "block 64441254 is final (finalized head 64787712)"
+              ],
+              "paid_usdc": "3007.588864",
+              "telegraph_agrees_with_chain": true,
+              "telegraph_note": "miner answer agrees with the chain",
+              "receipts": [
+                {
+                  "id": "E1",
+                  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                  "miner": "Paydate Treasury Intelligence",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+                  "receipt": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108"
+                }
+              ],
+              "telegraph_spend_usd": 0.01,
+              "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "crypto_payment_verification",
+      "label": "EXAMPLE order where the real Base transfer went to another address (settlement record S-4)",
+      "input": {
+        "order_id": "ORDER-EXAMPLE-S4",
+        "chain": "base",
+        "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+        "payee": "0x77b0d999195a301477494de535720b58fd085ab2",
+        "amount_usdc": "15"
+      },
+      "ms": 42631,
+      "output": {
+        "result": {
+          "order": "ORDER-EXAMPLE-S4",
+          "action": "REJECT_PAYMENT",
+          "verdict": "not_delivered",
+          "reasons": [
+            "no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+          ],
+          "paid_usdc": "0",
+          "telegraph_agrees_with_chain": true,
+          "telegraph_note": "miner answer agrees with the chain",
+          "receipts": [
+            {
+              "id": "E1",
+              "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+              "miner": "Paydate Treasury Intelligence",
+              "costUsd": 0.01,
+              "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+              "receipt": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1"
+            }
+          ],
+          "telegraph_spend_usd": 0.01,
+          "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "order_id": "ORDER-EXAMPLE-S4",
+            "chain": "base",
+            "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+            "payee": "0x77b0d999195a301477494de535720b58fd085ab2",
+            "amount_usdc": "15"
+          }
+        },
+        {
+          "id": "verify",
+          "type": "plugin",
+          "ms": 42630,
+          "calls": [
+            {
+              "tool": "payment_check",
+              "args": {
+                "chain": "base",
+                "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                "payee": "0x77b0d999195a301477494de535720b58fd085ab2",
+                "min_usdc": "15",
+                "max_usd": 0.1
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "payment_check",
+                "summary": "NOT_DELIVERED: no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31 Telegraph [E1: Paydate Treasury Intelligence, signal 0xfd14f8db…]: miner answer agrees with the chain.",
+                "result": {
+                  "verdict": "not_delivered",
+                  "reasons": [
+                    "no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+                  ],
+                  "paidUsdc": "0",
+                  "agreed": {
+                    "chain": "base",
+                    "payee": "0x77b0D999195a301477494de535720B58fd085ab2",
+                    "minUsdc": "15",
+                    "deadline": null
+                  },
+                  "chain": {
+                    "chain": "base",
+                    "found": true,
+                    "asked": [
+                      "https://mainnet.base.org"
+                    ],
+                    "status": "success",
+                    "blockNumber": "64441250",
+                    "blockTime": "2026-11-30T22:43:45.000Z",
+                    "finalizedBlock": "64787712",
+                    "final": true,
+                    "transfers": [
+                      {
+                        "from": "0x73a62A55fb46E1E105f6Dca4A4d0742FA414B25d",
+                        "to": "0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31",
+                        "raw": "15000000"
+                      }
+                    ],
+                    "feeWei": "752576062420",
+                    "foundOn": [],
+                    "source": "https://mainnet.base.org",
+                    "error": null
+                  },
+                  "telegraphCheck": {
+                    "status": "confirmed",
+                    "blockNumber": "64441250",
+                    "consistent": true,
+                    "note": "miner answer agrees with the chain"
+                  },
+                  "telegraph": {
+                    "answer": {
+                      "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                      "status": "confirmed",
+                      "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+                      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "block_number": 64441250,
+                      "value_eth": 0
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "rule": "the chain decides (receipt archives, USDC Transfer logs, finality); Telegraph's transaction lookup is a recorded second opinion"
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "payment_check",
+                    "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                    "params": {
+                      "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                      "chain": "base"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                      "status": "confirmed",
+                      "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+                      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "block_number": 64441250,
+                      "value_eth": 0
+                    },
+                    "minerId": "7310742",
+                    "minerName": "Paydate Treasury Intelligence",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                    "receipt": {
+                      "hash": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6301",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 42599,
+                    "error": null,
+                    "at": "2026-12-01T18:18:10.265Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.01,
+                  "sessionSpentUsd": 0.01,
+                  "sessionCapUsd": 0.1,
+                  "remainingUsd": 0.09,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 42630
+            }
+          ],
+          "output": {
+            "ok": true,
+            "tool": "payment_check",
+            "summary": "NOT_DELIVERED: no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31 Telegraph [E1: Paydate Treasury Intelligence, signal 0xfd14f8db…]: miner answer agrees with the chain.",
+            "result": {
+              "verdict": "not_delivered",
+              "reasons": [
+                "no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+              ],
+              "paidUsdc": "0",
+              "agreed": {
+                "chain": "base",
+                "payee": "0x77b0D999195a301477494de535720B58fd085ab2",
+                "minUsdc": "15",
+                "deadline": null
+              },
+              "chain": {
+                "chain": "base",
+                "found": true,
+                "asked": [
+                  "https://mainnet.base.org"
+                ],
+                "status": "success",
+                "blockNumber": "64441250",
+                "blockTime": "2026-11-30T22:43:45.000Z",
+                "finalizedBlock": "64787712",
+                "final": true,
+                "transfers": [
+                  {
+                    "from": "0x73a62A55fb46E1E105f6Dca4A4d0742FA414B25d",
+                    "to": "0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31",
+                    "raw": "15000000"
+                  }
+                ],
+                "feeWei": "752576062420",
+                "foundOn": [],
+                "source": "https://mainnet.base.org",
+                "error": null
+              },
+              "telegraphCheck": {
+                "status": "confirmed",
+                "blockNumber": "64441250",
+                "consistent": true,
+                "note": "miner answer agrees with the chain"
+              },
+              "telegraph": {
+                "answer": {
+                  "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                  "status": "confirmed",
+                  "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+                  "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "block_number": 64441250,
+                  "value_eth": 0
+                },
+                "usedEvidence": "E1",
+                "recovery": null,
+                "error": null
+              },
+              "rule": "the chain decides (receipt archives, USDC Transfer logs, finality); Telegraph's transaction lookup is a recorded second opinion"
+            },
+            "evidence": [
+              {
+                "id": "E1",
+                "tool": "payment_check",
+                "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                "params": {
+                  "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                  "chain": "base"
+                },
+                "mode": "routed",
+                "purpose": "answer",
+                "ok": true,
+                "fields": {
+                  "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+                  "status": "confirmed",
+                  "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+                  "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "block_number": 64441250,
+                  "value_eth": 0
+                },
+                "minerId": "7310742",
+                "minerName": "Paydate Treasury Intelligence",
+                "servedRank": 1,
+                "costUsd": 0.01,
+                "signalHash": "0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                "receipt": {
+                  "hash": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1",
+                  "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                  "minerRegistration": "6301",
+                  "amountUsd": 0.01,
+                  "epoch": 96,
+                  "rail": "escrow",
+                  "settlement": "epoch"
+                },
+                "latencyMs": 42599,
+                "error": null,
+                "at": "2026-12-01T18:18:10.265Z"
+              }
+            ],
+            "spend": {
+              "callUsd": 0.01,
+              "sessionSpentUsd": 0.01,
+              "sessionCapUsd": 0.1,
+              "remainingUsd": 0.09,
+              "refusals": []
+            },
+            "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+          }
+        },
+        {
+          "id": "decide",
+          "type": "code",
+          "ms": 1,
+          "calls": [],
+          "output": {
+            "order": "ORDER-EXAMPLE-S4",
+            "action": "REJECT_PAYMENT",
+            "verdict": "not_delivered",
+            "reasons": [
+              "no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+            ],
+            "paid_usdc": "0",
+            "telegraph_agrees_with_chain": true,
+            "telegraph_note": "miner answer agrees with the chain",
+            "receipts": [
+              {
+                "id": "E1",
+                "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                "miner": "Paydate Treasury Intelligence",
+                "costUsd": 0.01,
+                "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                "receipt": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1"
+              }
+            ],
+            "telegraph_spend_usd": 0.01,
+            "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+          }
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "result": {
+              "order": "ORDER-EXAMPLE-S4",
+              "action": "REJECT_PAYMENT",
+              "verdict": "not_delivered",
+              "reasons": [
+                "no USDC reached the payee 0x77b0D999195a301477494de535720B58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+              ],
+              "paid_usdc": "0",
+              "telegraph_agrees_with_chain": true,
+              "telegraph_note": "miner answer agrees with the chain",
+              "receipts": [
+                {
+                  "id": "E1",
+                  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+                  "miner": "Paydate Treasury Intelligence",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+                  "receipt": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1"
+                }
+              ],
+              "telegraph_spend_usd": 0.01,
+              "rule": "delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "supplier_due_diligence",
+      "label": "two suppliers for one purchase order (one a German manufacturer, one a Russian shipping company)",
+      "input": {
+        "po_reference": "PO-EXAMPLE-0001",
+        "suppliers": [
+          {
+            "name": "Robert Bosch GmbH",
+            "jurisdiction": "Germany"
+          },
+          {
+            "name": "PAO Sovcomflot",
+            "jurisdiction": "Russia"
+          }
+        ]
+      },
+      "ms": 60999,
+      "output": {
+        "result": {
+          "po": "PO-EXAMPLE-0001",
+          "approved": [],
+          "held": [
+            "Robert Bosch GmbH"
+          ],
+          "blocked": [
+            "PAO Sovcomflot"
+          ],
+          "may_issue_po": false,
+          "suppliers": [
+            {
+              "supplier": "Robert Bosch GmbH",
+              "jurisdiction": "Germany",
+              "action": "HOLD_FOR_COMPLIANCE",
+              "recommendation": "REVIEW",
+              "reasons": [
+                "Registry record names a different entity"
+              ],
+              "cleared": [
+                "Counterparty not on the sanctions lists checked"
+              ],
+              "receipts": [
+                {
+                  "id": "E1",
+                  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                  "miner": "PREFLIGHT Infrastructure Signals",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                  "receipt": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a"
+                },
+                {
+                  "id": "E2",
+                  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                  "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                  "receipt": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778"
+                }
+              ],
+              "error": null
+            },
+            {
+              "supplier": "PAO Sovcomflot",
+              "jurisdiction": "Russia",
+              "action": "BLOCK",
+              "recommendation": "DECLINE",
+              "reasons": [
+                "Counterparty matches a sanctions list",
+                "Registry record is for another entity"
+              ],
+              "cleared": [],
+              "receipts": [
+                {
+                  "id": "E1",
+                  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                  "miner": "PREFLIGHT Infrastructure Signals",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                  "receipt": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f"
+                },
+                {
+                  "id": "E2",
+                  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                  "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                  "costUsd": 0.01,
+                  "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                  "receipt": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9"
+                }
+              ],
+              "error": null
+            }
+          ],
+          "telegraph_spend_usd": 0.04,
+          "rule": "APPROVE only when counterparty_check says PROCEED; DECLINE blocks; anything else waits for a person"
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "po_reference": "PO-EXAMPLE-0001",
+            "suppliers": [
+              {
+                "name": "Robert Bosch GmbH",
+                "jurisdiction": "Germany"
+              },
+              {
+                "name": "PAO Sovcomflot",
+                "jurisdiction": "Russia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen",
+          "type": "loop",
+          "ms": 60998,
+          "calls": [
+            {
+              "tool": "counterparty_check",
+              "args": {
+                "name": "Robert Bosch GmbH",
+                "jurisdiction": "Germany",
+                "max_usd": 0.05
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "counterparty_check",
+                "summary": "Robert Bosch GmbH (Germany): REVIEW. PASS Counterparty not on the sanctions lists checked; REVIEW Registry record names a different entity",
+                "result": {
+                  "name": "Robert Bosch GmbH",
+                  "jurisdiction": "Germany",
+                  "recommendation": "REVIEW",
+                  "rule": "nothing rules the counterparty out, but at least one finding needs a person",
+                  "findings": [
+                    {
+                      "rule": "sanctions.clear",
+                      "severity": "pass",
+                      "title": "Counterparty not on the sanctions lists checked",
+                      "detail": "\"Robert Bosch GmbH\" did not match across 3 lists (OFAC SDN, OFAC Consolidated, UN Security Council)."
+                    },
+                    {
+                      "rule": "registry.name_differs",
+                      "severity": "review",
+                      "title": "Registry record names a different entity",
+                      "detail": "Asked for \"Robert Bosch GmbH\", the record names \"Robert Bosch Gesellschaft mit beschränkter Haftung\" (529900F0LT5OP4SV6122), DE. It may be a parent, a subsidiary or a namesake; a person must confirm it is the counterparty before it counts."
+                    }
+                  ],
+                  "sanctions": {
+                    "answer": {
+                      "name": "Robert Bosch GmbH",
+                      "matched": false,
+                      "matches": null,
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 0
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "registry": {
+                    "answer": {
+                      "legal_name": "Robert Bosch Gesellschaft mit beschränkter Haftung",
+                      "registration_id": "529900F0LT5OP4SV6122",
+                      "active": true,
+                      "jurisdiction": "DE",
+                      "registered_address": "Robert-Bosch-Platz 1, Gerlingen, DE-BW, 70839, DE",
+                      "incorporated": "1917-07-16"
+                    },
+                    "usedEvidence": "E2",
+                    "recovery": null,
+                    "error": null
+                  }
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "counterparty_check",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "params": {
+                      "name": "Robert Bosch GmbH"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "name": "Robert Bosch GmbH",
+                      "matched": false,
+                      "matches": null,
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 0
+                    },
+                    "minerId": "20260828",
+                    "minerName": "PREFLIGHT Infrastructure Signals",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                    "receipt": {
+                      "hash": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6255",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 24014,
+                    "error": null,
+                    "at": "2026-12-01T18:18:36.577Z"
+                  },
+                  {
+                    "id": "E2",
+                    "tool": "counterparty_check",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "params": {
+                      "company": "Robert Bosch GmbH",
+                      "jurisdiction": "Germany"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "legal_name": "Robert Bosch Gesellschaft mit beschränkter Haftung",
+                      "registration_id": "529900F0LT5OP4SV6122",
+                      "active": true,
+                      "jurisdiction": "DE",
+                      "registered_address": "Robert-Bosch-Platz 1, Gerlingen, DE-BW, 70839, DE",
+                      "incorporated": "1917-07-16"
+                    },
+                    "minerId": "6276",
+                    "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                    "receipt": {
+                      "hash": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6296",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 36691,
+                    "error": null,
+                    "at": "2026-12-01T18:18:50.138Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.02,
+                  "sessionSpentUsd": 0.02,
+                  "sessionCapUsd": 0.05,
+                  "remainingUsd": 0.03,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 40997
+            },
+            {
+              "tool": "counterparty_check",
+              "args": {
+                "name": "PAO Sovcomflot",
+                "jurisdiction": "Russia",
+                "max_usd": 0.05
+              },
+              "status": 200,
+              "body": {
+                "ok": true,
+                "tool": "counterparty_check",
+                "summary": "PAO Sovcomflot (Russia): DECLINE. BLOCK Counterparty matches a sanctions list; REVIEW Registry record is for another entity",
+                "result": {
+                  "name": "PAO Sovcomflot",
+                  "jurisdiction": "Russia",
+                  "recommendation": "DECLINE",
+                  "rule": "at least one finding rules the counterparty out",
+                  "findings": [
+                    {
+                      "rule": "sanctions.match",
+                      "severity": "block",
+                      "title": "Counterparty matches a sanctions list",
+                      "detail": "\"PAO Sovcomflot\" matched PAO SOVCOMFLOT (lists: OFAC SDN, OFAC Consolidated, UN Security Council). Paying it would breach sanctions."
+                    },
+                    {
+                      "rule": "registry.other_entity",
+                      "severity": "review",
+                      "title": "Registry record is for another entity",
+                      "detail": "Asked for \"PAO Sovcomflot\", the record names \"публичное акционерное общество \"Современный коммерческий флот\"\" (253400DYLWR5A6YAWJ69). It is no evidence about the counterparty."
+                    }
+                  ],
+                  "sanctions": {
+                    "answer": {
+                      "name": "PAO Sovcomflot",
+                      "matched": true,
+                      "matches": [
+                        "PAO SOVCOMFLOT"
+                      ],
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 1
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "registry": {
+                    "answer": {
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69",
+                      "active": true,
+                      "jurisdiction": "RU",
+                      "registered_address": "набережная реки Мойки, дом 3, литер А, Санкт-Петербург, RU-SPE, 191181, RU",
+                      "incorporated": "1995-12-17"
+                    },
+                    "usedEvidence": "E2",
+                    "recovery": null,
+                    "error": null
+                  }
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "counterparty_check",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "params": {
+                      "name": "PAO Sovcomflot"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "name": "PAO Sovcomflot",
+                      "matched": true,
+                      "matches": [
+                        "PAO SOVCOMFLOT"
+                      ],
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 1
+                    },
+                    "minerId": "20260828",
+                    "minerName": "PREFLIGHT Infrastructure Signals",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                    "receipt": {
+                      "hash": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6255",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 9901,
+                    "error": null,
+                    "at": "2026-12-01T18:19:01.191Z"
+                  },
+                  {
+                    "id": "E2",
+                    "tool": "counterparty_check",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "params": {
+                      "company": "PAO Sovcomflot",
+                      "jurisdiction": "Russia"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69",
+                      "active": true,
+                      "jurisdiction": "RU",
+                      "registered_address": "набережная реки Мойки, дом 3, литер А, Санкт-Петербург, RU-SPE, 191181, RU",
+                      "incorporated": "1995-12-17"
+                    },
+                    "minerId": "6276",
+                    "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                    "receipt": {
+                      "hash": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6296",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 19995,
+                    "error": null,
+                    "at": "2026-12-01T18:19:11.285Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.02,
+                  "sessionSpentUsd": 0.02,
+                  "sessionCapUsd": 0.05,
+                  "remainingUsd": 0.03,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              "ms": 20001
+            }
+          ],
+          "output": {
+            "outputs": [
+              {
+                "ok": true,
+                "tool": "counterparty_check",
+                "summary": "Robert Bosch GmbH (Germany): REVIEW. PASS Counterparty not on the sanctions lists checked; REVIEW Registry record names a different entity",
+                "result": {
+                  "name": "Robert Bosch GmbH",
+                  "jurisdiction": "Germany",
+                  "recommendation": "REVIEW",
+                  "rule": "nothing rules the counterparty out, but at least one finding needs a person",
+                  "findings": [
+                    {
+                      "rule": "sanctions.clear",
+                      "severity": "pass",
+                      "title": "Counterparty not on the sanctions lists checked",
+                      "detail": "\"Robert Bosch GmbH\" did not match across 3 lists (OFAC SDN, OFAC Consolidated, UN Security Council)."
+                    },
+                    {
+                      "rule": "registry.name_differs",
+                      "severity": "review",
+                      "title": "Registry record names a different entity",
+                      "detail": "Asked for \"Robert Bosch GmbH\", the record names \"Robert Bosch Gesellschaft mit beschränkter Haftung\" (529900F0LT5OP4SV6122), DE. It may be a parent, a subsidiary or a namesake; a person must confirm it is the counterparty before it counts."
+                    }
+                  ],
+                  "sanctions": {
+                    "answer": {
+                      "name": "Robert Bosch GmbH",
+                      "matched": false,
+                      "matches": null,
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 0
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "registry": {
+                    "answer": {
+                      "legal_name": "Robert Bosch Gesellschaft mit beschränkter Haftung",
+                      "registration_id": "529900F0LT5OP4SV6122",
+                      "active": true,
+                      "jurisdiction": "DE",
+                      "registered_address": "Robert-Bosch-Platz 1, Gerlingen, DE-BW, 70839, DE",
+                      "incorporated": "1917-07-16"
+                    },
+                    "usedEvidence": "E2",
+                    "recovery": null,
+                    "error": null
+                  }
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "counterparty_check",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "params": {
+                      "name": "Robert Bosch GmbH"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "name": "Robert Bosch GmbH",
+                      "matched": false,
+                      "matches": null,
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 0
+                    },
+                    "minerId": "20260828",
+                    "minerName": "PREFLIGHT Infrastructure Signals",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                    "receipt": {
+                      "hash": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6255",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 24014,
+                    "error": null,
+                    "at": "2026-12-01T18:18:36.577Z"
+                  },
+                  {
+                    "id": "E2",
+                    "tool": "counterparty_check",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "params": {
+                      "company": "Robert Bosch GmbH",
+                      "jurisdiction": "Germany"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "legal_name": "Robert Bosch Gesellschaft mit beschränkter Haftung",
+                      "registration_id": "529900F0LT5OP4SV6122",
+                      "active": true,
+                      "jurisdiction": "DE",
+                      "registered_address": "Robert-Bosch-Platz 1, Gerlingen, DE-BW, 70839, DE",
+                      "incorporated": "1917-07-16"
+                    },
+                    "minerId": "6276",
+                    "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                    "receipt": {
+                      "hash": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6296",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 36691,
+                    "error": null,
+                    "at": "2026-12-01T18:18:50.138Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.02,
+                  "sessionSpentUsd": 0.02,
+                  "sessionCapUsd": 0.05,
+                  "remainingUsd": 0.03,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              },
+              {
+                "ok": true,
+                "tool": "counterparty_check",
+                "summary": "PAO Sovcomflot (Russia): DECLINE. BLOCK Counterparty matches a sanctions list; REVIEW Registry record is for another entity",
+                "result": {
+                  "name": "PAO Sovcomflot",
+                  "jurisdiction": "Russia",
+                  "recommendation": "DECLINE",
+                  "rule": "at least one finding rules the counterparty out",
+                  "findings": [
+                    {
+                      "rule": "sanctions.match",
+                      "severity": "block",
+                      "title": "Counterparty matches a sanctions list",
+                      "detail": "\"PAO Sovcomflot\" matched PAO SOVCOMFLOT (lists: OFAC SDN, OFAC Consolidated, UN Security Council). Paying it would breach sanctions."
+                    },
+                    {
+                      "rule": "registry.other_entity",
+                      "severity": "review",
+                      "title": "Registry record is for another entity",
+                      "detail": "Asked for \"PAO Sovcomflot\", the record names \"публичное акционерное общество \"Современный коммерческий флот\"\" (253400DYLWR5A6YAWJ69). It is no evidence about the counterparty."
+                    }
+                  ],
+                  "sanctions": {
+                    "answer": {
+                      "name": "PAO Sovcomflot",
+                      "matched": true,
+                      "matches": [
+                        "PAO SOVCOMFLOT"
+                      ],
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 1
+                    },
+                    "usedEvidence": "E1",
+                    "recovery": null,
+                    "error": null
+                  },
+                  "registry": {
+                    "answer": {
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69",
+                      "active": true,
+                      "jurisdiction": "RU",
+                      "registered_address": "набережная реки Мойки, дом 3, литер А, Санкт-Петербург, RU-SPE, 191181, RU",
+                      "incorporated": "1995-12-17"
+                    },
+                    "usedEvidence": "E2",
+                    "recovery": null,
+                    "error": null
+                  }
+                },
+                "evidence": [
+                  {
+                    "id": "E1",
+                    "tool": "counterparty_check",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "params": {
+                      "name": "PAO Sovcomflot"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "name": "PAO Sovcomflot",
+                      "matched": true,
+                      "matches": [
+                        "PAO SOVCOMFLOT"
+                      ],
+                      "lists": [
+                        "OFAC SDN",
+                        "OFAC Consolidated",
+                        "UN Security Council"
+                      ],
+                      "match_score": 1
+                    },
+                    "minerId": "20260828",
+                    "minerName": "PREFLIGHT Infrastructure Signals",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                    "receipt": {
+                      "hash": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6255",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 9901,
+                    "error": null,
+                    "at": "2026-12-01T18:19:01.191Z"
+                  },
+                  {
+                    "id": "E2",
+                    "tool": "counterparty_check",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "params": {
+                      "company": "PAO Sovcomflot",
+                      "jurisdiction": "Russia"
+                    },
+                    "mode": "routed",
+                    "purpose": "answer",
+                    "ok": true,
+                    "fields": {
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69",
+                      "active": true,
+                      "jurisdiction": "RU",
+                      "registered_address": "набережная реки Мойки, дом 3, литер А, Санкт-Петербург, RU-SPE, 191181, RU",
+                      "incorporated": "1995-12-17"
+                    },
+                    "minerId": "6276",
+                    "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "servedRank": 1,
+                    "costUsd": 0.01,
+                    "signalHash": "0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                    "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                    "receipt": {
+                      "hash": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9",
+                      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                      "minerRegistration": "6296",
+                      "amountUsd": 0.01,
+                      "epoch": 96,
+                      "rail": "escrow",
+                      "settlement": "epoch"
+                    },
+                    "latencyMs": 19995,
+                    "error": null,
+                    "at": "2026-12-01T18:19:11.285Z"
+                  }
+                ],
+                "spend": {
+                  "callUsd": 0.02,
+                  "sessionSpentUsd": 0.02,
+                  "sessionCapUsd": 0.05,
+                  "remainingUsd": 0.03,
+                  "refusals": []
+                },
+                "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "decide",
+          "type": "code",
+          "ms": 1,
+          "calls": [],
+          "output": {
+            "po": "PO-EXAMPLE-0001",
+            "approved": [],
+            "held": [
+              "Robert Bosch GmbH"
+            ],
+            "blocked": [
+              "PAO Sovcomflot"
+            ],
+            "may_issue_po": false,
+            "suppliers": [
+              {
+                "supplier": "Robert Bosch GmbH",
+                "jurisdiction": "Germany",
+                "action": "HOLD_FOR_COMPLIANCE",
+                "recommendation": "REVIEW",
+                "reasons": [
+                  "Registry record names a different entity"
+                ],
+                "cleared": [
+                  "Counterparty not on the sanctions lists checked"
+                ],
+                "receipts": [
+                  {
+                    "id": "E1",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "miner": "PREFLIGHT Infrastructure Signals",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                    "receipt": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a"
+                  },
+                  {
+                    "id": "E2",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                    "receipt": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "supplier": "PAO Sovcomflot",
+                "jurisdiction": "Russia",
+                "action": "BLOCK",
+                "recommendation": "DECLINE",
+                "reasons": [
+                  "Counterparty matches a sanctions list",
+                  "Registry record is for another entity"
+                ],
+                "cleared": [],
+                "receipts": [
+                  {
+                    "id": "E1",
+                    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                    "miner": "PREFLIGHT Infrastructure Signals",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                    "receipt": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f"
+                  },
+                  {
+                    "id": "E2",
+                    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                    "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "costUsd": 0.01,
+                    "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                    "receipt": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9"
+                  }
+                ],
+                "error": null
+              }
+            ],
+            "telegraph_spend_usd": 0.04,
+            "rule": "APPROVE only when counterparty_check says PROCEED; DECLINE blocks; anything else waits for a person"
+          }
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "ms": 0,
+          "calls": [],
+          "output": {
+            "result": {
+              "po": "PO-EXAMPLE-0001",
+              "approved": [],
+              "held": [
+                "Robert Bosch GmbH"
+              ],
+              "blocked": [
+                "PAO Sovcomflot"
+              ],
+              "may_issue_po": false,
+              "suppliers": [
+                {
+                  "supplier": "Robert Bosch GmbH",
+                  "jurisdiction": "Germany",
+                  "action": "HOLD_FOR_COMPLIANCE",
+                  "recommendation": "REVIEW",
+                  "reasons": [
+                    "Registry record names a different entity"
+                  ],
+                  "cleared": [
+                    "Counterparty not on the sanctions lists checked"
+                  ],
+                  "receipts": [
+                    {
+                      "id": "E1",
+                      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                      "miner": "PREFLIGHT Infrastructure Signals",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+                      "receipt": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a"
+                    },
+                    {
+                      "id": "E2",
+                      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+                      "receipt": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778"
+                    }
+                  ],
+                  "error": null
+                },
+                {
+                  "supplier": "PAO Sovcomflot",
+                  "jurisdiction": "Russia",
+                  "action": "BLOCK",
+                  "recommendation": "DECLINE",
+                  "reasons": [
+                    "Counterparty matches a sanctions list",
+                    "Registry record is for another entity"
+                  ],
+                  "cleared": [],
+                  "receipts": [
+                    {
+                      "id": "E1",
+                      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                      "miner": "PREFLIGHT Infrastructure Signals",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+                      "receipt": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f"
+                    },
+                    {
+                      "id": "E2",
+                      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                      "costUsd": 0.01,
+                      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+                      "receipt": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9"
+                    }
+                  ],
+                  "error": null
+                }
+              ],
+              "telegraph_spend_usd": 0.04,
+              "rule": "APPROVE only when counterparty_check says PROCEED; DECLINE blocks; anything else waits for a person"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "id": "E1",
+      "intent": "FACT_CHECK_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "TxLens",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfbeeb89d75241b9332f179a3de885307817de0e40447c1bc5c30a72cba6b89e7",
+      "receipt": "0x422ff01c8c8d88e573fc6567851f3ce90a9f4d886f49f1ddfffd4816f0494c87",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "FACT_CHECK_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "TxLens",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0876a9a57c9368546707b78d43dc623832cf24cd217084aa8d66a2168e57ce63",
+      "receipt": "0x5017a4fe3b2ecf3140d1e38979f36a20054c7a818c39fcfd2313bc55f8202083",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "FACT_CHECK_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "TxLens",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7",
+      "receipt": "0x8fa07839dcdf72472b44f27f1dd435acb9fcf2780ebe86f39ea9cdac807fd5ea",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Paydate Treasury Intelligence",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x75233ff5c168f45e47de2f8c75bd32bfcf895013d25759d5840bcacc57badca8",
+      "receipt": "0x75797f8588f9a443e0aee2e4bcb9b0d9f18d6274bbc599b90a64bf292c853108",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Paydate Treasury Intelligence",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd14f8dbd9e3dced917aa6c249bb84fadf2abf4d7debbff5ef981901585855dd",
+      "receipt": "0x3aec2f46f9648b965e2c56e8eb7962039ebb193f63286f305a86ca300d92ead1",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x08952d0efe9d94a865554a621639efdd97bccdacfaec3df88d11bfd052376ddc",
+      "receipt": "0x53a1878111d78510b5ff9cfbe6b3203856894d5639796743616fad417367611a",
+      "error": null
+    },
+    {
+      "id": "E2",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe9ab8c23917763620b86a830fdeacb02962bb2455f286cb830be2408f6f8e46a",
+      "receipt": "0x606d54332c66bb8225e738ec5d8cdb70696716215e6115eb7dee99ee39d80778",
+      "error": null
+    },
+    {
+      "id": "E1",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf223cfd614b79cf2611f6f0d73343174a8b39362a8aeb2fe2c89a8a80648a9e7",
+      "receipt": "0x81d2f490596ce9451899d30cc539d2bab3fc2b418dd17c5498e57c84d13acd2f",
+      "error": null
+    },
+    {
+      "id": "E2",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "ok": true,
+      "purpose": "answer",
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13064ee8ae8ccb1ebb21d27a213ddfc640275110fb63aec0aa606966a9a5648",
+      "receipt": "0x8328bc5035bd7004367e82b892822b5389243c1edb1f6bf1d88f594d86e83db9",
+      "error": null
+    }
+  ]
+}

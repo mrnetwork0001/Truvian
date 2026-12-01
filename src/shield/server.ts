@@ -51,6 +51,8 @@ import { registerCommerceRoutes } from './commerceRoutes.js';
 import { createCommerceService } from './commerce/service.js';
 import { createLedger, createWorkStore } from './commerce/store.js';
 import { registerDocsRoutes } from './docs.js';
+import { livePort } from '../platforms/core.js';
+import { parsePlatformKeys, registerPlatformRoutes } from '../platforms/routes.js';
 import { payerAddress, payerUsdcBalance } from './payer.js';
 import {
   buildRequirements,
@@ -796,6 +798,26 @@ export function buildShieldServer() {
     deadlineMs: 150_000,
     save,
   });
+
+  // Telegraph tools for agent platforms (Coze, Tencent Cloud ADP, Animoca Minds): ../platforms/routes.ts.
+  // On only when PLATFORM_API_KEYS is set; each key has its own daily spend cap.
+  const platformKeys = parsePlatformKeys(process.env.PLATFORM_API_KEYS);
+  if (platformKeys.length > 0) {
+    const maxCall = Number(process.env.PLATFORM_MAX_CALL_USD);
+    registerPlatformRoutes(app, {
+      port: livePort,
+      keys: platformKeys,
+      maxCallUsd: Number.isFinite(maxCall) && maxCall > 0 ? maxCall : 0.1,
+      origin: (process.env.SHIELD_PUBLIC_URL ?? 'https://truvian.xyz').replace(/\/+$/, ''),
+      spendFile: process.env.PLATFORM_SPEND_FILE ?? resolve(process.cwd(), '.shield-platform-spend.json'),
+      receiptsFile: process.env.PLATFORM_RECEIPTS_FILE ?? resolve(process.cwd(), '.shield-platform-receipts.jsonl'),
+      recordSpend: (usd, requests) => {
+        stats.telegraphRequests += requests;
+        stats.paidUsd = Number((stats.paidUsd + usd).toFixed(6));
+        limiter.recordSpend(usd);
+      },
+    });
+  }
 
   // Telegraph intelligence over x402, settled in USDC on Monad (../monad/). On only when a payee is set.
   const monadPayTo = process.env.MONAD_PAYTO_ADDRESS?.trim();

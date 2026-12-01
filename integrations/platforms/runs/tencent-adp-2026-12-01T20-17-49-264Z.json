@@ -1,0 +1,460 @@
+{
+  "run": "tencent-adp-2026-12-01T20-17-49-264Z",
+  "platform": "tencent-adp",
+  "useCase": "Tencent #29 Tencent Cloud ADP / Hunyuan Enterprise Intelligence Marketplace",
+  "startedAt": "2026-12-01T20:17:49.265Z",
+  "finishedAt": "2026-12-01T20:21:09.943Z",
+  "honesty": "The agents run on Tencent Hunyuan (tencent/hy4) reached through OpenRouter pinned to the Tencent provider with no fallbacks, not through a Tencent Cloud ADP account: publishing to ADP needs the operator's account. They call the same tool definitions the ADP plugin imports, executed by the same core the HTTP route runs, in-process. Telegraph answers are real and paid in test USDC (Season II devnode). The tasks are examples we wrote; the companies, CVE, hash and domain are real.",
+  "model": {
+    "provider": "Tencent (via OpenRouter)",
+    "model": "tencent/hy4",
+    "pinnedProvider": "Tencent",
+    "allowFallbacks": false,
+    "reasoning": "disabled",
+    "price": {
+      "prompt": 4.17e-7,
+      "completion": 0.0000012505,
+      "readAt": "2026-11-30"
+    }
+  },
+  "agents": [
+    {
+      "id": "security-triage",
+      "name": "Security operations analyst (alert triage)",
+      "task": "Endpoint alert on a build server: the alert references CVE-2024-3094, the file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa was written to disk, and the host contacted the domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com. Establish the CVE's severity and CVSS score, whether the hash is known malware, and whether the domain is reported malicious; then give a priority and the first containment steps.",
+      "tools": [
+        "list_intents",
+        "ask_intent",
+        "second_opinion"
+      ],
+      "budget": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03
+      },
+      "ms": 200677,
+      "steps": 8,
+      "systemPrompt": "You are a security operations analyst, running on Tencent Hunyuan in Tencent Cloud ADP. You triage alerts on threat intelligence you buy, cite every indicator's source, and give a priority from P1 (act now) to P4 (no action).\n\nYou work inside Tencent Cloud ADP with one plugin, \"Truvian Telegraph Intelligence\". Its tools:\n- list_intents(search?: string, intent?: string) [free]: Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.\n- ask_intent(intent: string, params_json: string, max_usd?: number, recover?: boolean, miner?: string, question?: string) [paid]: Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap. Common intents and their params: CRYPTO_PRICE_USD {symbol}; GAS_PRICE_GENERAL {chain}; TVL_LOOKUP_GENERAL {protocol}; CRYPTO_YIELD_RATE_GENERAL {project, symbol, chain} (e.g. aave-v3, USDC, Ethereum); NEWS_SEARCH_GENERAL {query}; WEB_SEARCH_GENERAL {query}; SANCTIONS_SCREENING_MATCH_GENERAL {name}; CORPORATE_REGISTRY_LOOKUP_GENERAL {company, jurisdiction}; CVE_LOOKUP_CVSS {cve_id}; MALWARE_DETECTION_HASH {indicator} (file hash, domain or IP); THREAT_INTELLIGENCE_INDICATOR {indicator}; URL_SCAN_VERDICT {url}; TOKEN_HOLDER_COUNT_GENERAL {token, chain}. For any other, list_intents gives the name and params.\n- second_opinion(intent: string, params_json: string, exclude_miners?: string, max_usd?: number) [paid]: Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.\n\nRules:\n1. Facts, figures, dates and verdicts come only from tool results. Never use your own knowledge for them.\n2. Every finding cites the evidence ids (E1, E2, ...) of the tool answers it rests on, and states figures exactly as the evidence gives them.\n3. Spending: your budget is $0.08 and one call may cost at most $0.03. Do not buy the same fact twice. Use list_intents (free) before ask_intent when unsure of the intent name or params. If a tool refuses for budget, finish with what you have.\n4. If an answer is missing or doubtful, ask once more another way (second_opinion excluding that miner, or a different intent) and list whatever is still missing under \"gaps\".\n5. When a tool returns a recommendation, status, verdict or rating from fixed rules, report it as the tool's result; do not overrule it.\n6. Reply with ONE JSON object and nothing else, either\n{\"thought\":\"<one sentence>\",\"call\":{\"tool\":\"<tool name>\",\"args\":{...}}}\nor, when done (at most 7 paid calls; list_intents is free, at most 4 lookups),\n{\"thought\":\"<one sentence>\",\"final\":{\"title\":\"...\",\"decision\":\"<one line>\",\"findings\":[{\"statement\":\"...\",\"evidence\":[\"E1\"]}],\"gaps\":[\"...\"],\"next_steps\":[\"...\"]}}",
+      "hunyuan": {
+        "calls": 8,
+        "promptTokens": 16100,
+        "completionTokens": 1202,
+        "usd": 0.008216801,
+        "servedBy": "Tencent",
+        "ms": 32165
+      },
+      "telegraph": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03,
+        "spentUsd": 0.05,
+        "remainingUsd": 0.03,
+        "answers": 6,
+        "answered": 3,
+        "refused": 0
+      },
+      "report": {
+        "title": "P1 endpoint alert triage: CVE-2024-3094, malicious hash, malicious domain",
+        "decision": "P1 — act now: isolate the build server and begin containment/forensics immediately.",
+        "findings": [
+          {
+            "statement": "CVE-2024-3094 has CVSS base score 10 and severity CRITICAL; the tool description says malicious code was discovered in upstream xz tarballs starting with version 5.6.0 and that the liblzma build process extracts a prebuilt object file from a disguised test file, modifying specific functions in liblzma.",
+            "evidence": [
+              "E2"
+            ]
+          },
+          {
+            "statement": "The file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa is flagged malicious: malicious=true.",
+            "evidence": [
+              "E4"
+            ]
+          },
+          {
+            "statement": "The domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com is flagged malicious: malicious=true.",
+            "evidence": [
+              "E6"
+            ]
+          },
+          {
+            "statement": "The CVE lookup initially failed with a timeout and was recovered by a second opinion; the hash and domain lookups initially failed because the node could not read the answer into MALWARE_DETECTION_HASH's response fields (result_shape raw, shape_error parser_unavailable), then were recovered by second opinions.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ]
+          }
+        ],
+        "gaps": [
+          "No tool result provided malware family, AV-engine counts, first-seen/last-seen dates, domain sinkhole/status details, CVE published date, or reference URLs.",
+          "No tool result established whether the host is actively compromised, whether the hash executed, or what process/network connection was involved.",
+          "No additional free lookups remain and budget left is $0.03, so no further corroboration was purchased."
+        ],
+        "next_steps": [
+          "Isolate the build server from production networks and the internet while preserving volatile evidence; block egress to iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com at DNS/proxy/firelay controls.",
+          "Quarantine or preserve the file matching ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa, collect process, network, build logs, package provenance, and memory/disk images for investigation.",
+          "Hunt across build fleet and artifacts for the same hash, domain contact, and xz/liblzma versions described in the CVE evidence; rotate credentials/secrets accessible from the build server and invalidate potentially affected build artifacts pending review.",
+          "Escalate to incident response with P1 due to CVSS score 10, severity CRITICAL, and both indicators flagged malicious=true."
+        ]
+      },
+      "verification": {
+        "findings": [
+          {
+            "statement": "CVE-2024-3094 has CVSS base score 10 and severity CRITICAL; the tool description says malicious code was discovered in upstream xz tarballs starting with version 5.6.0 and that the liblzma build process extracts a prebuilt object file from a disguised test file, modifying specific functions in liblzma.",
+            "evidence": [
+              "E2"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa is flagged malicious: malicious=true.",
+            "evidence": [
+              "E4"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com is flagged malicious: malicious=true.",
+            "evidence": [
+              "E6"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The CVE lookup initially failed with a timeout and was recovered by a second opinion; the hash and domain lookups initially failed because the node could not read the answer into MALWARE_DETECTION_HASH's response fields (result_shape raw, shape_error parser_unavailable), then were recovered by second opinions.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "status": "grounded",
+            "problems": []
+          }
+        ],
+        "grounded": 4,
+        "total": 4
+      },
+      "recoveries": [
+        {
+          "intent": "CVE_LOOKUP_CVSS",
+          "outcome": "recovered",
+          "detail": "second opinion from ChainSight — Universal Intelligence & Data Oracle (rank 1, $0.01)"
+        },
+        {
+          "intent": "MALWARE_DETECTION_HASH",
+          "outcome": "recovered",
+          "detail": "second opinion from PREFLIGHT Infrastructure Signals (rank 2, $0.01)"
+        },
+        {
+          "intent": "MALWARE_DETECTION_HASH",
+          "outcome": "recovered",
+          "detail": "second opinion from PREFLIGHT Infrastructure Signals (rank 2, $0.01)"
+        }
+      ],
+      "error": null,
+      "transcript": [
+        {
+          "n": 1,
+          "thought": "I need the exact intent names and parameters before buying any threat-intelligence answers.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "CVE"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "3 of 136 live intents match \"cve\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2675,
+            "promptTokens": 1093,
+            "completionTokens": 36,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 2,
+          "thought": "I need the exact CVE intent parameters and then will query the CVE, hash, and domain indicators under the spend cap.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "CVE_LOOKUP_CVSS"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CVE_LOOKUP_CVSS: 1 params, scored field cvss_score, 26 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2463,
+            "promptTokens": 1304,
+            "completionTokens": 50,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 3,
+          "thought": "I have the exact CVE intent and params, so I will buy the CVSS lookup first under the per-call cap.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params_json": "{\"cve_id\":\"CVE-2024-3094\"}",
+              "max_usd": 0.03,
+              "question": "What is the CVSS score and severity rating for CVE-2024-3094?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CVE_LOOKUP_CVSS answered [E2: ChainSight — Universal Intelligence & Data Oracle, signal 0x0d512daa…] after recovery (second opinion from ChainSight — Universal Intelligence & Data Oracle (rank 1, $0.01)): {\"cve_id\":\"CVE-2024-3094\",\"cvss_score\":10,\"severity\":\"CRITICAL\",\"description\":\"Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \\r\\nThrough a series of complex obfuscations, the liblzma build proces",
+            "evidence": [
+              "E1",
+              "E2"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 3783,
+            "promptTokens": 1553,
+            "completionTokens": 96,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 4,
+          "thought": "I need to verify the hash and domain with the appropriate threat-intelligence intents before assigning priority and containment steps.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "malware hash"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "1 of 136 live intents match \"malware hash\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2695,
+            "promptTokens": 2021,
+            "completionTokens": 45,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 5,
+          "thought": "I need the exact MALWARE_DETECTION_HASH parameters before buying the hash verdict, then I can assess the domain with the remaining budget.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "MALWARE_DETECTION_HASH"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "MALWARE_DETECTION_HASH: 1 params, scored field malicious, 17 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2584,
+            "promptTokens": 2146,
+            "completionTokens": 55,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 6,
+          "thought": "I need to buy the malware verdict for the file hash and the domain, then triage priority and containment from those tool results.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "MALWARE_DETECTION_HASH",
+              "params_json": "{\"indicator\":\"ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa\"}",
+              "max_usd": 0.03,
+              "question": "Is the file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa known malware or flagged malicious?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "MALWARE_DETECTION_HASH answered [E4: PREFLIGHT Infrastructure Signals, signal 0x333af52b…] after recovery (second opinion from PREFLIGHT Infrastructure Signals (rank 2, $0.01)): {\"malicious\":true}",
+            "evidence": [
+              "E3",
+              "E4"
+            ],
+            "callUsd": 0.02,
+            "refusals": []
+          },
+          "model": {
+            "ms": 3297,
+            "promptTokens": 2279,
+            "completionTokens": 154,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 7,
+          "thought": "I need one paid lookup for the domain's malicious verdict using the known MALWARE_DETECTION_HASH intent, then I can finalize with the CVE and hash evidence already bought.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "MALWARE_DETECTION_HASH",
+              "params_json": "{\"indicator\":\"iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com\"}",
+              "max_usd": 0.03,
+              "question": "Is the domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com reported malicious?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "MALWARE_DETECTION_HASH answered [E6: PREFLIGHT Infrastructure Signals, signal 0x93f600f6…] after recovery (second opinion from PREFLIGHT Infrastructure Signals (rank 2, $0.01)): {\"malicious\":true}",
+            "evidence": [
+              "E5",
+              "E6"
+            ],
+            "callUsd": 0.02,
+            "refusals": []
+          },
+          "model": {
+            "ms": 3057,
+            "promptTokens": 2676,
+            "completionTokens": 132,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 8,
+          "thought": "All three requested indicators have tool-backed verdicts, so I can finish with a P1 containment recommendation and note the remaining evidence gaps.",
+          "call": null,
+          "outcome": null,
+          "model": {
+            "ms": 11611,
+            "promptTokens": 3028,
+            "completionTokens": 634,
+            "servedBy": "Tencent"
+          }
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E1",
+      "intent": "CVE_LOOKUP_CVSS",
+      "params": {
+        "cve_id": "CVE-2024-3094"
+      },
+      "ok": false,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": null,
+      "servedRank": null,
+      "costUsd": 0,
+      "signal": null,
+      "receipt": null,
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E2",
+      "intent": "CVE_LOOKUP_CVSS",
+      "params": {
+        "cve_id": "CVE-2024-3094"
+      },
+      "ok": true,
+      "purpose": "second-opinion",
+      "mode": "pinned",
+      "miner": "ChainSight — Universal Intelligence & Data Oracle",
+      "servedRank": null,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0d512daacf8a4ae92c58883a1797b7ae3f1ed05d8fc9b23246c036137d16e046",
+      "receipt": "0x29b940cfbb9a8261f1345a29c9a7711fc08dba1b2982250969882f89227c2f8d",
+      "error": null
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E3",
+      "intent": "MALWARE_DETECTION_HASH",
+      "params": {
+        "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+      },
+      "ok": false,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "IPsum Level1",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1831df69d8b6e56521538a62c992697b35543ff5cab705aac834dfb57a3338aa",
+      "receipt": "0x81cae2fe1b64ba0f3a4540122686ab0986ea3c11fa892a9007e40534cdae7313",
+      "error": "the node could not read the answer into MALWARE_DETECTION_HASH's response fields (result_shape raw, shape_error parser_unavailable)"
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E4",
+      "intent": "MALWARE_DETECTION_HASH",
+      "params": {
+        "indicator": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+      },
+      "ok": true,
+      "purpose": "second-opinion",
+      "mode": "pinned",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": null,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x333af52b0a73009e582363f65219c8a44aa2398ce868a3c206dcd5488b33962a",
+      "receipt": "0x850d4a41e5b2c99fda1fa21a783d3e99c897f81f9e291aebee6bb72845b06410",
+      "error": null
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E5",
+      "intent": "MALWARE_DETECTION_HASH",
+      "params": {
+        "indicator": "iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com"
+      },
+      "ok": false,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "IPsum Level1",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7d153dd2d4d57bda3e0e42b3cbfd8c198369d7167dbae440015b2838658692b4",
+      "receipt": "0xc60d6b698122c948331aa142f183cc1f888c4c47f90645682110c483429ff13c",
+      "error": "the node could not read the answer into MALWARE_DETECTION_HASH's response fields (result_shape raw, shape_error parser_unavailable)"
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E6",
+      "intent": "MALWARE_DETECTION_HASH",
+      "params": {
+        "indicator": "iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com"
+      },
+      "ok": true,
+      "purpose": "second-opinion",
+      "mode": "pinned",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": null,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x93f600f6bfb2403c2f768c19eb1a9db83231fdb69a3ab0ac4973594567d01b8d",
+      "receipt": "0x0a2aada66b7349972d18d1718fe0fe78309cdbaa6dafcf26c21741a341308472",
+      "error": null
+    }
+  ]
+}

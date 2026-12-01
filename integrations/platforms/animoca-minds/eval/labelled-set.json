@@ -1,0 +1,31 @@
+{
+  "name": "game-token-intel labelled set v1",
+  "labelled": "2026-12-01, from Ethereum mainnet at block 26536931: totalSupply(), decimals(), symbol() and the EIP-1967 / ZeppelinOS implementation slots, read through Truvian's chain registry (src/shield/tokenFacts.ts) before any Telegraph answer was bought. The claims were then written against those labels: true ones copy the chain, false ones are off by a stated amount.",
+  "what_it_measures": "Whether the skill judges supply, decimals and upgradeability claims about game and digital-asset tokens correctly, whether it refuses to buy anything for an address that is not a token, and how often Telegraph's own supply answer agrees with the chain (the reason the skill checks it). Holder counts and prices have no ground truth here; their coverage is reported, not their accuracy.",
+  "items": [
+    { "id": "SAND", "about": "The Sandbox (Animoca Brands)", "chain": "ethereum", "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+      "labels": { "is_token": true, "symbol": "SAND", "decimals": 18, "total_supply": "3000000000", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "3000000000", "label": "TRUE" }, { "field": "upgradeable", "value": "true", "label": "FALSE", "why": "no proxy slot is set" } ] },
+    { "id": "MANA", "about": "Decentraland", "chain": "ethereum", "token": "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942",
+      "labels": { "is_token": true, "symbol": "MANA", "decimals": 18, "total_supply": "2193179327.320146244857883456", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "10000000000", "label": "FALSE", "why": "4.6x the chain's supply" } ] },
+    { "id": "AXS", "about": "Axie Infinity Shard", "chain": "ethereum", "token": "0xBB0E17EF65F82Ab018d8EDd776e8DD940327B28b",
+      "labels": { "is_token": true, "symbol": "AXS", "decimals": 18, "total_supply": "270000000", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "270000000", "label": "TRUE" } ] },
+    { "id": "APE", "about": "ApeCoin", "chain": "ethereum", "token": "0x4d224452801ACEd8B2F0aebE155379bb5D594381",
+      "labels": { "is_token": true, "symbol": "APE", "decimals": 18, "total_supply": "1000000000", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "1000000000", "label": "TRUE" } ] },
+    { "id": "GALA", "about": "Gala Games", "chain": "ethereum", "token": "0xd1d2Eb1B1e90B638588728b4130137D262C87cae",
+      "labels": { "is_token": true, "symbol": "GALA", "decimals": 8, "total_supply": "46264069400.59914092", "upgradeable": true },
+      "claims": [ { "field": "total_supply", "value": "50000000000", "label": "FALSE", "why": "8.1% above the chain's supply" }, { "field": "decimals", "value": "18", "label": "FALSE", "why": "GALA has 8 decimals" }, { "field": "upgradeable", "value": "true", "label": "TRUE" } ] },
+    { "id": "ILV", "about": "Illuvium", "chain": "ethereum", "token": "0x767FE9EDC9E0dF98E07454847909b5E959D7ca0E",
+      "labels": { "is_token": true, "symbol": "ILV", "decimals": 18, "total_supply": "9178509.862957967251321975", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "10000000", "label": "FALSE", "why": "9.0% above the chain's supply" } ] },
+    { "id": "REVV", "about": "REVV (Animoca Brands motorsport games)", "chain": "ethereum", "token": "0x557B933a7C2c45672B610F8954A3deB39a51A8Ca",
+      "labels": { "is_token": true, "symbol": "REVV", "decimals": 18, "total_supply": "3000000000", "upgradeable": false },
+      "claims": [ { "field": "total_supply", "value": "3000000000", "label": "TRUE" } ] },
+    { "id": "NOT-A-TOKEN", "about": "a well-known externally owned account (vitalik.eth), given as if it were a token", "chain": "ethereum", "token": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "labels": { "is_token": false },
+      "claims": [ { "field": "total_supply", "value": "1000000000", "label": "UNVERIFIED", "why": "there is no token to have a supply" } ] }
+  ]
+}

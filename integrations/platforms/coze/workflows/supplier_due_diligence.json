@@ -1,0 +1,29 @@
+{
+  "name": "supplier_due_diligence",
+  "description": "Before the first purchase order: screen every proposed supplier against sanctions lists and its corporate registry through Telegraph, and approve, hold or block each one under Truvian Shield's fixed rules. Every decision carries the receipts and public signals it rests on.",
+  "inputs": {
+    "suppliers": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string", "description": "Legal name" }, "jurisdiction": { "type": "string", "description": "Country of registration" } } }, "description": "Suppliers to onboard" },
+    "po_reference": { "type": "string", "description": "The purchase order the screening is for" }
+  },
+  "nodes": [
+    { "id": "start", "type": "start", "title": "Start" },
+    {
+      "id": "screen", "type": "loop", "title": "Loop: counterparty_check per supplier",
+      "over": "{{start.suppliers}}",
+      "tool": "counterparty_check",
+      "args": { "name": "{{item.name}}", "jurisdiction": "{{item.jurisdiction}}", "max_usd": 0.05 }
+    },
+    {
+      "id": "decide", "type": "code", "title": "Code: one decision per supplier",
+      "params": { "results": "{{screen.outputs}}", "po": "{{start.po_reference}}" },
+      "code": "async function main({ params }) {\n  const rows = (params.results || []).map((r) => {\n    const res = (r && r.result) || {};\n    const rec = res.recommendation || 'REVIEW';\n    const action = rec === 'PROCEED' ? 'APPROVE' : rec === 'DECLINE' ? 'BLOCK' : 'HOLD_FOR_COMPLIANCE';\n    const ev = (r && r.evidence) || [];\n    return {\n      supplier: res.name || '(unknown)',\n      jurisdiction: res.jurisdiction || '',\n      action,\n      recommendation: rec,\n      reasons: (res.findings || []).filter((f) => f.severity !== 'pass').map((f) => f.title),\n      cleared: (res.findings || []).filter((f) => f.severity === 'pass').map((f) => f.title),\n      receipts: ev.map((e) => ({ id: e.id, intent: e.intent, miner: e.minerName || e.minerId, costUsd: e.costUsd, signal: e.signalUrl, receipt: e.receipt ? e.receipt.hash : null })),\n      error: r && r.ok === false && r.error ? r.message || r.error : null\n    };\n  });\n  const spent = (params.results || []).reduce((s, r) => s + ((r && r.spend && r.spend.callUsd) || 0), 0);\n  const blocked = rows.filter((x) => x.action === 'BLOCK').map((x) => x.supplier);\n  const held = rows.filter((x) => x.action === 'HOLD_FOR_COMPLIANCE').map((x) => x.supplier);\n  const approved = rows.filter((x) => x.action === 'APPROVE').map((x) => x.supplier);\n  return {\n    po: params.po,\n    approved, held, blocked,\n    may_issue_po: blocked.length === 0 && held.length === 0,\n    suppliers: rows,\n    telegraph_spend_usd: Number(spent.toFixed(4)),\n    rule: 'APPROVE only when counterparty_check says PROCEED; DECLINE blocks; anything else waits for a person'\n  };\n}"
+    },
+    { "id": "end", "type": "end", "title": "End", "output": { "result": "{{decide}}" } }
+  ],
+  "example_inputs": [
+    {
+      "label": "two suppliers for one purchase order (one a German manufacturer, one a Russian shipping company)",
+      "input": { "po_reference": "PO-EXAMPLE-0001", "suppliers": [ { "name": "Robert Bosch GmbH", "jurisdiction": "Germany" }, { "name": "PAO Sovcomflot", "jurisdiction": "Russia" } ] }
+    }
+  ]
+}

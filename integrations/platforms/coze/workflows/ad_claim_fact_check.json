@@ -1,0 +1,29 @@
+{
+  "name": "ad_claim_fact_check",
+  "description": "Before an ad goes live: fact-check every factual claim in its copy through Telegraph's fact-check miners (a second miner when the first cannot settle it) and approve, hold or block the ad. A contradicted claim blocks the ad; an unsettled one holds it for a person.",
+  "inputs": {
+    "brand": { "type": "string", "description": "Advertiser" },
+    "claims": { "type": "array", "items": { "type": "string" }, "description": "The factual claims in the ad copy, one per item" }
+  },
+  "nodes": [
+    { "id": "start", "type": "start", "title": "Start" },
+    {
+      "id": "check", "type": "loop", "title": "Loop: verify_claim per claim",
+      "over": "{{start.claims}}",
+      "tool": "verify_claim",
+      "args": { "claim": "{{item}}", "max_usd": 0.03 }
+    },
+    {
+      "id": "decide", "type": "code", "title": "Code: approve, hold or block the ad",
+      "params": { "results": "{{check.outputs}}", "brand": "{{start.brand}}" },
+      "code": "async function main({ params }) {\n  const rows = (params.results || []).map((r) => {\n    const res = (r && r.result) || {};\n    const ev = (r && r.evidence) || [];\n    return {\n      claim: res.claim || null,\n      status: res.status || 'UNVERIFIED',\n      verdicts: res.verdicts || [],\n      reasoning: res.reasoning ? String(res.reasoning).slice(0, 300) : null,\n      sources: (res.sources || []).slice(0, 3),\n      receipts: ev.map((e) => ({ id: e.id, miner: e.minerName || e.minerId, verdict: e.fields ? e.fields.verdict : null, costUsd: e.costUsd, signal: e.signalUrl })),\n      error: r && r.ok === false && r.message ? r.message : null\n    };\n  });\n  const contradicted = rows.filter((x) => x.status === 'CONTRADICTED' || x.status === 'DISPUTED');\n  const unsettled = rows.filter((x) => x.status === 'UNVERIFIED');\n  const decision = contradicted.length ? 'BLOCK' : unsettled.length ? 'HOLD_FOR_REVIEW' : 'APPROVE';\n  const spent = (params.results || []).reduce((s, r) => s + ((r && r.spend && r.spend.callUsd) || 0), 0);\n  return {\n    brand: params.brand,\n    decision,\n    must_fix: contradicted.map((x) => x.claim),\n    needs_review: unsettled.map((x) => x.claim),\n    claims: rows,\n    telegraph_spend_usd: Number(spent.toFixed(4)),\n    rule: 'BLOCK if any claim is CONTRADICTED or DISPUTED; HOLD_FOR_REVIEW if any is UNVERIFIED; APPROVE only when every claim is SUPPORTED'\n  };\n}"
+    },
+    { "id": "end", "type": "end", "title": "End", "output": { "result": "{{decide}}" } }
+  ],
+  "example_inputs": [
+    {
+      "label": "an example crypto-wallet ad with three claims (one deliberately false)",
+      "input": { "brand": "Example wallet app (not a real advertiser)", "claims": [ "Aave V3 is deployed on the Base network.", "Bitcoin's supply is capped at 21 million coins.", "USDC is issued by Tether." ] }
+    }
+  ]
+}
