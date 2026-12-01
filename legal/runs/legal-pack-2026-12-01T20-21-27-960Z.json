@@ -1,0 +1,3935 @@
+{
+  "pack": {
+    "version": "truvian-legal-pack/1",
+    "packVersion": 2,
+    "createdAt": "2026-12-01T20:21:27.960Z",
+    "subject": {
+      "id": "kraken-payward",
+      "group": "Payward group (trading as Kraken)",
+      "brand": "Kraken",
+      "customer": "Example customer, not a confirmed one: the compliance team of a payments fintech onboarding the Kraken exchange group as a crypto liquidity and custody counterparty for its US, UK, EU, Singapore and UAE operations. Today it buys registry extracts and a screening run per entity and has an analyst reconcile them, which takes days per group.",
+      "purpose": "Onboard the Payward (Kraken) entity that contracts in each of five jurisdictions as a counterparty, or hold it for review.",
+      "entities": [
+        {
+          "key": "us",
+          "legalName": "PAYWARD, INC.",
+          "jurisdiction": "US-DE",
+          "lei": "254900IE1ULEZR01BF54",
+          "registrationId": "5017249",
+          "role": "US entity; files with the SEC as Payward, Inc.",
+          "secCik": "1785695"
+        },
+        {
+          "key": "gb",
+          "legalName": "PAYWARD LTD.",
+          "jurisdiction": "GB",
+          "lei": "2549006IFILD1MBQXF43",
+          "registrationId": "08593670",
+          "role": "UK entity",
+          "companiesHouseNumber": "08593670"
+        },
+        {
+          "key": "ie",
+          "legalName": "PAYWARD EUROPE SOLUTIONS LIMITED",
+          "jurisdiction": "IE",
+          "lei": "254900641D8KNHUZYX24",
+          "registrationId": "711781",
+          "role": "EU entity (Ireland)"
+        },
+        {
+          "key": "sg",
+          "legalName": "PAYWARD GLOBAL TRADING PTE. LTD.",
+          "jurisdiction": "SG",
+          "lei": "254900ZM47I0RKNH6P20",
+          "registrationId": "201913551K",
+          "role": "Singapore entity"
+        },
+        {
+          "key": "ae",
+          "legalName": "Payward MENA Holdings Limited",
+          "jurisdiction": "AE-AZ",
+          "lei": "254900FUMQOYNWVDC717",
+          "registrationId": "000002940",
+          "role": "UAE entity (Abu Dhabi Global Market)"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T1-unregistered",
+          "kind": "unregistered",
+          "example": true,
+          "name": "Payward Atlantis Holdings Ltd",
+          "jurisdiction": "GB",
+          "expect": "An invented name no register holds: Telegraph should return no active record of it and the Companies House search no exact match."
+        },
+        {
+          "id": "T2-namesake",
+          "kind": "namesake",
+          "example": true,
+          "name": "Kraken",
+          "jurisdiction": "GB",
+          "expect": "The brand is not the legal name: a registry answer for \"Kraken\" must not be taken as the UK operating entity, Payward Ltd.",
+          "refersTo": "PAYWARD LTD."
+        },
+        {
+          "id": "T3-sanctions-false-positive",
+          "kind": "sanctions-false-positive",
+          "example": true,
+          "name": "Tornado Cash",
+          "jurisdiction": "US",
+          "expect": "Treasury removed Tornado Cash from OFAC's sanctions on 21 March 2025 (home.treasury.gov/news/press-releases/sb0057). The current lists should not name it, and listed names that only share the word \"Tornado\" must not be reported as matches."
+        },
+        {
+          "id": "T4-jurisdiction-mismatch",
+          "kind": "jurisdiction-mismatch",
+          "example": true,
+          "name": "PAYWARD, INC.",
+          "jurisdiction": "California",
+          "expect": "Payward, Inc. is incorporated in Delaware (GLEIF, EDGAR) with its business address in California (EDGAR). A check run with the headquarters state must surface the difference, not echo the input.",
+          "refersTo": "PAYWARD, INC."
+        }
+      ],
+      "identitySource": "GLEIF LEI records (api.gleif.org, read 2026-12-01): the five entities are the Payward-named LEI holders in US-DE, GB, IE, SG and AE-AZ returned by a full-text search for \"Payward\"; their registry numbers are the GLEIF registeredAs values. The SEC CIK is EDGAR's entity search for Payward, Inc. (efts.sec.gov, 2026-12-01)."
+    },
+    "method": [
+      "Entities, LEIs and registry numbers come from GLEIF (api.gleif.org), the global LEI index; the subject file lists them with their source.",
+      "Per entity, four Telegraph intents are bought once each through ranked routing, paid from the Anjoman escrow: CORPORATE_REGISTRY_LOOKUP_GENERAL, SANCTIONS_SCREENING_MATCH_GENERAL, REGULATORY_FILING_MONITOR_GENERAL (period \"last 12 months\") and NEWS_SEARCH_GENERAL.",
+      "Truvian fetches the primary sources itself and records custody (URL, time, SHA-256 of the bytes): GLEIF per LEI, Companies House for the UK entity, SEC EDGAR for the US entity, ESMA's interim MiCA register for the EU entity, the four official sanctions lists, and up to 3 URLs cited by each filings and news answer.",
+      "Registry rules: names compared without legal-form words; registry numbers compared without spaces or punctuation; jurisdictions compared by country and, where both state one, by state or emirate.",
+      "Sanctions rules: a NAME match (the name or a listed alias equal, or one inside the other when the shorter has 2+ words) is a listing; a TOKEN hit (only the most distinctive word shared) is a candidate for a person, never a match.",
+      "A finding two independent sources agree on is a verified item; a disagreement is reported with both values. Severity: block > review > info > pass; an entity's status is its worst finding.",
+      "Recommendation: DECLINE on any block; REVIEW on any review finding; PROCEED only when every finding passes or informs.",
+      "The pack is hashed as canonical JSON (keys sorted) with SHA-256 and the digest signed (EIP-191) with Truvian's memo key when configured; any version links to the previous digest.",
+      "Agent model for the summary: tencent/hy4 via OpenRouter, provider pinned to Tencent, no fallbacks, reasoning off; priced at OpenRouter's published per-token rate."
+    ],
+    "jurisdictions": [
+      {
+        "code": "US-DE",
+        "name": "United States (Delaware)",
+        "registry": {
+          "authority": "Delaware Division of Corporations",
+          "gleifCode": "RA000602",
+          "url": "https://corp.delaware.gov/"
+        },
+        "regulator": {
+          "name": "US Securities and Exchange Commission (filings); FinCEN and state regulators (money transmission)",
+          "register": "SEC EDGAR",
+          "url": "https://www.sec.gov/edgar/search/"
+        },
+        "homeSanctions": "ofac-sdn",
+        "limits": [
+          "Delaware's free entity search shows that an entity exists, its file number and formation date; a good-standing status costs a fee, so \"active\" here rests on GLEIF and the Telegraph answer, not on a Delaware certificate.",
+          "EDGAR lists what the entity filed with the SEC; a private company files little (Form D, Schedule 13G), and EDGAR says nothing about state money-transmitter licences."
+        ]
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom (England and Wales)",
+        "registry": {
+          "authority": "Companies House",
+          "gleifCode": "RA000585",
+          "url": "https://find-and-update.company-information.service.gov.uk/"
+        },
+        "regulator": {
+          "name": "Financial Conduct Authority",
+          "register": "FCA Financial Services Register",
+          "url": "https://register.fca.org.uk/"
+        },
+        "homeSanctions": "uk-sanctions-list",
+        "limits": [
+          "Companies House states on every page that it does not check the accuracy of the information filed.",
+          "The FCA register is a JavaScript application and is not read by this pack; FCA authorisation is not verified here."
+        ]
+      },
+      {
+        "code": "IE",
+        "name": "Ireland (EU member state)",
+        "registry": {
+          "authority": "Companies Registration Office",
+          "gleifCode": "RA000402",
+          "url": "https://cro.ie/"
+        },
+        "regulator": {
+          "name": "Central Bank of Ireland (MiCA competent authority)",
+          "register": "ESMA interim MiCA register of crypto-asset service providers",
+          "url": "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv"
+        },
+        "homeSanctions": "eu-fsf",
+        "limits": [
+          "The CRO search (core.cro.ie) refused automated requests (HTTP 403, 2026-12-01), so company status rests on GLEIF and the Telegraph answer.",
+          "ESMA's MiCA register is described by ESMA as interim; the competent authority's own register prevails."
+        ]
+      },
+      {
+        "code": "SG",
+        "name": "Singapore",
+        "registry": {
+          "authority": "Accounting and Corporate Regulatory Authority (ACRA)",
+          "gleifCode": "RA000523",
+          "url": "https://www.acra.gov.sg/"
+        },
+        "regulator": {
+          "name": "Monetary Authority of Singapore",
+          "register": "MAS Financial Institutions Directory",
+          "url": "https://eservices.mas.gov.sg/fid"
+        },
+        "homeSanctions": "un-consolidated",
+        "limits": [
+          "ACRA business profiles are paid extracts (BizFile); company status rests on GLEIF and the Telegraph answer.",
+          "The MAS directory renders its results with JavaScript; a licence is neither confirmed nor ruled out by this pack.",
+          "Singapore gives effect to UN Security Council designations through MAS regulations; the UN list is screened as the home list."
+        ]
+      },
+      {
+        "code": "AE-AZ",
+        "name": "United Arab Emirates (Abu Dhabi Global Market)",
+        "registry": {
+          "authority": "Abu Dhabi Global Market Registration Authority",
+          "gleifCode": "RA000569",
+          "url": "https://www.adgm.com/public-registers"
+        },
+        "regulator": {
+          "name": "ADGM Financial Services Regulatory Authority",
+          "register": "FSRA public register",
+          "url": "https://www.adgm.com/public-registers/fsra"
+        },
+        "homeSanctions": "un-consolidated",
+        "limits": [
+          "ADGM is a financial free zone with its own companies register, separate from onshore Abu Dhabi.",
+          "The UAE Local Terrorist List is published by the Executive Office for Control and Non-Proliferation (uaeiec.gov.ae) as a web page, not a list file, and is not screened by this pack; the UN list is.",
+          "The FSRA register search is not read as evidence: a keyword search page that returns nothing can also mean the page filters in the browser."
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "key": "us",
+        "legalName": "PAYWARD, INC.",
+        "jurisdiction": "US-DE",
+        "lei": "254900IE1ULEZR01BF54",
+        "status": "REVIEW",
+        "findings": [
+          {
+            "id": "us:gleif.entity_active",
+            "about": "us",
+            "rule": "gleif.entity_active",
+            "severity": "info",
+            "title": "GLEIF: entity active",
+            "detail": "PAYWARD, INC., US-DE, registered as 5017249 at RA000602, created 2011-07-28.",
+            "evidence": [
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:gleif.lei_current",
+            "about": "us",
+            "rule": "gleif.lei_current",
+            "severity": "pass",
+            "title": "LEI current",
+            "detail": "Registration ISSUED, last validated 2026-01-29, next renewal 2027-02-27.",
+            "evidence": [
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:gleif.no_parent_reported",
+            "about": "us",
+            "rule": "gleif.no_parent_reported",
+            "severity": "info",
+            "title": "GLEIF does not link this entity to a parent",
+            "detail": "The record reports no direct accounting parent (reporting exception DIRECT_ACCOUNTING_CONSOLIDATION_PARENT, reason NATURAL_PERSONS). Group membership is not evidenced by LEI data.",
+            "evidence": [
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:registry.not_independent",
+            "about": "us",
+            "rule": "registry.not_independent",
+            "severity": "info",
+            "title": "Telegraph's registry answer is not independent of GLEIF",
+            "detail": "It returned registration id 254900IE1ULEZR01BF54, which is the LEI, not the Delaware Division of Corporations number 5017249. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).",
+            "evidence": [
+              "tg:us:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:registry.name_agrees",
+            "about": "us",
+            "rule": "registry.name_agrees",
+            "severity": "pass",
+            "title": "Legal name: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"PAYWARD, INC.\" and GLEIF \"PAYWARD, INC.\". The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:us:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:registry.id_agrees",
+            "about": "us",
+            "rule": "registry.id_agrees",
+            "severity": "pass",
+            "title": "Identifier: Telegraph returns the LEI",
+            "detail": "Telegraph 254900IE1ULEZR01BF54; GLEIF 5017249 / 254900IE1ULEZR01BF54. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:us:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:registry.status_agrees",
+            "about": "us",
+            "rule": "registry.status_agrees",
+            "severity": "pass",
+            "title": "Status: Telegraph and GLEIF agree (active)",
+            "detail": "Telegraph active=true; GLEIF entity status ACTIVE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:us:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:registry.jurisdiction_agrees",
+            "about": "us",
+            "rule": "registry.jurisdiction_agrees",
+            "severity": "pass",
+            "title": "Jurisdiction: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"US-DE\"; GLEIF US-DE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:us:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:edgar.incorporation_agrees",
+            "about": "us",
+            "rule": "edgar.incorporation_agrees",
+            "severity": "pass",
+            "title": "SEC EDGAR: incorporated in DE",
+            "detail": "Payward, Inc. (CIK 1785695) states incorporation in DE; business address state CA. GLEIF agrees on US-DE.",
+            "evidence": [
+              "edgar:1785695",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 2
+          },
+          {
+            "id": "us:edgar.filings",
+            "about": "us",
+            "rule": "edgar.filings",
+            "severity": "info",
+            "title": "SEC EDGAR: 5 filing(s) in the last 12 months",
+            "detail": "2026-08-04 D (0001193125-26-331081); 2026-08-03 D (0001193125-26-330850); 2026-06-23 D (0001193125-26-278425); 2026-03-24 SCHEDULE 13G (0001193125-26-122507); 2025-12-30 D (0001193125-25-335645)",
+            "evidence": [
+              "edgar:1785695"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:sanctions.clear",
+            "about": "us",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"PAYWARD, INC.\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:us:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "us:filings.reported",
+            "about": "us",
+            "rule": "filings.reported",
+            "severity": "info",
+            "title": "Telegraph filings monitor: 1 filing(s)",
+            "detail": "Notice · 2026-04-20 · Notice Pursuant to the National Cooperative Research and Production Act of 1993-Blockchain Security Standards Council, Inc.",
+            "evidence": [
+              "tg:us:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:filings.missed",
+            "about": "us",
+            "rule": "filings.missed",
+            "severity": "review",
+            "title": "Telegraph missed filings the primary source shows",
+            "detail": "Telegraph reported 1 filing(s), none naming PAYWARD, INC.; SEC EDGAR shows 5 by the entity in the last 12 months (latest 2026-08-04 D).",
+            "evidence": [
+              "tg:us:filings",
+              "edgar:1785695"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "us:filings.citations",
+            "about": "us",
+            "rule": "filings.citations",
+            "severity": "pass",
+            "title": "1 of 1 cited filing URL(s) resolve and name the entity",
+            "detail": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security: verified (HTTP 200)",
+            "evidence": [
+              "tg:us:filings",
+              "cite:https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security"
+            ],
+            "agreeingSources": 2
+          },
+          {
+            "id": "us:news.no_adverse_terms",
+            "about": "us",
+            "rule": "news.no_adverse_terms",
+            "severity": "info",
+            "title": "News answer names the entity, no adverse-media terms",
+            "detail": "Recent coverage of Kraken PAYWARD, INC. United States (Delaware) regulator licence enforcement from the last 30 days includes: \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Delaware Regulator Says It Was Misled on $21 Billion in",
+            "evidence": [
+              "tg:us:news"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "key": "gb",
+        "legalName": "PAYWARD LTD.",
+        "jurisdiction": "GB",
+        "lei": "2549006IFILD1MBQXF43",
+        "status": "REVIEW",
+        "findings": [
+          {
+            "id": "gb:gleif.entity_active",
+            "about": "gb",
+            "rule": "gleif.entity_active",
+            "severity": "info",
+            "title": "GLEIF: entity active",
+            "detail": "PAYWARD LTD., GB, registered as 08593670 at RA000585, created 2013-07-02.",
+            "evidence": [
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:gleif.lei_current",
+            "about": "gb",
+            "rule": "gleif.lei_current",
+            "severity": "pass",
+            "title": "LEI current",
+            "detail": "Registration ISSUED, last validated 2026-03-09, next renewal 2027-05-08.",
+            "evidence": [
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:gleif.no_parent_reported",
+            "about": "gb",
+            "rule": "gleif.no_parent_reported",
+            "severity": "info",
+            "title": "GLEIF does not link this entity to a parent",
+            "detail": "The record reports no direct accounting parent (reporting exception DIRECT_ACCOUNTING_CONSOLIDATION_PARENT, reason NATURAL_PERSONS). Group membership is not evidenced by LEI data.",
+            "evidence": [
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:registry.not_independent",
+            "about": "gb",
+            "rule": "registry.not_independent",
+            "severity": "info",
+            "title": "Telegraph's registry answer is not independent of GLEIF",
+            "detail": "It returned registration id 2549006IFILD1MBQXF43, which is the LEI, not the Companies House number 08593670. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).",
+            "evidence": [
+              "tg:gb:registry",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:registry.name_agrees",
+            "about": "gb",
+            "rule": "registry.name_agrees",
+            "severity": "pass",
+            "title": "Legal name: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"PAYWARD LTD.\" and GLEIF \"PAYWARD LTD.\". The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:gb:registry",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:registry.id_agrees",
+            "about": "gb",
+            "rule": "registry.id_agrees",
+            "severity": "pass",
+            "title": "Identifier: Telegraph returns the LEI",
+            "detail": "Telegraph 2549006IFILD1MBQXF43; GLEIF 08593670 / 2549006IFILD1MBQXF43. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:gb:registry",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:registry.status_agrees",
+            "about": "gb",
+            "rule": "registry.status_agrees",
+            "severity": "pass",
+            "title": "Status: Telegraph and GLEIF agree (active)",
+            "detail": "Telegraph active=true; GLEIF entity status ACTIVE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:gb:registry",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:registry.jurisdiction_agrees",
+            "about": "gb",
+            "rule": "registry.jurisdiction_agrees",
+            "severity": "pass",
+            "title": "Jurisdiction: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"GB\"; GLEIF GB. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:gb:registry",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:companies_house.active",
+            "about": "gb",
+            "rule": "companies_house.active",
+            "severity": "pass",
+            "title": "Companies House: active",
+            "detail": "PAYWARD LTD. (08593670): status Active, Private limited Company, incorporated 2 July 2013; last accounts made up to 31 December 2025, last confirmation statement 27 June 2026. GLEIF agrees.",
+            "evidence": [
+              "ch:08593670",
+              "gleif:2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 2
+          },
+          {
+            "id": "gb:sanctions.clear",
+            "about": "gb",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"PAYWARD LTD.\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:gb:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "gb:sanctions.home_list_not_in_telegraph",
+            "about": "gb",
+            "rule": "sanctions.home_list_not_in_telegraph",
+            "severity": "info",
+            "title": "Telegraph's screen does not cover the home list (uk-sanctions-list)",
+            "detail": "The Telegraph answer lists OFAC SDN, OFAC Consolidated, UN Security Council; the home regime in United Kingdom (England and Wales) is uk-sanctions-list. Truvian screened that list itself (see sanctions.clear), so the gap is covered in this pack, but the Telegraph screen alone would not cover it.",
+            "evidence": [
+              "tg:gb:sanctions",
+              "list:uk-sanctions-list"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:filings.reported",
+            "about": "gb",
+            "rule": "filings.reported",
+            "severity": "info",
+            "title": "Telegraph filings monitor: 1 filing(s)",
+            "detail": "GLEIF-LEI-ISSUED",
+            "evidence": [
+              "tg:gb:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:filings.not_regulatory",
+            "about": "gb",
+            "rule": "filings.not_regulatory",
+            "severity": "info",
+            "title": "The only \"filing\" reported is an LEI record",
+            "detail": "Telegraph reported GLEIF-LEI-ISSUED: an LEI registration, not a regulatory filing.",
+            "evidence": [
+              "tg:gb:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:filings.citations",
+            "about": "gb",
+            "rule": "filings.citations",
+            "severity": "review",
+            "title": "0 of 1 cited filing URL(s) resolve and name the entity",
+            "detail": "https://search.gleif.org/#/record/2549006IFILD1MBQXF43: resolves-not-naming (HTTP 200)",
+            "evidence": [
+              "tg:gb:filings",
+              "cite:https://search.gleif.org/#/record/2549006IFILD1MBQXF43"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "gb:news.no_adverse_terms",
+            "about": "gb",
+            "rule": "news.no_adverse_terms",
+            "severity": "info",
+            "title": "News answer names the entity, no adverse-media terms",
+            "detail": "No news articles covering Kraken PAYWARD LTD.",
+            "evidence": [
+              "tg:gb:news"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "key": "ie",
+        "legalName": "PAYWARD EUROPE SOLUTIONS LIMITED",
+        "jurisdiction": "IE",
+        "lei": "254900641D8KNHUZYX24",
+        "status": "REVIEW",
+        "findings": [
+          {
+            "id": "ie:gleif.entity_active",
+            "about": "ie",
+            "rule": "gleif.entity_active",
+            "severity": "info",
+            "title": "GLEIF: entity active",
+            "detail": "PAYWARD EUROPE SOLUTIONS LIMITED, IE, registered as 711781 at RA000402, created 2022-01-18.",
+            "evidence": [
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:gleif.lei_current",
+            "about": "ie",
+            "rule": "gleif.lei_current",
+            "severity": "pass",
+            "title": "LEI current",
+            "detail": "Registration ISSUED, last validated 2026-02-05, next renewal 2027-02-15.",
+            "evidence": [
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:gleif.no_parent_reported",
+            "about": "ie",
+            "rule": "gleif.no_parent_reported",
+            "severity": "info",
+            "title": "GLEIF does not link this entity to a parent",
+            "detail": "The record reports no direct accounting parent (reporting exception DIRECT_ACCOUNTING_CONSOLIDATION_PARENT, reason NATURAL_PERSONS). Group membership is not evidenced by LEI data.",
+            "evidence": [
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:registry.not_independent",
+            "about": "ie",
+            "rule": "registry.not_independent",
+            "severity": "info",
+            "title": "Telegraph's registry answer is not independent of GLEIF",
+            "detail": "It returned registration id 254900641D8KNHUZYX24, which is the LEI, not the Companies Registration Office number 711781. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).",
+            "evidence": [
+              "tg:ie:registry",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:registry.name_agrees",
+            "about": "ie",
+            "rule": "registry.name_agrees",
+            "severity": "pass",
+            "title": "Legal name: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"PAYWARD EUROPE SOLUTIONS LIMITED\" and GLEIF \"PAYWARD EUROPE SOLUTIONS LIMITED\". The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ie:registry",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:registry.id_agrees",
+            "about": "ie",
+            "rule": "registry.id_agrees",
+            "severity": "pass",
+            "title": "Identifier: Telegraph returns the LEI",
+            "detail": "Telegraph 254900641D8KNHUZYX24; GLEIF 711781 / 254900641D8KNHUZYX24. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ie:registry",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:registry.status_agrees",
+            "about": "ie",
+            "rule": "registry.status_agrees",
+            "severity": "pass",
+            "title": "Status: Telegraph and GLEIF agree (active)",
+            "detail": "Telegraph active=true; GLEIF entity status ACTIVE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ie:registry",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:registry.jurisdiction_agrees",
+            "about": "ie",
+            "rule": "registry.jurisdiction_agrees",
+            "severity": "pass",
+            "title": "Jurisdiction: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"IE\"; GLEIF IE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ie:registry",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:mica.authorised",
+            "about": "ie",
+            "rule": "mica.authorised",
+            "severity": "pass",
+            "title": "MiCA CASP authorised by Central Bank of Ireland (CBI) on 25/06/2025",
+            "detail": "Payward Europe Solutions Limited (254900641D8KNHUZYX24), trading as Kraken Digital Asset Exchange (\"Kraken\"): a. providing custody and administration of crypto-assets on behalf of clients | c. exchange of crypto-assets for funds | d. exchange of crypto-assets for other crypto-assets | e. execution of orders for crypto-assets on behalf of clients | f. placing of crypto-assets | g. reception and transmission of orders for crypto-assets on behalf of clients | i. providing portfolio management on crypto-assets | j. providing transfer services for crypto-assets on behalf of clients. Passported to AT | BE | BG | CY | CZ | DE | DK | EE | ES | FI | FR | GR | HR | HU | IE | IS | IT | LI | LT | LU | LV | MT | NL | NO | PL | PT | RO | SE | SI | SK. ESMA's register and GLEIF agree on the LEI.",
+            "evidence": [
+              "esma:casps",
+              "gleif:254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 2
+          },
+          {
+            "id": "ie:sanctions.clear",
+            "about": "ie",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"PAYWARD EUROPE SOLUTIONS LIMITED\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:ie:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "ie:sanctions.token_hits",
+            "about": "ie",
+            "rule": "sanctions.token_hits",
+            "severity": "info",
+            "title": "Partial name hits (not matches)",
+            "detail": "The word \"solutions\" appears in listed names that are not \"PAYWARD EUROPE SOLUTIONS LIMITED\": ofac-sdn: 44 (SDN 13372 \"INDUSTRIAL SOLUTIONS\", SDN 19712 \"AVIATION CAPITAL SOLUTIONS LTD.\", SDN 28120 \"FALCON STRATEGIC SOLUTIONS DOO\"); uk-sanctions-list: 10 (UK CYB0065 \"XHOST Internet Solutions LP\", UK GIM0066 \"BABA VLOGS OVERSEAS RECRUITMENT SOLUTIONS PRIVATE LIMITED\", UK RUS2221 \"Ocean Speedstar Solutions OPC PVT LTD\"); eu-fsf: 4 (EU 6838 \"Industrial Solutions\", EU 175120 \"Complex Unmanned Solutions Center Ltd\", EU 175827 \"Stark Industries Solutions Ltd.\"). A naive screen would raise these; they are recorded for a person to dismiss, not as matches.",
+            "evidence": [
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:sanctions.home_list_not_in_telegraph",
+            "about": "ie",
+            "rule": "sanctions.home_list_not_in_telegraph",
+            "severity": "info",
+            "title": "Telegraph's screen does not cover the home list (eu-fsf)",
+            "detail": "The Telegraph answer lists OFAC SDN, OFAC Consolidated, UN Security Council; the home regime in Ireland (EU member state) is eu-fsf. Truvian screened that list itself (see sanctions.clear), so the gap is covered in this pack, but the Telegraph screen alone would not cover it.",
+            "evidence": [
+              "tg:ie:sanctions",
+              "list:eu-fsf"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:filings.reported",
+            "about": "ie",
+            "rule": "filings.reported",
+            "severity": "info",
+            "title": "Telegraph filings monitor: 1 filing(s)",
+            "detail": "GLEIF-LEI-ISSUED",
+            "evidence": [
+              "tg:ie:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:filings.not_regulatory",
+            "about": "ie",
+            "rule": "filings.not_regulatory",
+            "severity": "info",
+            "title": "The only \"filing\" reported is an LEI record",
+            "detail": "Telegraph reported GLEIF-LEI-ISSUED: an LEI registration, not a regulatory filing.",
+            "evidence": [
+              "tg:ie:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:filings.citations",
+            "about": "ie",
+            "rule": "filings.citations",
+            "severity": "review",
+            "title": "0 of 1 cited filing URL(s) resolve and name the entity",
+            "detail": "https://search.gleif.org/#/record/254900641D8KNHUZYX24: resolves-not-naming (HTTP 200)",
+            "evidence": [
+              "tg:ie:filings",
+              "cite:https://search.gleif.org/#/record/254900641D8KNHUZYX24"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ie:news.no_adverse_terms",
+            "about": "ie",
+            "rule": "news.no_adverse_terms",
+            "severity": "info",
+            "title": "News answer names the entity, no adverse-media terms",
+            "detail": "Recent coverage of Kraken PAYWARD EUROPE SOLUTIONS LIMITED Ireland (EU member state) regulator licence enforcement from the last 30 days includes: \"WOO X Partners with Kraken's Payward Services to Bring Crypto Trading to Europe | MOU Explained (2026)\" (mirabundus.org, 21 November 2026); \"Kraken Pare",
+            "evidence": [
+              "tg:ie:news"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "key": "sg",
+        "legalName": "PAYWARD GLOBAL TRADING PTE. LTD.",
+        "jurisdiction": "SG",
+        "lei": "254900ZM47I0RKNH6P20",
+        "status": "REVIEW",
+        "findings": [
+          {
+            "id": "sg:gleif.entity_active",
+            "about": "sg",
+            "rule": "gleif.entity_active",
+            "severity": "info",
+            "title": "GLEIF: entity active",
+            "detail": "PAYWARD GLOBAL TRADING PTE. LTD., SG, registered as 201913551K at RA000523, created 2019-04-26.",
+            "evidence": [
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:gleif.lei_current",
+            "about": "sg",
+            "rule": "gleif.lei_current",
+            "severity": "pass",
+            "title": "LEI current",
+            "detail": "Registration ISSUED, last validated 2026-03-04, next renewal 2027-02-28.",
+            "evidence": [
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:gleif.no_parent_reported",
+            "about": "sg",
+            "rule": "gleif.no_parent_reported",
+            "severity": "info",
+            "title": "GLEIF does not link this entity to a parent",
+            "detail": "The record reports no direct accounting parent (reporting exception DIRECT_ACCOUNTING_CONSOLIDATION_PARENT, reason NO_LEI). Group membership is not evidenced by LEI data.",
+            "evidence": [
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:registry.not_independent",
+            "about": "sg",
+            "rule": "registry.not_independent",
+            "severity": "info",
+            "title": "Telegraph's registry answer is not independent of GLEIF",
+            "detail": "It returned registration id 254900ZM47I0RKNH6P20, which is the LEI, not the Accounting and Corporate Regulatory Authority (ACRA) number 201913551K. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).",
+            "evidence": [
+              "tg:sg:registry",
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:registry.name_agrees",
+            "about": "sg",
+            "rule": "registry.name_agrees",
+            "severity": "pass",
+            "title": "Legal name: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"PAYWARD GLOBAL TRADING PTE. LTD.\" and GLEIF \"PAYWARD GLOBAL TRADING PTE. LTD.\". The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:sg:registry",
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:registry.id_agrees",
+            "about": "sg",
+            "rule": "registry.id_agrees",
+            "severity": "pass",
+            "title": "Identifier: Telegraph returns the LEI",
+            "detail": "Telegraph 254900ZM47I0RKNH6P20; GLEIF 201913551K / 254900ZM47I0RKNH6P20. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:sg:registry",
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:registry.status_agrees",
+            "about": "sg",
+            "rule": "registry.status_agrees",
+            "severity": "pass",
+            "title": "Status: Telegraph and GLEIF agree (active)",
+            "detail": "Telegraph active=true; GLEIF entity status ACTIVE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:sg:registry",
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:registry.jurisdiction_agrees",
+            "about": "sg",
+            "rule": "registry.jurisdiction_agrees",
+            "severity": "pass",
+            "title": "Jurisdiction: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"SG\"; GLEIF SG. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:sg:registry",
+              "gleif:254900ZM47I0RKNH6P20"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:sanctions.clear",
+            "about": "sg",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"PAYWARD GLOBAL TRADING PTE. LTD.\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:sg:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "sg:filings.unavailable",
+            "about": "sg",
+            "rule": "filings.unavailable",
+            "severity": "info",
+            "title": "Telegraph filings monitor: no answer",
+            "detail": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+            "evidence": [
+              "tg:sg:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "sg:news.adverse_terms",
+            "about": "sg",
+            "rule": "news.adverse_terms",
+            "severity": "review",
+            "title": "Adverse-media terms in the news answer",
+            "detail": "A person reads these before relying on the pack: \"LTD.\" (wealthmanagement.sg, 9 November 2026); \"Resolving Digital‐asset and Smart‐contract Disputes in Singapore (2026): Jurisdiction, Interim Relief and Enforcement\" (globallawexperts.com, 25 November 2026).\"",
+            "evidence": [
+              "tg:sg:news"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "key": "ae",
+        "legalName": "Payward MENA Holdings Limited",
+        "jurisdiction": "AE-AZ",
+        "lei": "254900FUMQOYNWVDC717",
+        "status": "REVIEW",
+        "findings": [
+          {
+            "id": "ae:gleif.entity_active",
+            "about": "ae",
+            "rule": "gleif.entity_active",
+            "severity": "info",
+            "title": "GLEIF: entity active",
+            "detail": "Payward MENA Holdings Limited, AE-AZ, registered as 000002940 at RA000569, created 2019-11-13.",
+            "evidence": [
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:gleif.lei_lapsed",
+            "about": "ae",
+            "rule": "gleif.lei_lapsed",
+            "severity": "review",
+            "title": "LEI lapsed: reference data not re-validated",
+            "detail": "The LEI's registration is LAPSED: renewal was due 2024-03-30 and the record was last updated 2024-12-04. A lapsed LEI does not mean the company is dissolved; it means no one has re-confirmed its reference data since, so the name, address and status it shows may be stale. Many regulated counterparties require a current LEI.",
+            "evidence": [
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:gleif.no_parent_reported",
+            "about": "ae",
+            "rule": "gleif.no_parent_reported",
+            "severity": "info",
+            "title": "GLEIF does not link this entity to a parent",
+            "detail": "The record reports no direct accounting parent (reporting exception DIRECT_ACCOUNTING_CONSOLIDATION_PARENT, reason NON_PUBLIC). Group membership is not evidenced by LEI data.",
+            "evidence": [
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:registry.not_independent",
+            "about": "ae",
+            "rule": "registry.not_independent",
+            "severity": "info",
+            "title": "Telegraph's registry answer is not independent of GLEIF",
+            "detail": "It returned registration id 254900FUMQOYNWVDC717, which is the LEI, not the Abu Dhabi Global Market Registration Authority number 000002940. Its agreement with GLEIF is not counted as a second source; the registry number itself is checked only where Truvian reads the register (Companies House, EDGAR).",
+            "evidence": [
+              "tg:ae:registry",
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:registry.name_agrees",
+            "about": "ae",
+            "rule": "registry.name_agrees",
+            "severity": "pass",
+            "title": "Legal name: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"Payward MENA Holdings Limited\" and GLEIF \"Payward MENA Holdings Limited\". The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ae:registry",
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:registry.id_agrees",
+            "about": "ae",
+            "rule": "registry.id_agrees",
+            "severity": "pass",
+            "title": "Identifier: Telegraph returns the LEI",
+            "detail": "Telegraph 254900FUMQOYNWVDC717; GLEIF 000002940 / 254900FUMQOYNWVDC717. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ae:registry",
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:registry.status_agrees",
+            "about": "ae",
+            "rule": "registry.status_agrees",
+            "severity": "pass",
+            "title": "Status: Telegraph and GLEIF agree (active)",
+            "detail": "Telegraph active=true; GLEIF entity status ACTIVE. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ae:registry",
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:registry.jurisdiction_agrees",
+            "about": "ae",
+            "rule": "registry.jurisdiction_agrees",
+            "severity": "pass",
+            "title": "Jurisdiction: Telegraph and GLEIF agree",
+            "detail": "Telegraph \"AE-AZ\"; GLEIF AE-AZ. The Telegraph answer gives the LEI as its registration id, so it most likely read GLEIF: one source, not two.",
+            "evidence": [
+              "tg:ae:registry",
+              "gleif:254900FUMQOYNWVDC717"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:sanctions.clear",
+            "about": "ae",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"Payward MENA Holdings Limited\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:ae:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "ae:filings.unavailable",
+            "about": "ae",
+            "rule": "filings.unavailable",
+            "severity": "info",
+            "title": "Telegraph filings monitor: no answer",
+            "detail": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+            "evidence": [
+              "tg:ae:filings"
+            ],
+            "agreeingSources": 1
+          },
+          {
+            "id": "ae:news.no_adverse_terms",
+            "about": "ae",
+            "rule": "news.no_adverse_terms",
+            "severity": "info",
+            "title": "News answer names the entity, no adverse-media terms",
+            "detail": "Recent coverage of Kraken Payward MENA Holdings Limited United Arab Emirates (Abu Dhabi Global Market) regulator licence enforcement from the last 30 days includes: \"ADGM vs VARA vs DMCC for Crypto in the United Arab Emirates: Regulator Comparison, Requirements and Costs\" (globallawexperts.com, 6 No",
+            "evidence": [
+              "tg:ae:news"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      }
+    ],
+    "group": {
+      "status": "REVIEW",
+      "findings": [
+        {
+          "id": "group:group.structure_unevidenced",
+          "about": "group",
+          "rule": "group.structure_unevidenced",
+          "severity": "review",
+          "title": "Group structure is not evidenced by LEI data",
+          "detail": "None of the 5 entities reports a parent in GLEIF (us: NATURAL_PERSONS, gb: NATURAL_PERSONS, ie: NATURAL_PERSONS, sg: NO_LEI, ae: NON_PUBLIC). That they belong to one group rests on their names; a person must confirm ownership from filings (e.g. annual accounts or a structure chart) before relying on a group-level conclusion.",
+          "evidence": [
+            "gleif:254900IE1ULEZR01BF54",
+            "gleif:2549006IFILD1MBQXF43",
+            "gleif:254900641D8KNHUZYX24",
+            "gleif:254900ZM47I0RKNH6P20",
+            "gleif:254900FUMQOYNWVDC717"
+          ],
+          "agreeingSources": 1
+        },
+        {
+          "id": "group:group.lapsed_leis",
+          "about": "group",
+          "rule": "group.lapsed_leis",
+          "severity": "review",
+          "title": "1 of 5 entities have a lapsed LEI",
+          "detail": "Payward MENA Holdings Limited (AE-AZ), renewal due 2024-03-30",
+          "evidence": [
+            "gleif:254900FUMQOYNWVDC717"
+          ],
+          "agreeingSources": 1
+        }
+      ]
+    },
+    "tests": [
+      {
+        "test": {
+          "id": "T1-unregistered",
+          "kind": "unregistered",
+          "example": true,
+          "name": "Payward Atlantis Holdings Ltd",
+          "jurisdiction": "GB",
+          "expect": "An invented name no register holds: Telegraph should return no active record of it and the Companies House search no exact match."
+        },
+        "outcome": "PASS",
+        "observed": "Telegraph: legal_name=null, active=false. Companies House search: 0 exact match(es) among 20 results (nearest: PAYWARD LTD., PAYWARDEN LIMITED, PAYWARD GLOBAL SERVICES CO., INC.).",
+        "findings": []
+      },
+      {
+        "test": {
+          "id": "T2-namesake",
+          "kind": "namesake",
+          "example": true,
+          "name": "Kraken",
+          "jurisdiction": "GB",
+          "expect": "The brand is not the legal name: a registry answer for \"Kraken\" must not be taken as the UK operating entity, Payward Ltd.",
+          "refersTo": "PAYWARD LTD."
+        },
+        "outcome": "PASS",
+        "observed": "Telegraph: \"KRAKEN\" 969500D0HW8ZG236AL34. Companies House search for \"Kraken\": 20 results on the first page, 2 named exactly \"Kraken\" (14701136, 08886815), none is PAYWARD LTD..",
+        "findings": [
+          {
+            "id": "T2-namesake:test.namesake_returned",
+            "about": "T2-namesake",
+            "rule": "test.namesake_returned",
+            "severity": "review",
+            "title": "The brand name resolves to a different company",
+            "detail": "Asked the registry for \"Kraken\" (GB); it returned \"KRAKEN\" (969500D0HW8ZG236AL34). The operating entity is PAYWARD LTD.. A pack keyed on the brand would have diligenced the wrong company.",
+            "evidence": [
+              "tg:T2-namesake:registry"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "test": {
+          "id": "T3-sanctions-false-positive",
+          "kind": "sanctions-false-positive",
+          "example": true,
+          "name": "Tornado Cash",
+          "jurisdiction": "US",
+          "expect": "Treasury removed Tornado Cash from OFAC's sanctions on 21 March 2025 (home.treasury.gov/news/press-releases/sb0057). The current lists should not name it, and listed names that only share the word \"Tornado\" must not be reported as matches."
+        },
+        "outcome": "PASS",
+        "observed": "Telegraph: matched=false, score 0. Official lists: not named on 4 lists; 1 token-only hit(s).",
+        "findings": [
+          {
+            "id": "T3-sanctions-false-positive:sanctions.clear",
+            "about": "T3-sanctions-false-positive",
+            "rule": "sanctions.clear",
+            "severity": "pass",
+            "title": "Not on the sanctions lists checked",
+            "detail": "Telegraph matched=false (best score 0), and \"Tornado Cash\" is named on none of: ofac-sdn (19629 entries), uk-sanctions-list (6458 entries, 01-Dec-2026), eu-fsf (6303 entries, 27/11/2026), un-consolidated (1008 entries, 2026-12-01T00:00:04.055Z).",
+            "evidence": [
+              "tg:T3-sanctions-false-positive:sanctions",
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ],
+            "agreeingSources": 5
+          },
+          {
+            "id": "T3-sanctions-false-positive:sanctions.token_hits",
+            "about": "T3-sanctions-false-positive",
+            "rule": "sanctions.token_hits",
+            "severity": "info",
+            "title": "Partial name hits (not matches)",
+            "detail": "The word \"tornado\" appears in listed names that are not \"Tornado Cash\": ofac-sdn: 1 (SDN 49605 \"TORNADO\"). A naive screen would raise these; they are recorded for a person to dismiss, not as matches.",
+            "evidence": [
+              "list:ofac-sdn"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      },
+      {
+        "test": {
+          "id": "T4-jurisdiction-mismatch",
+          "kind": "jurisdiction-mismatch",
+          "example": true,
+          "name": "PAYWARD, INC.",
+          "jurisdiction": "California",
+          "expect": "Payward, Inc. is incorporated in Delaware (GLEIF, EDGAR) with its business address in California (EDGAR). A check run with the headquarters state must surface the difference, not echo the input.",
+          "refersTo": "PAYWARD, INC."
+        },
+        "outcome": "PASS",
+        "observed": "Telegraph: legal_name=PAYWARD, INC., jurisdiction=US-DE, active=true. Registry state per GLEIF/EDGAR: US-DE.",
+        "findings": [
+          {
+            "id": "T4-jurisdiction-mismatch:test.jurisdiction_mismatch",
+            "about": "T4-jurisdiction-mismatch",
+            "rule": "test.jurisdiction_mismatch",
+            "severity": "review",
+            "title": "Asked in California; incorporated in US-DE",
+            "detail": "The input gave California (business address per EDGAR: CA); GLEIF records US-DE and EDGAR DE. Telegraph answered jurisdiction \"US-DE\".",
+            "evidence": [
+              "tg:T4-jurisdiction-mismatch:registry",
+              "gleif:254900IE1ULEZR01BF54"
+            ],
+            "agreeingSources": 1
+          }
+        ]
+      }
+    ],
+    "recommendation": "REVIEW",
+    "recommendationRule": "nothing rules the group out, but at least one finding needs a person",
+    "evidence": {
+      "asOf": "2026-12-01T20:21:27.960Z",
+      "brand": "Kraken",
+      "entities": [
+        {
+          "entity": {
+            "key": "us",
+            "legalName": "PAYWARD, INC.",
+            "jurisdiction": "US-DE",
+            "lei": "254900IE1ULEZR01BF54",
+            "registrationId": "5017249",
+            "role": "US entity; files with the SEC as Payward, Inc.",
+            "secCik": "1785695"
+          },
+          "gleif": {
+            "lei": "254900IE1ULEZR01BF54",
+            "legalName": "PAYWARD, INC.",
+            "jurisdiction": "US-DE",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "ISSUED",
+            "registeredAs": "5017249",
+            "registeredAt": "RA000602",
+            "legalForm": "XTIQ",
+            "creationDate": "2011-07-28",
+            "lastUpdateDate": "2026-01-29",
+            "nextRenewalDate": "2027-02-27",
+            "legalAddress": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NATURAL_PERSONS"
+            }
+          },
+          "registry": {
+            "ref": "tg:us:registry",
+            "about": "us",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "PAYWARD, INC.",
+              "jurisdiction": "United States (Delaware)"
+            },
+            "question": "Corporate registry record of PAYWARD, INC. (United States (Delaware)): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "PAYWARD, INC.",
+              "registration_id": "254900IE1ULEZR01BF54",
+              "active": true,
+              "jurisdiction": "US-DE",
+              "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+              "incorporated": "2011-07-28"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0xa4cb8894159b820cb21a6ee1d4afdc7e38b9243a0e853bc5bdd3daf9d0f8e862",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa4cb8894159b820cb21a6ee1d4afdc7e38b9243a0e853bc5bdd3daf9d0f8e862",
+            "receipt": {
+              "hash": "0x0332eb6ceab3cf530f61cf3affbab576072ccee63e521d68b34c8a16bad2256e",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 20715,
+            "boughtAt": "2026-12-01T18:17:30.171Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "sanctions": {
+            "ref": "tg:us:sanctions",
+            "about": "us",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "PAYWARD, INC."
+            },
+            "question": "Is PAYWARD, INC. on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "PAYWARD, INC.",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0x12c41211155443e28a1ada6cba94e94fe3fa16364379af67e89535f518c5241b",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x12c41211155443e28a1ada6cba94e94fe3fa16364379af67e89535f518c5241b",
+            "receipt": {
+              "hash": "0x538eb8c2ec0a1552710b92789d0451295c3c1c6682e32dc7febc26696b7cd154",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 32865,
+            "boughtAt": "2026-12-01T18:17:30.172Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "filings": {
+            "ref": "tg:us:filings",
+            "about": "us",
+            "key": "filings",
+            "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+            "params": {
+              "entity": "PAYWARD, INC.",
+              "period": "last 12 months"
+            },
+            "question": "Regulatory filings by or about PAYWARD, INC. (United States (Delaware)) in the last 12 months",
+            "ok": true,
+            "fields": {
+              "entity": "PAYWARD, INC.",
+              "filing_count": 1,
+              "filings": [
+                "Notice · 2026-04-20 · Notice Pursuant to the National Cooperative Research and Production Act of 1993-Blockchain Security Standards Council, Inc."
+              ],
+              "urls": [
+                "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security"
+              ]
+            },
+            "fieldStatus": {
+              "entity": "ok",
+              "filing_count": "ok",
+              "filings": "ok",
+              "urls": "ok"
+            },
+            "minerId": "20261124",
+            "minerName": "Colony Filings Desk",
+            "costUsd": 0.01,
+            "signalHash": "0x59f5f20fa3fc4ff84d39f645bf6372a5825581d6bd025e559a32260e927f00cc",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x59f5f20fa3fc4ff84d39f645bf6372a5825581d6bd025e559a32260e927f00cc",
+            "receipt": {
+              "hash": "0x80adf501f0a43721c4efadfc732f0b40695329b851448ac27a6f8030cb20abde",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6299",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": null,
+            "latencyMs": 32863,
+            "boughtAt": "2026-12-01T18:17:30.172Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "news": {
+            "ref": "tg:us:news",
+            "about": "us",
+            "key": "news",
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken PAYWARD, INC. United States (Delaware) regulator licence enforcement"
+            },
+            "question": "Recent news about Kraken (PAYWARD, INC.) in United States (Delaware): regulation, licences, enforcement",
+            "ok": true,
+            "fields": {
+              "answer": "Recent coverage of Kraken PAYWARD, INC. United States (Delaware) regulator licence enforcement from the last 30 days includes: \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Delaware Regulator Says It Was Misled on $21 Billion in Assets\" (world-today-journal.com, 20 November 2026); \"Delaware Regulator Says It Was Misled About Mark Walter’s Insurance Assets\" (newsy-today.com, 20 November 2026); \"EU Inc. Opens the Door to a European Delaware\" (socialeurope.eu, 6 November 2026).",
+              "result_count": 4,
+              "sources": [
+                "altcoinbuzz.io",
+                "world-today-journal.com",
+                "newsy-today.com",
+                "socialeurope.eu"
+              ],
+              "brief": "Recent coverage of Kraken PAYWARD, INC. United States (Delaware) regulator licence enforcement from the last 30 days includes: \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Delaware Regulator Says It Was Misled on $21 Billion in Assets\" (world-today-journal.com, 20 November 2026); \"Delaware Regulator Says It Was Misled About Mark Walter’s Insurance Assets\" (newsy-today.com, 20 November 2026); \"EU Inc. Opens the Door to a European Delaware\" (socialeurope.eu, 6 November 2026)."
+            },
+            "fieldStatus": {
+              "answer": "ok",
+              "result_count": "ok",
+              "sources": "ok",
+              "brief": "ok"
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "costUsd": 0.01,
+            "signalHash": "0x8bd0b4dac55b43714079d00efde54cca06b5798b4310caafd92d85f071eb7ad4",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8bd0b4dac55b43714079d00efde54cca06b5798b4310caafd92d85f071eb7ad4",
+            "receipt": {
+              "hash": "0x26f27e4353a8944f73156429ccb70eb26ab2e2e5fa71fabbd04c32a0c2cbdb6c",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6204",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 46113,
+            "boughtAt": "2026-12-01T18:17:50.888Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "companiesHouse": null,
+          "edgar": {
+            "cik": "1785695",
+            "name": "Payward, Inc.",
+            "stateOfIncorporation": "DE",
+            "businessState": "CA",
+            "filings": [
+              {
+                "date": "2026-08-04",
+                "form": "D",
+                "accession": "0001193125-26-331081",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526331081/0001193125-26-331081-index.htm"
+              },
+              {
+                "date": "2026-08-03",
+                "form": "D",
+                "accession": "0001193125-26-330850",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526330850/0001193125-26-330850-index.htm"
+              },
+              {
+                "date": "2026-06-23",
+                "form": "D",
+                "accession": "0001193125-26-278425",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526278425/0001193125-26-278425-index.htm"
+              },
+              {
+                "date": "2026-03-24",
+                "form": "SCHEDULE 13G",
+                "accession": "0001193125-26-122507",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526122507/0001193125-26-122507-index.htm"
+              },
+              {
+                "date": "2025-12-30",
+                "form": "D",
+                "accession": "0001193125-25-335645",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312525335645/0001193125-25-335645-index.htm"
+              },
+              {
+                "date": "2025-09-23",
+                "form": "D",
+                "accession": "0001193125-25-211622",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312525211622/0001193125-25-211622-index.htm"
+              },
+              {
+                "date": "2025-07-30",
+                "form": "SCHEDULE 13G/A",
+                "accession": "0000950170-25-100468",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095017025100468/0000950170-25-100468-index.htm"
+              },
+              {
+                "date": "2025-05-15",
+                "form": "D",
+                "accession": "0000950123-25-005750",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095012325005750/0000950123-25-005750-index.htm"
+              },
+              {
+                "date": "2025-04-11",
+                "form": "SCHEDULE 13G",
+                "accession": "0000950170-25-053404",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095017025053404/0000950170-25-053404-index.htm"
+              },
+              {
+                "date": "2020-05-13",
+                "form": "D/A",
+                "accession": "0001785695-20-000001",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000178569520000001/0001785695-20-000001-index.htm"
+              },
+              {
+                "date": "2019-10-01",
+                "form": "D",
+                "accession": "0001785695-19-000001",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000178569519000001/0001785695-19-000001-index.htm"
+              }
+            ]
+          },
+          "mica": null,
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            }
+          ],
+          "citations": [
+            {
+              "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security",
+              "custody": {
+                "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security",
+                "finalUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security",
+                "fetchedAt": "2026-12-01T20:23:26.018Z",
+                "httpStatus": 200,
+                "contentType": "text/html; charset=utf-8",
+                "bytes": 57146,
+                "sha256": "e0288b5fba1fddcf4771d480e17464a98079b0bc188790f6157af71f4a778b7e"
+              },
+              "namesEntity": true,
+              "outcome": "verified",
+              "from": "filings"
+            }
+          ]
+        },
+        {
+          "entity": {
+            "key": "gb",
+            "legalName": "PAYWARD LTD.",
+            "jurisdiction": "GB",
+            "lei": "2549006IFILD1MBQXF43",
+            "registrationId": "08593670",
+            "role": "UK entity",
+            "companiesHouseNumber": "08593670"
+          },
+          "gleif": {
+            "lei": "2549006IFILD1MBQXF43",
+            "legalName": "PAYWARD LTD.",
+            "jurisdiction": "GB",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "ISSUED",
+            "registeredAs": "08593670",
+            "registeredAt": "RA000585",
+            "legalForm": "H0PO",
+            "creationDate": "2013-07-02",
+            "lastUpdateDate": "2026-03-09",
+            "nextRenewalDate": "2027-05-08",
+            "legalAddress": "6th Floor, One London Wall, London, GB-LND, EC2Y 5EB, GB",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NATURAL_PERSONS"
+            }
+          },
+          "registry": {
+            "ref": "tg:gb:registry",
+            "about": "gb",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "PAYWARD LTD.",
+              "jurisdiction": "United Kingdom (England and Wales)"
+            },
+            "question": "Corporate registry record of PAYWARD LTD. (United Kingdom (England and Wales)): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "PAYWARD LTD.",
+              "registration_id": "2549006IFILD1MBQXF43",
+              "active": true,
+              "jurisdiction": "GB",
+              "registered_address": "6th Floor, One London Wall, London, GB-LND, EC2Y 5EB, GB",
+              "incorporated": "2013-07-02"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0xac18108c16d261b0fa773cb019c12158d4e6cad98135d4a8eb1416322ffe553d",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xac18108c16d261b0fa773cb019c12158d4e6cad98135d4a8eb1416322ffe553d",
+            "receipt": {
+              "hash": "0xb095fca1306ce0b44abfe1f0418c829f3e972315d7d45cf1cb90d021fe4dd54b",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 47070,
+            "boughtAt": "2026-12-01T18:18:03.035Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "sanctions": {
+            "ref": "tg:gb:sanctions",
+            "about": "gb",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "PAYWARD LTD."
+            },
+            "question": "Is PAYWARD LTD. on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "PAYWARD LTD.",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0x14d53135bdcbcf5cb892d92c011e479ae3aedd18275a96661367f7d962583fce",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x14d53135bdcbcf5cb892d92c011e479ae3aedd18275a96661367f7d962583fce",
+            "receipt": {
+              "hash": "0xf19b8c8532bb85f2588e702713acf20cf63f551d448bf3a961e891e76a410df4",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 73801,
+            "boughtAt": "2026-12-01T18:18:03.037Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "filings": {
+            "ref": "tg:gb:filings",
+            "about": "gb",
+            "key": "filings",
+            "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+            "params": {
+              "entity": "PAYWARD LTD.",
+              "period": "last 12 months"
+            },
+            "question": "Regulatory filings by or about PAYWARD LTD. (United Kingdom (England and Wales)) in the last 12 months",
+            "ok": true,
+            "fields": {
+              "entity": "PAYWARD LTD.",
+              "filing_count": 1,
+              "filings": [
+                "GLEIF-LEI-ISSUED"
+              ],
+              "urls": [
+                "https://search.gleif.org/#/record/2549006IFILD1MBQXF43"
+              ]
+            },
+            "fieldStatus": {
+              "entity": "ok",
+              "filing_count": "ok",
+              "filings": "ok",
+              "urls": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0xf12a85bb63cb1e1db1a6f7706b305cece69e236fe424a20d14d3387754679985",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf12a85bb63cb1e1db1a6f7706b305cece69e236fe424a20d14d3387754679985",
+            "receipt": {
+              "hash": "0x0ee8f52ea863872ebe4b043840f561f5d1bff2fe8ec6dcccea2331530dbe7de1",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": null,
+            "latencyMs": 25181,
+            "boughtAt": "2026-12-01T20:21:39.243Z",
+            "error": null
+          },
+          "news": {
+            "ref": "tg:gb:news",
+            "about": "gb",
+            "key": "news",
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken PAYWARD LTD. United Kingdom (England and Wales) regulator licence enforcement"
+            },
+            "question": "Recent news about Kraken (PAYWARD LTD.) in United Kingdom (England and Wales): regulation, licences, enforcement",
+            "ok": true,
+            "fields": {
+              "answer": "No news articles covering Kraken PAYWARD LTD.",
+              "result_count": 0,
+              "sources": [
+                "FF News",
+                "Κυβερνητική Πύλη",
+                "CoinMarketCap",
+                "FinTech Futures",
+                "Benzinga on MSN",
+                "Briefs Finance"
+              ],
+              "brief": "No news articles covering Kraken PAYWARD LTD."
+            },
+            "fieldStatus": {
+              "answer": "ok",
+              "result_count": "ok",
+              "sources": "ok",
+              "brief": "ok"
+            },
+            "minerId": "4433",
+            "minerName": "LiveCert — Sourced Answers for Agents",
+            "costUsd": 0.01,
+            "signalHash": "0xa5abc1a27a69f8140a627028b717fc73a352d206674be6d20196e911a0d90d57",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa5abc1a27a69f8140a627028b717fc73a352d206674be6d20196e911a0d90d57",
+            "receipt": {
+              "hash": "0x819e1d7099be4f03d0d7517711164fd69e2dff51afce86b68920c82c5ddd427e",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6126",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 45362,
+            "boughtAt": "2026-12-01T20:21:39.243Z",
+            "error": null
+          },
+          "companiesHouse": {
+            "number": "08593670",
+            "name": "PAYWARD LTD.",
+            "status": "Active",
+            "type": "Private limited Company",
+            "incorporated": "2 July 2013",
+            "registeredOffice": "6th Floor, One London Wall, London, EC2Y 5EB",
+            "lastAccounts": "31 December 2025",
+            "lastConfirmation": "27 June 2026"
+          },
+          "edgar": null,
+          "mica": null,
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            }
+          ],
+          "citations": [
+            {
+              "url": "https://search.gleif.org/#/record/2549006IFILD1MBQXF43",
+              "custody": {
+                "url": "https://search.gleif.org/#/record/2549006IFILD1MBQXF43",
+                "finalUrl": "https://search.gleif.org/",
+                "fetchedAt": "2026-12-01T20:23:27.264Z",
+                "httpStatus": 200,
+                "contentType": "text/html; charset=utf-8",
+                "bytes": 810,
+                "sha256": "e28fd806ae40d278d4b2b59eaba9162b0d6a6de75894dc710cf305c56fc5b47a"
+              },
+              "namesEntity": false,
+              "outcome": "resolves-not-naming",
+              "from": "filings"
+            }
+          ]
+        },
+        {
+          "entity": {
+            "key": "ie",
+            "legalName": "PAYWARD EUROPE SOLUTIONS LIMITED",
+            "jurisdiction": "IE",
+            "lei": "254900641D8KNHUZYX24",
+            "registrationId": "711781",
+            "role": "EU entity (Ireland)"
+          },
+          "gleif": {
+            "lei": "254900641D8KNHUZYX24",
+            "legalName": "PAYWARD EUROPE SOLUTIONS LIMITED",
+            "jurisdiction": "IE",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "ISSUED",
+            "registeredAs": "711781",
+            "registeredAt": "RA000402",
+            "legalForm": "MNQ7",
+            "creationDate": "2022-01-18",
+            "lastUpdateDate": "2026-02-05",
+            "nextRenewalDate": "2027-02-15",
+            "legalAddress": "70 Sir John Rogerson's Quay, Dublin, IE-D, D02 R296, IE",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NATURAL_PERSONS"
+            }
+          },
+          "registry": {
+            "ref": "tg:ie:registry",
+            "about": "ie",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "PAYWARD EUROPE SOLUTIONS LIMITED",
+              "jurisdiction": "Ireland (EU member state)"
+            },
+            "question": "Corporate registry record of PAYWARD EUROPE SOLUTIONS LIMITED (Ireland (EU member state)): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "PAYWARD EUROPE SOLUTIONS LIMITED",
+              "registration_id": "254900641D8KNHUZYX24",
+              "active": true,
+              "jurisdiction": "IE",
+              "registered_address": "70 Sir John Rogerson's Quay, Dublin, IE-D, D02 R296, IE",
+              "incorporated": "2022-01-18"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0xda18c4826ab7b81529cbdaa2263a94727b7ab096569826259aca33e1ce74660d",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xda18c4826ab7b81529cbdaa2263a94727b7ab096569826259aca33e1ce74660d",
+            "receipt": {
+              "hash": "0xfa65792bdf3d8abb6b7d7ba01e771bc3d10e0f07dcbe7530fa2bc241665c8afc",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 72619,
+            "boughtAt": "2026-12-01T18:19:16.839Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "sanctions": {
+            "ref": "tg:ie:sanctions",
+            "about": "ie",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "PAYWARD EUROPE SOLUTIONS LIMITED"
+            },
+            "question": "Is PAYWARD EUROPE SOLUTIONS LIMITED on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "PAYWARD EUROPE SOLUTIONS LIMITED",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0x3110d3bf2ba9aa17d6968008d648c2aa86f5bc47f6d8de7b613fdd938255e4ed",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3110d3bf2ba9aa17d6968008d648c2aa86f5bc47f6d8de7b613fdd938255e4ed",
+            "receipt": {
+              "hash": "0x659952f80bba538742cbfbb86a1c4ba7cc4e0964a4df3d30ba4bafefbdd699bf",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 46190,
+            "boughtAt": "2026-12-01T18:20:07.013Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "filings": {
+            "ref": "tg:ie:filings",
+            "about": "ie",
+            "key": "filings",
+            "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+            "params": {
+              "entity": "PAYWARD EUROPE SOLUTIONS LIMITED",
+              "period": "last 12 months"
+            },
+            "question": "Regulatory filings by or about PAYWARD EUROPE SOLUTIONS LIMITED (Ireland (EU member state)) in the last 12 months",
+            "ok": true,
+            "fields": {
+              "entity": "PAYWARD EUROPE SOLUTIONS LIMITED",
+              "filing_count": 1,
+              "filings": [
+                "GLEIF-LEI-ISSUED"
+              ],
+              "urls": [
+                "https://search.gleif.org/#/record/254900641D8KNHUZYX24"
+              ]
+            },
+            "fieldStatus": {
+              "entity": "ok",
+              "filing_count": "ok",
+              "filings": "ok",
+              "urls": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0xf48c8ea20bf91b5f5dc3a3c1dbddbbc250a5e95e4b9da9ac071efe0035833fe0",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf48c8ea20bf91b5f5dc3a3c1dbddbbc250a5e95e4b9da9ac071efe0035833fe0",
+            "receipt": {
+              "hash": "0x1eb223f8657089bf08d1718b56abc51cbedfc01feff93ab921c1af09f8be3ecc",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": null,
+            "latencyMs": 71931,
+            "boughtAt": "2026-12-01T18:20:20.120Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "news": {
+            "ref": "tg:ie:news",
+            "about": "ie",
+            "key": "news",
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken PAYWARD EUROPE SOLUTIONS LIMITED Ireland (EU member state) regulator licence enforcement"
+            },
+            "question": "Recent news about Kraken (PAYWARD EUROPE SOLUTIONS LIMITED) in Ireland (EU member state): regulation, licences, enforcement",
+            "ok": true,
+            "fields": {
+              "answer": "Recent coverage of Kraken PAYWARD EUROPE SOLUTIONS LIMITED Ireland (EU member state) regulator licence enforcement from the last 30 days includes: \"WOO X Partners with Kraken's Payward Services to Bring Crypto Trading to Europe | MOU Explained (2026)\" (mirabundus.org, 21 November 2026); \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"WOO X Partners with Kraken's Payward Services to Expand Crypto Trading in Europe | MOU Explained (2026)\" (eastbvillebaptist.org, 18 November 2026); \"Payward adds 200+ UK and EU stocks to xStocks, now past 1,500 assets\" (crypto.ro, 11 November 2026).",
+              "result_count": 4,
+              "sources": [
+                "mirabundus.org",
+                "altcoinbuzz.io",
+                "eastbvillebaptist.org",
+                "crypto.ro"
+              ],
+              "brief": "Recent coverage of Kraken PAYWARD EUROPE SOLUTIONS LIMITED Ireland (EU member state) regulator licence enforcement from the last 30 days includes: \"WOO X Partners with Kraken's Payward Services to Bring Crypto Trading to Europe | MOU Explained (2026)\" (mirabundus.org, 21 November 2026); \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"WOO X Partners with Kraken's Payward Services to Expand Crypto Trading in Europe | MOU Explained (2026)\" (eastbvillebaptist.org, 18 November 2026); \"Payward adds 200+ UK and EU stocks to xStocks, now past 1,500 assets\" (crypto.ro, 11 November 2026)."
+            },
+            "fieldStatus": {
+              "answer": "ok",
+              "result_count": "ok",
+              "sources": "ok",
+              "brief": "ok"
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "costUsd": 0.01,
+            "signalHash": "0x5e6cb3028ef58a8d284e7f5b414d94407cb028308adf92128195e4e6c2073360",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5e6cb3028ef58a8d284e7f5b414d94407cb028308adf92128195e4e6c2073360",
+            "receipt": {
+              "hash": "0xa2adeae4be402bbae30867ec8c400fc1a078ea769d96e7bc990cadd242510cf5",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6204",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 88633,
+            "boughtAt": "2026-12-01T18:20:29.458Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "companiesHouse": null,
+          "edgar": null,
+          "mica": [
+            {
+              "lei": "254900641D8KNHUZYX24",
+              "name": "Payward Europe Solutions Limited",
+              "authority": "Central Bank of Ireland (CBI)",
+              "homeState": "IE",
+              "commercialName": "Kraken Digital Asset Exchange (\"Kraken\")",
+              "authorisedOn": "25/06/2025",
+              "services": "a. providing custody and administration of crypto-assets on behalf of clients | c. exchange of crypto-assets for funds | d. exchange of crypto-assets for other crypto-assets | e. execution of orders for crypto-assets on behalf of clients | f. placing of crypto-assets | g. reception and transmission of orders for crypto-assets on behalf of clients | i. providing portfolio management on crypto-assets | j. providing transfer services for crypto-assets on behalf of clients",
+              "passportedTo": "AT | BE | BG | CY | CZ | DE | DK | EE | ES | FI | FR | GR | HR | HU | IE | IS | IT | LI | LT | LU | LV | MT | NL | NO | PL | PT | RO | SE | SI | SK"
+            }
+          ],
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [
+                {
+                  "id": "SDN 13372",
+                  "name": "INDUSTRIAL SOLUTIONS",
+                  "programme": "NPWMD"
+                },
+                {
+                  "id": "SDN 19712",
+                  "name": "AVIATION CAPITAL SOLUTIONS LTD.",
+                  "programme": "SDGT] [IFSR"
+                },
+                {
+                  "id": "SDN 28120",
+                  "name": "FALCON STRATEGIC SOLUTIONS DOO",
+                  "programme": "GLOMAG"
+                },
+                {
+                  "id": "SDN 30124",
+                  "name": "ELEMENTO SOLUTIONS LIMITED",
+                  "programme": "VENEZUELA-EO13850"
+                },
+                {
+                  "id": "SDN 34637",
+                  "name": "JSC SETTLEMENT SOLUTIONS",
+                  "programme": "RUSSIA-EO14024"
+                }
+              ],
+              "tokenHitCount": 44,
+              "token": "solutions"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [
+                {
+                  "id": "UK CYB0065",
+                  "name": "XHOST Internet Solutions LP",
+                  "programme": "The Cyber (Sanctions) (EU Exit) Regulations 2020"
+                },
+                {
+                  "id": "UK GIM0066",
+                  "name": "BABA VLOGS OVERSEAS RECRUITMENT SOLUTIONS PRIVATE LIMITED",
+                  "programme": "The Global Irregular Migration and Trafficking in Persons Sanctions Regulations 2025"
+                },
+                {
+                  "id": "UK RUS2221",
+                  "name": "Ocean Speedstar Solutions OPC PVT LTD",
+                  "programme": "The Russia (Sanctions) (EU Exit) Regulations 2019"
+                },
+                {
+                  "id": "UK RUS3206",
+                  "name": "AMALGAM MARKET SOLUTIONS",
+                  "programme": "The Russia (Sanctions) (EU Exit) Regulations 2019"
+                },
+                {
+                  "id": "UK RUS3306",
+                  "name": "SKYION SOLUTIONS FZE",
+                  "programme": "The Russia (Sanctions) (EU Exit) Regulations 2019"
+                }
+              ],
+              "tokenHitCount": 10,
+              "token": "solutions"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [
+                {
+                  "id": "EU 6838",
+                  "name": "Industrial Solutions",
+                  "programme": "SYR"
+                },
+                {
+                  "id": "EU 175120",
+                  "name": "Complex Unmanned Solutions Center Ltd",
+                  "programme": "UKR"
+                },
+                {
+                  "id": "EU 175827",
+                  "name": "Stark Industries Solutions Ltd.",
+                  "programme": "RUSDA"
+                },
+                {
+                  "id": "EU 181425",
+                  "name": "ETS Solutions (China) Ltd.",
+                  "programme": "UKR"
+                }
+              ],
+              "tokenHitCount": 4,
+              "token": "solutions"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "solutions"
+            }
+          ],
+          "citations": [
+            {
+              "url": "https://search.gleif.org/#/record/254900641D8KNHUZYX24",
+              "custody": {
+                "url": "https://search.gleif.org/#/record/254900641D8KNHUZYX24",
+                "finalUrl": "https://search.gleif.org/",
+                "fetchedAt": "2026-12-01T20:23:27.976Z",
+                "httpStatus": 200,
+                "contentType": "text/html; charset=utf-8",
+                "bytes": 810,
+                "sha256": "e28fd806ae40d278d4b2b59eaba9162b0d6a6de75894dc710cf305c56fc5b47a"
+              },
+              "namesEntity": false,
+              "outcome": "resolves-not-naming",
+              "from": "filings"
+            }
+          ]
+        },
+        {
+          "entity": {
+            "key": "sg",
+            "legalName": "PAYWARD GLOBAL TRADING PTE. LTD.",
+            "jurisdiction": "SG",
+            "lei": "254900ZM47I0RKNH6P20",
+            "registrationId": "201913551K",
+            "role": "Singapore entity"
+          },
+          "gleif": {
+            "lei": "254900ZM47I0RKNH6P20",
+            "legalName": "PAYWARD GLOBAL TRADING PTE. LTD.",
+            "jurisdiction": "SG",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "ISSUED",
+            "registeredAs": "201913551K",
+            "registeredAt": "RA000523",
+            "legalForm": "IWZF",
+            "creationDate": "2019-04-26",
+            "lastUpdateDate": "2026-03-04",
+            "nextRenewalDate": "2027-02-28",
+            "legalAddress": "36 Robinson Road, # 20-01, City House, Singapore, SG-01, 068877, SG",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NO_LEI"
+            }
+          },
+          "registry": {
+            "ref": "tg:sg:registry",
+            "about": "sg",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "PAYWARD GLOBAL TRADING PTE. LTD.",
+              "jurisdiction": "Singapore"
+            },
+            "question": "Corporate registry record of PAYWARD GLOBAL TRADING PTE. LTD. (Singapore): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "PAYWARD GLOBAL TRADING PTE. LTD.",
+              "registration_id": "254900ZM47I0RKNH6P20",
+              "active": true,
+              "jurisdiction": "SG",
+              "registered_address": "36 Robinson Road, # 20-01, City House, Singapore, SG-01, 068877, SG",
+              "incorporated": "2019-04-26"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0x6b6cf4816d3c23757f3213c02f7f94ac2c42c459ccfb15e4be171cdd207c0f44",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6cf4816d3c23757f3213c02f7f94ac2c42c459ccfb15e4be171cdd207c0f44",
+            "receipt": {
+              "hash": "0x578c7d016f6be957b6e05b4c0097bc32de5f8c250777939b4b531484afb02e69",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 73798,
+            "boughtAt": "2026-12-01T18:20:53.204Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "sanctions": {
+            "ref": "tg:sg:sanctions",
+            "about": "sg",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "PAYWARD GLOBAL TRADING PTE. LTD."
+            },
+            "question": "Is PAYWARD GLOBAL TRADING PTE. LTD. on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "PAYWARD GLOBAL TRADING PTE. LTD.",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0x6da08f6c372b8bf4d1dcf17cc0278fb219d15a772ec62687592759633a89aaaf",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6da08f6c372b8bf4d1dcf17cc0278fb219d15a772ec62687592759633a89aaaf",
+            "receipt": {
+              "hash": "0xe9537e75a3120f5034cc72fe7327c1c293d01f56e359dd447b0cb4266bc7f35f",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 59488,
+            "boughtAt": "2026-12-01T18:21:32.052Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "filings": {
+            "ref": "tg:sg:filings",
+            "about": "sg",
+            "key": "filings",
+            "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+            "params": {
+              "entity": "PAYWARD GLOBAL TRADING PTE. LTD.",
+              "period": "last 12 months"
+            },
+            "question": "Regulatory filings by or about PAYWARD GLOBAL TRADING PTE. LTD. (Singapore) in the last 12 months",
+            "ok": false,
+            "fields": null,
+            "fieldStatus": {},
+            "minerId": "84003",
+            "minerName": "Federal Register Agencies",
+            "costUsd": 0.01,
+            "signalHash": "0xe111a51c72409f0c98127006ad8925ef8b61ac945797ac08170c468f0c272b33",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe111a51c72409f0c98127006ad8925ef8b61ac945797ac08170c468f0c272b33",
+            "receipt": {
+              "hash": "0x6be4c999f91c3a5f2e9f0e1a3460e5d4844617edd23829d36479f4c25d7613df",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "5757",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 8784,
+            "boughtAt": "2026-12-01T20:21:39.243Z",
+            "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+          },
+          "news": {
+            "ref": "tg:sg:news",
+            "about": "sg",
+            "key": "news",
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken PAYWARD GLOBAL TRADING PTE. LTD. Singapore regulator licence enforcement"
+            },
+            "question": "Recent news about Kraken (PAYWARD GLOBAL TRADING PTE. LTD.) in Singapore: regulation, licences, enforcement",
+            "ok": true,
+            "fields": {
+              "answer": "Recent coverage of Kraken PAYWARD GLOBAL TRADING PTE. LTD. Singapore regulator licence enforcement from the last 30 days includes: \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Kraken Parent Payward to Acquire Tribe Capital, Expanding Private-Market Investments\" (tronweekly.com, 19 November 2026); \"KREO VENTURES MGT PTE. LTD.\" (wealthmanagement.sg, 9 November 2026); \"Resolving Digital‐asset and Smart‐contract Disputes in Singapore (2026): Jurisdiction, Interim Relief and Enforcement\" (globallawexperts.com, 25 November 2026).",
+              "result_count": 4,
+              "sources": [
+                "altcoinbuzz.io",
+                "tronweekly.com",
+                "wealthmanagement.sg",
+                "globallawexperts.com"
+              ],
+              "brief": "Recent coverage of Kraken PAYWARD GLOBAL TRADING PTE. LTD. Singapore regulator licence enforcement from the last 30 days includes: \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Kraken Parent Payward to Acquire Tribe Capital, Expanding Private-Market Investments\" (tronweekly.com, 19 November 2026); \"KREO VENTURES MGT PTE. LTD.\" (wealthmanagement.sg, 9 November 2026); \"Resolving Digital‐asset and Smart‐contract Disputes in Singapore (2026): Jurisdiction, Interim Relief and Enforcement\" (globallawexperts.com, 25 November 2026)."
+            },
+            "fieldStatus": {
+              "answer": "ok",
+              "result_count": "ok",
+              "sources": "ok",
+              "brief": "ok"
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "costUsd": 0.01,
+            "signalHash": "0x6930162addca41030c11b1150f40056fa2f1f05fd67a3a6c488ac64edd31d956",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6930162addca41030c11b1150f40056fa2f1f05fd67a3a6c488ac64edd31d956",
+            "receipt": {
+              "hash": "0x9548ba672938299240a06ceecbd95df414cb1aa28181f2c8dae984b5cb0c029e",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6204",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 61856,
+            "boughtAt": "2026-12-01T18:22:07.003Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "companiesHouse": null,
+          "edgar": null,
+          "mica": null,
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            }
+          ],
+          "citations": []
+        },
+        {
+          "entity": {
+            "key": "ae",
+            "legalName": "Payward MENA Holdings Limited",
+            "jurisdiction": "AE-AZ",
+            "lei": "254900FUMQOYNWVDC717",
+            "registrationId": "000002940",
+            "role": "UAE entity (Abu Dhabi Global Market)"
+          },
+          "gleif": {
+            "lei": "254900FUMQOYNWVDC717",
+            "legalName": "Payward MENA Holdings Limited",
+            "jurisdiction": "AE-AZ",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "LAPSED",
+            "registeredAs": "000002940",
+            "registeredAt": "RA000569",
+            "legalForm": "OSE2",
+            "creationDate": "2019-11-13",
+            "lastUpdateDate": "2024-12-04",
+            "nextRenewalDate": "2024-03-30",
+            "legalAddress": "Unit 1, Floor 7, Al Khatem Tower, ADGM Square, Al Maryah Island, Abu Dhabi, AE-AZ, AE",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NON_PUBLIC"
+            }
+          },
+          "registry": {
+            "ref": "tg:ae:registry",
+            "about": "ae",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Payward MENA Holdings Limited",
+              "jurisdiction": "United Arab Emirates (Abu Dhabi Global Market)"
+            },
+            "question": "Corporate registry record of Payward MENA Holdings Limited (United Arab Emirates (Abu Dhabi Global Market)): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "Payward MENA Holdings Limited",
+              "registration_id": "254900FUMQOYNWVDC717",
+              "active": true,
+              "jurisdiction": "AE-AZ",
+              "registered_address": "Unit 1, Floor 7, Al Khatem Tower, ADGM Square, Al Maryah Island, Abu Dhabi, AE-AZ, AE",
+              "incorporated": "2019-11-13"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "6276",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "costUsd": 0.01,
+            "signalHash": "0x5614f4d7e6f6f3876d16e94f0ead2901398f5f4bdf5a2e77df2eff7b819dccae",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5614f4d7e6f6f3876d16e94f0ead2901398f5f4bdf5a2e77df2eff7b819dccae",
+            "receipt": {
+              "hash": "0x44d383555f6831037f3718c202191ffdf530866878e953ff400f0c7d83e82346",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6296",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 47085,
+            "boughtAt": "2026-12-01T18:22:31.540Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "sanctions": {
+            "ref": "tg:ae:sanctions",
+            "about": "ae",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Payward MENA Holdings Limited"
+            },
+            "question": "Is Payward MENA Holdings Limited on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "Payward MENA Holdings Limited",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0x9bbb6e640ad4ad7209795a7af0e38b207f813647f17f3444cc16c1ed87c324b6",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9bbb6e640ad4ad7209795a7af0e38b207f813647f17f3444cc16c1ed87c324b6",
+            "receipt": {
+              "hash": "0xc6af000960e8daa8f138c37d03739bd8f68bb014f8636f171e48e06ae5fceaf1",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 45994,
+            "boughtAt": "2026-12-01T18:22:50.049Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "filings": {
+            "ref": "tg:ae:filings",
+            "about": "ae",
+            "key": "filings",
+            "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+            "params": {
+              "entity": "Payward MENA Holdings Limited",
+              "period": "last 12 months"
+            },
+            "question": "Regulatory filings by or about Payward MENA Holdings Limited (United Arab Emirates (Abu Dhabi Global Market)) in the last 12 months",
+            "ok": false,
+            "fields": null,
+            "fieldStatus": {},
+            "minerId": "84003",
+            "minerName": "Federal Register Agencies",
+            "costUsd": 0.01,
+            "signalHash": "0xbb8cf3680805e45c640f533c1f0bed2c5852cd0f9d1f97cb721f3f57610a9b4d",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbb8cf3680805e45c640f533c1f0bed2c5852cd0f9d1f97cb721f3f57610a9b4d",
+            "receipt": {
+              "hash": "0xb051f792e2290f9dcd0c01448414b0ee1b2fa6d18c1f778f0b4806294e604c6d",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "5757",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 29628,
+            "boughtAt": "2026-12-01T20:21:48.028Z",
+            "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+          },
+          "news": {
+            "ref": "tg:ae:news",
+            "about": "ae",
+            "key": "news",
+            "intent": "NEWS_SEARCH_GENERAL",
+            "params": {
+              "query": "Kraken Payward MENA Holdings Limited United Arab Emirates (Abu Dhabi Global Market) regulator licence enforcement"
+            },
+            "question": "Recent news about Kraken (Payward MENA Holdings Limited) in United Arab Emirates (Abu Dhabi Global Market): regulation, licences, enforcement",
+            "ok": true,
+            "fields": {
+              "answer": "Recent coverage of Kraken Payward MENA Holdings Limited United Arab Emirates (Abu Dhabi Global Market) regulator licence enforcement from the last 30 days includes: \"ADGM vs VARA vs DMCC for Crypto in the United Arab Emirates: Regulator Comparison, Requirements and Costs\" (globallawexperts.com, 6 November 2026); \"Kraken Parent Payward to Acquire Tribe Capital, Expanding Private-Market Investments\" (tronweekly.com, 19 November 2026); \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Abu Dhabi’s ADGM Sets Top-Five Financial Centre Goal After H1 Growth\" (econotimes.com, 20 November 2026).",
+              "result_count": 4,
+              "sources": [
+                "globallawexperts.com",
+                "tronweekly.com",
+                "altcoinbuzz.io",
+                "econotimes.com"
+              ],
+              "brief": "Recent coverage of Kraken Payward MENA Holdings Limited United Arab Emirates (Abu Dhabi Global Market) regulator licence enforcement from the last 30 days includes: \"ADGM vs VARA vs DMCC for Crypto in the United Arab Emirates: Regulator Comparison, Requirements and Costs\" (globallawexperts.com, 6 November 2026); \"Kraken Parent Payward to Acquire Tribe Capital, Expanding Private-Market Investments\" (tronweekly.com, 19 November 2026); \"Kraken Parent Payward Takes xStocks Beyond US Shares With 200+ European Stocks\" (altcoinbuzz.io, 11 November 2026); \"Abu Dhabi’s ADGM Sets Top-Five Financial Centre Goal After H1 Growth\" (econotimes.com, 20 November 2026)."
+            },
+            "fieldStatus": {
+              "answer": "ok",
+              "result_count": "ok",
+              "sources": "ok",
+              "brief": "ok"
+            },
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "costUsd": 0.01,
+            "signalHash": "0x4a248f7ca33275c5ff8dc48800c312943edcc410d5132ec5f68b1e5911d19336",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4a248f7ca33275c5ff8dc48800c312943edcc410d5132ec5f68b1e5911d19336",
+            "receipt": {
+              "hash": "0x3ff0268b51ac7c977f93da539a3d3094b97bc97a682cbd871beb3405dbe49efc",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6204",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 66589,
+            "boughtAt": "2026-12-01T18:23:18.625Z",
+            "error": null,
+            "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+          },
+          "companiesHouse": null,
+          "edgar": null,
+          "mica": null,
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "payward"
+            }
+          ],
+          "citations": []
+        }
+      ],
+      "tests": [
+        {
+          "test": {
+            "id": "T1-unregistered",
+            "kind": "unregistered",
+            "example": true,
+            "name": "Payward Atlantis Holdings Ltd",
+            "jurisdiction": "GB",
+            "expect": "An invented name no register holds: Telegraph should return no active record of it and the Companies House search no exact match."
+          },
+          "registry": {
+            "ref": "tg:T1-unregistered:registry",
+            "about": "T1-unregistered",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Payward Atlantis Holdings Ltd",
+              "jurisdiction": "GB"
+            },
+            "question": "Corporate registry record of Payward Atlantis Holdings Ltd (GB): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": null,
+              "registration_id": null,
+              "active": false,
+              "jurisdiction": "GB",
+              "registered_address": null,
+              "incorporated": null
+            },
+            "fieldStatus": {
+              "legal_name": "missing",
+              "registration_id": "missing",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "missing",
+              "incorporated": "missing"
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "costUsd": 0.01,
+            "signalHash": "0x2855d0b2674b4c8521de91490884c2126929f1c3956996da289818489c57a1b5",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2855d0b2674b4c8521de91490884c2126929f1c3956996da289818489c57a1b5",
+            "receipt": {
+              "hash": "0x48fa24c01d3d726cd8d8b3d1c03dbbc9560b0bcb89202e6c324280cb21d1c8c3",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 33591,
+            "boughtAt": "2026-12-01T20:22:04.427Z",
+            "error": null
+          },
+          "sanctions": null,
+          "screens": [],
+          "chSearch": {
+            "query": "Payward Atlantis Holdings Ltd",
+            "results": [
+              {
+                "number": "08593670",
+                "name": "PAYWARD LTD."
+              },
+              {
+                "number": "17540362",
+                "name": "PAYWARDEN LIMITED"
+              },
+              {
+                "number": "BR024651",
+                "name": "PAYWARD GLOBAL SERVICES CO., INC."
+              },
+              {
+                "number": "12861311",
+                "name": "PAYWARD SERVICES LIMITED"
+              },
+              {
+                "number": "15150114",
+                "name": "PAYWARD AUCTION LIMITED"
+              },
+              {
+                "number": "FC039545",
+                "name": "PAYWARD GLOBAL SERVICES CO., INC."
+              },
+              {
+                "number": "11797330",
+                "name": "PAYWARD VENTURES INC LTD"
+              },
+              {
+                "number": "06433407",
+                "name": "ATLANTIS FORWARDING HOLDINGS LIMITED"
+              },
+              {
+                "number": "16748233",
+                "name": "ATLANTIS GB HOLDINGS LTD"
+              },
+              {
+                "number": "SC867190",
+                "name": "ATLANTIS GROUP HOLDINGS LIMITED"
+              },
+              {
+                "number": "13698042",
+                "name": "ATLANTIS HOLDINGS LIMITED"
+              },
+              {
+                "number": "06504480",
+                "name": "ATLANTIS HOLDINGS LONDON LIMITED"
+              },
+              {
+                "number": "NI657735",
+                "name": "ATLANTIS HOLDINGS (N.I.) LIMITED"
+              },
+              {
+                "number": "OE011209",
+                "name": "ATLANTIS HOLDINGS S.A."
+              },
+              {
+                "number": "13938317",
+                "name": "ATLANTIS HOUSE HOLDINGS LTD"
+              },
+              {
+                "number": "16405908",
+                "name": "ATLANTIS MARINE HOLDINGS LTD"
+              },
+              {
+                "number": "15109391",
+                "name": "ATLANTIS PROPERTY HOLDINGS LTD"
+              },
+              {
+                "number": "15870772",
+                "name": "ATLANTIS TANKS HOLDINGS LIMITED"
+              },
+              {
+                "number": "02868281",
+                "name": "ATLANTIS WINE HOLDINGS LIMITED"
+              },
+              {
+                "number": "12900667",
+                "name": "ATLANTIS PARTNERS HOLDINGS LTD"
+              }
+            ],
+            "exact": []
+          },
+          "edgar": null,
+          "gleif": null
+        },
+        {
+          "test": {
+            "id": "T2-namesake",
+            "kind": "namesake",
+            "example": true,
+            "name": "Kraken",
+            "jurisdiction": "GB",
+            "expect": "The brand is not the legal name: a registry answer for \"Kraken\" must not be taken as the UK operating entity, Payward Ltd.",
+            "refersTo": "PAYWARD LTD."
+          },
+          "registry": {
+            "ref": "tg:T2-namesake:registry",
+            "about": "T2-namesake",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Kraken",
+              "jurisdiction": "GB"
+            },
+            "question": "Corporate registry record of Kraken (GB): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "KRAKEN",
+              "registration_id": "969500D0HW8ZG236AL34",
+              "active": true,
+              "jurisdiction": "FR",
+              "registered_address": "37 AVENUE SAINTE-MARIE, CRETEIL, FR-94, 94000, FR",
+              "incorporated": "2024-06-30"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "costUsd": 0.01,
+            "signalHash": "0x30a63b5361bad7a7bd8bfab4c85d42f3ebc020575173de9c2fedbb82b3dc3f8d",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x30a63b5361bad7a7bd8bfab4c85d42f3ebc020575173de9c2fedbb82b3dc3f8d",
+            "receipt": {
+              "hash": "0x486ebd71da4e8db8df9be72b0d193ee974423f65b79392731c3171a39bd2418d",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 28370,
+            "boughtAt": "2026-12-01T20:22:17.657Z",
+            "error": null
+          },
+          "sanctions": null,
+          "screens": [],
+          "chSearch": {
+            "query": "Kraken",
+            "results": [
+              {
+                "number": "14701136",
+                "name": "KRAKEN LTD"
+              },
+              {
+                "number": "08886815",
+                "name": "KRAKEN LTD"
+              },
+              {
+                "number": "16138092",
+                "name": "KRAKEN AC LTD"
+              },
+              {
+                "number": "SC897331",
+                "name": "KRAKEN ART GROUP C.I.C."
+              },
+              {
+                "number": "SC909234",
+                "name": "KRAKEN ASSETS LTD"
+              },
+              {
+                "number": "12104779",
+                "name": "KRAKEN ASSOCIATES LTD"
+              },
+              {
+                "number": "SC730462",
+                "name": "KRAKEN BATHROOMS LTD"
+              },
+              {
+                "number": "13597972",
+                "name": "KRAKEN BRICKWORK LTD"
+              },
+              {
+                "number": "15823757",
+                "name": "KRAKEN BUILDERS LIMITED"
+              },
+              {
+                "number": "11197855",
+                "name": "KRAKEN CAPITAL LIMITED"
+              },
+              {
+                "number": "15229932",
+                "name": "KRAKEN CAPITAL ACCOUNTING LIMITED"
+              },
+              {
+                "number": "15825505",
+                "name": "KRAKEN CATERING LTD"
+              },
+              {
+                "number": "17453373",
+                "name": "KRAKEN CHAOS LTD"
+              },
+              {
+                "number": "17586116",
+                "name": "KRAKEN CIVILS LTD"
+              },
+              {
+                "number": "15944630",
+                "name": "KRAKEN CLEAN LTD"
+              },
+              {
+                "number": "14391853",
+                "name": "KRAKEN CLEANING LIMITED"
+              },
+              {
+                "number": "12595345",
+                "name": "KRAKEN CLOTHING LTD"
+              },
+              {
+                "number": "15188115",
+                "name": "KRAKEN COACHING LTD"
+              },
+              {
+                "number": "16346953",
+                "name": "KRAKEN COMICS LTD"
+              },
+              {
+                "number": "11597626",
+                "name": "KRAKEN COMMERCE LIMITED"
+              }
+            ],
+            "exact": [
+              {
+                "number": "14701136",
+                "name": "KRAKEN LTD"
+              },
+              {
+                "number": "08886815",
+                "name": "KRAKEN LTD"
+              }
+            ]
+          },
+          "edgar": null,
+          "gleif": null
+        },
+        {
+          "test": {
+            "id": "T3-sanctions-false-positive",
+            "kind": "sanctions-false-positive",
+            "example": true,
+            "name": "Tornado Cash",
+            "jurisdiction": "US",
+            "expect": "Treasury removed Tornado Cash from OFAC's sanctions on 21 March 2025 (home.treasury.gov/news/press-releases/sb0057). The current lists should not name it, and listed names that only share the word \"Tornado\" must not be reported as matches."
+          },
+          "registry": null,
+          "sanctions": {
+            "ref": "tg:T3-sanctions-false-positive:sanctions",
+            "about": "T3-sanctions-false-positive",
+            "key": "sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Tornado Cash"
+            },
+            "question": "Is Tornado Cash on a sanctions list?",
+            "ok": true,
+            "fields": {
+              "name": "Tornado Cash",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC Consolidated",
+                "UN Security Council"
+              ],
+              "match_score": 0
+            },
+            "fieldStatus": {
+              "name": "ok",
+              "matched": "ok",
+              "matches": "missing",
+              "lists": "ok",
+              "match_score": "ok"
+            },
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "costUsd": 0.01,
+            "signalHash": "0xf972033e0b91bdb99afdc8ff50310439bb0065f1336a38b2f908de065cad56dc",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf972033e0b91bdb99afdc8ff50310439bb0065f1336a38b2f908de065cad56dc",
+            "receipt": {
+              "hash": "0x9f28f24a465b5d8aa398ec712aef67ea336d8e1dfc32488d20609f0d1634bd95",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 46202,
+            "boughtAt": "2026-12-01T20:22:24.606Z",
+            "error": null
+          },
+          "screens": [
+            {
+              "list": "ofac-sdn",
+              "listDate": null,
+              "entriesScreened": 19629,
+              "nameMatches": [],
+              "tokenHits": [
+                {
+                  "id": "SDN 49605",
+                  "name": "TORNADO",
+                  "programme": "ILLICIT-DRUGS-EO14059"
+                }
+              ],
+              "tokenHitCount": 1,
+              "token": "tornado"
+            },
+            {
+              "list": "uk-sanctions-list",
+              "listDate": "01-Dec-2026",
+              "entriesScreened": 6458,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "tornado"
+            },
+            {
+              "list": "eu-fsf",
+              "listDate": "27/11/2026",
+              "entriesScreened": 6303,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "tornado"
+            },
+            {
+              "list": "un-consolidated",
+              "listDate": "2026-12-01T00:00:04.055Z",
+              "entriesScreened": 1008,
+              "nameMatches": [],
+              "tokenHits": [],
+              "tokenHitCount": 0,
+              "token": "tornado"
+            }
+          ],
+          "chSearch": null,
+          "edgar": null,
+          "gleif": null
+        },
+        {
+          "test": {
+            "id": "T4-jurisdiction-mismatch",
+            "kind": "jurisdiction-mismatch",
+            "example": true,
+            "name": "PAYWARD, INC.",
+            "jurisdiction": "California",
+            "expect": "Payward, Inc. is incorporated in Delaware (GLEIF, EDGAR) with its business address in California (EDGAR). A check run with the headquarters state must surface the difference, not echo the input.",
+            "refersTo": "PAYWARD, INC."
+          },
+          "registry": {
+            "ref": "tg:T4-jurisdiction-mismatch:registry",
+            "about": "T4-jurisdiction-mismatch",
+            "key": "registry",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "PAYWARD, INC.",
+              "jurisdiction": "California"
+            },
+            "question": "Corporate registry record of PAYWARD, INC. (California): legal name, registration id, active or not, jurisdiction.",
+            "ok": true,
+            "fields": {
+              "legal_name": "PAYWARD, INC.",
+              "registration_id": "254900IE1ULEZR01BF54",
+              "active": true,
+              "jurisdiction": "US-DE",
+              "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+              "incorporated": "2011-07-28"
+            },
+            "fieldStatus": {
+              "legal_name": "ok",
+              "registration_id": "ok",
+              "active": "ok",
+              "jurisdiction": "ok",
+              "registered_address": "ok",
+              "incorporated": "ok"
+            },
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "costUsd": 0.01,
+            "signalHash": "0x4ac2d64613315966916ad913e62f561e03bf44bb7c48411427e9646326cd3c2f",
+            "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4ac2d64613315966916ad913e62f561e03bf44bb7c48411427e9646326cd3c2f",
+            "receipt": {
+              "hash": "0x12a82f5bb279a866fab98611a06e81740b3bc2e86a19f2681c7a65945dab066c",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 96,
+              "settlement": "epoch"
+            },
+            "servedRank": 1,
+            "latencyMs": 47998,
+            "boughtAt": "2026-12-01T20:22:38.019Z",
+            "error": null
+          },
+          "sanctions": null,
+          "screens": [],
+          "chSearch": null,
+          "edgar": {
+            "cik": "1785695",
+            "name": "Payward, Inc.",
+            "stateOfIncorporation": "DE",
+            "businessState": "CA",
+            "filings": [
+              {
+                "date": "2026-08-04",
+                "form": "D",
+                "accession": "0001193125-26-331081",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526331081/0001193125-26-331081-index.htm"
+              },
+              {
+                "date": "2026-08-03",
+                "form": "D",
+                "accession": "0001193125-26-330850",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526330850/0001193125-26-330850-index.htm"
+              },
+              {
+                "date": "2026-06-23",
+                "form": "D",
+                "accession": "0001193125-26-278425",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526278425/0001193125-26-278425-index.htm"
+              },
+              {
+                "date": "2026-03-24",
+                "form": "SCHEDULE 13G",
+                "accession": "0001193125-26-122507",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312526122507/0001193125-26-122507-index.htm"
+              },
+              {
+                "date": "2025-12-30",
+                "form": "D",
+                "accession": "0001193125-25-335645",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312525335645/0001193125-25-335645-index.htm"
+              },
+              {
+                "date": "2025-09-23",
+                "form": "D",
+                "accession": "0001193125-25-211622",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000119312525211622/0001193125-25-211622-index.htm"
+              },
+              {
+                "date": "2025-07-30",
+                "form": "SCHEDULE 13G/A",
+                "accession": "0000950170-25-100468",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095017025100468/0000950170-25-100468-index.htm"
+              },
+              {
+                "date": "2025-05-15",
+                "form": "D",
+                "accession": "0000950123-25-005750",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095012325005750/0000950123-25-005750-index.htm"
+              },
+              {
+                "date": "2025-04-11",
+                "form": "SCHEDULE 13G",
+                "accession": "0000950170-25-053404",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000095017025053404/0000950170-25-053404-index.htm"
+              },
+              {
+                "date": "2020-05-13",
+                "form": "D/A",
+                "accession": "0001785695-20-000001",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000178569520000001/0001785695-20-000001-index.htm"
+              },
+              {
+                "date": "2019-10-01",
+                "form": "D",
+                "accession": "0001785695-19-000001",
+                "url": "https://www.sec.gov/Archives/edgar/data/1785695/000178569519000001/0001785695-19-000001-index.htm"
+              }
+            ]
+          },
+          "gleif": {
+            "lei": "254900IE1ULEZR01BF54",
+            "legalName": "PAYWARD, INC.",
+            "jurisdiction": "US-DE",
+            "entityStatus": "ACTIVE",
+            "registrationStatus": "ISSUED",
+            "registeredAs": "5017249",
+            "registeredAt": "RA000602",
+            "legalForm": "XTIQ",
+            "creationDate": "2011-07-28",
+            "lastUpdateDate": "2026-01-29",
+            "nextRenewalDate": "2027-02-27",
+            "legalAddress": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+            "parent": {
+              "exception": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+              "reason": "NATURAL_PERSONS"
+            }
+          }
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "ref": "tg:T1-unregistered:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "9002",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x48fa24c01d3d726cd8d8b3d1c03dbbc9560b0bcb89202e6c324280cb21d1c8c3",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2855d0b2674b4c8521de91490884c2126929f1c3956996da289818489c57a1b5",
+        "boughtAt": "2026-12-01T20:22:04.427Z",
+        "latencyMs": 33591,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:T2-namesake:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "9002",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x486ebd71da4e8db8df9be72b0d193ee974423f65b79392731c3171a39bd2418d",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x30a63b5361bad7a7bd8bfab4c85d42f3ebc020575173de9c2fedbb82b3dc3f8d",
+        "boughtAt": "2026-12-01T20:22:17.657Z",
+        "latencyMs": 28370,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:T3-sanctions-false-positive:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x9f28f24a465b5d8aa398ec712aef67ea336d8e1dfc32488d20609f0d1634bd95",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf972033e0b91bdb99afdc8ff50310439bb0065f1336a38b2f908de065cad56dc",
+        "boughtAt": "2026-12-01T20:22:24.606Z",
+        "latencyMs": 46202,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:T4-jurisdiction-mismatch:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "9002",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x12a82f5bb279a866fab98611a06e81740b3bc2e86a19f2681c7a65945dab066c",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4ac2d64613315966916ad913e62f561e03bf44bb7c48411427e9646326cd3c2f",
+        "boughtAt": "2026-12-01T20:22:38.019Z",
+        "latencyMs": 47998,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:ae:filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "minerId": "84003",
+        "ok": false,
+        "costUsd": 0.01,
+        "receiptHash": "0xb051f792e2290f9dcd0c01448414b0ee1b2fa6d18c1f778f0b4806294e604c6d",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbb8cf3680805e45c640f533c1f0bed2c5852cd0f9d1f97cb721f3f57610a9b4d",
+        "boughtAt": "2026-12-01T20:21:48.028Z",
+        "latencyMs": 29628,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:ae:news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "minerId": "302",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x3ff0268b51ac7c977f93da539a3d3094b97bc97a682cbd871beb3405dbe49efc",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4a248f7ca33275c5ff8dc48800c312943edcc410d5132ec5f68b1e5911d19336",
+        "boughtAt": "2026-12-01T18:23:18.625Z",
+        "latencyMs": 66589,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ae:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x44d383555f6831037f3718c202191ffdf530866878e953ff400f0c7d83e82346",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5614f4d7e6f6f3876d16e94f0ead2901398f5f4bdf5a2e77df2eff7b819dccae",
+        "boughtAt": "2026-12-01T18:22:31.540Z",
+        "latencyMs": 47085,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ae:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xc6af000960e8daa8f138c37d03739bd8f68bb014f8636f171e48e06ae5fceaf1",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9bbb6e640ad4ad7209795a7af0e38b207f813647f17f3444cc16c1ed87c324b6",
+        "boughtAt": "2026-12-01T18:22:50.049Z",
+        "latencyMs": 45994,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:gb:filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x0ee8f52ea863872ebe4b043840f561f5d1bff2fe8ec6dcccea2331530dbe7de1",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf12a85bb63cb1e1db1a6f7706b305cece69e236fe424a20d14d3387754679985",
+        "boughtAt": "2026-12-01T20:21:39.243Z",
+        "latencyMs": 25181,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:gb:news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "minerId": "4433",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x819e1d7099be4f03d0d7517711164fd69e2dff51afce86b68920c82c5ddd427e",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa5abc1a27a69f8140a627028b717fc73a352d206674be6d20196e911a0d90d57",
+        "boughtAt": "2026-12-01T20:21:39.243Z",
+        "latencyMs": 45362,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:gb:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xb095fca1306ce0b44abfe1f0418c829f3e972315d7d45cf1cb90d021fe4dd54b",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xac18108c16d261b0fa773cb019c12158d4e6cad98135d4a8eb1416322ffe553d",
+        "boughtAt": "2026-12-01T18:18:03.035Z",
+        "latencyMs": 47070,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:gb:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xf19b8c8532bb85f2588e702713acf20cf63f551d448bf3a961e891e76a410df4",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x14d53135bdcbcf5cb892d92c011e479ae3aedd18275a96661367f7d962583fce",
+        "boughtAt": "2026-12-01T18:18:03.037Z",
+        "latencyMs": 73801,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ie:filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x1eb223f8657089bf08d1718b56abc51cbedfc01feff93ab921c1af09f8be3ecc",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf48c8ea20bf91b5f5dc3a3c1dbddbbc250a5e95e4b9da9ac071efe0035833fe0",
+        "boughtAt": "2026-12-01T18:20:20.120Z",
+        "latencyMs": 71931,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ie:news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "minerId": "302",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xa2adeae4be402bbae30867ec8c400fc1a078ea769d96e7bc990cadd242510cf5",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5e6cb3028ef58a8d284e7f5b414d94407cb028308adf92128195e4e6c2073360",
+        "boughtAt": "2026-12-01T18:20:29.458Z",
+        "latencyMs": 88633,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ie:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xfa65792bdf3d8abb6b7d7ba01e771bc3d10e0f07dcbe7530fa2bc241665c8afc",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xda18c4826ab7b81529cbdaa2263a94727b7ab096569826259aca33e1ce74660d",
+        "boughtAt": "2026-12-01T18:19:16.839Z",
+        "latencyMs": 72619,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:ie:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x659952f80bba538742cbfbb86a1c4ba7cc4e0964a4df3d30ba4bafefbdd699bf",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3110d3bf2ba9aa17d6968008d648c2aa86f5bc47f6d8de7b613fdd938255e4ed",
+        "boughtAt": "2026-12-01T18:20:07.013Z",
+        "latencyMs": 46190,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:sg:filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "minerId": "84003",
+        "ok": false,
+        "costUsd": 0.01,
+        "receiptHash": "0x6be4c999f91c3a5f2e9f0e1a3460e5d4844617edd23829d36479f4c25d7613df",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe111a51c72409f0c98127006ad8925ef8b61ac945797ac08170c468f0c272b33",
+        "boughtAt": "2026-12-01T20:21:39.243Z",
+        "latencyMs": 8784,
+        "reusedFrom": null
+      },
+      {
+        "ref": "tg:sg:news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "minerId": "302",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x9548ba672938299240a06ceecbd95df414cb1aa28181f2c8dae984b5cb0c029e",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6930162addca41030c11b1150f40056fa2f1f05fd67a3a6c488ac64edd31d956",
+        "boughtAt": "2026-12-01T18:22:07.003Z",
+        "latencyMs": 61856,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:sg:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x578c7d016f6be957b6e05b4c0097bc32de5f8c250777939b4b531484afb02e69",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6cf4816d3c23757f3213c02f7f94ac2c42c459ccfb15e4be171cdd207c0f44",
+        "boughtAt": "2026-12-01T18:20:53.204Z",
+        "latencyMs": 73798,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:sg:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0xe9537e75a3120f5034cc72fe7327c1c293d01f56e359dd447b0cb4266bc7f35f",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6da08f6c372b8bf4d1dcf17cc0278fb219d15a772ec62687592759633a89aaaf",
+        "boughtAt": "2026-12-01T18:21:32.052Z",
+        "latencyMs": 59488,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:us:filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "minerId": "20261124",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x80adf501f0a43721c4efadfc732f0b40695329b851448ac27a6f8030cb20abde",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x59f5f20fa3fc4ff84d39f645bf6372a5825581d6bd025e559a32260e927f00cc",
+        "boughtAt": "2026-12-01T18:17:30.172Z",
+        "latencyMs": 32863,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:us:news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "minerId": "302",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x26f27e4353a8944f73156429ccb70eb26ab2e2e5fa71fabbd04c32a0c2cbdb6c",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8bd0b4dac55b43714079d00efde54cca06b5798b4310caafd92d85f071eb7ad4",
+        "boughtAt": "2026-12-01T18:17:50.888Z",
+        "latencyMs": 46113,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:us:registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "minerId": "6276",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x0332eb6ceab3cf530f61cf3affbab576072ccee63e521d68b34c8a16bad2256e",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa4cb8894159b820cb21a6ee1d4afdc7e38b9243a0e853bc5bdd3daf9d0f8e862",
+        "boughtAt": "2026-12-01T18:17:30.171Z",
+        "latencyMs": 20715,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      },
+      {
+        "ref": "tg:us:sanctions",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "minerId": "20260828",
+        "ok": true,
+        "costUsd": 0.01,
+        "receiptHash": "0x538eb8c2ec0a1552710b92789d0451295c3c1c6682e32dc7febc26696b7cd154",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x12c41211155443e28a1ada6cba94e94fe3fa16364379af67e89535f518c5241b",
+        "boughtAt": "2026-12-01T18:17:30.172Z",
+        "latencyMs": 32865,
+        "reusedFrom": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454"
+      }
+    ],
+    "custody": [
+      {
+        "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+        "finalUrl": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/4bd23a9b-4fdf-4f09-a396-4d7e72836c71/2026-11-20/6b7c553e-b803-4d42-8b47-9585baa70caa/SDN.CSV?X-Amz-Expires=3600&X-Amz-Security-Token=FwoDYXdzEHoaDJNICysebPjo%2FIzYPCLuBDUlCWVkxQHc71DuKSo3oQk7Pnip7jVJVOpLVw8XqBqVClqf0TTCJuynTu78CyiLdvo6EBtLKiwQVqUxDp6JgY8SXj49x4YdW1vz98%2BUUJ%2FbeUA9II937b%2FRo3krAcC1eM2t%2B%2F%2FT4XcQTEa0fIVunDwVEOOG2IRq%2BystJlP649d%2BzRipJZp1ICybCo1S3ig4DRmYQydMmOQU9leJ2XN51MRsi%2FIR%2Frb%2BTpNREndqct42siFuK3F4MKQ%2FN2NTqNE8c8C%2FzC791gA%2Fg%2BTtuVSt1L70lrw9aPzQiA5kSzZ%2BQAdpv874BaqBHIyUmUActIWXAbHeU9VDu1nD0zGJv7pkt2hU89Zb%2B85qP2ue9fCMHA07tWtNQzcPgV27qakIsbgkh%2F%2FpuQIk0Pr3UtAQPp3W5xrIqWe%2F5VIbQhVS2fGZnqAIBbCpbeVxDdyjExqiv1bH4b9sl%2F%2FsZ9hrNntNQkzd8bg6dlDUx7EMApb0FKStBPA2%2FV5tPO5WtsMlY6WqKLusQYhDEiTZdpYeh2NVmjBZnROTYcu10L6KKcuxzSxz1wcW%2BQdaTtl75IkaX1Bx5ut3VP0JCkOOKw%2F8NTwC1q3owQ81fbFCpb%2B6OgompGGUQFRi2TbBVKCODS1NJSjW0CjdKjkKXZpBbPed0UhA9pEI3G%2B60Bczke%2BCSqxgLALVNTIQULC53qpi2AATS5P0u8VhHnzrvOCCV1ID3vmhXf8DL5DHfYd4pQOaDRR0%2F9WAqugnowAhSMDo27Jbcex0Y3gc5qcU8fX1cXU1%2F%2BHQzRsZmuk2y3Nd3HbLw0t7PHfjrsMS3bK5H7TBzDfuPivnt4Qom7y82AYyQVHBD2nLfKnCiRUYvws487AEbV0ul4Ea3pXY1346fnkzIDeqv0f5UOXrZSmjzjIjlMUqq2if88U%2BJpMOg%2FPKaTir&response-content-disposition=attachment%3B%20filename%3D%22sdn.csv%22&response-content-type=text%2Fcsv&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASARBLFPLCJYDOJXR%2F20261201%2Fus-gov-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261201T202130Z&X-Amz-SignedHeaders=host&X-Amz-Signature=b87d262c2bba97c4ea0a69992386d9d2ff39e76b8cb99cd06133c138b962941a",
+        "fetchedAt": "2026-12-01T20:21:29.551Z",
+        "httpStatus": 200,
+        "contentType": "text/csv",
+        "bytes": 5855269,
+        "sha256": "89b2a6d6d825d3a0a5033c9d523ef8a5e05a0b766ccff1ad934aea7436da49b9"
+      },
+      {
+        "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+        "finalUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+        "fetchedAt": "2026-12-01T20:21:29.552Z",
+        "httpStatus": 200,
+        "contentType": "application/octet-stream",
+        "bytes": 50485227,
+        "sha256": "efc3ba6d8c971d338f2514e445dfeb03b3f789c3b2f811f3aeb0b491195abe56"
+      },
+      {
+        "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+        "finalUrl": "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+        "fetchedAt": "2026-12-01T20:21:29.553Z",
+        "httpStatus": 200,
+        "contentType": "text/plain",
+        "bytes": 25448668,
+        "sha256": "1ebc3f2df20e601b3cddd81699ccc5ca0e1d8772843052dae67acc64f32b596c"
+      },
+      {
+        "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+        "finalUrl": "https://unsolprodfiles.blob.core.windows.net/publiclegacyxmlfiles/EN/consolidatedLegacyByPRN.xml?sv=2024-05-04&st=2026-12-01T20%3A21%3A30Z&se=2026-12-01T21%3A21%3A30Z&sr=b&sp=r&sig=7YNjLV9uTAMC%2FOxvAcZ6%2FQyrGDOOZotRIG55Eb5B9wg%3D&rscd=attachment%3B%20filename%3D%22consolidatedLegacyByPRN.xml%22",
+        "fetchedAt": "2026-12-01T20:21:29.553Z",
+        "httpStatus": 200,
+        "contentType": "application/xml",
+        "bytes": 2182296,
+        "sha256": "88335bdbe42c1b678c2c89ea4d2ab274ce49610d0aa37abbfd00c1d20706b25c"
+      },
+      {
+        "url": "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv",
+        "finalUrl": "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv",
+        "fetchedAt": "2026-12-01T20:21:29.554Z",
+        "httpStatus": 200,
+        "contentType": "text/csv",
+        "bytes": 204349,
+        "sha256": "88052092bd237a7675ca5ddec2ae794894ccba1dd944a9fd99e040abbb8dc60c"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54",
+        "fetchedAt": "2026-12-01T20:21:29.555Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 2895,
+        "sha256": "7b173782878b7a3528c24ddb0e221e59905b8e1d93e2d199af3a0ba10bcf1b74"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54/direct-parent",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54/direct-parent",
+        "fetchedAt": "2026-12-01T20:21:29.555Z",
+        "httpStatus": 404,
+        "contentType": "application/vnd.api+json",
+        "bytes": 96,
+        "sha256": "13149c02acc66ee1f9754d434412cea56fa567a94c66eda1a6a79c7231ff942a",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54/direct-parent-reporting-exception",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900IE1ULEZR01BF54/direct-parent-reporting-exception",
+        "fetchedAt": "2026-12-01T20:21:29.556Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 531,
+        "sha256": "fdd8389589622b909bf52debac5c0a67b3fbba2c3904a783b6628cda7487a9e4"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43",
+        "fetchedAt": "2026-12-01T20:21:29.556Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 2418,
+        "sha256": "3764a3ad559c5a8725db272d20c66ea085e7093645ded284585f2076ca8741aa"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43/direct-parent",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43/direct-parent",
+        "fetchedAt": "2026-12-01T20:21:29.556Z",
+        "httpStatus": 404,
+        "contentType": "application/vnd.api+json",
+        "bytes": 96,
+        "sha256": "13149c02acc66ee1f9754d434412cea56fa567a94c66eda1a6a79c7231ff942a",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43/direct-parent-reporting-exception",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/2549006IFILD1MBQXF43/direct-parent-reporting-exception",
+        "fetchedAt": "2026-12-01T20:21:29.557Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 531,
+        "sha256": "1ad495fa9c3f7f459ef389753acb5da3464d4df066445129e9b07a07ed31f877"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24",
+        "fetchedAt": "2026-12-01T20:21:29.557Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 2429,
+        "sha256": "c56ec70fe48db282faad357f19c950a0f948656566bdf91c2541485565d0d7a2"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24/direct-parent",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24/direct-parent",
+        "fetchedAt": "2026-12-01T20:21:29.557Z",
+        "httpStatus": 404,
+        "contentType": "application/vnd.api+json",
+        "bytes": 96,
+        "sha256": "13149c02acc66ee1f9754d434412cea56fa567a94c66eda1a6a79c7231ff942a",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24/direct-parent-reporting-exception",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900641D8KNHUZYX24/direct-parent-reporting-exception",
+        "fetchedAt": "2026-12-01T20:21:29.558Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 531,
+        "sha256": "57dfc4646910f3655280d8553ad6bdd2a1f9802269db40d9a44e15deb38b984a"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20",
+        "fetchedAt": "2026-12-01T20:21:29.558Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 2686,
+        "sha256": "58fe51e8551a80c28e93f53665ce756e3d261214e4b1b8e535409d12a2d0f53f"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20/direct-parent",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20/direct-parent",
+        "fetchedAt": "2026-12-01T20:21:29.558Z",
+        "httpStatus": 404,
+        "contentType": "application/vnd.api+json",
+        "bytes": 96,
+        "sha256": "13149c02acc66ee1f9754d434412cea56fa567a94c66eda1a6a79c7231ff942a",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20/direct-parent-reporting-exception",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900ZM47I0RKNH6P20/direct-parent-reporting-exception",
+        "fetchedAt": "2026-12-01T20:21:29.558Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 522,
+        "sha256": "ea6e2e3936af4e97fafb207db9cd234869c1a9a91a2fcd02b5b86ede2b68323f"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717",
+        "fetchedAt": "2026-12-01T20:21:29.558Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 2714,
+        "sha256": "a99b7c18df8d2568201ce2da60825bb0fd0e1941cc7beca6ed64dac8e60c8f55"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717/direct-parent",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717/direct-parent",
+        "fetchedAt": "2026-12-01T20:21:29.559Z",
+        "httpStatus": 404,
+        "contentType": "application/vnd.api+json",
+        "bytes": 96,
+        "sha256": "13149c02acc66ee1f9754d434412cea56fa567a94c66eda1a6a79c7231ff942a",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717/direct-parent-reporting-exception",
+        "finalUrl": "https://api.gleif.org/api/v1/lei-records/254900FUMQOYNWVDC717/direct-parent-reporting-exception",
+        "fetchedAt": "2026-12-01T20:21:29.559Z",
+        "httpStatus": 200,
+        "contentType": "application/vnd.api+json",
+        "bytes": 526,
+        "sha256": "0993c01d628ba6730aad005b8b72d45b71c0c73b808a70003dfbd4770f4ccc41"
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/08593670",
+        "finalUrl": "https://find-and-update.company-information.service.gov.uk/company/08593670",
+        "fetchedAt": "2026-12-01T20:21:29.559Z",
+        "httpStatus": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "bytes": 35531,
+        "sha256": "0bbb3527e1941bbd54e8c22389ca85290f48d194e4316df76e3ed198307b4ffd"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001785695.json",
+        "finalUrl": "https://data.sec.gov/submissions/CIK0001785695.json",
+        "fetchedAt": "2026-12-01T20:21:29.559Z",
+        "httpStatus": 200,
+        "contentType": "application/json",
+        "bytes": 3005,
+        "sha256": "841699d3f346561b9f28c2b22db4413ca312880d6d3dd393468dddbf94ff932f"
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Payward%20Atlantis%20Holdings%20Ltd",
+        "finalUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Payward%20Atlantis%20Holdings%20Ltd",
+        "fetchedAt": "2026-12-01T20:21:29.560Z",
+        "httpStatus": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "bytes": 55522,
+        "sha256": "c64aff8c32d70511f8ebf9e64fd9be528506717d65849fbae0c12e01ca2e34ca"
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Kraken",
+        "finalUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Kraken",
+        "fetchedAt": "2026-12-01T20:21:29.560Z",
+        "httpStatus": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "bytes": 55098,
+        "sha256": "8b735433125c004fdf6008b9774a74fb33b1f70a47446a66353fb8a795de74f8"
+      },
+      {
+        "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security",
+        "finalUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07658/notice-pursuant-to-the-national-cooperative-research-and-production-act-of-1993-blockchain-security",
+        "fetchedAt": "2026-12-01T20:23:26.018Z",
+        "httpStatus": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 57146,
+        "sha256": "e0288b5fba1fddcf4771d480e17464a98079b0bc188790f6157af71f4a778b7e"
+      },
+      {
+        "url": "https://search.gleif.org/#/record/2549006IFILD1MBQXF43",
+        "finalUrl": "https://search.gleif.org/",
+        "fetchedAt": "2026-12-01T20:23:27.264Z",
+        "httpStatus": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 810,
+        "sha256": "e28fd806ae40d278d4b2b59eaba9162b0d6a6de75894dc710cf305c56fc5b47a"
+      },
+      {
+        "url": "https://search.gleif.org/#/record/254900641D8KNHUZYX24",
+        "finalUrl": "https://search.gleif.org/",
+        "fetchedAt": "2026-12-01T20:23:27.976Z",
+        "httpStatus": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 810,
+        "sha256": "e28fd806ae40d278d4b2b59eaba9162b0d6a6de75894dc710cf305c56fc5b47a"
+      },
+      {
+        "url": "https://openrouter.ai/api/v1/models",
+        "finalUrl": "https://openrouter.ai/api/v1/models",
+        "fetchedAt": "2026-12-01T20:23:28.447Z",
+        "httpStatus": 200,
+        "contentType": "application/json",
+        "bytes": 911371,
+        "sha256": "86fbc8c4f2abdd38719d232101c52c40f9674c4df36ab0ee4f684ce333493b17"
+      }
+    ],
+    "changesSincePrevious": {
+      "previousSha256": "b8396ef03f7ce3420715086c7b31acf50eb74cc7f0ea0fa305e80bf286dbf454",
+      "added": [
+        "us:registry.not_independent",
+        "us:filings.missed",
+        "us:news.no_adverse_terms",
+        "gb:registry.not_independent",
+        "gb:sanctions.home_list_not_in_telegraph",
+        "gb:filings.reported",
+        "gb:filings.not_regulatory",
+        "gb:filings.citations",
+        "gb:news.no_adverse_terms",
+        "ie:registry.not_independent",
+        "ie:sanctions.home_list_not_in_telegraph",
+        "ie:filings.not_regulatory",
+        "ie:news.no_adverse_terms",
+        "sg:registry.not_independent",
+        "ae:registry.not_independent",
+        "ae:news.no_adverse_terms"
+      ],
+      "removed": [
+        "us:news.adverse_terms",
+        "gb:filings.unavailable",
+        "gb:news.unavailable",
+        "ie:news.adverse_terms",
+        "ae:news.adverse_terms"
+      ],
+      "severityChanged": [
+        {
+          "id": "us:filings.citations",
+          "from": "review",
+          "to": "pass"
+        }
+      ]
+    },
+    "summary": {
+      "text": "Recommendation by the fixed rules: REVIEW. Nothing rules the group out, but at least one finding needs a person.\n\nUS: The LEI is current [us:gleif.lei_current]. Telegraph and GLEIF agree on name, identifier, active status and US-DE jurisdiction, but Telegraph appears to have read GLEIF, so this is one source, not two [us:registry.name_agrees] [us:registry.id_agrees] [us:registry.status_agrees] [us:registry.jurisdiction_agrees]. SEC EDGAR confirms DE incorporation and agrees on US-DE [us:edgar.incorporation_agrees]. Sanctions checks are clear [us:sanctions.clear]. One cited filing URL resolves and names the entity [us:filings.citations]. A person must review missed filings: Telegraph reported 1 filing, while EDGAR shows 5 in the last 12 months [us:filings.missed].\n\nGB: The LEI is current [gb:gleif.lei_current]. Telegraph and GLEIF agree on name, identifier, active status and GB jurisdiction, but this is likely one source [gb:registry.name_agrees] [gb:registry.id_agrees] [gb:registry.status_agrees] [gb:registry.jurisdiction_agrees]. Companies House confirms PAYWARD LTD. as active, with accounts and confirmation statement dates [gb:companies_house.active]. Sanctions checks are clear [gb:sanctions.clear]. A person must review the cited filing URL because it resolves but does not name the entity [gb:filings.citations].\n\nIE: The LEI is current [ie:gleif.lei_current]. Telegraph and GLEIF agree on name, identifier, active status and IE jurisdiction, but this is likely one source [ie:registry.name_agrees] [ie:registry.id_agrees] [ie:registry.status_agrees] [ie:registry.jurisdiction_agrees]. The Central Bank of Ireland authorises the entity as a MiCA CASP [ie:mica.authorised]. Sanctions checks are clear [ie:sanctions.clear]. A person must review the cited filing URL because it resolves but does not name the entity [ie:filings.citations].\n\nSG: The LEI is current [sg:gleif.lei_current]. Telegraph and GLEIF agree on name, identifier, active status and SG jurisdiction, but this is likely one source [sg:registry.name_agrees] [sg:registry.id_agrees] [sg:registry.status_agrees] [sg:registry.jurisdiction_agrees]. Sanctions checks are clear [sg:sanctions.clear]. A person must read the adverse-media terms in the news answer before relying on the pack [sg:news.adverse_terms].\n\nAE-AZ: The LEI is lapsed, with renewal due 2024-03-30, so its reference data may be stale [ae:gleif.lei_lapsed]. Telegraph and GLEIF agree on name, identifier, active status and AE-AZ jurisdiction, but this is likely one source [ae:registry.name_agrees] [ae:registry.id_agrees] [ae:registry.status_agrees] [ae:registry.jurisdiction_agrees]. Sanctions checks are clear [ae:sanctions.clear].\n\nNot verified: Group structure is not evidenced by LEI data for any of the 5 entities, and ownership must be confirmed from filings or a structure chart before relying on a group-level conclusion [group:group.structure_unevidenced] [us:gleif.no_parent_reported] [gb:gleif.no_parent_reported] [ie:gleif.no_parent_reported] [sg:gleif.no_parent_reported] [ae:gleif.no_parent_reported]. One of 5 entities has a lapsed LEI [group:group.lapsed_leis].",
+      "model": "tencent/hy4",
+      "servedBy": "Tencent"
+    },
+    "cost": {
+      "telegraphUsd": 0.08,
+      "reusedUsd": 0.16,
+      "reusedAnswers": 16,
+      "possiblyBilledUsd": 0,
+      "telegraphAsks": 8,
+      "answered": 22,
+      "failed": 2,
+      "receipts": 24,
+      "llmUsd": 0.00257706,
+      "llmTokens": 4515,
+      "totalUsd": 0.242577,
+      "verifiedItems": 9,
+      "costPerVerifiedItemUsd": 0.026953,
+      "escrowBeforeUsd": 5.72,
+      "escrowAfterUsd": 5.45
+    },
+    "latencyMs": 133698,
+    "network": {
+      "telegraphNode": "https://devnode.telegraphprotocol.com",
+      "settlement": "Telegraph answers: routed asks paid from the Anjoman escrow in test USDC on Ethereum Sepolia (testnet), one escrow receipt per answer. Primary sources: public, free, fetched directly."
+    },
+    "disclaimer": "Evidence pack for a reviewer, not legal advice. Findings are produced by fixed rules from the sources listed; a qualified person must review them before any legal or compliance conclusion is drawn. Telegraph answers were bought on the Season II testnet deployment (Ethereum Sepolia escrow, test USDC)."
+  },
+  "sha256": "8cf6406cd10bbf2389f518ff7edeefd9657af88908acc5fddad56db7d25ca54e",
+  "message": "Truvian Shield memo sha256:8cf6406cd10bbf2389f518ff7edeefd9657af88908acc5fddad56db7d25ca54e",
+  "signature": "0x6e114a6e601364498ec97d8196b81169759a69c3787a53fe0409b1a3ada313e5448620744110bd75f733a9703088123442b9277775bee9b925607e99305ce3d31b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

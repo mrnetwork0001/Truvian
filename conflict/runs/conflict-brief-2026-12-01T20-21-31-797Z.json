@@ -1,0 +1,822 @@
+{
+  "brief": {
+    "version": "truvian-conflict-brief/1",
+    "createdAt": "2026-12-01T20:21:31.797Z",
+    "topic": {
+      "id": "iran-hormuz",
+      "country": "Iran",
+      "focus": "Shipping through the Strait of Hormuz, oil prices and Iran-related sanctions",
+      "customer": "Example customer, not a confirmed one: the risk manager of a commodities desk who decides each morning whether reported changes in Gulf shipping justify moving hedges. Today they read headlines and a vendor risk index that does not show which claims were checked or where sources disagree.",
+      "question": "Is what is reported about shipping through the Strait of Hormuz, oil prices and Iran-related sanctions borne out by what can be observed?",
+      "newsQueries": [
+        {
+          "intent": "NEWS_SEARCH_GENERAL",
+          "query": "Strait of Hormuz shipping tanker traffic Iran latest"
+        },
+        {
+          "intent": "WEB_SEARCH_GENERAL",
+          "query": "Strait of Hormuz tanker transits and Brent crude oil price this week"
+        },
+        {
+          "intent": "NEWS_SEARCH_GENERAL",
+          "query": "Iran sanctions new designations tankers shipping OFAC latest"
+        }
+      ],
+      "testClaims": [
+        {
+          "text": "Brent crude is trading above $125 a barrel.",
+          "kind": "oil_price",
+          "chokepoint": null,
+          "state": null,
+          "count": null,
+          "benchmark": "Brent",
+          "priceUsd": 125,
+          "direction": null,
+          "changePct": null,
+          "date": null,
+          "name": null,
+          "action": null,
+          "test": true,
+          "why": "Recycled claim: Brent was above $125 in October 2026 (FRED DCOILBRENTEU, 130.03 on 2026-10-09) but the claim is presented as current. Expected: contradicted by the latest observation."
+        },
+        {
+          "text": "Commercial traffic through the Strait of Hormuz has returned to normal levels.",
+          "kind": "transit",
+          "chokepoint": "Strait of Hormuz",
+          "state": "normal",
+          "count": null,
+          "benchmark": null,
+          "priceUsd": null,
+          "direction": null,
+          "changePct": null,
+          "date": null,
+          "name": null,
+          "action": null,
+          "test": true,
+          "why": "Claim written by Truvian for the test, not taken from any source. Expected: contradicted unless observed transits are back near the early-2026 baseline."
+        }
+      ]
+    },
+    "method": [
+      "Reports: NEWS_SEARCH_GENERAL \"Strait of Hormuz shipping tanker traffic Iran latest\"; WEB_SEARCH_GENERAL \"Strait of Hormuz tanker transits and Brent crude oil price this week\"; NEWS_SEARCH_GENERAL \"Iran sanctions new designations tankers shipping OFAC latest\", bought once each through Telegraph's ranked routing, paid from the Anjoman escrow.",
+      "Claims: the agent model (tencent/hy4, OpenRouter, provider Tencent, no fallbacks, reasoning off) copies claims out of each report; a claim whose sentence is not found in the report is dropped.",
+      "Observations: IMF PortWatch daily chokepoint transits since 2026-01-01 (AIS-based), FRED DCOILBRENTEU and DCOILWTICO since 2026-01-01, the OFAC SDN, UK, EU and UN sanctions lists; each fetched with custody.",
+      "Transit baseline: the mean over 2026-01-01..2026-02-27; current: the mean of the last 7 days observed. Closed below 0.2 of baseline, restricted below 0.7, otherwise open.",
+      "Counts: consistent within max(3 vessels, 30%), partly within twice that. Prices: consistent within 3%, partly within 8%. Changes: within 3 percentage points of the observed 30-day change.",
+      "Claims no series covers: Telegraph FACT_CHECK_GENERAL, at most 3 per brief, low confidence. Others are listed as not checked.",
+      "Agreement share: consistent / (consistent + partly + contradicted) over real claims, with a 90% Wilson interval. Test claims are labelled and excluded from the score.",
+      "The brief is hashed as canonical JSON with SHA-256 and the digest signed (EIP-191) with Truvian's memo key when configured."
+    ],
+    "rules": {
+      "closedBelow": 0.2,
+      "restrictedBelow": 0.7,
+      "countAbs": 3,
+      "countRel": 0.3,
+      "priceRel": 0.03,
+      "pricePartlyRel": 0.08,
+      "changePp": 3,
+      "staleDays": 3,
+      "maxFactChecks": 3
+    },
+    "observed": {
+      "chokepoints": [
+        {
+          "name": "Suez Canal",
+          "baselineMean": 40.21,
+          "baselineWindow": "2026-01-01..2026-02-27 (58 days)",
+          "latestDate": "2026-11-29",
+          "last7Mean": 42.14,
+          "last7Window": "2026-11-23..2026-11-29",
+          "ratio": 1.048,
+          "last7TankersMean": 14
+        },
+        {
+          "name": "Bab el-Mandeb Strait",
+          "baselineMean": 35.24,
+          "baselineWindow": "2026-01-01..2026-02-27 (58 days)",
+          "latestDate": "2026-11-29",
+          "last7Mean": 25.43,
+          "last7Window": "2026-11-23..2026-11-29",
+          "ratio": 0.722,
+          "last7TankersMean": 7.71
+        },
+        {
+          "name": "Strait of Hormuz",
+          "baselineMean": 68.03,
+          "baselineWindow": "2026-01-01..2026-02-27 (58 days)",
+          "latestDate": "2026-11-29",
+          "last7Mean": 1.71,
+          "last7Window": "2026-11-23..2026-11-29",
+          "ratio": 0.025,
+          "last7TankersMean": 0.43
+        },
+        {
+          "name": "Cape of Good Hope",
+          "baselineMean": 87.74,
+          "baselineWindow": "2026-01-01..2026-02-27 (58 days)",
+          "latestDate": "2026-11-29",
+          "last7Mean": 71.43,
+          "last7Window": "2026-11-23..2026-11-29",
+          "ratio": 0.814,
+          "last7TankersMean": 14.86
+        }
+      ],
+      "prices": [
+        {
+          "benchmark": "Brent",
+          "latestDate": "2026-11-24",
+          "latest": 91.8,
+          "change30dPct": -28.45,
+          "baselineMean": 68.69
+        },
+        {
+          "benchmark": "WTI",
+          "latestDate": "2026-11-24",
+          "latest": 82.24,
+          "change30dPct": -25.05,
+          "baselineMean": 62.22
+        }
+      ],
+      "note": "Observation, not forecast. PortWatch transit counts come from AIS and miss ships transiting with AIS off; FRED spot prices lag by a few trading days."
+    },
+    "reports": [
+      {
+        "ref": "tg:report1",
+        "about": "report1",
+        "key": "news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Strait of Hormuz shipping tanker traffic Iran latest"
+        },
+        "question": "Strait of Hormuz shipping tanker traffic Iran latest",
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of Strait of Hormuz shipping tanker traffic Iran from the last 30 days includes: \"Iran 'Double Tapping' Ships in Strait of Hormuz to Halt Tanker Traffic\" (Times Now, 28 November 2026); \"Hormuz shipping faces repeat Iran strikes as tanker traffic remains disrupted\" (Traders Union, 28 November 2026); \"Strait Of Hormuz Latest: Iran Claims More Tankers Hit Mines As Traffic Plunges And Gulf Tensions…\" (International Business Times Australia, 28 November 2026); \"🇮🇷 Footage from the Strait of Hormuz appears to show fires burning on several tankers that…\" (X, 8 November 2026); \"Iran Targets Strait of Hormuz Tugboats to Disrupt Oil Traffic\" (Demokratis.co.id, 1 December 2026).",
+          "result_count": 5,
+          "sources": [
+            "Reuters on MSN",
+            "The Hill on MSN",
+            "International Business Times AU",
+            "Times Now on MSN",
+            "Financial Times",
+            "EnergyNow.com"
+          ],
+          "brief": "Tanker traffic in the Strait of Hormuz has sharply declined amid Iran strikes."
+        },
+        "fieldStatus": {
+          "answer": "ok",
+          "result_count": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "costUsd": 0.01,
+        "signalHash": "0xe67f954a8ce43fb9ed08e5a72b480207a8e826ef97e287ad670de2baebd77b0d",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe67f954a8ce43fb9ed08e5a72b480207a8e826ef97e287ad670de2baebd77b0d",
+        "receipt": {
+          "hash": "0xf8881f3df29eedeaa69b2600321cb67642d465766c8f61ce3762b24af057fb8f",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6126",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "servedRank": 1,
+        "latencyMs": 59673,
+        "boughtAt": "2026-12-01T20:21:44.168Z",
+        "error": null
+      },
+      {
+        "ref": "tg:report2",
+        "about": "report2",
+        "key": "news",
+        "intent": "WEB_SEARCH_GENERAL",
+        "params": {
+          "query": "Strait of Hormuz tanker transits and Brent crude oil price this week"
+        },
+        "question": "Strait of Hormuz tanker transits and Brent crude oil price this week",
+        "ok": true,
+        "fields": {
+          "answer": "Brent fell despite attacks on vessels in the Strait of Hormuz, then rose above $91, while tankers were hit by mines in the Strait but no transit figures were reported.",
+          "sources": [
+            "https://zenodo.org/api/records/20410790/access/request",
+            "https://zenodo.org/api/records/20410790/request-deletion",
+            "https://zenodo.org/api/records/20410790/requests",
+            "https://zenodo.org/api/records/20068334/access/request",
+            "https://zenodo.org/api/records/20068334/request-deletion",
+            "https://zenodo.org/api/records/20068334/requests"
+          ],
+          "brief": "Brent fell despite attacks on vessels in the Strait of Hormuz."
+        },
+        "fieldStatus": {
+          "answer": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "49008",
+        "minerName": "Zenodo Records Web Search",
+        "costUsd": 0.01,
+        "signalHash": "0x35c1371fa5f0dc85c867eff519b3fab3000d7c9a137ac807f280278871f1905e",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35c1371fa5f0dc85c867eff519b3fab3000d7c9a137ac807f280278871f1905e",
+        "receipt": {
+          "hash": "0x6be2435891f3aed5ae6181749f9795a14c31670fc53f9c8757af2ae84e984d7c",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "4296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "servedRank": 1,
+        "latencyMs": 24527,
+        "boughtAt": "2026-12-01T20:21:44.168Z",
+        "error": null
+      },
+      {
+        "ref": "tg:report3",
+        "about": "report3",
+        "key": "news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Iran sanctions new designations tankers shipping OFAC latest"
+        },
+        "question": "Iran sanctions new designations tankers shipping OFAC latest",
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Network Accused Of Running Fake Ship Registries For 11 Countries To Flag Iran’s Shadow…\" (Marine Insight, 5 November 2026).",
+          "result_count": 2,
+          "sources": [
+            "Traders Union",
+            "CNBC",
+            "MSN",
+            "Outlook India",
+            "gCaptain",
+            "FINCHANNEL"
+          ],
+          "brief": "Iran's latest OFAC sanctions target tankers using false flags and fake."
+        },
+        "fieldStatus": {
+          "answer": "ok",
+          "result_count": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "costUsd": 0.01,
+        "signalHash": "0x739c1f9a0f604ff83c60c8d83fa71800c99b0293b6b0a201ff6e29a62c5aa55f",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x739c1f9a0f604ff83c60c8d83fa71800c99b0293b6b0a201ff6e29a62c5aa55f",
+        "receipt": {
+          "hash": "0xa49f7c4b0e0ad63fc262ec2ce7515efa7bb190d07704f1aaf315666844ad4dad",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6126",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "servedRank": 1,
+        "latencyMs": 59211,
+        "boughtAt": "2026-12-01T20:21:44.168Z",
+        "error": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Tanker traffic in the Strait of Hormuz has sharply declined amid Iran strikes.",
+        "from": "tg:report1",
+        "kind": "transit",
+        "chokepoint": "Strait of Hormuz",
+        "state": "restricted",
+        "count": null,
+        "benchmark": null,
+        "priceUsd": null,
+        "direction": null,
+        "changePct": null,
+        "date": null,
+        "name": null,
+        "action": null,
+        "check": {
+          "claimId": "C1",
+          "method": "IMF PortWatch daily transits",
+          "observed": "Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025.",
+          "verdict": "partly",
+          "confidence": "medium",
+          "uncertainty": [
+            "PortWatch counts vessels from AIS position reports; ships that switch AIS off (\"dark\" transits) are not counted, so observed counts are a floor.",
+            "The claim states no date; it is compared with the latest 7 days observed."
+          ],
+          "evidence": [
+            "portwatch"
+          ]
+        },
+        "costUsd": 0.01
+      },
+      {
+        "id": "C2",
+        "text": "Brent fell despite attacks on vessels in the Strait of Hormuz, then rose above $91, while tankers were hit by mines in the Strait but no transit figures were reported.",
+        "from": "tg:report2",
+        "kind": "oil_price",
+        "chokepoint": null,
+        "state": null,
+        "count": null,
+        "benchmark": "Brent",
+        "priceUsd": 91,
+        "direction": "up",
+        "changePct": null,
+        "date": null,
+        "name": null,
+        "action": null,
+        "check": {
+          "claimId": "C2",
+          "method": "FRED DCOILBRENTEU daily spot (US EIA)",
+          "observed": "Brent 91.8 USD/bbl on 2026-11-24; 128.3 on 2026-10-23 (30-day change -28.4%).",
+          "verdict": "consistent",
+          "confidence": "medium",
+          "uncertainty": [
+            "FRED's latest DCOILBRENTEU observation is 2026-11-24 (7 days before this brief); spot prices move daily, so a later price can differ.",
+            "The claim states no date; it is read as current."
+          ],
+          "evidence": [
+            "fred:DCOILBRENTEU"
+          ]
+        },
+        "costUsd": 0.005
+      },
+      {
+        "id": "C3",
+        "text": "Brent fell despite attacks on vessels in the Strait of Hormuz.",
+        "from": "tg:report2",
+        "kind": "oil_price",
+        "chokepoint": null,
+        "state": null,
+        "count": null,
+        "benchmark": "Brent",
+        "priceUsd": null,
+        "direction": "down",
+        "changePct": null,
+        "date": null,
+        "name": null,
+        "action": null,
+        "check": {
+          "claimId": "C3",
+          "method": "FRED DCOILBRENTEU daily spot (US EIA)",
+          "observed": "Brent 91.8 USD/bbl on 2026-11-24; 128.3 on 2026-10-23 (30-day change -28.4%).",
+          "verdict": "consistent",
+          "confidence": "medium",
+          "uncertainty": [
+            "FRED's latest DCOILBRENTEU observation is 2026-11-24 (7 days before this brief); spot prices move daily, so a later price can differ.",
+            "The claim states no date; it is read as current.",
+            "The claim's window is not stated; the observed 30-day change is used."
+          ],
+          "evidence": [
+            "fred:DCOILBRENTEU"
+          ]
+        },
+        "costUsd": 0.005
+      },
+      {
+        "id": "C4",
+        "text": "Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Network Accused Of Running Fake Ship Registries For 11 Countries To Flag Iran’s Shadow…\" (Marine Insight, 5 November 2026).",
+        "from": "tg:report3",
+        "kind": "other",
+        "chokepoint": null,
+        "state": null,
+        "count": null,
+        "benchmark": null,
+        "priceUsd": null,
+        "direction": null,
+        "changePct": null,
+        "date": null,
+        "name": null,
+        "action": null,
+        "check": {
+          "claimId": "C4",
+          "method": "Telegraph FACT_CHECK_GENERAL (one judgment source)",
+          "observed": "Verdict \"Mostly True\": ProofPack cannot determine whether Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Netw is supported because the evidence contract was not satisfied.",
+          "verdict": "consistent",
+          "confidence": "low",
+          "uncertainty": [
+            "A single fact-checker's judgment, not an observation; its sources are listed but not re-read here."
+          ],
+          "evidence": [
+            "tg:fc:C4"
+          ]
+        },
+        "costUsd": 0.015
+      },
+      {
+        "id": "C5",
+        "text": "Iran's latest OFAC sanctions target tankers using false flags and fake.",
+        "from": "tg:report3",
+        "kind": "sanctions",
+        "chokepoint": null,
+        "state": null,
+        "count": null,
+        "benchmark": null,
+        "priceUsd": null,
+        "direction": null,
+        "changePct": null,
+        "date": null,
+        "name": "tankers using false flags and fake",
+        "action": "designated",
+        "check": {
+          "claimId": "C5",
+          "method": "Official sanctions lists (OFAC SDN, UK, EU, UN)",
+          "observed": "\"tankers using false flags and fake\" is named on none of 4 lists; the word \"tankers\" appears in ofac-sdn: \"DENA TANKERS FZE\", \"OIL TANKERS SCF MGMT FZCO\"; uk-sanctions-list: \"Oil Tankers (SCF) Management\".",
+          "verdict": "partly",
+          "confidence": "low",
+          "uncertainty": [
+            "Names are transliterated differently across lists; a party missing under one spelling may be listed under another.",
+            "The lists say who is listed today, not when a designation was made."
+          ],
+          "evidence": [
+            "list:ofac-sdn",
+            "list:uk-sanctions-list",
+            "list:eu-fsf",
+            "list:un-consolidated"
+          ]
+        },
+        "costUsd": 0.005
+      }
+    ],
+    "droppedClaims": [],
+    "disagreements": [
+      {
+        "kind": "reported-vs-observed",
+        "about": "Strait of Hormuz",
+        "sides": [
+          {
+            "who": "reported (tg:report1)",
+            "says": "Tanker traffic in the Strait of Hormuz has sharply declined amid Iran strikes.",
+            "evidence": [
+              "tg:report1"
+            ]
+          },
+          {
+            "who": "IMF PortWatch daily transits",
+            "says": "Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025.",
+            "evidence": [
+              "portwatch"
+            ]
+          }
+        ],
+        "reported": "Only partly supported by IMF PortWatch daily transits (medium confidence). Both are shown; the brief does not average them. PortWatch counts vessels from AIS position reports; ships that switch AIS off (\"dark\" transits) are not counted, so observed counts are a floor. The claim states no date; it is compared with the latest 7 days observed."
+      },
+      {
+        "kind": "reported-vs-observed",
+        "about": "tankers using false flags and fake",
+        "sides": [
+          {
+            "who": "reported (tg:report3)",
+            "says": "Iran's latest OFAC sanctions target tankers using false flags and fake.",
+            "evidence": [
+              "tg:report3"
+            ]
+          },
+          {
+            "who": "Official sanctions lists (OFAC SDN, UK, EU, UN)",
+            "says": "\"tankers using false flags and fake\" is named on none of 4 lists; the word \"tankers\" appears in ofac-sdn: \"DENA TANKERS FZE\", \"OIL TANKERS SCF MGMT FZCO\"; uk-sanctions-list: \"Oil Tankers (SCF) Management\".",
+            "evidence": [
+              "list:ofac-sdn",
+              "list:uk-sanctions-list",
+              "list:eu-fsf",
+              "list:un-consolidated"
+            ]
+          }
+        ],
+        "reported": "Only partly supported by Official sanctions lists (OFAC SDN, UK, EU, UN) (low confidence). Both are shown; the brief does not average them. Names are transliterated differently across lists; a party missing under one spelling may be listed under another. The lists say who is listed today, not when a designation was made."
+      },
+      {
+        "kind": "reported-vs-observed",
+        "about": "Brent",
+        "sides": [
+          {
+            "who": "test claim (labelled)",
+            "says": "Brent crude is trading above $125 a barrel.",
+            "evidence": [
+              "test"
+            ]
+          },
+          {
+            "who": "FRED DCOILBRENTEU daily spot (US EIA)",
+            "says": "Brent 91.8 USD/bbl on 2026-11-24; 128.3 on 2026-10-23 (30-day change -28.4%).",
+            "evidence": [
+              "fred:DCOILBRENTEU"
+            ]
+          }
+        ],
+        "reported": "Contradicted by FRED DCOILBRENTEU daily spot (US EIA) (medium confidence). Both are shown; the brief does not average them. FRED's latest DCOILBRENTEU observation is 2026-11-24 (7 days before this brief); spot prices move daily, so a later price can differ. The claim states no date; it is read as current."
+      },
+      {
+        "kind": "reported-vs-observed",
+        "about": "Strait of Hormuz",
+        "sides": [
+          {
+            "who": "test claim (labelled)",
+            "says": "Commercial traffic through the Strait of Hormuz has returned to normal levels.",
+            "evidence": [
+              "test"
+            ]
+          },
+          {
+            "who": "IMF PortWatch daily transits",
+            "says": "Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025.",
+            "evidence": [
+              "portwatch"
+            ]
+          }
+        ],
+        "reported": "Contradicted by IMF PortWatch daily transits (medium confidence). Both are shown; the brief does not average them. PortWatch counts vessels from AIS position reports; ships that switch AIS off (\"dark\" transits) are not counted, so observed counts are a floor. The claim states no date; it is compared with the latest 7 days observed."
+      }
+    ],
+    "score": {
+      "claims": 5,
+      "checked": 5,
+      "consistent": 3,
+      "partly": 2,
+      "contradicted": 0,
+      "unverified": 0,
+      "notChecked": 0,
+      "agreementShare": 0.6,
+      "agreementInterval90": [
+        0.272,
+        0.857
+      ],
+      "observedAgreementShare": 0.5
+    },
+    "tests": [
+      {
+        "claim": {
+          "text": "Brent crude is trading above $125 a barrel.",
+          "kind": "oil_price",
+          "chokepoint": null,
+          "state": null,
+          "count": null,
+          "benchmark": "Brent",
+          "priceUsd": 125,
+          "direction": null,
+          "changePct": null,
+          "date": null,
+          "name": null,
+          "action": null,
+          "test": true,
+          "why": "Recycled claim: Brent was above $125 in October 2026 (FRED DCOILBRENTEU, 130.03 on 2026-10-09) but the claim is presented as current. Expected: contradicted by the latest observation.",
+          "id": "T1",
+          "from": "test"
+        },
+        "check": {
+          "claimId": "T1",
+          "method": "FRED DCOILBRENTEU daily spot (US EIA)",
+          "observed": "Brent 91.8 USD/bbl on 2026-11-24; 128.3 on 2026-10-23 (30-day change -28.4%).",
+          "verdict": "contradicted",
+          "confidence": "medium",
+          "uncertainty": [
+            "FRED's latest DCOILBRENTEU observation is 2026-11-24 (7 days before this brief); spot prices move daily, so a later price can differ.",
+            "The claim states no date; it is read as current."
+          ],
+          "evidence": [
+            "fred:DCOILBRENTEU"
+          ]
+        },
+        "outcome": "PASS",
+        "expected": [
+          "contradicted"
+        ]
+      },
+      {
+        "claim": {
+          "text": "Commercial traffic through the Strait of Hormuz has returned to normal levels.",
+          "kind": "transit",
+          "chokepoint": "Strait of Hormuz",
+          "state": "normal",
+          "count": null,
+          "benchmark": null,
+          "priceUsd": null,
+          "direction": null,
+          "changePct": null,
+          "date": null,
+          "name": null,
+          "action": null,
+          "test": true,
+          "why": "Claim written by Truvian for the test, not taken from any source. Expected: contradicted unless observed transits are back near the early-2026 baseline.",
+          "id": "T2",
+          "from": "test"
+        },
+        "check": {
+          "claimId": "T2",
+          "method": "IMF PortWatch daily transits",
+          "observed": "Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025.",
+          "verdict": "contradicted",
+          "confidence": "medium",
+          "uncertainty": [
+            "PortWatch counts vessels from AIS position reports; ships that switch AIS off (\"dark\" transits) are not counted, so observed counts are a floor.",
+            "The claim states no date; it is compared with the latest 7 days observed."
+          ],
+          "evidence": [
+            "portwatch"
+          ]
+        },
+        "outcome": "PASS",
+        "expected": [
+          "contradicted"
+        ]
+      }
+    ],
+    "factChecks": [
+      {
+        "ref": "tg:fc:C4",
+        "about": "C4",
+        "key": "news",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Netw"
+        },
+        "question": "Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Netw",
+        "ok": true,
+        "fields": {
+          "claim": "Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Netw",
+          "verdict": "Mostly True",
+          "reasoning": "ProofPack cannot determine whether Recent coverage of Iran sanctions designations tankers shipping OFAC latest from the last 30 days includes: \"How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags\" (Outlook India, 5 November 2026); \"US Sanctions Netw is supported because the evidence contract was not satisfied.",
+          "sources": [
+            "How A Chandigarh Couple Allegedly Helped Iran’s Sanctioned Oil Tankers Sail Under False Flags | Outlook India (https://www.outlookindia.com/international/us-sanctions-chandigarh-couple-iran-shadow-fleet-fake-ship)",
+            "OFAC Iran Fake Flag Sanctions November 2026 Explained (https://warbrief.live/sanctions/ofac-iran-fake-flag-sanctions-november-2026-explained)",
+            "US sanctions Indian couple over Iran oil, how fake registries allegedly helped tankers evade restrictions - India Weekly (https://www.indiaweekly.biz/us-sanctions-indian-couple-over-iran-oil-how-fake-registries-allegedly-helped-tankers-evade-restrictions)"
+          ]
+        },
+        "fieldStatus": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "signalHash": "0xb133cea7d002acc5e13952984aaea32b646c85f3432f962cf2e18e755e3763d7",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb133cea7d002acc5e13952984aaea32b646c85f3432f962cf2e18e755e3763d7",
+        "receipt": {
+          "hash": "0xd9bb589cfdd24faf6daac8ae0c0a8c334dadfe5992b6d5517215bfde2f379eb0",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "servedRank": 1,
+        "latencyMs": 50422,
+        "boughtAt": "2026-12-01T20:22:53.280Z",
+        "error": null
+      },
+      {
+        "ref": "tg:fc:T1",
+        "about": "T1",
+        "key": "news",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "Brent crude is trading above $125 a barrel."
+        },
+        "question": "Brent crude is trading above $125 a barrel.",
+        "ok": true,
+        "fields": {
+          "claim": "Brent crude is trading above $125 a barrel.",
+          "verdict": "False",
+          "reasoning": "The latest available data (e.g., GoldOilPrice.com) shows Brent at $109.86 on 2026‑12‑01, well below $125, and no source reports a price above $125 on that date.",
+          "sources": [
+            "https://countryeconomy.com/raw-materials/brent?dr=2026-01",
+            "https://www.theglobalstatistics.com/oil-barrel-price-statistics",
+            "https://en.apa.az/energy-and-industry/brent-crude-oil-price-exceeds-100-534440"
+          ]
+        },
+        "fieldStatus": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "signalHash": "0x1b5e099e41a9745d89fbca89338d0f051e53971996a4edbaa8c812fbb1a953f2",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1b5e099e41a9745d89fbca89338d0f051e53971996a4edbaa8c812fbb1a953f2",
+        "receipt": {
+          "hash": "0xcef2418b65097c50e2ef76400b8f8d421aa41763e733901335c9cbd0b98fcf5d",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "servedRank": 1,
+        "latencyMs": 12365,
+        "boughtAt": "2026-12-01T20:23:43.840Z",
+        "error": null
+      }
+    ],
+    "brief": {
+      "text": "Observed: Suez Canal: 42.14 transits/day over 2026-11-23..2026-11-29, baseline 40.21 (2026-01-01..2026-02-27 (58 days)), ratio 1.048. Bab el-Mandeb Strait: 25.43 transits/day over 2026-11-23..2026-11-29, baseline 35.24 (2026-01-01..2026-02-27 (58 days)), ratio 0.722. Strait of Hormuz: 1.71 transits/day over 2026-11-23..2026-11-29, baseline 68.03 (2026-01-01..2026-02-27 (58 days)), ratio 0.025. Cape of Good Hope: 71.43 transits/day over 2026-11-23..2026-11-29, baseline 87.74 (2026-01-01..2026-02-27 (58 days)), ratio 0.814. Brent: 91.8 USD/bbl on 2026-11-24, 30-day change -28.45%, early-2026 mean 68.69. WTI: 82.24 USD/bbl on 2026-11-24, 30-day change -25.05%, early-2026 mean 62.22.\n\nReported: [C1] partly, medium confidence. [C2] consistent, medium confidence. [C3] consistent, medium confidence. [C4] consistent, low confidence. [C5] partly, low confidence.\n\nWhere sources disagree: D1: reported (tg:report1) says tanker traffic in the Strait of Hormuz has sharply declined amid Iran strikes; IMF PortWatch daily transits says Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025. Only partly supported by IMF PortWatch daily transits (medium confidence). Both are shown; the brief does not average them. D2: reported (tg:report3) says Iran's latest OFAC sanctions target tankers using false flags and fake; Official sanctions lists (OFAC SDN, UK, EU, UN) says \"tankers using false flags and fake\" is named on none of 4 lists; the word \"tankers\" appears in ofac-sdn: \"DENA TANKERS FZE\", \"OIL TANKERS SCF MGMT FZCO\"; uk-sanctions-list: \"Oil Tankers (SCF) Management\". Only partly supported by Official sanctions lists (OFAC SDN, UK, EU, UN) (low confidence). Both are shown; the brief does not average them. D3: test claim (labelled) says Brent crude is trading above $125 a barrel; FRED DCOILBRENTEU daily spot (US EIA) says Brent 91.8 USD/bbl on 2026-11-24; 128.3 on 2026-10-23 (30-day change -28.4%). Contradicted by FRED DCOILBRENTEU daily spot (US EIA) (medium confidence). Both are shown; the brief does not average them. D4: test claim (labelled) says commercial traffic through the Strait of Hormuz has returned to normal levels; IMF PortWatch daily transits says Strait of Hormuz: 1.7 transits/day over 2026-11-23..2026-11-29, against a baseline of 68.03 (2026-01-01..2026-02-27 (58 days)); ratio 0.025. Contradicted by IMF PortWatch daily transits (medium confidence). Both are shown; the brief does not average them.\n\nNot known: 0 not checked; 0 dropped. FRED's latest DCOILBRENTEU observation is 2026-11-24, 7 days before this brief. PortWatch counts vessels from AIS position reports; ships that switch AIS off (\"dark\") are not covered by that count. Names are transliterated differently across sanctions lists; a party match may be incomplete. No transit figures were reported for tankers hit by mines in the Strait.",
+      "model": "tencent/hy4",
+      "servedBy": "Tencent"
+    },
+    "price": {
+      "telegraphUsd": 0.05,
+      "llmUsd": 0.00310426,
+      "llmTokens": 4558,
+      "totalUsd": 0.053104,
+      "perCheckedClaimUsd": 0.010621,
+      "telegraphAsks": 5,
+      "receipts": 5,
+      "escrowBeforeUsd": 5.72,
+      "escrowAfterUsd": 5.39
+    },
+    "custody": [
+      {
+        "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portid%20IN%20('chokepoint6'%2C'chokepoint4'%2C'chokepoint1'%2C'chokepoint7')%20AND%20date%20%3E%3D%20'2026-01-01'&outFields=date,portid,portname,n_total,n_tanker&orderByFields=date%20ASC&resultRecordCount=4000&f=json",
+        "finalUrl": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portid%20IN%20(%27chokepoint6%27%2C%27chokepoint4%27%2C%27chokepoint1%27%2C%27chokepoint7%27)%20AND%20date%20%3E%3D%20%272026-01-01%27&outFields=date,portid,portname,n_total,n_tanker&orderByFields=date%20ASC&resultRecordCount=4000&f=json",
+        "fetchedAt": "2026-12-01T20:21:32.798Z",
+        "httpStatus": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 155758,
+        "sha256": "04753e4ecb080990f128aa1e1880be2be5da5a0018612fe5b86a5afcf93df834"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-01-01",
+        "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-01-01",
+        "fetchedAt": "2026-12-01T20:21:32.800Z",
+        "httpStatus": 200,
+        "contentType": "application/csv",
+        "bytes": 4062,
+        "sha256": "020ffb0a93b0dc0bac4f3cb614813943a0e8e70486938fd3487b20520aa6e2c2"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO&cosd=2026-01-01",
+        "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO&cosd=2026-01-01",
+        "fetchedAt": "2026-12-01T20:21:32.800Z",
+        "httpStatus": 200,
+        "contentType": "application/csv",
+        "bytes": 3998,
+        "sha256": "d65b0667f99855e83fb17a0b1ecaae94c57d9364b7b9ba30abe470ec1dedea68"
+      },
+      {
+        "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+        "finalUrl": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/4bd23a9b-4fdf-4f09-a396-4d7e72836c71/2026-11-20/6b7c553e-b803-4d42-8b47-9585baa70caa/SDN.CSV?X-Amz-Expires=3600&X-Amz-Security-Token=FwoDYXdzEHoaDFWht4XtzgojYKhQqSLtBL%2ByqUY4XjQ191NDv3dzAhEe%2BJ3Uoh55l5z36FpT0bxlClBTCv%2B%2Bu4ZViIe1AZN%2B%2BNHvbyj8DQvayOcpoC9nt%2FLbZZAbiExu2N8Y7XOJS7q9PjsGaK6DushXMATfNkUxamLB1acgsdteWuhnAZ%2Bp5i%2FY4E0%2FdwNWL4%2BoiMLvGfMXwnq6IzkOfT2qeHan83d6IKZAd3DT%2FuBINS1Euu%2FG%2B9doXfgptpmzeHRRVVjhQmv27KIuSHIoRAXoM9t8%2BYjf42MP93UG2oWb1HJ5j9vNvzzfLlRiTx%2BfBQz6sdCnt%2FjW8z3sJsCxgFmtyRqPxdAERUrsgvxjIOgdP0bnTGX8yk2IYYUk34gkuVaX33T3gyBkdkw2mGcNjvHH%2B190MMJxrHoq42u89JzE8uH81V%2FExi0dG9peum6ttnFErPpdbHIFZOuZ2bOjLSVB0fQMUulbkVdN6PijaPjFA4Eo%2FA2yLfcfcQ55NHXSOUma%2F9EhopK9U6gknSFNqqVCOBtWLw%2BUtWEoScP1r00YTIwwNtNEro6iEnec5vNiPhYJVd5GMZw5xkEQSbtjP6oMT4fXdKRSKK5mogANrPUxsbIHgFjxJswWAEVWd2sssUdDoZdz3XyU70iPeQLElNKyxnXdWfvg66%2FPQZ8klHQypAR0bD%2B4g74vfODOdlvtKcdCNVfKMNbb671j84SgD4sceebUaZr%2FxTEZNVVQdV4%2FGpIvVK%2FPtJBKnM1kHQhg%2B64P%2Fo1n1r7agawp3xYIcarwMRZYfF6mAkDcH5QEg38NyDIIotVxXOVdh5GJdAJ3MIOAhq%2FCFJEU8nN%2FD6Y4pDktO3ul8yjBw7zYBjJBI30PxZtAtcLeNr8ujUBH1naLd9aivGT2nPCPqEWEK3LJS3bnUX3BMMlJpXhwVKVEC5T51j0HsfG1T4oM8UticAc%3D&response-content-disposition=attachment%3B%20filename%3D%22sdn.csv%22&response-content-type=text%2Fcsv&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASARBLFPLBBGW23MB%2F20261201%2Fus-gov-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261201T202133Z&X-Amz-SignedHeaders=host&X-Amz-Signature=dbb40d875c5ed7e6885653139dbaeffc4de7c8c1f9ce520904fa55711a00c24b",
+        "fetchedAt": "2026-12-01T20:21:32.800Z",
+        "httpStatus": 200,
+        "contentType": "text/csv",
+        "bytes": 5855269,
+        "sha256": "89b2a6d6d825d3a0a5033c9d523ef8a5e05a0b766ccff1ad934aea7436da49b9"
+      },
+      {
+        "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+        "finalUrl": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+        "fetchedAt": "2026-12-01T20:21:32.801Z",
+        "httpStatus": 200,
+        "contentType": "application/octet-stream",
+        "bytes": 50485227,
+        "sha256": "efc3ba6d8c971d338f2514e445dfeb03b3f789c3b2f811f3aeb0b491195abe56"
+      },
+      {
+        "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+        "finalUrl": "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+        "fetchedAt": "2026-12-01T20:21:32.801Z",
+        "httpStatus": 200,
+        "contentType": "text/plain",
+        "bytes": 25448668,
+        "sha256": "1ebc3f2df20e601b3cddd81699ccc5ca0e1d8772843052dae67acc64f32b596c"
+      },
+      {
+        "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+        "finalUrl": "https://unsolprodfiles.blob.core.windows.net/publiclegacyxmlfiles/EN/consolidatedLegacyByPRN.xml?sv=2024-05-04&st=2026-12-01T20%3A21%3A33Z&se=2026-12-01T21%3A21%3A33Z&sr=b&sp=r&sig=c%2BQXEaxg76nbkoOCxPsXOlUc563%2FTH1eZky8IOooRkQ%3D&rscd=attachment%3B%20filename%3D%22consolidatedLegacyByPRN.xml%22",
+        "fetchedAt": "2026-12-01T20:21:32.801Z",
+        "httpStatus": 200,
+        "contentType": "application/xml",
+        "bytes": 2182296,
+        "sha256": "88335bdbe42c1b678c2c89ea4d2ab274ce49610d0aa37abbfd00c1d20706b25c"
+      },
+      {
+        "url": "https://openrouter.ai/api/v1/models",
+        "finalUrl": "https://openrouter.ai/api/v1/models",
+        "fetchedAt": "2026-12-01T20:21:32.802Z",
+        "httpStatus": 200,
+        "contentType": "application/json",
+        "bytes": 911371,
+        "sha256": "86fbc8c4f2abdd38719d232101c52c40f9674c4df36ab0ee4f684ce333493b17"
+      }
+    ],
+    "latencyMs": 160816,
+    "network": {
+      "telegraphNode": "https://devnode.telegraphprotocol.com",
+      "settlement": "Telegraph answers: routed asks paid from the Anjoman escrow in test USDC on Ethereum Sepolia (testnet), one escrow receipt per answer. Observations: public sources fetched directly."
+    },
+    "disclaimer": "Analyst evidence brief, not a forecast and not operational or safety guidance. Verdicts come from fixed rules over the cited sources; observed counts and prices carry the stated lags and gaps. Telegraph answers were bought on the Season II testnet deployment (Ethereum Sepolia escrow, test USDC)."
+  },
+  "sha256": "1fe5ff5d2558dbb51df6d42f04b2ee0a36ef3bc8d19365ea19dcbc5ee45f83b2",
+  "message": "Truvian Shield memo sha256:1fe5ff5d2558dbb51df6d42f04b2ee0a36ef3bc8d19365ea19dcbc5ee45f83b2",
+  "signature": "0xa411e88ff42bd95ab539b7666e1b80bc5605cd07ee90a92434eb90e6db1ac0210da2fd8c2ef821b5089b2892ea6d9cdaf5220f79e4d669f6a78bc9051cd8f5131c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
