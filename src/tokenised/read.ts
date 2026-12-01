@@ -39,6 +39,7 @@ const ZERO = '0x0000000000000000000000000000000000000000';
 /** A fresh address no allowlist can contain: derived from a fixed label, so every run tests the same one. */
 export const PROBE_RECIPIENT = (`0x${keccak256(toHex('truvian-tokenised-desk/transfer-probe/v1')).slice(-40)}`) as `0x${string}`;
 
+const round8 = (n: number) => Math.round(n * 1e8) / 1e8;
 const jsonable = (v: unknown): unknown => (typeof v === 'bigint' ? v.toString() : Array.isArray(v) ? v.map(jsonable) : v);
 const short = (err: unknown) => (err instanceof Error ? err.message : String(err)).split('\n')[0]!.slice(0, 200);
 
@@ -158,7 +159,7 @@ async function readNav(r: ReturnType<typeof chainReader>, nav: NavSource): Promi
     const description = typeof desc.value === 'string' ? desc.value : null;
     const descOk = !nav.expectDescription || description === nav.expectDescription;
     return {
-      usd: v && descOk ? Number(v[1]) / 10 ** nav.decimals : null,
+      usd: v && descOk ? round8(Number(v[1]) / 10 ** nav.decimals) : null,
       updatedAt: v ? new Date(Number(v[3]) * 1000).toISOString() : null,
       description, read: round,
       basis: descOk ? `${nav.label} at ${nav.address} (issuer-published on chain)` : `oracle describes itself as "${description}", not "${nav.expectDescription}": not used`,
@@ -166,7 +167,7 @@ async function readNav(r: ReturnType<typeof chainReader>, nav: NavSource): Promi
   }
   const sig = nav.fn === 'getAssetPrice' ? 'function getAssetPrice(address) view returns (uint256)' : 'function getPrice() view returns (uint256)';
   const read = await r.call(`NAV: ${nav.label}`, nav.address, sig, nav.arg ? [nav.arg] : []);
-  return { usd: read.value !== null ? Number(read.value) / 10 ** nav.decimals : null, updatedAt: null, description: null, read, basis: `${nav.label} at ${nav.address} (issuer-published on chain)` };
+  return { usd: read.value !== null ? round8(Number(read.value) / 10 ** nav.decimals) : null, updatedAt: null, description: null, read, basis: `${nav.label} at ${nav.address} (issuer-published on chain)` };
 }
 
 export async function readAsset(asset: TokenisedAsset, r: ReturnType<typeof chainReader>): Promise<AssetChainFacts> {
