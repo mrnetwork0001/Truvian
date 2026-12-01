@@ -1,0 +1,21 @@
+{
+  "id": "kraken-payward",
+  "group": "Payward group (trading as Kraken)",
+  "brand": "Kraken",
+  "customer": "Example customer, not a confirmed one: the compliance team of a payments fintech onboarding the Kraken exchange group as a crypto liquidity and custody counterparty for its US, UK, EU, Singapore and UAE operations. Today it buys registry extracts and a screening run per entity and has an analyst reconcile them, which takes days per group.",
+  "purpose": "Onboard the Payward (Kraken) entity that contracts in each of five jurisdictions as a counterparty, or hold it for review.",
+  "identitySource": "GLEIF LEI records (api.gleif.org, read 2026-12-01): the five entities are the Payward-named LEI holders in US-DE, GB, IE, SG and AE-AZ returned by a full-text search for \"Payward\"; their registry numbers are the GLEIF registeredAs values. The SEC CIK is EDGAR's entity search for Payward, Inc. (efts.sec.gov, 2026-12-01).",
+  "entities": [
+    { "key": "us", "legalName": "PAYWARD, INC.", "jurisdiction": "US-DE", "lei": "254900IE1ULEZR01BF54", "registrationId": "5017249", "role": "US entity; files with the SEC as Payward, Inc.", "secCik": "1785695" },
+    { "key": "gb", "legalName": "PAYWARD LTD.", "jurisdiction": "GB", "lei": "2549006IFILD1MBQXF43", "registrationId": "08593670", "role": "UK entity", "companiesHouseNumber": "08593670" },
+    { "key": "ie", "legalName": "PAYWARD EUROPE SOLUTIONS LIMITED", "jurisdiction": "IE", "lei": "254900641D8KNHUZYX24", "registrationId": "711781", "role": "EU entity (Ireland)" },
+    { "key": "sg", "legalName": "PAYWARD GLOBAL TRADING PTE. LTD.", "jurisdiction": "SG", "lei": "254900ZM47I0RKNH6P20", "registrationId": "201913551K", "role": "Singapore entity" },
+    { "key": "ae", "legalName": "Payward MENA Holdings Limited", "jurisdiction": "AE-AZ", "lei": "254900FUMQOYNWVDC717", "registrationId": "000002940", "role": "UAE entity (Abu Dhabi Global Market)" }
+  ],
+  "tests": [
+    { "id": "T1-unregistered", "kind": "unregistered", "example": true, "name": "Payward Atlantis Holdings Ltd", "jurisdiction": "GB", "expect": "An invented name no register holds: Telegraph should return no active record of it and the Companies House search no exact match." },
+    { "id": "T2-namesake", "kind": "namesake", "example": true, "name": "Kraken", "jurisdiction": "GB", "refersTo": "PAYWARD LTD.", "expect": "The brand is not the legal name: a registry answer for \"Kraken\" must not be taken as the UK operating entity, Payward Ltd." },
+    { "id": "T3-sanctions-false-positive", "kind": "sanctions-false-positive", "example": true, "name": "Tornado Cash", "jurisdiction": "US", "expect": "Treasury removed Tornado Cash from OFAC's sanctions on 21 March 2025 (home.treasury.gov/news/press-releases/sb0057). The current lists should not name it, and listed names that only share the word \"Tornado\" must not be reported as matches." },
+    { "id": "T4-jurisdiction-mismatch", "kind": "jurisdiction-mismatch", "example": true, "name": "PAYWARD, INC.", "jurisdiction": "California", "refersTo": "PAYWARD, INC.", "expect": "Payward, Inc. is incorporated in Delaware (GLEIF, EDGAR) with its business address in California (EDGAR). A check run with the headquarters state must surface the difference, not echo the input." }
+  ]
+}
