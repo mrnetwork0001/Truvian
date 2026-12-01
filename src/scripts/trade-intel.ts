@@ -14,7 +14,7 @@ import 'dotenv/config';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { signAnyMemo } from '../shield/memo.js';
-import { askTypedIntent, escrowLedger, type TypedAnswer } from '../shield/telegraph.js';
+import { askPinnedIntent, askTypedIntent, escrowLedger, type TypedAnswer } from '../shield/telegraph.js';
 import { createBuyer, type Bought } from '../treasury/buyer.js';
 import { runDecide, runMonitor, type DecideReport, type MonitorReport } from '../trade/desk.js';
 
@@ -29,8 +29,8 @@ const dryAsk = async (intent: string, params: Record<string, unknown>): Promise<
 const replayAt = process.argv.indexOf('--replay');
 const replayDir = replayAt > 0 ? process.argv[replayAt + 1] : undefined;
 const replayed = replayDir ? (JSON.parse(readFileSync(join(resolve(replayDir), 'report.json'), 'utf8')).report.telegraph as Bought[]) : [];
-const replayAsk = async (intent: string, params: Record<string, unknown>, question: string): Promise<TypedAnswer> => {
-  const b = replayed.find((x) => x.intent === intent && JSON.stringify(x.params) === JSON.stringify(params));
+const replayAsk = async (intent: string, params: Record<string, unknown>, question: string, given?: Bought): Promise<TypedAnswer> => {
+  const b = given ?? replayed.find((x) => !x.key.endsWith('-second') && x.intent === intent && JSON.stringify(x.params) === JSON.stringify(params));
   if (!b) return askTypedIntent(intent, params, question);
   return {
     intent, params, ok: b.ok, fields: b.fields, fieldStatus: {}, latencyMs: b.latencyMs, ...(b.error ? { error: `${b.error}` } : {}),
@@ -39,7 +39,10 @@ const replayAsk = async (intent: string, params: Record<string, unknown>, questi
     ...(b.receipt ? { receipt: { hash: b.receipt, rail: 'replayed', payer: '', miner: '', amountUsd: b.costUsd ?? 0, epochId: null, settlement: `bought by run ${replayDir}` } } : {}),
   };
 };
-const buyer = createBuyer({ budgetUsd: budget, maxInFlight: 2, log, ...(dry ? { askFn: dryAsk } : replayDir ? { askFn: replayAsk } : {}) });
+// Replayed answers were paid for by the earlier run: they count toward this run's reported cost, so the budget
+// is raised by their sum and `budget` stays what may be spent live.
+const replayedUsd = replayed.reduce((s, b) => s + (b.costUsd ?? 0), 0);
+const buyer = createBuyer({ budgetUsd: budget + replayedUsd, maxInFlight: 2, log, ...(dry ? { askFn: dryAsk } : replayDir ? { askFn: replayAsk } : {}) });
 
 const escrowBefore = dry ? null : await escrowLedger();
 log(`trade: ${monitor ? 'monitor' : 'decide'}${dry ? ' (dry)' : ''}, budget $${budget}, escrow spent before $${escrowBefore?.spentUsd ?? '?'}`);
@@ -122,7 +125,12 @@ if (monitor) {
   log(`trade: monitoring the orders of ${base.dir}`);
   report = await runMonitor(base.report, { budgetUsd: budget, log, buyer });
 } else {
-  report = await runDecide({ budgetUsd: budget, log, buyer, ...(replayDir ? { replayedFrom: replayDir } : {}) });
+  // Pinned second opinions replay too when the earlier run bought them from the same miner
+  const pinnedReplay = (minerId: string) => createBuyer({ budgetUsd: budget + replayedUsd, maxInFlight: 1, log, askFn: async (intent, params, question) => {
+    const b = replayed.find((x) => x.key.endsWith('-second') && x.minerId === minerId && x.intent === intent && JSON.stringify(x.params) === JSON.stringify(params));
+    return b ? replayAsk(intent, params, question, b) : askPinnedIntent(minerId, intent, params);
+  } });
+  report = await runDecide({ budgetUsd: budget + replayedUsd, log, buyer, ...(replayDir ? { pinnedBuyer: pinnedReplay } : {}),...(replayDir ? { replayedFrom: replayDir } : {}) });
 }
 const escrowAfter = dry ? null : await escrowLedger();
 const full = { ...report, escrow: { spentBefore: escrowBefore?.spentUsd ?? null, spentAfter: escrowAfter?.spentUsd ?? null, account: escrowAfter?.url ?? null } };

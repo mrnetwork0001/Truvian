@@ -294,9 +294,16 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
     for (const k of secondAsked) secondUsers.set(k, (secondUsers.get(k) ?? 0) + 1);
     const costOf = (k: string) => (k.endsWith('-second') ? (seconds.get(k.replace(/-second$/, ''))?.costUsd ?? 0) / (secondUsers.get(k) ?? 1) : (bought.get(k)?.costUsd ?? 0) / (users.get(k) ?? 1));
     const telegraphUsd = Math.round(keys.reduce((s, k) => s + costOf(k), 0) * 10_000) / 10_000;
+    const sb0 = bought.get(`screen-${c.id}`);
     const roiLine = `Telegraph $${telegraphUsd} (${keys.length} facts, shared asks split). `
       + (lossAvoided ? `Quote-only pick ${naive.pick} would really land at ${nt.orderTotal} ${c.currency}; the desk's pick ${decision.pick} lands at ${pickL?.orderTotal} ${c.currency}: ${lossAvoided} ${c.currency} avoided, found in free public sources (tariff, origin rules, freight index, regulations). ` : 'The pick is the quote-only pick; nothing avoided. ')
-      + (telegraphChanged.length ? `Bought facts changed the decision: ${telegraphChanged.join('; ')}${telegraphValue !== null ? ` (${telegraphValue} ${c.currency})` : ''}.` : 'Bought facts changed no decision this run (they confirmed timing, FX and the market price).');
+      + (telegraphChanged.length ? `Bought facts changed the decision: ${telegraphChanged.join('; ')}${telegraphValue !== null ? ` (${telegraphValue} ${c.currency})` : ''}.` : `Bought facts changed no decision this run. What they added: ${[
+        pickL ? `${pickL.delayDays} days of port waiting on the pick's lanes (arrival ${pickL.eta}, ${slackDays(pickL.eta, c.needBy)} days before the need-by date)` : null,
+        secondAsked.length ? `a pinned second opinion on ${secondAsked.map((k) => k.replace(/^port-|-second$/g, '')).join(' and ')} (${secondAsked.map((k) => { const b = seconds.get(k.replace(/-second$/, '')); const h = waitHours(b); return h === null ? 'no usable figure' : `${h} h`; }).join(', ')}; the larger figure is used)` : null,
+        `FX ${fxCheck.status} with the ECB`,
+        shelf.usable ? `a comparable at ${shelf.observed} ${c.currency}` : `no usable shelf price (${shelf.note})`,
+        c.screenAsk ? `sanctions screen of ${c.screenAsk.name}: ${sb0?.ok ? (sb0.fields?.matched === false ? 'no match' : 'see answer') : 'no answer'}` : null,
+      ].filter(Boolean).join('; ')}.`);
 
     const sb = bought.get(`screen-${c.id}`);
     const nb = bought.get(`news-${c.id}`)!;
