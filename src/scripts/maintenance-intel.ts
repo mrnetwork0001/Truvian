@@ -95,8 +95,12 @@ const briefLeakage = briefs.filter((b) => b.answer && leak.test(b.answer + b.sou
 // 3. Investigate
 const baseline = lineBaseline(train);
 const incidents = incidentLog(train);
-const alarms = test.filter((r) => riskScore(lr, r) >= invThreshold).slice(0, LIMIT);
-const missedBefore = test.filter((r) => r.failure && riskScore(lr, r) < invThreshold).length;
+// MAINT_SAMPLE_EVERY=n investigates every n-th alarm in run order (a deterministic sample; the triage table then covers only the sample)
+const SAMPLE_EVERY = Math.max(1, Number(process.env.MAINT_SAMPLE_EVERY ?? 1));
+const allAlarms = test.filter((r) => riskScore(lr, r) >= invThreshold);
+const alarms = allAlarms.filter((_, k) => k % SAMPLE_EVERY === 0).slice(0, LIMIT);
+// Failures below the threshold count as missed only when every alarm is investigated
+const missedBefore = SAMPLE_EVERY === 1 && !Number.isFinite(LIMIT) ? test.filter((r) => r.failure && riskScore(lr, r) < invThreshold).length : 0;
 console.error(`investigating ${alarms.length} alarms (${missedBefore} failures below the threshold are missed before triage)`);
 
 const usage: NimUsage = {};
@@ -159,6 +163,7 @@ const out = {
   triage,
   nim: usageSummary(usage),
   limit: Number.isFinite(LIMIT) ? LIMIT : null,
+  sample: { every: SAMPLE_EVERY, alarmsInvestigated: alarms.length, alarmsAtThreshold: allAlarms.length, failuresInSample: alarms.filter((r) => r.failure).length, missedBelowThreshold: test.filter((r) => r.failure && riskScore(lr, r) < invThreshold).length },
   investigations: results,
 };
 mkdirSync(resolve('industrial/runs'), { recursive: true });
