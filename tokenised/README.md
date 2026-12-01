@@ -134,7 +134,9 @@ in [`memos/`](runs/2026-12-01T20-22-39-357Z/memos).
   - Backed (bIB01, bCSPX): owner, minter and pauser are a Safe, 2 of 3; the
     burner is a single key.
   - BUIDL (owner), USTB (owner) and USYC (owner): single keys.
-  - Every token except BUIDL is an upgradeable proxy.
+  - Every token except BUIDL showed an upgradeable proxy: an EIP-1967
+    implementation slot, or `getImplementation()` for WTGXX. BUIDL's upgrade
+    pattern was not read.
 
 **The issuers' disclosures disagree with each other:**
 
