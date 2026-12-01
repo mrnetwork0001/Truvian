@@ -81,6 +81,9 @@ The run record is `report.json`: `{report, sha256, message, signature, signer}`,
 
 ## The use cases, as built
 
+**#43 Network Capacity & Capital Allocation** is built on the same simulated estate: see [`capacity/README.md`](capacity/README.md).
+
+
 **#39 Retail.** Nine incidents hit payments, store inventory, store connectivity and fulfilment.
 Every engine names the root cause, the affected business capabilities and sites, the severity, a
 recovery priority under one written policy (`PRIORITY_POLICY` in `estate.ts`), and a recovery
