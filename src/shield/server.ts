@@ -728,6 +728,12 @@ export function buildShieldServer() {
     return reply.type('text/html; charset=utf-8').send(FALLBACK_HTML);
   });
 
+  // Investors and partners: the business, the proof and how to integrate.
+  app.get('/investors', async (_req, reply) => {
+    if (await sendPublicFile(reply, 'investors.html')) return reply;
+    return reply.type('text/html; charset=utf-8').send(FALLBACK_HTML);
+  });
+
   // Truvian Resolve: prediction-market resolution desk (./resolveRoutes.ts).
   registerResolveRoutes(app, {
     admit,

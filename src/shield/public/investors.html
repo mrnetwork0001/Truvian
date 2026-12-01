@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Truvian for investors and partners</title>
+<meta name="description" content="Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the decision. The business, the proof, the partners and how to integrate, with every figure read from a live endpoint or the repository.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Truvian for investors and partners">
+<meta property="og:description" content="The business, the proof, the partners and how to integrate. Testnet today, every figure sourced.">
+<meta property="og:url" content="https://truvian.xyz/investors">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./landing.css?v=uc-1">
+<link rel="stylesheet" href="./footer.css">
+<style>
+/* Investors page: only what landing.css does not already have. */
+.inv-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--rule-soft); }
+.inv-hero h1 { margin: 1.1rem 0 0; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height: .96; letter-spacing: -.045em; max-width: 15ch; }
+.inv-hero .lede { max-width: 52rem; font-size: clamp(1.05rem, 1.5vw, 1.24rem); }
+.inv-flag { margin: 2rem 0 0; max-width: 60rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-left: 3px solid var(--review); background: var(--ink-2); color: var(--bone-dim); font-size: .95rem; }
+.inv-flag b { color: var(--bone); font-weight: 500; }
+.inv-read { margin: 1rem 0 0; font: 400 .72rem/1.5 var(--mono); color: var(--bone-faint); }
+.inv-mnav { display: none; }
+.inv-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--ink); }
+.inv-tw table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .88rem; line-height: 1.5; }
+.inv-tw th { text-align: left; vertical-align: bottom; padding: .75rem .9rem; font: 500 .62rem/1.35 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-faint); border-bottom: 1px solid var(--rule); background: var(--ink-2); }
+.inv-tw td { padding: .8rem .9rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; color: var(--bone-dim); }
+.inv-tw tr:last-child td { border-bottom: 0; }
+.inv-tw td:first-child { color: var(--bone); }
+.inv-tw .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inv-tw a, .inv-p a, .inv-list a, .inv-note a { color: var(--bone); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.inv-tw code, .inv-p code, .inv-list code { font-size: .86em; color: var(--bone); }
+.inv-sub-h { margin: clamp(40px, 5vw, 60px) 0 1rem; font: 500 .74rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.inv-p { max-width: 52rem; margin: 0 0 1rem; color: var(--bone-dim); }
+.inv-note { margin: .9rem 0 0; max-width: 60rem; font: 400 .74rem/1.6 var(--mono); color: var(--bone-faint); }
+.inv-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); max-width: 64rem; }
+.inv-list li { padding: .95rem 0; border-bottom: 1px solid var(--rule); color: var(--bone-dim); }
+.inv-list li b { color: var(--bone); font-weight: 500; }
+.inv-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 1rem; }
+.inv-kpis > div { padding: 1.2rem 1.2rem 1.1rem; border-left: 1px solid var(--rule); }
+.inv-kpis > div:first-child { border-left: 0; padding-left: 0; }
+.inv-kpis dt { font: 500 .62rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-faint); }
+.inv-kpis dd { margin: .5rem 0 0; font: 300 1.9rem/1 var(--sans); letter-spacing: -.03em; color: var(--bone); font-variant-numeric: tabular-nums; }
+.inv-kpis dd small { display: block; margin-top: .5rem; font: 400 .66rem/1.45 var(--mono); letter-spacing: .02em; color: var(--bone-faint); }
+.inv-code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.inv-code-grid .code { display: flex; flex-direction: column; }
+.inv-code-grid .code p { margin: 0 0 .9rem; font-size: .88rem; color: var(--bone-dim); }
+.inv-code-grid .code p a { color: var(--bone); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.inv-code-grid .code pre { flex: 1; }
+.inv-code-grid .code p.inv-tested { margin: .9rem 0 0; font: 400 .68rem/1.5 var(--mono); color: var(--bone-faint); }
+.inv-tested b { color: var(--ok); font-weight: 500; }
+.inv-tested i { color: var(--review); font-style: normal; }
+.inv-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.inv-phase { padding: 1.6rem 1.4rem 1.4rem 0; margin-right: 1.4rem; border-right: 1px solid var(--rule); }
+.inv-phase:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.inv-phase .track-k { margin: 0; font: 500 .7rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.inv-phase h3 { margin: .8rem 0 .9rem; font-weight: 400; font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.2; }
+.inv-phase ul { margin: 0; padding: 0; list-style: none; }
+.inv-phase li { position: relative; padding: 0 0 .6rem 1.1rem; font-size: .86rem; line-height: 1.45; color: var(--bone-dim); }
+.inv-phase li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--bone-faint); }
+.inv-phase li.live::before { background: var(--ok); border-color: var(--ok); }
+.inv-phase li.prog::before { background: var(--review); border-color: var(--review); }
+.inv-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0 0 1rem; font: 400 .7rem/1 var(--mono); color: var(--bone-faint); }
+.inv-legend span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .45rem; border: 1px solid var(--bone-faint); vertical-align: 0; }
+.inv-legend .live::before { background: var(--ok); border-color: var(--ok); }
+.inv-legend .prog::before { background: var(--review); border-color: var(--review); }
+.inv-pill { display: inline-block; margin-left: .35rem; padding: .12rem .4rem; border: 1px solid var(--rule); font: 500 .58rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bone-faint); vertical-align: .15em; white-space: nowrap; }
+.inv-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; }
+.inv-contact a { display: block; padding: 1.4rem 1.5rem; border: 1px solid var(--rule); background: var(--ink-2); color: var(--bone); text-decoration: none; transition: border-color .2s; }
+.inv-contact a:hover, .inv-contact a:focus-visible { border-color: var(--gold); }
+.inv-contact .k { display: block; font: 500 .66rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.inv-contact .v { display: block; margin-top: .6rem; font: 300 1.5rem/1.15 var(--sans); letter-spacing: -.02em; }
+.inv-contact .d { display: block; margin-top: .5rem; font-size: .86rem; color: var(--bone-dim); }
+.bw-card .bw-kind { margin: 0; font: 500 .66rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bone-faint); }
+@media (max-width: 1080px) {
+  .inv-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inv-phase:nth-child(2) { border-right: 0; margin-right: 0; padding-right: 0; }
+  .inv-phase:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .inv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inv-kpis > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .inv-kpis > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 900px) {
+  .inv-mnav { display: flex; gap: 1.1rem; margin-left: auto; }
+  .inv-mnav a { font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bone-dim); text-decoration: none; }
+  .top .inv-mnav + .theme-toggle { margin-left: .2rem; }
+  .inv-code-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .inv-tw { overflow: visible; border: 0; background: none; }
+  .inv-tw table, .inv-tw tbody, .inv-tw tr, .inv-tw td { display: block; min-width: 0; width: 100%; }
+  .inv-tw thead { display: none; }
+  .inv-tw tr { padding: .9rem 0; border-top: 1px solid var(--rule); }
+  .inv-tw tr:last-child { border-bottom: 1px solid var(--rule); }
+  .inv-tw td { padding: .25rem 0; border: 0; }
+  .inv-tw td::before { content: attr(data-label); display: block; margin-bottom: .1rem; font: 500 .58rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-faint); }
+  .inv-tw td:first-child { font-size: .98rem; }
+  .inv-tw td:first-child::before { display: none; }
+  .inv-tw .num { white-space: normal; }
+  .inv-phases { grid-template-columns: minmax(0, 1fr); }
+  .inv-phase { border-right: 0; margin-right: 0; padding-right: 0; }
+  .inv-phase:nth-child(n+2) { border-top: 1px solid var(--rule); }
+  .inv-contact { grid-template-columns: minmax(0, 1fr); }
+  .inv-kpis { grid-template-columns: minmax(0, 1fr); }
+  .inv-kpis > div { border-left: 0; padding-left: 0; }
+  .inv-kpis > div:nth-child(n+2) { border-top: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian Shield home">
+      <img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian Shield" width="588" height="176">
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#model">Business</a>
+      <a href="#proof">Proof</a>
+      <a href="#partners">Partners</a>
+      <a href="#integrate">Integrate</a>
+      <a href="#mainnet">Mainnet</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="inv-mnav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 01 THESIS ============ -->
+  <section class="inv-hero" aria-labelledby="thesis-title">
+    <div class="wrap">
+      <p class="sec-no"><span>01</span> · For investors and partners</p>
+      <h1 id="thesis-title">Decide before money <span class="accent">moves.</span></h1>
+      <p class="lede">Agents are starting to move money on facts: a price, a balance, a sanctions list, a company registry record, another agent's delivered work. Truvian decides before that money moves. For each fact it cannot read itself, it buys an answer from Telegraph's ranked specialist miners, checks the answer against the chain wherever the fact lives on a chain, applies fixed public rules, and signs the decision with every receipt and its cost attached, so a counterparty or an auditor can check it without trusting Truvian.</p>
+      <p class="inv-flag"><b>Testnet today.</b> Telegraph answers are paid in test USDC from an escrow on Ethereum Sepolia. Truvian's own charges settle in test USDC on Base Sepolia and Monad testnet, and in devnet test dollars on Solana devnet. The one exception is Truvian's agent on Virtuals ACP, paid in real USDC on Base mainnet at test prices ($0.01 and $0.02 a job). <b>Most buyers so far are Truvian's own test agents.</b> The outside activity is named exactly in section 02.</p>
+      <p class="inv-read">Live figures on this page were read on 1 Dec 2026 between 21:21 and 21:26 UTC; each one names its source, so you can read today's value yourself. Built for Telegraph Protocol Season II, which ends 3 Dec 2026, 23:59 UTC.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 BUSINESS MODEL ============ -->
+  <section class="sec" id="model" aria-labelledby="model-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>02</span> · Business model</p>
+        <h2 id="model-title">Sell the decision, buy the <span class="accent">evidence.</span></h2>
+        <p class="sub">Truvian earns on each decision or answer it sells, and pays Telegraph $0.01 in test USDC for each answer it buys. Every sale is booked with its Telegraph cost and margin in public books: <a href="/api/business">/api/business</a>, <a href="/monad/v1/ledger">/monad/v1/ledger</a>, <a href="/solana/v1/ledger">/solana/v1/ledger</a> and <a href="/api/intelligence/ledger">/api/intelligence/ledger</a>.</p>
+      </header>
+
+      <h3 class="inv-sub-h">What it sells, what each costs, what is left</h3>
+      <div class="inv-tw" role="region" aria-label="Products, prices, costs and margins" tabindex="0">
+        <table>
+          <thead><tr><th>Product</th><th>Channel and money</th><th>Price</th><th>Telegraph cost</th><th>Margin per sale</th><th>Booked so far (live)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Product">A desk decision: token preflight, listing review, holdings proof, settlement, resolution, investigation, work verification, due diligence</td>
+              <td data-label="Channel and money">x402 on Base Sepolia, test USDC, after 5 free runs a day per IP</td>
+              <td class="num" data-label="Price">$0.05</td>
+              <td data-label="Telegraph cost">$0.01 an answer, at most $0.10 a decision. A token preflight buys 4 ($0.04, memo <a href="/preflight?m=B4k2AxbY">B4k2AxbY</a>); a holdings proof bought 6 ($0.06, <a href="/preflight?m=JYjvJrmy">JYjvJrmy</a>); an investigation $0.02 to $0.04</td>
+              <td data-label="Margin per sale">$0.01 on a four-answer preflight; below zero when a desk buys more than five answers</td>
+              <td data-label="Booked so far (live)">0 paid runs: the x402 channel in <a href="/api/business">/api/business</a> shows 0 jobs, and <a href="/api/stats">/api/stats</a> 0 paid checks</td>
+            </tr>
+            <tr>
+              <td data-label="Product">One Telegraph answer, any intent, from the node's top-ranked miner, with its receipt</td>
+              <td data-label="Channel and money">x402 v2 on Monad testnet, test USDC</td>
+              <td class="num" data-label="Price">$0.02</td>
+              <td class="num" data-label="Telegraph cost">$0.01</td>
+              <td class="num" data-label="Margin per sale">$0.01 (50%)</td>
+              <td data-label="Booked so far (live)">162 asks: $3.24 revenue, $1.62 Telegraph cost, $1.62 margin, test USDC (<a href="/monad/v1/ledger">ledger</a>)</td>
+            </tr>
+            <tr>
+              <td data-label="Product">A signed due diligence report: sanctions, registry, up to three wallet balances</td>
+              <td data-label="Channel and money">x402 v2 on Monad testnet, test USDC</td>
+              <td class="num" data-label="Price">$0.10</td>
+              <td data-label="Telegraph cost">$0.02 to $0.05 (two answers, plus one per wallet)</td>
+              <td data-label="Margin per sale">$0.05 to $0.08</td>
+              <td data-label="Booked so far (live)">1 report: $0.10 revenue, $0.03 cost, $0.07 margin, test USDC (memo <a href="/api/work/rxbIw6al">rxbIw6al</a>)</td>
+            </tr>
+            <tr>
+              <td data-label="Product">One Telegraph answer, or a GO / REVIEW / BLOCK check before a Solana swap</td>
+              <td data-label="Channel and money">x402 v2 on Solana devnet, devnet USDC or tUSD (a devnet test dollar, no value)</td>
+              <td class="num" data-label="Price">$0.02<br>$0.05</td>
+              <td data-label="Telegraph cost">$0.01<br>$0.01 or $0.02</td>
+              <td data-label="Margin per sale">$0.01<br>$0.03 to $0.04</td>
+              <td data-label="Booked so far (live)">Deployed gateway: 0 sales (<a href="/solana/v1/ledger">ledger</a>). Five test sales on 1 Dec ran on a local copy of the same gateway, all bought by Truvian's own wallet: $0.16 received, $0.07 cost, $0.09 margin (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/solana-pay/runs/ledger-2026-12-01.json" target="_blank" rel="noopener">record</a>)</td>
+            </tr>
+            <tr>
+              <td data-label="Product">Jobs on Virtuals ACP: due diligence, one Telegraph answer, and evaluating other agents' deliveries</td>
+              <td data-label="Channel and money">ACP on Base mainnet, <b>real USDC</b>, in Virtuals' unlisted sandbox stage</td>
+              <td class="num" data-label="Price">$0.01<br>$0.02</td>
+              <td data-label="Telegraph cost">$0.01 to $0.02</td>
+              <td data-label="Margin per sale">zero or below at $0.01; $0.00 to $0.01 at $0.02</td>
+              <td data-label="Booked so far (live)">4 jobs: $0.01 revenue, $0.07 cost, $0.06 below zero (<a href="/api/business">/api/business</a>); 1 answer sold: $0.02, $0.01 cost (<a href="/api/intelligence/ledger">ledger</a>). Every buyer was Truvian's own labelled test agent</td>
+            </tr>
+            <tr>
+              <td data-label="Product">Platform tools for Coze, Tencent Cloud ADP and Animoca Minds: ask, second opinion, verify a claim, counterparty, payment and token checks</td>
+              <td data-label="Channel and money">an API key per platform, on request, each with a daily spend cap and a $0.10 cap per call</td>
+              <td data-label="Price">no price is charged on this route today</td>
+              <td data-label="Telegraph cost">$0.01 an answer, paid from Truvian's escrow, test USDC</td>
+              <td data-label="Margin per sale">a cost today, not revenue</td>
+              <td data-label="Booked so far (live)">Live route: no receipts yet (<a href="/api/platform/v1/receipts">receipts</a>). Truvian's own runs on 1 Dec: 61 answers, $0.56 test USDC (<a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms" target="_blank" rel="noopener">record</a>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="inv-note">Prices from <a href="/api/stats">/api/stats</a>, <a href="/monad/v1">/monad/v1</a> and <a href="/solana/v1">/solana/v1</a> (read 21:21 UTC); ACP prices from acp/README.md. Margins per sale are price minus Telegraph cost; they leave out model tokens, servers and gas, which the books do not price.</p>
+
+      <h3 class="inv-sub-h">What each decision costs to make</h3>
+      <ul class="inv-list">
+        <li><b>Telegraph answers:</b> $0.01 each in test USDC, billed to Truvian's escrow on the node; memo <a href="/preflight?m=B4k2AxbY">B4k2AxbY</a> records four answers for $0.04. A desk plans its purchases first and buys nothing when the plan is over $0.10.</li>
+        <li><b>Model tokens:</b> decision investigation and the reading of prose deliverables use Tencent Hunyuan (hy4, through OpenRouter, served by Tencent). The books count tokens and do not price them: 1,433 tokens across two investigations on 1 Dec (<a href="/api/business">/api/business</a>). One Hunyuan research run of 9 model calls cost $0.0083 at OpenRouter's list price, read 30 Nov (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/README.md" target="_blank" rel="noopener">integrations/platforms/tencent-adp</a>). The model reads and writes; the rules decide.</li>
+        <li><b>Chain reads:</b> public JSON-RPC endpoints, no fee in the books.</li>
+      </ul>
+
+      <h3 class="inv-sub-h">The books, all channels</h3>
+      <dl class="inv-kpis">
+        <div><dt>Monad gateway asks</dt><dd>162 <small>$3.24 revenue · $1.62 Telegraph · 50% margin · test USDC</small></dd></div>
+        <div><dt>Desk and commerce jobs</dt><dd>9 <small>2 paid · $0.11 revenue · $0.18 Telegraph · $0.07 below zero</small></dd></div>
+        <div><dt>Margin on paid jobs</dt><dd>54.55% <small>/api/business, paid jobs only</small></dd></div>
+        <div><dt>Paying wallets on Monad</dt><dd>2 <small>Truvian's own, and Steady's</small></dd></div>
+      </dl>
+      <p class="inv-note">Read 1 Dec 2026, 21:21 UTC. The 9 jobs are 4 free runs, 4 ACP jobs and 1 Monad report; their revenue mixes $0.10 of test USDC and $0.01 of real USDC on ACP.</p>
+
+      <h3 class="inv-sub-h">Who has paid Truvian</h3>
+      <ul class="inv-list">
+        <li><b>Truvian's own test agents, for most of it.</b> Of the 162 Monad asks, 151 were bought by Truvian's DeFi watch agent, one by its command-line buyer and one by its ERC-8004 test client, all from Truvian's wallet <code>0x3010…C1CD</code>. The four ACP jobs, the ACP answer sale and the five Solana test sales were Truvian's own agents too.</li>
+        <li><b>Acceptor, another Season II team, paid 9.90 test USDC.</b> In Acceptor's ERC-8183 job 10, Truvian sold a due diligence check on Circle Internet Group, Inc. Acceptor's judge checked both claims against Telegraph answers it bought itself, approved the delivery 13 minutes later and released 9.90 test USDC to Truvian (30 Nov 2026, 10:35:47 UTC, Base Sepolia, <a href="https://sepolia.basescan.org/tx/0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455" target="_blank" rel="noopener">transaction</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job" target="_blank" rel="noopener">every step</a>). This job is not in the books above, which cover Truvian's own routes only.</li>
+        <li><b>Steady, another Season II team, bought 9 asks on the Monad gateway</b> from its own wallet <code>0xFaEd…2e2E</code>: two news searches and two ETH prices on 30 Nov, five crypto prices on 1 Dec, $0.18 in test USDC (<a href="/monad/v1/ledger?limit=200">ledger</a>, read 21:22 UTC). Steady also runs the settlement check on its rescues through Truvian's miner: its first live rescue on Solana mainnet (30 Nov, 08:20 UTC) was checked by miner 6194 through Telegraph at 08:25 UTC (<a href="https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3" target="_blank" rel="noopener">the rescue</a>).</li>
+        <li><b>No outside customer yet.</b> Acceptor and Steady are integrations between Season II builders, not customers, and neither is counted as revenue from outside.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 03 PROOF ============ -->
+  <section class="sec" id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>03</span> · Proof</p>
+        <h2 id="proof-title">All three tracks, from one <span class="accent">codebase.</span></h2>
+        <p class="sub">Truvian answers on Telegraph as a miner, judges other teams' miners as an evaluator, and buys from the network in its own app. In Season I it placed 2nd in the Applications track (<a href="https://x.com/Telegraphprotoc/status/2104484144684098021" target="_blank" rel="noopener">results</a>).</p>
+      </header>
+      <div class="tracks">
+        <article class="track">
+          <p class="track-k">Miners</p>
+          <p class="track-fig">4 <span>active</span></p>
+          <p><b>6194</b> serves six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification and pool liquidity, on 14 EVM chains and Solana. <b>6234</b>, <b>6266</b> and <b>6267</b> serve <code>LANGUAGE_TRANSLATION_GENERAL</code> on NVIDIA, Tencent Hunyuan and ByteDance Seed models. The node lists all four as active; the translation miners passed its graded validation 5 of 5, 5 of 5 and 4 of 5.</p>
+          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6194</a><a href="https://devnode.telegraphprotocol.com/api/miners/6234" target="_blank" rel="noopener">6234</a><a href="https://devnode.telegraphprotocol.com/api/miners/6266" target="_blank" rel="noopener">6266</a><a href="https://devnode.telegraphprotocol.com/api/miners/6267" target="_blank" rel="noopener">6267</a></p>
+        </article>
+        <article class="track">
+          <p class="track-k">Evaluators</p>
+          <p class="track-fig">2 <span>champions</span></p>
+          <p>LoRA adapters on Telegraph's MiniCheck foundation that decide which of two miners' answers is better. The node promoted both as the first canonical evaluator for their intent:</p>
+          <table class="mini">
+            <tr><th scope="row">SMART_CONTRACT_AUDIT</th><td>id 312</td><td class="num">79.31%</td></tr>
+            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 316</td><td class="num">76.67%</td></tr>
+          </table>
+          <p class="fine">Win rates on the node's own hidden pairs: 29 for 312, 30 for 316; floor 70%.</p>
+          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/wasm/312" target="_blank" rel="noopener">312 on the node</a><a href="https://devnode.telegraphprotocol.com/api/wasm/316" target="_blank" rel="noopener">316 on the node</a></p>
+        </article>
+        <article class="track">
+          <p class="track-k">Apps</p>
+          <p class="track-fig">62 <span>desk decisions</span></p>
+          <p>Twelve desks, from token preflight to watch agents over a business's counterparties. The live service has made 424 Telegraph requests. Truvian's escrow has been charged $18.35 of $42.00 deposited, in test USDC, for the live service and the repository's runs alike. Nearly all decisions so far are Truvian's own test runs.</p>
+          <p class="track-links"><a href="/api/stats">/api/stats</a><a href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener">escrow ledger</a><a href="/preflight">the desks</a></p>
+        </article>
+      </div>
+      <p class="inv-note">Miners and evaluators read from the Telegraph devnode at 21:21 UTC; desk decisions and requests from /api/stats at 21:21 UTC; the escrow ledger at 21:23 UTC, 1 Dec 2026.</p>
+
+      <h3 class="inv-sub-h">Receipts you can open</h3>
+      <div class="inv-tw" role="region" aria-label="Signed memos and transactions" tabindex="0">
+        <table>
+          <thead><tr><th>What</th><th>Record</th><th>Check it</th></tr></thead>
+          <tbody>
+            <tr><td data-label="What">A token preflight, four answers with miner, receipt and signal, $0.04 test USDC, REVIEW</td><td data-label="Record">memo <a href="/preflight?m=B4k2AxbY">B4k2AxbY</a></td><td data-label="Check it"><code>POST /api/memo/verify</code> recovers <code>0x956a…3245</code> (checked 21:22 UTC)</td></tr>
+            <tr><td data-label="What">A miner rated SQUID, a 2021 rug pull, "Secure"; the chain read caught a supply 514 bps off</td><td data-label="Record">memo <a href="/preflight?m=FKLfi2qT">FKLfi2qT</a></td><td data-label="Check it">Verify signature on the memo page</td></tr>
+            <tr><td data-label="What">A sanctioned issuer: listing rejected, payment not sent</td><td data-label="Record">memos <a href="/preflight?m=WOYbyG3x">WOYbyG3x</a>, <a href="/preflight?m=Py5ehwTL">Py5ehwTL</a></td><td data-label="Check it">Verify signature on the memo page</td></tr>
+            <tr><td data-label="What">A frontier model's USDC supply, 11.6 billion short, rejected by the chain read</td><td data-label="Record">work <a href="/api/work/4SpzhW8i">4SpzhW8i</a></td><td data-label="Check it"><code>POST /api/memo/verify</code></td></tr>
+            <tr><td data-label="What">The due diligence check sold in Acceptor's job 10</td><td data-label="Record">work <a href="/api/work/rgELODtn">rgELODtn</a>, <a href="https://sepolia.basescan.org/tx/0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455" target="_blank" rel="noopener">completion on Base Sepolia</a></td><td data-label="Check it"><code>POST /api/memo/verify</code> recovers <code>0x956a…3245</code> (checked 21:22 UTC)</td></tr>
+            <tr><td data-label="What">The first report sold on Monad, $0.10 test USDC</td><td data-label="Record">work <a href="/api/work/rxbIw6al">rxbIw6al</a>, <a href="https://testnet.monadscan.com/tx/0x71c4aa2720db853570fcef5250b085780a7917a7d4bd56e255e1f4a081a2542e" target="_blank" rel="noopener">Monad testnet payment</a></td><td data-label="Check it"><a href="/monad/v1/ledger">/monad/v1/ledger</a></td></tr>
+            <tr><td data-label="What">Truvian registered as ERC-8004 agent 11510 on Ethereum Sepolia, 1 Dec</td><td data-label="Record"><a href="https://sepolia.etherscan.io/tx/0x988c89cefd0d1a6bc01a2f9bb813e1b606f57c81951d90e37f1a3c6cc2cf795c" target="_blank" rel="noopener">registration</a>, <a href="/agent-registration.json">/agent-registration.json</a></td><td data-label="Check it"><code>tokenURI(11510)</code> on the identity registry returns that file's URL (read 21:25 UTC)</td></tr>
+            <tr><td data-label="What">Miner registrations on Ethereum Sepolia: 6194, 6234, 6266, 6267</td><td data-label="Record"><a href="https://sepolia.etherscan.io/tx/0xa49244818b8d2dbd8a495909af93bf6f5af985cfd58571f581b6298e984d01f8" target="_blank" rel="noopener">6194</a>, <a href="https://sepolia.etherscan.io/tx/0x034db79cc61748b55c51eeceeec2be520924eec443759130d806836aef973f02" target="_blank" rel="noopener">6234</a>, <a href="https://sepolia.etherscan.io/tx/0x513438ee43084509967c93004c81e16ae41d4f2ba5cf5080a847baf75d2a0469" target="_blank" rel="noopener">6266</a>, <a href="https://sepolia.etherscan.io/tx/0x7e02f5d10cca12755f828b83e78c311b46e7b2027447876395e0ec49d02ca4b9" target="_blank" rel="noopener">6267</a></td><td data-label="Check it">the node's <code>/api/miners/&lt;id&gt;</code></td></tr>
+            <tr><td data-label="What">Evaluator registrations: 312 and 316</td><td data-label="Record"><a href="https://sepolia.etherscan.io/tx/0x170b92476d422970ee1d42f1407ccfa177dc68251d7ee9b7e3be05c2a1f5a775" target="_blank" rel="noopener">312</a>, <a href="https://sepolia.etherscan.io/tx/0x4ab6e435c3ba7258b3f62edae3b2b33339169f794368b8aae26c6c9dbb71ef9d" target="_blank" rel="noopener">316</a></td><td data-label="Check it">the node's <code>/api/wasm/&lt;id&gt;</code>: <code>is_champion: true</code></td></tr>
+            <tr><td data-label="What">Steady's first live rescue on Solana mainnet, checked by miner 6194</td><td data-label="Record"><a href="https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3" target="_blank" rel="noopener">the rescue</a></td><td data-label="Check it">Solscan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="inv-note">More, with a run, check, break and reproduce step for each part: <a href="https://github.com/mrnetwork0001/Truvian#readme" target="_blank" rel="noopener">the README's judges' table</a> and <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/SUBMISSION.md" target="_blank" rel="noopener">docs/SUBMISSION.md</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 PARTNERS ============ -->
+  <section class="sec" id="partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>04</span> · Partners and integrations</p>
+        <h2 id="partners-title">Builders integrating in both <span class="accent">directions.</span></h2>
+        <p class="sub">Two other Season II teams call Truvian from their products, and Truvian calls theirs. These are integrations between builders, not customers.</p>
+      </header>
+      <div class="bw-grid">
+        <article class="bw-card">
+          <div class="bw-top"><span class="bw-mono bw-logo" aria-hidden="true"><img src="/brand/partners/acceptor.svg" alt="" width="46" height="46"></span><span class="bw-st live">Live</span></div>
+          <h3>Acceptor</h3>
+          <p class="bw-by">By <a href="https://x.com/Sireadell" target="_blank" rel="noopener">Sireadell</a> · Season II entry</p>
+          <p class="bw-what">Judges paid agent jobs under ERC-8183: it checks the delivered work, then pays the provider or refunds the client.</p>
+          <div class="bw-gain"><p class="bw-gain-k">Both ways</p><ul><li>Acceptor calls four Truvian checks (token preflight, holdings proof, due diligence, transfer verification); two Base Sepolia jobs settled with our transfer check, one paid and one refunded</li><li>Truvian sold into Acceptor's job 10; its judge approved and paid 9.90 test USDC on 30 Nov</li></ul></div>
+          <p class="bw-foot"><span class="bw-links"><a href="https://acceptor.sireadell.tech" target="_blank" rel="noopener">Live site</a> <a href="https://github.com/Sireadell/acceptor/tree/main/proof/truvian" target="_blank" rel="noopener">Their proof</a> <a href="https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job" target="_blank" rel="noopener">Job 10</a></span></p>
+        </article>
+        <article class="bw-card">
+          <div class="bw-top"><span class="bw-mono bw-logo" aria-hidden="true"><img src="/brand/partners/steady.svg" alt="" width="46" height="46"></span><span class="bw-st live">Live</span></div>
+          <h3>Steady</h3>
+          <p class="bw-by">By <a href="https://x.com/Dollar782" target="_blank" rel="noopener">@dollar782</a> · Season II entry</p>
+          <p class="bw-what">Watches the risks in a Solana wallet and rescues loans on its own.</p>
+          <div class="bw-gain"><p class="bw-gain-k">Both ways</p><ul><li>Steady confirms its rescues settled with Truvian's transfer verification, answered by miner 6194 through Telegraph</li><li>Steady bought 9 answers on Truvian's Monad gateway from its own wallet, test USDC</li><li>Truvian buys Solana pool liquidity from Steady's miner (node 7420317) in its Solana pre-trade check</li></ul></div>
+          <p class="bw-foot bw-foot-links"><a href="https://steady.jdollar.site" target="_blank" rel="noopener">Live site</a><a href="https://github.com/jenzylove/steady" target="_blank" rel="noopener">Repo</a><a href="https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3" target="_blank" rel="noopener">Proof</a></p>
+        </article>
+        <article class="bw-card bw-invite">
+          <p class="bw-k">Sponsor use cases</p>
+          <h3>Built for the companies backing Telegraph</h3>
+          <p class="bw-what">The commercial use cases Telegraph's team set for Season II, each with what ran and its record: NVIDIA, Tencent, ByteDance, Virtuals, Monad, Solana, Ethereum, P2P.org, Statseeker, Animoca, Alibaba, OpenClaw and Hermes, and a product for each of the 15 Season II missions. Examples and our own test runs are labelled.</p>
+          <p class="bw-foot"><a href="/#usecases">See the use cases</a><a href="https://github.com/mrnetwork0001/Truvian#sponsor-use-cases" target="_blank" rel="noopener">The table on GitHub</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 INTEGRATE ============ -->
+  <section class="sec" id="integrate" aria-labelledby="integrate-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>05</span> · Integrate Truvian</p>
+        <h2 id="integrate-title">Six ways to plug it <span class="accent">in.</span></h2>
+        <p class="sub">Copy, paste, run. Free calls below were run against truvian.xyz on 1 Dec 2026; paid ones were not run for this page, and each says what it costs. Full reference: <a href="/docs/api">/docs/api</a>.</p>
+      </header>
+      <div class="inv-code-grid">
+        <figure class="fig-frame code" aria-labelledby="cap-a">
+          <figcaption class="fig-cap" id="cap-a"><span><b>A</b> · One POST, a signed memo back</span><span>curl</span></figcaption>
+          <p>Any desk is one POST to <code>/api/preflight</code>; <code>mode</code> picks it (<code>trade</code>, <code>listing</code>, <code>holdings</code>, <code>settlement</code>). The reply carries the memo, its sha256, the signature, the signer and a permalink.</p>
+<pre><span class="c"># may an exchange list UNI from this issuer?</span>
+curl -s https://truvian.xyz/api/preflight \
+  -H 'content-type: application/json' -d '{
+  <span class="k">"mode"</span>: <span class="s">"listing"</span>, <span class="k">"chain"</span>: <span class="s">"ethereum"</span>,
+  <span class="k">"token"</span>: <span class="s">"0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"</span>,
+  <span class="k">"issuer"</span>: <span class="s">"Garantex Europe OU"</span> }' \
+  | jq '{decision: .memo.decision, url, signer}'</pre>
+          <p class="inv-tested"><i>Not run for this page:</i> each run buys Telegraph answers. 5 free runs a day per IP, then $0.05 in test USDC over x402 on Base Sepolia. The same request on 30 Nov gave REJECT in 80 s: <a href="/preflight?m=vqIwW-wF">vqIwW-wF</a>.</p>
+        </figure>
+
+        <figure class="fig-frame code" aria-labelledby="cap-b">
+          <figcaption class="fig-cap" id="cap-b"><span><b>B</b> · Pay per answer on Monad or Solana</span><span>TypeScript</span></figcaption>
+          <p>The repository's buyer clients pay over x402 v2 and refuse any price above their cap before signing: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/client.ts" target="_blank" rel="noopener">src/monad/client.ts</a> and <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/solana-pay/client.ts" target="_blank" rel="noopener">src/solana-pay/client.ts</a>.</p>
+<pre><span class="c">// Monad testnet, test USDC, $0.02 an answer</span>
+const tg = createTelegraphMonadClient({ privateKey,
+  client: <span class="s">'my-agent'</span>, maxUsdPerCall: 0.10 });
+const r = await tg.ask(<span class="s">'CRYPTO_PRICE_USD'</span>, { symbol: <span class="s">'ETH'</span> });
+r.answer; r.telegraph.receipt; r.payment.explorer;
+
+<span class="c">// Solana devnet, devnet USDC or tUSD</span>
+const sol = createTelegraphSolanaClient({ keypair,
+  client: <span class="s">'my-agent'</span>, maxUsdPerCall: 0.10, maxUsdTotal: 1.00 });
+const p = await sol.ask(<span class="s">'CRYPTO_PRICE_USD'</span>, { symbol: <span class="s">'SOL'</span> });
+
+<span class="c"># without a payment, the price comes back as a 402</span>
+curl -si -X POST https://truvian.xyz/monad/v1/ask \
+  -H 'content-type: application/json' \
+  -d '{"intent":"CRYPTO_PRICE_USD","params":{"symbol":"ETH"}}'</pre>
+          <p class="inv-tested"><b>Checked 21:23 UTC:</b> the unpaid request answers 402 with 20000 units of USDC on eip155:10143, nothing bought; <code>/solana/v1/ask</code> answers 402 too. <i>The paid calls were not run:</i> $0.02 each in test money; the buyer is charged only if an answer came back.</p>
+        </figure>
+
+        <figure class="fig-frame code" aria-labelledby="cap-c">
+          <figcaption class="fig-cap" id="cap-c"><span><b>C</b> · MCP server for agents</span><span>config</span></figcaption>
+          <p><code>truvian-telegraph</code> gives any MCP agent five tools: <code>telegraph_intents</code>, <code>telegraph_ask</code> (with your own Telegraph key and a spend cap), <code>telegraph_balance</code>, <code>truvian_preflight</code> and <code>truvian_memo</code>. Two SKILL.md skills come with it (<a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents" target="_blank" rel="noopener">integrations/agents</a>).</p>
+<pre><span class="c"># Hermes Agent, ~/.hermes/config.yaml</span>
+mcp_servers:
+  truvian_telegraph:
+    command: <span class="s">"/path/to/Truvian/integrations/agents/mcp/node_modules/.bin/tsx"</span>
+    args: [<span class="s">"/path/to/Truvian/integrations/agents/mcp/server.ts"</span>]
+    env:
+      TELEGRAPH_API_KEY: <span class="s">"&lt;your key&gt;"</span>
+      TELEGRAPH_MAX_USD: <span class="s">"0.25"</span>
+
+<span class="c"># OpenClaw</span>
+openclaw mcp add truvian-telegraph \
+  --command /path/to/Truvian/integrations/agents/mcp/node_modules/.bin/tsx \
+  --arg /path/to/Truvian/integrations/agents/mcp/server.ts \
+  --env TELEGRAPH_API_KEY=&lt;your key&gt;</pre>
+          <p class="inv-tested"><b>Run for real:</b> Hermes Agent 0.19 on 30 Nov, a payments task with two receipts and "do not proceed". <i>Not run:</i> OpenClaw (its documented commands) and other MCP clients such as Claude, which take the same command, args and env.</p>
+        </figure>
+
+        <figure class="fig-frame code" aria-labelledby="cap-d">
+          <figcaption class="fig-cap" id="cap-d"><span><b>D</b> · Platform OpenAPI: Coze, ADP, Minds</span><span>curl</span></figcaption>
+          <p>Seven tools on one route, described as OpenAPI 3.0.1 for <a href="/api/platform/v1/openapi/coze">Coze</a>, <a href="/api/platform/v1/openapi/adp">Tencent Cloud ADP</a>, <a href="/api/platform/v1/openapi/minds">Animoca Minds</a> or <a href="/api/platform/v1/openapi/full">any client</a>. Paid tools take an <code>X-Api-Key</code>: keys are issued on request, each with a daily cap.</p>
+<pre><span class="c"># the document, free</span>
+curl -s https://truvian.xyz/api/platform/v1/openapi/full \
+  | jq '.paths | keys'
+
+<span class="c"># the one free tool: find an intent</span>
+curl -s -X POST https://truvian.xyz/api/platform/v1/list-intents \
+  -H 'content-type: application/json' -d '{"search":"sanctions"}'</pre>
+          <p class="inv-tested"><b>Checked 21:22 UTC:</b> the document lists seven paths; list-intents answered "2 of 136 live intents match". A paid tool without a key answers 401. Not yet listed in the Coze, ADP or Minds stores.</p>
+        </figure>
+
+        <figure class="fig-frame code" aria-labelledby="cap-e">
+          <figcaption class="fig-cap" id="cap-e"><span><b>E</b> · Find Truvian on ERC-8004</span><span>curl · cast</span></figcaption>
+          <p>Truvian is agent 11510 in the ERC-8004 identity registry on Ethereum Sepolia. Its registration file lists the web app, both x402 gateways, the API docs and the OpenAPI document.</p>
+<pre><span class="c"># the registry points at the file</span>
+cast call 0x8004A818BFB912233c491871b3d84c89A494BD9e \
+  "tokenURI(uint256)(string)" 11510 \
+  --rpc-url https://ethereum-sepolia-rpc.publicnode.com
+
+<span class="c"># the file</span>
+curl -s https://truvian.xyz/agent-registration.json \
+  | jq '{name, services, registrations}'</pre>
+          <p class="inv-tested"><b>Checked 21:25 UTC:</b> <code>tokenURI(11510)</code> returned <code>https://truvian.xyz/agent-registration.json</code>, which names agent 11510 and <code>x402Support: true</code>.</p>
+        </figure>
+
+        <figure class="fig-frame code" aria-labelledby="cap-f">
+          <figcaption class="fig-cap" id="cap-f"><span><b>F</b> · Verify any memo, free</span><span>curl</span></figcaption>
+          <p>The server recomputes the SHA-256 over the memo's canonical JSON and recovers who signed it under EIP-191. Any EIP-191 library gets the same signer offline; change one field and it fails.</p>
+<pre>curl -s https://truvian.xyz/api/memo/B4k2AxbY \
+  | jq '{memo, signature}' \
+  | curl -s https://truvian.xyz/api/memo/verify \
+      -H 'content-type: application/json' -d @-</pre>
+          <p class="inv-tested"><b>Checked 21:22 UTC:</b> <code>recoveredSigner</code> <code>0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245</code>, <code>signedByThisShield: true</code>. Work memos verify the same way from <code>/api/work/&lt;id&gt;</code>.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 MAINNET PLAN ============ -->
+  <section class="sec" id="mainnet" aria-labelledby="mainnet-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>06</span> · Mainnet plan</p>
+        <h2 id="mainnet-title">From testnet to real <span class="accent">money.</span></h2>
+        <p class="sub">The phases of <a href="/docs/roadmap">the roadmap</a>, in order. Only the first is shipped. There are no dates beyond the end of Season II on 3 Dec 2026; mainnet timing depends on Telegraph.</p>
+      </header>
+      <p class="inv-legend" aria-hidden="true"><span class="live">Live</span><span class="prog">In progress</span><span>Planned</span></p>
+      <div class="inv-phases">
+        <div class="inv-phase">
+          <p class="track-k">Now · live</p>
+          <h3>Season II, on testnet</h3>
+          <ul>
+            <li class="live">Twelve desks, three watch agents among them, and an ad campaign agent</li>
+            <li class="live">Miner 6194, six on-chain intents; miners 6234, 6266 and 6267 for translation</li>
+            <li class="live">Champion evaluators 312 and 316, first on the MiniCheck foundation</li>
+            <li class="live">A product for each of the 15 Season II missions, and the sponsors' use cases</li>
+            <li class="live">x402 payments on Base Sepolia, Monad testnet and Solana devnet; platform tools; ERC-8004 agent 11510</li>
+            <li class="live">Virtuals ACP: due diligence, answers and evaluation, real USDC with Truvian's own test agents</li>
+            <li class="live">Books per job: revenue, Telegraph cost and margin</li>
+          </ul>
+        </div>
+        <div class="inv-phase">
+          <p class="track-k">Next · in progress</p>
+          <h3>Close the gaps the testnet showed</h3>
+          <ul>
+            <li class="live">Miner 6194 registered with Solana, ranked after its grace period</li>
+            <li class="live">Tencent Hunyuan as the agent model</li>
+            <li class="live">The ACP agent running 24/7</li>
+            <li class="prog">A stronger SMART_CONTRACT_AUDIT adapter (97.08% on held-out pairs) and adapters for more intents the desks buy</li>
+            <li>A second source when a security review times out</li>
+            <li>A Solana-native prediction-market source</li>
+            <li>The ACP agent listed in Virtuals' marketplace after review</li>
+            <li>Desk screens for investigation, work verification and due diligence</li>
+          </ul>
+        </div>
+        <div class="inv-phase">
+          <p class="track-k">Mainnet launch · planned</p>
+          <h3>Real money, with limits</h3>
+          <ul>
+            <li>Real-USDC payments over x402 on Base mainnet, and an escrow funded with real USDC for Telegraph answers</li>
+            <li>Solana mainnet settlement behind a per-customer policy, caps and a person's approval above them</li>
+            <li>Memo anchoring on mainnet</li>
+            <li>Uptime monitoring and alerts</li>
+            <li>API keys with per-key rate limits</li>
+          </ul>
+        </div>
+        <div class="inv-phase">
+          <p class="track-k">After · planned</p>
+          <h3>A product teams run every day</h3>
+          <ul>
+            <li>A usage dashboard with audit export</li>
+            <li>Webhooks for decisions</li>
+            <li>Per-desk policies set by each customer</li>
+            <li>Continuous monitoring of holdings and markets</li>
+            <li>Volume pricing: cheaper per decision at volume</li>
+          </ul>
+        </div>
+      </div>
+      <p class="inv-note">Plans, not promises: nothing in Next (beyond the items marked live), Mainnet launch or After is shipped. Source: <a href="/docs/roadmap">/docs/roadmap</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 CONTACT ============ -->
+  <section class="sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>07</span> · Contact</p>
+        <h2 id="contact-title">Talk to the <span class="accent">builder.</span></h2>
+        <p class="sub">Truvian is maintained by @encrypt_wizard (GitHub mrnetwork0001). For a platform key, an integration or a conversation, reach out on GitHub or X.</p>
+      </header>
+      <div class="inv-contact">
+        <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">mrnetwork0001/Truvian</span><span class="d">The code, the runs and every record on this page</span></a>
+        <a href="https://x.com/encrypt_wizard" target="_blank" rel="noopener"><span class="k">X</span><span class="v">@encrypt_wizard</span><span class="d">The builder</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap final-inner">
+      <h2 id="final-title">Run a decision against live miners <span class="accent">now.</span></h2>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/preflight">Open the desks</a>
+        <a class="btn" href="/docs/api">Read the API</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-wrap foot-grid">
+    <div class="foot-brand-col">
+      <a class="foot-brand" href="/"><img class="foot-logo" src="/brand/truvian-header.png" alt="Truvian Shield" width="588" height="176"></a>
+      <p class="foot-desc">Truvian decides before money moves. It buys evidence from Telegraph's ranked specialist miners, checks every answer against the chain, and returns a signed memo with the cost and a receipt for each answer. Twelve desks serve trading agents, exchanges, funds, custodians, prediction markets, businesses, advertisers and other AI agents, on EVM chains and Solana, paid over x402 on Base and Monad or through Virtuals ACP.</p>
+      <div class="foot-social">
+        <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener" aria-label="Truvian on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+        <a href="https://x.com/Telegraphprotoc" target="_blank" rel="noopener" aria-label="Telegraph Protocol on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot-col" aria-label="Shield">
+      <h4>Shield</h4>
+      <ul>
+        <li><a href="/preflight?desk=trade">Token preflight</a></li>
+        <li><a href="/preflight?desk=listing">Listing review</a></li>
+        <li><a href="/preflight?desk=holdings">Holdings proof</a></li>
+        <li><a href="/preflight?desk=settlement">Settlement on Solana</a></li>
+        <li><a href="/resolve">Market resolution</a></li>
+        <li><a href="/app">Season I pre-sign check</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Telegraph">
+      <h4>Telegraph</h4>
+      <ul>
+        <li><a href="https://anjoman.ai" target="_blank" rel="noopener">Anjoman</a></li>
+        <li><a href="https://anjoman.ai/docs" target="_blank" rel="noopener">Telegraph docs</a></li>
+        <li><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">Our miner on the node</a></li>
+        <li><a href="https://x.com/Telegraphprotoc" target="_blank" rel="noopener">@Telegraphprotoc</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Resources">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/docs/roadmap">Roadmap</a></li>
+        <li><a href="/investors">Investors and partners</a></li>
+        <li><a href="/media-kit/">Media kit</a></li>
+        <li><a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://miner.truvian.xyz" target="_blank" rel="noopener">Truvian miner</a></li>
+        <li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/evaluator" target="_blank" rel="noopener">Evaluator adapters</a></li>
+        <li><a href="/api/stats">Live stats</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="./theme.js"></script>
+<script src="./field.js"></script>
+</body>
+</html>
