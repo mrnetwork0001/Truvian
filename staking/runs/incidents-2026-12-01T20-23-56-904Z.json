@@ -1,0 +1,2771 @@
+{
+  "record": {
+    "version": "truvian-validator-incidents/1",
+    "useCase": "#47 Validator Reliability & Incident Intelligence",
+    "startedAt": "2026-12-01T20:23:56.904Z",
+    "finishedAt": "2026-12-01T20:48:03.281Z",
+    "sources": {
+      "beaconHead": "https://ethereum-beacon-api.publicnode.com",
+      "beaconArchive": "https://docs-demo.quiknode.pro",
+      "lidoRegistry": "0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5",
+      "calls": {
+        "ethereum-beacon-api.publicnode.com": {
+          "calls": 3579,
+          "errors": 13,
+          "cached": 0
+        },
+        "docs-demo.quiknode.pro": {
+          "calls": 976,
+          "errors": 30,
+          "cached": 127
+        }
+      }
+    },
+    "llm": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "calls": 14,
+      "promptTokens": 7919,
+      "completionTokens": 979,
+      "totalTokens": 8898,
+      "latencyMs": 40918,
+      "via": "openrouter",
+      "servedBy": "Tencent",
+      "note": "Hunyuan hy4 through OpenRouter pinned to the Tencent provider, reasoning off"
+    },
+    "scoring": "one point for scope, one for kind, one for naming the root-cause client when the write-up names one",
+    "totals": {
+      "rules": {
+        "windows": 7,
+        "points": 13,
+        "max": 17,
+        "accuracy": 0.765,
+        "scopeRight": 7,
+        "kindRight": 6
+      },
+      "llm": {
+        "windows": 7,
+        "points": 14,
+        "max": 17,
+        "accuracy": 0.824,
+        "scopeRight": 7,
+        "kindRight": 6
+      },
+      "llmTelegraph": {
+        "windows": 7,
+        "points": 12,
+        "max": 17,
+        "accuracy": 0.706,
+        "scopeRight": 7,
+        "kindRight": 5
+      }
+    },
+    "results": [
+      {
+        "incident": {
+          "id": "finality-2023-05-12",
+          "title": "Second loss of finality, May 2023",
+          "from": "2023-05-12T17:20:23Z",
+          "to": "2023-05-12T18:24:11Z",
+          "operator": null,
+          "truth": {
+            "scope": "network",
+            "kind": "client-bug",
+            "clients": [
+              "Prysm",
+              "Teku"
+            ],
+            "rootCause": "Prysm and Teku nodes recomputed beacon states to verify valid-but-old attestations, exhausting CPU and caches; finality was lost for about an hour.",
+            "reportedLossEth": null,
+            "reportedValidators": null,
+            "reportedOther": "epochs 200750-200759; lowest participation 30.7%; up to 21 of 32 slots missed per epoch"
+          },
+          "sources": [
+            {
+              "url": "https://ethresear.ch/t/cascading-network-effects-on-ethereums-finality/15871",
+              "published": "2023-06-13",
+              "says": "F2: epochs 200750-200759, May 12 2023 17:20:23 to 18:24:11 UTC, lowest participation 30.7%, median 15.5 of 32 slots missed; Prysm and Teku; fixes in Prysm 4.0.4 and Teku 23.5.0"
+            }
+          ]
+        },
+        "features": {
+          "epochs": [
+            200750,
+            200759
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00778,
+            "peakMissedRate": 1,
+            "windowMissedRate": 0.72727,
+            "windowEffectiveness": -1.54834,
+            "missedSlots": 152,
+            "slots": 320,
+            "preMissedSlotRate": 0,
+            "maxEpochsSinceFinality": 12
+          },
+          "cohort": {
+            "name": "P2P.org (Lido operator 2), exposure",
+            "validators": 7391,
+            "preMissedRate": 0,
+            "peakMissedRate": 1,
+            "windowMissedRate": 0.73409,
+            "windowEffectiveness": -1.91457,
+            "shareWithMisses": 1,
+            "elevatedEpochs": 0,
+            "lostEth": 0.748097,
+            "slashedInWindow": 0,
+            "proposalDuties": 6,
+            "proposalsMissed": 2
+          }
+        },
+        "detail": {
+          "cohortOperator": 2,
+          "perEpoch": [
+            {
+              "epoch": 200747,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.001285
+            },
+            {
+              "epoch": 200748,
+              "networkMissedRate": 0.00667,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000305
+            },
+            {
+              "epoch": 200749,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.001136
+            },
+            {
+              "epoch": 200750,
+              "networkMissedRate": 0.345,
+              "cohortMissedRate": 0.25058,
+              "cohortLostEth": 0.038463
+            },
+            {
+              "epoch": 200751,
+              "networkMissedRate": 0.57833,
+              "cohortMissedRate": 0.77094,
+              "cohortLostEth": 0.081147
+            },
+            {
+              "epoch": 200752,
+              "networkMissedRate": 0.705,
+              "cohortMissedRate": 0.99986,
+              "cohortLostEth": 0.094319
+            },
+            {
+              "epoch": 200753,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.08415
+            },
+            {
+              "epoch": 200754,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.048545
+            },
+            {
+              "epoch": 200755,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.043746
+            },
+            {
+              "epoch": 200756,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.086764
+            },
+            {
+              "epoch": 200757,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.118252
+            },
+            {
+              "epoch": 200758,
+              "networkMissedRate": 1,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.132333
+            },
+            {
+              "epoch": 200759,
+              "networkMissedRate": 0.205,
+              "cohortMissedRate": 0.04221,
+              "cohortLostEth": 0.014559
+            },
+            {
+              "epoch": 200760,
+              "networkMissedRate": 0.16667,
+              "cohortMissedRate": 0.01137,
+              "cohortLostEth": 0.00582
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [
+            {
+              "slot": 6424152,
+              "validator": 90886,
+              "clEstimateGwei": 28323167
+            },
+            {
+              "slot": 6424317,
+              "validator": 229485,
+              "clEstimateGwei": 49822093
+            }
+          ],
+          "exposureEstimateEth": 0.826242,
+          "missedProposalClEth": 0.078145,
+          "epochsSinceFinality": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "network",
+              "kind": "client-bug",
+              "client": null,
+              "rootCause": "Network-wide: peak missed-attestation rate 100.0% in a random sample, 152 of 320 slots missed, up to 12 epochs since finality. A client fault is the usual cause; the rules cannot say which client."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "network",
+              "kind": "client-bug",
+              "client": "Prysm",
+              "rootCause": "A Prysm consensus-client bug caused many validators and block proposers to fail during the May 12, 2023 mainnet finality lapse, producing widespread missed attestations and empty slots across the network.",
+              "confidence": 0.93
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": true,
+              "points": 3,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"network\",\"kind\":\"client-bug\",\"client\":\"Prysm\",\"rootCause\":\"A Prysm consensus-client bug caused many validators and block proposers to fail during the May 12, 2023 mainnet finality lapse, producing widespread missed attestations and empty slots across the network.\",\"confidence\":0.93}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "network",
+              "kind": "client-bug",
+              "client": null,
+              "rootCause": "A network-wide beacon-chain finality/attestation disruption affected many unrelated validators and caused widespread missed blocks and attestations, consistent with a consensus-layer client/software fault rather than an operator-specific outage.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"network\",\"kind\":\"client-bug\",\"client\":null,\"rootCause\":\"A network-wide beacon-chain finality/attestation disruption affected many unrelated validators and caused widespread missed blocks and attestations, consistent with a consensus-layer client/software fault rather than an operator-specific outage.\",\"confidence\":0.86}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 0.826242,
+          "reportedEth": null,
+          "ratio": null,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Ethereum mainnet validators missed attestations 12.",
+            "sources": [
+              "npifund.com",
+              "en.cryptonomist.ch",
+              "crypto.news",
+              "marketsfeedback.com"
+            ],
+            "receipt": "0xd83ee6bc8326dc8e0580ef8a087a35758b8b2fc56e93ffb1b7c7ea15ef40914b",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfad6995cd1f91411ed7dac7f5ba6f78925cd3df1953fd420195c1d69d1e71825",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0xf9544742a0805ec21e6738603b27732888fca4952231b2385cbbfe911d864676",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf6f8e27c9a6188c756ce728103887d179e5a6655c2aa649e049d96b4b1b1c227",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "launchnodes-slashing-2023-10-11",
+          "title": "Launchnodes: 20 Lido validators slashed",
+          "from": "2023-10-11T15:30:00Z",
+          "to": "2023-10-11T16:30:00Z",
+          "operator": "Launchnodes",
+          "truth": {
+            "scope": "operator",
+            "kind": "slashing",
+            "clients": [
+              "Web3Signer"
+            ],
+            "rootCause": "Infrastructure and Web3Signer configuration issues led to double signing; the operator shut down 2,582 validators and restored them with a slashing database.",
+            "reportedLossEth": 28.463,
+            "reportedValidators": 20,
+            "reportedOther": "slashings first seen 15:53 UTC; 20.04 ETH slashing penalties (12 Oct); 28.463 ETH total penalties and missed rewards (27 Nov update)"
+          },
+          "sources": [
+            {
+              "url": "https://research.lido.fi/t/slashing-incident-involving-launchnodes-validators-oct-11-2023/5631",
+              "published": "2023-10-11 (updates 2023-10-12, 2023-11-27)",
+              "says": "20 validator slashings; 20.04 ETH penalties; actual total penalties and missed rewards 28.463 ETH"
+            },
+            {
+              "url": "https://blog.lido.fi/post-mortem-launchnodes-slashing-incident/",
+              "published": "2023-10-13",
+              "says": "Lido post mortem: \"infrastructure and web3 signer configuration issues\""
+            }
+          ]
+        },
+        "features": {
+          "epochs": [
+            234932,
+            234942
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00389,
+            "peakMissedRate": 0.01833,
+            "windowMissedRate": 0.01097,
+            "windowEffectiveness": 0.97111,
+            "missedSlots": 8,
+            "slots": 352,
+            "preMissedSlotRate": 0.0313,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "Launchnodes (Lido operator 30)",
+            "validators": 2582,
+            "preMissedRate": 0.98864,
+            "peakMissedRate": 1,
+            "windowMissedRate": 0.82633,
+            "windowEffectiveness": -0.45866,
+            "shareWithMisses": 1,
+            "elevatedEpochs": 12,
+            "lostEth": 0.462659,
+            "slashedInWindow": 20,
+            "proposalDuties": 1,
+            "proposalsMissed": 1
+          }
+        },
+        "detail": {
+          "cohortOperator": 30,
+          "perEpoch": [
+            {
+              "epoch": 234929,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.98838,
+              "cohortLostEth": 0.045939
+            },
+            {
+              "epoch": 234930,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.98954,
+              "cohortLostEth": 0.045632
+            },
+            {
+              "epoch": 234931,
+              "networkMissedRate": 0.00667,
+              "cohortMissedRate": 0.98799,
+              "cohortLostEth": 0.045875
+            },
+            {
+              "epoch": 234932,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0.98993,
+              "cohortLostEth": 0.045834
+            },
+            {
+              "epoch": 234933,
+              "networkMissedRate": 0.01333,
+              "cohortMissedRate": 0.67041,
+              "cohortLostEth": 0.031865
+            },
+            {
+              "epoch": 234934,
+              "networkMissedRate": 0.00667,
+              "cohortMissedRate": 0.60689,
+              "cohortLostEth": 0.028636
+            },
+            {
+              "epoch": 234935,
+              "networkMissedRate": 0.015,
+              "cohortMissedRate": 0.59101,
+              "cohortLostEth": 0.028083
+            },
+            {
+              "epoch": 234936,
+              "networkMissedRate": 0.01833,
+              "cohortMissedRate": 0.2653,
+              "cohortLostEth": 0.012637
+            },
+            {
+              "epoch": 234937,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 0.79241,
+              "cohortLostEth": 0.037004
+            },
+            {
+              "epoch": 234938,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046381
+            },
+            {
+              "epoch": 234939,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046546
+            },
+            {
+              "epoch": 234940,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046425
+            },
+            {
+              "epoch": 234941,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046293
+            },
+            {
+              "epoch": 234942,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046316
+            },
+            {
+              "epoch": 234943,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.046639
+            }
+          ],
+          "slashed": [
+            {
+              "index": 962807,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 962852,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963194,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963275,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963358,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963403,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963574,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963578,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963781,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963820,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963841,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963894,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963910,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 963975,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 964104,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 964360,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 964371,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 964396,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 964922,
+              "slashedEpoch": 234936
+            },
+            {
+              "index": 965141,
+              "slashedEpoch": 234936
+            }
+          ],
+          "missedProposals": [
+            {
+              "slot": 7518114,
+              "validator": 963784,
+              "clEstimateGwei": 69745913
+            }
+          ],
+          "exposureEstimateEth": 0.532405,
+          "missedProposalClEth": 0.069746,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "slashing",
+              "client": null,
+              "rootCause": "20 of the operator's validators were slashed in the window (double signing)."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "slashing",
+              "client": null,
+              "rootCause": "Only Launchnodes validators were affected, with near-total missed attestations and 20 validators slashed in the window, indicating an operator-specific slashing incident rather than a network-wide client or infrastructure failure.",
+              "confidence": 0.88
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"slashing\",\"client\":null,\"rootCause\":\"Only Launchnodes validators were affected, with near-total missed attestations and 20 validators slashed in the window, indicating an operator-specific slashing incident rather than a network-wide client or infrastructure failure.\",\"confidence\":0.88}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "slashing",
+              "client": null,
+              "rootCause": "Only Launchnodes’ validators were abnormal, with near-total missed attestations and 20 validators slashed in the window, indicating an operator-specific slashing incident rather than a network-wide or client-bug event.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"slashing\",\"client\":null,\"rootCause\":\"Only Launchnodes’ validators were abnormal, with near-total missed attestations and 20 validators slashed in the window, indicating an operator-specific slashing incident rather than a network-wide or client-bug event.\",\"confidence\":0.86}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 0.532405,
+          "reportedEth": 28.463,
+          "ratio": 0.019,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Launchnodes Lido validators outage 11 Oct 2023.",
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "receipt": "0xca14fab338429bf0cb5f988f230d3b78b6dfd72e4c05961c5f99a8db5082278e",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf0758326b6bf3bf0425e6fd949ec34938f8076a4cdbb4fe24b05f1a0bb4c2bf1",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0x0214b4a3f1ba2ffeac76a29697ddedfb15f6aca29dc33872a9cd1c3ed0d13166",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe2c87f055bbca823ace54a4f9304bba71338fff3ebf34e8e05f6fecb2578e9e0",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "develp-2025-02-14",
+          "title": "Develp: whole fleet offline during a client upgrade",
+          "from": "2025-02-14T12:15:00Z",
+          "to": "2025-02-14T13:38:00Z",
+          "operator": "Develp GmbH",
+          "truth": {
+            "scope": "operator",
+            "kind": "operator-change",
+            "clients": [
+              "Nimbus",
+              "Web3Signer"
+            ],
+            "rootCause": "A manual Nimbus update for the gas-limit increase was rolled back by an unrelated merge; Web3Signer loaded keys too slowly, so the beacon node started without validators.",
+            "reportedLossEth": 1.323,
+            "reportedValidators": null,
+            "reportedOther": "all validators offline 12:15-13:38 UTC"
+          },
+          "sources": [
+            {
+              "url": "https://research.lido.fi/t/post-mortem-develp-fleet-downtime-2025-02-14/9657",
+              "published": "2025-02-28",
+              "says": "12:15 to 13:38 UTC; Nimbus and Web3Signer; \"Reimburse LIDO for missed 1.323 ETH in rewards\""
+            }
+          ]
+        },
+        "features": {
+          "epochs": [
+            345602,
+            345615
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00389,
+            "peakMissedRate": 0.01167,
+            "windowMissedRate": 0.00422,
+            "windowEffectiveness": 0.98475,
+            "missedSlots": 7,
+            "slots": 448,
+            "preMissedSlotRate": 0.0104,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "Develp GmbH (Lido operator 33)",
+            "validators": 7905,
+            "preMissedRate": 0,
+            "peakMissedRate": 1,
+            "windowMissedRate": 0.60196,
+            "windowEffectiveness": -0.05423,
+            "shareWithMisses": 1,
+            "elevatedEpochs": 9,
+            "lostEth": 1.158132,
+            "slashedInWindow": 0,
+            "proposalDuties": 3,
+            "proposalsMissed": 2
+          }
+        },
+        "detail": {
+          "cohortOperator": 33,
+          "perEpoch": [
+            {
+              "epoch": 345599,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 345600,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 345601,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.003115
+            },
+            {
+              "epoch": 345602,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.90702,
+              "cohortLostEth": 0.116152
+            },
+            {
+              "epoch": 345603,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.126069
+            },
+            {
+              "epoch": 345604,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.12844
+            },
+            {
+              "epoch": 345605,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.128061
+            },
+            {
+              "epoch": 345606,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.128678
+            },
+            {
+              "epoch": 345607,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.128772
+            },
+            {
+              "epoch": 345608,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.128006
+            },
+            {
+              "epoch": 345609,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 1,
+              "cohortLostEth": 0.127555
+            },
+            {
+              "epoch": 345610,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.82694,
+              "cohortLostEth": 0.106311
+            },
+            {
+              "epoch": 345611,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000041
+            },
+            {
+              "epoch": 345612,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000286
+            },
+            {
+              "epoch": 345613,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 345614,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000263
+            },
+            {
+              "epoch": 345615,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.12233,
+              "cohortLostEth": 0.016441
+            },
+            {
+              "epoch": 345616,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0.17306,
+              "cohortLostEth": 0.023055
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [
+            {
+              "slot": 11059299,
+              "validator": 1411206,
+              "clEstimateGwei": 39465562
+            },
+            {
+              "slot": 11059476,
+              "validator": 1415813,
+              "clEstimateGwei": 76798518
+            }
+          ],
+          "exposureEstimateEth": 1.274396,
+          "missedProposalClEth": 0.116264,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Operator-only outage: up to 100.0% of its validators missed attestations for 9 epochs (about 58 min) while the network sample missed at most 1.17%."
+            },
+            "score": {
+              "scope": true,
+              "kind": false,
+              "client": false,
+              "points": 1,
+              "max": 3
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "operator-change",
+              "client": null,
+              "rootCause": "Only Develp GmbH’s validators experienced near-total attestation failure across multiple epochs while the broader network remained healthy, indicating an operator-specific change, migration, configuration issue, or human error rather than a client bug or infrastructure-wide network incident.",
+              "confidence": 0.82
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": false,
+              "points": 2,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"operator-change\",\"client\":null,\"rootCause\":\"Only Develp GmbH’s validators experienced near-total attestation failure across multiple epochs while the broader network remained healthy, indicating an operator-specific change, migration, configuration issue, or human error rather than a client bug or infrastructure-wide network incident.\",\"confidence\":0.82}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Only Develp GmbH’s validators experienced a near-total attestation and proposal outage for multiple epochs while the network sample remained near baseline, indicating an operator-local hosting, connectivity, or validator infrastructure failure rather than a network-wide client bug or slashing event.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": false,
+              "client": false,
+              "points": 1,
+              "max": 3
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"infrastructure\",\"client\":null,\"rootCause\":\"Only Develp GmbH’s validators experienced a near-total attestation and proposal outage for multiple epochs while the network sample remained near baseline, indicating an operator-local hosting, connectivity, or validator infrastructure failure rather than a network-wide client bug or slashing event.\",\"confidence\":0.86}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 1.274396,
+          "reportedEth": 1.323,
+          "ratio": 0.963,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Develp GmbH Lido validators outage 14 Feb 2025.",
+            "sources": [
+              "https://news.google.com/rss/articles/CBMilgFBVV95cUxNd3pvUzloOTM5d1AxV2ZBSXNSc1dvWTl0ZUM5cS1HTHVRanp1WHNhc2ZiUEdBUlNNcEpBalBDY09oN1ZfeDJMWFp0RUFGWGJ4QW44M0trUUk3SUJwb3lyTHJJU2J5R0YzYmE3d3dkdGd2STJ1OWFIUGhmQUpJaldLRWxHOEFnWUZVeXpFN2RJTU1IdjVZdmc?oc=5",
+              "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Iemd4NnJSaUgtSHJRZTBXNjNxSEdNdnVJMExXU3ZOSVRKWjlQVmc5TGNIX1hrVmRNR2JvYmJEaDlKVXo2Qk1ad3EzNENlbTBfUTlDZEtlOGo3WENMUDM5OEY2VEg?oc=5",
+              "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTGx6RE81VFAtVUpyWV9oTzlndXdGZDNUS1RIQkhxNm9XVFVoeXhsaHE0Nnd5WUxpYkRZTWR1X2M4WjQ1a2xUVmxOUlJQU1JuVi1qOF94S1VfRWZLQ2hrMmo4LTZDb2RPVkdCS1Boc3Rnc0xNYmZpclg1dXJzQkhSRGpqUFk?oc=5"
+            ],
+            "receipt": "0x7f44445cef9cf898da5650b0321f05f3d0776b37c6541c5093159ed970e05a40",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x431662b976d7c1981d874994d729eb6300a77c65eec031faad5ea8bf88d24056",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0x22ce1225efa22fc3454a469ebc8ea47d68558d511e343cac5c2e7e4e5b107a3b",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x77486da6db3e493acbf45bd8866b80e14363448fcc7eced845d3c02374fb7dc2",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "staking-facilities-2025-06-08",
+          "title": "Staking Facilities: hypervisor crash",
+          "from": "2025-06-08T11:15:00Z",
+          "to": "2025-06-08T12:05:00Z",
+          "operator": "Staking Facilities",
+          "truth": {
+            "scope": "operator",
+            "kind": "infrastructure",
+            "clients": [],
+            "rootCause": "A VMware ESXi hypervisor hosting the Vouch validator client crashed (PSOD), a single point of failure.",
+            "reportedLossEth": 0.7171,
+            "reportedValidators": 3200,
+            "reportedOther": "~50 minutes; 3 proposal duties missed"
+          },
+          "sources": [
+            {
+              "url": "https://research.lido.fi/t/post-mortem-staking-facilities-downtime-2025-06-08/10257",
+              "published": "2025-06-27",
+              "says": "11:15 to 12:05 UTC, \"roughly 3200 validators\", 3 missed proposals, total impact 0.7171 ETH (Lido reply)"
+            }
+          ]
+        },
+        "features": {
+          "epochs": [
+            371242,
+            371250
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00389,
+            "peakMissedRate": 0.005,
+            "windowMissedRate": 0.00383,
+            "windowEffectiveness": 0.98209,
+            "missedSlots": 3,
+            "slots": 288,
+            "preMissedSlotRate": 0.0104,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "Staking Facilities (Lido operator 0)",
+            "validators": 7422,
+            "preMissedRate": 0,
+            "peakMissedRate": 0.44139,
+            "windowMissedRate": 0.3529,
+            "windowEffectiveness": 0.3766,
+            "shareWithMisses": 0.4414,
+            "elevatedEpochs": 8,
+            "lostEth": 0.422782,
+            "slashedInWindow": 0,
+            "proposalDuties": 4,
+            "proposalsMissed": 3
+          }
+        },
+        "detail": {
+          "cohortOperator": 0,
+          "perEpoch": [
+            {
+              "epoch": 371239,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000567
+            },
+            {
+              "epoch": 371240,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000756
+            },
+            {
+              "epoch": 371241,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.00051
+            },
+            {
+              "epoch": 371242,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.05403,
+              "cohortLostEth": 0.007326
+            },
+            {
+              "epoch": 371243,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.052518
+            },
+            {
+              "epoch": 371244,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.052613
+            },
+            {
+              "epoch": 371245,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.05257
+            },
+            {
+              "epoch": 371246,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.052654
+            },
+            {
+              "epoch": 371247,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.052616
+            },
+            {
+              "epoch": 371248,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.05258
+            },
+            {
+              "epoch": 371249,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.44139,
+              "cohortLostEth": 0.053164
+            },
+            {
+              "epoch": 371250,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.38521,
+              "cohortLostEth": 0.046741
+            },
+            {
+              "epoch": 371251,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [
+            {
+              "slot": 11879875,
+              "validator": 161786,
+              "clEstimateGwei": 78900776
+            },
+            {
+              "slot": 11879967,
+              "validator": 159904,
+              "clEstimateGwei": 79317428
+            },
+            {
+              "slot": 11880002,
+              "validator": 217590,
+              "clEstimateGwei": 78979342
+            }
+          ],
+          "exposureEstimateEth": 0.65998,
+          "missedProposalClEth": 0.237198,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Operator-only outage: up to 44.1% of its validators missed attestations for 8 epochs (about 51 min) while the network sample missed at most 0.50%."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "operator-change",
+              "client": null,
+              "rootCause": "Only Staking Facilities validators experienced a sharp, sustained attestation and proposal failure while the network remained healthy, indicating an operator-local change or misconfiguration rather than a client bug, infrastructure outage, or slashing event.",
+              "confidence": 0.82
+            },
+            "score": {
+              "scope": true,
+              "kind": false,
+              "client": null,
+              "points": 1,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"operator-change\",\"client\":null,\"rootCause\":\"Only Staking Facilities validators experienced a sharp, sustained attestation and proposal failure while the network remained healthy, indicating an operator-local change or misconfiguration rather than a client bug, infrastructure outage, or slashing event.\",\"confidence\":0.82}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "operator-change",
+              "client": null,
+              "rootCause": "Only Staking Facilities' Lido validators experienced a sustained, partial attestation and proposal outage while the network remained healthy, indicating an operator-specific upgrade, migration, configuration change, or human error rather than a client-wide or infrastructure-wide network incident.",
+              "confidence": 0.72
+            },
+            "score": {
+              "scope": true,
+              "kind": false,
+              "client": null,
+              "points": 1,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"operator-change\",\"client\":null,\"rootCause\":\"Only Staking Facilities' Lido validators experienced a sustained, partial attestation and proposal outage while the network remained healthy, indicating an operator-specific upgrade, migration, configuration change, or human error rather than a client-wide or infrastructure-wide network incident.\",\"confidence\":0.72}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 0.65998,
+          "reportedEth": 0.7171,
+          "ratio": 0.92,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Staking Facilities Lido validators outage 08 Jun.",
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "receipt": "0x7eb4f21252789a19fe31d6f46afb22409844a7aad4e6c98608b739ff1d2bd68f",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf9bfec605e48d91028dda5b0c288a9a9240a6fbba94f8dcc1fc0ea362cd83c0d",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0x88d288d3e43f5b81e54cd51b4f0a484ee3f302ea2349dbb8e7bb80ec8e61c7e6",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x600eecd93f7e605df814a86e1a42e71c1e1c82130c292b84ef0b89bcfe6865ae",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "launchnodes-dc-2026-02-14",
+          "title": "Launchnodes: data-centre network outage",
+          "from": "2026-02-14T20:09:00Z",
+          "to": "2026-02-14T23:24:00Z",
+          "operator": "Launchnodes",
+          "truth": {
+            "scope": "operator",
+            "kind": "infrastructure",
+            "clients": [],
+            "rootCause": "A Juniper OS bug in the data-centre provider's core routers, triggered by a scheduled configuration change, cut connectivity.",
+            "reportedLossEth": 3.836,
+            "reportedValidators": 5572,
+            "reportedOther": "outage ~20:09 to ~23:24 GMT; recovery began 21:50"
+          },
+          "sources": [
+            {
+              "url": "https://research.lido.fi/t/post-mortem-launchnodes-dc-outage-14-february-2026/11303",
+              "published": "2026-03-17",
+              "says": "5572 Lido validators; lost rewards \"calculated to be 3.836 ETH\", reimbursed to the EL rewards vault"
+            }
+          ]
+        },
+        "features": {
+          "epochs": [
+            427801,
+            427831
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00278,
+            "peakMissedRate": 0.005,
+            "windowMissedRate": 0.00208,
+            "windowEffectiveness": 0.99065,
+            "missedSlots": 3,
+            "slots": 992,
+            "preMissedSlotRate": 0,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "Launchnodes (Lido operator 30)",
+            "validators": 7014,
+            "preMissedRate": 0.75126,
+            "peakMissedRate": 0.75093,
+            "windowMissedRate": 0.33914,
+            "windowEffectiveness": 0.39951,
+            "shareWithMisses": 0.7509,
+            "elevatedEpochs": 20,
+            "lostEth": 1.202775,
+            "slashedInWindow": 0,
+            "proposalDuties": 4,
+            "proposalsMissed": 2
+          }
+        },
+        "detail": {
+          "cohortOperator": 30,
+          "perEpoch": [
+            {
+              "epoch": 427798,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082092
+            },
+            {
+              "epoch": 427799,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082013
+            },
+            {
+              "epoch": 427800,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.75192,
+              "cohortLostEth": 0.082281
+            },
+            {
+              "epoch": 427801,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.081987
+            },
+            {
+              "epoch": 427802,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082042
+            },
+            {
+              "epoch": 427803,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082097
+            },
+            {
+              "epoch": 427804,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082081
+            },
+            {
+              "epoch": 427805,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082226
+            },
+            {
+              "epoch": 427806,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082091
+            },
+            {
+              "epoch": 427807,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.082091
+            },
+            {
+              "epoch": 427808,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.75093,
+              "cohortLostEth": 0.081982
+            },
+            {
+              "epoch": 427809,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.50385,
+              "cohortLostEth": 0.060575
+            },
+            {
+              "epoch": 427810,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.42814,
+              "cohortLostEth": 0.047236
+            },
+            {
+              "epoch": 427811,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.429,
+              "cohortLostEth": 0.047827
+            },
+            {
+              "epoch": 427812,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.428,
+              "cohortLostEth": 0.047051
+            },
+            {
+              "epoch": 427813,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.33718,
+              "cohortLostEth": 0.039081
+            },
+            {
+              "epoch": 427814,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.28543,
+              "cohortLostEth": 0.032517
+            },
+            {
+              "epoch": 427815,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.28514,
+              "cohortLostEth": 0.031557
+            },
+            {
+              "epoch": 427816,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.28557,
+              "cohortLostEth": 0.031243
+            },
+            {
+              "epoch": 427817,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.28514,
+              "cohortLostEth": 0.031214
+            },
+            {
+              "epoch": 427818,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.28514,
+              "cohortLostEth": 0.032233
+            },
+            {
+              "epoch": 427819,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.28514,
+              "cohortLostEth": 0.031198
+            },
+            {
+              "epoch": 427820,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.28514,
+              "cohortLostEth": 0.031681
+            },
+            {
+              "epoch": 427821,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.14713,
+              "cohortLostEth": 0.016518
+            },
+            {
+              "epoch": 427822,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.14257,
+              "cohortLostEth": 0.016181
+            },
+            {
+              "epoch": 427823,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0.14257,
+              "cohortLostEth": 0.01569
+            },
+            {
+              "epoch": 427824,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.14257,
+              "cohortLostEth": 0.015618
+            },
+            {
+              "epoch": 427825,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.14257,
+              "cohortLostEth": 0.015617
+            },
+            {
+              "epoch": 427826,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0.00485,
+              "cohortLostEth": 0.000764
+            },
+            {
+              "epoch": 427827,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000874
+            },
+            {
+              "epoch": 427828,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000209
+            },
+            {
+              "epoch": 427829,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000239
+            },
+            {
+              "epoch": 427830,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000659
+            },
+            {
+              "epoch": 427831,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 427832,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000396
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [
+            {
+              "slot": 13689873,
+              "validator": 1979335,
+              "clEstimateGwei": 81877246
+            },
+            {
+              "slot": 13690254,
+              "validator": 1588841,
+              "clEstimateGwei": 82425895
+            }
+          ],
+          "exposureEstimateEth": 1.367078,
+          "missedProposalClEth": 0.164303,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Operator-only outage: up to 75.1% of its validators missed attestations for 20 epochs (about 128 min) while the network sample missed at most 0.50%."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Only Launchnodes validators were affected with a persistent ~75% missed-attestation rate while the network remained healthy, indicating an operator-local outage or infrastructure failure rather than a protocol/client bug or slashing event.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"infrastructure\",\"client\":null,\"rootCause\":\"Only Launchnodes validators were affected with a persistent ~75% missed-attestation rate while the network remained healthy, indicating an operator-local outage or infrastructure failure rather than a protocol/client bug or slashing event.\",\"confidence\":0.86}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "operator",
+              "kind": "infrastructure",
+              "client": null,
+              "rootCause": "Only Launchnodes validators were affected, with a persistent ~75% missed-attestation rate before and during the window while the network remained healthy, indicating an operator-local outage or infrastructure failure rather than a client bug, slashing, or network-wide incident.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"operator\",\"kind\":\"infrastructure\",\"client\":null,\"rootCause\":\"Only Launchnodes validators were affected, with a persistent ~75% missed-attestation rate before and during the window while the network remained healthy, indicating an operator-local outage or infrastructure failure rather than a client bug, slashing, or network-wide incident.\",\"confidence\":0.86}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 1.367078,
+          "reportedEth": 3.836,
+          "ratio": 0.356,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Launchnodes Lido validators outage 14 Feb 2026.",
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "receipt": "0xb7e378b3b9d24e15fd62ad78aac5b4da0ac2a9bc455be20d97c6a8ec5f0d1a4f",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x12d03ba176b1a8f486b3ab965414934e9be8ef91a2cc2ddfc90be96aff018902",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0xd6b0add995b98a5502acc8843167d4116b0e3dddb0ff628e530d879180b52d42",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4097af3f471f1e47a0aa53ee2f752086ec919ebfc2ab48895a0e78014f5a0631",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "control-staking-facilities-2025-06-01",
+          "title": "Control: Staking Facilities, one week earlier",
+          "from": "2025-06-01T11:15:00Z",
+          "to": "2025-06-01T12:05:00Z",
+          "operator": "Staking Facilities",
+          "truth": {
+            "scope": "none",
+            "kind": "none",
+            "clients": [],
+            "rootCause": "No incident reported.",
+            "reportedLossEth": null,
+            "reportedValidators": null,
+            "reportedOther": null
+          },
+          "sources": []
+        },
+        "features": {
+          "epochs": [
+            369667,
+            369675
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.00222,
+            "peakMissedRate": 0.00833,
+            "windowMissedRate": 0.00367,
+            "windowEffectiveness": 0.98663,
+            "missedSlots": 3,
+            "slots": 288,
+            "preMissedSlotRate": 0,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "Staking Facilities (Lido operator 0)",
+            "validators": 7422,
+            "preMissedRate": 0,
+            "peakMissedRate": 0,
+            "windowMissedRate": 0,
+            "windowEffectiveness": 0.99418,
+            "shareWithMisses": 0,
+            "elevatedEpochs": 0,
+            "lostEth": 0.003977,
+            "slashedInWindow": 0,
+            "proposalDuties": 2,
+            "proposalsMissed": 0
+          }
+        },
+        "detail": {
+          "cohortOperator": 0,
+          "perEpoch": [
+            {
+              "epoch": 369664,
+              "networkMissedRate": 0.00333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 369665,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 369666,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 369667,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000525
+            },
+            {
+              "epoch": 369668,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000471
+            },
+            {
+              "epoch": 369669,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000778
+            },
+            {
+              "epoch": 369670,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000115
+            },
+            {
+              "epoch": 369671,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.00072
+            },
+            {
+              "epoch": 369672,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000117
+            },
+            {
+              "epoch": 369673,
+              "networkMissedRate": 0.005,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000626
+            },
+            {
+              "epoch": 369674,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.00049
+            },
+            {
+              "epoch": 369675,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000134
+            },
+            {
+              "epoch": 369676,
+              "networkMissedRate": 0.00167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [],
+          "exposureEstimateEth": 0.003977,
+          "missedProposalClEth": 0,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "No anomaly above the thresholds."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "The watched Staking Facilities validators had no missed attestations, no slashings, and no missed proposals, while the small network-wide missed-attestation and missed-block increases were minor and did not indicate an incident.",
+              "confidence": 0.98
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"none\",\"kind\":\"none\",\"client\":null,\"rootCause\":\"The watched Staking Facilities validators had no missed attestations, no slashings, and no missed proposals, while the small network-wide missed-attestation and missed-block increases were minor and did not indicate an incident.\",\"confidence\":0.98}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "The watched Staking Facilities validators had no missed attestations, missed proposals, or slashings, and the small network-wide increase in missed attestations and missing blocks was minor and not operator-specific.",
+              "confidence": 0.98
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"none\",\"kind\":\"none\",\"client\":null,\"rootCause\":\"The watched Staking Facilities validators had no missed attestations, missed proposals, or slashings, and the small network-wide increase in missed attestations and missing blocks was minor and not operator-specific.\",\"confidence\":0.98}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 0.003977,
+          "reportedEth": null,
+          "ratio": null,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "No news articles covering Staking Facilities Lido validators outage 01 Jun.",
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "receipt": "0xfef39a1cc4b5b25560935c6c8f7ab7dc112dcf36d92aaba1928e2bf8399c9553",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x290d5a50ea4c0babcab2b61a75e72ddf4f5ce3f934768be4197134452c69dd3c",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0xa0391b5952b7387c514e6147339e01874968b17639f3b639dd6ca86456290b03",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x69ae9032c03dcefb3313bd82f6afc4b41de35ef46de5e21ce6558f4f01468089",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      },
+      {
+        "incident": {
+          "id": "control-network-2025-11-20",
+          "title": "Control: the network, an ordinary hour",
+          "from": "2025-11-20T14:00:00Z",
+          "to": "2025-11-20T15:00:00Z",
+          "operator": null,
+          "truth": {
+            "scope": "none",
+            "kind": "none",
+            "clients": [],
+            "rootCause": "No incident reported.",
+            "reportedLossEth": null,
+            "reportedValidators": null,
+            "reportedOther": null
+          },
+          "sources": []
+        },
+        "features": {
+          "epochs": [
+            408393,
+            408403
+          ],
+          "network": {
+            "sample": 600,
+            "preMissedRate": 0.01222,
+            "peakMissedRate": 0.01333,
+            "windowMissedRate": 0.00944,
+            "windowEffectiveness": 0.97388,
+            "missedSlots": 7,
+            "slots": 352,
+            "preMissedSlotRate": 0,
+            "maxEpochsSinceFinality": 2
+          },
+          "cohort": {
+            "name": "P2P.org (Lido operator 2), exposure",
+            "validators": 6909,
+            "preMissedRate": 0,
+            "peakMissedRate": 0,
+            "windowMissedRate": 0,
+            "windowEffectiveness": 0.99486,
+            "shareWithMisses": 0,
+            "elevatedEpochs": 0,
+            "lostEth": 0.003847,
+            "slashedInWindow": 0,
+            "proposalDuties": 5,
+            "proposalsMissed": 0
+          }
+        },
+        "detail": {
+          "cohortOperator": 2,
+          "perEpoch": [
+            {
+              "epoch": 408390,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408391,
+              "networkMissedRate": 0.01333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408392,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408393,
+              "networkMissedRate": 0.01333,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000982
+            },
+            {
+              "epoch": 408394,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408395,
+              "networkMissedRate": 0.01167,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408396,
+              "networkMissedRate": 0.01,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000503
+            },
+            {
+              "epoch": 408397,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000528
+            },
+            {
+              "epoch": 408398,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408399,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408400,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000961
+            },
+            {
+              "epoch": 408401,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.0005
+            },
+            {
+              "epoch": 408402,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408403,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0
+            },
+            {
+              "epoch": 408404,
+              "networkMissedRate": 0.00833,
+              "cohortMissedRate": 0,
+              "cohortLostEth": 0.000373
+            }
+          ],
+          "slashed": [],
+          "missedProposals": [],
+          "exposureEstimateEth": 0.003847,
+          "missedProposalClEth": 0,
+          "epochsSinceFinality": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "rules": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "No anomaly above the thresholds."
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            }
+          },
+          "llm": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "The watched operator had no missed attestations or slashings, and the network sample showed only a minor, transient increase in missed blocks without degraded attestation performance or loss of finality.",
+              "confidence": 0.86
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"none\",\"kind\":\"none\",\"client\":null,\"rootCause\":\"The watched operator had no missed attestations or slashings, and the network sample showed only a minor, transient increase in missed blocks without degraded attestation performance or loss of finality.\",\"confidence\":0.86}"
+          },
+          "llmTelegraph": {
+            "diagnosis": {
+              "scope": "none",
+              "kind": "none",
+              "client": null,
+              "rootCause": "The watched validators had no missed attestations or slashings, and the network sample showed only normal attestation rates with no finality loss despite a small number of missed block proposals.",
+              "confidence": 0.93
+            },
+            "score": {
+              "scope": true,
+              "kind": true,
+              "client": null,
+              "points": 2,
+              "max": 2
+            },
+            "raw": "{\"scope\":\"none\",\"kind\":\"none\",\"client\":null,\"rootCause\":\"The watched validators had no missed attestations or slashings, and the network sample showed only normal attestation rates with no finality loss despite a small number of missed block proposals.\",\"confidence\":0.93}"
+          }
+        },
+        "exposure": {
+          "measuredEth": 0.003847,
+          "reportedEth": null,
+          "ratio": null,
+          "note": "measured = attestation rewards lost vs ideal over the window and one epoch after, plus the consensus reward of the next block for each missed proposal; execution-layer value of missed proposals is not estimated. For a network incident it is the exposure of P2P.org's Lido validators, not the network loss."
+        },
+        "telegraph": [
+          {
+            "miner": "LiveCert — Sourced Answers for Agents",
+            "minerId": "4433",
+            "mode": "routed",
+            "ok": true,
+            "brief": "Headlines only discuss how to become a validator.",
+            "sources": [
+              "CoinMarketCap",
+              "CryptoRank",
+              "MLQ.ai",
+              "WEEX",
+              "TradingView",
+              "https://genfinity.io/"
+            ],
+            "receipt": "0x56d195b118dbd9b263a3f1b7ef0f8367810461778ce2696dbc5017452eaf3569",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x23b79b6d1bfd442b507aff97c9a064163410f8b0dd8ad1f3baf7710c2db569bf",
+            "costUsd": 0.01,
+            "error": null
+          },
+          {
+            "miner": "NewsWire News Search",
+            "minerId": "7329",
+            "mode": "pinned",
+            "ok": true,
+            "brief": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "receipt": "0x33d765fbb9e60226a15fc54f0f73debe732e970ab2e54cb6a758170f59537876",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x66fad0c9146d644fdf52cca1dda74b617c71546fae8a3a87701c90f62242ac7b",
+            "costUsd": 0.01,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "telegraph": {
+      "asks": 14,
+      "answered": 14,
+      "spentUsd": 0.14,
+      "priorRunsUsd": 0,
+      "purchases": [
+        {
+          "purpose": "#47 finality-2023-05-12",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum mainnet validators missed attestations 12 May 2023"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Ethereum mainnet validators missed attestations 12 May 2023 were found.",
+            "result_count": 0,
+            "sources": [
+              "npifund.com",
+              "en.cryptonomist.ch",
+              "crypto.news",
+              "marketsfeedback.com"
+            ],
+            "brief": "No news articles covering Ethereum mainnet validators missed attestations 12."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xd83ee6bc8326dc8e0580ef8a087a35758b8b2fc56e93ffb1b7c7ea15ef40914b",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfad6995cd1f91411ed7dac7f5ba6f78925cd3df1953fd420195c1d69d1e71825",
+          "latencyMs": 58137,
+          "error": null,
+          "at": "2026-12-01T20:26:56.541Z"
+        },
+        {
+          "purpose": "#47 finality-2023-05-12",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum mainnet validators missed attestations 12 May 2023"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xf9544742a0805ec21e6738603b27732888fca4952231b2385cbbfe911d864676",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf6f8e27c9a6188c756ce728103887d179e5a6655c2aa649e049d96b4b1b1c227",
+          "latencyMs": 17974,
+          "error": null,
+          "at": "2026-12-01T20:27:14.516Z"
+        },
+        {
+          "purpose": "#47 launchnodes-slashing-2023-10-11",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Launchnodes Lido validators outage 11 Oct 2023"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Launchnodes Lido validators outage 11 Oct 2023 were found.",
+            "result_count": 0,
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "brief": "No news articles covering Launchnodes Lido validators outage 11 Oct 2023."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xca14fab338429bf0cb5f988f230d3b78b6dfd72e4c05961c5f99a8db5082278e",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf0758326b6bf3bf0425e6fd949ec34938f8076a4cdbb4fe24b05f1a0bb4c2bf1",
+          "latencyMs": 8974,
+          "error": null,
+          "at": "2026-12-01T20:29:19.820Z"
+        },
+        {
+          "purpose": "#47 launchnodes-slashing-2023-10-11",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Launchnodes Lido validators outage 11 Oct 2023"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x0214b4a3f1ba2ffeac76a29697ddedfb15f6aca29dc33872a9cd1c3ed0d13166",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe2c87f055bbca823ace54a4f9304bba71338fff3ebf34e8e05f6fecb2578e9e0",
+          "latencyMs": 13998,
+          "error": null,
+          "at": "2026-12-01T20:29:33.818Z"
+        },
+        {
+          "purpose": "#47 develp-2025-02-14",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Develp GmbH Lido validators outage 14 Feb 2025"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Develp GmbH Lido validators outage 14 Feb 2025 were found.",
+            "result_count": 0,
+            "sources": [
+              "https://news.google.com/rss/articles/CBMilgFBVV95cUxNd3pvUzloOTM5d1AxV2ZBSXNSc1dvWTl0ZUM5cS1HTHVRanp1WHNhc2ZiUEdBUlNNcEpBalBDY09oN1ZfeDJMWFp0RUFGWGJ4QW44M0trUUk3SUJwb3lyTHJJU2J5R0YzYmE3d3dkdGd2STJ1OWFIUGhmQUpJaldLRWxHOEFnWUZVeXpFN2RJTU1IdjVZdmc?oc=5",
+              "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Iemd4NnJSaUgtSHJRZTBXNjNxSEdNdnVJMExXU3ZOSVRKWjlQVmc5TGNIX1hrVmRNR2JvYmJEaDlKVXo2Qk1ad3EzNENlbTBfUTlDZEtlOGo3WENMUDM5OEY2VEg?oc=5",
+              "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTGx6RE81VFAtVUpyWV9oTzlndXdGZDNUS1RIQkhxNm9XVFVoeXhsaHE0Nnd5WUxpYkRZTWR1X2M4WjQ1a2xUVmxOUlJQU1JuVi1qOF94S1VfRWZLQ2hrMmo4LTZDb2RPVkdCS1Boc3Rnc0xNYmZpclg1dXJzQkhSRGpqUFk?oc=5"
+            ],
+            "brief": "No news articles covering Develp GmbH Lido validators outage 14 Feb 2025."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x7f44445cef9cf898da5650b0321f05f3d0776b37c6541c5093159ed970e05a40",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x431662b976d7c1981d874994d729eb6300a77c65eec031faad5ea8bf88d24056",
+          "latencyMs": 47310,
+          "error": null,
+          "at": "2026-12-01T20:34:25.687Z"
+        },
+        {
+          "purpose": "#47 develp-2025-02-14",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Develp GmbH Lido validators outage 14 Feb 2025"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x22ce1225efa22fc3454a469ebc8ea47d68558d511e343cac5c2e7e4e5b107a3b",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x77486da6db3e493acbf45bd8866b80e14363448fcc7eced845d3c02374fb7dc2",
+          "latencyMs": 16316,
+          "error": null,
+          "at": "2026-12-01T20:34:42.003Z"
+        },
+        {
+          "purpose": "#47 staking-facilities-2025-06-08",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Staking Facilities Lido validators outage 08 Jun 2025"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Staking Facilities Lido validators outage 08 Jun 2025 were found.",
+            "result_count": 0,
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "brief": "No news articles covering Staking Facilities Lido validators outage 08 Jun."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x7eb4f21252789a19fe31d6f46afb22409844a7aad4e6c98608b739ff1d2bd68f",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf9bfec605e48d91028dda5b0c288a9a9240a6fbba94f8dcc1fc0ea362cd83c0d",
+          "latencyMs": 8245,
+          "error": null,
+          "at": "2026-12-01T20:35:20.164Z"
+        },
+        {
+          "purpose": "#47 staking-facilities-2025-06-08",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Staking Facilities Lido validators outage 08 Jun 2025"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x88d288d3e43f5b81e54cd51b4f0a484ee3f302ea2349dbb8e7bb80ec8e61c7e6",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x600eecd93f7e605df814a86e1a42e71c1e1c82130c292b84ef0b89bcfe6865ae",
+          "latencyMs": 13145,
+          "error": null,
+          "at": "2026-12-01T20:35:33.309Z"
+        },
+        {
+          "purpose": "#47 launchnodes-dc-2026-02-14",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Launchnodes Lido validators outage 14 Feb 2026"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Launchnodes Lido validators outage 14 Feb 2026 were found.",
+            "result_count": 0,
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "brief": "No news articles covering Launchnodes Lido validators outage 14 Feb 2026."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xb7e378b3b9d24e15fd62ad78aac5b4da0ac2a9bc455be20d97c6a8ec5f0d1a4f",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x12d03ba176b1a8f486b3ab965414934e9be8ef91a2cc2ddfc90be96aff018902",
+          "latencyMs": 13080,
+          "error": null,
+          "at": "2026-12-01T20:41:28.974Z"
+        },
+        {
+          "purpose": "#47 launchnodes-dc-2026-02-14",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Launchnodes Lido validators outage 14 Feb 2026"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xd6b0add995b98a5502acc8843167d4116b0e3dddb0ff628e530d879180b52d42",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4097af3f471f1e47a0aa53ee2f752086ec919ebfc2ab48895a0e78014f5a0631",
+          "latencyMs": 15349,
+          "error": null,
+          "at": "2026-12-01T20:41:44.323Z"
+        },
+        {
+          "purpose": "#47 control-staking-facilities-2025-06-01",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Staking Facilities Lido validators outage 01 Jun 2025"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "No news articles covering Staking Facilities Lido validators outage 01 Jun 2025 were found.",
+            "result_count": 0,
+            "sources": [
+              "Google News",
+              "the GDELT news index",
+              "Hacker News"
+            ],
+            "brief": "No news articles covering Staking Facilities Lido validators outage 01 Jun."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xfef39a1cc4b5b25560935c6c8f7ab7dc112dcf36d92aaba1928e2bf8399c9553",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x290d5a50ea4c0babcab2b61a75e72ddf4f5ce3f934768be4197134452c69dd3c",
+          "latencyMs": 22875,
+          "error": null,
+          "at": "2026-12-01T20:44:12.399Z"
+        },
+        {
+          "purpose": "#47 control-staking-facilities-2025-06-01",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Staking Facilities Lido validators outage 01 Jun 2025"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": "No dated matching reports for \"Staking Facilities Lido validators outage 01 Jun 2025\" were found in the checked sources.",
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xa0391b5952b7387c514e6147339e01874968b17639f3b639dd6ca86456290b03",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x69ae9032c03dcefb3313bd82f6afc4b41de35ef46de5e21ce6558f4f01468089",
+          "latencyMs": 16301,
+          "error": null,
+          "at": "2026-12-01T20:44:28.700Z"
+        },
+        {
+          "purpose": "#47 control-network-2025-11-20",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum mainnet validators missed attestations 20 Nov 2025"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "Recent coverage of Ethereum mainnet validators missed attestations 20 Nov 2025 includes: \"How to Become an Ethereum Validator?\"",
+            "result_count": 1,
+            "sources": [
+              "CoinMarketCap",
+              "CryptoRank",
+              "MLQ.ai",
+              "WEEX",
+              "TradingView",
+              "https://genfinity.io/"
+            ],
+            "brief": "Headlines only discuss how to become a validator."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x56d195b118dbd9b263a3f1b7ef0f8367810461778ce2696dbc5017452eaf3569",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x23b79b6d1bfd442b507aff97c9a064163410f8b0dd8ad1f3baf7710c2db569bf",
+          "latencyMs": 36252,
+          "error": null,
+          "at": "2026-12-01T20:47:45.635Z"
+        },
+        {
+          "purpose": "#47 control-network-2025-11-20",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum mainnet validators missed attestations 20 Nov 2025"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": null,
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x33d765fbb9e60226a15fc54f0f73debe732e970ab2e54cb6a758170f59537876",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x66fad0c9146d644fdf52cca1dda74b617c71546fae8a3a87701c90f62242ac7b",
+          "latencyMs": 11976,
+          "error": null,
+          "at": "2026-12-01T20:47:57.612Z"
+        }
+      ]
+    }
+  },
+  "sha256": "8c0aa5fa3d085352bfb32e0942bb81364f2fd39ec1dd02d98c33a92053d7aec8",
+  "message": "Truvian Shield memo sha256:8c0aa5fa3d085352bfb32e0942bb81364f2fd39ec1dd02d98c33a92053d7aec8",
+  "signature": "0xac9a2a60cc6725af41f0f6e4c4f19ec035ef3de4be00660bb67873f1bb6f33982319e692cda7942bdb21e0c42f52aea204470365f07db8baf4f225e652409c9a1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
