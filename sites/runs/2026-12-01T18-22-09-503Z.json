@@ -1,0 +1,2962 @@
+{
+  "report": {
+    "kind": "truvian.sites.run",
+    "mission": "Telegraph Season II Mission 06 (Resources & Agriculture), route 1: site days-to-impact",
+    "startedAt": "2026-12-01T18:22:09.503Z",
+    "finishedAt": "2026-12-01T19:09:21.268Z",
+    "note": "Sites are example operator sites at real towns; thresholds are example operator rules. Forecasts, observations and Telegraph answers are live. No action was taken on any site.",
+    "sources": {
+      "models": "Open-Meteo forecast API, models ecmwf_ifs025 and gfs_seamless (https://open-meteo.com/en/docs)",
+      "previousRuns": "Open-Meteo previous-runs API (https://open-meteo.com/en/docs/previous-runs-api)",
+      "observations": "Bureau of Meteorology station observations (© Commonwealth of Australia), US NWS api.weather.gov station observations"
+    },
+    "telegraph": {
+      "budgetUsd": 0.16,
+      "spentUsd": 0.11,
+      "asks": 14,
+      "worstCaseUsd": 0.14,
+      "escrowSpentBeforeUsd": 15.54,
+      "escrowSpentAfterUsd": null,
+      "escrowNote": "the escrow is shared with Truvian's other apps; spentUsd sums this run's receipts, worstCaseUsd counts every ask made at $0.01 in case failed asks were billed"
+    },
+    "measures": {
+      "alerts": 6,
+      "act": 1,
+      "watch": 5,
+      "costPerAlertUsd": 0.0183,
+      "telegraphChecks": {
+        "agrees": 10,
+        "disagrees": 9,
+        "unanswered": 3,
+        "unchecked": 0,
+        "wrong-place": 0
+      }
+    },
+    "knownIssues": [
+      {
+        "minerId": "79448",
+        "slug": "zk-wxrecord",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment for a place outside its station coverage (no GHCN station within 50 km)",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      },
+      {
+        "minerId": "78131",
+        "slug": "zk-wxobs",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment (\"could not be retrieved at this time\") for an Indian village",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      },
+      {
+        "minerId": "731004",
+        "slug": "counterproof-weather-verify",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment with UNKNOWN_PLACE for a named Indian village",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      }
+    ],
+    "runs": [
+      {
+        "site": {
+          "id": "moree-grain",
+          "name": "Moree district grain harvest (NSW, Australia)",
+          "customer": "a grain grower or contract harvester in the Moree district during the winter-crop harvest",
+          "today": "a public 7-day town forecast and phone calls to neighbours",
+          "lat": -29.47,
+          "lon": 149.85,
+          "tz": "Australia/Sydney",
+          "telegraphLocation": "Moree, New South Wales, Australia",
+          "placeWord": "moree",
+          "observer": {
+            "kind": "bom",
+            "station": "Moree Aero (BOM 95527)",
+            "url": "https://www.bom.gov.au/fwo/IDN60801/IDN60801.95527.json"
+          },
+          "thresholds": [
+            {
+              "id": "harvest-rain",
+              "label": "harvest-stopping rain, 5 mm or more in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 5,
+              "action": "harvest ready paddocks before the impact day; line up storage and drying for wet grain"
+            },
+            {
+              "id": "harvest-heat",
+              "label": "heat, 40 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 40,
+              "action": "harvest early mornings only; fire unit on standby in the paddock"
+            }
+          ]
+        },
+        "startedAt": "2026-12-01T18:22:10.189Z",
+        "localToday": "2026-12-02",
+        "forecast": {
+          "ok": true,
+          "url": "https://api.open-meteo.com/v1/forecast?latitude=-29.47&longitude=149.85&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=Australia%2FSydney&forecast_days=14&models=ecmwf_ifs025,gfs_seamless",
+          "readAt": "2026-12-01T18:22:10.197Z",
+          "gridLat": -29.5,
+          "gridLon": 149.75,
+          "byModel": {
+            "ecmwf_ifs025": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 31.6,
+                "temp_min_c": 17.6,
+                "precip_mm": 0,
+                "gust_kmh": 38.2
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 33.5,
+                "temp_min_c": 18.9,
+                "precip_mm": 0.1,
+                "gust_kmh": 33.1
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 35.7,
+                "temp_min_c": 21.4,
+                "precip_mm": 0,
+                "gust_kmh": 33.8
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 38.1,
+                "temp_min_c": 22.1,
+                "precip_mm": 1.9,
+                "gust_kmh": 40.3
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 37.8,
+                "temp_min_c": 21.9,
+                "precip_mm": 0.2,
+                "gust_kmh": 37.4
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 39.2,
+                "temp_min_c": 23.7,
+                "precip_mm": 0.1,
+                "gust_kmh": 54.4
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 33.7,
+                "temp_min_c": 21.9,
+                "precip_mm": 1.6,
+                "gust_kmh": 55.4
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 35.8,
+                "temp_min_c": 21.7,
+                "precip_mm": 0.9,
+                "gust_kmh": 53.3
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 35.4,
+                "temp_min_c": 17.2,
+                "precip_mm": 0,
+                "gust_kmh": 42.1
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 37.4,
+                "temp_min_c": 18.8,
+                "precip_mm": 0,
+                "gust_kmh": 49
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 36.9,
+                "temp_min_c": 22.9,
+                "precip_mm": 0,
+                "gust_kmh": 48.6
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 39.6,
+                "temp_min_c": 25.4,
+                "precip_mm": 0,
+                "gust_kmh": 34.2
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 41.4,
+                "temp_min_c": 27.3,
+                "precip_mm": 0.2,
+                "gust_kmh": 47.5
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 31.7,
+                "temp_min_c": 23.1,
+                "precip_mm": 1.1,
+                "gust_kmh": 42.8
+              }
+            ],
+            "gfs_seamless": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 31.7,
+                "temp_min_c": 18.6,
+                "precip_mm": 0,
+                "gust_kmh": 49
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 33.2,
+                "temp_min_c": 20.5,
+                "precip_mm": 0,
+                "gust_kmh": 54.4
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 35.4,
+                "temp_min_c": 22.3,
+                "precip_mm": 0.2,
+                "gust_kmh": 37.4
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 37.9,
+                "temp_min_c": 24.4,
+                "precip_mm": 1.6,
+                "gust_kmh": 37.4
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 37.7,
+                "temp_min_c": 24,
+                "precip_mm": 0.3,
+                "gust_kmh": 47.9
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 38.7,
+                "temp_min_c": 25.5,
+                "precip_mm": 0,
+                "gust_kmh": 45.7
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 33.5,
+                "temp_min_c": 22.5,
+                "precip_mm": 5.4,
+                "gust_kmh": 52.2
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 29.5,
+                "temp_min_c": 21.5,
+                "precip_mm": 4.8,
+                "gust_kmh": 61.9
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 28.9,
+                "temp_min_c": 22.2,
+                "precip_mm": 3.9,
+                "gust_kmh": 67
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 31.6,
+                "temp_min_c": 20.7,
+                "precip_mm": 0.3,
+                "gust_kmh": 38.5
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 32.7,
+                "temp_min_c": 21.3,
+                "precip_mm": 0,
+                "gust_kmh": 43.6
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 27,
+                "temp_min_c": 19.9,
+                "precip_mm": 7.2,
+                "gust_kmh": 47.2
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 27.2,
+                "temp_min_c": 19.3,
+                "precip_mm": 2.7,
+                "gust_kmh": 48.6
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 28.5,
+                "temp_min_c": 19.9,
+                "precip_mm": 0.6,
+                "gust_kmh": 45.4
+              }
+            ]
+          },
+          "error": null
+        },
+        "observations": {
+          "ok": true,
+          "station": "Moree Aero (BOM 95527)",
+          "url": "https://www.bom.gov.au/fwo/IDN60801/IDN60801.95527.json",
+          "readAt": "2026-12-01T18:22:10.198Z",
+          "error": null,
+          "count": 148,
+          "first": "2026-11-28T18:30:00Z",
+          "last": "2026-12-01T18:00:00Z"
+        },
+        "previousRuns": {
+          "ok": true,
+          "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-29.47&longitude=149.85&hourly=temperature_2m,precipitation,temperature_2m_previous_day1,precipitation_previous_day1,temperature_2m_previous_day2,precipitation_previous_day2,temperature_2m_previous_day3,precipitation_previous_day3,temperature_2m_previous_day4,precipitation_previous_day4,temperature_2m_previous_day5,precipitation_previous_day5&past_days=7&forecast_days=1&timezone=Australia%2FSydney",
+          "readAt": "2026-12-01T18:22:10.198Z",
+          "error": null,
+          "hours": 192
+        },
+        "impacts": [
+          {
+            "threshold": {
+              "id": "harvest-rain",
+              "label": "harvest-stopping rain, 5 mm or more in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 5,
+              "action": "harvest ready paddocks before the impact day; line up storage and drying for wet grain"
+            },
+            "byModel": {
+              "ecmwf_ifs025": null,
+              "gfs_seamless": {
+                "date": "2026-12-08",
+                "value": 5.4
+              }
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": "2026-12-08",
+            "daysToImpact": 6,
+            "hoursOfWarning": 139,
+            "confidence": "one-model",
+            "summary": "harvest-stopping rain, 5 mm or more in a day: in 6 day(s) (2026-12-08, 5.4), forecast by one model only (watch)"
+          },
+          {
+            "threshold": {
+              "id": "harvest-heat",
+              "label": "heat, 40 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 40,
+              "action": "harvest early mornings only; fire unit on standby in the paddock"
+            },
+            "byModel": {
+              "ecmwf_ifs025": {
+                "date": "2026-12-14",
+                "value": 41.4
+              },
+              "gfs_seamless": null
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": "2026-12-14",
+            "daysToImpact": 12,
+            "hoursOfWarning": 283,
+            "confidence": "one-model",
+            "summary": "heat, 40 °C or more: in 12 day(s) (2026-12-14, 41.4), forecast by one model only (watch)"
+          }
+        ],
+        "telegraph": [
+          {
+            "key": "moree-grain-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 6.9,
+            "reference": 35.55,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7d5e2cb1aaa28843d3a2e182420d29e423e85f919a18c0524c2733a1ec74f4b",
+            "receipt": "0x561ad629423b43f9165bbfcc05ee61b89cf28c384c520c349065f3163ffa1392",
+            "costUsd": 0.01,
+            "latencyMs": 10936,
+            "error": null
+          },
+          {
+            "key": "moree-grain-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 4.1,
+            "reference": 18.1,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7d5e2cb1aaa28843d3a2e182420d29e423e85f919a18c0524c2733a1ec74f4b",
+            "receipt": "0x561ad629423b43f9165bbfcc05ee61b89cf28c384c520c349065f3163ffa1392",
+            "costUsd": 0.01,
+            "latencyMs": 10936,
+            "error": null
+          },
+          {
+            "key": "moree-grain-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 0.15,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "agrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4937fc0dbd79053d18004e0e342718b5582dceeaef4575e0a7d7bdc444b56039",
+            "receipt": "0x8d1f359a29c79034f236e1997304795bc9ac8fa19aac2a145b9835ad0a232ee4",
+            "costUsd": 0.01,
+            "latencyMs": 11454,
+            "error": null
+          },
+          {
+            "key": "moree-grain-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 16.2,
+            "reference": 46.3,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "disagrees",
+            "echoedLocation": "Moree, New South Wales, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4937fc0dbd79053d18004e0e342718b5582dceeaef4575e0a7d7bdc444b56039",
+            "receipt": "0x8d1f359a29c79034f236e1997304795bc9ac8fa19aac2a145b9835ad0a232ee4",
+            "costUsd": 0.01,
+            "latencyMs": 11454,
+            "error": null
+          },
+          {
+            "key": "moree-grain-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 31,
+            "reference": 31.6,
+            "reference_from": "Moree Aero (BOM 95527) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Moree, New South Wales, Australia (-29.4628, 149.8416)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa5e661996d03c91f61bbc6d7697f3b0fb638664f1bc48beabc34f940da64e0bf",
+            "receipt": "0xae1f2b54573801239bdf8f70e6fa81b32d097037ea0e7d0af619ac5720762748",
+            "costUsd": 0.01,
+            "latencyMs": 18070,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "harvest-rain",
+            "daysToImpact": 6,
+            "impactDate": "2026-12-08",
+            "hoursOfWarning": 139,
+            "status": "WATCH",
+            "action": "prepare: harvest ready paddocks before the impact day; line up storage and drying for wet grain; confirm on the next run (impact 2026-12-08)",
+            "why": [
+              "harvest-stopping rain, 5 mm or more in a day: in 6 day(s) (2026-12-08, 5.4), forecast by one model only (watch)",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821 (precipitation_mm 0 over 72 h)"
+            ]
+          },
+          {
+            "threshold": "harvest-heat",
+            "daysToImpact": 12,
+            "impactDate": "2026-12-14",
+            "hoursOfWarning": 283,
+            "status": "WATCH",
+            "action": "prepare: harvest early mornings only; fire unit on standby in the paddock; confirm on the next run (impact 2026-12-14)",
+            "why": [
+              "heat, 40 °C or more: in 12 day(s) (2026-12-14, 41.4), forecast by one model only (watch)",
+              "consistent: WEATHER_FORECAST_GENERAL from miner 20260821 (temp_max_c 6.9 over 72 h)"
+            ]
+          }
+        ],
+        "observedDays": [
+          {
+            "date": "2026-11-30",
+            "tmax": 28.7,
+            "tmin": 16.1,
+            "samples": 50
+          },
+          {
+            "date": "2026-12-01",
+            "tmax": 31.6,
+            "tmin": 16,
+            "samples": 48
+          }
+        ],
+        "observedRain9am": [
+          {
+            "from": "2026-11-29",
+            "mm": 0
+          },
+          {
+            "from": "2026-11-30",
+            "mm": 0
+          }
+        ],
+        "accountability": {
+          "rows": [
+            {
+              "date": "2026-11-30",
+              "lead": 1,
+              "forecast_tmax": 27.6,
+              "observed_tmax": 28.7,
+              "error_tmax": -1.1,
+              "forecast_tmin": 16.3,
+              "observed_tmin": 16.1,
+              "error_tmin": 0.2,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 1,
+              "forecast_tmax": 31,
+              "observed_tmax": 31.6,
+              "error_tmax": -0.6,
+              "forecast_tmin": 16.6,
+              "observed_tmin": 16,
+              "error_tmin": 0.6,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 2,
+              "forecast_tmax": 27.7,
+              "observed_tmax": 28.7,
+              "error_tmax": -1,
+              "forecast_tmin": 15.6,
+              "observed_tmin": 16.1,
+              "error_tmin": -0.5,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 2,
+              "forecast_tmax": 30.3,
+              "observed_tmax": 31.6,
+              "error_tmax": -1.3,
+              "forecast_tmin": 17,
+              "observed_tmin": 16,
+              "error_tmin": 1,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 3,
+              "forecast_tmax": 28.8,
+              "observed_tmax": 28.7,
+              "error_tmax": 0.1,
+              "forecast_tmin": 15.7,
+              "observed_tmin": 16.1,
+              "error_tmin": -0.4,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 3,
+              "forecast_tmax": 30.4,
+              "observed_tmax": 31.6,
+              "error_tmax": -1.2,
+              "forecast_tmin": 17.1,
+              "observed_tmin": 16,
+              "error_tmin": 1.1,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 5,
+              "forecast_tmax": 30.3,
+              "observed_tmax": 28.7,
+              "error_tmax": 1.6,
+              "forecast_tmin": 18.8,
+              "observed_tmin": 16.1,
+              "error_tmin": 2.7,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 5,
+              "forecast_tmax": 31.1,
+              "observed_tmax": 31.6,
+              "error_tmax": -0.5,
+              "forecast_tmin": 17.8,
+              "observed_tmin": 16,
+              "error_tmin": 1.8,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            }
+          ],
+          "maeByLead": {
+            "lead_1d": {
+              "n": 2,
+              "mae_tmax": 0.85,
+              "mae_tmin": 0.4
+            },
+            "lead_2d": {
+              "n": 2,
+              "mae_tmax": 1.15,
+              "mae_tmin": 0.75
+            },
+            "lead_3d": {
+              "n": 2,
+              "mae_tmax": 0.65,
+              "mae_tmin": 0.75
+            },
+            "lead_5d": {
+              "n": 2,
+              "mae_tmax": 1.05,
+              "mae_tmin": 2.25
+            }
+          }
+        },
+        "ledgerRechecks": [],
+        "ledger": [
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-03",
+            "temp_max_c": 33.5,
+            "temp_min_c": 18.9
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-04",
+            "temp_max_c": 35.7,
+            "temp_min_c": 21.4
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-05",
+            "temp_max_c": 38.1,
+            "temp_min_c": 22.1
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-06",
+            "temp_max_c": 37.8,
+            "temp_min_c": 21.9
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-07",
+            "temp_max_c": 39.2,
+            "temp_min_c": 23.7
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-08",
+            "temp_max_c": 33.7,
+            "temp_min_c": 21.9
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-09",
+            "temp_max_c": 35.8,
+            "temp_min_c": 21.7
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-03",
+            "temp_max_c": 33.2,
+            "temp_min_c": 20.5
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-04",
+            "temp_max_c": 35.4,
+            "temp_min_c": 22.3
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-05",
+            "temp_max_c": 37.9,
+            "temp_min_c": 24.4
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-06",
+            "temp_max_c": 37.7,
+            "temp_min_c": 24
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-07",
+            "temp_max_c": 38.7,
+            "temp_min_c": 25.5
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-08",
+            "temp_max_c": 33.5,
+            "temp_min_c": 22.5
+          },
+          {
+            "site": "moree-grain",
+            "issuedAt": "2026-12-01T18:22:10.189Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-09",
+            "temp_max_c": 29.5,
+            "temp_min_c": 21.5
+          }
+        ],
+        "costUsd": 0.03,
+        "asks": 3,
+        "latencyMs": 29028
+      },
+      {
+        "site": {
+          "id": "newman-mine",
+          "name": "Newman iron-ore mining hub (Pilbara, WA, Australia)",
+          "customer": "a mine-site superintendent planning outdoor shifts and lifting work",
+          "today": "the site weather station (present conditions only) and a regional forecast",
+          "lat": -23.36,
+          "lon": 119.73,
+          "tz": "Australia/Perth",
+          "telegraphLocation": "Newman, Western Australia, Australia",
+          "placeWord": "newman",
+          "observer": {
+            "kind": "bom",
+            "station": "Newman Airport (BOM 94317)",
+            "url": "https://www.bom.gov.au/fwo/IDW60801/IDW60801.94317.json"
+          },
+          "thresholds": [
+            {
+              "id": "heat-stress",
+              "label": "heat, 42 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 42,
+              "action": "switch outdoor crews to the heat work/rest roster from the impact day; move heavy outdoor tasks to night shift"
+            },
+            {
+              "id": "lifting-wind",
+              "label": "gusts of 70 km/h or more",
+              "variable": "gust_kmh",
+              "op": ">=",
+              "value": 70,
+              "action": "reschedule crane and elevated work away from the impact day"
+            }
+          ]
+        },
+        "startedAt": "2026-12-01T18:22:39.217Z",
+        "localToday": "2026-12-02",
+        "forecast": {
+          "ok": true,
+          "url": "https://api.open-meteo.com/v1/forecast?latitude=-23.36&longitude=119.73&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=Australia%2FPerth&forecast_days=14&models=ecmwf_ifs025,gfs_seamless",
+          "readAt": "2026-12-01T18:22:39.217Z",
+          "gridLat": -23.25,
+          "gridLon": 119.75,
+          "byModel": {
+            "ecmwf_ifs025": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 41.8,
+                "temp_min_c": 27.1,
+                "precip_mm": 0.2,
+                "gust_kmh": 30.2
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 43,
+                "temp_min_c": 28.5,
+                "precip_mm": 2.8,
+                "gust_kmh": 40.7
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 41.6,
+                "temp_min_c": 26.6,
+                "precip_mm": 2.8,
+                "gust_kmh": 37.4
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 39.7,
+                "temp_min_c": 25.4,
+                "precip_mm": 1.6,
+                "gust_kmh": 51.1
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 38.5,
+                "temp_min_c": 24.2,
+                "precip_mm": 0.9,
+                "gust_kmh": 43.6
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 42,
+                "temp_min_c": 25.4,
+                "precip_mm": 0,
+                "gust_kmh": 26.6
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 42.3,
+                "temp_min_c": 26.5,
+                "precip_mm": 0.2,
+                "gust_kmh": 27.7
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 43.4,
+                "temp_min_c": 28.3,
+                "precip_mm": 3.2,
+                "gust_kmh": 38.5
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 42.2,
+                "temp_min_c": 27.5,
+                "precip_mm": 3.8,
+                "gust_kmh": 45.4
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 42.8,
+                "temp_min_c": 26.2,
+                "precip_mm": 0,
+                "gust_kmh": 39.6
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 43.7,
+                "temp_min_c": 25.8,
+                "precip_mm": 0,
+                "gust_kmh": 37.8
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 43.4,
+                "temp_min_c": 25.2,
+                "precip_mm": 0.6,
+                "gust_kmh": 48.2
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 37.3,
+                "temp_min_c": 23.6,
+                "precip_mm": 9,
+                "gust_kmh": 43.6
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 36.4,
+                "temp_min_c": 25.2,
+                "precip_mm": 1.4,
+                "gust_kmh": 40.3
+              }
+            ],
+            "gfs_seamless": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 40.4,
+                "temp_min_c": 29.8,
+                "precip_mm": 0,
+                "gust_kmh": 47.5
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 40.4,
+                "temp_min_c": 30,
+                "precip_mm": 2.6,
+                "gust_kmh": 35.3
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 39.8,
+                "temp_min_c": 28.7,
+                "precip_mm": 2.5,
+                "gust_kmh": 45.4
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 38.3,
+                "temp_min_c": 26.7,
+                "precip_mm": 0.8,
+                "gust_kmh": 55.1
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 39.3,
+                "temp_min_c": 26.9,
+                "precip_mm": 0.4,
+                "gust_kmh": 28.1
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 40,
+                "temp_min_c": 28.9,
+                "precip_mm": 0,
+                "gust_kmh": 30.6
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 41.4,
+                "temp_min_c": 31.1,
+                "precip_mm": 0,
+                "gust_kmh": 49.7
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 41.7,
+                "temp_min_c": 31.2,
+                "precip_mm": 0,
+                "gust_kmh": 58.7
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 38.5,
+                "temp_min_c": 27.5,
+                "precip_mm": 0,
+                "gust_kmh": 51.1
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 39.2,
+                "temp_min_c": 26,
+                "precip_mm": 0,
+                "gust_kmh": 49.7
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 41.1,
+                "temp_min_c": 27,
+                "precip_mm": 0,
+                "gust_kmh": 44.3
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 41.2,
+                "temp_min_c": 28.7,
+                "precip_mm": 0,
+                "gust_kmh": 45.4
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 41.3,
+                "temp_min_c": 22.2,
+                "precip_mm": 0.9,
+                "gust_kmh": 85.7
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 39.6,
+                "temp_min_c": 25.9,
+                "precip_mm": 0.3,
+                "gust_kmh": 36
+              }
+            ]
+          },
+          "error": null
+        },
+        "observations": {
+          "ok": true,
+          "station": "Newman Airport (BOM 94317)",
+          "url": "https://www.bom.gov.au/fwo/IDW60801/IDW60801.94317.json",
+          "readAt": "2026-12-01T18:22:39.218Z",
+          "error": null,
+          "count": 158,
+          "first": "2026-11-28T18:30:00Z",
+          "last": "2026-12-01T18:00:00Z"
+        },
+        "previousRuns": {
+          "ok": true,
+          "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.36&longitude=119.73&hourly=temperature_2m,precipitation,temperature_2m_previous_day1,precipitation_previous_day1,temperature_2m_previous_day2,precipitation_previous_day2,temperature_2m_previous_day3,precipitation_previous_day3,temperature_2m_previous_day4,precipitation_previous_day4,temperature_2m_previous_day5,precipitation_previous_day5&past_days=7&forecast_days=1&timezone=Australia%2FPerth",
+          "readAt": "2026-12-01T18:22:39.218Z",
+          "error": null,
+          "hours": 192
+        },
+        "impacts": [
+          {
+            "threshold": {
+              "id": "heat-stress",
+              "label": "heat, 42 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 42,
+              "action": "switch outdoor crews to the heat work/rest roster from the impact day; move heavy outdoor tasks to night shift"
+            },
+            "byModel": {
+              "ecmwf_ifs025": {
+                "date": "2026-12-03",
+                "value": 43
+              },
+              "gfs_seamless": null
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": "2026-12-03",
+            "daysToImpact": 1,
+            "hoursOfWarning": 22,
+            "confidence": "one-model",
+            "summary": "heat, 42 °C or more: in 1 day(s) (2026-12-03, 43), forecast by one model only (watch)"
+          },
+          {
+            "threshold": {
+              "id": "lifting-wind",
+              "label": "gusts of 70 km/h or more",
+              "variable": "gust_kmh",
+              "op": ">=",
+              "value": 70,
+              "action": "reschedule crane and elevated work away from the impact day"
+            },
+            "byModel": {
+              "ecmwf_ifs025": null,
+              "gfs_seamless": {
+                "date": "2026-12-14",
+                "value": 85.7
+              }
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": "2026-12-14",
+            "daysToImpact": 12,
+            "hoursOfWarning": 286,
+            "confidence": "one-model",
+            "summary": "gusts of 70 km/h or more: in 12 day(s) (2026-12-14, 85.7), forecast by one model only (watch)"
+          }
+        ],
+        "telegraph": [
+          {
+            "key": "newman-mine-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 16.9,
+            "reference": 41.7,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffbe4264056023652dd561aa09882cf465ec7e8f3d4588d886ef71e34d2d7a52",
+            "receipt": "0x392b8c5ccb743ebf8e460cef3b5df23fde3fda736df7b5609a45050748ecdfbe",
+            "costUsd": 0.01,
+            "latencyMs": 12851,
+            "error": null
+          },
+          {
+            "key": "newman-mine-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 12.4,
+            "reference": 27.65,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffbe4264056023652dd561aa09882cf465ec7e8f3d4588d886ef71e34d2d7a52",
+            "receipt": "0x392b8c5ccb743ebf8e460cef3b5df23fde3fda736df7b5609a45050748ecdfbe",
+            "costUsd": 0.01,
+            "latencyMs": 12851,
+            "error": null
+          },
+          {
+            "key": "newman-mine-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 5.45,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "disagrees",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2ee96c3491acb3a547fad14c8b5706a15d5f25cfa1d3f81cd667698d125cb5b",
+            "receipt": "0xf09b6bcd38b4112b5f71ffe768f16f50ecfbc8848ce79345f66034badb689f53",
+            "costUsd": 0.01,
+            "latencyMs": 24576,
+            "error": null
+          },
+          {
+            "key": "newman-mine-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 25.9,
+            "reference": 44.1,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "agrees",
+            "echoedLocation": "Newman, California, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2ee96c3491acb3a547fad14c8b5706a15d5f25cfa1d3f81cd667698d125cb5b",
+            "receipt": "0xf09b6bcd38b4112b5f71ffe768f16f50ecfbc8848ce79345f66034badb689f53",
+            "costUsd": 0.01,
+            "latencyMs": 24576,
+            "error": null
+          },
+          {
+            "key": "newman-mine-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 41.1,
+            "reference": 40.6,
+            "reference_from": "Newman Airport (BOM 94317) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Newman, Western Australia, Australia (-23.3564, 119.7355)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7f94585c21d4877c4e8834d800986d251b2f401d470ca18f01b81208e35ebbf8",
+            "receipt": "0x3e0af3343d62bf97e05ad8ada578c1da6c6ad7f58438574d3c9f1140b7695d45",
+            "costUsd": 0.01,
+            "latencyMs": 29827,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "heat-stress",
+            "daysToImpact": 1,
+            "impactDate": "2026-12-03",
+            "hoursOfWarning": 22,
+            "status": "WATCH",
+            "action": "prepare: switch outdoor crews to the heat work/rest roster from the impact day; move heavy outdoor tasks to night shift; confirm on the next run (impact 2026-12-03)",
+            "why": [
+              "heat, 42 °C or more: in 1 day(s) (2026-12-03, 43), forecast by one model only (watch)",
+              "contradicted: WEATHER_FORECAST_GENERAL from miner 20260821 (temp_max_c 16.9 over 72 h) does not reach the threshold"
+            ]
+          },
+          {
+            "threshold": "lifting-wind",
+            "daysToImpact": 12,
+            "impactDate": "2026-12-14",
+            "hoursOfWarning": 286,
+            "status": "WATCH",
+            "action": "prepare: reschedule crane and elevated work away from the impact day; confirm on the next run (impact 2026-12-14)",
+            "why": [
+              "gusts of 70 km/h or more: in 12 day(s) (2026-12-14, 85.7), forecast by one model only (watch)",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821 (peak_gust_kmh 25.9 over 72 h)"
+            ]
+          }
+        ],
+        "observedDays": [
+          {
+            "date": "2026-11-30",
+            "tmax": 39.2,
+            "tmin": 26,
+            "samples": 48
+          },
+          {
+            "date": "2026-12-01",
+            "tmax": 40.6,
+            "tmin": 23.6,
+            "samples": 58
+          }
+        ],
+        "observedRain9am": [
+          {
+            "from": "2026-11-29",
+            "mm": 0
+          },
+          {
+            "from": "2026-11-30",
+            "mm": 0
+          }
+        ],
+        "accountability": {
+          "rows": [
+            {
+              "date": "2026-11-30",
+              "lead": 1,
+              "forecast_tmax": 38.8,
+              "observed_tmax": 39.2,
+              "error_tmax": -0.4,
+              "forecast_tmin": 25.6,
+              "observed_tmin": 26,
+              "error_tmin": -0.4,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 1,
+              "forecast_tmax": 41.3,
+              "observed_tmax": 40.6,
+              "error_tmax": 0.7,
+              "forecast_tmin": 25.7,
+              "observed_tmin": 23.6,
+              "error_tmin": 2.1,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 2,
+              "forecast_tmax": 39,
+              "observed_tmax": 39.2,
+              "error_tmax": -0.2,
+              "forecast_tmin": 26,
+              "observed_tmin": 26,
+              "error_tmin": 0,
+              "forecast_rain9am": 1,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 2,
+              "forecast_tmax": 41.6,
+              "observed_tmax": 40.6,
+              "error_tmax": 1,
+              "forecast_tmin": 26.8,
+              "observed_tmin": 23.6,
+              "error_tmin": 3.2,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 3,
+              "forecast_tmax": 38.6,
+              "observed_tmax": 39.2,
+              "error_tmax": -0.6,
+              "forecast_tmin": 25.9,
+              "observed_tmin": 26,
+              "error_tmin": -0.1,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 3,
+              "forecast_tmax": 41.6,
+              "observed_tmax": 40.6,
+              "error_tmax": 1,
+              "forecast_tmin": 27,
+              "observed_tmin": 23.6,
+              "error_tmin": 3.4,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 5,
+              "forecast_tmax": 39.2,
+              "observed_tmax": 39.2,
+              "error_tmax": 0,
+              "forecast_tmin": 26.6,
+              "observed_tmin": 26,
+              "error_tmin": 0.6,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 5,
+              "forecast_tmax": 40.8,
+              "observed_tmax": 40.6,
+              "error_tmax": 0.2,
+              "forecast_tmin": 24.8,
+              "observed_tmin": 23.6,
+              "error_tmin": 1.2,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            }
+          ],
+          "maeByLead": {
+            "lead_1d": {
+              "n": 2,
+              "mae_tmax": 0.55,
+              "mae_tmin": 1.25
+            },
+            "lead_2d": {
+              "n": 2,
+              "mae_tmax": 0.6,
+              "mae_tmin": 1.6
+            },
+            "lead_3d": {
+              "n": 2,
+              "mae_tmax": 0.8,
+              "mae_tmin": 1.75
+            },
+            "lead_5d": {
+              "n": 2,
+              "mae_tmax": 0.1,
+              "mae_tmin": 0.9
+            }
+          }
+        },
+        "ledgerRechecks": [],
+        "ledger": [
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-03",
+            "temp_max_c": 43,
+            "temp_min_c": 28.5
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-04",
+            "temp_max_c": 41.6,
+            "temp_min_c": 26.6
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-05",
+            "temp_max_c": 39.7,
+            "temp_min_c": 25.4
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-06",
+            "temp_max_c": 38.5,
+            "temp_min_c": 24.2
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-07",
+            "temp_max_c": 42,
+            "temp_min_c": 25.4
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-08",
+            "temp_max_c": 42.3,
+            "temp_min_c": 26.5
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-09",
+            "temp_max_c": 43.4,
+            "temp_min_c": 28.3
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-03",
+            "temp_max_c": 40.4,
+            "temp_min_c": 30
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-04",
+            "temp_max_c": 39.8,
+            "temp_min_c": 28.7
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-05",
+            "temp_max_c": 38.3,
+            "temp_min_c": 26.7
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-06",
+            "temp_max_c": 39.3,
+            "temp_min_c": 26.9
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-07",
+            "temp_max_c": 40,
+            "temp_min_c": 28.9
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-08",
+            "temp_max_c": 41.4,
+            "temp_min_c": 31.1
+          },
+          {
+            "site": "newman-mine",
+            "issuedAt": "2026-12-01T18:22:39.217Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-09",
+            "temp_max_c": 41.7,
+            "temp_min_c": 31.2
+          }
+        ],
+        "costUsd": 0.03,
+        "asks": 3,
+        "latencyMs": 42694
+      },
+      {
+        "site": {
+          "id": "longreach-cattle",
+          "name": "Longreach cattle district (central-west Queensland, Australia)",
+          "customer": "a cattle station manager running water points and road transport",
+          "today": "the district forecast and road-condition reports after the fact",
+          "lat": -23.44,
+          "lon": 144.25,
+          "tz": "Australia/Brisbane",
+          "telegraphLocation": "Longreach, Queensland, Australia",
+          "placeWord": "longreach",
+          "observer": {
+            "kind": "bom",
+            "station": "Longreach Aero (BOM 94346)",
+            "url": "https://www.bom.gov.au/fwo/IDQ60801/IDQ60801.94346.json"
+          },
+          "thresholds": [
+            {
+              "id": "water-heat",
+              "label": "heat, 40 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 40,
+              "action": "daily water-point runs from the day before impact"
+            },
+            {
+              "id": "road-cut",
+              "label": "road-cutting rain, 25 mm or more in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 25,
+              "action": "move cattle trucks and supplies before the impact day; unsealed roads may close"
+            }
+          ]
+        },
+        "startedAt": "2026-12-01T18:23:21.911Z",
+        "localToday": "2026-12-02",
+        "forecast": {
+          "ok": true,
+          "url": "https://api.open-meteo.com/v1/forecast?latitude=-23.44&longitude=144.25&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=Australia%2FBrisbane&forecast_days=14&models=ecmwf_ifs025,gfs_seamless",
+          "readAt": "2026-12-01T18:23:21.911Z",
+          "gridLat": -23.5,
+          "gridLon": 144.25,
+          "byModel": {
+            "ecmwf_ifs025": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 36.7,
+                "temp_min_c": 24.2,
+                "precip_mm": -0.1,
+                "gust_kmh": 47.9
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 31.8,
+                "temp_min_c": 22.5,
+                "precip_mm": 12.9,
+                "gust_kmh": 37.8
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 33.6,
+                "temp_min_c": 22.9,
+                "precip_mm": 0.1,
+                "gust_kmh": 33.8
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 35,
+                "temp_min_c": 21.7,
+                "precip_mm": 4,
+                "gust_kmh": 52.6
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 37.6,
+                "temp_min_c": 22.5,
+                "precip_mm": 0,
+                "gust_kmh": 31.3
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 38.8,
+                "temp_min_c": 25.8,
+                "precip_mm": 0.1,
+                "gust_kmh": 38.9
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 40,
+                "temp_min_c": 27.3,
+                "precip_mm": 0.1,
+                "gust_kmh": 33.5
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 40.9,
+                "temp_min_c": 25.6,
+                "precip_mm": 9.9,
+                "gust_kmh": 81.4
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 34.2,
+                "temp_min_c": 23.3,
+                "precip_mm": 2.5,
+                "gust_kmh": 41.4
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 35.7,
+                "temp_min_c": 23.4,
+                "precip_mm": 0.9,
+                "gust_kmh": 57.6
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 37,
+                "temp_min_c": 23.8,
+                "precip_mm": 0.9,
+                "gust_kmh": 50.8
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 38.7,
+                "temp_min_c": 25.5,
+                "precip_mm": 0.2,
+                "gust_kmh": 42.5
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 39,
+                "temp_min_c": 26.9,
+                "precip_mm": 0,
+                "gust_kmh": 39.2
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 40.3,
+                "temp_min_c": 26.8,
+                "precip_mm": 2.8,
+                "gust_kmh": 61.2
+              }
+            ],
+            "gfs_seamless": [
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 35.6,
+                "temp_min_c": 25.2,
+                "precip_mm": 1.8,
+                "gust_kmh": 54.4
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 36.6,
+                "temp_min_c": 26.7,
+                "precip_mm": 0.1,
+                "gust_kmh": 51.1
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 37.2,
+                "temp_min_c": 26.7,
+                "precip_mm": 0.3,
+                "gust_kmh": 50
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 38.1,
+                "temp_min_c": 27.5,
+                "precip_mm": 0,
+                "gust_kmh": 36.7
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 39.3,
+                "temp_min_c": 26.7,
+                "precip_mm": 0,
+                "gust_kmh": 38.9
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 40.3,
+                "temp_min_c": 28.6,
+                "precip_mm": 1.2,
+                "gust_kmh": 41.8
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 40.2,
+                "temp_min_c": 29.7,
+                "precip_mm": 0.9,
+                "gust_kmh": 40
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 39.6,
+                "temp_min_c": 28.2,
+                "precip_mm": 0,
+                "gust_kmh": 42.8
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 40.8,
+                "temp_min_c": 27.4,
+                "precip_mm": 0.6,
+                "gust_kmh": 61.2
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 39.2,
+                "temp_min_c": 29.4,
+                "precip_mm": 0,
+                "gust_kmh": 52.2
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 39.1,
+                "temp_min_c": 28.4,
+                "precip_mm": 0,
+                "gust_kmh": 55.4
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 39.6,
+                "temp_min_c": 27.3,
+                "precip_mm": 1.1,
+                "gust_kmh": 65.2
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 38.6,
+                "temp_min_c": 25.3,
+                "precip_mm": 7,
+                "gust_kmh": 51.1
+              },
+              {
+                "date": "2026-12-15",
+                "temp_max_c": 38.5,
+                "temp_min_c": 23.5,
+                "precip_mm": 8.1,
+                "gust_kmh": 59.4
+              }
+            ]
+          },
+          "error": null
+        },
+        "observations": {
+          "ok": true,
+          "station": "Longreach Aero (BOM 94346)",
+          "url": "https://www.bom.gov.au/fwo/IDQ60801/IDQ60801.94346.json",
+          "readAt": "2026-12-01T18:23:21.914Z",
+          "error": null,
+          "count": 148,
+          "first": "2026-11-28T18:30:00Z",
+          "last": "2026-12-01T18:00:00Z"
+        },
+        "previousRuns": {
+          "ok": true,
+          "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.44&longitude=144.25&hourly=temperature_2m,precipitation,temperature_2m_previous_day1,precipitation_previous_day1,temperature_2m_previous_day2,precipitation_previous_day2,temperature_2m_previous_day3,precipitation_previous_day3,temperature_2m_previous_day4,precipitation_previous_day4,temperature_2m_previous_day5,precipitation_previous_day5&past_days=7&forecast_days=1&timezone=Australia%2FBrisbane",
+          "readAt": "2026-12-01T18:23:21.915Z",
+          "error": null,
+          "hours": 192
+        },
+        "impacts": [
+          {
+            "threshold": {
+              "id": "water-heat",
+              "label": "heat, 40 °C or more",
+              "variable": "temp_max_c",
+              "op": ">=",
+              "value": 40,
+              "action": "daily water-point runs from the day before impact"
+            },
+            "byModel": {
+              "ecmwf_ifs025": {
+                "date": "2026-12-08",
+                "value": 40
+              },
+              "gfs_seamless": {
+                "date": "2026-12-07",
+                "value": 40.3
+              }
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": "2026-12-07",
+            "daysToImpact": 5,
+            "hoursOfWarning": 116,
+            "confidence": "firm",
+            "summary": "heat, 40 °C or more: in 5 day(s) (2026-12-07, 40.3), forecast by both models"
+          },
+          {
+            "threshold": {
+              "id": "road-cut",
+              "label": "road-cutting rain, 25 mm or more in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 25,
+              "action": "move cattle trucks and supplies before the impact day; unsealed roads may close"
+            },
+            "byModel": {
+              "ecmwf_ifs025": null,
+              "gfs_seamless": null
+            },
+            "horizonEnd": "2026-12-15",
+            "impactDate": null,
+            "daysToImpact": null,
+            "hoursOfWarning": null,
+            "confidence": "clear",
+            "summary": "no road-cutting rain, 25 mm or more in a day forecast through 2026-12-15"
+          }
+        ],
+        "telegraph": [
+          {
+            "key": "longreach-cattle-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 35.7,
+            "reference": 36.95,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8faacae53a518ca5d963c3b53257f450cc6b8a7997aaa43970a5619a8f67c496",
+            "receipt": "0x7fe9ea5831962de37504c1bd0881572ff0208a26193ac30f86df5d3844fec083",
+            "costUsd": 0.01,
+            "latencyMs": 11648,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": 24.3,
+            "reference": 23.85,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8faacae53a518ca5d963c3b53257f450cc6b8a7997aaa43970a5619a8f67c496",
+            "receipt": "0x7fe9ea5831962de37504c1bd0881572ff0208a26193ac30f86df5d3844fec083",
+            "costUsd": 0.01,
+            "latencyMs": 11648,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 7.55,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "disagrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xad909e6411aa6d8496804f873f9ab8595cf9afdfac27310d3cde1231ecc4fdcc",
+            "receipt": "0xc3c4843b61fa1d6bcb87856f4591e77c457a8d7a83825ed16781628c2b01cea7",
+            "costUsd": 0.01,
+            "latencyMs": 27715,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 44.6,
+            "reference": 51.15,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xad909e6411aa6d8496804f873f9ab8595cf9afdfac27310d3cde1231ecc4fdcc",
+            "receipt": "0xc3c4843b61fa1d6bcb87856f4591e77c457a8d7a83825ed16781628c2b01cea7",
+            "costUsd": 0.01,
+            "latencyMs": 27715,
+            "error": null
+          },
+          {
+            "key": "longreach-cattle-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "3672120",
+            "field": "temp_max_c",
+            "answered": 35.7,
+            "reference": 37.1,
+            "reference_from": "Longreach Aero (BOM 94346) observed max 2026-12-01",
+            "tolerance": "±2 °C",
+            "result": "agrees",
+            "echoedLocation": "Longreach, Queensland, Australia (-23.4421, 144.2492)",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x50fc073438d69edb8620789663f0ae39db4ad03861d0d0ce03871b6455c7453a",
+            "receipt": "0x5c9bbb254f15e2fb6734c06edeff710c8654fa21963966e194ff5ec2882b01f2",
+            "costUsd": 0.01,
+            "latencyMs": 33540,
+            "error": null
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "water-heat",
+            "daysToImpact": 5,
+            "impactDate": "2026-12-07",
+            "hoursOfWarning": 116,
+            "status": "ACT",
+            "action": "daily water-point runs from the day before impact (impact 2026-12-07, 5 day(s), about 116 h of warning)",
+            "why": [
+              "heat, 40 °C or more: in 5 day(s) (2026-12-07, 40.3), forecast by both models",
+              "consistent: WEATHER_FORECAST_GENERAL from miner 20260821 (temp_max_c 35.7 over 72 h)"
+            ]
+          },
+          {
+            "threshold": "road-cut",
+            "daysToImpact": null,
+            "impactDate": null,
+            "hoursOfWarning": null,
+            "status": "CLEAR",
+            "action": "no change to plans",
+            "why": [
+              "no road-cutting rain, 25 mm or more in a day forecast through 2026-12-15",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821 (precipitation_mm 0 over 72 h)"
+            ]
+          }
+        ],
+        "observedDays": [
+          {
+            "date": "2026-11-30",
+            "tmax": 34.3,
+            "tmin": 21,
+            "samples": 50
+          },
+          {
+            "date": "2026-12-01",
+            "tmax": 37.1,
+            "tmin": 20.1,
+            "samples": 50
+          }
+        ],
+        "observedRain9am": [
+          {
+            "from": "2026-11-29",
+            "mm": 0
+          },
+          {
+            "from": "2026-11-30",
+            "mm": 0
+          }
+        ],
+        "accountability": {
+          "rows": [
+            {
+              "date": "2026-11-30",
+              "lead": 1,
+              "forecast_tmax": 35.5,
+              "observed_tmax": 34.3,
+              "error_tmax": 1.2,
+              "forecast_tmin": 22.2,
+              "observed_tmin": 21,
+              "error_tmin": 1.2,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 1,
+              "forecast_tmax": 38,
+              "observed_tmax": 37.1,
+              "error_tmax": 0.9,
+              "forecast_tmin": 22.5,
+              "observed_tmin": 20.1,
+              "error_tmin": 2.4,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 2,
+              "forecast_tmax": 35,
+              "observed_tmax": 34.3,
+              "error_tmax": 0.7,
+              "forecast_tmin": 19.9,
+              "observed_tmin": 21,
+              "error_tmin": -1.1,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 2,
+              "forecast_tmax": 37.4,
+              "observed_tmax": 37.1,
+              "error_tmax": 0.3,
+              "forecast_tmin": 22.6,
+              "observed_tmin": 20.1,
+              "error_tmin": 2.5,
+              "forecast_rain9am": 0.1,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 3,
+              "forecast_tmax": 34.9,
+              "observed_tmax": 34.3,
+              "error_tmax": 0.6,
+              "forecast_tmin": 21.7,
+              "observed_tmin": 21,
+              "error_tmin": 0.7,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 3,
+              "forecast_tmax": 36.7,
+              "observed_tmax": 37.1,
+              "error_tmax": -0.4,
+              "forecast_tmin": 19.7,
+              "observed_tmin": 20.1,
+              "error_tmin": -0.4,
+              "forecast_rain9am": 0.7,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 5,
+              "forecast_tmax": 34.1,
+              "observed_tmax": 34.3,
+              "error_tmax": -0.2,
+              "forecast_tmin": 23.3,
+              "observed_tmin": 21,
+              "error_tmin": 2.3,
+              "forecast_rain9am": 0,
+              "observed_rain9am": 0
+            },
+            {
+              "date": "2026-12-01",
+              "lead": 5,
+              "forecast_tmax": 37.5,
+              "observed_tmax": 37.1,
+              "error_tmax": 0.4,
+              "forecast_tmin": 21.5,
+              "observed_tmin": 20.1,
+              "error_tmin": 1.4,
+              "forecast_rain9am": 0.2,
+              "observed_rain9am": null
+            }
+          ],
+          "maeByLead": {
+            "lead_1d": {
+              "n": 2,
+              "mae_tmax": 1.05,
+              "mae_tmin": 1.8
+            },
+            "lead_2d": {
+              "n": 2,
+              "mae_tmax": 0.5,
+              "mae_tmin": 1.8
+            },
+            "lead_3d": {
+              "n": 2,
+              "mae_tmax": 0.5,
+              "mae_tmin": 0.55
+            },
+            "lead_5d": {
+              "n": 2,
+              "mae_tmax": 0.3,
+              "mae_tmin": 1.85
+            }
+          }
+        },
+        "ledgerRechecks": [],
+        "ledger": [
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-03",
+            "temp_max_c": 31.8,
+            "temp_min_c": 22.5
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-04",
+            "temp_max_c": 33.6,
+            "temp_min_c": 22.9
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-05",
+            "temp_max_c": 35,
+            "temp_min_c": 21.7
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-06",
+            "temp_max_c": 37.6,
+            "temp_min_c": 22.5
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-07",
+            "temp_max_c": 38.8,
+            "temp_min_c": 25.8
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-08",
+            "temp_max_c": 40,
+            "temp_min_c": 27.3
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-09",
+            "temp_max_c": 40.9,
+            "temp_min_c": 25.6
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-03",
+            "temp_max_c": 36.6,
+            "temp_min_c": 26.7
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-04",
+            "temp_max_c": 37.2,
+            "temp_min_c": 26.7
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-05",
+            "temp_max_c": 38.1,
+            "temp_min_c": 27.5
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-06",
+            "temp_max_c": 39.3,
+            "temp_min_c": 26.7
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-07",
+            "temp_max_c": 40.3,
+            "temp_min_c": 28.6
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-08",
+            "temp_max_c": 40.2,
+            "temp_min_c": 29.7
+          },
+          {
+            "site": "longreach-cattle",
+            "issuedAt": "2026-12-01T18:23:21.911Z",
+            "issuedLocalDate": "2026-12-02",
+            "model": "gfs_seamless",
+            "date": "2026-12-09",
+            "temp_max_c": 39.6,
+            "temp_min_c": 28.2
+          }
+        ],
+        "costUsd": 0.03,
+        "asks": 3,
+        "latencyMs": 45207
+      },
+      {
+        "site": {
+          "id": "dodge-feedlot",
+          "name": "Dodge City feedlot district (Kansas, USA)",
+          "customer": "a feedlot manager adjusting rations and bedding for cold and wet pens",
+          "today": "the NWS point forecast read by hand",
+          "lat": 37.75,
+          "lon": -100.02,
+          "tz": "America/Chicago",
+          "telegraphLocation": "Dodge City, Kansas, USA",
+          "placeWord": "dodge",
+          "observer": {
+            "kind": "nws",
+            "station": "Dodge City Regional Airport (NWS KDDC)",
+            "url": "https://api.weather.gov/stations/KDDC/observations"
+          },
+          "thresholds": [
+            {
+              "id": "cold-stress",
+              "label": "cold, minimum of -10 °C or lower",
+              "variable": "temp_min_c",
+              "op": "<=",
+              "value": -10,
+              "action": "raise rations and lay bedding the day before impact"
+            },
+            {
+              "id": "wet-pens",
+              "label": "wet pens, 10 mm or more of precipitation in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 10,
+              "action": "scrape pens and stock feed before the impact day"
+            }
+          ]
+        },
+        "startedAt": "2026-12-01T18:24:07.118Z",
+        "localToday": "2026-12-01",
+        "forecast": {
+          "ok": true,
+          "url": "https://api.open-meteo.com/v1/forecast?latitude=37.75&longitude=-100.02&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=America%2FChicago&forecast_days=14&models=ecmwf_ifs025,gfs_seamless",
+          "readAt": "2026-12-01T18:24:07.119Z",
+          "gridLat": 37.75,
+          "gridLon": -100,
+          "byModel": {
+            "ecmwf_ifs025": [
+              {
+                "date": "2026-12-01",
+                "temp_max_c": 17,
+                "temp_min_c": 0.1,
+                "precip_mm": 0,
+                "gust_kmh": 23.8
+              },
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 17.6,
+                "temp_min_c": 5.4,
+                "precip_mm": 0,
+                "gust_kmh": 42.8
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 15.1,
+                "temp_min_c": 5.9,
+                "precip_mm": 2.3,
+                "gust_kmh": 41.8
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 12.7,
+                "temp_min_c": 2.8,
+                "precip_mm": 0.1,
+                "gust_kmh": 38.2
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 11.6,
+                "temp_min_c": 5.7,
+                "precip_mm": 0.2,
+                "gust_kmh": 42.1
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 8.6,
+                "temp_min_c": 1.1,
+                "precip_mm": 29.3,
+                "gust_kmh": 67.7
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 4.8,
+                "temp_min_c": -3.2,
+                "precip_mm": 0.2,
+                "gust_kmh": 57.2
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 5.2,
+                "temp_min_c": -3.9,
+                "precip_mm": 0,
+                "gust_kmh": 33.8
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 10,
+                "temp_min_c": -3.9,
+                "precip_mm": 0,
+                "gust_kmh": 25.6
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 7.5,
+                "temp_min_c": 1.5,
+                "precip_mm": 2,
+                "gust_kmh": 26.6
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 13,
+                "temp_min_c": -1.4,
+                "precip_mm": 0,
+                "gust_kmh": 24.1
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 3,
+                "temp_min_c": -0.4,
+                "precip_mm": 4.2,
+                "gust_kmh": 56.2
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 0.1,
+                "temp_min_c": -2.4,
+                "precip_mm": 3.6,
+                "gust_kmh": 59
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 4.5,
+                "temp_min_c": -7,
+                "precip_mm": 0,
+                "gust_kmh": 41.8
+              }
+            ],
+            "gfs_seamless": [
+              {
+                "date": "2026-12-01",
+                "temp_max_c": 16.6,
+                "temp_min_c": -2.9,
+                "precip_mm": 0,
+                "gust_kmh": 27
+              },
+              {
+                "date": "2026-12-02",
+                "temp_max_c": 22.5,
+                "temp_min_c": 1.6,
+                "precip_mm": 0,
+                "gust_kmh": 43.6
+              },
+              {
+                "date": "2026-12-03",
+                "temp_max_c": 15.4,
+                "temp_min_c": 8.5,
+                "precip_mm": 1.13,
+                "gust_kmh": 53.3
+              },
+              {
+                "date": "2026-12-04",
+                "temp_max_c": 14.2,
+                "temp_min_c": 4.8,
+                "precip_mm": 0,
+                "gust_kmh": 38.5
+              },
+              {
+                "date": "2026-12-05",
+                "temp_max_c": 18.3,
+                "temp_min_c": 8.8,
+                "precip_mm": 0,
+                "gust_kmh": 50
+              },
+              {
+                "date": "2026-12-06",
+                "temp_max_c": 9.1,
+                "temp_min_c": 0.3,
+                "precip_mm": 1.2,
+                "gust_kmh": 71.3
+              },
+              {
+                "date": "2026-12-07",
+                "temp_max_c": 12.2,
+                "temp_min_c": -1.6,
+                "precip_mm": 0,
+                "gust_kmh": 54
+              },
+              {
+                "date": "2026-12-08",
+                "temp_max_c": 10.1,
+                "temp_min_c": 2.4,
+                "precip_mm": 0,
+                "gust_kmh": 57.2
+              },
+              {
+                "date": "2026-12-09",
+                "temp_max_c": 7.4,
+                "temp_min_c": 0.1,
+                "precip_mm": 0,
+                "gust_kmh": 46.1
+              },
+              {
+                "date": "2026-12-10",
+                "temp_max_c": 13.4,
+                "temp_min_c": -0.1,
+                "precip_mm": 0,
+                "gust_kmh": 27.7
+              },
+              {
+                "date": "2026-12-11",
+                "temp_max_c": 17.4,
+                "temp_min_c": 6.4,
+                "precip_mm": 0,
+                "gust_kmh": 58
+              },
+              {
+                "date": "2026-12-12",
+                "temp_max_c": 16.2,
+                "temp_min_c": 4.9,
+                "precip_mm": 0,
+                "gust_kmh": 63.4
+              },
+              {
+                "date": "2026-12-13",
+                "temp_max_c": 9.4,
+                "temp_min_c": 2.8,
+                "precip_mm": 0,
+                "gust_kmh": 37.1
+              },
+              {
+                "date": "2026-12-14",
+                "temp_max_c": 7.3,
+                "temp_min_c": -0.1,
+                "precip_mm": 0,
+                "gust_kmh": 32.8
+              }
+            ]
+          },
+          "error": null
+        },
+        "observations": {
+          "ok": true,
+          "station": "Dodge City Regional Airport (NWS KDDC)",
+          "url": "https://api.weather.gov/stations/KDDC/observations",
+          "readAt": "2026-12-01T18:24:07.120Z",
+          "error": null,
+          "count": 500,
+          "first": "2026-11-27T09:30:00.000Z",
+          "last": "2026-12-01T17:30:00.000Z"
+        },
+        "previousRuns": {
+          "ok": true,
+          "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=37.75&longitude=-100.02&hourly=temperature_2m,precipitation,temperature_2m_previous_day1,precipitation_previous_day1,temperature_2m_previous_day2,precipitation_previous_day2,temperature_2m_previous_day3,precipitation_previous_day3,temperature_2m_previous_day4,precipitation_previous_day4,temperature_2m_previous_day5,precipitation_previous_day5&past_days=7&forecast_days=1&timezone=America%2FChicago",
+          "readAt": "2026-12-01T18:24:07.121Z",
+          "error": null,
+          "hours": 192
+        },
+        "impacts": [
+          {
+            "threshold": {
+              "id": "cold-stress",
+              "label": "cold, minimum of -10 °C or lower",
+              "variable": "temp_min_c",
+              "op": "<=",
+              "value": -10,
+              "action": "raise rations and lay bedding the day before impact"
+            },
+            "byModel": {
+              "ecmwf_ifs025": null,
+              "gfs_seamless": null
+            },
+            "horizonEnd": "2026-12-14",
+            "impactDate": null,
+            "daysToImpact": null,
+            "hoursOfWarning": null,
+            "confidence": "clear",
+            "summary": "no cold, minimum of -10 °C or lower forecast through 2026-12-14"
+          },
+          {
+            "threshold": {
+              "id": "wet-pens",
+              "label": "wet pens, 10 mm or more of precipitation in a day",
+              "variable": "precip_mm",
+              "op": ">=",
+              "value": 10,
+              "action": "scrape pens and stock feed before the impact day"
+            },
+            "byModel": {
+              "ecmwf_ifs025": {
+                "date": "2026-12-06",
+                "value": 29.3
+              },
+              "gfs_seamless": null
+            },
+            "horizonEnd": "2026-12-14",
+            "impactDate": "2026-12-06",
+            "daysToImpact": 5,
+            "hoursOfWarning": 108,
+            "confidence": "one-model",
+            "summary": "wet pens, 10 mm or more of precipitation in a day: in 5 day(s) (2026-12-06, 29.3), forecast by one model only (watch)"
+          }
+        ],
+        "telegraph": [
+          {
+            "key": "dodge-feedlot-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_max_c",
+            "answered": 16,
+            "reference": 20.05,
+            "reference_from": "mean of ECMWF and GFS 3-day max",
+            "tolerance": "±3 °C",
+            "result": "disagrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35a637eef6cdfbcef54b4958efaf35cd6375fc38a7602a095961ac23e3d23e48",
+            "receipt": "0x1634c5cdac46a5240b466861e364f3d2cbba4073a126687d3c27e21598b11f92",
+            "costUsd": 0.01,
+            "latencyMs": 12538,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-forecast",
+            "intent": "WEATHER_FORECAST_GENERAL",
+            "minerId": "20260821",
+            "field": "temp_min_c",
+            "answered": -2.9,
+            "reference": -1.4,
+            "reference_from": "mean of ECMWF and GFS 3-day min",
+            "tolerance": "±3 °C",
+            "result": "agrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35a637eef6cdfbcef54b4958efaf35cd6375fc38a7602a095961ac23e3d23e48",
+            "receipt": "0x1634c5cdac46a5240b466861e364f3d2cbba4073a126687d3c27e21598b11f92",
+            "costUsd": 0.01,
+            "latencyMs": 12538,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "precipitation_mm",
+            "answered": 0,
+            "reference": 1.71,
+            "reference_from": "mean of ECMWF and GFS 3-day total",
+            "tolerance": "±max(5 mm, 50%)",
+            "result": "agrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x269b0a8d42a6426415d401b15c4ebb69d0af0c3c4fc0a0d394f70f90758721f7",
+            "receipt": "0x970e41cd39b28f8ee5ce15d766fdcdad894bb7bd5afe6c7f1e57ba22f61d5f86",
+            "costUsd": 0.01,
+            "latencyMs": 23173,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-storm",
+            "intent": "STORM_ALERT_GENERAL",
+            "minerId": "20260821",
+            "field": "peak_gust_kmh",
+            "answered": 19.1,
+            "reference": 48.05,
+            "reference_from": "mean of ECMWF and GFS 3-day peak gust",
+            "tolerance": "±20 km/h",
+            "result": "disagrees",
+            "echoedLocation": "Dodge City, Kansas, United States",
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x269b0a8d42a6426415d401b15c4ebb69d0af0c3c4fc0a0d394f70f90758721f7",
+            "receipt": "0x970e41cd39b28f8ee5ce15d766fdcdad894bb7bd5afe6c7f1e57ba22f61d5f86",
+            "costUsd": 0.01,
+            "latencyMs": 23173,
+            "error": null
+          },
+          {
+            "key": "dodge-feedlot-verify",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": null,
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 1707705,
+            "error": "The operation was aborted due to timeout"
+          },
+          {
+            "key": "dodge-feedlot-verify-170041",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "170041",
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 993881,
+            "error": "fetch failed"
+          },
+          {
+            "key": "dodge-feedlot-verify-9603",
+            "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+            "minerId": "9603",
+            "field": "temp_max_c",
+            "answered": null,
+            "reference": 15,
+            "reference_from": "Dodge City Regional Airport (NWS KDDC) observed max 2026-11-30",
+            "tolerance": "±2 °C",
+            "result": "unanswered",
+            "echoedLocation": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 4,
+            "error": "fetch failed"
+          }
+        ],
+        "decisions": [
+          {
+            "threshold": "cold-stress",
+            "daysToImpact": null,
+            "impactDate": null,
+            "hoursOfWarning": null,
+            "status": "CLEAR",
+            "action": "no change to plans",
+            "why": [
+              "no cold, minimum of -10 °C or lower forecast through 2026-12-14",
+              "consistent: WEATHER_FORECAST_GENERAL from miner 20260821 (temp_min_c -2.9 over 72 h)"
+            ]
+          },
+          {
+            "threshold": "wet-pens",
+            "daysToImpact": 5,
+            "impactDate": "2026-12-06",
+            "hoursOfWarning": 108,
+            "status": "WATCH",
+            "action": "prepare: scrape pens and stock feed before the impact day; confirm on the next run (impact 2026-12-06)",
+            "why": [
+              "wet pens, 10 mm or more of precipitation in a day: in 5 day(s) (2026-12-06, 29.3), forecast by one model only (watch)",
+              "consistent: STORM_ALERT_GENERAL from miner 20260821 (precipitation_mm 0 over 72 h)"
+            ]
+          }
+        ],
+        "observedDays": [
+          {
+            "date": "2026-11-28",
+            "tmax": 12,
+            "tmin": 1,
+            "samples": 141
+          },
+          {
+            "date": "2026-11-29",
+            "tmax": 11,
+            "tmin": -2,
+            "samples": 107
+          },
+          {
+            "date": "2026-11-30",
+            "tmax": 15,
+            "tmin": -3,
+            "samples": 106
+          }
+        ],
+        "observedRain9am": [],
+        "accountability": {
+          "rows": [
+            {
+              "date": "2026-11-28",
+              "lead": 1,
+              "forecast_tmax": 15.8,
+              "observed_tmax": 12,
+              "error_tmax": 3.8,
+              "forecast_tmin": 3.2,
+              "observed_tmin": 1,
+              "error_tmin": 2.2,
+              "forecast_rain9am": 2.9,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-29",
+              "lead": 1,
+              "forecast_tmax": 7.7,
+              "observed_tmax": 11,
+              "error_tmax": -3.3,
+              "forecast_tmin": -0.4,
+              "observed_tmin": -2,
+              "error_tmin": 1.6,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 1,
+              "forecast_tmax": 13.8,
+              "observed_tmax": 15,
+              "error_tmax": -1.2,
+              "forecast_tmin": -0.7,
+              "observed_tmin": -3,
+              "error_tmin": 2.3,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-28",
+              "lead": 2,
+              "forecast_tmax": 13.5,
+              "observed_tmax": 12,
+              "error_tmax": 1.5,
+              "forecast_tmin": 3.6,
+              "observed_tmin": 1,
+              "error_tmin": 2.6,
+              "forecast_rain9am": 1.4,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-29",
+              "lead": 2,
+              "forecast_tmax": 9.6,
+              "observed_tmax": 11,
+              "error_tmax": -1.4,
+              "forecast_tmin": 2.6,
+              "observed_tmin": -2,
+              "error_tmin": 4.6,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 2,
+              "forecast_tmax": 14.9,
+              "observed_tmax": 15,
+              "error_tmax": -0.1,
+              "forecast_tmin": 2.4,
+              "observed_tmin": -3,
+              "error_tmin": 5.4,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-28",
+              "lead": 3,
+              "forecast_tmax": 12.5,
+              "observed_tmax": 12,
+              "error_tmax": 0.5,
+              "forecast_tmin": 3.7,
+              "observed_tmin": 1,
+              "error_tmin": 2.7,
+              "forecast_rain9am": 0.2,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-29",
+              "lead": 3,
+              "forecast_tmax": 10.4,
+              "observed_tmax": 11,
+              "error_tmax": -0.6,
+              "forecast_tmin": 2.2,
+              "observed_tmin": -2,
+              "error_tmin": 4.2,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 3,
+              "forecast_tmax": 15.3,
+              "observed_tmax": 15,
+              "error_tmax": 0.3,
+              "forecast_tmin": 2.7,
+              "observed_tmin": -3,
+              "error_tmin": 5.7,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-28",
+              "lead": 5,
+              "forecast_tmax": 16.8,
+              "observed_tmax": 12,
+              "error_tmax": 4.8,
+              "forecast_tmin": 6.9,
+              "observed_tmin": 1,
+              "error_tmin": 5.9,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-29",
+              "lead": 5,
+              "forecast_tmax": 12.3,
+              "observed_tmax": 11,
+              "error_tmax": 1.3,
+              "forecast_tmin": 4,
+              "observed_tmin": -2,
+              "error_tmin": 6,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            },
+            {
+              "date": "2026-11-30",
+              "lead": 5,
+              "forecast_tmax": 14.4,
+              "observed_tmax": 15,
+              "error_tmax": -0.6,
+              "forecast_tmin": 1.7,
+              "observed_tmin": -3,
+              "error_tmin": 4.7,
+              "forecast_rain9am": 0,
+              "observed_rain9am": null
+            }
+          ],
+          "maeByLead": {
+            "lead_1d": {
+              "n": 3,
+              "mae_tmax": 2.77,
+              "mae_tmin": 2.03
+            },
+            "lead_2d": {
+              "n": 3,
+              "mae_tmax": 1,
+              "mae_tmin": 4.2
+            },
+            "lead_3d": {
+              "n": 3,
+              "mae_tmax": 0.47,
+              "mae_tmin": 4.2
+            },
+            "lead_5d": {
+              "n": 3,
+              "mae_tmax": 2.23,
+              "mae_tmin": 5.53
+            }
+          }
+        },
+        "ledgerRechecks": [],
+        "ledger": [
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-02",
+            "temp_max_c": 17.6,
+            "temp_min_c": 5.4
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-03",
+            "temp_max_c": 15.1,
+            "temp_min_c": 5.9
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-04",
+            "temp_max_c": 12.7,
+            "temp_min_c": 2.8
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-05",
+            "temp_max_c": 11.6,
+            "temp_min_c": 5.7
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-06",
+            "temp_max_c": 8.6,
+            "temp_min_c": 1.1
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-07",
+            "temp_max_c": 4.8,
+            "temp_min_c": -3.2
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "ecmwf_ifs025",
+            "date": "2026-12-08",
+            "temp_max_c": 5.2,
+            "temp_min_c": -3.9
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-02",
+            "temp_max_c": 22.5,
+            "temp_min_c": 1.6
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-03",
+            "temp_max_c": 15.4,
+            "temp_min_c": 8.5
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-04",
+            "temp_max_c": 14.2,
+            "temp_min_c": 4.8
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-05",
+            "temp_max_c": 18.3,
+            "temp_min_c": 8.8
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-06",
+            "temp_max_c": 9.1,
+            "temp_min_c": 0.3
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-07",
+            "temp_max_c": 12.2,
+            "temp_min_c": -1.6
+          },
+          {
+            "site": "dodge-feedlot",
+            "issuedAt": "2026-12-01T18:24:07.118Z",
+            "issuedLocalDate": "2026-12-01",
+            "model": "gfs_seamless",
+            "date": "2026-12-08",
+            "temp_max_c": 10.1,
+            "temp_min_c": 2.4
+          }
+        ],
+        "costUsd": 0.02,
+        "asks": 5,
+        "latencyMs": 2714149
+      }
+    ]
+  },
+  "signature": {
+    "sha256": "2438ff6ada794d34578cd62314c49154bb1733663a3073a2d4fb447eb44a3083",
+    "message": "Truvian Shield memo sha256:2438ff6ada794d34578cd62314c49154bb1733663a3073a2d4fb447eb44a3083",
+    "signature": "0xd3290c8d1fa7cf108e5102eb9b0fd76e075c9e6d5d617ea8422c1eebc55ed0f67e5a3caa71cba162360b5a3c399cadcddafb0edef945eca325a0f687de2f96c91b",
+    "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+  }
+}
