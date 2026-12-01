@@ -1,0 +1,18 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Truvian",
+  "description": "Decide before you act. Truvian sells Telegraph intelligence to agents and turns it into signed decisions. Any Telegraph V2 intent, answered by the node's top-ranked miner with its escrow receipt and signal, for $0.02 in USDC over x402 on Monad testnet or Solana devnet; signed due diligence for $0.10; and decision desks (token preflight, listing review, holdings proof, settlement, decision investigation, agent work verification) that read the chain first, buy only what it cannot say, apply fixed rules and sign an EIP-191 memo anyone can verify. Runs on testnets today.",
+  "image": "https://truvian.xyz/brand/truvian-header.png",
+  "services": [
+    { "name": "web", "endpoint": "https://truvian.xyz/" },
+    { "name": "x402", "endpoint": "https://truvian.xyz/monad/v1", "version": "2", "network": "eip155:10143" },
+    { "name": "x402", "endpoint": "https://truvian.xyz/solana/v1", "version": "2", "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1" },
+    { "name": "api", "endpoint": "https://truvian.xyz/api/preflight" },
+    { "name": "openapi", "endpoint": "https://truvian.xyz/api/platform/v1/openapi/full" },
+    { "name": "docs", "endpoint": "https://truvian.xyz/docs" }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": ["reputation"]
+}
