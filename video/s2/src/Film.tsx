@@ -13,13 +13,14 @@ import { Agents } from "./scenes/Agents";
 import { Tracks } from "./scenes/Tracks";
 import { UseCases } from "./scenes/UseCases";
 import { Proof } from "./scenes/Proof";
+import { Extension } from "./scenes/Extension";
 import { Unique } from "./scenes/Unique";
 import { Next } from "./scenes/Next";
 import { Close } from "./scenes/Close";
 
 const SCENES: Record<string, React.FC> = {
   open: Open, problem: Problem, telegraph: Telegraph, turn: Turn, how: How, desks: Desks, agents: Agents,
-  tracks: Tracks, usecases: UseCases, proof: Proof, unique: Unique, next: Next, close: Close,
+  tracks: Tracks, usecases: UseCases, extension: Extension, proof: Proof, unique: Unique, next: Next, close: Close,
 };
 const OVERLAP = 0;
 
@@ -72,7 +73,10 @@ function effects(): Fx[] {
     { file: "typing", at: w("agents", "ask") - 4, vol: 0.22 },
     { file: "stamp", at: w("agents", "rejected") + 2, vol: 0.55 },
     { file: "tick", at: w("tracks", "judge,") + 10, vol: 0.3 }, { file: "tick", at: w("tracks", "judge,") + 20, vol: 0.3 },
-    { file: "tick", at: w("usecases", "fifteen") - 6, vol: 0.35 }, { file: "tick", at: w("usecases", "fifteen") + 2, vol: 0.3 },
+    { file: "tick", at: w("usecases", "forty-four") - 6, vol: 0.35 }, { file: "tick", at: w("usecases", "forty-four") + 2, vol: 0.3 },
+    ...[0, 6, 12].map((d) => ({ file: "pop", at: w("extension", "fifteen") + d, vol: 0.22 })),
+    { file: "tick", at: w("extension", "11510.") - 8, vol: 0.35 }, { file: "tick", at: w("extension", "11510.") + 2, vol: 0.3 },
+    { file: "seal", at: w("extension", "11510.") + 14, vol: 0.4 },
     { file: "tick", at: w("proof", "Over") - 4, vol: 0.35 }, { file: "tick", at: w("proof", "Over") + 4, vol: 0.3 }, { file: "tick", at: w("proof", "Over") + 12, vol: 0.25 },
     { file: "click", at: w("unique", "verify") - 4, vol: 0.4 },
     { file: "chime", at: w("unique", "verify") + 8, vol: 0.3 },

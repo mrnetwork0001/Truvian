@@ -11,7 +11,7 @@ const ev = OC.telegraph.evaluators;
 export const Tracks: React.FC = () => {
   const { rel } = useCue("tracks");
   const f = useCurrentFrame();
-  const s2 = rel("We", 1) - 6, s3 = rel("We", 2) - 6, s4 = rel("And", 2) - 6;
+  const s2 = rel("We", 1) - 6, s3 = rel("We", 2) - 6;
   const miners = [
     { at: rel("on-chain"), logo: "logos/ethereum.svg", id: "6194", t: "On-chain truth", m: "six intents · 14 EVM chains and Solana" },
     { at: rel("NVIDIA,"), logo: "logos/nvidia.svg", id: "6234", t: "Translation on NVIDIA", m: "Nemotron 3.5 Super 120B" },
@@ -40,7 +40,7 @@ export const Tracks: React.FC = () => {
           );
         })}
       </Shot>
-      <Shot from={s3} to={s4} mode="dark">
+      <Shot from={s3} mode="dark">
         <Line text="We judge." at={rel("judge,") - 4} every={5} mode="dark" x={160} y={150} align="left" width={800} />
         <div style={{ position: "absolute", left: 160, top: 230 }}><Meta mode="dark">two champion evaluators, judging other teams' miners</Meta></div>
         {[["312", "SMART_CONTRACT_AUDIT", ev["312"].score], ["316", "CORPORATE_REGISTRY_LOOKUP", ev["316"].score]].map(([id, it, sc], i) => (
@@ -55,11 +55,6 @@ export const Tracks: React.FC = () => {
         <Settle at={s3 + 20}>
           <Browser name="champ" url="anjoman.ai/dashboard/explore/wasm/312" width={820} left={950} top={300} startFrom={20} cams={[{ f: 0, rect: { x: 1040, y: 150, w: 560, h: 300 }, z: 2.4 }]} />
         </Settle>
-      </Shot>
-      <Shot from={s4} mode="light">
-        <Plates x={960} y={560} w={150} mode="light" gap={26} at={s4 - 4} />
-        <Line text="And we use it, every day." at={rel("And", 2)} every={5} mode="light" y={760} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 850, textAlign: "center", opacity: ease(f, rel("use") + 6) }}><Meta mode="light">twelve desks on truvian.xyz</Meta></div>
       </Shot>
     </>
   );

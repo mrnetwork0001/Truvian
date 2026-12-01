@@ -11,12 +11,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(import.meta.url), "../..");
-const FPS = 30, MAX = 5280; // 2:56 ceiling
+const FPS = 30, MAX = 5300; // 2:56.7, inside the 177 s score and the 3:00 cap
 const END_HOLD = { close: 120, turn: 40, open: 24 }; // min frames after last word, per scene
-const TRIM_ORDER = ["usecases", "tracks", "agents", "desks", "how", "proof", "next", "telegraph", "problem", "unique", "open"];
+const TRIM_ORDER = ["extension", "usecases", "tracks", "agents", "desks", "how", "proof", "next", "telegraph", "problem", "unique", "open"];
 // Words the voice is given phonetically (script.json `say`) are shown as written.
 const DISPLAY = { troovian: "Truvian", hoonyooen: "Hunyuan", neemo: "NeMo", statseeker: "Statseeker" };
-const MERGE = [[["x", "four", "oh", "two"], "x402"], [["a", "p", "i"], "API"]];
+const MERGE = [[["x", "four", "oh", "two"], "x402"], [["a", "p", "i"], "API"], [["e", "r", "c", "eighty", "oh", "four"], "ERC-8004"], [["eleven", "five", "ten"], "11510"], [["p", "to", "p", "dot", "orgs"], "P2P.org"]];
 const show = (w) => { const k = w.toLowerCase().replace(/[^a-z]/g, ""); return DISPLAY[k] ? w.replace(/[A-Za-z][A-Za-z-]*/, DISPLAY[k]) : w; };
 const script = JSON.parse(readFileSync(join(ROOT, "script.json"), "utf8"));
 const dur = (f) => parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", f]).toString());

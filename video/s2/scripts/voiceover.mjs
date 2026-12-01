@@ -24,10 +24,10 @@ const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : { li
 // Per-line performance direction (overrides merged over the voice settings).
 const OVERRIDES = {
   // The cold open: unhurried, a little hush.
-  open_0: { stability: 0.55, style: 0.25, speed: 1.02 },
-  turn_0: { stability: 0.55, style: 0.3, speed: 1.0 },
+  open_0: { stability: 0.55, style: 0.25, speed: 1.08 },
+  turn_0: { stability: 0.55, style: 0.3, speed: 1.06 },
   // The close: slow and settled.
-  close_0: { stability: 0.6, style: 0.3, speed: 0.95 },
+  close_0: { stability: 0.6, style: 0.3, speed: 1.0 },
 };
 
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;

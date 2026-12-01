@@ -42,5 +42,5 @@ export const TONE: Record<Tone, { bg: string; ink: string; muted: string; line: 
 
 export const SCENE_TONE: Record<string, Tone> = {
   open: "dark", problem: "light", telegraph: "dark", turn: "brand", how: "light", desks: "dark", agents: "light",
-  tracks: "dark", usecases: "light", proof: "dark", unique: "brand", next: "light", close: "dark",
+  tracks: "dark", usecases: "light", extension: "dark", proof: "dark", unique: "brand", next: "light", close: "dark",
 };

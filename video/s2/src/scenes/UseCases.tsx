@@ -21,8 +21,8 @@ export const UseCases: React.FC = () => {
     <>
       <Shot from={0} to={s2} mode="light">
         <Ring logos={["logos/nvidia.svg", "logos/hunyuan.svg", "logos/bytedance.svg", "logos/ethereum.svg", "logos/virtuals.svg", "logos/monad.svg", "logos/solana.svg"]} cx={960} cy={500} r={300} at={4} mode="light" size={96} every={2} />
-        <Flap value="15" at={rel("fifteen") - 6} mode="light" size={130} x="center" y={430} />
-        <Line text="sponsor use cases, built." at={rel("sponsor")} every={4} mode="light" y={870} size={48} />
+        <Flap value="44" at={rel("forty-four") - 6} mode="light" size={130} x="center" y={430} />
+        <Line text="sponsor use cases, built." at={rel("sponsors'")} every={4} mode="light" y={870} size={48} />
       </Shot>
       <Shot from={s2} to={s3} mode="dark">
         <Line text="A NeMo agent stops guessing." at={rel("NeMo") - 4} every={4} mode="dark" y={170} size={52} />
