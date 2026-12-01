@@ -1,6 +1,6 @@
 # Season II submission: field by field
 
-The answers for the Telegraph Season II submission form (closes Tue 1 Dec 2026, 23:59:59 GMT), one block per field, ready to paste. Figures were checked on 30 Nov 2026 and each one links to where it can be checked.
+The answers for the Telegraph Season II submission form (development deadline extended to Thu 3 Dec 2026, 23:59 UTC), one block per field, ready to paste. Figures were checked on 30 Nov 2026 and each one links to where it can be checked.
 
 ---
 
