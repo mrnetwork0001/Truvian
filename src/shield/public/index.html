@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="./tokens.css">
 <link rel="stylesheet" href="./landing.css?v=uc-1">
 <link rel="stylesheet" href="./landing-motion.css">
-<link rel="stylesheet" href="./roadmap.css">
+<link rel="stylesheet" href="./roadmap.css?v=tabs-1">
 <link rel="stylesheet" href="./footer.css">
 </head>
 <body>
@@ -433,38 +433,26 @@
         <p class="sub">Truvian is built to be a paid decision service on Telegraph mainnet. Only the first phase is shipped; the rest are plans, in order, with no dates beyond the end of Season II on 1 Dec 2026. <a href="/docs/roadmap">Read the full roadmap</a></p>
       </header>
       <figure class="fig-frame road" aria-labelledby="road-cap">
-        <figcaption class="fig-cap" id="road-cap"><span><b>FIG. 03</b> · From testnet to mainnet</span><span>Live · In progress · Planned</span></figcaption>
-        <div class="road-rail" aria-hidden="true">
-          <svg class="rail-svg" viewBox="0 0 1000 2" preserveAspectRatio="none" focusable="false"><line class="rail-bg" x1="0" y1="1" x2="1000" y2="1"/><line class="rail-draw" x1="0" y1="1" x2="1000" y2="1" pathLength="1"/></svg>
-          <span class="seg seg-0"></span><span class="seg seg-1"></span><span class="seg seg-2"></span><span class="seg seg-3"></span>
-          <span class="spark"></span>
+        <figcaption class="fig-cap" id="road-cap"><span><b>FIG. 03</b> · From testnet to mainnet</span><span class="rt-legend"><i><span class="rt-dot live"></span>Live</i><i><span class="rt-dot prog"></span>In progress</i><i><span class="rt-dot plan"></span>Planned</i></span></figcaption>
+        <div class="rt" data-rt>
+        <div class="rt-tabs" role="tablist" aria-label="Roadmap phases" hidden><button type="button" class="rt-tab ph-now" role="tab" id="rt-t0" aria-controls="rt-p0" aria-selected="true"><span class="rt-here">You are here</span><small>Now · 10/10 live</small><strong>Season II, on testnet</strong><span class="rt-bar" aria-hidden="true"><span style="width:100%"></span></span></button><button type="button" class="rt-tab ph-next" role="tab" id="rt-t1" aria-controls="rt-p1" aria-selected="false" tabindex="-1"><small>Next · 1/6 live</small><strong>Close the gaps the testnet showed</strong><span class="rt-bar" aria-hidden="true"><span style="width:17%"></span></span></button><button type="button" class="rt-tab ph-launch" role="tab" id="rt-t2" aria-controls="rt-p2" aria-selected="false" tabindex="-1"><small>Mainnet launch · 0/5 live</small><strong>Real money, with limits</strong><span class="rt-bar" aria-hidden="true"><span style="width:0%"></span></span></button><button type="button" class="rt-tab ph-after" role="tab" id="rt-t3" aria-controls="rt-p3" aria-selected="false" tabindex="-1"><small>After · 0/5 live</small><strong>A product teams run every day</strong><span class="rt-bar" aria-hidden="true"><span style="width:0%"></span></span></button></div>
+        <div class="rt-panel ph-now" role="tabpanel" id="rt-p0" aria-labelledby="rt-t0">
+          <p class="rt-k">Now</p><h3>Season II, on testnet <span class="chip live">Live</span></h3>
+          <ul class="rt-items"><li><span class="rt-dot live" aria-hidden="true"></span><span>Twelve desks, from token preflight to watches over a business's counterparties, an advertiser's live ads and checked ad campaigns</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Miner 6194, six intents, EVM chains and Solana</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Miner 6234: translation on NVIDIA models, in its grace period until 7 Dec</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Miners 6266 and 6267: the same translation intent on Tencent Hunyuan and ByteDance Seed, registered 1 Dec</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Selling and evaluating on Virtuals ACP: agent running 24/7, five jobs on Base in real USDC</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Books per job: revenue, Telegraph cost and margin</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Solana devnet settlement and memo anchoring</span><span class="sr-only"> (Live)</span></li></ul>
         </div>
-        <ol class="phases">
-          <li class="ph ph-now" style="--p:0">
-            <span class="node" aria-hidden="true"><span class="pulse"></span></span><span class="here" aria-hidden="true">You are here</span>
-            <p class="ph-k"><span>Now</span><span class="chip live">Live</span></p>
-            <h3>Season II, on testnet</h3>
-            <ul class="ph-items"><li><span class="ph-t">Twelve desks, from token preflight to watches over a business's counterparties, an advertiser's live ads and checked ad campaigns</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6194, six intents, EVM chains and Solana</span><span class="chip live">Live</span></li><li><span class="ph-t">Miner 6234: translation on NVIDIA models, in its grace period until 7 Dec</span><span class="chip live">Live</span></li><li><span class="ph-t">Miners 6266 and 6267: the same translation intent on Tencent Hunyuan and ByteDance Seed, registered 1 Dec</span><span class="chip live">Live</span></li><li><span class="ph-t">Champion evaluators 312 and 316, first on Telegraph's new foundation</span><span class="chip live">Live</span></li><li><span class="ph-t">42 evaluation pairs that reopened scoring for SLA-compliance miners</span><span class="chip live">Live</span></li><li><span class="ph-t">Selling and evaluating on Virtuals ACP: agent running 24/7, five jobs on Base in real USDC</span><span class="chip live">Live</span></li><li><span class="ph-t">Books per job: revenue, Telegraph cost and margin</span><span class="chip live">Live</span></li><li><span class="ph-t">Pay per run over x402, in test USDC on Base Sepolia, and per Telegraph answer settled on Monad testnet</span><span class="chip live">Live</span></li><li><span class="ph-t">Solana devnet settlement and memo anchoring</span><span class="chip live">Live</span></li></ul>
-          </li>
-          <li class="ph ph-next" style="--p:1">
-            <span class="node" aria-hidden="true"><span class="pulse"></span></span>
-            <p class="ph-k"><span>Next</span><span class="chip prog">In progress</span></p>
-            <h3>Close the gaps the testnet showed</h3>
-            <ul class="ph-items"><li><span class="ph-t">Evaluator adapters for more of the intents the desks buy</span><span class="chip prog">In progress</span></li><li><span class="ph-t">Tencent Hunyuan as the agent model</span><span class="chip live">Live</span></li><li><span class="ph-t">Second sources when a security review times out</span><span class="chip plan">Planned</span></li><li><span class="ph-t">A Solana-native market source</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Truvian listed in the ACP marketplace after Virtuals' review</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Desk screens for investigation, work verification and due diligence</span><span class="chip plan">Planned</span></li></ul>
-          </li>
-          <li class="ph ph-launch" style="--p:2">
-            <span class="node" aria-hidden="true"><span class="pulse"></span></span>
-            <p class="ph-k"><span>Mainnet launch</span><span class="chip plan">Planned</span></p>
-            <h3>Real money, with limits</h3>
-            <ul class="ph-items"><li><span class="ph-t">Real-USDC payments over x402 on Base mainnet</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Solana mainnet settlement behind per-customer policies and caps</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Memo anchoring on mainnet</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Uptime monitoring and alerts</span><span class="chip plan">Planned</span></li><li><span class="ph-t">API keys and per-key rate limits</span><span class="chip plan">Planned</span></li></ul>
-          </li>
-          <li class="ph ph-after" style="--p:3">
-            <span class="node" aria-hidden="true"><span class="pulse"></span></span>
-            <p class="ph-k"><span>After</span><span class="chip plan">Planned</span></p>
-            <h3>A product teams run every day</h3>
-            <ul class="ph-items"><li><span class="ph-t">Usage dashboard and audit export</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Webhooks for decisions</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Per-desk policies set by each customer</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Continuous monitoring of holdings and markets</span><span class="chip plan">Planned</span></li><li><span class="ph-t">Volume pricing, with a payer for every desk</span><span class="chip plan">Planned</span></li></ul>
-          </li>
-        </ol>
+        <div class="rt-panel ph-next" role="tabpanel" id="rt-p1" aria-labelledby="rt-t1">
+          <p class="rt-k">Next</p><h3>Close the gaps the testnet showed <span class="chip prog">In progress</span></h3>
+          <ul class="rt-items"><li><span class="rt-dot prog" aria-hidden="true"></span><span>Evaluator adapters for more of the intents the desks buy</span><span class="sr-only"> (In progress)</span></li><li><span class="rt-dot live" aria-hidden="true"></span><span>Tencent Hunyuan as the agent model</span><span class="sr-only"> (Live)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Second sources when a security review times out</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>A Solana-native market source</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Truvian listed in the ACP marketplace after Virtuals' review</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Desk screens for investigation, work verification and due diligence</span><span class="sr-only"> (Planned)</span></li></ul>
+        </div>
+        <div class="rt-panel ph-launch" role="tabpanel" id="rt-p2" aria-labelledby="rt-t2">
+          <p class="rt-k">Mainnet launch</p><h3>Real money, with limits <span class="chip plan">Planned</span></h3>
+          <ul class="rt-items"><li><span class="rt-dot plan" aria-hidden="true"></span><span>Real-USDC payments over x402 on Base mainnet</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Solana mainnet settlement behind per-customer policies and caps</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Memo anchoring on mainnet</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Uptime monitoring and alerts</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>API keys and per-key rate limits</span><span class="sr-only"> (Planned)</span></li></ul>
+        </div>
+        <div class="rt-panel ph-after" role="tabpanel" id="rt-p3" aria-labelledby="rt-t3">
+          <p class="rt-k">After</p><h3>A product teams run every day <span class="chip plan">Planned</span></h3>
+          <ul class="rt-items"><li><span class="rt-dot plan" aria-hidden="true"></span><span>Usage dashboard and audit export</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Webhooks for decisions</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Per-desk policies set by each customer</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Continuous monitoring of holdings and markets</span><span class="sr-only"> (Planned)</span></li><li><span class="rt-dot plan" aria-hidden="true"></span><span>Volume pricing, with a payer for every desk</span><span class="sr-only"> (Planned)</span></li></ul>
+        </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -598,7 +586,7 @@ curl -s https://truvian.xyz/api/preflight \
 
 <script src="./theme.js"></script>
 <script src="./field.js"></script>
-<script src="./landing.js?v=uc-1"></script>
+<script src="./landing.js?v=tabs-1"></script>
 <script src="./desk-switch.js?v=2"></script>
 </body>
 </html>

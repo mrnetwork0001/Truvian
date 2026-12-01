@@ -29,6 +29,41 @@
   var DESK_LONG = { 'token-preflight': 'Token preflight', 'listing-review': 'Listing review', 'holdings-proof': 'Holdings proof', 'settlement-assurance': 'Settlement assurance' };
   var STAMP = { HOLD: 'ok', LIST: 'ok', VERIFIED: 'ok', RELEASE: 'ok', REVIEW: 'review', REJECT: 'reject' };
 
+  /* ---------------- roadmap (FIG. 03): one phase at a time ----------------
+     Without this script the tab row stays hidden and every phase shows. */
+  function roadmapTabs() {
+    var root = document.querySelector('[data-rt]');
+    if (!root) return;
+    var list = root.querySelector('.rt-tabs');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.rt-tab'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    if (!list || !tabs.length) return;
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        if (on) { panels[j].classList.remove('rt-in'); void panels[j].offsetWidth; panels[j].classList.add('rt-in'); }
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, to = null;
+        if (k === 'ArrowRight' || k === 'ArrowDown') to = (i + 1) % n;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') to = (i - 1 + n) % n;
+        else if (k === 'Home') to = 0;
+        else if (k === 'End') to = n - 1;
+        if (to !== null) { e.preventDefault(); select(to, true); }
+      });
+    });
+    list.hidden = false;
+    select(0, false);
+    panels[0].classList.remove('rt-in');
+  }
+
   /* ---------------- sponsor use cases: filter chips and a short first view ----------------
      Without this script every row shows. With it, sponsor chips filter the list and
      "All" shows the first FIRST rows until the reader asks for the rest. */
@@ -323,6 +358,7 @@
   }
 
   useCases();
+  roadmapTabs();
   stats();
   tape(true);
   setInterval(stats, 30000);
@@ -380,10 +416,6 @@
     Array.prototype.forEach.call(document.querySelectorAll(g[0]), function (box) {
       Array.prototype.forEach.call(box.querySelectorAll(':scope > ' + g[1] + ', :scope > tbody > ' + g[1]), function (el, i) { el.style.setProperty('--i', String(i)); });
     });
-  });
-  // roadmap (FIG. 03): each phase's items and chips arrive in order (--j)
-  Array.prototype.forEach.call(document.querySelectorAll('.road .ph-items'), function (list) {
-    Array.prototype.forEach.call(list.children, function (li, j) { li.style.setProperty('--j', String(j)); li.querySelector('.chip') && li.querySelector('.chip').style.setProperty('--j', String(j)); });
   });
 
   // figures that count up once from 0 to the value already on the page
