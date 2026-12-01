@@ -1,0 +1,751 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "OUSG",
+      "name": "Ondo Short-Term U.S. Government Bond Fund",
+      "address": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://docs.ondo.finance/addresses",
+        "issuer": true,
+        "note": "listed as \"The OUSG token\" on Ethereum"
+      },
+      "issuer": {
+        "entity": "Ondo I LP",
+        "jurisdiction": "Delaware, United States",
+        "role": "issuer (limited partnership)",
+        "source": "https://ondo.finance/ousg"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.111Z",
+    "mark": {
+      "supplyWhole": 1106567.138893,
+      "navUsd": 117.454761,
+      "markUsd": 129971578.83,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (OndoOracle.getAssetPrice(OUSG) at 0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094 (issuer-published on chain))",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "PROCEED_WITH_CONDITIONS",
+    "conditions": [
+      "The issuer's docs name 0xcf6958D69d535FD03BD6Df3F4fe6CDcd127D97df for this role; the token's KYC registry (token) is 0x56A5D911052323D688C731d516530878557463e7 at block 26537545. Ask the issuer which list decides who may hold OUSG.",
+      "The issuer entity (Ondo I LP, Delaware, United States) is not confirmed by the registry answer: the registry answer names \"OnDosis AB\", not \"Ondo I LP\". Obtain a certificate of good standing."
+    ],
+    "findings": [
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "OUSG-C21",
+          "OUSG-D6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0x1ceb…f3ff, proxy admin 0xba80…f6d5 (contract, 1849 bytes). The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "OUSG-C5",
+          "OUSG-C6"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "restrictions",
+        "text": "The issuer's docs name 0xcf6958D69d535FD03BD6Df3F4fe6CDcd127D97df for this role; the token's KYC registry (token) is 0x56A5D911052323D688C731d516530878557463e7 at block 26537545. Ask the issuer which list decides who may hold OUSG.",
+        "evidence": [
+          "OUSG-C8",
+          "OUSG-D6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "supply",
+        "text": "Ethereum holds 41.1% of the issuer's stated total (Ondo: current TVL (all chains): $316,160,000).",
+        "evidence": [
+          "OUSG-C4",
+          "OUSG-C18",
+          "OUSG-D3"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "6 of 6 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "OUSG-D1",
+          "OUSG-D2",
+          "OUSG-D3",
+          "OUSG-D4",
+          "OUSG-D5",
+          "OUSG-D6"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "issuer",
+        "text": "The issuer entity (Ondo I LP, Delaware, United States) is not confirmed by the registry answer: the registry answer names \"OnDosis AB\", not \"Ondo I LP\". Obtain a certificate of good standing.",
+        "evidence": [
+          "OUSG-T4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 2 mints (9,535), 2 burns (1,900), 3 transfers (9,732) among 5 addresses.",
+        "evidence": [
+          "OUSG-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "NAV: published on chain by OndoOracle (read at the pinned block); it is updated by Ondo each business day, so it is the issuer's figure, not an independent mark",
+      "Eligibility: accredited investors and qualified purchasers, checked by Ondo at onboarding, not by the chain",
+      "Underlying holdings (BlackRock, Franklin, WisdomTree, Fidelity funds, bank deposits, USDC per Ondo's docs): not on chain"
+    ],
+    "onChain": {
+      "supplyRaw": "1106567138893359347451310",
+      "supplyWhole": 1106567.138893,
+      "decimals": 18,
+      "implementation": "0x1ceb44b6e515abf009e0ccb6ddafd723886cf3ff",
+      "proxyAdmin": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "paused",
+          "meaning": "a paused token cannot move",
+          "value": false,
+          "readId": "OUSG-C7",
+          "profile": null
+        },
+        {
+          "label": "KYC registry (token)",
+          "meaning": "the registry the token checks on every transfer",
+          "value": "0x56A5D911052323D688C731d516530878557463e7",
+          "readId": "OUSG-C8",
+          "profile": null
+        },
+        {
+          "label": "KYC requirement group",
+          "meaning": "the KYC group a holder must be in",
+          "value": "1",
+          "readId": "OUSG-C9",
+          "profile": null
+        },
+        {
+          "label": "default admin (role member 0)",
+          "meaning": "holds DEFAULT_ADMIN_ROLE: can grant every other role",
+          "value": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+          "readId": "OUSG-C10",
+          "profile": {
+            "address": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+            "codeBytes": 171,
+            "safe": {
+              "threshold": 4,
+              "owners": 7
+            }
+          }
+        },
+        {
+          "label": "default admin count",
+          "meaning": "how many addresses hold DEFAULT_ADMIN_ROLE",
+          "value": "1",
+          "readId": "OUSG-C14",
+          "profile": null
+        },
+        {
+          "label": "proxy admin",
+          "meaning": "can replace the token's code (upgrade)",
+          "value": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+          "readId": "OUSG-C6",
+          "profile": {
+            "address": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+            "codeBytes": 1849,
+            "safe": null
+          }
+        }
+      ],
+      "holderProbe": {
+        "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+        "balanceWhole": 65856.58109,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 3,
+        "mints": 2,
+        "burns": 2,
+        "mintedWhole": 9534.934303,
+        "burnedWhole": 1900,
+        "movedWhole": 9731.644231,
+        "counterparties": 5,
+        "topRecipients": [
+          {
+            "address": "0x44cea07ff231a66cf3689cf4e4e1cf9f831e3988",
+            "receivedWhole": 7831.644231
+          },
+          {
+            "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+            "receivedWhole": 7831.644231
+          },
+          {
+            "address": "0x93358db73b6cd4b98d89c8f5f230e81a95c2643a",
+            "receivedWhole": 1900
+          },
+          {
+            "address": "0xd9c164b73e4f7b4940bce326b64eb861eb4bc92b",
+            "receivedWhole": 1703.290071
+          }
+        ],
+        "largest": {
+          "tx": "0x0aa389a7b780e61c173c53d6d030ed554086f0d0c556444ff057cff7abd5250f",
+          "block": "26493013",
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x44cEa07Ff231a66cF3689Cf4E4E1cf9f831e3988",
+          "whole": 7831.644231
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 1106567.1388933593,
+        "chain": 1106567.138893,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": 53,
+        "chain": null,
+        "status": "unchecked"
+      },
+      "balance": {
+        "answered": 65856.581091,
+        "chain": 65856.58109,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "different-entity",
+        "legalName": "OnDosis AB",
+        "registrationId": "549300GSVOLIE7XGGH45",
+        "jurisdiction": "Delaware, United States",
+        "active": false,
+        "note": "the registry answer names \"OnDosis AB\", not \"Ondo I LP\""
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "OUSG-C1",
+          "what": "token name",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "name()",
+          "block": "26537545",
+          "value": "Ondo Short-Term U.S. Government Bond Fund",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C2",
+          "what": "token symbol",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "OUSG",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C3",
+          "what": "token decimals",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 18,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C4",
+          "what": "total supply",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "1106567138893359347451310",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0x1ceb44b6e515abf009e0ccb6ddafd723886cf3ff",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C7",
+          "what": "paused",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "paused()",
+          "block": "26537545",
+          "value": false,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C8",
+          "what": "KYC registry (token)",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "kycRegistry()",
+          "block": "26537545",
+          "value": "0x56A5D911052323D688C731d516530878557463e7",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "OUSG-C9",
+          "what": "KYC requirement group",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "kycRequirementGroup()",
+          "block": "26537545",
+          "value": "1",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C10",
+          "what": "default admin (role member 0)",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "getRoleMember(0x0000000000000000000000000000000000000000000000000000000000000000,0)",
+          "block": "26537545",
+          "value": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C11",
+          "what": "default admin (role member 0): is it a contract?",
+          "contract": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 171,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C12",
+          "what": "default admin (role member 0): Safe threshold",
+          "contract": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": "4",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C13",
+          "what": "default admin (role member 0): Safe owners",
+          "contract": "0xAEd4caF2E535D964165B4392342F71bac77e8367",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": [
+            "0x74a4C329AA5a6BFa16bD32BAf37209f4C632173D",
+            "0x189D409b807aC1949Fe82c143270992FE9457607",
+            "0x59702bb067EeAe05aC2C1B8c6F30DffD1cc29893",
+            "0x60F030d621a4Ab27DfF024a8e43eB36e2D95FB02",
+            "0xaA1E4eef723ceaDd137B3AD39ea540dA4B092f8e",
+            "0x020679fF2Bc53758bEbAD1bBe0ab0CF7c1beD241",
+            "0x40482b9538A418cB62B92F14cC13D20092b3DbB4"
+          ],
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "OUSG-C14",
+          "what": "default admin count",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "getRoleMemberCount(0x0000000000000000000000000000000000000000000000000000000000000000)",
+          "block": "26537545",
+          "value": "1",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C15",
+          "what": "proxy admin: is it a contract?",
+          "contract": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 1849,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C16",
+          "what": "proxy admin: Safe threshold",
+          "contract": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getThreshold\" reverted.; eth-pokt.nodies.app: The contract function \"getThreshold\" reverted.; 1.rpc.thirdweb.com: The contract function \"getThreshold\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getThreshold\" reverted.)"
+        },
+        {
+          "id": "OUSG-C17",
+          "what": "proxy admin: Safe owners",
+          "contract": "0xba80aa44cc25e85cc30359150dfb1c7d041cf6d5",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getOwners\" reverted.; eth-pokt.nodies.app: The contract function \"getOwners\" reverted.; 1.rpc.thirdweb.com: The contract function \"getOwners\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getOwners\" reverted.)"
+        },
+        {
+          "id": "OUSG-C18",
+          "what": "NAV: OndoOracle.getAssetPrice(OUSG)",
+          "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+          "call": "getAssetPrice(0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92)",
+          "block": "26537545",
+          "value": "117454761000000000000",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "OUSG-C19",
+          "what": "balance of 0x44cea07ff231a66cf3689cf4e4e1cf9f831e3988 (largest recent recipient)",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "balanceOf(0x44cea07ff231a66cf3689cf4e4e1cf9f831e3988)",
+          "block": "26537545",
+          "value": "0",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "OUSG-C20",
+          "what": "balance of 0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437 (largest recent recipient)",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "balanceOf(0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437)",
+          "block": "26537545",
+          "value": "65856581090998318067440",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "OUSG-C21",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000000000000000) from 0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "OUSG-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 2,
+            "burns": 2,
+            "transfers": 3
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "OUSG-D1",
+          "topic": "issuer",
+          "quote": "The issuer of OUSG is Ondo I LP, a Delaware (USA) limited partnership.",
+          "url": "https://ondo.finance/ousg",
+          "asOf": null,
+          "marker": "Ondo I LP",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "3d1cb5fb9c87137af04409944b4b81b932170390b696d0055236f5ed6346dca2",
+            "bytes": 590419,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "OUSG-D2",
+          "topic": "eligibility",
+          "quote": "available solely to persons who are accredited investors ... and qualified purchasers",
+          "url": "https://ondo.finance/ousg",
+          "asOf": null,
+          "marker": "qualified purchasers",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "3d1cb5fb9c87137af04409944b4b81b932170390b696d0055236f5ed6346dca2",
+            "bytes": 590419,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "OUSG-D3",
+          "topic": "fees",
+          "quote": "Instant Redemption, 0% Fee ... Management fees are capped at 0.15% and waived until January 1, 2027.",
+          "url": "https://ondo.finance/ousg",
+          "asOf": null,
+          "marker": "waived until January 1, 2027",
+          "readBy": "raw",
+          "extract": {
+            "label": "tvl",
+            "pattern": "Current TVL\\s*\\$\\s*([\\d.,]+\\s*[MB])"
+          },
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "3d1cb5fb9c87137af04409944b4b81b932170390b696d0055236f5ed6346dca2",
+            "bytes": 590419,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": {
+            "label": "tvl",
+            "value": "316.16M"
+          }
+        },
+        {
+          "id": "OUSG-D4",
+          "topic": "redemption",
+          "quote": "The minimum for instant redemptions is $5K; the minimum for non-instant redemption is $50K.",
+          "url": "https://docs.ondo.finance/qualified-access-products/ousg/redeeming.md",
+          "asOf": null,
+          "marker": "the minimum for non-instant redemption",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "b7c515ed38ab89bc3a51e14fb8fe4b52ef8bad6f1f9b11c192879e15d8547cdb",
+            "bytes": 3088,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "OUSG-D5",
+          "topic": "redemption",
+          "quote": "If you do an instant redemption, the redemption takes place as an atomic transaction so you will receive your USDC at the same time as you send in your OUSG for redemption.",
+          "url": "https://docs.ondo.finance/qualified-access-products/ousg/redeeming.md",
+          "asOf": null,
+          "marker": "atomic transaction",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "b7c515ed38ab89bc3a51e14fb8fe4b52ef8bad6f1f9b11c192879e15d8547cdb",
+            "bytes": 3088,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "OUSG-D6",
+          "topic": "transfers",
+          "quote": "OndoIDRegistry 0xcf6958D69d535FD03BD6Df3F4fe6CDcd127D97df: \"Addresses that can hold OUSG are stored via this contract\"",
+          "url": "https://docs.ondo.finance/addresses",
+          "asOf": null,
+          "marker": "0xcf6958D69d535FD03BD6Df3F4fe6CDcd127D97df",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "1a0b6f9378e2b6023d408699d7eaf1c18b728ec5f41ddb8d412821a25706237f",
+            "bytes": 347932,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "OUSG-T1",
+          "key": "supply-OUSG",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "OUSG 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92 on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0xb22c72152f8ad9e19c9072f7c7aab259b3e461ce8a76ab93ecbce92f1d2c6236",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa3d52fc661459f30c353dd4dc5b506ecc55918f506458d7a3a0c52ebd3f62058",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 1106567.1388933593
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "OUSG-T2",
+          "key": "balance-OUSG",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+            "chain": "Ethereum",
+            "token": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0xc1f87b1ab37f73b8a7fb6048dd0a55f8c41a8479a3a3f67d0e93f73ba27de624",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xeccc6b23afa078ccb73d0e0221c01de190c0b2de4d394076566b46ec228b999f",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+            "chain": "ethereum",
+            "balance": 65856.581091,
+            "token_symbol": "OUSG",
+            "as_of": "2026-12-01T20:32:47.228Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "OUSG-T3",
+          "key": "holders-OUSG",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+            "chain": "Ethereum"
+          },
+          "ok": true,
+          "minerId": "73102",
+          "servedRank": 1,
+          "receipt": "0x8eee935d312b616a6a28a2c39084601f8574b20222275f1ac6dc2c1d6ef2f662",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x42e137d0084dbf3981ed6410001ec6370f82e32fa0a0babd4de3970c9425f470",
+          "costUsd": 0.01,
+          "fields": {
+            "token": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+            "chain": "ethereum",
+            "holders_count": 53,
+            "token_symbol": "OUSG"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "OUSG-T4",
+          "key": "registry-ondo-i-lp",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Ondo I LP",
+            "jurisdiction": "Delaware, United States"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x07b3fee4bba58c7a2254a6d82a29d333479ae2b3dd78f68596fbcaaeb36fdd42",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x435cee17f055d0dfc9d5bafc6b9ef826586ea39d106a4e310e8bd20345798013",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "OnDosis AB",
+            "registration_id": "549300GSVOLIE7XGGH45",
+            "active": false,
+            "jurisdiction": "Delaware, United States",
+            "registered_address": "C/O GoCo House, 5 tr, Gemenskapens gata 9, Mölndal, SE-O, 431 53, SE",
+            "incorporated": "2017-05-23"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "OUSG-T5",
+          "key": "watch-OUSG",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ondo Finance OUSG tokenized treasury fund"
+          },
+          "ok": true,
+          "minerId": "4433",
+          "servedRank": 1,
+          "receipt": "0xb9961b20d0ad16f732a684faab074ce4f07a7a4047e1cd4bb87b3a2283319bfd",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a9414d1892d3df0db97b321af5a4caffab31b176113571f2a4a040aba9d03d9",
+          "costUsd": 0.01,
+          "fields": {
+            "answer": "Recent coverage of Ondo Finance OUSG tokenized treasury fund includes: \"Tokenized Treasuries on the XRPL: Ondo’s OUSG Unlocks Institutional Finance with RLUSD Settlements\" (genfinity.io, 11 June 2025); \"World Liberty-backed Ondo Finance launches first tokenized Treasury fund on Sei\" (The Block, 17 July 2025); \"Ondo Finance Launches 24/7 Conversions Between OUSG and PayPal USD (PYUSD)\" (Ondo Finance, 15 May 2025); \"Ondo Finance Expands Institutional Reach with OUSG Deployment on the XRP Ledger\" (Ondo Finance, 28 January 2025); \"OUSG is Now Available on Assetera: Expanding Access to Tokenized US Treasuries in Europe\" (Ondo Finance, 20 February 2025).",
+            "result_count": 5,
+            "sources": [
+              "https://www.tmcnet.com/usubmit/2026/11/17/10483451.htm",
+              "https://cryptobriefing.com/ondo-finance-becomes-worlds-largest-tokenization-platform/"
+            ],
+            "brief": "Ondo Finance launched OUSG Treasury on XRPL and Sei, with PYUSD conversions."
+          },
+          "error": null,
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.05,
+      "telegraphAsks": 5,
+      "chainReads": 22,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "72e4a3301392289f3f19683cb430d8ce9e3aa360f3aafe4ac9ebb8cde4b16df4",
+  "message": "Truvian Shield memo sha256:72e4a3301392289f3f19683cb430d8ce9e3aa360f3aafe4ac9ebb8cde4b16df4",
+  "signature": "0x7bfe45f1e618086e2a853427a1b9f723023a784a78e8a485968bb5f01f5e70767846f22bae41c00a9f160a16cb9fee2ae8542056524c508e4808b1e62f6984071c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,630 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "USYC",
+      "name": "US Yield Coin",
+      "address": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://developers.circle.com/tokenized/usyc/smart-contracts",
+        "issuer": true,
+        "note": "Circle developer docs"
+      },
+      "issuer": {
+        "entity": "Circle International Bermuda Limited (for Hashnote International Short Duration Yield Fund Ltd., a CIMA-licensed Cayman fund)",
+        "jurisdiction": "Bermuda",
+        "role": "issuer, regulated by the Bermuda Monetary Authority",
+        "source": "https://developers.circle.com/tokenized/usyc/overview.md"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.128Z",
+    "mark": {
+      "supplyWhole": 28445111.371168,
+      "navUsd": 1.14548031,
+      "markUsd": 32583314.99,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (USYC oracle (Circle docs) at 0x74f2199AEb743f68f05943e5715A33EaF2b61f53 (issuer-published on chain))",
+      "navUpdatedAt": "2026-12-01T13:39:47.000Z",
+      "currency": "USD"
+    },
+    "decision": "PROCEED_IF_ELIGIBLE",
+    "conditions": [],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's balance for 0xed96e247655361031aee6514cd1b89c7141b59d5 (0) differs from balanceOf at block 26537545 (20,683): rejected.",
+        "evidence": [
+          "USYC-T2",
+          "USYC-C17"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "USYC-C18"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "control",
+        "text": "owner (0x13FF…2dD6) is a single key (no contract code, so no multisig); its role: token owner.",
+        "evidence": [
+          "USYC-C7"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0xbf0f…eb92. The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "USYC-C5"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "5 of 5 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "USYC-D1",
+          "USYC-D2",
+          "USYC-D3",
+          "USYC-D4",
+          "USYC-D5"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"Circle International Bermuda Limited\" is registered and active (254900HOS8Z6JFRRCO30).",
+        "evidence": [
+          "USYC-T3"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 8 mints (100,550,720), 5 burns (101,017,552), 3 transfers (100,408,388) among 4 addresses.",
+        "evidence": [
+          "USYC-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "Eligibility: non-US entities only (Regulation S), enforced at onboarding and by on-chain entitlements",
+      "Minimums and fees: not stated on the Circle pages read"
+    ],
+    "onChain": {
+      "supplyRaw": "28445111371168",
+      "supplyWhole": 28445111.371168,
+      "decimals": 6,
+      "implementation": "0xbf0f2f3aad6b99893d80c550fbacec915545eb92",
+      "proxyAdmin": null,
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "owner",
+          "meaning": "token owner",
+          "value": "0x13FF8Cabb86eDf94a2dF4f98773bda4005182dD6",
+          "readId": "USYC-C7",
+          "profile": {
+            "address": "0x13FF8Cabb86eDf94a2dF4f98773bda4005182dD6",
+            "codeBytes": 0,
+            "safe": null
+          }
+        },
+        {
+          "label": "authority",
+          "meaning": "the authority contract that gates calls (entitlements)",
+          "value": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+          "readId": "USYC-C9",
+          "profile": {
+            "address": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+            "codeBytes": 183,
+            "safe": null
+          }
+        }
+      ],
+      "holderProbe": {
+        "address": "0xed96e247655361031aee6514cd1b89c7141b59d5",
+        "balanceWhole": 20683.207352,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 3,
+        "mints": 8,
+        "burns": 5,
+        "mintedWhole": 100550719.664416,
+        "burnedWhole": 101017551.50912,
+        "movedWhole": 100408388.402286,
+        "counterparties": 4,
+        "topRecipients": [
+          {
+            "address": "0x231d51f23dad8a58b867c47884e88e6e122f3f12",
+            "receivedWhole": 100408388.402286
+          },
+          {
+            "address": "0xfd78ee919681417d192449715b2594ab58f5d002",
+            "receivedWhole": 100408388.402286
+          },
+          {
+            "address": "0xed96e247655361031aee6514cd1b89c7141b59d5",
+            "receivedWhole": 141169.315844
+          },
+          {
+            "address": "0x19ff1184fa488acfbcd26eb978e13854bfdbac68",
+            "receivedWhole": 1161.946286
+          }
+        ],
+        "largest": {
+          "tx": "0x51b9aa1ff526fc5656e5770a67ed5d11d9104d2094507ac8f88f94024baeff4d",
+          "block": "26505617",
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0x231d51f23DaD8A58B867C47884e88E6E122F3F12",
+          "whole": 43663567.995214
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 28445111.371168,
+        "chain": 28445111.371168,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": null,
+        "chain": null,
+        "status": "not asked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 20683.207352,
+        "deviationPct": -100,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "Circle International Bermuda Limited",
+        "registrationId": "254900HOS8Z6JFRRCO30",
+        "jurisdiction": "BM",
+        "active": true,
+        "note": "\"Circle International Bermuda Limited\" is registered and active (254900HOS8Z6JFRRCO30)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "USYC-C1",
+          "what": "token name",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "name()",
+          "block": "26537545",
+          "value": "US Yield Coin",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C2",
+          "what": "token symbol",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "USYC",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C3",
+          "what": "token decimals",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 6,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C4",
+          "what": "total supply",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "28445111371168",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0xbf0f2f3aad6b99893d80c550fbacec915545eb92",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C7",
+          "what": "owner",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "owner()",
+          "block": "26537545",
+          "value": "0x13FF8Cabb86eDf94a2dF4f98773bda4005182dD6",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C8",
+          "what": "owner: is it a contract?",
+          "contract": "0x13FF8Cabb86eDf94a2dF4f98773bda4005182dD6",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 0,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C9",
+          "what": "authority",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "authority()",
+          "block": "26537545",
+          "value": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C10",
+          "what": "authority: is it a contract?",
+          "contract": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 183,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C11",
+          "what": "authority: Safe threshold",
+          "contract": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getThreshold\" reverted.; eth-pokt.nodies.app: The contract function \"getThreshold\" reverted.; 1.rpc.thirdweb.com: The contract function \"getThreshold\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getThreshold\" reverted.)"
+        },
+        {
+          "id": "USYC-C12",
+          "what": "authority: Safe owners",
+          "contract": "0x902D906b8d988092213bE799B18Bd2cbd64F808C",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getOwners\" reverted.; eth-pokt.nodies.app: The contract function \"getOwners\" reverted.; 1.rpc.thirdweb.com: The contract function \"getOwners\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getOwners\" reverted.)"
+        },
+        {
+          "id": "USYC-C13",
+          "what": "NAV: USYC oracle (Circle docs)",
+          "contract": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "call": "latestRoundData()",
+          "block": "26537545",
+          "value": [
+            "564",
+            "1145480306133797168",
+            "1796132387",
+            "1796132387",
+            "564"
+          ],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C14",
+          "what": "NAV: USYC oracle (Circle docs) description",
+          "contract": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "call": "description()",
+          "block": "26537545",
+          "value": "USYC / USD",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C15",
+          "what": "balance of 0x231d51f23dad8a58b867c47884e88e6e122f3f12 (largest recent recipient)",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "balanceOf(0x231d51f23dad8a58b867c47884e88e6e122f3f12)",
+          "block": "26537545",
+          "value": "0",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C16",
+          "what": "balance of 0xfd78ee919681417d192449715b2594ab58f5d002 (largest recent recipient)",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "balanceOf(0xfd78ee919681417d192449715b2594ab58f5d002)",
+          "block": "26537545",
+          "value": "0",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C17",
+          "what": "balance of 0xed96e247655361031aee6514cd1b89c7141b59d5 (largest recent recipient)",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "balanceOf(0xed96e247655361031aee6514cd1b89c7141b59d5)",
+          "block": "26537545",
+          "value": "20683207352",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C18",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000) from 0xed96e247655361031aee6514cd1b89c7141b59d5",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USYC-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 8,
+            "burns": 5,
+            "transfers": 3
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "USYC-D1",
+          "topic": "issuer",
+          "quote": "USYC is issued by Circle International Bermuda Limited, regulated by the Bermuda Monetary Authority (BMA), and represents an interest in a Cayman Islands mutual fund licensed by the Cayman Islands Monetary Authority (CIMA).",
+          "url": "https://developers.circle.com/tokenized/usyc/overview.md",
+          "asOf": null,
+          "marker": "Circle International Bermuda Limited",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "dcf96d4b797740a992c1b7c5bec1027cbe6e099a640c40fabd0962d726b154a3",
+            "bytes": 6261,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USYC-D2",
+          "topic": "eligibility",
+          "quote": "USYC is available only to entities that are not U.S. Persons, as defined in Regulation S under the Securities Act of 1933. Eligibility restrictions apply.",
+          "url": "https://developers.circle.com/tokenized/usyc/overview.md",
+          "asOf": null,
+          "marker": "not U.S. Persons",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "dcf96d4b797740a992c1b7c5bec1027cbe6e099a640c40fabd0962d726b154a3",
+            "bytes": 6261,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USYC-D3",
+          "topic": "redemption",
+          "quote": "USYC positions are entered or exited by exchanging USDC. Subscriptions and redemptions settle atomically in real time (T+0).",
+          "url": "https://developers.circle.com/tokenized/usyc/overview.md",
+          "asOf": null,
+          "marker": "settle atomically in real time (T+0)",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "dcf96d4b797740a992c1b7c5bec1027cbe6e099a640c40fabd0962d726b154a3",
+            "bytes": 6261,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USYC-D4",
+          "topic": "nav",
+          "quote": "The token price and fund holdings are published through an onchain Oracle.",
+          "url": "https://developers.circle.com/tokenized/usyc/overview.md",
+          "asOf": null,
+          "marker": "published through an onchain Oracle",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "dcf96d4b797740a992c1b7c5bec1027cbe6e099a640c40fabd0962d726b154a3",
+            "bytes": 6261,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USYC-D5",
+          "topic": "address",
+          "quote": "USYC 0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b; Oracle 0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "url": "https://developers.circle.com/tokenized/usyc/smart-contracts",
+          "asOf": null,
+          "marker": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "2591df0f530c5de04b2d90d0ee284640aa16caeb39d5542332a0c382b6688026",
+            "bytes": 175814,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "USYC-T1",
+          "key": "supply-USYC",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USYC 0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0x17f27f38c6b691662c3593051d6f7a06041b31c73070310871c8e6c0d44d2d75",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf5732f123e60e8c701a792d1f367eaa3b8ee23d71d91e707687ed4bfaec16b56",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 28445111.371168
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USYC-T2",
+          "key": "balance-USYC",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0xed96e247655361031aee6514cd1b89c7141b59d5",
+            "chain": "Ethereum",
+            "token": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0x3a093c3092d20b0509a0fb5ee003abbc07052309a6bfeaea9912c5b3347f85fa",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8ab8bd06c79298d1bef2062337ae8c753d52ae3594d7497328b1b64067caabe1",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "ETH",
+            "as_of": "2026-12-01T20:34:56.595Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USYC-T3",
+          "key": "registry-circle-international-bermuda",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Circle International Bermuda Limited",
+            "jurisdiction": "Bermuda"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x58d88a7e3a671c126ef910529edc55c9b4df3cec2d6692f56039e5552223b4d0",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x211b0106dd3f82e7691c76fb844f0ae2f238f65945e5c0a314b136a67f9cd837",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "Circle International Bermuda Limited",
+            "registration_id": "254900HOS8Z6JFRRCO30",
+            "active": true,
+            "jurisdiction": "BM",
+            "registered_address": "C/O Aester Limited, 3rd Floor, 73 Front Street, Pembroke, Hamilton, HM 12, BM",
+            "incorporated": "2019-07-04"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USYC-T4",
+          "key": "watch-USYC",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Circle USYC tokenized money market fund"
+          },
+          "ok": true,
+          "minerId": "4433",
+          "servedRank": 1,
+          "receipt": "0x716d43c57b9b6c17fb3103f1699f5ccd9501a4e7b11439886fb97e7a6f2affe0",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa12060cfb4649b303a06506efea110290197d8faee11f5f1cc3a0e9bec14914c",
+          "costUsd": 0.01,
+          "fields": {
+            "answer": "News coverage of Circle USYC tokenized money market fund could not be searched because the news index did not respond.",
+            "result_count": 0,
+            "sources": [
+              "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLWw4eGZscktRc19NR1pQVWdtcDRRUUVzbmRtRE9aWV9VMnhhRkdXY0c2ZndfaS1wUy1CaVA4b0RZMWZQcU5aa092RjE3UmlROFF1a2RuRmFXYUpqemNxaS1NZEozaVhBT21fZC1iRTRHSzFGMWFqNFJkVXRkcWpYcQ?oc=5",
+              "https://cryptobriefing.com/tokenized-funds-37-8b-tbill-funds-lead/"
+            ],
+            "brief": "News coverage of Circle USYC tokenized money market fund could not be searched."
+          },
+          "error": null,
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.04,
+      "telegraphAsks": 4,
+      "chainReads": 19,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "91e8e69c2f4875e7d0ec6b412689113c567397eb14647ff4d3e01f9c7c150727",
+  "message": "Truvian Shield memo sha256:91e8e69c2f4875e7d0ec6b412689113c567397eb14647ff4d3e01f9c7c150727",
+  "signature": "0x626f042e6a7f893044fabaa48cbd9927a68d7dd309894073706606e2d5b3017e537c90a4224787dc2dbd0efc76593dbb2eb3dd951f57ab1ba7af827df869bd241b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

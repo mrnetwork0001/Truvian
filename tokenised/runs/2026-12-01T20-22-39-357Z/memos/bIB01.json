@@ -1,0 +1,773 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "bIB01",
+      "name": "Backed IB01 $ Treasury Bond 0-1yr",
+      "address": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://assets.backed.fi/products/bib01",
+        "issuer": true,
+        "note": "Ethereum entry under \"Smart Contracts\" on the product page"
+      },
+      "issuer": {
+        "entity": "Backed Assets (JE) Limited",
+        "jurisdiction": "Jersey",
+        "role": "issuer; tokenizer Backed Finance AG",
+        "source": "https://assets.backed.fi/products/bib01"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.124Z",
+    "mark": {
+      "supplyWhole": 45326.803,
+      "navUsd": null,
+      "markUsd": null,
+      "basis": "no mark: bIB01 tracks the iShares $ Treasury Bond 0-1yr UCITS ETF (IE00BGSF1X88); its price is not on chain",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "REDEEM_OR_EXIT",
+    "conditions": [
+      "the issuer terminates the product in 30 days: redeem with the issuer or sell before then; do not accept it as new collateral"
+    ],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's supply answer (68,915,124,137) differs from totalSupply at block 26537545 (45,327) by 152040457.8494%: rejected, the chain is used.",
+        "evidence": [
+          "bIB01-T1",
+          "bIB01-C4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "A transfer from a holder to a fresh address would go through at block 26537545: the chain enforces no allowlist (the issuer pages read say nothing either way).",
+        "evidence": [
+          "bIB01-C26"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "control",
+        "text": "burner (0x5F7A…a2aD) is a single key (no contract code, so no multisig); its role: can burn.",
+        "evidence": [
+          "bIB01-C15"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0x28a0…aeda, proxy admin 0xf205…5644 (contract, 1855 bytes). The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "bIB01-C5",
+          "bIB01-C6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "1 of 4 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "bIB01-D4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"Backed Assets (JE) Limited\" is registered and active (152608).",
+        "evidence": [
+          "bIB01-T3"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "status",
+        "text": "Telegraph news mention: terminat. Read: \"No news articles covering Backed Finance bTokens termination were found. No news articles covering Backed Finance bTokens termination were found.\"",
+        "evidence": [
+          "bIB01-T4"
+        ]
+      },
+      {
+        "severity": "act",
+        "topic": "status",
+        "text": "The issuer terminates bIB01 on 2026-12-31 (30 days after this memo); 45,327 tokens are still outstanding on Ethereum at block 26537545.",
+        "evidence": [
+          "bIB01-C4",
+          "bIB01-D2"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 0 mints (0), 0 burns (0), 7 transfers (0.0002) among 8 addresses.",
+        "evidence": [
+          "bIB01-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "Price: the ETF trades off chain; no on-chain NAV, so no mark is struck",
+      "Termination: every bToken ends on 31 December 2026; holders must redeem with the issuer (no fee, per the notice) or sell before then",
+      "Eligibility: qualified investors, not US persons; the chain enforces only a sanctions oracle"
+    ],
+    "onChain": {
+      "supplyRaw": "45326803000001158878263",
+      "supplyWhole": 45326.803,
+      "decimals": 18,
+      "implementation": "0x28a0b491650fe761c8a66528422bc7ca24ecaeda",
+      "proxyAdmin": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "owner",
+          "meaning": "can set minter, burner, pauser and the sanctions list",
+          "value": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+          "readId": "bIB01-C7",
+          "profile": {
+            "address": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+            "codeBytes": 171,
+            "safe": {
+              "threshold": 2,
+              "owners": 3
+            }
+          }
+        },
+        {
+          "label": "minter",
+          "meaning": "can mint",
+          "value": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "readId": "bIB01-C11",
+          "profile": {
+            "address": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+            "codeBytes": 171,
+            "safe": {
+              "threshold": 2,
+              "owners": 3
+            }
+          }
+        },
+        {
+          "label": "burner",
+          "meaning": "can burn",
+          "value": "0x5F7A4c11bde4f218f0025Ef444c369d838ffa2aD",
+          "readId": "bIB01-C15",
+          "profile": {
+            "address": "0x5F7A4c11bde4f218f0025Ef444c369d838ffa2aD",
+            "codeBytes": 0,
+            "safe": null
+          }
+        },
+        {
+          "label": "pauser",
+          "meaning": "can pause transfers",
+          "value": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "readId": "bIB01-C17",
+          "profile": {
+            "address": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+            "codeBytes": 171,
+            "safe": {
+              "threshold": 2,
+              "owners": 3
+            }
+          }
+        },
+        {
+          "label": "sanctions list",
+          "meaning": "sanctions oracle checked on transfer",
+          "value": "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
+          "readId": "bIB01-C21",
+          "profile": null
+        },
+        {
+          "label": "proxy admin",
+          "meaning": "can replace the token's code (upgrade)",
+          "value": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+          "readId": "bIB01-C6",
+          "profile": {
+            "address": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+            "codeBytes": 1855,
+            "safe": null
+          }
+        }
+      ],
+      "holderProbe": {
+        "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+        "balanceWhole": 0,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": true,
+          "returned": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "revert": null
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 7,
+        "mints": 0,
+        "burns": 0,
+        "mintedWhole": 0,
+        "burnedWhole": 0,
+        "movedWhole": 0.000249,
+        "counterparties": 8,
+        "topRecipients": [
+          {
+            "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+            "receivedWhole": 0.000099
+          },
+          {
+            "address": "0x7e1252e762c8b72e0553b0291a5814efb21b628f",
+            "receivedWhole": 0.000099
+          },
+          {
+            "address": "0x08f498ad4952628546d8ee700605b9131a0c6e8e",
+            "receivedWhole": 0.00001
+          },
+          {
+            "address": "0xcb133262c132cdb40166f51e6ef462b344cae84b",
+            "receivedWhole": 0.00001
+          },
+          {
+            "address": "0x31035369027a05f60a3e8e7ff179a5237ae5709a",
+            "receivedWhole": 0.00001
+          }
+        ],
+        "largest": {
+          "tx": "0x72583dc85202dce7b4989633824faf62a1906c24955c54399f551e03bc9c7d5f",
+          "block": "26533031",
+          "from": "0xa2D88b093C1e2daaa77c6D50254Bc0C9ad2e32D5",
+          "to": "0x8F10B468b06c6FD214B65F87778827F7D113f996",
+          "whole": 0.000099
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 68915124136.50822,
+        "chain": 45326.803,
+        "deviationPct": 152040457.8494,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": null,
+        "chain": null,
+        "status": "not asked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 0,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "Backed Assets (JE) Limited",
+        "registrationId": "152608",
+        "jurisdiction": "Jersey",
+        "active": true,
+        "note": "\"Backed Assets (JE) Limited\" is registered and active (152608)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "bIB01-C1",
+          "what": "token name",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "name()",
+          "block": "26537545",
+          "value": "Backed IB01 $ Treasury Bond 0-1yr",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C2",
+          "what": "token symbol",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "bIB01",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C3",
+          "what": "token decimals",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 18,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C4",
+          "what": "total supply",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "45326803000001158878263",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0x28a0b491650fe761c8a66528422bc7ca24ecaeda",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "bIB01-C7",
+          "what": "owner",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "owner()",
+          "block": "26537545",
+          "value": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C8",
+          "what": "owner: is it a contract?",
+          "contract": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 171,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C9",
+          "what": "owner: Safe threshold",
+          "contract": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": "2",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C10",
+          "what": "owner: Safe owners",
+          "contract": "0x22f2dFE84a2EaCfE5d3cA81d26E610CB94eB1603",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": [
+            "0x2860a2051A93113CB6E931022b658ed1dC68D444",
+            "0xe25B606f393b60ADcB85cC127A2d79F78C9Cb658",
+            "0xb6Aa1F2E164f6160b1D3cf7307c9AA4aAC7690f5"
+          ],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C11",
+          "what": "minter",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "minter()",
+          "block": "26537545",
+          "value": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C12",
+          "what": "minter: is it a contract?",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 171,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C13",
+          "what": "minter: Safe threshold",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": "2",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C14",
+          "what": "minter: Safe owners",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": [
+            "0x414f6CB44Cd975165f8299a5cCbed92aa1A26F58",
+            "0x297C815a70EC3CF394Aa3db5B4AA166448961541",
+            "0xA0807ca21101Fd097B60795A786569F6A5F5522E"
+          ],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C15",
+          "what": "burner",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "burner()",
+          "block": "26537545",
+          "value": "0x5F7A4c11bde4f218f0025Ef444c369d838ffa2aD",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C16",
+          "what": "burner: is it a contract?",
+          "contract": "0x5F7A4c11bde4f218f0025Ef444c369d838ffa2aD",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 0,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C17",
+          "what": "pauser",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "pauser()",
+          "block": "26537545",
+          "value": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C18",
+          "what": "pauser: is it a contract?",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 171,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C19",
+          "what": "pauser: Safe threshold",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": "2",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C20",
+          "what": "pauser: Safe owners",
+          "contract": "0xdD276f57e40D745E09855BA5711613F5Da0C4A71",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": [
+            "0x414f6CB44Cd975165f8299a5cCbed92aa1A26F58",
+            "0x297C815a70EC3CF394Aa3db5B4AA166448961541",
+            "0xA0807ca21101Fd097B60795A786569F6A5F5522E"
+          ],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C21",
+          "what": "sanctions list",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "sanctionsList()",
+          "block": "26537545",
+          "value": "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C22",
+          "what": "proxy admin: is it a contract?",
+          "contract": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 1855,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C23",
+          "what": "proxy admin: Safe threshold",
+          "contract": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getThreshold\" reverted.; eth-pokt.nodies.app: The contract function \"getThreshold\" reverted.; 1.rpc.thirdweb.com: The contract function \"getThreshold\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getThreshold\" reverted.)"
+        },
+        {
+          "id": "bIB01-C24",
+          "what": "proxy admin: Safe owners",
+          "contract": "0xf2057bdff8439dbffce073e14a9854945d5e5644",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getOwners\" reverted.; eth-pokt.nodies.app: The contract function \"getOwners\" reverted.; 1.rpc.thirdweb.com: The contract function \"getOwners\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getOwners\" reverted.)"
+        },
+        {
+          "id": "bIB01-C25",
+          "what": "balance of 0x8f10b468b06c6fd214b65f87778827f7d113f996 (largest recent recipient)",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "balanceOf(0x8f10b468b06c6fd214b65f87778827f7d113f996)",
+          "block": "26537545",
+          "value": "1",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C26",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1) from 0x8f10b468b06c6fd214b65f87778827f7d113f996",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": true,
+            "returned": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "revert": null
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "bIB01-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 0,
+            "burns": 0,
+            "transfers": 7
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "bIB01-D1",
+          "topic": "status",
+          "quote": "bTokens are no longer available for new issuance. Redemption is fully supported for existing holders.",
+          "url": "https://assets.backed.fi/products/bib01",
+          "asOf": "Last updated on February 5, 2026",
+          "marker": "no longer available for new issuance",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "9aaceafd3c2411cc9b48c768bc6ade9b54e7627da5481291ec04b9c95c093839",
+            "bytes": 52065,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "bIB01-D2",
+          "topic": "status",
+          "quote": "Termination notice: issuer Backed Assets (JE) Limited, St. Helier, Jersey, dated 13 November 2026; \"The Termination Date for each Terminated Product is 31 December 2026\"",
+          "url": "https://cdn.prod.website-files.com/655f3efc4be468487052e35a/6af720c5064bb6493a1a59ce_Termination%20Notice%20-%20bToken%20Products%20(Nr%201-17).pdf",
+          "asOf": "2026-11-13",
+          "marker": null,
+          "readBy": "pdf",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "842211f0a4b7e0b2c0df7c3e61574b9dfedeacbe4a53327a14a7aa301a7e63b0",
+            "bytes": 96829,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "bIB01-D3",
+          "topic": "assets",
+          "quote": "Underlying: iShares $ Treasury Bond 0-1yr UCITS ETF, ISIN IE00BGSF1X88",
+          "url": "https://assets.backed.fi/products/bib01",
+          "asOf": "Last updated on February 5, 2026",
+          "marker": "IE00BGSF1X88",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "9aaceafd3c2411cc9b48c768bc6ade9b54e7627da5481291ec04b9c95c093839",
+            "bytes": 52065,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "bIB01-D4",
+          "topic": "eligibility",
+          "quote": "You will only be able to purchase from us Backed tokenized financial assets if you qualify as a \"Qualified Investor\"",
+          "url": "https://assets.backed.fi/products/bib01",
+          "asOf": null,
+          "marker": "Qualified Investor",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.160Z",
+            "status": 200,
+            "sha256": "9aaceafd3c2411cc9b48c768bc6ade9b54e7627da5481291ec04b9c95c093839",
+            "bytes": 52065,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "bIB01-T1",
+          "key": "supply-bIB01",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "bIB01 0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5 on Ethereum"
+          },
+          "ok": true,
+          "minerId": "154005",
+          "servedRank": 1,
+          "receipt": "0x5e19bcdba0627cd44e03f15a05e170906b95c65ed9e991537cfdb212074e3b18",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xdca3229ac4d0e36590a51e9e29bc80aa347be0c43c1564a1da955d2de6709ce2",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 68915124136.50822
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "bIB01-T2",
+          "key": "balance-bIB01",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+            "chain": "Ethereum",
+            "token": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0xa49ae68ee8cb26517e8c56943f957f4af3e5afd8fc67dc67f68da07cf572c727",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x05150de2f564294de69d33efdecad134e6e4262b33e04dd9d8b41320cdd4612e",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "bIB01",
+            "as_of": "2026-12-01T20:34:39.305Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "bIB01-T3",
+          "key": "registry-backed-assets-je",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Backed Assets (JE) Limited",
+            "jurisdiction": "Jersey"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x3c15feea82c5a3ad7fc2db8d6def99ca22ded9c968f01993f55ba3a59eda532b",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x589d48cddde9900a10b79e391656d5eb3bef41628d9836104c7b11288b2a6d21",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "Backed Assets (JE) Limited",
+            "registration_id": "152608",
+            "active": true,
+            "jurisdiction": "Jersey",
+            "registered_address": "First Floor, La Chasse Chambers, Ten La Chasse, St Helier, Jersey, JE2 4UE",
+            "incorporated": "152608"
+          },
+          "error": null,
+          "sharedWith": [
+            "bCSPX"
+          ]
+        },
+        {
+          "id": "bIB01-T4",
+          "key": "watch-bIB01",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Backed Finance bTokens termination"
+          },
+          "ok": true,
+          "minerId": "4433",
+          "servedRank": 1,
+          "receipt": "0x124f4386b32c8df3b9556e9c6134fdeb192a941b78a4cb3cb17777f687cccedf",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6f443649f0d505c37b9386a95f18c09dae0675a6650fd336e253a2fdfc94baf0",
+          "costUsd": 0.01,
+          "fields": {
+            "answer": "No news articles covering Backed Finance bTokens termination were found.",
+            "result_count": 0,
+            "sources": [
+              "Reuters",
+              "Bitcoin News",
+              "GOV.UK",
+              "Benzinga",
+              "CNBC",
+              "Yahoo! Finance Canada"
+            ],
+            "brief": "No news articles covering Backed Finance bTokens termination were found."
+          },
+          "error": null,
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.04,
+      "telegraphAsks": 4,
+      "chainReads": 27,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "903836f9f8e264fe58346b68bd9ca9d099288582844d0c291cddad2ffd799163",
+  "message": "Truvian Shield memo sha256:903836f9f8e264fe58346b68bd9ca9d099288582844d0c291cddad2ffd799163",
+  "signature": "0xcf230432400d6ddb9e628faa87a153cae8affb0726b82fb0b472e5dc391acb4a6f8c4840c5c29b3fd17b48d7ddd66a0749b279db623244924a77bb48f4f7f86f1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

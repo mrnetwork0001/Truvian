@@ -1,0 +1,489 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "WTGXX",
+      "name": "WisdomTree Government Money Market Digital Fund",
+      "address": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/704/wisdomtree-launches-new-platform---wisdomtree-connect",
+        "issuer": true,
+        "note": "\"The Ethereum token address for WTGXX is ...\" (WisdomTree release, 18 Sep 2024)"
+      },
+      "issuer": {
+        "entity": "WisdomTree Treasury Money Market Digital Fund (WTGXX), a series of WisdomTree Digital Trust (SEC CIK 1859001)",
+        "jurisdiction": "United States",
+        "role": "registered money market fund; transfer agent WisdomTree Transfers, Inc.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1859001/000121465926013805/pea106113262497.htm"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.123Z",
+    "mark": {
+      "supplyWhole": 657267583.171279,
+      "navUsd": 1,
+      "markUsd": 657267583.17,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (fixed by the issuer: issuer: \"seeks to preserve the value of your investment at $1.00 per share\")",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "PROCEED_IF_ELIGIBLE",
+    "conditions": [],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "identity",
+        "text": "The token still calls itself \"WisdomTree Government Money Market Digital Fund\"; the issuer now names the fund \"WisdomTree Treasury Money Market Digital Fund\". Agreements must name the fund as the issuer does and identify the token by address.",
+        "evidence": [
+          "WTGXX-C1",
+          "WTGXX-D4"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's supply answer (68,915,133,638) differs from totalSupply at block 26537545 (657,267,583) by 10385.0955%: rejected, the chain is used.",
+        "evidence": [
+          "WTGXX-T1",
+          "WTGXX-C4"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's balance for 0x894bb63432e8c5865a50d6bc495fa70a765cbc84 (0) differs from balanceOf at block 26537545 (10,181,804): rejected.",
+        "evidence": [
+          "WTGXX-T2",
+          "WTGXX-C8"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "WTGXX-C9"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"WISDOMTREE DIGITAL TRUST\" is registered and active (549300NY04UPBR9ODB18).",
+        "evidence": [
+          "WTGXX-T3"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 89 mints (1,464,512), 6 burns (3,376,000), 8 transfers (4,251,550) among 79 addresses.",
+        "evidence": [
+          "WTGXX-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "NAV: $1.00 is the fund's aim, not on chain",
+      "Name: WisdomTree now calls the fund \"WisdomTree Treasury Money Market Digital Fund\"; the token still answers name() with the old \"Government\" name",
+      "Transfer restrictions: no WisdomTree page read states them; the run tests a transfer to a fresh address instead",
+      "AUM: wisdomtree.com refused scripted fetches (HTTP 403), so no issuer total is compared"
+    ],
+    "onChain": {
+      "supplyRaw": "657267583171279284274778529",
+      "supplyWhole": 657267583.171279,
+      "decimals": 18,
+      "implementation": null,
+      "proxyAdmin": null,
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "implementation",
+          "meaning": "upgradeable proxy: the logic contract WisdomTree can replace",
+          "value": "0xC2A8ca84BC363605c36757f9409b214b6ee710c9",
+          "readId": "WTGXX-C7",
+          "profile": null
+        }
+      ],
+      "holderProbe": {
+        "address": "0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+        "balanceWhole": 10181804.210348,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 8,
+        "mints": 89,
+        "burns": 6,
+        "mintedWhole": 1464512.440893,
+        "burnedWhole": 3376000.235,
+        "movedWhole": 4251550.42,
+        "counterparties": 79,
+        "topRecipients": [
+          {
+            "address": "0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+            "receivedWhole": 2156399.569388
+          },
+          {
+            "address": "0x8d68480ea48003dbb7fef6c0d486d86fab921740",
+            "receivedWhole": 2125500.235
+          },
+          {
+            "address": "0x5d948a39a221ab3e34f346308a8e69d78195aad0",
+            "receivedWhole": 624789.693538
+          },
+          {
+            "address": "0x0c561ed86ef65dd681500d6266c99e03dec3c541",
+            "receivedWhole": 378847.066181
+          },
+          {
+            "address": "0x4fa39d8bd268aa07a3c441f04e07c8825e2ab163",
+            "receivedWhole": 157363.819317
+          }
+        ],
+        "largest": {
+          "tx": "0x183d669d0f07e840661ce0d211ea60d38475660ef3fc1294fa7a427077aa6580",
+          "block": "26528712",
+          "from": "0xc851F1F1c1226489229BE0aA9e6B287359c804c9",
+          "to": "0x894BB63432E8C5865a50d6bc495fA70a765CBc84",
+          "whole": 2100000
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 68915133637.65622,
+        "chain": 657267583.171279,
+        "deviationPct": 10385.0955,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": null,
+        "chain": null,
+        "status": "not asked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 10181804.210348,
+        "deviationPct": -100,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "WISDOMTREE DIGITAL TRUST",
+        "registrationId": "549300NY04UPBR9ODB18",
+        "jurisdiction": "US",
+        "active": true,
+        "note": "\"WISDOMTREE DIGITAL TRUST\" is registered and active (549300NY04UPBR9ODB18)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "WTGXX-C1",
+          "what": "token name",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "name()",
+          "block": "26537545",
+          "value": "WisdomTree Government Money Market Digital Fund",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C2",
+          "what": "token symbol",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "WTGXX",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C3",
+          "what": "token decimals",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 18,
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C4",
+          "what": "total supply",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "657267583171279284274778529",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C7",
+          "what": "implementation",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "getImplementation()",
+          "block": "26537545",
+          "value": "0xC2A8ca84BC363605c36757f9409b214b6ee710c9",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C8",
+          "what": "balance of 0x894bb63432e8c5865a50d6bc495fa70a765cbc84 (largest recent recipient)",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "balanceOf(0x894bb63432e8c5865a50d6bc495fa70a765cbc84)",
+          "block": "26537545",
+          "value": "10181804210348207514181385",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C9",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000000000000000) from 0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "WTGXX-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 89,
+            "burns": 6,
+            "transfers": 8
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "WTGXX-D1",
+          "topic": "address",
+          "quote": "The Ethereum token address for WTGXX is 0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179.",
+          "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/704/wisdomtree-launches-new-platform---wisdomtree-connect",
+          "asOf": "2024-09-18",
+          "marker": "The Ethereum token address for WTGXX is",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "56759b4dc4f369d40b4573a78a74ba3e86be272bfe988f877eaf14cd77410bb6",
+            "bytes": 32475,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "WTGXX-D2",
+          "topic": "nav",
+          "quote": "Although the Fund seeks to preserve the value of your investment at $1.00 per share, it cannot guarantee it will do so.",
+          "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/704/wisdomtree-launches-new-platform---wisdomtree-connect",
+          "asOf": "2024-09-18",
+          "marker": "$1.00 per share",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "56759b4dc4f369d40b4573a78a74ba3e86be272bfe988f877eaf14cd77410bb6",
+            "bytes": 32475,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "WTGXX-D3",
+          "topic": "eligibility",
+          "quote": "Once onboarded, institutional users will be able to purchase or redeem via US dollars.",
+          "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/704/wisdomtree-launches-new-platform---wisdomtree-connect",
+          "asOf": "2024-09-18",
+          "marker": "purchase or redeem via US dollars",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "56759b4dc4f369d40b4573a78a74ba3e86be272bfe988f877eaf14cd77410bb6",
+            "bytes": 32475,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "WTGXX-D4",
+          "topic": "redemption",
+          "quote": "USDC will initially be the available stablecoin for these trades. Read more about the WisdomTree Treasury Money Market Digital Fund here.",
+          "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/777/wisdomtree-to-launch-247-trading-and-instant-settlement",
+          "asOf": "2026-02-24",
+          "marker": "USDC will initially be the available stablecoin",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "85c6aee18070cf426b3023595e76bfb41868bc0f8bb62b00251d57bda8a8d16b",
+            "bytes": 34021,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "WTGXX-T1",
+          "key": "supply-WTGXX",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "WTGXX 0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179 on Ethereum"
+          },
+          "ok": true,
+          "minerId": "154005",
+          "servedRank": 1,
+          "receipt": "0x8d4fa55e233082aaca0c8c9d3786bb36ac98078c025c1b51b44c06fb51b1bce9",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2bad636ff123684c47432ee6288d94ac6f98045d213ce2fc27f09f9b02991b46",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 68915133637.65622
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "WTGXX-T2",
+          "key": "balance-WTGXX",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+            "chain": "Ethereum",
+            "token": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0xb708ea4125e56eaf06ce5ff8729f045cd4f9e7a0aed6ae4e3e96eab0b9a356d9",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x025a424d3f8b3a28b0596992b265b1091bf6ece2eb05e74b9250d71de2f4348a",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x1fecf3d9d4fee7f2c02917a66028a48c6706c179",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "ETH",
+            "as_of": "2026-12-01T20:34:15.271Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "WTGXX-T3",
+          "key": "registry-wisdomtree-digital-trust",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "WisdomTree Digital Trust",
+            "jurisdiction": "United States"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x62e7571e8b3495c8e652849c599a3acdfe6288882d833d81f4464a9f4e2f6354",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x85ee7bcdbe42dbf5a20c3f05350ef4fdb0c9f19653903b3f3c5ccb20e6eee1f4",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "WISDOMTREE DIGITAL TRUST",
+            "registration_id": "549300NY04UPBR9ODB18",
+            "active": true,
+            "jurisdiction": "US",
+            "registered_address": "C/O Corporation Service Company, 251 Little Falls Drive, Wilmington, US-DE, 19808, US",
+            "incorporated": "2021-04-19"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "WTGXX-T4",
+          "key": "watch-WTGXX",
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "params": {
+            "entity": "WisdomTree Treasury Money Market Digital Fund WTGXX",
+            "period": "last 12 months"
+          },
+          "ok": false,
+          "minerId": "84003",
+          "servedRank": 1,
+          "receipt": "0x529cdb7b8bf266ad5baba310f43a9ce1038b43b39bf74aed972a3c8cf827ba59",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4732f9bc60ed55b11f0adfe7ef992b459a0a4ed411f3bd7aaedd16f7fca5ccb3",
+          "costUsd": 0.01,
+          "fields": null,
+          "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.04,
+      "telegraphAsks": 4,
+      "chainReads": 10,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "5aa704efe42766aea4a99313d228d565c37e1ed18ca72031ebfe25971590c068",
+  "message": "Truvian Shield memo sha256:5aa704efe42766aea4a99313d228d565c37e1ed18ca72031ebfe25971590c068",
+  "signature": "0xf2629e2e048b141df37a76d39b3b68a59fbf36c0ec88259fb07f2607f6b1ffbd09d57e148cb85e08c95f836cf42871874045592cf3ebdbf459f9147fa6d0ad7b1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

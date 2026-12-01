@@ -1,0 +1,750 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "USTB",
+      "name": "Invesco Short Duration US Government Securities Fund",
+      "address": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://docs.superstate.com/investors/smart-contracts.md",
+        "issuer": true,
+        "note": "listed as \"USTB Token Proxy\""
+      },
+      "issuer": {
+        "entity": "Invesco Short Duration US Government Securities Fund, a series of a Delaware Statutory Trust (investment manager Invesco Advisers, Inc.; transfer agent Superstate Services LLC)",
+        "jurisdiction": "Delaware, United States",
+        "role": "fund",
+        "source": "https://www.superstate.com/ustb"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.120Z",
+    "mark": {
+      "supplyWhole": 39899701.772918,
+      "navUsd": 11.29929,
+      "markUsd": 450838301.25,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (Superstate USTB Continuous Price Oracle at 0xe4fa682f94610ccd170680cc3b045d77d9e528a8 (issuer-published on chain))",
+      "navUpdatedAt": "2026-12-01T20:06:47.000Z",
+      "currency": "USD"
+    },
+    "decision": "PROCEED_WITH_CONDITIONS",
+    "conditions": [
+      "The issuer's disclosures disagree: Minimum investment: \"$1,000,000\" on the fund page, \"$100,000 unless waived by Superstate\" in the docs.",
+      "The issuer entity (Superstate Services LLC, United States) is not confirmed by the registry answer: the registry answer gives no legal name. Obtain a certificate of good standing."
+    ],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's balance for 0xb677a382df95060fcf0f4fe6e43736f86c23d045 (0) differs from balanceOf at block 26537545 (10,857): rejected.",
+        "evidence": [
+          "USTB-T2",
+          "USTB-C17"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "USTB-C18",
+          "USTB-D5"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "control",
+        "text": "owner (0xad30…CA83) is a single key (no contract code, so no multisig); its role: Superstate admin: mints, allowlists and can force-burn (per Superstate docs).",
+        "evidence": [
+          "USTB-C7"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0xb3ac…588c, proxy admin 0xb9d2…2146 (contract, 1690 bytes). The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "USTB-C5",
+          "USTB-C6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "The token's allowlist (0xBcBC…8D1f) is the contract the issuer's docs name.",
+        "evidence": [
+          "USTB-C11",
+          "USTB-D7"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "supply",
+        "text": "Ethereum holds 68.5% of the issuer's stated total (Superstate: assets under management (all networks): $658,517,321).",
+        "evidence": [
+          "USTB-C4",
+          "USTB-C15",
+          "USTB-D1"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "text": "The issuer's disclosures disagree: Minimum investment: \"$1,000,000\" on the fund page, \"$100,000 unless waived by Superstate\" in the docs.",
+        "evidence": [
+          "USTB-D3",
+          "USTB-D4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "5 of 7 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "USTB-D2",
+          "USTB-D4",
+          "USTB-D5",
+          "USTB-D6",
+          "USTB-D7"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "issuer",
+        "text": "The issuer entity (Superstate Services LLC, United States) is not confirmed by the registry answer: the registry answer gives no legal name. Obtain a certificate of good standing.",
+        "evidence": [
+          "USTB-T4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 55 mints (2,288,657), 199 burns (4,505,870), 363 transfers (3,481,867) among 18 addresses.",
+        "evidence": [
+          "USTB-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "NAV: Superstate's continuous oracle (on chain, read at the pinned block) extrapolates the administrator's prior valuations; the struck NAV is off chain",
+      "Eligibility: accredited investors who are also qualified purchasers; the minimum is $1,000,000 on the fund page and $100,000 in the docs",
+      "Redemption: same-day, USD to a bank or USDC on Ethereum, Solana or Plume (issuer docs)"
+    ],
+    "onChain": {
+      "supplyRaw": "39899701772918",
+      "supplyWhole": 39899701.772918,
+      "decimals": 6,
+      "implementation": "0xb3ac55dd09aa70e9bfbb12f45cd38a1f1597588c",
+      "proxyAdmin": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "owner",
+          "meaning": "Superstate admin: mints, allowlists and can force-burn (per Superstate docs)",
+          "value": "0xad309BB6f13074128b4F23EF9EA2fe8552AfCA83",
+          "readId": "USTB-C7",
+          "profile": {
+            "address": "0xad309BB6f13074128b4F23EF9EA2fe8552AfCA83",
+            "codeBytes": 0,
+            "safe": null
+          }
+        },
+        {
+          "label": "paused",
+          "meaning": "a paused token cannot move",
+          "value": false,
+          "readId": "USTB-C9",
+          "profile": null
+        },
+        {
+          "label": "accounting paused",
+          "meaning": "mints and burns stopped",
+          "value": false,
+          "readId": "USTB-C10",
+          "profile": null
+        },
+        {
+          "label": "allowlist",
+          "meaning": "allowlist the token checks",
+          "value": "0xBcBC2b4FB2AbE1C598C9ea91E0b03338e4728D1f",
+          "readId": "USTB-C11",
+          "profile": null
+        },
+        {
+          "label": "proxy admin",
+          "meaning": "can replace the token's code (upgrade)",
+          "value": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+          "readId": "USTB-C6",
+          "profile": {
+            "address": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+            "codeBytes": 1690,
+            "safe": null
+          }
+        }
+      ],
+      "holderProbe": {
+        "address": "0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+        "balanceWhole": 10856.818879,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 363,
+        "mints": 55,
+        "burns": 199,
+        "mintedWhole": 2288656.529389,
+        "burnedWhole": 4505870.462212,
+        "movedWhole": 3481866.680551,
+        "counterparties": 18,
+        "topRecipients": [
+          {
+            "address": "0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+            "receivedWhole": 1544963.275374
+          },
+          {
+            "address": "0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+            "receivedWhole": 1180474.714361
+          },
+          {
+            "address": "0x6435f5ec3c6184816b974811eaab539940dd09ce",
+            "receivedWhole": 950339.990478
+          },
+          {
+            "address": "0x235adf84139701024edba844ebf76fa7eed98a0c",
+            "receivedWhole": 733902.52187
+          },
+          {
+            "address": "0x1575b5b8c4624fe0072626b7ebdc137aef66247a",
+            "receivedWhole": 484893.179462
+          }
+        ],
+        "largest": {
+          "tx": "0xfe64c2d07bf02f0f63b261977ada008149ae97dcc45cd27cbcee1de50cf5f70c",
+          "block": "26491715",
+          "from": "0x569D7dccBF6923350521ecBC28A555A500c4f0Ec",
+          "to": "0x0000000000000000000000000000000000000000",
+          "whole": 1911241
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 39899701.772918,
+        "chain": 39899701.772918,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": 80,
+        "chain": null,
+        "status": "unchecked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 10856.818879,
+        "deviationPct": -100,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "different-entity",
+        "legalName": null,
+        "registrationId": null,
+        "jurisdiction": "US",
+        "active": false,
+        "note": "the registry answer gives no legal name"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "USTB-C1",
+          "what": "token name",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "name()",
+          "block": "26537545",
+          "value": "Invesco Short Duration US Government Securities Fund",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C2",
+          "what": "token symbol",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "USTB",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C3",
+          "what": "token decimals",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 6,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C4",
+          "what": "total supply",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "39899701772918",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0xb3ac55dd09aa70e9bfbb12f45cd38a1f1597588c",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C7",
+          "what": "owner",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "owner()",
+          "block": "26537545",
+          "value": "0xad309BB6f13074128b4F23EF9EA2fe8552AfCA83",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C8",
+          "what": "owner: is it a contract?",
+          "contract": "0xad309BB6f13074128b4F23EF9EA2fe8552AfCA83",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 0,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C9",
+          "what": "paused",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "paused()",
+          "block": "26537545",
+          "value": false,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C10",
+          "what": "accounting paused",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "accountingPaused()",
+          "block": "26537545",
+          "value": false,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C11",
+          "what": "allowlist",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "allowlist()",
+          "block": "26537545",
+          "value": "0xBcBC2b4FB2AbE1C598C9ea91E0b03338e4728D1f",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "USTB-C12",
+          "what": "proxy admin: is it a contract?",
+          "contract": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 1690,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C13",
+          "what": "proxy admin: Safe threshold",
+          "contract": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getThreshold\" reverted.; eth-pokt.nodies.app: The contract function \"getThreshold\" reverted.; 1.rpc.thirdweb.com: The contract function \"getThreshold\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getThreshold\" reverted.)"
+        },
+        {
+          "id": "USTB-C14",
+          "what": "proxy admin: Safe owners",
+          "contract": "0xb9d285dcad879513dc9c1a3b2e0cccb21c3c2146",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getOwners\" reverted.; eth-pokt.nodies.app: The contract function \"getOwners\" reverted.; 1.rpc.thirdweb.com: The contract function \"getOwners\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getOwners\" reverted.)"
+        },
+        {
+          "id": "USTB-C15",
+          "what": "NAV: Superstate USTB Continuous Price Oracle",
+          "contract": "0xe4fa682f94610ccd170680cc3b045d77d9e528a8",
+          "call": "latestRoundData()",
+          "block": "26537545",
+          "value": [
+            "493",
+            "11299290",
+            "1796155607",
+            "1796155607",
+            "493"
+          ],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C16",
+          "what": "NAV: Superstate USTB Continuous Price Oracle description",
+          "contract": "0xe4fa682f94610ccd170680cc3b045d77d9e528a8",
+          "call": "description()",
+          "block": "26537545",
+          "value": "Realtime USTB Net Asset Value per Share (NAV/S) Oracle",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C17",
+          "what": "balance of 0xb677a382df95060fcf0f4fe6e43736f86c23d045 (largest recent recipient)",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "balanceOf(0xb677a382df95060fcf0f4fe6e43736f86c23d045)",
+          "block": "26537545",
+          "value": "10856818879",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C18",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000) from 0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USTB-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 55,
+            "burns": 199,
+            "transfers": 363
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "USTB-D1",
+          "topic": "issuer",
+          "quote": "Investment manager \"Invesco Advisers, Inc.\"; transfer agent \"Superstate Services LLC\"; \"The Fund is a series of a Delaware Statutory Trust\"; administrator \"The Bank of New York Mellon\"",
+          "url": "https://www.superstate.com/ustb",
+          "asOf": "As of Nov 30, 2026",
+          "marker": "Delaware Statutory Trust",
+          "readBy": "raw",
+          "extract": {
+            "label": "aum",
+            "pattern": "Assets under management\\s*\\$([\\d,]+)"
+          },
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "b07c87017cbfbfacfe83286c3914c25c62cca92964a2464aeadb0dae8d0d7cb7",
+            "bytes": 316455,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": {
+            "label": "aum",
+            "value": "658,517,321"
+          }
+        },
+        {
+          "id": "USTB-D2",
+          "topic": "eligibility",
+          "quote": "Shares will be offered solely to persons who are accredited investors and are also qualified purchasers or knowledgeable employees.",
+          "url": "https://www.superstate.com/ustb",
+          "asOf": null,
+          "marker": "accredited investors and are also qualified purchasers",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "b07c87017cbfbfacfe83286c3914c25c62cca92964a2464aeadb0dae8d0d7cb7",
+            "bytes": 316455,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USTB-D3",
+          "topic": "eligibility",
+          "quote": "Fund page fact table: \"Minimum investment\" \"$1,000,000\"",
+          "url": "https://www.superstate.com/ustb",
+          "asOf": "As of Nov 30, 2026",
+          "marker": "$1,000,000",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "b07c87017cbfbfacfe83286c3914c25c62cca92964a2464aeadb0dae8d0d7cb7",
+            "bytes": 316455,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USTB-D4",
+          "topic": "eligibility",
+          "quote": "The minimum initial investment is $100,000 unless waived by Superstate.",
+          "url": "https://docs.superstate.com/investors/tokenized-funds/available-funds/invesco-ustb.md",
+          "asOf": null,
+          "marker": "minimum initial investment is $100,000",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "39cae020358022bd38a691d17cb3576cc36962641961943f56f8a405e6d37456",
+            "bytes": 4109,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USTB-D5",
+          "topic": "transfers",
+          "quote": "USTB is freely transferable between wallet addresses on the Allowlist.",
+          "url": "https://docs.superstate.com/investors/tokenized-funds/available-funds/invesco-ustb.md",
+          "asOf": null,
+          "marker": "freely transferable between wallet addresses on the Allowlist",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "39cae020358022bd38a691d17cb3576cc36962641961943f56f8a405e6d37456",
+            "bytes": 4109,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USTB-D6",
+          "topic": "redemption",
+          "quote": "Proceeds are paid as U.S. Dollars to a bank account, or USDC to an Ethereum, Solana, or Plume address",
+          "url": "https://docs.superstate.com/investors/tokenized-funds/available-funds/invesco-ustb.md",
+          "asOf": null,
+          "marker": "Proceeds are paid as U.S. Dollars to a bank account, or USDC",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "39cae020358022bd38a691d17cb3576cc36962641961943f56f8a405e6d37456",
+            "bytes": 4109,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USTB-D7",
+          "topic": "address",
+          "quote": "Superstate USTB Continuous Price Oracle 0xe4fa682f94610ccd170680cc3b045d77d9e528a8; AllowlistV4 Proxy 0xBcBC2b4FB2AbE1C598C9ea91E0b03338e4728D1f. \"Our smart contracts are upgradable and various functions are gated behind the Superstate Admin Address\"",
+          "url": "https://docs.superstate.com/investors/smart-contracts.md",
+          "asOf": null,
+          "marker": "0xBcBC2b4FB2AbE1C598C9ea91E0b03338e4728D1f",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "52477aa909087508a0b45fe4e0f38b460221001596803495c98de4d963873d4d",
+            "bytes": 17737,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "USTB-T1",
+          "key": "supply-USTB",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USTB 0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0x4967f11a021ccebf4966882d15518156530582bb3d4f74aabd9e4c88f654691f",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8a29d279a48d8d7601efee83b047a7d852da15217b1910858a6929e3544ff800",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 39899701.772918
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USTB-T2",
+          "key": "balance-USTB",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+            "chain": "Ethereum",
+            "token": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0x0f7185f49ca7be8e77490a97cabba3c80b209c096dc77cb2dcf501f9c52553e6",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc8c027355d5fff046b7098f8ebaa53ba7f17077f4fe1b4917fe5caf9b1073221",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "ETH",
+            "as_of": "2026-12-01T20:33:21.943Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USTB-T3",
+          "key": "holders-USTB",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+            "chain": "Ethereum"
+          },
+          "ok": true,
+          "minerId": "73102",
+          "servedRank": 1,
+          "receipt": "0x66551544797de8d3880c1655a8aff7e618c6c1584cb31cf4a0e2a2bb5e40373c",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8c407aa60420c0d2ec6e56a57e5d1b3a297599def4c946dc6521153fdb62c186",
+          "costUsd": 0.01,
+          "fields": {
+            "token": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+            "chain": "ethereum",
+            "holders_count": 80,
+            "token_symbol": "USTB"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USTB-T4",
+          "key": "registry-superstate-services-llc",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Superstate Services LLC",
+            "jurisdiction": "United States"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x16a5a11be8dcaee5daf8faf7fea301bcd7b4bf0f5a30e88f6058c129fe621330",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8156afd45f04844469499f38c1fc6e2b2e5723db683af889ae3264ba3821d987",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": null,
+            "registration_id": null,
+            "active": false,
+            "jurisdiction": "US",
+            "registered_address": null,
+            "incorporated": null
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USTB-T5",
+          "key": "watch-USTB",
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "params": {
+            "entity": "Superstate Short Duration US Government Securities Fund USTB",
+            "period": "last 12 months"
+          },
+          "ok": false,
+          "minerId": "84003",
+          "servedRank": 1,
+          "receipt": "0xb9e557d3351f28bf40d0119ee64e4650691af8b9cdab270714b9459d81ff5fc7",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfdfa4cada71302e225f803685c53ae8fdbd8eb4c8884e59241486ee3a55ba34c",
+          "costUsd": 0.01,
+          "fields": null,
+          "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.05,
+      "telegraphAsks": 5,
+      "chainReads": 19,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "2c7703e3b593f5ddeb46ef09cef630df4ffb821d190858d8bf7b18027ff83493",
+  "message": "Truvian Shield memo sha256:2c7703e3b593f5ddeb46ef09cef630df4ffb821d190858d8bf7b18027ff83493",
+  "signature": "0x8113446f2fc6810c17e708572f4d58f551dfcb78eb212dd8269982ca524336373a2ffcade9c77bd7889c5d8b7d99c0e5f3f4b88ff5fdb6bfade21600bd0f6a091c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
