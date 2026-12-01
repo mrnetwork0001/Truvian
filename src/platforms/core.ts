@@ -293,7 +293,9 @@ export class Desk {
     if (ranking.miners.length === 0) return ranking.error ?? `the node ranks no miner for ${intent}`;
     const cap = Math.min(this.guard.policy.perCallCapUsd, maxUsd ?? Infinity, this.guard.remainingUsd);
     const skip = new Set(exclude.filter((x): x is string => !!x));
-    const pick = ranking.miners.find((m) => !skip.has(m.minerId) && !BLOCKED_MINER_IDS.has(m.minerId) && m.priceUsd <= cap + 1e-9);
+    // Agents name miners by id, slug or display name: any of them excludes the miner
+    const named = (m: { minerId: string; slug: string; name: string }) => skip.has(m.minerId) || skip.has(m.slug) || skip.has(m.name);
+    const pick = ranking.miners.find((m) => !named(m) && !BLOCKED_MINER_IDS.has(m.minerId) && m.priceUsd <= cap + 1e-9);
     if (!pick) return `no other ranked miner for ${intent} within $${cap.toFixed(2)}`;
     return { minerId: pick.minerId, priceUsd: pick.priceUsd, rank: pick.rank, name: pick.name };
   }

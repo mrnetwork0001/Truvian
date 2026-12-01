@@ -109,6 +109,9 @@ t('desk: a second opinion never goes back to a miner that already answered the s
   const s = await d.secondOpinion('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' }, []);
   assert.equal(s.ok, true);
   assert.deepEqual(calls.map((c) => c.miner), [null, 'm2'], 'm1 answered first, so the caller need not name it');
+  const byName = await new Desk(port, guard()).secondOpinion('t', 'CRYPTO_PRICE_USD', { symbol: 'BTC' }, ['miner m1', 'm2']);
+  assert.equal(byName.ok, true);
+  assert.equal(calls[calls.length - 1]!.miner, 'm3', 'a miner named by display name or id is excluded');
 });
 
 t('desk: a refused request is not retried on another miner', async () => {
