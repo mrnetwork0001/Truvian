@@ -592,13 +592,13 @@ export interface FactAnswers {
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
-/** ISO dates a text gives for "end of software maintenance" (the first date within 60 characters after each mention). */
+/** ISO dates a text gives for "end of software maintenance" (the first date within 80 characters after each mention). */
 export function eoswmDates(text: string): string[] {
   const out: string[] = [];
   const re = /software maintenance/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
-    const d = parseFirstDate(text.slice(m.index, m.index + 60));
+    const d = parseFirstDate(text.slice(m.index, m.index + 80));
     if (d && !out.includes(d)) out.push(d);
   }
   return out;
