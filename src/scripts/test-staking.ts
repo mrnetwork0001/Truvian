@@ -42,6 +42,13 @@ await t('#45 attestation: a perfect vote earns the ideal; a missed one is penali
   assert.equal(s.worst[0]!.index, 2);
 });
 
+await t('#45 attestation: an inactivity-leak epoch is counted but not classified as missed', () => {
+  const a = emptyAgg(7);
+  const rw: EpochRewards = { epoch: 200755, ideal: new Map([[EB, P(0, 0, 0)]]), total: new Map([[7, P(0, 0, 0, -1200)]]) };
+  assert.ok(addEpoch(a, rw, EB));
+  assert.equal(a.missed, 0); assert.equal(a.leakEpochs, 1); assert.equal(a.actualGwei, -1200);
+});
+
 await t('#45 attestation: a validator the node has no row for is not counted', () => {
   const a = emptyAgg(9);
   assert.equal(addEpoch(a, rewards(1, {}), EB), false);

@@ -29,9 +29,11 @@ export interface ValidatorAgg {
   wrongTarget: number;
   wrongHead: number;
   inactivityGwei: number;
+  /** epochs in an inactivity leak, not classified */
+  leakEpochs: number;
 }
 
-export const emptyAgg = (index: number): ValidatorAgg => ({ index, epochs: 0, idealGwei: 0, actualGwei: 0, missed: 0, lateSource: 0, wrongTarget: 0, wrongHead: 0, inactivityGwei: 0 });
+export const emptyAgg = (index: number): ValidatorAgg => ({ index, epochs: 0, idealGwei: 0, actualGwei: 0, missed: 0, lateSource: 0, wrongTarget: 0, wrongHead: 0, inactivityGwei: 0, leakEpochs: 0 });
 
 const sumIdeal = (p: RewardParts) => p.head + p.target + p.source + p.inclusionDelay;
 const sumActual = (p: RewardParts) => p.head + p.target + p.source + p.inclusionDelay + p.inactivity;
@@ -45,6 +47,9 @@ export function addEpoch(agg: ValidatorAgg, rewards: EpochRewards, eb: number): 
   agg.idealGwei += sumIdeal(ideal);
   agg.actualGwei += sumActual(t);
   agg.inactivityGwei += t.inactivity;
+  // In an inactivity leak (no finality for 4+ epochs) no vote earns a reward, so a zero cannot tell a
+  // missed vote from a counted one: the epoch is counted for rewards but not classified.
+  if (ideal.source <= 0 && ideal.target <= 0) { agg.leakEpochs++; return true; }
   const src = t.source > 0, tgt = t.target > 0;
   if (!src && !tgt) agg.missed++;
   else {

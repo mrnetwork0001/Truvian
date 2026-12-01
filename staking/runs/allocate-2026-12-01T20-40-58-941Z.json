@@ -1,0 +1,1603 @@
+{
+  "record": {
+    "version": "truvian-staking-allocate/1",
+    "useCase": "#46 Institutional Staking Allocation Intelligence",
+    "startedAt": "2026-12-01T20:40:58.941Z",
+    "finishedAt": "2026-12-01T20:47:50.445Z",
+    "policy": {
+      "maxExitDays": 30,
+      "maxPerNetwork": 0.4,
+      "lstLiquidUsd": 50000000
+    },
+    "weights": {
+      "reward": 0.35,
+      "exit": 0.25,
+      "decentralization": 0.15,
+      "performance": 0.15,
+      "protocol": 0.1
+    },
+    "facts": [
+      {
+        "fact": "ethereum.activeStakeEth",
+        "value": 44418798,
+        "source": "https://ethereum-beacon-api.publicnode.com/lighthouse/validator_inclusion/493055/global",
+        "at": "2026-12-01T20:41:00.447Z"
+      },
+      {
+        "fact": "ethereum.previousEpochTargetParticipation",
+        "value": 0.9979880590195169,
+        "source": "https://ethereum-beacon-api.publicnode.com/lighthouse/validator_inclusion/493055/global",
+        "at": "2026-12-01T20:41:00.447Z"
+      },
+      {
+        "fact": "ethereum.exitingValidators",
+        "value": 6707,
+        "source": "https://ethereum-beacon-api.publicnode.com/eth/v1/beacon/states/head/validators?status=active_exiting",
+        "at": "2026-12-01T20:41:01.184Z"
+      },
+      {
+        "fact": "ethereum.exitQueueDays",
+        "value": 7.92,
+        "source": "latest exit_epoch among active_exiting validators minus the head epoch, 6.4 min an epoch",
+        "at": "2026-12-01T20:41:01.184Z"
+      },
+      {
+        "fact": "ethereum.entryQueueEth",
+        "value": 512077.568990048,
+        "source": "https://ethereum-beacon-api.publicnode.com/eth/v1/beacon/states/head/pending_deposits",
+        "at": "2026-12-01T20:41:01.492Z"
+      },
+      {
+        "fact": "ethereum.validatorRegistryLength",
+        "value": 2416571,
+        "source": "https://ethereum-beacon-api.publicnode.com/eth/v1/beacon/states/head/validators/{index} (binary search for the last index)",
+        "at": "2026-12-01T20:41:04.970Z"
+      },
+      {
+        "fact": "ethereum.withdrawalSweepCycleDays",
+        "value": 3.696204332224938,
+        "source": "eth_getBlockByNumber 26530451 and 26537651: first withdrawal's validatorIndex 110086 -> 763884 in 7,200 blocks",
+        "at": "2026-12-01T20:41:04.970Z"
+      },
+      {
+        "fact": "lido.stethAprSma7d",
+        "value": 0.02298428571428571,
+        "source": "https://eth-api.lido.fi/v1/protocol/steth/apr/sma",
+        "at": "2026-12-01T20:41:05.103Z"
+      },
+      {
+        "fact": "lido.withdrawalQueueDays",
+        "value": 4.659328703703704,
+        "source": "https://wq-api.lido.fi/v2/request-time/calculate",
+        "at": "2026-12-01T20:41:05.266Z"
+      },
+      {
+        "fact": "lido.shareOfActiveStake",
+        "value": 0.21762056262467874,
+        "source": "stETH totalSupply() on 0xae7a…fE84 over the active stake",
+        "at": "2026-12-01T20:41:05.324Z"
+      },
+      {
+        "fact": "rocketpool.rethApr",
+        "value": 0.01844285661977073,
+        "source": "https://api.rocketpool.net/api/mainnet/apr",
+        "at": "2026-12-01T20:41:05.471Z"
+      },
+      {
+        "fact": "rocketpool.rethInstantBurnEth",
+        "value": 1.594367e-12,
+        "source": "rETH getTotalCollateral() on 0xae78…6393 (ETH redeemable at once)",
+        "at": "2026-12-01T20:41:05.531Z"
+      },
+      {
+        "fact": "p2p.ethereum.effectivenessVsNetwork",
+        "value": 1.0164148701927334,
+        "source": "staking/runs/assure-2026-12-01T20-34-32-480Z.json (#45): 0.998466 vs sample 0.982341",
+        "at": "2026-12-01T20:41:05.532Z"
+      },
+      {
+        "fact": "solana.delinquentStakeShare",
+        "value": 0.0009816410206616817,
+        "source": "getVoteAccounts (api.mainnet-beta.solana.com)",
+        "at": "2026-12-01T20:41:05.893Z"
+      },
+      {
+        "fact": "solana.nakamotoByVoteAccount",
+        "value": 18,
+        "source": "getVoteAccounts: fewest vote accounts over 1/3 of active stake",
+        "at": "2026-12-01T20:41:05.893Z"
+      },
+      {
+        "fact": "solana.stakedFractionOfSupply",
+        "value": 0.6625775371321059,
+        "source": "getVoteAccounts activatedStake over getSupply total",
+        "at": "2026-12-01T20:41:12.988Z"
+      },
+      {
+        "fact": "solana.inflationValidator",
+        "value": 0.035318567177003615,
+        "source": "getInflationRate",
+        "at": "2026-12-01T20:41:13.042Z"
+      },
+      {
+        "fact": "p2p.solana.voteAccounts",
+        "value": [
+          {
+            "vote": "7qTwituXJJ5dtUwBZXjMNgtAyXJbx3X8V4B9gXFRjK9d",
+            "identity": "8NpDWRcKHkBjn8mbHMYgDm2Z2DRvXXuDiSScPsGSdSgr",
+            "stakeSol": 243389.520604806,
+            "commission": 10,
+            "delinquent": false
+          },
+          {
+            "vote": "FKsC411dik9ktS6xPADxs4Fk2SCENvAiuccQHLAPndvk",
+            "identity": "GnC339vkyXRm1jRX69dt9mapPPu2LbzXfSDoxc91qta6",
+            "stakeSol": 4832538.386139578,
+            "commission": 7,
+            "delinquent": false
+          },
+          {
+            "vote": "xBLpiTwufjcuFCjbk4aCmFy7HUY5D9xy8L1EX2rBwmC",
+            "identity": "2Df1aLCRYi3J1X24GXmASL4hjrZLHnvEF32KFWGJfR9E",
+            "stakeSol": 544354.523047783,
+            "commission": 10,
+            "delinquent": false
+          }
+        ],
+        "source": "getVoteAccounts filtered to identities whose on-chain validator-info names P2P.org and links p2p.org (Config program, read 2026-12-01)",
+        "at": "2026-12-01T20:41:13.043Z"
+      },
+      {
+        "fact": "p2p.solana.stakeShare",
+        "value": 0.013284372430544878,
+        "source": "getVoteAccounts",
+        "at": "2026-12-01T20:41:13.043Z"
+      },
+      {
+        "fact": "p2p.solana.commissionLargest",
+        "value": 0.07,
+        "source": "getVoteAccounts",
+        "at": "2026-12-01T20:41:13.043Z"
+      },
+      {
+        "fact": "p2p.solana.voteCreditsVsMedian",
+        "value": 25.29286624192535,
+        "source": "getVoteAccounts epochCredits for epoch 1101: P2P vote accounts (stake-weighted) 621933654039 vs cluster median 24589291229",
+        "at": "2026-12-01T20:41:13.096Z"
+      },
+      {
+        "fact": "solana.skipRate",
+        "value": 0.000767997862962444,
+        "source": "getBlockProduction slots 476064000-476303583",
+        "at": "2026-12-01T20:41:13.188Z"
+      },
+      {
+        "fact": "p2p.solana.skipRate",
+        "value": 0,
+        "source": "getBlockProduction: 3292 of 3292 leader slots produced",
+        "at": "2026-12-01T20:41:13.188Z"
+      },
+      {
+        "fact": "solana.epochDays",
+        "value": 1.076555023923445,
+        "source": "getEpochInfo slotsInEpoch 432000 x 0.2153 s a slot (getRecentPerformanceSamples)",
+        "at": "2026-12-01T20:41:13.303Z"
+      },
+      {
+        "fact": "p2p.solana.inflationAprEstimate",
+        "value": 0.049573469720668194,
+        "source": "validator inflation / staked fraction x (1 - commission) x min(1, vote-credit ratio); excludes MEV tips and block fees",
+        "at": "2026-12-01T20:41:13.303Z"
+      },
+      {
+        "fact": "marinade.msolApy30d",
+        "value": 0.05156208410363261,
+        "source": "https://api.marinade.finance/msol/apy/30d",
+        "at": "2026-12-01T20:41:13.914Z"
+      },
+      {
+        "fact": "cosmos.unbondingDays",
+        "value": 21,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/staking/v1beta1/params",
+        "at": "2026-12-01T20:41:14.082Z"
+      },
+      {
+        "fact": "cosmos.inflation",
+        "value": 0.1,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/mint/v1beta1/inflation",
+        "at": "2026-12-01T20:41:14.148Z"
+      },
+      {
+        "fact": "cosmos.bondedRatio",
+        "value": 0.6381917470633339,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/staking/v1beta1/pool over /cosmos/bank/v1beta1/supply/by_denom?denom=uatom",
+        "at": "2026-12-01T20:41:14.278Z"
+      },
+      {
+        "fact": "cosmos.communityTax",
+        "value": 0.02,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/distribution/v1beta1/params",
+        "at": "2026-12-01T20:41:14.340Z"
+      },
+      {
+        "fact": "cosmos.nakamoto",
+        "value": 3,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/staking/v1beta1/validators (bonded)",
+        "at": "2026-12-01T20:41:14.477Z"
+      },
+      {
+        "fact": "p2p.cosmos.commission",
+        "value": 0.08,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/staking/v1beta1/validators: cosmosvaloper132juzk0gdmwuxvx4phug7m3ymyatxlh9734g4w \"P2P.org\"",
+        "at": "2026-12-01T20:41:14.477Z"
+      },
+      {
+        "fact": "p2p.cosmos.stakeShare",
+        "value": 0.010773893781005631,
+        "source": "bonded validators",
+        "at": "2026-12-01T20:41:14.477Z"
+      },
+      {
+        "fact": "p2p.cosmos.signedShareOfWindow",
+        "value": 0.9999,
+        "source": "https://cosmos-rest.publicnode.com/cosmos/slashing/v1beta1/signing_infos/cosmosvalcons1mf42422ee8hc3gltx7clzp7tyen7hw4t3vnmw0: 1 missed of the 10000-block window; jailed false",
+        "at": "2026-12-01T20:41:14.628Z"
+      },
+      {
+        "fact": "p2p.cosmos.aprEstimate",
+        "value": 0.1412741553222445,
+        "source": "inflation x (1 - community tax) / bonded ratio x (1 - P2P commission)",
+        "at": "2026-12-01T20:41:14.628Z"
+      },
+      {
+        "fact": "polygon.checkpointIntervalSeconds",
+        "value": 908.04,
+        "source": "RootChain 0x86E4…C287 headerBlocks(1183390000) and (1185390000): 200 checkpoints in 181608 s",
+        "at": "2026-12-01T20:41:14.947Z"
+      },
+      {
+        "fact": "polygon.stakingAprCheckpointFormula",
+        "value": 0.03759069047422171,
+        "source": "CHECKPOINT_REWARD 35000 POL x (Bor blocks 121088 / checkPointBlockInterval 5120) annualised over 181608 s, over currentValidatorSetTotalStake 3826378061 POL (StakeManager 0x5e3E…D908); assumes full signing",
+        "at": "2026-12-01T20:41:14.947Z"
+      },
+      {
+        "fact": "polygon.polTotalSupply",
+        "value": 10759539927.79764,
+        "source": "POL totalSupply() on 0x455e…C3F6",
+        "at": "2026-12-01T20:41:14.997Z"
+      },
+      {
+        "fact": "polygon.stakingAprFromEmission",
+        "value": 0.028119385370288293,
+        "source": "1% of POL supply a year to validators (docs.polygon.technology/pos/concepts/tokens/pol) over currentValidatorSetTotalStake; the checkpoint-formula figure is kept as a cross-check",
+        "at": "2026-12-01T20:41:14.997Z"
+      },
+      {
+        "fact": "polygon.aprMethodsGap",
+        "value": 0.3368247555631516,
+        "source": "checkpoint-formula estimate over emission-based estimate, minus 1",
+        "at": "2026-12-01T20:41:14.997Z"
+      },
+      {
+        "fact": "polygon.unbondingDays",
+        "value": 0.8407777777777777,
+        "source": "withdrawalDelay() 80 checkpoints x the measured checkpoint interval",
+        "at": "2026-12-01T20:41:14.997Z"
+      },
+      {
+        "fact": "polygon.nakamoto",
+        "value": 32,
+        "source": "https://staking-api.polygon.technology/api/v2/validators (active)",
+        "at": "2026-12-01T20:41:17.011Z"
+      },
+      {
+        "fact": "p2p.polygon.stakeShare",
+        "value": 0.0017181089111985447,
+        "source": "staking API validator 162 \"P2P.org 0% Fee\"",
+        "at": "2026-12-01T20:41:17.012Z"
+      },
+      {
+        "fact": "p2p.polygon.uptimeVsMedian",
+        "value": 1,
+        "source": "staking API uptimePercent: P2P 100 vs median 100; commission 0%",
+        "at": "2026-12-01T20:41:17.012Z"
+      },
+      {
+        "fact": "defillama.dexLiquidityUsd.STETH",
+        "value": 193208802,
+        "source": "https://yields.llama.fi/pools: 78 DEX pools listing STETH or WSTETH (wrapper vaults excluded)",
+        "at": "2026-12-01T20:41:17.537Z"
+      },
+      {
+        "fact": "defillama.dexLiquidityUsd.RETH",
+        "value": 13903768,
+        "source": "https://yields.llama.fi/pools: 16 DEX pools listing RETH or WRETH (wrapper vaults excluded)",
+        "at": "2026-12-01T20:41:17.539Z"
+      },
+      {
+        "fact": "defillama.dexLiquidityUsd.MSOL",
+        "value": 2392128,
+        "source": "https://yields.llama.fi/pools: 17 DEX pools listing MSOL or WMSOL (wrapper vaults excluded)",
+        "at": "2026-12-01T20:41:17.542Z"
+      },
+      {
+        "fact": "polygon.polEmission",
+        "value": 0.02,
+        "source": "https://docs.polygon.technology/pos/concepts/tokens/pol (2% a year: 1% validators, 1% community treasury)",
+        "at": "2026-12-01T20:41:17.542Z"
+      }
+    ],
+    "options": [
+      {
+        "id": "eth-native",
+        "network": "ethereum",
+        "label": "ETH, native validator run by P2P.org",
+        "apr": 0.025538095238095235,
+        "aprSource": "Lido stETH 7-day SMA grossed up for Lido's 10% fee: the network's consensus + execution rate before any operator fee",
+        "inflation": null,
+        "exitDays": 10.905879943890247,
+        "exitSource": "beacon exit queue + 256-epoch withdrawability delay + half a withdrawal sweep",
+        "dexLiquidityUsd": null,
+        "nakamoto": null,
+        "stakeShare": null,
+        "performanceRatio": 1.0164148701927334,
+        "performanceNote": "P2P.org Lido set attestation effectiveness vs a random network sample (#45)"
+      },
+      {
+        "id": "eth-steth",
+        "network": "ethereum",
+        "label": "ETH via Lido stETH",
+        "apr": 0.02298428571428571,
+        "aprSource": "eth-api.lido.fi 7-day SMA",
+        "inflation": null,
+        "exitDays": 4.659328703703704,
+        "exitSource": "Lido withdrawal queue estimate (wq-api.lido.fi)",
+        "dexLiquidityUsd": 193208802,
+        "nakamoto": null,
+        "stakeShare": 0.21762056262467874,
+        "performanceRatio": null,
+        "performanceNote": "protocol-wide; not measured"
+      },
+      {
+        "id": "eth-reth",
+        "network": "ethereum",
+        "label": "ETH via Rocket Pool rETH",
+        "apr": 0.01844285661977073,
+        "aprSource": "api.rocketpool.net",
+        "inflation": null,
+        "exitDays": 10.905879943890247,
+        "exitSource": "rETH burn against 0 ETH collateral (instant up to that)",
+        "dexLiquidityUsd": 13903768,
+        "nakamoto": null,
+        "stakeShare": null,
+        "performanceRatio": null,
+        "performanceNote": "not measured"
+      },
+      {
+        "id": "sol-native",
+        "network": "solana",
+        "label": "SOL, native stake with P2P.org",
+        "apr": 0.049573469720668194,
+        "aprSource": "inflation / staked fraction x (1 - commission), no MEV",
+        "inflation": 0.035318567177003615,
+        "exitDays": 1.076555023923445,
+        "exitSource": "deactivation takes effect at the next epoch boundary: at most one epoch",
+        "dexLiquidityUsd": null,
+        "nakamoto": 18,
+        "stakeShare": 0.013284372430544878,
+        "performanceRatio": 25.29286624192535,
+        "performanceNote": "vote credits vs cluster median"
+      },
+      {
+        "id": "sol-msol",
+        "network": "solana",
+        "label": "SOL via Marinade mSOL",
+        "apr": 0.05156208410363261,
+        "aprSource": "api.marinade.finance 30-day APY",
+        "inflation": 0.035318567177003615,
+        "exitDays": 1.076555023923445,
+        "exitSource": "delayed unstake: at most one epoch",
+        "dexLiquidityUsd": 2392128,
+        "nakamoto": 18,
+        "stakeShare": null,
+        "performanceRatio": null,
+        "performanceNote": "not measured"
+      },
+      {
+        "id": "atom-native",
+        "network": "cosmos",
+        "label": "ATOM, native stake with P2P.org",
+        "apr": 0.1412741553222445,
+        "aprSource": "inflation x (1 - tax) / bonded ratio x (1 - commission)",
+        "inflation": 0.1,
+        "exitDays": 21,
+        "exitSource": "unbonding_time",
+        "dexLiquidityUsd": null,
+        "nakamoto": 3,
+        "stakeShare": 0.010773893781005631,
+        "performanceRatio": 0.9999,
+        "performanceNote": "signed share of the slashing window"
+      },
+      {
+        "id": "pol-native",
+        "network": "polygon",
+        "label": "POL, delegated to P2P.org on Polygon PoS",
+        "apr": 0.028119385370288293,
+        "aprSource": "checkpoint rewards over total stake, net of P2P commission",
+        "inflation": 0.02,
+        "exitDays": 0.8407777777777777,
+        "exitSource": "withdrawalDelay checkpoints x measured interval",
+        "dexLiquidityUsd": null,
+        "nakamoto": 32,
+        "stakeShare": 0.0017181089111985447,
+        "performanceRatio": 1,
+        "performanceNote": "uptime vs median validator"
+      }
+    ],
+    "baseline": {
+      "scores": [
+        {
+          "id": "eth-native",
+          "label": "ETH, native validator run by P2P.org",
+          "network": "ethereum",
+          "realYield": 0.025539999999999997,
+          "scores": {
+            "reward": 0.426,
+            "exit": 0.636,
+            "decentralization": 0.5,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 63.309,
+          "eligible": true,
+          "why": []
+        },
+        {
+          "id": "eth-steth",
+          "label": "ETH via Lido stETH",
+          "network": "ethereum",
+          "realYield": 0.02298,
+          "scores": {
+            "reward": 0.383,
+            "exit": 0.967,
+            "decentralization": 0.25,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 58.824,
+          "eligible": true,
+          "why": [
+            "21.8% of the network's stake sits behind this option"
+          ]
+        },
+        {
+          "id": "eth-reth",
+          "label": "ETH via Rocket Pool rETH",
+          "network": "ethereum",
+          "realYield": 0.01844,
+          "scores": {
+            "reward": 0.307,
+            "exit": 0.636,
+            "decentralization": 0.5,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 51.67,
+          "eligible": true,
+          "why": []
+        },
+        {
+          "id": "sol-native",
+          "label": "SOL, native stake with P2P.org",
+          "network": "solana",
+          "realYield": 0.01377,
+          "scores": {
+            "reward": 0.229,
+            "exit": 0.964,
+            "decentralization": 0.9,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 70.635,
+          "eligible": true,
+          "why": [
+            "real yield 1.38% (4.96% reward against 3.53% issuance)"
+          ]
+        },
+        {
+          "id": "sol-msol",
+          "label": "SOL via Marinade mSOL",
+          "network": "solana",
+          "realYield": 0.01569,
+          "scores": {
+            "reward": 0.261,
+            "exit": 0.964,
+            "decentralization": 0.9,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 64.255,
+          "eligible": true,
+          "why": [
+            "real yield 1.57% (5.16% reward against 3.53% issuance)"
+          ]
+        },
+        {
+          "id": "atom-native",
+          "label": "ATOM, native stake with P2P.org",
+          "network": "cosmos",
+          "realYield": 0.03752,
+          "scores": {
+            "reward": 0.625,
+            "exit": 0.3,
+            "decentralization": 0.15,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 56.636,
+          "eligible": true,
+          "why": [
+            "real yield 3.75% (14.13% reward against 10.00% issuance)"
+          ]
+        },
+        {
+          "id": "pol-native",
+          "label": "POL, delegated to P2P.org on Polygon PoS",
+          "network": "polygon",
+          "realYield": 0.00796,
+          "scores": {
+            "reward": 0.133,
+            "exit": 0.972,
+            "decentralization": 1,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 68.943,
+          "eligible": true,
+          "why": [
+            "real yield 0.80% (2.81% reward against 2.00% issuance)"
+          ]
+        }
+      ],
+      "allocation": {
+        "eth-native": 0.147,
+        "eth-steth": 0.127,
+        "eth-reth": 0.098,
+        "sol-native": 0.183,
+        "sol-msol": 0.152,
+        "atom-native": 0.118,
+        "pol-native": 0.175
+      }
+    },
+    "telegraph": {
+      "asks": 15,
+      "answered": 11,
+      "spentUsd": 0.13,
+      "priorRunsUsd": 0.06,
+      "purchases": [
+        {
+          "purpose": "#46 yield eth-steth",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "lido",
+            "symbol": "STETH",
+            "chain": "Ethereum"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "servedRank": 5,
+          "fields": {
+            "supply_apy": 227
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x9ebe7570c73901f23cf11384b911a2d124c2d20f85aea37234d8da99ee784051",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6229",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7804dfb5ddd10591a5729042a3b9a8e0e2f2893fdd522330ca35c2592763e2f",
+          "latencyMs": 22304,
+          "error": null,
+          "at": "2026-12-01T20:41:39.850Z"
+        },
+        {
+          "purpose": "#46 yield eth-steth",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "lido",
+            "symbol": "STETH",
+            "chain": "Ethereum"
+          },
+          "mode": "pinned",
+          "pinnedTo": "200006",
+          "ok": false,
+          "minerId": "200006",
+          "minerName": "Lido stETH Staking Rate",
+          "servedRank": null,
+          "fields": null,
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x4e1181693bd293ef517132186b659c2f700acafe79349f215cd8282df12cee27",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "4821",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf514261205ea780350676dd4a982009bb6419d0ae2186c8a2a17bda6dc2152ca",
+          "latencyMs": 5310,
+          "error": "the node could not read the answer into CRYPTO_YIELD_RATE_GENERAL's response fields (result_shape raw, shape_error no_fields_found)",
+          "at": "2026-12-01T20:41:45.160Z"
+        },
+        {
+          "purpose": "#46 yield eth-steth",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "lido",
+            "symbol": "STETH",
+            "chain": "Ethereum"
+          },
+          "mode": "pinned",
+          "pinnedTo": "170002",
+          "ok": false,
+          "minerId": null,
+          "minerName": null,
+          "servedRank": null,
+          "fields": null,
+          "costUsd": null,
+          "receipt": null,
+          "signal": null,
+          "latencyMs": 8461,
+          "error": "http 503: {\"error\":\"no_compatible_miner\",\"intent\":\"CRYPTO_YIELD_RATE_GENERAL\",\"message\":\"no request built for a miner serving CRYPTO_YIELD_RATE_GENERAL carries the resolved input\"}",
+          "at": "2026-12-01T20:41:48.311Z"
+        },
+        {
+          "purpose": "#46 yield eth-reth",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "rocket-pool",
+            "symbol": "RETH",
+            "chain": "Ethereum"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "servedRank": 5,
+          "fields": {
+            "supply_apy": 184
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xa7b126dcd4e3ce6d8a278b619a1a7beb7ef346b94ceee81cea3e1ada75f33e76",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6229",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6609851a474e3566da44235a9baabb9400e9483861bc2b20b574c576d3029145",
+          "latencyMs": 26601,
+          "error": null,
+          "at": "2026-12-01T20:42:14.913Z"
+        },
+        {
+          "purpose": "#46 yield eth-reth",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "rocket-pool",
+            "symbol": "RETH",
+            "chain": "Ethereum"
+          },
+          "mode": "pinned",
+          "pinnedTo": "170003",
+          "ok": false,
+          "minerId": null,
+          "minerName": null,
+          "servedRank": null,
+          "fields": null,
+          "costUsd": null,
+          "receipt": null,
+          "signal": null,
+          "latencyMs": 3680,
+          "error": "http 503: {\"error\":\"no_compatible_miner\",\"intent\":\"CRYPTO_YIELD_RATE_GENERAL\",\"message\":\"no request built for a miner serving CRYPTO_YIELD_RATE_GENERAL carries the resolved input\"}",
+          "at": "2026-12-01T20:42:18.595Z"
+        },
+        {
+          "purpose": "#46 yield sol-msol",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "marinade",
+            "symbol": "MSOL",
+            "chain": "Solana"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "501",
+          "minerName": "Telegraph Sentinel Risk Intelligence",
+          "servedRank": 4,
+          "fields": {
+            "supply_apy": 560
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x6e46b701b1f6281d4a0f6cea9c78e84267a3d64ed34502f5e5e99902f2b43a6c",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6229",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2c051397fea84a0fba37cb8d2140899148462dfac4769ad9d69196925f24da5",
+          "latencyMs": 13134,
+          "error": null,
+          "at": "2026-12-01T20:42:31.730Z"
+        },
+        {
+          "purpose": "#46 yield sol-msol",
+          "intent": "CRYPTO_YIELD_RATE_GENERAL",
+          "params": {
+            "project": "marinade",
+            "symbol": "MSOL",
+            "chain": "Solana"
+          },
+          "mode": "pinned",
+          "pinnedTo": "200005",
+          "ok": false,
+          "minerId": "200005",
+          "minerName": "Marinade Finance mSOL Staking Rate",
+          "servedRank": null,
+          "fields": null,
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x668decd57ecc219ca7b3cd70891cff28cb0c3b5a03b60de0aa7440d0a57eb6f6",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "4825",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf6645965cbd83f56f7158fd97408e87a9a74fd51f72bf4099c7bb6d51ccb2c72",
+          "latencyMs": 6084,
+          "error": "the node could not read the answer into CRYPTO_YIELD_RATE_GENERAL's response fields (result_shape raw, shape_error no_fields_found)",
+          "at": "2026-12-01T20:42:37.814Z"
+        },
+        {
+          "purpose": "#46 news ethereum",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum staking protocol changes upgrade validators 2026"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "Recent coverage of Ethereum staking protocol changes upgrade validators 2026 includes: \"Ethereum Staking in 2026: Yield Trends, Validator Queue Dynamics, and MEV Impact Explained\" (KuCoin, 5 June 2026); \"EIP-8363 Authors Pull Ethereum Staking Reward Burn From Hegotá Upgrade\" (CryptoRank, 2 October 2026); \"Ethereum’s Next Upgrade Could Change the Network Forever: What Vitalik Is Planning for 2030\" (Bitcoin Foundation, 29 September 2026); \"Crypto for Advisors: How staking on Ethereum is changing in 2026\" (CoinDesk, 27 August 2026); \"Ethereum staking in 2026: yield and risks for investors\" (CoinSpot.io, 27 August 2026).",
+            "result_count": 5,
+            "sources": [
+              "WEEX",
+              "MEXC",
+              "OneBullEx",
+              "kucoin",
+              "Crowdfund Insider",
+              "CryptoTicker.io"
+            ],
+            "brief": "The headlines do not report a specific Ethereum staking protocol upgrade."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x5fc84522e8cd7de98511b37cc6ecc8aab9afb5a6495a3e76c7714ed0b1ff1bfd",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x17603457d8e4ddca17ed5f421fa7df8907cc2276b2e94cbf7000d5ac9e2348b9",
+          "latencyMs": 59955,
+          "error": null,
+          "at": "2026-12-01T20:43:37.770Z"
+        },
+        {
+          "purpose": "#46 news ethereum",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ethereum staking protocol changes upgrade validators 2026"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": "No dated matching reports for \"Ethereum staking protocol changes upgrade validators 2026\" were found in the checked sources.",
+            "result_count": null,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x61307d9c77836f528710369acdbc184f33289980e93b0eac5f559323b95c8675",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc028114b685f190e01c0813c39749e4261dee8c4590d983ea966a11a6e999454",
+          "latencyMs": 19089,
+          "error": null,
+          "at": "2026-12-01T20:43:56.859Z"
+        },
+        {
+          "purpose": "#46 news solana",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Solana staking inflation protocol change 2026"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "Recent coverage of Solana staking inflation protocol change 2026 includes: \"Solana (SOL) Governance Voting Goes Wild: Kraken Changes Vote to Save $1.5 Billion Inflation Plan\" (U.Today, 28 August 2026); \"Solana's new inflation proposals cut staking yield; is that actually bullish for SOL?\"",
+            "result_count": 5,
+            "sources": [
+              "https://www.jpost.com/business-and-innovation/banking-and-finance/article-915303",
+              "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZWQtX3FLOXFkUnlZTW8xem9sdnpoQjRQVWpKWmx5TzRYMkpXQm94ejlZd0pudkVOb0RXdnVLQUFvQnIxUjJ6eXY3VzZRRXg3b0piU0RrMmNrZDY4eDctRUZ6TF92M1NvSHM4cXJCY0V6WTNRLVJtaVlDZlR2RERDbUF6WXhoWEVNb0JZdklXNWl3RC01bnI4WkIxRDcxME5JZHhCeVFPdU9jd3VESmNCc2lJUVlOX3lxem15VHZfVnJNTVpYUmpscFNmZVh4ZzFXeTVuODNWSkdhTEpENEJNX0JZT3NrRW5ldGtJdm51dw?oc=5"
+            ],
+            "brief": "Solana's new inflation proposals cut staking yield as governance votes shift."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xb00675a26e2b7d81346bcb9be05d9eb5d5eb74d8937db5bffb0ad859fe762714",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x20826252ab4a1507bb19ab9862ad2cd23db5585092d9c5d9b9bf5ca3542dee92",
+          "latencyMs": 57676,
+          "error": null,
+          "at": "2026-12-01T20:44:56.477Z"
+        },
+        {
+          "purpose": "#46 news solana",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Solana staking inflation protocol change 2026"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": "No dated matching reports for \"Solana staking inflation protocol change 2026\" were found in the checked sources.",
+            "result_count": 10,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Federal Reserve",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": "No dated matching reports were found in the checked sources."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x94322c52e7ab45677a1584937e87c0a3e1a16a7898c4207fb7dc56d926b13bb1",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0167fd102e93d697659fc78087389f0126c64fe665b33b682bc27cb470bc16ae",
+          "latencyMs": 13426,
+          "error": null,
+          "at": "2026-12-01T20:45:09.903Z"
+        },
+        {
+          "purpose": "#46 news cosmos",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Cosmos Hub ATOM staking inflation change 2026"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "Recent coverage of Cosmos Hub ATOM staking inflation change 2026 includes: \"Cosmos Hub Inflation Hits 12.7%: Is an ATOM Supply Fix Coming?\"",
+            "result_count": 5,
+            "sources": [
+              "CoinGabbar",
+              "The Crypto Times",
+              "The Defiant",
+              "Ventureburn",
+              "Cointelegraph",
+              "Blockchainreporter"
+            ],
+            "brief": "Cosmos Hub inflation hit 12.7% in 2026, sparking a proposal to curb excess ATOM."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x9c1823b87a28b737b3b2b811e837dbff65f0d117a95a5b6308b8dc047c34a10b",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb16b856db4c67be15be39cc6d158118cf4543f372d9f55f49b8243d2a5395f44",
+          "latencyMs": 58760,
+          "error": null,
+          "at": "2026-12-01T20:46:18.807Z"
+        },
+        {
+          "purpose": "#46 news cosmos",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Cosmos Hub ATOM staking inflation change 2026"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": "No dated matching reports for \"Cosmos Hub ATOM staking inflation change 2026\" were found in the checked sources.",
+            "result_count": 10,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Federal Reserve",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x38b802fbbe0efae689afa63f30b2ca9459926c90babc13484fe466dbaa90f962",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xed9a5fb059824c43c5177738259320bec81a341816f6401abda7ea125c0d0fd1",
+          "latencyMs": 13272,
+          "error": null,
+          "at": "2026-12-01T20:46:32.080Z"
+        },
+        {
+          "purpose": "#46 news polygon",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Polygon POL staking emission inflation change 2026"
+          },
+          "mode": "routed",
+          "pinnedTo": null,
+          "ok": true,
+          "minerId": "4433",
+          "minerName": "LiveCert — Sourced Answers for Agents",
+          "servedRank": 1,
+          "fields": {
+            "answer": "Recent coverage of Polygon POL staking emission inflation change 2026 includes: \"Polygon (Pol) Price Prediction 2026, 2027, 2028, 2029, 2030\" (Ventureburn, 23 December 2025); \"Polygon: The POL Revolution and the Quiet Infrastructure of the 2026 Setup\" (Binance, 6 November 2025); \"Polygon’s ‘Biggest Little Upgrade’: MATIC to POL\" (Blockworks, 4 September 2024); \"Polygon (POL) Slides 13% to $0.105 After Summer Rally as the Altcoin Season Index Falls Into…\" (The Crypto Times, 27 August 2026); \"What is Polygon Crypto?",
+            "result_count": 5,
+            "sources": [
+              "LiteFinance",
+              "Tax Guru",
+              "TradingView",
+              "Blockworks",
+              "深潮TechFlow",
+              "kucoin"
+            ],
+            "brief": "Headlines cover the POL shift and 2026 setup but not emission inflation."
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0x4e73166daccd55be6b52552a815a8d72a3e911a8992532d8c31b3271cfa5e6e0",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "6126",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x116f77ca4042b3958f465d522f3df3f529731c9b54c336013d7c35d0f3e4d10e",
+          "latencyMs": 58531,
+          "error": null,
+          "at": "2026-12-01T20:47:32.556Z"
+        },
+        {
+          "purpose": "#46 news polygon",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Polygon POL staking emission inflation change 2026"
+          },
+          "mode": "pinned",
+          "pinnedTo": "7329",
+          "ok": true,
+          "minerId": "7329",
+          "minerName": "NewsWire News Search",
+          "servedRank": null,
+          "fields": {
+            "answer": "No dated matching reports for \"Polygon POL staking emission inflation change 2026\" were found in the checked sources.",
+            "result_count": 10,
+            "sources": [
+              "Global Voices",
+              "NASA",
+              "European Commission",
+              "NIST",
+              "EFF",
+              "SEC",
+              "Federal Reserve",
+              "Wikinews",
+              "GOV.UK",
+              "Voice of America"
+            ],
+            "brief": null
+          },
+          "costUsd": 0.01,
+          "receipt": {
+            "hash": "0xbcea79257f96fa027a5915840c11966d0a99eae5c9d749c853fb50485c9f9e2b",
+            "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+            "miner": "5399",
+            "amountUsd": 0.01,
+            "epochId": 96,
+            "settlement": "epoch",
+            "rail": "escrow"
+          },
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc5a1f11a49914fa9049ab6d5eb6c7042e5042d5dae0260d3e67abd386c36402b",
+          "latencyMs": 15687,
+          "error": null,
+          "at": "2026-12-01T20:47:48.243Z"
+        }
+      ],
+      "yieldChecks": [
+        {
+          "option": "eth-steth",
+          "primaryBps": 229.84,
+          "answeredBps": 227,
+          "gap": 0.012,
+          "verdict": "agrees (within 10%)",
+          "miner": "Telegraph Sentinel Risk Intelligence",
+          "minerId": "501",
+          "mode": "routed",
+          "receipt": "0x9ebe7570c73901f23cf11384b911a2d124c2d20f85aea37234d8da99ee784051",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd7804dfb5ddd10591a5729042a3b9a8e0e2f2893fdd522330ca35c2592763e2f",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "option": "eth-steth",
+          "primaryBps": 229.84,
+          "answeredBps": null,
+          "gap": null,
+          "verdict": "no answer",
+          "miner": "Lido stETH Staking Rate",
+          "minerId": "200006",
+          "mode": "pinned",
+          "receipt": "0x4e1181693bd293ef517132186b659c2f700acafe79349f215cd8282df12cee27",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf514261205ea780350676dd4a982009bb6419d0ae2186c8a2a17bda6dc2152ca",
+          "costUsd": 0.01,
+          "error": "the node could not read the answer into CRYPTO_YIELD_RATE_GENERAL's response fields (result_shape raw, shape_error no_fields_found)"
+        },
+        {
+          "option": "eth-steth",
+          "primaryBps": 229.84,
+          "answeredBps": null,
+          "gap": null,
+          "verdict": "no answer",
+          "miner": null,
+          "minerId": null,
+          "mode": "pinned",
+          "receipt": null,
+          "signal": null,
+          "costUsd": null,
+          "error": "http 503: {\"error\":\"no_compatible_miner\",\"intent\":\"CRYPTO_YIELD_RATE_GENERAL\",\"message\":\"no request built for a miner serving CRYPTO_YIELD_RATE_GENERAL carries the resolved input\"}"
+        },
+        {
+          "option": "eth-reth",
+          "primaryBps": 184.43,
+          "answeredBps": 184,
+          "gap": 0.002,
+          "verdict": "agrees (within 10%)",
+          "miner": "Telegraph Sentinel Risk Intelligence",
+          "minerId": "501",
+          "mode": "routed",
+          "receipt": "0xa7b126dcd4e3ce6d8a278b619a1a7beb7ef346b94ceee81cea3e1ada75f33e76",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6609851a474e3566da44235a9baabb9400e9483861bc2b20b574c576d3029145",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "option": "eth-reth",
+          "primaryBps": 184.43,
+          "answeredBps": null,
+          "gap": null,
+          "verdict": "no answer",
+          "miner": null,
+          "minerId": null,
+          "mode": "pinned",
+          "receipt": null,
+          "signal": null,
+          "costUsd": null,
+          "error": "http 503: {\"error\":\"no_compatible_miner\",\"intent\":\"CRYPTO_YIELD_RATE_GENERAL\",\"message\":\"no request built for a miner serving CRYPTO_YIELD_RATE_GENERAL carries the resolved input\"}"
+        },
+        {
+          "option": "sol-msol",
+          "primaryBps": 515.62,
+          "answeredBps": 560,
+          "gap": 0.086,
+          "verdict": "agrees (within 10%)",
+          "miner": "Telegraph Sentinel Risk Intelligence",
+          "minerId": "501",
+          "mode": "routed",
+          "receipt": "0x6e46b701b1f6281d4a0f6cea9c78e84267a3d64ed34502f5e5e99902f2b43a6c",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2c051397fea84a0fba37cb8d2140899148462dfac4769ad9d69196925f24da5",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "option": "sol-msol",
+          "primaryBps": 515.62,
+          "answeredBps": null,
+          "gap": null,
+          "verdict": "no answer",
+          "miner": "Marinade Finance mSOL Staking Rate",
+          "minerId": "200005",
+          "mode": "pinned",
+          "receipt": "0x668decd57ecc219ca7b3cd70891cff28cb0c3b5a03b60de0aa7440d0a57eb6f6",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf6645965cbd83f56f7158fd97408e87a9a74fd51f72bf4099c7bb6d51ccb2c72",
+          "costUsd": 0.01,
+          "error": "the node could not read the answer into CRYPTO_YIELD_RATE_GENERAL's response fields (result_shape raw, shape_error no_fields_found)"
+        }
+      ],
+      "news": [
+        {
+          "network": "ethereum",
+          "miner": "LiveCert — Sourced Answers for Agents",
+          "minerId": "4433",
+          "mode": "routed",
+          "ok": true,
+          "brief": "The headlines do not report a specific Ethereum staking protocol upgrade.",
+          "sources": [
+            "WEEX",
+            "MEXC",
+            "OneBullEx",
+            "kucoin",
+            "Crowdfund Insider",
+            "CryptoTicker.io"
+          ],
+          "receipt": "0x5fc84522e8cd7de98511b37cc6ecc8aab9afb5a6495a3e76c7714ed0b1ff1bfd",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x17603457d8e4ddca17ed5f421fa7df8907cc2276b2e94cbf7000d5ac9e2348b9",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "ethereum",
+          "miner": "NewsWire News Search",
+          "minerId": "7329",
+          "mode": "pinned",
+          "ok": true,
+          "brief": null,
+          "sources": [
+            "Global Voices",
+            "NASA",
+            "European Commission",
+            "NIST",
+            "EFF",
+            "SEC",
+            "Wikinews",
+            "GOV.UK",
+            "Voice of America"
+          ],
+          "receipt": "0x61307d9c77836f528710369acdbc184f33289980e93b0eac5f559323b95c8675",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc028114b685f190e01c0813c39749e4261dee8c4590d983ea966a11a6e999454",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "solana",
+          "miner": "LiveCert — Sourced Answers for Agents",
+          "minerId": "4433",
+          "mode": "routed",
+          "ok": true,
+          "brief": "Solana's new inflation proposals cut staking yield as governance votes shift.",
+          "sources": [
+            "https://www.jpost.com/business-and-innovation/banking-and-finance/article-915303",
+            "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZWQtX3FLOXFkUnlZTW8xem9sdnpoQjRQVWpKWmx5TzRYMkpXQm94ejlZd0pudkVOb0RXdnVLQUFvQnIxUjJ6eXY3VzZRRXg3b0piU0RrMmNrZDY4eDctRUZ6TF92M1NvSHM4cXJCY0V6WTNRLVJtaVlDZlR2RERDbUF6WXhoWEVNb0JZdklXNWl3RC01bnI4WkIxRDcxME5JZHhCeVFPdU9jd3VESmNCc2lJUVlOX3lxem15VHZfVnJNTVpYUmpscFNmZVh4ZzFXeTVuODNWSkdhTEpENEJNX0JZT3NrRW5ldGtJdm51dw?oc=5"
+          ],
+          "receipt": "0xb00675a26e2b7d81346bcb9be05d9eb5d5eb74d8937db5bffb0ad859fe762714",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x20826252ab4a1507bb19ab9862ad2cd23db5585092d9c5d9b9bf5ca3542dee92",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "solana",
+          "miner": "NewsWire News Search",
+          "minerId": "7329",
+          "mode": "pinned",
+          "ok": true,
+          "brief": "No dated matching reports were found in the checked sources.",
+          "sources": [
+            "Global Voices",
+            "NASA",
+            "European Commission",
+            "NIST",
+            "EFF",
+            "SEC",
+            "Federal Reserve",
+            "Wikinews",
+            "GOV.UK",
+            "Voice of America"
+          ],
+          "receipt": "0x94322c52e7ab45677a1584937e87c0a3e1a16a7898c4207fb7dc56d926b13bb1",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0167fd102e93d697659fc78087389f0126c64fe665b33b682bc27cb470bc16ae",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "cosmos",
+          "miner": "LiveCert — Sourced Answers for Agents",
+          "minerId": "4433",
+          "mode": "routed",
+          "ok": true,
+          "brief": "Cosmos Hub inflation hit 12.7% in 2026, sparking a proposal to curb excess ATOM.",
+          "sources": [
+            "CoinGabbar",
+            "The Crypto Times",
+            "The Defiant",
+            "Ventureburn",
+            "Cointelegraph",
+            "Blockchainreporter"
+          ],
+          "receipt": "0x9c1823b87a28b737b3b2b811e837dbff65f0d117a95a5b6308b8dc047c34a10b",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb16b856db4c67be15be39cc6d158118cf4543f372d9f55f49b8243d2a5395f44",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "cosmos",
+          "miner": "NewsWire News Search",
+          "minerId": "7329",
+          "mode": "pinned",
+          "ok": true,
+          "brief": null,
+          "sources": [
+            "Global Voices",
+            "NASA",
+            "European Commission",
+            "NIST",
+            "EFF",
+            "SEC",
+            "Federal Reserve",
+            "Wikinews",
+            "GOV.UK",
+            "Voice of America"
+          ],
+          "receipt": "0x38b802fbbe0efae689afa63f30b2ca9459926c90babc13484fe466dbaa90f962",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xed9a5fb059824c43c5177738259320bec81a341816f6401abda7ea125c0d0fd1",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "polygon",
+          "miner": "LiveCert — Sourced Answers for Agents",
+          "minerId": "4433",
+          "mode": "routed",
+          "ok": true,
+          "brief": "Headlines cover the POL shift and 2026 setup but not emission inflation.",
+          "sources": [
+            "LiteFinance",
+            "Tax Guru",
+            "TradingView",
+            "Blockworks",
+            "深潮TechFlow",
+            "kucoin"
+          ],
+          "receipt": "0x4e73166daccd55be6b52552a815a8d72a3e911a8992532d8c31b3271cfa5e6e0",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x116f77ca4042b3958f465d522f3df3f529731c9b54c336013d7c35d0f3e4d10e",
+          "costUsd": 0.01,
+          "error": null
+        },
+        {
+          "network": "polygon",
+          "miner": "NewsWire News Search",
+          "minerId": "7329",
+          "mode": "pinned",
+          "ok": true,
+          "brief": null,
+          "sources": [
+            "Global Voices",
+            "NASA",
+            "European Commission",
+            "NIST",
+            "EFF",
+            "SEC",
+            "Federal Reserve",
+            "Wikinews",
+            "GOV.UK",
+            "Voice of America"
+          ],
+          "receipt": "0xbcea79257f96fa027a5915840c11966d0a99eae5c9d749c853fb50485c9f9e2b",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc5a1f11a49914fa9049ab6d5eb6c7042e5042d5dae0260d3e67abd386c36402b",
+          "costUsd": 0.01,
+          "error": null
+        }
+      ],
+      "protocolChanges": [
+        {
+          "network": "solana",
+          "change": "Solana's new inflation proposals cut staking yield",
+          "status": "proposed",
+          "date": null,
+          "effect": "reward_down",
+          "source": "https://www.jpost.com/business-and-innovation/banking-and-finance/article-915303",
+          "evidence": [
+            "0xb00675a26e2b7d81346bcb9be05d9eb5d5eb74d8937db5bffb0ad859fe762714"
+          ]
+        }
+      ]
+    },
+    "adjustments": [],
+    "informed": {
+      "scores": [
+        {
+          "id": "eth-native",
+          "label": "ETH, native validator run by P2P.org",
+          "network": "ethereum",
+          "realYield": 0.025539999999999997,
+          "scores": {
+            "reward": 0.426,
+            "exit": 0.636,
+            "decentralization": 0.5,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 63.309,
+          "eligible": true,
+          "why": []
+        },
+        {
+          "id": "eth-steth",
+          "label": "ETH via Lido stETH",
+          "network": "ethereum",
+          "realYield": 0.02298,
+          "scores": {
+            "reward": 0.383,
+            "exit": 0.967,
+            "decentralization": 0.25,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 58.824,
+          "eligible": true,
+          "why": [
+            "21.8% of the network's stake sits behind this option"
+          ]
+        },
+        {
+          "id": "eth-reth",
+          "label": "ETH via Rocket Pool rETH",
+          "network": "ethereum",
+          "realYield": 0.01844,
+          "scores": {
+            "reward": 0.307,
+            "exit": 0.636,
+            "decentralization": 0.5,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 51.67,
+          "eligible": true,
+          "why": []
+        },
+        {
+          "id": "sol-native",
+          "label": "SOL, native stake with P2P.org",
+          "network": "solana",
+          "realYield": 0.01377,
+          "scores": {
+            "reward": 0.229,
+            "exit": 0.964,
+            "decentralization": 0.9,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 70.635,
+          "eligible": true,
+          "why": [
+            "real yield 1.38% (4.96% reward against 3.53% issuance)"
+          ]
+        },
+        {
+          "id": "sol-msol",
+          "label": "SOL via Marinade mSOL",
+          "network": "solana",
+          "realYield": 0.01569,
+          "scores": {
+            "reward": 0.261,
+            "exit": 0.964,
+            "decentralization": 0.9,
+            "performance": 0.5,
+            "protocol": 1
+          },
+          "total": 64.255,
+          "eligible": true,
+          "why": [
+            "real yield 1.57% (5.16% reward against 3.53% issuance)"
+          ]
+        },
+        {
+          "id": "atom-native",
+          "label": "ATOM, native stake with P2P.org",
+          "network": "cosmos",
+          "realYield": 0.03752,
+          "scores": {
+            "reward": 0.625,
+            "exit": 0.3,
+            "decentralization": 0.15,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 56.636,
+          "eligible": true,
+          "why": [
+            "real yield 3.75% (14.13% reward against 10.00% issuance)"
+          ]
+        },
+        {
+          "id": "pol-native",
+          "label": "POL, delegated to P2P.org on Polygon PoS",
+          "network": "polygon",
+          "realYield": 0.00796,
+          "scores": {
+            "reward": 0.133,
+            "exit": 0.972,
+            "decentralization": 1,
+            "performance": 1,
+            "protocol": 1
+          },
+          "total": 68.943,
+          "eligible": true,
+          "why": [
+            "real yield 0.80% (2.81% reward against 2.00% issuance)"
+          ]
+        }
+      ],
+      "allocation": {
+        "eth-native": 0.147,
+        "eth-steth": 0.127,
+        "eth-reth": 0.098,
+        "sol-native": 0.183,
+        "sol-msol": 0.152,
+        "atom-native": 0.118,
+        "pol-native": 0.175
+      }
+    },
+    "changed": [],
+    "llm": {
+      "provider": "tencent-hunyuan",
+      "model": "tencent/hy4",
+      "calls": 4,
+      "promptTokens": 2112,
+      "completionTokens": 80,
+      "totalTokens": 2192,
+      "latencyMs": 16228,
+      "via": "openrouter",
+      "servedBy": "Tencent"
+    },
+    "calls": {
+      "ethereum-beacon-api.publicnode.com": {
+        "calls": 26,
+        "errors": 0,
+        "cached": 0
+      },
+      "ethereum-rpc.publicnode.com": {
+        "calls": 3,
+        "errors": 0,
+        "cached": 0
+      },
+      "eth-api.lido.fi": {
+        "calls": 1,
+        "errors": 0,
+        "cached": 0
+      },
+      "wq-api.lido.fi": {
+        "calls": 1,
+        "errors": 0,
+        "cached": 0
+      },
+      "api.rocketpool.net": {
+        "calls": 1,
+        "errors": 0,
+        "cached": 0
+      },
+      "api.mainnet-beta.solana.com": {
+        "calls": 7,
+        "errors": 0,
+        "cached": 0
+      },
+      "api.marinade.finance": {
+        "calls": 1,
+        "errors": 0,
+        "cached": 0
+      },
+      "cosmos-rest.publicnode.com": {
+        "calls": 8,
+        "errors": 0,
+        "cached": 0
+      },
+      "staking-api.polygon.technology": {
+        "calls": 10,
+        "errors": 0,
+        "cached": 0
+      },
+      "yields.llama.fi": {
+        "calls": 1,
+        "errors": 0,
+        "cached": 0
+      }
+    }
+  },
+  "sha256": "40f1f7c172f9f0a9efce5a384be829bb1d4b72ef9e56239260b5b5b10d937225",
+  "message": "Truvian Shield memo sha256:40f1f7c172f9f0a9efce5a384be829bb1d4b72ef9e56239260b5b5b10d937225",
+  "signature": "0x47dc1bd77aac8eab6aa69dda45c158df44ad3c27bb6a7f49782206349ace3fdf5afe654740c0af4d74012d5c60724b89140d1c82fcb8165eb634d2a5b08367161c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

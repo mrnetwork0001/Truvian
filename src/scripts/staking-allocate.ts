@@ -126,11 +126,13 @@ async function solanaFacts() {
   const commission = cite('p2p.solana.commissionLargest', main ? Number(main.commission) / 100 : null, 'getVoteAccounts');
   // vote credits in the last completed epoch, stake-weighted cluster median vs P2P's largest
   const epochNow = (await solana<any>('getEpochInfo')).epoch as number;
+  // epochCredits on this RPC grow with stake (1 Dec 2026: credits per epoch were proportional to activated stake),
+  // so credits are compared per SOL staked: P2P's vote accounts together vs the cluster's median account
   const credits = (v: any) => { const e = (v.epochCredits as number[][]).find((x) => x[0] === epochNow - 1); return e ? e[1]! - e[2]! : 0; };
-  const sorted = all.filter((v: any) => Number(v.activatedStake) > 0).map(credits).sort((a: number, b: number) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)]!;
-  const p2pW = p2p.reduce((s: number, v: any) => s + Number(v.activatedStake) * credits(v), 0) / Math.max(1, p2pStake);
-  const creditRatio = cite('p2p.solana.voteCreditsVsMedian', median ? p2pW / median : null, `getVoteAccounts epochCredits for epoch ${epochNow - 1}: P2P vote accounts (stake-weighted) ${p2pW.toFixed(0)} vs cluster median ${median}`);
+  const perSol = all.filter((v: any) => Number(v.activatedStake) > 0).map((v: any) => credits(v) / (Number(v.activatedStake) / 1e9)).sort((a: number, b: number) => a - b);
+  const median = perSol[Math.floor(perSol.length / 2)]!;
+  const p2pPerSol = p2p.reduce((s: number, v: any) => s + credits(v), 0) / Math.max(1, p2pStake / 1e9);
+  const creditRatio = cite('p2p.solana.voteCreditsPerSolVsMedian', median ? p2pPerSol / median : null, `getVoteAccounts epochCredits for epoch ${epochNow - 1}, per SOL staked: P2P vote accounts ${p2pPerSol.toFixed(0)} vs cluster median ${median.toFixed(0)}`);
   const bp = await solana<any>('getBlockProduction');
   const byId = bp.value.byIdentity as Record<string, [number, number]>;
   let L = 0, P = 0, pl = 0, pp = 0;
