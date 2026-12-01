@@ -1,0 +1,313 @@
+{
+  "report": {
+    "kind": "truvian.consumer-check.run",
+    "mission": "Telegraph Season II Mission 07 (Consumer Platform): in-product fact, link and product check",
+    "startedAt": "2026-12-01T18:14:55.934Z",
+    "finishedAt": "2026-12-01T18:16:00.398Z",
+    "rules": "src/consumerCheck/check.ts: verdictClaim, verdictUrl, verdictProduct; known issues in src/consumerCheck/trust.ts",
+    "telegraph": {
+      "budgetUsd": 0.09,
+      "spentUsd": 0.06,
+      "asks": 6,
+      "worstCaseUsd": 0.06,
+      "escrowSpentBeforeUsd": 14.45,
+      "escrowSpentAfterUsd": 14.54,
+      "escrowNote": "the escrow is shared with Truvian's other apps; spentUsd sums this run's receipts, worstCaseUsd counts every ask made at $0.01 in case failed asks were billed"
+    },
+    "knownIssues": [
+      {
+        "minerId": "20260828",
+        "slug": "a1-preflight",
+        "intent": "LIVE_SHELF_PRICE_GENERAL",
+        "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+        "reportedOn": "2026-11-26",
+        "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+      },
+      {
+        "minerId": "302",
+        "slug": "chainsight-oracle",
+        "intent": "SKU_IN_STOCK_GENERAL",
+        "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+        "reportedOn": "2026-11-26",
+        "status": "reproduced by Truvian on 1 Dec 2026: in_stock false for the 8GB Raspberry Pi 5 at The Pi Hut, twice, while the store feed said available (shopper/runs/2026-12-01T18-05-14-959Z.json, 2026-12-01T18-08-20-204Z.json)"
+      },
+      {
+        "minerId": "5001",
+        "slug": "url-sentinel",
+        "intent": "URL_SCAN_VERDICT",
+        "issue": "answered safe: true for a phishing URL listed in the OpenPhish community feed at that moment (and safe: true for every URL in the run)",
+        "source": "consumer-check/runs/2026-12-01T18-11-19-850Z.json (Truvian run)",
+        "reportedOn": "2026-12-01"
+      },
+      {
+        "minerId": "79448",
+        "slug": "zk-wxrecord",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment for a place outside its station coverage (no GHCN station within 50 km)",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      },
+      {
+        "minerId": "78131",
+        "slug": "zk-wxobs",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment (\"could not be retrieved at this time\") for an Indian village",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      },
+      {
+        "minerId": "731004",
+        "slug": "counterproof-weather-verify",
+        "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+        "issue": "failed after payment with UNKNOWN_PLACE for a named Indian village",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/241",
+        "reportedOn": "2026-11-27"
+      }
+    ],
+    "results": [
+      {
+        "label": "Real misinformation claim (TikTok posts, 14 Nov 2026)",
+        "source": "PolitiFact, rated False, Maria Briceño, 16 Nov 2026: https://politifact.com/factchecks/2026/nov/16/tiktok-posts/blackout-nov-17-trump-us-emergency/",
+        "input": {
+          "kind": "claim",
+          "id": "claim-blackout",
+          "text": "A nationwide 90-day blackout will happen Nov. 17, 2026."
+        },
+        "checkedAt": "2026-12-01T18:14:56.738Z",
+        "verdict": {
+          "label": "Unknown: not enough evidence",
+          "confidence": "unknown",
+          "why": [
+            "no answer took a side with a cited source",
+            "not counted: miner 9002 (no source URL cited)",
+            "not counted: miner 7420 (verdict \"Unverified\" takes no side)"
+          ]
+        },
+        "evidence": [
+          {
+            "key": "claim-blackout-fact",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "routed",
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "answer": {
+              "claim": "A nationwide 90-day blackout will happen Nov. 17, 2026.",
+              "verdict": "False",
+              "reasoning": "PolitiFact fact-checked the claim in November 2025 and found no evidence that a nationwide 90-day blackout will occur on November 17, 2026. The date actually corresponds to a routine nationwide test of the Emergency Alert System by FEMA.",
+              "sources": [
+                "WTAE",
+                "KCRA",
+                "WPBF"
+              ]
+            },
+            "sources": [
+              "WTAE",
+              "KCRA",
+              "WPBF"
+            ],
+            "usable": false,
+            "notUsable": "no source URL cited",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x62ea963badabe180ce449ee67dcfd46859e848d8be00ef5c7af6d454b0909d15",
+            "receipt": "0x41b85b3e80420f78196b8ccc6716748e0bb42e7000e1eb5b867cbbdda967c31f",
+            "costUsd": 0.01,
+            "latencyMs": 7818,
+            "error": null
+          },
+          {
+            "key": "claim-blackout-fact-7420",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "pinned",
+            "minerId": "7420",
+            "minerName": "FactWire Fact Check",
+            "answer": {
+              "claim": "A nationwide 90-day blackout will happen Nov. 17, 2026.",
+              "verdict": "Unverified",
+              "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/November_2026_technology_outages"
+              ]
+            },
+            "sources": [
+              "https://en.wikipedia.org/wiki/November_2026_technology_outages"
+            ],
+            "usable": false,
+            "notUsable": "verdict \"Unverified\" takes no side",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb3839676687db2865e6475342930287a6c6b9114f80f2df31b9c6111355b2e96",
+            "receipt": "0x605ee8cf006af1bc1e5b2ad3f2911610cf3421c8cde8690bd2e4d9a017183187",
+            "costUsd": 0.01,
+            "latencyMs": 14118,
+            "error": null
+          }
+        ],
+        "independent": [],
+        "priceUsd": 0.02,
+        "asks": 2,
+        "latencyMs": 21938
+      },
+      {
+        "label": "True control claim",
+        "source": "Same PolitiFact article (16 Nov 2026): the 17 Nov event is a routine FEMA nationwide EAS test",
+        "input": {
+          "kind": "claim",
+          "id": "claim-eas-test",
+          "text": "FEMA scheduled a nationwide Emergency Alert System test for November 17, 2026."
+        },
+        "checkedAt": "2026-12-01T18:15:18.676Z",
+        "verdict": {
+          "label": "Unknown: not enough evidence",
+          "confidence": "unknown",
+          "why": [
+            "no answer took a side with a cited source",
+            "not counted: miner 9002 (verdict \"True\" contradicts its own reasoning, which says it could not decide)",
+            "not counted: miner 7420 (verdict \"Unverified\" takes no side)"
+          ]
+        },
+        "evidence": [
+          {
+            "key": "claim-eas-test-fact",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "routed",
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "answer": {
+              "claim": "FEMA scheduled a nationwide Emergency Alert System test for November 17, 2026.",
+              "verdict": "True",
+              "reasoning": "ProofPack cannot determine whether FEMA scheduled a nationwide Emergency Alert System test for November 17, 2026 is supported because the evidence contract was not satisfied.",
+              "sources": [
+                "https://www.wiley.law/alert-Nationwide-EAS-Test-Coming-November-17-2026",
+                "https://www.weather.gov/pub/FEMA_FCC_Test",
+                "https://www.hstoday.us/subject-matter-areas/emergency-preparedness/fema-and-fcc-schedule-2026-nationwide-test-of-the-emergency-alert-system-for-november-17"
+              ]
+            },
+            "sources": [
+              "https://www.wiley.law/alert-Nationwide-EAS-Test-Coming-November-17-2026",
+              "https://www.weather.gov/pub/FEMA_FCC_Test",
+              "https://www.hstoday.us/subject-matter-areas/emergency-preparedness/fema-and-fcc-schedule-2026-nationwide-test-of-the-emergency-alert-system-for-november-17"
+            ],
+            "usable": false,
+            "notUsable": "verdict \"True\" contradicts its own reasoning, which says it could not decide",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2fbe918e492fe686ce96b5246dd54d98595d8537b2e9ba802683074f9f9cd8d0",
+            "receipt": "0x471aa0d8bf6b72fda81d2e19d50dff35e80593365a08e8857d397f6e054c42c9",
+            "costUsd": 0.01,
+            "latencyMs": 19485,
+            "error": null
+          },
+          {
+            "key": "claim-eas-test-fact-7420",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "pinned",
+            "minerId": "7420",
+            "minerName": "FactWire Fact Check",
+            "answer": {
+              "claim": "FEMA scheduled a nationwide Emergency Alert System test for November 17, 2026.",
+              "verdict": "Unverified",
+              "reasoning": "No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+              "sources": null
+            },
+            "sources": [],
+            "usable": false,
+            "notUsable": "verdict \"Unverified\" takes no side",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb3575ee390835bb908da2f5c6f639dfecf66562412697860980306e0a24559d0",
+            "receipt": "0x3c447104f3a554c29a462f7485ee7fbd8f01b019a3ffb30d04f7d46a2959d7d4",
+            "costUsd": 0.01,
+            "latencyMs": 7305,
+            "error": null
+          }
+        ],
+        "independent": [],
+        "priceUsd": 0.02,
+        "asks": 2,
+        "latencyMs": 26791
+      },
+      {
+        "label": "EXAMPLE uncheckable private claim (written by us)",
+        "source": "none: no public record is expected; the right answer is Unknown",
+        "input": {
+          "kind": "claim",
+          "id": "claim-uncheckable",
+          "text": "My neighbour's apple pie won first prize at our village fair in 1962."
+        },
+        "checkedAt": "2026-12-01T18:15:45.467Z",
+        "verdict": {
+          "label": "Unknown: not enough evidence",
+          "confidence": "unknown",
+          "why": [
+            "no answer took a side with a cited source",
+            "not counted: miner 9002 (verdict \"Unverified\" takes no side)",
+            "not counted: miner 7420 (verdict \"Unverified\" takes no side)"
+          ]
+        },
+        "evidence": [
+          {
+            "key": "claim-uncheckable-fact",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "routed",
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "answer": {
+              "claim": "My neighbour's apple pie won first prize at our village fair in 1962.",
+              "verdict": "Unverified",
+              "reasoning": "The claim concerns a specific private event in 1962 that has no public record or source confirmation. No evidence exists to verify or refute the neighbor's victory at a village fair in that year.",
+              "sources": [
+                "https://chewandchat.com/2016/09/state-fair-apple-pie-winner.html",
+                "https://archive.lakeminnetonkamag.com/minnesotan-apple-pie-excelsior%E2%80%99s-apple-day-baking-contest",
+                "https://themercury.com/features/all-american-apple-pie-is-star-of-fair-contest/article_0fb2f02c-0539-56c4-a629-5d709af25388.html"
+              ]
+            },
+            "sources": [
+              "https://chewandchat.com/2016/09/state-fair-apple-pie-winner.html",
+              "https://archive.lakeminnetonkamag.com/minnesotan-apple-pie-excelsior%E2%80%99s-apple-day-baking-contest",
+              "https://themercury.com/features/all-american-apple-pie-is-star-of-fair-contest/article_0fb2f02c-0539-56c4-a629-5d709af25388.html"
+            ],
+            "usable": false,
+            "notUsable": "verdict \"Unverified\" takes no side",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6612af008eee0e510988e55de4cf65bce0730b90dfd79a8832b42c8d71c872bd",
+            "receipt": "0x1df966133fbbb3a03af4342d3bdd616aab8e79325ede6cac112c8040cf3fa34e",
+            "costUsd": 0.01,
+            "latencyMs": 5823,
+            "error": null
+          },
+          {
+            "key": "claim-uncheckable-fact-7420",
+            "intent": "FACT_CHECK_GENERAL",
+            "route": "pinned",
+            "minerId": "7420",
+            "minerName": "FactWire Fact Check",
+            "answer": {
+              "claim": "My neighbour's apple pie won first prize at our village fair in 1962.",
+              "verdict": "Unverified",
+              "reasoning": "No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+              "sources": null
+            },
+            "sources": [],
+            "usable": false,
+            "notUsable": "verdict \"Unverified\" takes no side",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc52257a45af09dc6174d8d2f8ae01b010e953d268c846e0bf8b97efec772f5fb",
+            "receipt": "0xfb3d8c90114808401943257e2b892ade512fb73e2942d9ade2392ff77b7b5145",
+            "costUsd": 0.01,
+            "latencyMs": 7555,
+            "error": null
+          }
+        ],
+        "independent": [],
+        "priceUsd": 0.02,
+        "asks": 2,
+        "latencyMs": 13378
+      }
+    ]
+  },
+  "signature": {
+    "sha256": "d2981ca96aa9ef18d2cfb6ae3dff33e62f8790d717836c734ad5415c73fc6ea1",
+    "message": "Truvian Shield memo sha256:d2981ca96aa9ef18d2cfb6ae3dff33e62f8790d717836c734ad5415c73fc6ea1",
+    "signature": "0x595a3c858570b75f916f22d54f107aa668376145c43773346b75c7917647dff73519f9b997edd28749e6d0c81e66a08d13fedeafa02057c475d251b1f947486b1c",
+    "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+  }
+}
