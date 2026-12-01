@@ -1,0 +1,1773 @@
+{
+  "report": {
+    "version": "truvian-capacity/1",
+    "useCase": "#43 Network Capacity & Capital Allocation Intelligence (Statseeker)",
+    "simulated": "SIMULATED: invented utilisation history, business plan, prices and costs for the Statseeker estate; not a real customer network",
+    "startedAt": "2026-12-01T18:11:21.570Z",
+    "finishedAt": "2026-12-01T18:13:27.384Z",
+    "offline": false,
+    "calendar": {
+      "observed": "2024-12..2026-11",
+      "train": "2024-12..2026-05",
+      "holdout": "2026-06..2026-11",
+      "decisionMonth": "2026-12",
+      "horizonMonths": 24,
+      "simulatedFuture": "2026-12..2028-11"
+    },
+    "models": {
+      "nemotron": {
+        "provider": "NVIDIA hosted API (build.nvidia.com)",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "calls": 2,
+        "failures": 0,
+        "promptTokens": 5273,
+        "completionTokens": 1722,
+        "latencyMs": 39344
+      }
+    },
+    "backtest": {
+      "allLinks": [
+        {
+          "method": "seasonal_naive",
+          "links": 26,
+          "mape": 15.37,
+          "biasPts": -4.74,
+          "breaches": {
+            "actual": 2,
+            "predicted": 0,
+            "truePositive": 0,
+            "missed": [
+              "st-102-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "linear_trend",
+          "links": 26,
+          "mape": 11.11,
+          "biasPts": -3.55,
+          "breaches": {
+            "actual": 2,
+            "predicted": 0,
+            "truePositive": 0,
+            "missed": [
+              "st-102-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "seasonal_growth",
+          "links": 26,
+          "mape": 9.01,
+          "biasPts": -1.43,
+          "breaches": {
+            "actual": 2,
+            "predicted": 1,
+            "truePositive": 1,
+            "missed": [
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "driver_aware",
+          "links": 26,
+          "mape": 6.61,
+          "biasPts": 0.25,
+          "breaches": {
+            "actual": 2,
+            "predicted": 2,
+            "truePositive": 2,
+            "missed": [],
+            "falseAlarms": []
+          }
+        }
+      ],
+      "primaryLinks": [
+        {
+          "method": "seasonal_naive",
+          "links": 11,
+          "mape": 16.12,
+          "biasPts": -9.02,
+          "breaches": {
+            "actual": 2,
+            "predicted": 0,
+            "truePositive": 0,
+            "missed": [
+              "st-102-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "linear_trend",
+          "links": 11,
+          "mape": 12.07,
+          "biasPts": -7.18,
+          "breaches": {
+            "actual": 2,
+            "predicted": 0,
+            "truePositive": 0,
+            "missed": [
+              "st-102-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "seasonal_growth",
+          "links": 11,
+          "mape": 10.25,
+          "biasPts": -2.94,
+          "breaches": {
+            "actual": 2,
+            "predicted": 1,
+            "truePositive": 1,
+            "missed": [
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "driver_aware",
+          "links": 11,
+          "mape": 6.76,
+          "biasPts": 0.47,
+          "breaches": {
+            "actual": 2,
+            "predicted": 2,
+            "truePositive": 2,
+            "missed": [],
+            "falseAlarms": []
+          }
+        },
+        {
+          "method": "nemotron (nvidia/nemotron-3-ultra-550b-a55b)",
+          "links": 11,
+          "mape": 11.47,
+          "biasPts": -2.27,
+          "breaches": {
+            "actual": 2,
+            "predicted": 1,
+            "truePositive": 1,
+            "missed": [
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "falseAlarms": []
+          }
+        }
+      ],
+      "nemotron": {
+        "filledWithLastValue": [],
+        "error": null,
+        "ms": 8608
+      },
+      "perLink": [
+        {
+          "link": "st-101-rtr Gi0/0/0",
+          "actualHoldoutPeak": 72.71,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 63.9,
+            "linear_trend": 66.91,
+            "seasonal_growth": 73.09,
+            "driver_aware": 73.09,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 76
+          }
+        },
+        {
+          "link": "st-102-rtr Gi0/0/0",
+          "actualHoldoutPeak": 89.25,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 76.79,
+            "linear_trend": 67.91,
+            "seasonal_growth": 97.41,
+            "driver_aware": 86.27,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 91
+          }
+        },
+        {
+          "link": "st-103-rtr Gi0/0/0",
+          "actualHoldoutPeak": 64.19,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 58.79,
+            "linear_trend": 50.67,
+            "seasonal_growth": 60.55,
+            "driver_aware": 60.55,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 58
+          }
+        },
+        {
+          "link": "st-104-rtr Gi0/0/0",
+          "actualHoldoutPeak": 52.97,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 58.24,
+            "linear_trend": 46.84,
+            "seasonal_growth": 55.7,
+            "driver_aware": 69.62,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 53
+          }
+        },
+        {
+          "link": "st-105-rtr Gi0/0/0",
+          "actualHoldoutPeak": 83.6,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 69.8,
+            "linear_trend": 68.03,
+            "seasonal_growth": 84.76,
+            "driver_aware": 84.76,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 71
+          }
+        },
+        {
+          "link": "rx-201-rtr Gi0/0/0",
+          "actualHoldoutPeak": 57.48,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 32.2,
+            "linear_trend": 33.26,
+            "seasonal_growth": 34.94,
+            "driver_aware": 50.67,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 37
+          }
+        },
+        {
+          "link": "rx-202-rtr Gi0/0/0",
+          "actualHoldoutPeak": 52.4,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 31.51,
+            "linear_trend": 33.13,
+            "seasonal_growth": 33.31,
+            "driver_aware": 48.31,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 37
+          }
+        },
+        {
+          "link": "rx-203-rtr Gi0/0/0",
+          "actualHoldoutPeak": 35.54,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 32.09,
+            "linear_trend": 31.49,
+            "seasonal_growth": 32.22,
+            "driver_aware": 32.22,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 36
+          }
+        },
+        {
+          "link": "dist-1-rtr Gi0/0/0",
+          "actualHoldoutPeak": 66.61,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 57.07,
+            "linear_trend": 53.35,
+            "seasonal_growth": 67.49,
+            "driver_aware": 67.49,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 56
+          }
+        },
+        {
+          "link": "dist-2-rtr Gi0/0/0",
+          "actualHoldoutPeak": 100,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 54.84,
+            "linear_trend": 48.03,
+            "seasonal_growth": 61.82,
+            "driver_aware": 92.73,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 53
+          }
+        },
+        {
+          "link": "dc-1-core-rtr et-0/0/0",
+          "actualHoldoutPeak": 60.91,
+          "forecastHoldoutPeak": {
+            "seasonal_naive": 42.28,
+            "linear_trend": 44.82,
+            "seasonal_growth": 51.76,
+            "driver_aware": 51.76,
+            "nemotron (nvidia/nemotron-3-ultra-550b-a55b)": 48
+          }
+        }
+      ]
+    },
+    "decisionBacktest": [
+      {
+        "method": "seasonal_naive",
+        "capexUsd": 0,
+        "expectedUsd": 0,
+        "realised": {
+          "plan": "seasonal_naive",
+          "capexUsd": 0,
+          "opexUsd": 0,
+          "congestionUsd": 1452740,
+          "degradedHours": 1460.8,
+          "totalUsd": 1452740,
+          "linksStillCongested": [
+            "st-102-rtr Gi0/0/0",
+            "st-103-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0",
+            "dist-2-rtr Gi0/0/0",
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "redundancyTradedAway": [],
+          "upgradesOnUnsupportedPlatform": []
+        },
+        "regretUsd": 1398584,
+        "actions": []
+      },
+      {
+        "method": "linear_trend",
+        "capexUsd": 0,
+        "expectedUsd": 0,
+        "realised": {
+          "plan": "linear_trend",
+          "capexUsd": 0,
+          "opexUsd": 0,
+          "congestionUsd": 1452740,
+          "degradedHours": 1460.8,
+          "totalUsd": 1452740,
+          "linksStillCongested": [
+            "st-102-rtr Gi0/0/0",
+            "st-103-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0",
+            "dist-2-rtr Gi0/0/0",
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "redundancyTradedAway": [],
+          "upgradesOnUnsupportedPlatform": []
+        },
+        "regretUsd": 1398584,
+        "actions": []
+      },
+      {
+        "method": "seasonal_growth",
+        "capexUsd": 1600,
+        "expectedUsd": 37620,
+        "realised": {
+          "plan": "seasonal_growth",
+          "capexUsd": 1600,
+          "opexUsd": 11380,
+          "congestionUsd": 1093220,
+          "degradedHours": 562,
+          "totalUsd": 1106200,
+          "linksStillCongested": [
+            "st-103-rtr Gi0/0/0",
+            "dist-2-rtr Gi0/0/0",
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "redundancyTradedAway": [
+            "st-101-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0",
+            "dist-1-rtr Gi0/0/0"
+          ],
+          "upgradesOnUnsupportedPlatform": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0"
+          ]
+        },
+        "regretUsd": 1052044,
+        "actions": [
+          "st-101-rtr Gi0/0/0: sdwan_active_active",
+          "st-102-rtr Gi0/0/0: circuit_upgrade",
+          "st-105-rtr Gi0/0/0: sdwan_active_active",
+          "dist-1-rtr Gi0/0/0: sdwan_active_active"
+        ]
+      },
+      {
+        "method": "driver_aware",
+        "capexUsd": 2400,
+        "expectedUsd": 33640,
+        "realised": {
+          "plan": "driver_aware",
+          "capexUsd": 2400,
+          "opexUsd": 31000,
+          "congestionUsd": 20620,
+          "degradedHours": 25.7,
+          "totalUsd": 54020,
+          "linksStillCongested": [
+            "st-103-rtr Gi0/0/0",
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "redundancyTradedAway": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0",
+            "dist-1-rtr Gi0/0/0"
+          ],
+          "upgradesOnUnsupportedPlatform": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0"
+          ]
+        },
+        "regretUsd": -136,
+        "actions": [
+          "st-101-rtr Gi0/0/0: sdwan_active_active",
+          "st-102-rtr Gi0/0/0: sdwan_active_active",
+          "st-105-rtr Gi0/0/0: sdwan_active_active",
+          "dist-1-rtr Gi0/0/0: sdwan_active_active",
+          "dist-2-rtr Gi0/0/0: circuit_upgrade"
+        ]
+      },
+      {
+        "method": "nemotron (nvidia/nemotron-3-ultra-550b-a55b)",
+        "capexUsd": 900,
+        "expectedUsd": 3820,
+        "realised": {
+          "plan": "nemotron (nvidia/nemotron-3-ultra-550b-a55b)",
+          "capexUsd": 900,
+          "opexUsd": 2760,
+          "congestionUsd": 1093220,
+          "degradedHours": 562,
+          "totalUsd": 1096880,
+          "linksStillCongested": [
+            "st-103-rtr Gi0/0/0",
+            "dist-2-rtr Gi0/0/0",
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "redundancyTradedAway": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0"
+          ],
+          "upgradesOnUnsupportedPlatform": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0"
+          ]
+        },
+        "regretUsd": 1042724,
+        "actions": [
+          "st-101-rtr Gi0/0/0: sdwan_active_active",
+          "st-102-rtr Gi0/0/0: sdwan_active_active",
+          "st-105-rtr Gi0/0/0: sdwan_active_active"
+        ]
+      },
+      {
+        "method": "oracle",
+        "capexUsd": 10400,
+        "expectedUsd": 54156,
+        "realised": {
+          "plan": "oracle",
+          "capexUsd": 10400,
+          "opexUsd": 41800,
+          "congestionUsd": 1956,
+          "degradedHours": 16.3,
+          "totalUsd": 54156,
+          "linksStillCongested": [
+            "st-103-rtr Gi0/0/0"
+          ],
+          "redundancyTradedAway": [
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "upgradesOnUnsupportedPlatform": []
+        },
+        "regretUsd": 0,
+        "actions": [
+          "st-102-rtr Gi0/0/0: router_refresh_upgrade",
+          "st-103-rtr Gi0/0/0: qos",
+          "st-105-rtr Gi0/0/0: router_refresh_upgrade",
+          "dist-2-rtr Gi0/0/0: circuit_upgrade",
+          "dc-1-core-rtr et-0/0/0: load_share"
+        ]
+      }
+    ],
+    "telegraphFacts": {
+      "facts": {
+        "eurPerUsd": 1.0907,
+        "eurPerUsdSource": "Telegraph FX_NOW_EUR",
+        "pastSoftwareMaintenance": [],
+        "lifecycleSource": "not confirmed by Telegraph: the lifecycle policy is not applied",
+        "fxFrom": "FX_NOW_EUR",
+        "lifecycleFrom": []
+      },
+      "references": {
+        "ecb": {
+          "date": "2026-12-01",
+          "eurPerUsd": 0.91684,
+          "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+          "fetchedAt": "2026-12-01T18:12:56.616Z"
+        },
+        "cisco": {
+          "platform": "Cisco ISR4331",
+          "product": "ISR4331/K9",
+          "notice": "EOL14896, End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (announced 7 Nov 2022, page updated 6 Nov 2024)",
+          "url": "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.html",
+          "endOfSale": "2023-11-07",
+          "endOfSoftwareMaintenance": "2025-08-31",
+          "endOfSecuritySupport": "2028-11-30",
+          "lastDateOfSupport": "2028-11-30",
+          "replacement": "C8200-1N-4T",
+          "readAt": "2026-12-01"
+        }
+      },
+      "answerChecks": {
+        "fxNow": {
+          "telegraph": 1.0907,
+          "ecb": 0.91684,
+          "diffPct": 18.96
+        },
+        "convert": {
+          "telegraphUsd": 2470.4355,
+          "ecbUsd": 2470.44,
+          "diffPct": 0
+        },
+        "lifecycle": {
+          "reference": {
+            "platform": "Cisco ISR4331",
+            "product": "ISR4331/K9",
+            "notice": "EOL14896, End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (announced 7 Nov 2022, page updated 6 Nov 2024)",
+            "url": "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.html",
+            "endOfSale": "2023-11-07",
+            "endOfSoftwareMaintenance": "2025-08-31",
+            "endOfSecuritySupport": "2028-11-30",
+            "lastDateOfSupport": "2028-11-30",
+            "replacement": "C8200-1N-4T",
+            "readAt": "2026-12-01"
+          },
+          "factCheckVerdict": "Unverified",
+          "researchStatesDate": false,
+          "confirmedByTelegraph": false
+        }
+      },
+      "router": {
+        "atBudgetRate": {
+          "usd": 2384.21,
+          "supplier": "euDistributor",
+          "breakEvenEurPerUsd": 0.9244897959183673
+        },
+        "atTelegraphRate": {
+          "usd": 2076.65,
+          "supplier": "euDistributor",
+          "breakEvenEurPerUsd": 0.9244897959183673
+        },
+        "atEcbRate": {
+          "usd": 2450,
+          "supplier": "usReseller",
+          "breakEvenEurPerUsd": 0.9244897959183673
+        }
+      },
+      "trueFactsForRealisation": {
+        "eurPerUsd": 0.91684,
+        "eurPerUsdSource": "ECB reference via Frankfurter 2026-12-01",
+        "pastSoftwareMaintenance": [
+          "Cisco ISR4331"
+        ],
+        "lifecycleSource": "Cisco EOL14896, End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (announced 7 Nov 2022, page updated 6 Nov 2024), read 2026-12-01"
+      }
+    },
+    "decision": {
+      "month": "2026-12",
+      "forecaster": "driver_aware",
+      "budgetUsd": 15000,
+      "plans": [
+        {
+          "name": "without Telegraph (budget FX, no lifecycle facts)",
+          "facts": {
+            "eurPerUsd": 0.95,
+            "eurPerUsdSource": "budget rate 0.95 (SIMULATED)",
+            "pastSoftwareMaintenance": [],
+            "lifecycleSource": "none: the inventory lists models, not vendor lifecycle dates"
+          },
+          "capexUsd": 4700,
+          "expectedUsd": 139844,
+          "realised": {
+            "plan": "without Telegraph (budget FX, no lifecycle facts)",
+            "capexUsd": 4700,
+            "opexUsd": 31000,
+            "congestionUsd": 35600,
+            "degradedHours": 41.8,
+            "totalUsd": 71300,
+            "linksStillCongested": [
+              "st-102-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "redundancyTradedAway": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-1-rtr Gi0/0/0",
+              "dc-1-core-rtr et-0/0/0"
+            ],
+            "upgradesOnUnsupportedPlatform": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0"
+            ]
+          },
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "qos",
+              "title": "QoS policy protecting card payments",
+              "capex": 800,
+              "expected": {
+                "opex": 0,
+                "congestion": 384,
+                "total": 1184
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 1920,
+                "total": 3140
+              }
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 0,
+                "total": 1220
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 2240,
+                "total": 3460
+              }
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+              "capex": 500,
+              "expected": {
+                "opex": 1840,
+                "congestion": 0,
+                "total": 2340
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 99600,
+                "total": 127000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        },
+        {
+          "name": "FX from Telegraph only",
+          "facts": {
+            "eurPerUsd": 1.0907,
+            "eurPerUsdSource": "Telegraph FX_NOW_EUR",
+            "pastSoftwareMaintenance": [],
+            "lifecycleSource": "none: the inventory lists models, not vendor lifecycle dates"
+          },
+          "capexUsd": 4700,
+          "expectedUsd": 139844,
+          "realised": {
+            "plan": "FX from Telegraph only",
+            "capexUsd": 4700,
+            "opexUsd": 31000,
+            "congestionUsd": 35600,
+            "degradedHours": 41.8,
+            "totalUsd": 71300,
+            "linksStillCongested": [
+              "st-102-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "redundancyTradedAway": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-1-rtr Gi0/0/0",
+              "dc-1-core-rtr et-0/0/0"
+            ],
+            "upgradesOnUnsupportedPlatform": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0"
+            ]
+          },
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "qos",
+              "title": "QoS policy protecting card payments",
+              "capex": 800,
+              "expected": {
+                "opex": 0,
+                "congestion": 384,
+                "total": 1184
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 1920,
+                "total": 3140
+              }
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 0,
+                "total": 1220
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 2240,
+                "total": 3460
+              }
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+              "capex": 500,
+              "expected": {
+                "opex": 1840,
+                "congestion": 0,
+                "total": 2340
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 99600,
+                "total": 127000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        },
+        {
+          "name": "lifecycle from Telegraph only",
+          "facts": {
+            "eurPerUsd": 0.95,
+            "eurPerUsdSource": "budget rate 0.95 (SIMULATED)",
+            "pastSoftwareMaintenance": [],
+            "lifecycleSource": "not confirmed by Telegraph: the lifecycle policy is not applied"
+          },
+          "capexUsd": 4700,
+          "expectedUsd": 139844,
+          "realised": {
+            "plan": "lifecycle from Telegraph only",
+            "capexUsd": 4700,
+            "opexUsd": 31000,
+            "congestionUsd": 35600,
+            "degradedHours": 41.8,
+            "totalUsd": 71300,
+            "linksStillCongested": [
+              "st-102-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "redundancyTradedAway": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-1-rtr Gi0/0/0",
+              "dc-1-core-rtr et-0/0/0"
+            ],
+            "upgradesOnUnsupportedPlatform": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0"
+            ]
+          },
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "qos",
+              "title": "QoS policy protecting card payments",
+              "capex": 800,
+              "expected": {
+                "opex": 0,
+                "congestion": 384,
+                "total": 1184
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 1920,
+                "total": 3140
+              }
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 0,
+                "total": 1220
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 2240,
+                "total": 3460
+              }
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+              "capex": 500,
+              "expected": {
+                "opex": 1840,
+                "congestion": 0,
+                "total": 2340
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 99600,
+                "total": 127000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        },
+        {
+          "name": "with Telegraph (FX and lifecycle)",
+          "facts": {
+            "eurPerUsd": 1.0907,
+            "eurPerUsdSource": "Telegraph FX_NOW_EUR",
+            "pastSoftwareMaintenance": [],
+            "lifecycleSource": "not confirmed by Telegraph: the lifecycle policy is not applied",
+            "fxFrom": "FX_NOW_EUR",
+            "lifecycleFrom": []
+          },
+          "capexUsd": 4700,
+          "expectedUsd": 139844,
+          "realised": {
+            "plan": "with Telegraph (FX and lifecycle)",
+            "capexUsd": 4700,
+            "opexUsd": 31000,
+            "congestionUsd": 35600,
+            "degradedHours": 41.8,
+            "totalUsd": 71300,
+            "linksStillCongested": [
+              "st-102-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "redundancyTradedAway": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0",
+              "dist-1-rtr Gi0/0/0",
+              "dc-1-core-rtr et-0/0/0"
+            ],
+            "upgradesOnUnsupportedPlatform": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "st-105-rtr Gi0/0/0"
+            ]
+          },
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "qos",
+              "title": "QoS policy protecting card payments",
+              "capex": 800,
+              "expected": {
+                "opex": 0,
+                "congestion": 384,
+                "total": 1184
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 1920,
+                "total": 3140
+              }
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 0,
+                "total": 1220
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+              "capex": 300,
+              "expected": {
+                "opex": 920,
+                "congestion": 2240,
+                "total": 3460
+              }
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+              "capex": 500,
+              "expected": {
+                "opex": 1840,
+                "congestion": 0,
+                "total": 2340
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 99600,
+                "total": 127000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        },
+        {
+          "name": "oracle (true future, true facts)",
+          "facts": {
+            "eurPerUsd": 0.91684,
+            "eurPerUsdSource": "ECB reference via Frankfurter 2026-12-01",
+            "pastSoftwareMaintenance": [
+              "Cisco ISR4331"
+            ],
+            "lifecycleSource": "Cisco EOL14896, End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (announced 7 Nov 2022, page updated 6 Nov 2024), read 2026-12-01"
+          },
+          "capexUsd": 10900,
+          "expectedUsd": 83736,
+          "realised": {
+            "plan": "oracle (true future, true facts)",
+            "capexUsd": 10900,
+            "opexUsd": 43640,
+            "congestionUsd": 29196,
+            "degradedHours": 37.2,
+            "totalUsd": 83736,
+            "linksStillCongested": [
+              "st-102-rtr Gi0/0/0",
+              "st-103-rtr Gi0/0/0",
+              "dist-2-rtr Gi0/0/0"
+            ],
+            "redundancyTradedAway": [
+              "dist-1-rtr Gi0/0/0",
+              "dc-1-core-rtr et-0/0/0"
+            ],
+            "upgradesOnUnsupportedPlatform": []
+          },
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "router_refresh_upgrade",
+              "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+              "capex": 3550,
+              "expected": {
+                "opex": 7700,
+                "congestion": 3640,
+                "total": 14890
+              },
+              "supplier": "usReseller"
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "qos",
+              "title": "QoS policy protecting card payments",
+              "capex": 800,
+              "expected": {
+                "opex": 0,
+                "congestion": 1956,
+                "total": 2756
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "router_refresh_upgrade",
+              "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+              "capex": 3550,
+              "expected": {
+                "opex": 7700,
+                "congestion": 0,
+                "total": 11250
+              },
+              "supplier": "usReseller"
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "sdwan_active_active",
+              "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+              "capex": 500,
+              "expected": {
+                "opex": 1840,
+                "congestion": 0,
+                "total": 2340
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 23600,
+                "total": 51000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        }
+      ],
+      "nemotronPlanner": {
+        "plan": {
+          "name": "Nemotron planner (nvidia/nemotron-3-ultra-550b-a55b)",
+          "budgetUsd": 15000,
+          "capexUsd": 5000,
+          "expectedTotalUsd": 201000,
+          "lines": [
+            {
+              "link": "st-101-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 100 -> 250 Mbps on the existing router",
+              "capex": 500,
+              "expected": {
+                "opex": 7700,
+                "congestion": 0,
+                "total": 8200
+              }
+            },
+            {
+              "link": "st-102-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 100 -> 250 Mbps on the existing router",
+              "capex": 500,
+              "expected": {
+                "opex": 7700,
+                "congestion": 1920,
+                "total": 10120
+              }
+            },
+            {
+              "link": "st-103-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 100 -> 250 Mbps on the existing router",
+              "capex": 500,
+              "expected": {
+                "opex": 7700,
+                "congestion": 0,
+                "total": 8200
+              }
+            },
+            {
+              "link": "st-104-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "st-105-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 100 -> 250 Mbps on the existing router",
+              "capex": 500,
+              "expected": {
+                "opex": 7700,
+                "congestion": 1120,
+                "total": 9320
+              }
+            },
+            {
+              "link": "rx-201-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 50 -> 100 Mbps",
+              "capex": 500,
+              "expected": {
+                "opex": 3960,
+                "congestion": 0,
+                "total": 4460
+              }
+            },
+            {
+              "link": "rx-202-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "rx-203-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 0
+              }
+            },
+            {
+              "link": "dist-1-rtr Gi0/0/0",
+              "option": "none",
+              "title": "Do nothing",
+              "capex": 0,
+              "expected": {
+                "opex": 0,
+                "congestion": 32200,
+                "total": 32200
+              }
+            },
+            {
+              "link": "dist-2-rtr Gi0/0/0",
+              "option": "circuit_upgrade",
+              "title": "WAN1 1 -> 2 Gbps",
+              "capex": 1000,
+              "expected": {
+                "opex": 26400,
+                "congestion": 99600,
+                "total": 127000
+              }
+            },
+            {
+              "link": "dc-1-core-rtr et-0/0/0",
+              "option": "load_share",
+              "title": "BGP load-sharing onto Internet 2",
+              "capex": 1500,
+              "expected": {
+                "opex": 0,
+                "congestion": 0,
+                "total": 1500
+              }
+            }
+          ]
+        },
+        "realised": {
+          "plan": "Nemotron planner (nvidia/nemotron-3-ultra-550b-a55b)",
+          "capexUsd": 5000,
+          "opexUsd": 61160,
+          "congestionUsd": 33440,
+          "degradedHours": 24,
+          "totalUsd": 99600,
+          "linksStillCongested": [
+            "st-102-rtr Gi0/0/0",
+            "dist-1-rtr Gi0/0/0",
+            "dist-2-rtr Gi0/0/0"
+          ],
+          "redundancyTradedAway": [
+            "dc-1-core-rtr et-0/0/0"
+          ],
+          "upgradesOnUnsupportedPlatform": [
+            "st-101-rtr Gi0/0/0",
+            "st-102-rtr Gi0/0/0",
+            "st-103-rtr Gi0/0/0",
+            "st-105-rtr Gi0/0/0"
+          ]
+        },
+        "overBudget": false,
+        "disallowed": [],
+        "reasons": {
+          "st-101-rtr Gi0/0/0": "Eliminates all congestion at low capex ($500) and moderate monthly cost ($350); QoS alone insufficient for peaks >100%",
+          "st-102-rtr Gi0/0/0": "Eliminates all congestion at low capex ($500) and moderate monthly cost ($350); QoS alone insufficient for peaks >100%",
+          "st-103-rtr Gi0/0/0": "Eliminates all congestion at low capex ($500) and moderate monthly cost ($350); QoS alone insufficient for peaks >100%",
+          "st-104-rtr Gi0/0/0": "Peak utilization 51% well below 85% threshold; no congestion expected",
+          "st-105-rtr Gi0/0/0": "Eliminates all congestion at low capex ($500) and moderate monthly cost ($350); QoS alone insufficient for peaks >100%",
+          "rx-201-rtr Gi0/0/0": "Eliminates all congestion at low capex ($500) and moderate monthly cost ($180); QoS alone insufficient for peaks >100%",
+          "rx-202-rtr Gi0/0/0": "Peak utilization 60% well below 85% threshold; no congestion expected",
+          "rx-203-rtr Gi0/0/0": "Peak utilization 38% well below 85% threshold; no congestion expected",
+          "dist-1-rtr Gi0/0/0": "Peak utilization 91% causes minimal congestion cost (~$1.5k); upgrade costs $25k+ over 24 months",
+          "dist-2-rtr Gi0/0/0": "Eliminates severe congestion (peaks to 130%) saving ~$100k; capex $1k + $1200/mo justified by high risk rate ($2000/hr)",
+          "dc-1-core-rtr et-0/0/0": "Eliminates congestion at lower cost ($1.5k capex, $0/mo) vs circuit upgrade ($2k capex, $2500/mo); capacity x1.6 sufficient"
+        },
+        "error": null
+      },
+      "changedByTelegraph": []
+    },
+    "bottlenecks": [
+      {
+        "link": "st-101-rtr Gi0/0/0",
+        "capacityMbps": 100,
+        "platform": "Cisco ISR4331",
+        "firstBreach": "2028-11",
+        "peakPct": 88,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 15.9,
+        "planSteps": [
+          "BP-8 Hurricane-hardened backup store systems (local cache) (-10% from 2027-06)"
+        ],
+        "seasonalPeak": "2026-11",
+        "driver": "organic growth"
+      },
+      {
+        "link": "st-102-rtr Gi0/0/0",
+        "capacityMbps": 100,
+        "platform": "Cisco ISR4331",
+        "firstBreach": "2026-12",
+        "peakPct": 108,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 9.8,
+        "planSteps": [
+          "BP-1 Self-checkout and curbside pickup rollout (+20% from 2025-04)"
+        ],
+        "seasonalPeak": "2026-11",
+        "driver": "already over the planning threshold at the seasonal peak"
+      },
+      {
+        "link": "st-103-rtr Gi0/0/0",
+        "capacityMbps": 100,
+        "platform": "Cisco ISR4331",
+        "firstBreach": "2027-11",
+        "peakPct": 93,
+        "peakMonth": "2027-12",
+        "growthPctPerYear": 3.3,
+        "planSteps": [
+          "BP-6 In-store video signage and staff tablets (+35% from 2027-02)"
+        ],
+        "seasonalPeak": "2025-12",
+        "driver": "a planned initiative"
+      },
+      {
+        "link": "st-105-rtr Gi0/0/0",
+        "capacityMbps": 100,
+        "platform": "Cisco ISR4331",
+        "firstBreach": "2026-12",
+        "peakPct": 123,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 21.2,
+        "planSteps": [],
+        "seasonalPeak": "2026-11",
+        "driver": "organic growth"
+      },
+      {
+        "link": "dist-1-rtr Gi0/0/0",
+        "capacityMbps": 1000,
+        "platform": "Cisco ASR1001-X",
+        "firstBreach": "2027-12",
+        "peakPct": 91,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 17.1,
+        "planSteps": [],
+        "seasonalPeak": "2026-11",
+        "driver": "organic growth"
+      },
+      {
+        "link": "dist-2-rtr Gi0/0/0",
+        "capacityMbps": 1000,
+        "platform": "Cisco ASR1001-X",
+        "firstBreach": "2026-12",
+        "peakPct": 130,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 13.9,
+        "planSteps": [
+          "BP-4 Robotic picking go-live (camera streams to the cloud WMS) (+50% from 2026-07)"
+        ],
+        "seasonalPeak": "2026-11",
+        "driver": "already saturated at the busy hour (Statseeker shows 100 %, true demand is higher)"
+      },
+      {
+        "link": "dc-1-core-rtr et-0/0/0",
+        "capacityMbps": 10000,
+        "platform": "Juniper MX204",
+        "firstBreach": "2027-11",
+        "peakPct": 123,
+        "peakMonth": "2028-11",
+        "growthPctPerYear": 24.7,
+        "planSteps": [
+          "BP-7 E-commerce platform migration (traffic through DC-1 internet) (+30% from 2027-04)"
+        ],
+        "seasonalPeak": "2026-11",
+        "driver": "a planned initiative"
+      }
+    ],
+    "cost": {
+      "telegraphUsd": 0.04,
+      "telegraphAsks": 4,
+      "telegraphAnswered": 4,
+      "budgetUsd": 0.1,
+      "nimCalls": 2,
+      "nimTokens": 6995
+    },
+    "telegraph": [
+      {
+        "purpose": "#43 USD/EUR rate for the EU router quote",
+        "intent": "FX_NOW_EUR",
+        "params": {
+          "currency": "EUR"
+        },
+        "askedAt": "2026-12-01T18:11:30.209Z",
+        "ok": true,
+        "fields": {
+          "rate": 1.0907
+        },
+        "minerId": "8800103",
+        "minerName": "VerifyWire FX Now (alias)",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x693af03df218aef132e33f1c38d6636b75c5d8b4e9f8e66a3d9900e3c01dd4f9",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6280",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f1c9312ba45fa4b6e588736773febd56a3d1691462ae8e4b61bc5d7e96b79ab",
+        "costUsd": 0.01,
+        "latencyMs": 8845,
+        "error": null
+      },
+      {
+        "purpose": "#43 EU router quote in USD",
+        "intent": "CURRENCY_EXCHANGE_CONVERT",
+        "params": {
+          "from_currency": "EUR",
+          "to_currency": "USD",
+          "amount": 2265
+        },
+        "askedAt": "2026-12-01T18:11:39.054Z",
+        "ok": true,
+        "fields": {
+          "converted_amount": 2470.4355
+        },
+        "minerId": "8800102",
+        "minerName": "FinWire Currency Exchange (alias)",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x9d2aa44c302a7955a49239e639440b7adfd2182bf3b6ebda51b1f31a0d6462de",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6279",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xae80097e1385c83524a5b0129f097178409e852168d3b640ec5439027391a013",
+        "costUsd": 0.01,
+        "latencyMs": 6862,
+        "error": null
+      },
+      {
+        "purpose": "#43 ISR4331 lifecycle (fact-check)",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "Cisco's end-of-life notice for the ISR 4331 router (ISR4331/K9) set 31 August 2025 as the end of software maintenance releases and 30 November 2028 as the last date of support."
+        },
+        "askedAt": "2026-12-01T18:11:45.916Z",
+        "ok": true,
+        "fields": {
+          "claim": "Cisco's end-of-life notice for the ISR 4331 router (ISR4331/K9) set 31 August 2025 as the end of software maintenance releases and 30 November 2028 as the last date of support.",
+          "verdict": "Unverified",
+          "reasoning": "Multiple sources, including Cisco's official lifecycle data, confirm that the end of software maintenance releases for the ISR4331/K9 is August 31, 2025, and the last date of support is November 30, 2028.",
+          "sources": [
+            "Cisco ISR4331/K9 End of Life & End of Support Dates | Uniqcli (https://cisco.getuniqcli.com/cisco-eol/isr4331-k9)",
+            "ISR4331 EOL: End of Life (https://terabitsystems.com/feeds/blog/isr4331-eol)",
+            "Cisco 4331 (ISR4331/K9) EOL Dates & Catalyst Replacement - PB Networks (https://www.pb-networks.com/cisco-isr4331-eol)"
+          ]
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0xb76a57120eb7e4959e314d67ae0089432601128ce97d35350d26fa2837f96bcb",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6121",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3fd30d923679e95298349f7cfa0a6ff861e13770bb7bf61c29159bf60c79d13b",
+        "costUsd": 0.01,
+        "latencyMs": 40214,
+        "error": null
+      },
+      {
+        "purpose": "#43 ISR4331 lifecycle (research)",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "According to Cisco, when did software maintenance releases end for the Cisco ISR 4331 router (ISR4331/K9), and what is its last date of support?"
+        },
+        "askedAt": "2026-12-01T18:12:26.131Z",
+        "ok": true,
+        "fields": {
+          "answer": "Cisco’s end‑of‑life notice for the Cisco ISR 4331 router (ISR4331/K9 and associated bundles/accessories) sets the final date for software maintenance releases at October 31, 2021, and the last date of support at October 31, 2026. The distinction is procedural: after October 31, 2021 Cisco stopped providing software maintenance releases or bug fixes for the IOS XE software release trains covering these products, even though customers with valid service contracts could still obtain existing releases and TAC support; after October 31, 2026, Cisco says the products are obsolete and support ceases entirely, with no renewal or extension of service contracts and no new service-contract attachments after the earlier service-contract renewal deadline of October 31, 2022 [1]. The same milestone table also shows the end-of-sale date as October 31, 2018, the end of routine failure analysis and hardware/software failure analysis as October 31, 2019 and October 31, 2020 respectively, and the final security/vulnerability fixes as October 31, 2021, so the 2021 “software maintenance” cutoff is part of a staged wind-down rather than the end of all assistance [1].\n\n**What the dates mean**\n\nCisco defines “End of Software Maintenance Releases” as the last date when it may release any final software maintenance releases or bug fixes; after that date, routine maintenance and vulnerability/ security fixes stop, while released software remains available and TAC support continues under contract until the Last Date of Support [1]. Cisco’s generic milestone definitions likewise describe the Last Date of Support as the final date to receive applicable service and support, after which the product becomes obsolete [2].\n\n**Evidence and migration context**\n\nThe ISR 4331 notice explicitly names ISR4331/K9 and lists October 31, 2021 for both “End of Software Maintenance Releases” and “End of Security/Vulnerability fixes,” and October 31, 2026 for “Last Date of Support” [1]. Cisco directs customers toward ISR 4000 Series alternatives such as the ISR 4461 and, as a replacement path, Cisco Catalyst 8000 Edge Platforms, while stating that ISR 4000 Series routers can be upgraded with newer IOS XE releases [1].\n\n**Implications**\n\nFor an installed ISR4331/K9, the operational risk date was October 31, 2021 because no further IOS XE maintenance or security fixes were due after that point; October 31, 2026 is the contractual and support termination date, after which Cisco support is no longer available [1].",
+          "source_count": 2,
+          "sources": [
+            "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/eos-eol-notice-c51-741325.html",
+            "https://www.cisco.com/c/en/us/products/eos-eol-policy.html"
+          ],
+          "brief": "October 31, 2021"
+        },
+        "minerId": "914016",
+        "minerName": "Nightshift Enterprise Research (Hunyuan, citations verified live)",
+        "servedRank": 2,
+        "receipt": {
+          "hash": "0xa5e2c46081fb0003dbd4147cc5fea2973c84db3cb13a58421afff4addda66709",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6302",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x98ea7c6e097eb293c6e1b365dc7b7a0b8f554172870dd01801e4790b8428a71f",
+        "costUsd": 0.01,
+        "latencyMs": 30198,
+        "error": null
+      }
+    ]
+  },
+  "sha256": "72d990a4a9f39291baae947dc2f5430f0d4f4dd82d183aaf0f55498055d86380",
+  "message": "Truvian Shield memo sha256:72d990a4a9f39291baae947dc2f5430f0d4f4dd82d183aaf0f55498055d86380",
+  "signature": "0xd30d70c223042e1b7474f24bc8f47fa0b76e33fb62a629f5566245d1a65d1a9f21f550351ecea0b09a3788807b46123065116c0a8632275ff7b092707d7a5b9e1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

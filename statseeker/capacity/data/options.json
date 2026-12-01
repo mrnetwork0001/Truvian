@@ -1,0 +1,569 @@
+{
+ "simulated": "SIMULATED: invented utilisation history, business plan, prices and costs for the Statseeker estate; not a real customer network",
+ "note": "SIMULATED price list, lead times and cost model. The only real inputs to a plan are the FX rate and the vendor lifecycle facts, bought on Telegraph at run time.",
+ "capexBudgetUsd": 15000,
+ "horizonMonths": 24,
+ "planningThresholdPct": 85,
+ "degradedHoursModel": "360 busy hours a month; degraded hours = 360 x min(1, ((u - 85) / 30)^2) for busy-hour p95 demand u > 85 % of the link",
+ "riskUsdPerDegradedHour": {
+  "store": 400,
+  "pharmacy": 200,
+  "distribution": 2000,
+  "datacentre": 1500
+ },
+ "routerQuotes": {
+  "usReseller": {
+   "currency": "USD",
+   "unit": 2450,
+   "shipping": 0
+  },
+  "euDistributor": {
+   "currency": "EUR",
+   "unit": 2190,
+   "shipping": 75
+  },
+  "budgetEurPerUsd": 0.95
+ },
+ "lifecyclePolicy": "No new capacity investment on a router platform past its vendor's end of software maintenance: a capacity upgrade at such a site must include a router refresh.",
+ "options": {
+  "st-101-rtr Gi0/0/0": {
+   "platform": "Cisco ISR4331",
+   "capacityMbps": 100,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting card payments",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "inventory traffic still congests"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 100 -> 250 Mbps on the existing router",
+     "capexUsd": 500,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "router_refresh_upgrade",
+     "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+     "capexUsd": 1100,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": false,
+     "ops": "site visit, 2 months",
+     "hardware": "C8200-1N-4T"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "st-102-rtr Gi0/0/0": {
+   "platform": "Cisco ISR4331",
+   "capacityMbps": 100,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting card payments",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "inventory traffic still congests"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 100 -> 250 Mbps on the existing router",
+     "capexUsd": 500,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "router_refresh_upgrade",
+     "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+     "capexUsd": 1100,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": false,
+     "ops": "site visit, 2 months",
+     "hardware": "C8200-1N-4T"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "st-103-rtr Gi0/0/0": {
+   "platform": "Cisco ISR4331",
+   "capacityMbps": 100,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting card payments",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "inventory traffic still congests"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 100 -> 250 Mbps on the existing router",
+     "capexUsd": 500,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "router_refresh_upgrade",
+     "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+     "capexUsd": 1100,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": false,
+     "ops": "site visit, 2 months",
+     "hardware": "C8200-1N-4T"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "st-104-rtr Gi0/0/0": {
+   "platform": "Cisco ISR4331",
+   "capacityMbps": 100,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting card payments",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "inventory traffic still congests"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 100 -> 250 Mbps on the existing router",
+     "capexUsd": 500,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "router_refresh_upgrade",
+     "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+     "capexUsd": 1100,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": false,
+     "ops": "site visit, 2 months",
+     "hardware": "C8200-1N-4T"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "st-105-rtr Gi0/0/0": {
+   "platform": "Cisco ISR4331",
+   "capacityMbps": 100,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting card payments",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "inventory traffic still congests"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 100 -> 250 Mbps on the existing router",
+     "capexUsd": 500,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "router_refresh_upgrade",
+     "title": "Router refresh (C8200-1N-4T) and WAN1 100 -> 250 Mbps",
+     "capexUsd": 1100,
+     "mrcUsd": 350,
+     "capacityX": 2.5,
+     "leadMonths": 2,
+     "keepsPlatform": false,
+     "ops": "site visit, 2 months",
+     "hardware": "C8200-1N-4T"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (50 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "rx-201-rtr Gi0/0/0": {
+   "platform": "Cisco ISR1100",
+   "capacityMbps": 50,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting prescription traffic",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "wholesaler orders still congest"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 50 -> 100 Mbps",
+     "capexUsd": 500,
+     "mrcUsd": 180,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (25 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "rx-202-rtr Gi0/0/0": {
+   "platform": "Cisco ISR1100",
+   "capacityMbps": 50,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting prescription traffic",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "wholesaler orders still congest"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 50 -> 100 Mbps",
+     "capexUsd": 500,
+     "mrcUsd": 180,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (25 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "rx-203-rtr Gi0/0/0": {
+   "platform": "Cisco ISR1100",
+   "capacityMbps": 50,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "qos",
+     "title": "QoS policy protecting prescription traffic",
+     "capexUsd": 800,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "protect": 0.3,
+     "keepsPlatform": true,
+     "ops": "wholesaler orders still congest"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 50 -> 100 Mbps",
+     "capexUsd": 500,
+     "mrcUsd": 180,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (25 Mbps)",
+     "capexUsd": 300,
+     "mrcUsd": 40,
+     "capacityX": 1.4,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "dist-1-rtr Gi0/0/0": {
+   "platform": "Cisco ASR1001-X",
+   "capacityMbps": 1000,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 1 -> 2 Gbps",
+     "capexUsd": 1000,
+     "mrcUsd": 1200,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+     "capexUsd": 500,
+     "mrcUsd": 80,
+     "capacityX": 1.16,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "dist-2-rtr Gi0/0/0": {
+   "platform": "Cisco ASR1001-X",
+   "capacityMbps": 1000,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "WAN1 1 -> 2 Gbps",
+     "capexUsd": 1000,
+     "mrcUsd": 1200,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "sdwan_active_active",
+     "title": "SD-WAN active-active over WAN2 (200 Mbps)",
+     "capexUsd": 500,
+     "mrcUsd": 80,
+     "capacityX": 1.16,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "no spare backup capacity at the busy hour"
+    }
+   ]
+  },
+  "dc-1-core-rtr et-0/0/0": {
+   "platform": "Juniper MX204",
+   "capacityMbps": 10000,
+   "options": [
+    {
+     "id": "none",
+     "title": "Do nothing",
+     "capexUsd": 0,
+     "mrcUsd": 0,
+     "capacityX": 1,
+     "leadMonths": 0,
+     "keepsPlatform": true,
+     "ops": "no change"
+    },
+    {
+     "id": "circuit_upgrade",
+     "title": "Internet 1 10 -> 20 Gbps",
+     "capexUsd": 2000,
+     "mrcUsd": 2500,
+     "capacityX": 2,
+     "leadMonths": 2,
+     "keepsPlatform": true,
+     "ops": "carrier order, 2 months"
+    },
+    {
+     "id": "load_share",
+     "title": "BGP load-sharing onto Internet 2",
+     "capexUsd": 1500,
+     "mrcUsd": 0,
+     "capacityX": 1.6,
+     "leadMonths": 1,
+     "keepsPlatform": true,
+     "ops": "both carriers busy at the peak; a carrier failure then congests"
+    }
+   ]
+  }
+ }
+}
