@@ -1,0 +1,123 @@
+SIMULATED GPU fleet telemetry (NVIDIA DCGM field names; 15-minute samples rolled up hourly). Not a real data centre.
+Node h100-01: 8x NVIDIA H100 SXM; svc-llm-70b: Llama 3.1 70B Instruct FP8, 2 replicas x tensor parallel 4 (GPUs 0-3, 4-7); driver 560.35.03; container toolkit 1.17.3.
+Window under investigation: 2026-11-28T02:00:00Z to 2026-11-28T08:00:00Z (the 6 h before it are shown for comparison). Screen flagged: new: util_oscillating.
+Columns per GPU and hour: util = DCGM_FI_DEV_GPU_UTIL mean %; fb = DCGM_FI_DEV_FB_USED % of total; temp = DCGM_FI_DEV_GPU_TEMP max C; pwr = DCGM_FI_DEV_POWER_USAGE mean W; clk = DCGM_FI_DEV_SM_CLOCK MHz; tensor/sm/dram = DCGM_FI_PROF_PIPE_TENSOR_ACTIVE / DCGM_FI_PROF_SM_ACTIVE / DCGM_FI_PROF_DRAM_ACTIVE; pcie = DCGM_FI_PROF_PCIE_RX_BYTES GB/s; nvl = DCGM_FI_PROF_NVLINK_TX_BYTES GB/s; xid = DCGM_FI_DEV_XID_ERRORS codes seen; replay = DCGM_FI_DEV_PCIE_REPLAY_COUNTER increase; remap = DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS / DCGM_FI_DEV_ROW_REMAP_FAILURE; n = scrapes received (4 expected).
+GPU 0:
+  11-27T20:00 (before) util 77.3 fb 90 temp 62 pwr 554 clk 1980 tensor 0.38 sm 0.75 dram 0.61 pcie 1 nvl 33.5 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 77.5 fb 90 temp 62 pwr 553 clk 1980 tensor 0.37 sm 0.74 dram 0.6 pcie 0.99 nvl 33.7 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 76 fb 90 temp 62 pwr 550 clk 1980 tensor 0.38 sm 0.74 dram 0.6 pcie 0.97 nvl 33.3 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 72.8 fb 90 temp 62 pwr 518 clk 1980 tensor 0.35 sm 0.69 dram 0.56 pcie 0.9 nvl 29.2 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 61.3 fb 90 temp 55 pwr 443 clk 1980 tensor 0.28 sm 0.59 dram 0.48 pcie 0.7 nvl 22.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 61.3 fb 90 temp 56 pwr 446 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.6 xid 0 replay 0 remap 0/0 n 4
+  11-28T02:00 util 61 fb 90 temp 55 pwr 445 clk 1980 tensor 0.28 sm 0.61 dram 0.47 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T03:00 util 61 fb 90 temp 55 pwr 447 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T04:00 util 61 fb 90 temp 56 pwr 447 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T05:00 util 61 fb 90 temp 56 pwr 448 clk 1980 tensor 0.28 sm 0.59 dram 0.48 pcie 0.69 nvl 22.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T06:00 util 52 fb 90 temp 52 pwr 390 clk 1980 tensor 0.23 sm 0.52 dram 0.4 pcie 0.55 nvl 16.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T07:00 util 43.8 fb 90 temp 49 pwr 328 clk 1980 tensor 0.18 sm 0.45 dram 0.34 pcie 0.39 nvl 10.8 xid 0 replay 0 remap 0/0 n 4
+GPU 1:
+  11-27T20:00 (before) util 77.3 fb 90 temp 62 pwr 559 clk 1980 tensor 0.38 sm 0.75 dram 0.61 pcie 0.99 nvl 33.8 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 78 fb 90 temp 62 pwr 556 clk 1980 tensor 0.38 sm 0.74 dram 0.62 pcie 1 nvl 32.7 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 77.8 fb 90 temp 62 pwr 557 clk 1980 tensor 0.38 sm 0.75 dram 0.61 pcie 0.99 nvl 32.9 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 69.8 fb 90 temp 62 pwr 522 clk 1980 tensor 0.34 sm 0.69 dram 0.57 pcie 0.9 nvl 29.6 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 60.8 fb 90 temp 55 pwr 454 clk 1980 tensor 0.28 sm 0.61 dram 0.47 pcie 0.7 nvl 22.8 xid 0 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 60.8 fb 90 temp 55 pwr 452 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T02:00 util 62 fb 90 temp 55 pwr 455 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.8 xid 0 replay 0 remap 0/0 n 4
+  11-28T03:00 util 60.5 fb 90 temp 55 pwr 454 clk 1980 tensor 0.27 sm 0.59 dram 0.47 pcie 0.69 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T04:00 util 60 fb 90 temp 55 pwr 448 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T05:00 util 61.5 fb 90 temp 55 pwr 445 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.6 xid 0 replay 0 remap 0/0 n 4
+  11-28T06:00 util 53.3 fb 90 temp 52 pwr 394 clk 1980 tensor 0.23 sm 0.52 dram 0.4 pcie 0.53 nvl 16.6 xid 0 replay 0 remap 0/0 n 4
+  11-28T07:00 util 44 fb 90 temp 49 pwr 335 clk 1980 tensor 0.18 sm 0.44 dram 0.33 pcie 0.39 nvl 11.1 xid 0 replay 0 remap 0/0 n 4
+GPU 2:
+  11-27T20:00 (before) util 77.8 fb 90 temp 61 pwr 558 clk 1980 tensor 0.38 sm 0.74 dram 0.61 pcie 1.01 nvl 33.7 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 77.5 fb 90 temp 61 pwr 560 clk 1980 tensor 0.38 sm 0.74 dram 0.61 pcie 0.98 nvl 33.2 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 77.5 fb 90 temp 62 pwr 546 clk 1980 tensor 0.38 sm 0.74 dram 0.59 pcie 0.99 nvl 33.4 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 71.8 fb 90 temp 62 pwr 510 clk 1980 tensor 0.35 sm 0.69 dram 0.56 pcie 0.9 nvl 29.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 60 fb 90 temp 56 pwr 445 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 61.3 fb 90 temp 55 pwr 444 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T02:00 util 61.3 fb 90 temp 56 pwr 441 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T03:00 util 61.3 fb 90 temp 55 pwr 452 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T04:00 util 60.5 fb 90 temp 55 pwr 443 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.69 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T05:00 util 60.5 fb 90 temp 56 pwr 447 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T06:00 util 52.5 fb 90 temp 52 pwr 388 clk 1980 tensor 0.23 sm 0.52 dram 0.4 pcie 0.55 nvl 16.8 xid 0 replay 0 remap 0/0 n 4
+  11-28T07:00 util 43.8 fb 90 temp 48 pwr 333 clk 1980 tensor 0.18 sm 0.44 dram 0.33 pcie 0.39 nvl 10.8 xid 0 replay 0 remap 0/0 n 4
+GPU 3:
+  11-27T20:00 (before) util 77.8 fb 90 temp 62 pwr 551 clk 1980 tensor 0.38 sm 0.74 dram 0.62 pcie 1 nvl 33.7 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 76.5 fb 90 temp 62 pwr 564 clk 1980 tensor 0.38 sm 0.73 dram 0.61 pcie 0.99 nvl 33.4 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 76.5 fb 90 temp 62 pwr 560 clk 1980 tensor 0.37 sm 0.75 dram 0.61 pcie 0.99 nvl 33.5 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 71.3 fb 90 temp 62 pwr 517 clk 1980 tensor 0.34 sm 0.69 dram 0.56 pcie 0.88 nvl 29.4 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 60.3 fb 90 temp 55 pwr 449 clk 1980 tensor 0.28 sm 0.59 dram 0.47 pcie 0.71 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 61.5 fb 90 temp 55 pwr 455 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T02:00 util 61.5 fb 90 temp 56 pwr 445 clk 1980 tensor 0.28 sm 0.6 dram 0.47 pcie 0.69 nvl 22.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T03:00 util 61 fb 90 temp 55 pwr 448 clk 1980 tensor 0.28 sm 0.61 dram 0.48 pcie 0.71 nvl 22.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T04:00 util 60 fb 90 temp 56 pwr 448 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.2 xid 0 replay 0 remap 0/0 n 4
+  11-28T05:00 util 61 fb 90 temp 56 pwr 443 clk 1980 tensor 0.28 sm 0.6 dram 0.48 pcie 0.7 nvl 22.3 xid 0 replay 0 remap 0/0 n 4
+  11-28T06:00 util 53 fb 90 temp 52 pwr 386 clk 1980 tensor 0.23 sm 0.52 dram 0.41 pcie 0.54 nvl 16.7 xid 0 replay 0 remap 0/0 n 4
+  11-28T07:00 util 43.8 fb 90 temp 49 pwr 335 clk 1980 tensor 0.18 sm 0.44 dram 0.33 pcie 0.39 nvl 10.7 xid 0 replay 0 remap 0/0 n 4
+GPU 4:
+  11-27T20:00 (before) util 77.5 fb 90 temp 62 pwr 565 clk 1980 tensor 0.38 sm 0.75 dram 0.62 pcie 0.99 nvl 33.9 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 76.5 fb 90 temp 61 pwr 558 clk 1980 tensor 0.38 sm 0.74 dram 0.61 pcie 0.99 nvl 33.3 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 76 fb 90 temp 62 pwr 551 clk 1980 tensor 0.37 sm 0.74 dram 0.61 pcie 0.97 nvl 33.6 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 65 fb 90 temp 61 pwr 471 clk 1980 tensor 0.3 sm 0.64 dram 0.56 pcie 0.88 nvl 24.1 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 11.8 fb 90 temp 42 pwr 130 clk 1980 tensor 0.02 sm 0.12 dram 0.48 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 11.5 fb 90 temp 41 pwr 132 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T02:00 util 19.5 fb 90 temp 42 pwr 173 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T03:00 util 11.8 fb 90 temp 41 pwr 130 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T04:00 util 11.5 fb 90 temp 42 pwr 130 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T05:00 util 19.3 fb 90 temp 41 pwr 175 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T06:00 util 11.5 fb 90 temp 41 pwr 130 clk 1980 tensor 0.02 sm 0.12 dram 0.4 pcie 0.54 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T07:00 util 11.8 fb 90 temp 43 pwr 134 clk 1980 tensor 0.02 sm 0.12 dram 0.34 pcie 0.39 nvl 0 xid 13 replay 0 remap 0/0 n 4
+GPU 5:
+  11-27T20:00 (before) util 77 fb 90 temp 62 pwr 556 clk 1980 tensor 0.38 sm 0.76 dram 0.61 pcie 0.99 nvl 33.2 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 76.8 fb 90 temp 62 pwr 553 clk 1980 tensor 0.37 sm 0.74 dram 0.61 pcie 0.99 nvl 33.8 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 77.3 fb 90 temp 62 pwr 544 clk 1980 tensor 0.38 sm 0.74 dram 0.61 pcie 0.99 nvl 32.7 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 64 fb 90 temp 61 pwr 469 clk 1980 tensor 0.3 sm 0.64 dram 0.56 pcie 0.9 nvl 24.3 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 12 fb 90 temp 41 pwr 130 clk 1980 tensor 0.03 sm 0.12 dram 0.47 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 12 fb 90 temp 41 pwr 133 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T02:00 util 20 fb 90 temp 42 pwr 173 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T03:00 util 11.8 fb 90 temp 41 pwr 132 clk 1980 tensor 0.02 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T04:00 util 11.8 fb 90 temp 42 pwr 131 clk 1980 tensor 0.02 sm 0.12 dram 0.48 pcie 0.71 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T05:00 util 19.3 fb 90 temp 42 pwr 172 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.71 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T06:00 util 11.8 fb 90 temp 41 pwr 132 clk 1980 tensor 0.03 sm 0.12 dram 0.4 pcie 0.54 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T07:00 util 11.8 fb 90 temp 41 pwr 132 clk 1980 tensor 0.02 sm 0.12 dram 0.33 pcie 0.39 nvl 0 xid 13 replay 0 remap 0/0 n 4
+GPU 6:
+  11-27T20:00 (before) util 76.8 fb 90 temp 62 pwr 558 clk 1980 tensor 0.38 sm 0.75 dram 0.61 pcie 1 nvl 33.2 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 77 fb 90 temp 62 pwr 556 clk 1980 tensor 0.37 sm 0.74 dram 0.61 pcie 0.98 nvl 33.2 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 77 fb 90 temp 62 pwr 552 clk 1980 tensor 0.38 sm 0.73 dram 0.6 pcie 1 nvl 33.3 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 64.5 fb 90 temp 61 pwr 472 clk 1980 tensor 0.3 sm 0.64 dram 0.56 pcie 0.89 nvl 24.5 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 11.8 fb 90 temp 42 pwr 134 clk 1980 tensor 0.02 sm 0.12 dram 0.47 pcie 0.71 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 11.5 fb 90 temp 42 pwr 133 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T02:00 util 19.8 fb 90 temp 42 pwr 172 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.71 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T03:00 util 12 fb 90 temp 42 pwr 133 clk 1980 tensor 0.02 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T04:00 util 11.5 fb 90 temp 41 pwr 133 clk 1980 tensor 0.03 sm 0.12 dram 0.47 pcie 0.71 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T05:00 util 19.3 fb 90 temp 42 pwr 174 clk 1980 tensor 0.05 sm 0.2 dram 0.47 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T06:00 util 11.5 fb 90 temp 42 pwr 133 clk 1980 tensor 0.02 sm 0.12 dram 0.4 pcie 0.54 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T07:00 util 11.8 fb 90 temp 41 pwr 131 clk 1980 tensor 0.02 sm 0.12 dram 0.33 pcie 0.39 nvl 0 xid 13 replay 0 remap 0/0 n 4
+GPU 7:
+  11-27T20:00 (before) util 78.3 fb 90 temp 62 pwr 558 clk 1980 tensor 0.39 sm 0.74 dram 0.61 pcie 1.02 nvl 33.9 xid 0 replay 0 remap 0/0 n 4
+  11-27T21:00 (before) util 78 fb 90 temp 62 pwr 557 clk 1980 tensor 0.38 sm 0.75 dram 0.61 pcie 0.99 nvl 33.8 xid 0 replay 0 remap 0/0 n 4
+  11-27T22:00 (before) util 77.5 fb 90 temp 62 pwr 556 clk 1980 tensor 0.37 sm 0.74 dram 0.6 pcie 0.98 nvl 33.4 xid 0 replay 0 remap 0/0 n 4
+  11-27T23:00 (before) util 64.5 fb 90 temp 61 pwr 467 clk 1980 tensor 0.3 sm 0.63 dram 0.56 pcie 0.87 nvl 23.9 xid 0 replay 0 remap 0/0 n 4
+  11-28T00:00 (before) util 11.8 fb 90 temp 41 pwr 133 clk 1980 tensor 0.03 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T01:00 (before) util 11.8 fb 90 temp 41 pwr 133 clk 1980 tensor 0.03 sm 0.12 dram 0.47 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T02:00 util 19.8 fb 90 temp 42 pwr 172 clk 1980 tensor 0.05 sm 0.19 dram 0.47 pcie 0.69 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T03:00 util 11.8 fb 90 temp 41 pwr 132 clk 1980 tensor 0.02 sm 0.12 dram 0.48 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T04:00 util 12 fb 90 temp 42 pwr 132 clk 1980 tensor 0.03 sm 0.12 dram 0.47 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T05:00 util 19.5 fb 90 temp 43 pwr 174 clk 1980 tensor 0.05 sm 0.2 dram 0.47 pcie 0.7 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T06:00 util 11.8 fb 90 temp 41 pwr 131 clk 1980 tensor 0.03 sm 0.12 dram 0.4 pcie 0.55 nvl 0 xid 13 replay 0 remap 0/0 n 4
+  11-28T07:00 util 12 fb 90 temp 41 pwr 130 clk 1980 tensor 0.03 sm 0.12 dram 0.33 pcie 0.4 nvl 0 xid 13 replay 0 remap 0/0 n 4
+Serving metrics for svc-llm-70b (whole service, NOT DCGM; SLO p95 2500 ms):
+  11-27T20:00 demand 7424 tok/s served 7200 tok/s p95 max 4428 ms kv cache max 0.988 queue max 39
+  11-27T21:00 demand 7171 tok/s served 7126 tok/s p95 max 3580 ms kv cache max 0.97 queue max 30
+  11-27T22:00 demand 7108 tok/s served 7108 tok/s p95 max 3080 ms kv cache max 0.947 queue max 19
+  11-27T23:00 demand 6864 tok/s served 6333 tok/s p95 max 14860 ms kv cache max 1 queue max 197
+  11-28T00:00 demand 7094 tok/s served 4800 tok/s p95 max 16917 ms kv cache max 1 queue max 218
+  11-28T01:00 demand 7280 tok/s served 4800 tok/s p95 max 18240 ms kv cache max 1 queue max 238
+  11-28T02:00 demand 7494 tok/s served 4800 tok/s p95 max 18521 ms kv cache max 1 queue max 252
+  11-28T03:00 demand 7160 tok/s served 4800 tok/s p95 max 17339 ms kv cache max 1 queue max 231
+  11-28T04:00 demand 6301 tok/s served 4800 tok/s p95 max 12063 ms kv cache max 1 queue max 162
+  11-28T05:00 demand 5003 tok/s served 4800 tok/s p95 max 5082 ms kv cache max 1 queue max 47
+  11-28T06:00 demand 3560 tok/s served 3560 tok/s p95 max 1699 ms kv cache max 0.747 queue max 0
+  11-28T07:00 demand 2310 tok/s served 2310 tok/s p95 max 1287 ms kv cache max 0.547 queue max 0
+Change log (this node, 12 h before the window to its end): 2026-11-27T23:30:00Z svc-llm-70b image v1.8.2 rolled out to replica h100-01 GPUs 4-7 (canary)
+Monitoring alerts fired in the window: none
