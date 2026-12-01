@@ -1,0 +1,2870 @@
+{
+  "useCase": "NVIDIA #26 Industrial Predictive Maintenance Intelligence",
+  "startedAt": "2026-12-01T20:37:16.341Z",
+  "finishedAt": "2026-12-01T20:42:58.316Z",
+  "dataset": {
+    "name": "AI4I 2020 Predictive Maintenance Dataset",
+    "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+    "licence": "CC BY 4.0",
+    "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "note": "synthetic dataset published by its authors to reflect real industrial data; Truvian simulated nothing"
+  },
+  "split": {
+    "rule": "held out: UDI divisible by 5",
+    "train": 8000,
+    "test": 2000,
+    "testFailures": 85
+  },
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "riskModel": {
+    "threshold": 0.75,
+    "trainF2": 0.602,
+    "investigationThreshold": 0.5
+  },
+  "assumedCosts": {
+    "unplannedFailure": 10,
+    "plannedIntervention": 2,
+    "unnecessaryInspection": 1,
+    "note": "ASSUMED relative costs in units, not measured; savings are against running to failure"
+  },
+  "detection": [
+    {
+      "policy": "run to failure",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 0,
+      "truePositives": 0,
+      "falseAlarms": 0,
+      "missed": 85,
+      "recall": 0,
+      "precision": 0,
+      "falseAlarmsPer1000Runs": 0,
+      "costUnits": 850,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0
+    },
+    {
+      "policy": "tool-life rule (200 min)",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 157,
+      "truePositives": 36,
+      "falseAlarms": 121,
+      "missed": 49,
+      "recall": 0.424,
+      "precision": 0.229,
+      "falseAlarmsPer1000Runs": 60.5,
+      "costUnits": 683,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0.196
+    },
+    {
+      "policy": "static limits (train mean +/- 3 SD)",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 43,
+      "truePositives": 12,
+      "falseAlarms": 31,
+      "missed": 73,
+      "recall": 0.141,
+      "precision": 0.279,
+      "falseAlarmsPer1000Runs": 15.5,
+      "costUnits": 785,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0.076
+    },
+    {
+      "policy": "learned risk model (alarm threshold 0.75, train F2)",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 156,
+      "truePositives": 62,
+      "falseAlarms": 94,
+      "missed": 23,
+      "recall": 0.729,
+      "precision": 0.397,
+      "falseAlarmsPer1000Runs": 47,
+      "costUnits": 448,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0.473
+    },
+    {
+      "policy": "learned risk model (investigation threshold 0.5, train recall >= 0.9)",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 287,
+      "truePositives": 71,
+      "falseAlarms": 216,
+      "missed": 14,
+      "recall": 0.835,
+      "precision": 0.247,
+      "falseAlarmsPer1000Runs": 108,
+      "costUnits": 498,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0.414
+    },
+    {
+      "policy": "reference: published generation rules (not known to a real plant)",
+      "runs": 2000,
+      "failures": 85,
+      "alarms": 202,
+      "truePositives": 81,
+      "falseAlarms": 121,
+      "missed": 4,
+      "recall": 0.953,
+      "precision": 0.401,
+      "falseAlarmsPer1000Runs": 60.5,
+      "costUnits": 323,
+      "runToFailureUnits": 850,
+      "savingsVsRunToFailure": 0.62
+    }
+  ],
+  "telegraph": {
+    "asks": [
+      {
+        "purpose": "engineering brief TWF",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "What are the warning signs of cutting tool wear failure in CNC milling, and when should the tool be replaced to prevent breakage?"
+        },
+        "fields": {
+          "answer": null,
+          "source_count": 4,
+          "sources": [
+            "https://doi.org/10.1016/j.cogr.2023.04.001"
+          ],
+          "brief": "Artificial intelligence, machine learning and deep learning in advanced robotics"
+        },
+        "fieldStatus": {
+          "answer": "missing",
+          "source_count": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": "0x928c1afce5fa90de6715cf552c965733deb7cafa318d139e5c9f3099c4597537",
+        "receiptMiner": "6296",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3df91d9830e14c079aa6ddcb80eaa7dd98b5b49e2614e5def890e5576966ba59",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 10821,
+        "at": "2026-12-01T20:37:19.465Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "engineering brief HDF",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "What causes heat dissipation failures in CNC milling when process temperature barely exceeds ambient air at low spindle speed, and how are they prevented?"
+        },
+        "fields": {
+          "answer": "Over the past few years, nanocellulose (NC), cellulose in the form of nanostructures, has been proved to be one of the most prominent green materials of modern times. NC materials have gained growing interests owing to their attractive and excellent characteristics such as abundance, high aspect ratio, better mechanica",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.3389/fchem.2020.00392",
+            "https://doi.org/10.1016/j.ijmachtools.2012.02.002",
+            "https://doi.org/10.3390/s24092668",
+            "https://doi.org/10.1016/s0007-8506(07)60200-5"
+          ],
+          "brief": "Nanocellulose: From Fundamentals to Advanced Applications (2020) — Over the past"
+        },
+        "fieldStatus": {
+          "answer": "ok",
+          "source_count": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": "0xbb8773f63caa4d44df5872fc1c824b37bacbc76d6c73c7fc5e6efbe50d6813ff",
+        "receiptMiner": "6296",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb7656e3b5a07447a6d5ce44f52c2726c69bb0ff5927bb23206dea4e9edf59b1d",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 16682,
+        "at": "2026-12-01T20:37:30.287Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "engineering brief PWF",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Why do CNC milling processes fail when cutting power is too low or too high, and what setup or maintenance actions prevent power failures?"
+        },
+        "fields": {
+          "answer": "Research synthesis for \"Why do CNC milling processes fail when cutting power is too low or too high, and what setup or maintenance actions prevent power failures\": Additive manufacturing (AM) alias 3D printing translates computer-aided design (CAD) virtual 3D models into physical objects. By digital slicing of CAD, 3D scan, or tomography data, AM builds objects layer by layer without the need for molds or machining. AM enables decentralized fabrication of customized objects on de Sources: [1] Polymers for 3D Printing and Customized Additive Manufacturing (2017) — https://doi.org/10.1021/acs.chemrev.7b00074 [2] Design for Additive Manufacturing: Trends, opportunities, considerations, and constraints (2016) — https://doi.org/10.1016/j.cirp.2016.05.004 [3] Variability of worked examples and transfer of geometrical problem-solving skills: A cognitive-load approach. (1994) — https://doi.org/10.1037/0022-0663.86.1.122",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.1021/acs.chemrev.7b00074",
+            "https://doi.org/10.1016/j.cirp.2016.05.004",
+            "https://doi.org/10.1037/0022-0663.86.1.122",
+            "https://doi.org/10.3386/w24196"
+          ],
+          "brief": "Polymers for 3D Printing and Customized Additive Manufacturing (2017) — Additive"
+        },
+        "fieldStatus": {
+          "answer": "ok",
+          "source_count": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": "0x46933bb0726526df6633b1d92a8add8fb85fc15a15167286d9016bba43f0f8ee",
+        "receiptMiner": "6296",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d82bbe62a51bb05e9b7aa10396a85b5c023bdaab7cd1ff44600bd699377292b",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 10589,
+        "at": "2026-12-01T20:37:46.969Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "engineering brief OSF",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "What causes overstrain failure in CNC milling when high torque is applied to a worn tool, and what interventions prevent it?"
+        },
+        "fields": {
+          "answer": null,
+          "source_count": 3,
+          "sources": [
+            "https://hal.science/hal-04771005v1/document",
+            "https://doi.org/10.1021/acssuschemeng.5c05447"
+          ],
+          "brief": null
+        },
+        "fieldStatus": {
+          "answer": "missing",
+          "source_count": "ok",
+          "sources": "ok",
+          "brief": "missing"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": "0x1cfe5cc34a6d8dda19a789239e0ad9d1c533ba9c73220e77ab135a1df06e4c6d",
+        "receiptMiner": "6296",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd29621a0e9e108d315f4afeadf217e14d743a884727f4348a0a2f12e17e373d",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 8370,
+        "at": "2026-12-01T20:37:57.558Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "bought": 4,
+    "answered": 4,
+    "reused": 0,
+    "refused": 0,
+    "receipts": 4,
+    "spentUsd": 0.04,
+    "possiblyBilledUsd": 0,
+    "worstCaseUsd": 0.04,
+    "briefsFrom": null,
+    "briefLeakage": [],
+    "ranking": {
+      "epoch": 96,
+      "top": [
+        {
+          "minerId": "130005",
+          "slug": "rq-wb",
+          "name": "World Bank Research",
+          "rank": 1,
+          "score": 0.2179,
+          "priceUsd": 0.01
+        },
+        {
+          "minerId": "6276",
+          "slug": "praman-compliance-miner",
+          "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "rank": 2,
+          "score": 0.2112,
+          "priceUsd": 0.01
+        },
+        {
+          "minerId": "914016",
+          "slug": "nightshift-research",
+          "name": "Nightshift Enterprise Research (Hunyuan, citations verified live)",
+          "rank": 3,
+          "score": 0.1975,
+          "priceUsd": 0.01
+        },
+        {
+          "minerId": "130009",
+          "slug": "rq-fedreg",
+          "name": "Fed Register Research",
+          "rank": 4,
+          "score": 0.1768,
+          "priceUsd": 0.01
+        },
+        {
+          "minerId": "130010",
+          "slug": "rq-hn",
+          "name": "HN Research Stories",
+          "rank": 5,
+          "score": 0.1704,
+          "priceUsd": 0.01
+        }
+      ]
+    }
+  },
+  "briefs": [
+    {
+      "mode": "TWF",
+      "question": "What are the warning signs of cutting tool wear failure in CNC milling, and when should the tool be replaced to prevent breakage?",
+      "answer": "Artificial intelligence, machine learning and deep learning in advanced robotics",
+      "sources": [
+        "https://doi.org/10.1016/j.cogr.2023.04.001"
+      ],
+      "receipt": "0x928c1afce5fa90de6715cf552c965733deb7cafa318d139e5c9f3099c4597537",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3df91d9830e14c079aa6ddcb80eaa7dd98b5b49e2614e5def890e5576966ba59"
+    },
+    {
+      "mode": "HDF",
+      "question": "What causes heat dissipation failures in CNC milling when process temperature barely exceeds ambient air at low spindle speed, and how are they prevented?",
+      "answer": "Over the past few years, nanocellulose (NC), cellulose in the form of nanostructures, has been proved to be one of the most prominent green materials of modern times. NC materials have gained growing interests owing to their attractive and excellent characteristics such as abundance, high aspect ratio, better mechanica",
+      "sources": [
+        "https://doi.org/10.3389/fchem.2020.00392",
+        "https://doi.org/10.1016/j.ijmachtools.2012.02.002",
+        "https://doi.org/10.3390/s24092668",
+        "https://doi.org/10.1016/s0007-8506(07)60200-5"
+      ],
+      "receipt": "0xbb8773f63caa4d44df5872fc1c824b37bacbc76d6c73c7fc5e6efbe50d6813ff",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb7656e3b5a07447a6d5ce44f52c2726c69bb0ff5927bb23206dea4e9edf59b1d"
+    },
+    {
+      "mode": "PWF",
+      "question": "Why do CNC milling processes fail when cutting power is too low or too high, and what setup or maintenance actions prevent power failures?",
+      "answer": "Research synthesis for \"Why do CNC milling processes fail when cutting power is too low or too high, and what setup or maintenance actions prevent power failures\": Additive manufacturing (AM) alias 3D printing translates computer-aided design (CAD) virtual 3D models into physical objects. By digital slicing of CAD, 3D scan, or tomography data, AM builds objects layer by layer without the need for molds or machining. AM enables decentralized fabrication of customized objects on de Sources: [1] Polymers for 3D Printing and Customized Additive Manufacturing (2017) — https://doi.org/10.1021/acs.chemrev.7b00074 [2] Design for Additive Manufacturing: Trends, opportunities, considerations, and constraints (2016) — https://doi.org/10.1016/j.cirp.2016.05.004 [3] Variability of worked examples and transfer of geometrical problem-solving skills: A cognitive-load approach. (1994) — https://doi.org/10.1037/0022-0663.86.1.122",
+      "sources": [
+        "https://doi.org/10.1021/acs.chemrev.7b00074",
+        "https://doi.org/10.1016/j.cirp.2016.05.004",
+        "https://doi.org/10.1037/0022-0663.86.1.122",
+        "https://doi.org/10.3386/w24196"
+      ],
+      "receipt": "0x46933bb0726526df6633b1d92a8add8fb85fc15a15167286d9016bba43f0f8ee",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d82bbe62a51bb05e9b7aa10396a85b5c023bdaab7cd1ff44600bd699377292b"
+    },
+    {
+      "mode": "OSF",
+      "question": "What causes overstrain failure in CNC milling when high torque is applied to a worn tool, and what interventions prevent it?",
+      "answer": null,
+      "sources": [
+        "https://hal.science/hal-04771005v1/document",
+        "https://doi.org/10.1021/acssuschemeng.5c05447"
+      ],
+      "receipt": "0x1cfe5cc34a6d8dda19a789239e0ad9d1c533ba9c73220e77ab135a1df06e4c6d",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd29621a0e9e108d315f4afeadf217e14d743a884727f4348a0a2f12e17e373d"
+    }
+  ],
+  "triage": {
+    "with Telegraph": {
+      "alarmsIn": 72,
+      "interventions": 72,
+      "truePositives": 16,
+      "falseAlarms": 56,
+      "missed": 0,
+      "dismissedFailures": 0,
+      "dismissedFalseAlarms": 0,
+      "unanswered": 0,
+      "recall": 1,
+      "precision": 0.222,
+      "diagnosticAccuracy": 0.313,
+      "diagnosedCorrectly": 5,
+      "diagnosable": 16,
+      "perMode": {
+        "OSF": {
+          "flagged": 4,
+          "correct": 0
+        },
+        "PWF": {
+          "flagged": 3,
+          "correct": 0
+        },
+        "PWF+OSF": {
+          "flagged": 1,
+          "correct": 0
+        },
+        "HDF": {
+          "flagged": 3,
+          "correct": 0
+        },
+        "TWF": {
+          "flagged": 5,
+          "correct": 5
+        }
+      },
+      "costUnits": 88,
+      "runToFailureUnits": 160,
+      "savingsVsRunToFailure": 0.45,
+      "falseAlarmsPer1000Runs": 28,
+      "nimListPriceUsd": 0.025996,
+      "telegraphUsd": 0.04,
+      "usdPerInvestigatedAlarm": 0.000917,
+      "medianLatencyMs": 1842
+    },
+    "without Telegraph": {
+      "alarmsIn": 72,
+      "interventions": 72,
+      "truePositives": 16,
+      "falseAlarms": 56,
+      "missed": 0,
+      "dismissedFailures": 0,
+      "dismissedFalseAlarms": 0,
+      "unanswered": 0,
+      "recall": 1,
+      "precision": 0.222,
+      "diagnosticAccuracy": 0.313,
+      "diagnosedCorrectly": 5,
+      "diagnosable": 16,
+      "perMode": {
+        "OSF": {
+          "flagged": 4,
+          "correct": 0
+        },
+        "PWF": {
+          "flagged": 3,
+          "correct": 0
+        },
+        "PWF+OSF": {
+          "flagged": 1,
+          "correct": 0
+        },
+        "HDF": {
+          "flagged": 3,
+          "correct": 0
+        },
+        "TWF": {
+          "flagged": 5,
+          "correct": 5
+        }
+      },
+      "costUnits": 88,
+      "runToFailureUnits": 160,
+      "savingsVsRunToFailure": 0.45,
+      "falseAlarmsPer1000Runs": 28,
+      "nimListPriceUsd": 0.019503,
+      "telegraphUsd": 0,
+      "usdPerInvestigatedAlarm": 0.000271,
+      "medianLatencyMs": 1758
+    }
+  },
+  "nim": [
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "calls": 144,
+      "failures": 0,
+      "promptTokens": 254828,
+      "completionTokens": 15480,
+      "latencyMs": 357170,
+      "listPriceUsd": 0.0455,
+      "listPriceSource": "openrouter.ai/api/v1/models nvidia/nemotron-3.5-super-vl, read 2026-12-01",
+      "billedUsd": 0
+    }
+  ],
+  "limit": null,
+  "sample": {
+    "every": 4,
+    "alarmsInvestigated": 72,
+    "alarmsAtThreshold": 287,
+    "failuresInSample": 16,
+    "missedBelowThreshold": 14
+  },
+  "investigations": {
+    "with Telegraph": [
+      {
+        "udi": 60,
+        "failure": false,
+        "modes": [],
+        "risk": 0.531,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 165 min is at the upper end of normal and within TWF failure range, with tool wear x torque 8976 minNm elevated versus prior runs while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1522,
+        "listPriceUsd": 0.00034962999999999997
+      },
+      {
+        "udi": 170,
+        "failure": false,
+        "modes": [],
+        "risk": 0.875,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 22 min with wear×torque 1300 minNm is far above normal toolMin 95th percentile 205 min and prior tool lives ~208–218 min, indicating the tool is at end of life despite normal temperatures and power.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1536,
+        "listPriceUsd": 0.00035452
+      },
+      {
+        "udi": 250,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.928,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 218 min exceeds the 95th percentile of 205 min and matches prior tool-life endpoints, while wear×torque strain 12252 minNm is far above normal and consistent with tool wear failure history.",
+          "intervention": "Replace the worn cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1433,
+        "listPriceUsd": 0.00035330999999999996
+      },
+      {
+        "udi": 480,
+        "failure": false,
+        "modes": [],
+        "risk": 0.512,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 163 min exceeds normal 95th percentile 205 min? Actually 163 is below 205 but above median 107 and prior runs 150-161, with tool wear x torque 9340 near high end of normal strain range and prior tool lives ending around 213-218 min, indicating imminent tool wear failure.",
+          "intervention": "Replace the cutting tool now before it reaches its expected end-of-life around 213-218 minutes.",
+          "confidence": 0.65
+        },
+        "error": null,
+        "latencyMs": 1861,
+        "listPriceUsd": 0.00037632
+      },
+      {
+        "udi": 765,
+        "failure": false,
+        "modes": [],
+        "risk": 0.648,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 5 min on its third run with prior lives near 240/209/238 min and wear×torque 283 minNm, indicating imminent tool wear failure despite normal temperatures and power.",
+          "intervention": "Schedule a planned tool change now before the current tool reaches its ~200–240 minute life.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1586,
+        "listPriceUsd": 0.00035584999999999995
+      },
+      {
+        "udi": 1145,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 0.988,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 153 min is above the 95th percentile of normal runs (205 min is 95th, but current tool life exceeds prior tool lives around 203-215 min and wear×torque 10572 minNm is far above normal strain range), indicating the tool is nearing end of life while power and temperature remain normal, so heat, power, and overstrain failure modes are not supported.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2868,
+        "listPriceUsd": 0.00037427
+      },
+      {
+        "udi": 1325,
+        "failure": true,
+        "modes": [
+          "PWF",
+          "OSF"
+        ],
+        "risk": 1,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 194 min exceeds the normal 95th percentile of 205 min minimally but is within the TWF failure window of 204–232 min, and tool wear × torque is 14453 minNm, far above normal strain up to 9111 and prior runs around 4392–9926, while temperature and power remain normal, ruling out HDF and PWF.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2418,
+        "listPriceUsd": 0.00037658
+      },
+      {
+        "udi": 1500,
+        "failure": false,
+        "modes": [],
+        "risk": 0.753,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 195 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque elevated at 3179 minNm versus normal strain up to 9111 minNm but trending upward on an old tool.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive wear before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 2501,
+        "listPriceUsd": 0.00036452999999999995
+      },
+      {
+        "udi": 1655,
+        "failure": false,
+        "modes": [],
+        "risk": 0.862,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 149 min is near the 204–232 min TWF failure window and prior tool lives were ~218 min, while torque and power are elevated versus normal medians and strain 9283 minNm is near the upper normal range, indicating advanced wear rather than heat, power, or overstrain failure.",
+          "intervention": "Schedule a planned stop to replace the worn cutting tool and inspect the spindle and tool holder.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1844,
+        "listPriceUsd": 0.00036617
+      },
+      {
+        "udi": 1785,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 1,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 57 min with 21 runs on tool exceeds prior tool lives (209-225 min) and normal 95th percentile (205 min), while wear×torque 217 minNm is low relative to historical strain, indicating advanced wear rather than overstrain or heat issue.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1894,
+        "listPriceUsd": 0.00035948
+      },
+      {
+        "udi": 2165,
+        "failure": false,
+        "modes": [],
+        "risk": 0.616,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 221 min exceeds the 95th percentile of 205 min and sits within the TWF failure band of 204–232 min, with tool wear × torque at 8111 minNm near the upper normal range while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle and tool holder for wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3575,
+        "listPriceUsd": 0.00036237
+      },
+      {
+        "udi": 2330,
+        "failure": false,
+        "modes": [],
+        "risk": 0.637,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 213 min with wear×torque 8627 minNm, both above normal 95th percentile and within TWF failure tool-life window (204–232 min), while temperature, power, and strain remain normal",
+          "intervention": "Schedule a planned tool change now",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2230,
+        "listPriceUsd": 0.00035322999999999995
+      },
+      {
+        "udi": 2495,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.945,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 207 min exceeds the normal 95th percentile of 205 min and matches the TWF failure range of 204–232 min, with tool wear × torque at 11095 minNm well above the normal 95th percentile of 9111 minNm, while temperature and power remain normal, ruling out HDF and PWF.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1642,
+        "listPriceUsd": 0.00036908
+      },
+      {
+        "udi": 2700,
+        "failure": false,
+        "modes": [],
+        "risk": 0.823,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 57 min and 28 runs far exceed normal tool life (median 107 min, prior lives 208–228 min), with elevated tool wear x torque 3471 minNm and torque 60.9 Nm above the 95th percentile 54.8 Nm, matching TWF failure signatures while temperature and power remain normal.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2124,
+        "listPriceUsd": 0.00036528999999999994
+      },
+      {
+        "udi": 2835,
+        "failure": false,
+        "modes": [],
+        "risk": 0.649,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 171 min and tool wear x torque 7866 minNm exceed normal ranges and match TWF failure percentiles, while temperature and power remain normal",
+          "intervention": "Replace the worn cutting tool now",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2670,
+        "listPriceUsd": 0.0003431
+      },
+      {
+        "udi": 2860,
+        "failure": false,
+        "modes": [],
+        "risk": 0.881,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 233 min exceeds the 95th percentile of 205 min and prior tool lives (~208–221 min), with wear×torque 10112 minNm near the upper TWF failure range, while temperature, power, and strain remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2175,
+        "listPriceUsd": 0.00036295
+      },
+      {
+        "udi": 2940,
+        "failure": false,
+        "modes": [],
+        "risk": 0.718,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 199 min with wear×torque 8239 minNm, near normal 95th percentile 205 min and TWF failure window 204–232 min, while temperature, power, torque, and strain remain normal",
+          "intervention": "Schedule a planned tool change now",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1487,
+        "listPriceUsd": 0.00035404
+      },
+      {
+        "udi": 3050,
+        "failure": false,
+        "modes": [],
+        "risk": 0.745,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 55 min with 23 runs is near historical failure tool-life range 204-232 min and wear-torque 3075 minNm is far above normal strain median 3973 minNm, while temperature and power remain normal, indicating wear rather than heat or power issues.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1428,
+        "listPriceUsd": 0.00035988999999999997
+      },
+      {
+        "udi": 3190,
+        "failure": false,
+        "modes": [],
+        "risk": 0.682,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 214 min exceeds the 95th percentile of 205 min and matches the TWF failure window 204–232 min, with wear×torque 7212 minNm elevated versus prior runs.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1146,
+        "listPriceUsd": 0.00035421
+      },
+      {
+        "udi": 3265,
+        "failure": false,
+        "modes": [],
+        "risk": 0.559,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 188 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque at 8291 minNm well above normal strain levels, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder for wear.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 12902,
+        "listPriceUsd": 0.00035923
+      },
+      {
+        "udi": 3360,
+        "failure": false,
+        "modes": [],
+        "risk": 0.54,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 204 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear x torque 8548 minNm elevated versus recent L runs and prior tool lives around 213–221 min, while temperature, power, and strain remain normal.",
+          "intervention": "Schedule a planned tool change now before the expected tool-life limit is reached.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 12164,
+        "listPriceUsd": 0.00036749999999999993
+      },
+      {
+        "udi": 3450,
+        "failure": false,
+        "modes": [],
+        "risk": 0.708,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 220 min exceeds the 95th percentile of 205 min and prior tool lives around 212-221 min, with wear x torque 7326 minNm elevated versus recent runs while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 6275,
+        "listPriceUsd": 0.00035814
+      },
+      {
+        "udi": 3525,
+        "failure": false,
+        "modes": [],
+        "risk": 0.815,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque 9592 minNm elevated versus prior runs while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 5037,
+        "listPriceUsd": 0.00035800999999999997
+      },
+      {
+        "udi": 3585,
+        "failure": false,
+        "modes": [],
+        "risk": 0.999,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 135 min is at the upper end of normal and within the TWF failure window (204-232 min), with tool wear x torque 9302 minNm far above normal strain, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 4259,
+        "listPriceUsd": 0.0003581
+      },
+      {
+        "udi": 3685,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.998,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 182 min exceeds the 95th percentile of 205 min? Actually 182 is below 205, but prior tool lives were 207-222 min and wear×torque 11885 minNm is far above normal strain range, indicating the tool is near end of life.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2993,
+        "listPriceUsd": 0.00036439999999999997
+      },
+      {
+        "udi": 3765,
+        "failure": false,
+        "modes": [],
+        "risk": 0.945,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 176 min is above the normal 95th percentile of 205 min? Actually 176 below 205 but above prior tool lives median ~207? Wait prior tool lives 214,207,207, current 176 is below those, but tool wear x torque 9610 minNm is high relative to normal strain 95th 9111 and prior runs 7708-8335, while torque 54.6 Nm is at the normal 95th percentile 54.8 and power 7599 W is high, indicating a worn to",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3979,
+        "listPriceUsd": 0.00039907
+      },
+      {
+        "udi": 3815,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.871,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 88 min with wear×torque 5201 minNm far exceeds normal strain range and matches TWF failure tool-life window (204–232 min cumulative wear context), while power/torque are elevated and prior tool lives ended near 207–210 min.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3638,
+        "listPriceUsd": 0.0003585
+      },
+      {
+        "udi": 3865,
+        "failure": false,
+        "modes": [],
+        "risk": 0.711,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 225 min exceeds the 95th percentile of 205 min and prior tool lives around 207-210 min, with tool wear x torque at 7133 minNm within the TWF failure band while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3756,
+        "listPriceUsd": 0.00035971999999999995
+      },
+      {
+        "udi": 3950,
+        "failure": false,
+        "modes": [],
+        "risk": 0.537,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age is 13 min with wear×torque 660 minNm, matching prior tool lives around 207–228 min and TWF failure tool minutes 204–232, while temperature, power, and strain remain normal.",
+          "intervention": "Replace the cutting tool now before it reaches the ~207–228 min wear life.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2855,
+        "listPriceUsd": 0.00035824
+      },
+      {
+        "udi": 4035,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.924,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 235 min exceeds the 95th percentile of 205 min and prior failure range 204-232 min, while wear x torque 6815 minNm is elevated relative to normal strain.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1378,
+        "listPriceUsd": 0.00035192
+      },
+      {
+        "udi": 4125,
+        "failure": false,
+        "modes": [],
+        "risk": 0.854,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 5 min with wear x torque 268 minNm, torque 53.6 Nm near the 95th normal limit, and power 7774 W elevated, matching TWF failure signatures while heat rise remains normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive for wear before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1510,
+        "listPriceUsd": 0.00035506
+      },
+      {
+        "udi": 4205,
+        "failure": false,
+        "modes": [],
+        "risk": 0.657,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 210 min exceeds the 95th percentile of 205 min and sits within the TWF failure window of 204–232 min, with tool wear × torque at 9072 minNm near the upper normal range while power and temperature remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle and tool holder before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1536,
+        "listPriceUsd": 0.00036143
+      },
+      {
+        "udi": 4285,
+        "failure": false,
+        "modes": [],
+        "risk": 0.616,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 185 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with torque 40.3 Nm and power 6301 W also matching TWF incident ranges, while temperature rise and strain are normal and rule out HDF/OSF/PWF.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.68
+        },
+        "error": null,
+        "latencyMs": 1568,
+        "listPriceUsd": 0.00036430999999999996
+      },
+      {
+        "udi": 4345,
+        "failure": false,
+        "modes": [],
+        "risk": 0.537,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 116 min with 47 runs on current tool approaches historical failure window 204-232 min and prior tool lives ~217 min, while wear-torque strain 5951 minNm is elevated versus normal median 3973.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive wear before the next high-variant run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 5610,
+        "listPriceUsd": 0.00036156000000000003
+      },
+      {
+        "udi": 4380,
+        "failure": false,
+        "modes": [],
+        "risk": 0.861,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 220 min exceeds the 95th percentile of 205 min and prior tool lives, with tool wear x torque at 6622 minNm, while temperature, power, and strain remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 4856,
+        "listPriceUsd": 0.00035217999999999995
+      },
+      {
+        "udi": 4410,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.829,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 61 min with runs-on-tool 24 far exceeds normal tool life (~218–233 min), and tool wear × torque 3331 minNm is elevated versus prior runs while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned stop to replace the worn tool and inspect the spindle/tool holder.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3897,
+        "listPriceUsd": 0.00035611000000000003
+      },
+      {
+        "udi": 4450,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.903,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 165 min is near the 204–232 min TWF failure window and exceeds prior tool lives of 217–233 min, while tool wear × torque (8960 minNm) is elevated relative to prior runs and normal strain range.",
+          "intervention": "Replace the worn cutting tool now before it fails.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2788,
+        "listPriceUsd": 0.00035827
+      },
+      {
+        "udi": 4470,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.936,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 211 min and tool wear x torque 8630 minNm sit at/above normal 95th percentiles and within TWF failure ranges, while temperature and power remain normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1467,
+        "listPriceUsd": 0.00035686
+      },
+      {
+        "udi": 4550,
+        "failure": false,
+        "modes": [],
+        "risk": 0.734,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque elevated at 7463 minNm versus normal strain up to 9111 but trending high on an old tool.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive wear before the tool reaches its typical 204–232 min failure life.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1630,
+        "listPriceUsd": 0.00036925
+      },
+      {
+        "udi": 4630,
+        "failure": false,
+        "modes": [],
+        "risk": 0.708,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 194 min exceeds the 95th percentile of 205 min and prior tool lives of 207-233 min, with wear×torque 5063 minNm indicating advanced wear despite normal temperature and power readings.",
+          "intervention": "Schedule a planned tool change and inspect the spindle and workpiece for wear damage.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2052,
+        "listPriceUsd": 0.0003563
+      },
+      {
+        "udi": 4650,
+        "failure": false,
+        "modes": [],
+        "risk": 0.96,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age is 4 minutes with wear×torque 236 minNm, far above normal toolMin range [9,107,205] and matching TWF failure toolMin [204,232], while temperature and power remain normal.",
+          "intervention": "Replace the worn cutting tool now before it fails.",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 1215,
+        "listPriceUsd": 0.00035381999999999997
+      },
+      {
+        "udi": 4735,
+        "failure": false,
+        "modes": [],
+        "risk": 0.915,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 225 min exceeds the normal 95th percentile of 205 min and sits within the TWF failure window of 204–232 min, while tool wear × torque is elevated at 8820 minNm versus normal median 3973 minNm.",
+          "intervention": "Replace the worn cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1207,
+        "listPriceUsd": 0.00036077
+      },
+      {
+        "udi": 4755,
+        "failure": false,
+        "modes": [],
+        "risk": 0.71,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 48 min and wear×torque 2630 minNm exceed normal tool life and prior TWF failure windows, while temperature and power remain within normal ranges.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1137,
+        "listPriceUsd": 0.00034533999999999997
+      },
+      {
+        "udi": 4900,
+        "failure": false,
+        "modes": [],
+        "risk": 0.986,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 219 min sits at the 95th percentile of normal runs and within the TWF failure band (204–232 min), with tool wear × torque elevated at 3876 minNm while power and temperature remain normal.",
+          "intervention": "Schedule a planned tool change and inspect/replace the worn cutter before it breaks.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1605,
+        "listPriceUsd": 0.00035795
+      },
+      {
+        "udi": 5060,
+        "failure": false,
+        "modes": [],
+        "risk": 0.798,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 196 min is at the 95th percentile of normal runs and within the TWF failure window (204-232 min), with tool wear x torque 9388 minNm above the normal 95th percentile of 9111 minNm, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change now before the tool reaches the observed TWF failure window.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1426,
+        "listPriceUsd": 0.00036516999999999995
+      },
+      {
+        "udi": 5305,
+        "failure": false,
+        "modes": [],
+        "risk": 0.789,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the top of the normal range and within TWF failure range, with tool wear x torque 9811 minNm elevated versus prior runs and normal 95th percentile 9111, while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1485,
+        "listPriceUsd": 0.00035966
+      },
+      {
+        "udi": 5385,
+        "failure": false,
+        "modes": [],
+        "risk": 0.639,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 206 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 9476 minNm above the normal 95th percentile of 9111 minNm, while temperature, power, and strain remain within normal bands.",
+          "intervention": "Replace the cutting tool now before the scheduled run ends.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2835,
+        "listPriceUsd": 0.00035985000000000005
+      },
+      {
+        "udi": 5420,
+        "failure": false,
+        "modes": [],
+        "risk": 0.556,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 42 min with 18 runs, near the 204–232 min TWF failure window and above the 205 min 95th percentile normal tool life, while wear×torque 2243 minNm is elevated versus prior runs.",
+          "intervention": "Schedule a planned tool change and inspect spindle/drive wear before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1520,
+        "listPriceUsd": 0.00035987
+      },
+      {
+        "udi": 5575,
+        "failure": false,
+        "modes": [],
+        "risk": 0.543,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool wear x torque is 786 minNm versus normal median 3973, tool age 16 min is approaching the 204-232 min failure window, and torque/power are elevated relative to recent L runs while temperature remains normal, indicating wear rather than heat dissipation or overstrain.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1866,
+        "listPriceUsd": 0.00035732
+      },
+      {
+        "udi": 5650,
+        "failure": false,
+        "modes": [],
+        "risk": 0.798,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 205 min is at the 95th percentile of normal runs and within TWF failure range 204-232 min, with wear×torque 10578 minNm near the TWF strain upper bound 10555, while temperature and power remain normal.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1563,
+        "listPriceUsd": 0.00036047
+      },
+      {
+        "udi": 5750,
+        "failure": false,
+        "modes": [],
+        "risk": 0.941,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 31 min exceeds the 95th percentile of normal runs (205 min) and prior tool lives (~206–215 min), with wear×torque 1934 minNm far above normal strain levels, indicating advanced tool wear despite otherwise normal temperatures and power.",
+          "intervention": "Stop and replace the worn cutting tool, then inspect the spindle and workpiece for wear damage before resuming.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 2568,
+        "listPriceUsd": 0.00036272999999999996
+      },
+      {
+        "udi": 5890,
+        "failure": false,
+        "modes": [],
+        "risk": 0.876,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 152 min is above the 95th percentile of 205 min? No, 152 is below 205 but above median 107 and within TWF failure tool-life window 204-232 min; combined with elevated torque 55.8 Nm (above 95th percentile 54.8 Nm) and high tool wear x torque 8482 minNm, this points to emerging tool wear rather than heat, power, or overstrain, whose key signatures (deltaK, power, strain) are normal.",
+          "intervention": "Schedule a planned tool change and inspect/replace the cutting tool before it reaches the observed 204-232 min failure window.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1803,
+        "listPriceUsd": 0.00039745
+      },
+      {
+        "udi": 5985,
+        "failure": false,
+        "modes": [],
+        "risk": 0.772,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 193 min exceeds the 205-min 95th percentile and prior tool lives of 208-223 min, with wear×torque 10036 minNm above normal, indicating imminent tool wear failure despite normal temperatures and power.",
+          "intervention": "Schedule a planned tool change and inspect/replace the worn cutting insert before it breaks.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1543,
+        "listPriceUsd": 0.00036077
+      },
+      {
+        "udi": 6080,
+        "failure": false,
+        "modes": [],
+        "risk": 0.611,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 205 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), while wear×torque strain 9164 minNm is elevated versus normal and prior runs.",
+          "intervention": "Schedule a planned tool change and inspect/replace the worn cutter before it fails.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1410,
+        "listPriceUsd": 0.00035735
+      },
+      {
+        "udi": 6290,
+        "failure": false,
+        "modes": [],
+        "risk": 0.952,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 77 min with tool wear x torque 4728 minNm far exceeds normal strain range and matches TWF failure tool life 204-232 min trend, while power/torque are not failure-level and temperature is normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1416,
+        "listPriceUsd": 0.00035457
+      },
+      {
+        "udi": 6420,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.78,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 210 min exceeds the 95th percentile of 205 min and matches TWF failure tool-life range 204-232 min, with tool wear x torque 9807 minNm near the upper TWF strain range and prior tool lives ending at 206-227 min.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2494,
+        "listPriceUsd": 0.00036358999999999995
+      },
+      {
+        "udi": 6505,
+        "failure": false,
+        "modes": [],
+        "risk": 0.567,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 212 min exceeds the 95th percentile of 205 min and prior tool lives of 206–210 min, with wear×torque 5809 minNm elevated versus normal runs, while temperature, power, and strain remain within normal ranges.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 4290,
+        "listPriceUsd": 0.00035740999999999995
+      },
+      {
+        "udi": 6670,
+        "failure": false,
+        "modes": [],
+        "risk": 0.556,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 208 min exceeds the 95th percentile of 205 min and prior tool lives around 210–217 min, with wear×torque 7051 minNm near historical TWF strain levels, while temperature, power, and torque remain normal.",
+          "intervention": "Schedule a planned tool change now before the tool reaches its typical 210–217 min life.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3979,
+        "listPriceUsd": 0.0003653
+      },
+      {
+        "udi": 6760,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.726,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 208 min exceeds the 95th percentile of healthy runs (205 min) and prior tool lives (~213–224 min), with wear×torque strain 9214 minNm well above normal, while temperature and power remain within normal bands.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2539,
+        "listPriceUsd": 0.00035874
+      },
+      {
+        "udi": 6865,
+        "failure": false,
+        "modes": [],
+        "risk": 0.876,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 53 min with tool wear x torque 3180 minNm is far above normal strain and matches TWF failure tool-life range, while power and temperature remain normal.",
+          "intervention": "Replace the worn cutting tool now and inspect spindle/tool holder before resuming.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1776,
+        "listPriceUsd": 0.00034920999999999997
+      },
+      {
+        "udi": 6980,
+        "failure": false,
+        "modes": [],
+        "risk": 0.756,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 139 min is near the 204–232 min TWF failure window and exceeds prior tool lives of 208–215 min, while torque 60.4 Nm and tool wear×torque 8396 minNm are elevated versus recent runs.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1267,
+        "listPriceUsd": 0.00036075
+      },
+      {
+        "udi": 7250,
+        "failure": false,
+        "modes": [],
+        "risk": 0.592,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 204 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with wear×torque 9119 minNm at the normal 95th percentile and prior tool lives ending near 206–217 min.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1392,
+        "listPriceUsd": 0.00036204999999999994
+      },
+      {
+        "udi": 7565,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 0.769,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 136 min is near the 204–232 min TWF failure window and far above the normal 95th percentile of 205 min, with elevated tool wear x torque at 8867 minNm versus normal max 9111 and prior runs around 6323–7631, while temperature and power remain normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Schedule a planned tool change and inspect the spindle and workpiece for wear damage.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1980,
+        "listPriceUsd": 0.00037579
+      },
+      {
+        "udi": 7685,
+        "failure": false,
+        "modes": [],
+        "risk": 0.532,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 224 min exceeds the 95th percentile of 205 min and prior tool lives, with tool wear x torque 9498 minNm matching TWF failure strain range while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool holder wear.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1358,
+        "listPriceUsd": 0.00035371999999999997
+      },
+      {
+        "udi": 7850,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.65,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 222 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 10634 minNm above normal and within TWF failure range, while temperature, power, and strain remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1556,
+        "listPriceUsd": 0.00035994
+      },
+      {
+        "udi": 8355,
+        "failure": false,
+        "modes": [],
+        "risk": 0.513,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 196 min sits at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with wear×torque 9859 minNm elevated versus prior runs and prior tool lives ending at 209–225 min.",
+          "intervention": "Schedule a planned tool change now before the tool reaches its expected end-of-life.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1350,
+        "listPriceUsd": 0.00036372000000000005
+      },
+      {
+        "udi": 8595,
+        "failure": false,
+        "modes": [],
+        "risk": 0.592,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 184 min is at the upper end of normal and within the TWF failure window (204–232 min), with tool wear × torque elevated at 9550 minNm versus prior runs around 5878–8208 minNm, while temperature, power, and strain remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1647,
+        "listPriceUsd": 0.00036594
+      },
+      {
+        "udi": 8950,
+        "failure": false,
+        "modes": [],
+        "risk": 0.784,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 50 min with wear×torque 3015 minNm, far above prior runs (~1000–1969) and approaching historical TWF tool-life window (204–232 min), while power/temperature remain normal.",
+          "intervention": "Schedule a planned tool change and inspect/replace the worn insert before it reaches the 204–232 min TWF failure window.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2050,
+        "listPriceUsd": 0.00036579
+      },
+      {
+        "udi": 9165,
+        "failure": false,
+        "modes": [],
+        "risk": 0.852,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 171 min with wear×torque 2462 minNm exceeds normal tool-life range and approaches TWF failure window (204–232 min), while power/torque are low and temperature rise is normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1842,
+        "listPriceUsd": 0.00035987
+      },
+      {
+        "udi": 9415,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.873,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 207 min exceeds the 95th percentile of 205 min and prior failure tool range, with wear×torque strain 11157 minNm well above normal and near OSF/TWF failure territory, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1502,
+        "listPriceUsd": 0.00035921000000000005
+      },
+      {
+        "udi": 9670,
+        "failure": false,
+        "modes": [],
+        "risk": 0.64,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 242 min exceeds the 95th percentile of 205 min and prior tool lives of 205–226 min, while tool wear × torque is elevated at 7526 minNm versus normal strain up to 9111 minNm and TWF failures cluster at 204–232 min tool age.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1656,
+        "listPriceUsd": 0.00036807999999999996
+      },
+      {
+        "udi": 9940,
+        "failure": false,
+        "modes": [],
+        "risk": 0.908,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 84 min with 32 runs, far beyond normal median 107 min and near prior tool lives 206-218 min, while wear x torque is elevated at 1075 minNm despite low current torque and power.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1616,
+        "listPriceUsd": 0.00035532
+      }
+    ],
+    "without Telegraph": [
+      {
+        "udi": 60,
+        "failure": false,
+        "modes": [],
+        "risk": 0.531,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 165 min is far above the normal median 107 min and approaching the TWF failure window 204-232 min, with tool wear x torque 8976 minNm elevated versus prior runs.",
+          "intervention": "Schedule a planned stop to replace the worn cutting tool and inspect the spindle before it reaches the TWF failure window.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1425,
+        "listPriceUsd": 0.00026681000000000003
+      },
+      {
+        "udi": 170,
+        "failure": false,
+        "modes": [],
+        "risk": 0.875,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 22 min with wear×torque 1300 minNm is far above normal tool life and matches TWF failure tool range 204–232 min, while power 8157 W exceeds the 95th percentile 7924 W and torque 59.1 Nm exceeds 54.8 Nm.",
+          "intervention": "Replace the worn cutting tool and inspect spindle/drive for wear damage before resuming production.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1460,
+        "listPriceUsd": 0.00027593
+      },
+      {
+        "udi": 250,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.928,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 218 min exceeds the normal 95th percentile of 205 min and matches prior TWF failures, with tool wear x torque at 12252 minNm well above the normal 95th percentile of 9111 minNm.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1575,
+        "listPriceUsd": 0.00026672999999999996
+      },
+      {
+        "udi": 480,
+        "failure": false,
+        "modes": [],
+        "risk": 0.512,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 163 min is near the 204–232 min TWF failure window and tool wear × torque 9340 minNm is elevated versus normal strain, while temperature and power remain within normal ranges.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1354,
+        "listPriceUsd": 0.00026388999999999997
+      },
+      {
+        "udi": 765,
+        "failure": false,
+        "modes": [],
+        "risk": 0.648,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 5 min on its third run with prior lives 240/209/238 min, indicating imminent wear limit, while torque 56.5 Nm and power 7911 W sit at the upper edge of normal ranges.",
+          "intervention": "Schedule a planned tool change now before the current tool reaches its ~200–240 min wear life.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1679,
+        "listPriceUsd": 0.00027021
+      },
+      {
+        "udi": 1145,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 0.988,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 153 min is above the normal 95th percentile of 205 min? No, 153 is below 205 but above median 107 and near historical TWF failure window 204-232 min; combined with elevated tool wear x torque 10572 minNm and high power 9378 W (above normal 95th 7924 W), this indicates advanced tool wear rather than heat, power, or overstrain failure.",
+          "intervention": "Replace the cutting tool and inspect the spindle for wear debris.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2714,
+        "listPriceUsd": 0.00029332999999999996
+      },
+      {
+        "udi": 1325,
+        "failure": true,
+        "modes": [
+          "PWF",
+          "OSF"
+        ],
+        "risk": 1,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 194 min exceeds normal 95th percentile 205 min and prior tool lives 206-229 min, with tool wear x torque 14453 minNm far above normal strain max 9111 minNm, matching TWF failure tool range 204-232 min and strain 4777-10555 minNm while temperatures remain normal, ruling out HDF.",
+          "intervention": "Replace the worn cutting tool and reset tool wear tracking.",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 3110,
+        "listPriceUsd": 0.00028670999999999997
+      },
+      {
+        "udi": 1500,
+        "failure": false,
+        "modes": [],
+        "risk": 0.753,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 195 min is at the 95th percentile of normal runs and within the TWF failure window (204-232 min), with tool wear x torque at 3179 minNm well above normal strain levels, while power and temperature remain normal.",
+          "intervention": "Replace the cutting tool during the next planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1758,
+        "listPriceUsd": 0.00026807999999999997
+      },
+      {
+        "udi": 1655,
+        "failure": false,
+        "modes": [],
+        "risk": 0.862,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 149 min is near the 204–232 min TWF failure window and exceeds prior tool lives (~218 min), while tool wear × torque (9283 minNm) is far above normal and within TWF strain range.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1774,
+        "listPriceUsd": 0.00026549
+      },
+      {
+        "udi": 1785,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 1,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 57 min with 21 runs is far above normal tool life (median 107 min, 95th 205 min) and prior tool lives around 209-225 min, while torque/power are low and temperature/strain are normal, indicating wear rather than heat, power, or overstrain issues.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 3693,
+        "listPriceUsd": 0.00027337
+      },
+      {
+        "udi": 2165,
+        "failure": false,
+        "modes": [],
+        "risk": 0.616,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 221 min exceeds the 95th percentile of 205 min and sits within the TWF failure window of 204–232 min, while tool wear × torque is elevated at 8111 minNm versus normal median 3973 minNm.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 3062,
+        "listPriceUsd": 0.00026967999999999995
+      },
+      {
+        "udi": 2330,
+        "failure": false,
+        "modes": [],
+        "risk": 0.637,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 213 min and wear×torque 8627 minNm exceed normal 95th percentile tool life 205 min and prior failure tool range 204–232 min, while temperature, power, and strain remain normal",
+          "intervention": "Replace the cutting tool now before it reaches the 232 min failure ceiling",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1656,
+        "listPriceUsd": 0.00026947
+      },
+      {
+        "udi": 2495,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.945,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 207 min exceeds the normal 95th percentile of 205 min and matches TWF failure tool-life range, while wear×torque 11095 minNm is far above normal and prior runs.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1234,
+        "listPriceUsd": 0.0002637
+      },
+      {
+        "udi": 2700,
+        "failure": false,
+        "modes": [],
+        "risk": 0.823,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 57 min exceeds normal 95th percentile 205 min and prior tool lives ~220 min, with wear×torque 3471 minNm far above typical strain, while thermal/power readings remain normal",
+          "intervention": "Replace the cutting tool now",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 2644,
+        "listPriceUsd": 0.0002585
+      },
+      {
+        "udi": 2835,
+        "failure": false,
+        "modes": [],
+        "risk": 0.649,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 171 min and wear×torque 7866 minNm exceed normal tool-life ranges and approach TWF failure percentiles, while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2563,
+        "listPriceUsd": 0.00025934
+      },
+      {
+        "udi": 2860,
+        "failure": false,
+        "modes": [],
+        "risk": 0.881,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 233 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 10112 minNm above normal, while temperature and power remain within normal ranges",
+          "intervention": "Replace the worn cutting tool now",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1388,
+        "listPriceUsd": 0.00026086
+      },
+      {
+        "udi": 2940,
+        "failure": false,
+        "modes": [],
+        "risk": 0.718,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque elevated at 8239 minNm versus normal median 3973 minNm, while temperature and power remain normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Schedule a planned tool change now before the tool reaches its typical 204–232 min failure life.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1446,
+        "listPriceUsd": 0.00028202999999999995
+      },
+      {
+        "udi": 3050,
+        "failure": false,
+        "modes": [],
+        "risk": 0.745,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 55 min with 23 runs, far above normal median 107 min and within TWF failure window 204-232 min, while wear×torque 3075 minNm is elevated versus prior runs 942-2290 minNm",
+          "intervention": "Replace the cutting tool now before the scheduled end of run",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1439,
+        "listPriceUsd": 0.00026908
+      },
+      {
+        "udi": 3190,
+        "failure": false,
+        "modes": [],
+        "risk": 0.682,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 214 min is at the top of the normal range and within TWF failure window, with tool wear x torque 7212 minNm elevated versus prior runs while temperatures and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1968,
+        "listPriceUsd": 0.00026293000000000003
+      },
+      {
+        "udi": 3265,
+        "failure": false,
+        "modes": [],
+        "risk": 0.559,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 188 min is within the TWF failure window (204–232 min) and approaching the normal 95th percentile (205 min), while torque 44.1 Nm and power 6719 W sit inside TWF historical ranges.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/drive for wear before the next high-variant run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 12567,
+        "listPriceUsd": 0.00027312
+      },
+      {
+        "udi": 3360,
+        "failure": false,
+        "modes": [],
+        "risk": 0.54,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 204 min is at the top of the normal range and matches the TWF failure window (204–232 min), while wear×torque 8548 minNm is elevated versus recent runs and within TWF strain percentiles.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/drive for wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 11576,
+        "listPriceUsd": 0.00027011
+      },
+      {
+        "udi": 3450,
+        "failure": false,
+        "modes": [],
+        "risk": 0.708,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 220 min exceeds the 95th percentile of normal runs (205 min) and matches TWF failure history (204–232 min), while torque/power are low and temperature rise is normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Replace the worn cutting tool and reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 5563,
+        "listPriceUsd": 0.00026779999999999995
+      },
+      {
+        "udi": 3525,
+        "failure": false,
+        "modes": [],
+        "risk": 0.815,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the 95th percentile of normal runs and just below the TWF failure window (204–232 min), with wear×torque 9592 minNm far above prior runs (~6100–7742), while temperature, power, and strain remain normal, ruling out HDF/PWF/OSF.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 4622,
+        "listPriceUsd": 0.00028036
+      },
+      {
+        "udi": 3585,
+        "failure": false,
+        "modes": [],
+        "risk": 0.999,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 135 min and tool wear x torque 9302 minNm exceed normal ranges and match TWF failure percentiles, while temperature and power remain normal",
+          "intervention": "Replace the worn cutting tool now",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 3626,
+        "listPriceUsd": 0.0002546
+      },
+      {
+        "udi": 3685,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.998,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 182 min exceeds normal 95th percentile 205 min? Actually 182 is below 205 but above prior tool lives trend and wear x torque 11885 far above normal 95th 9111, indicating advanced wear; temperature and power are normal, ruling out HDF/PWF, and strain 11885 is below OSF failure range 11132-13357 but elevated versus normal median 3973, consistent with wear-driven strain rather than overstrai",
+          "intervention": "Replace the cutting tool and reset tool wear counter.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2856,
+        "listPriceUsd": 0.00029756
+      },
+      {
+        "udi": 3765,
+        "failure": false,
+        "modes": [],
+        "risk": 0.945,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 176 min is above the normal 95th percentile of 205 min? Actually 176 is below 205, but previous tool lives were 207-214 min and current tool wear x torque 9610 minNm is near the upper normal range, indicating the tool is nearing end of life while torque and power are elevated at the 95th percentile.",
+          "intervention": "Replace the cutting tool and reset tool wear tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3844,
+        "listPriceUsd": 0.000281
+      },
+      {
+        "udi": 3815,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.871,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 88 min with 37 runs is near the 204-232 min TWF failure window and prior tool lives ~207 min, while wear×torque 5201 minNm is elevated versus recent runs.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3823,
+        "listPriceUsd": 0.00026393
+      },
+      {
+        "udi": 3865,
+        "failure": false,
+        "modes": [],
+        "risk": 0.711,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 225 min exceeds the 95th percentile of 205 min and prior tool lives around 207–210 min, while wear×torque 7133 minNm sits within the TWF failure band and torque/power are trending down as expected with a worn cutter.",
+          "intervention": "Schedule a planned tool change and inspect the spindle and workpiece for wear damage.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3209,
+        "listPriceUsd": 0.00027314
+      },
+      {
+        "udi": 3950,
+        "failure": false,
+        "modes": [],
+        "risk": 0.537,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age is 13 min with wear×torque 660 minNm, far above normal toolMin range [9,107,205] and matching TWF failure tool life [204,232] min, while temperature, power, and strain remain normal.",
+          "intervention": "Replace the cutting tool now before it reaches the ~204–232 min failure window.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 2228,
+        "listPriceUsd": 0.00027165999999999996
+      },
+      {
+        "udi": 4035,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.924,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 235 min exceeds the 95th percentile of normal runs (205 min) and prior failure tool-life range (204–232 min), while power, temperature, and strain remain within normal bands, indicating wear rather than heat, power, or overstrain failure.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1495,
+        "listPriceUsd": 0.00026863
+      },
+      {
+        "udi": 4125,
+        "failure": false,
+        "modes": [],
+        "risk": 0.854,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age is 5 min with 3 runs on the current tool, matching prior tool lives of 207–235 min and the TWF failure window of 204–232 min, while wear×torque is elevated at 268 minNm.",
+          "intervention": "Replace the cutting tool now and reset tool wear tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1454,
+        "listPriceUsd": 0.00026660000000000003
+      },
+      {
+        "udi": 4205,
+        "failure": false,
+        "modes": [],
+        "risk": 0.657,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 210 min exceeds the 95th percentile of normal runs (205 min) and sits within the TWF failure window (204–232 min), with wear×torque 9072 minNm elevated versus prior M runs.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1233,
+        "listPriceUsd": 0.00026827
+      },
+      {
+        "udi": 4285,
+        "failure": false,
+        "modes": [],
+        "risk": 0.616,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 185 min is at the 95th percentile of normal runs and within the TWF failure window (204-232 min), with tool wear x torque 7455 minNm elevated versus recent runs and prior tool lives ending at 213-235 min.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1418,
+        "listPriceUsd": 0.0002688
+      },
+      {
+        "udi": 4345,
+        "failure": false,
+        "modes": [],
+        "risk": 0.537,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 116 min with 47 runs is approaching historical failure window 204-232 min, while wear×torque 5951 minNm is elevated versus normal median 3973 and prior runs 4480-7570, indicating progressive tool wear rather than thermal, power, or overstrain anomalies.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool holder wear before the next H-variant run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 5557,
+        "listPriceUsd": 0.00028109
+      },
+      {
+        "udi": 4380,
+        "failure": false,
+        "modes": [],
+        "risk": 0.861,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 220 min exceeds the 95th percentile of normal runs (205 min) and prior tool lives (~213–218 min), while wear×torque 6622 minNm is elevated relative to recent runs despite moderate torque.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 4326,
+        "listPriceUsd": 0.00026936
+      },
+      {
+        "udi": 4410,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.829,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 61 min with 24 runs is near the TWF failure window (204-232 min tool life), while current tool wear x torque 3331 minNm is elevated versus prior runs and torque is at the 95th percentile of normal operation.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3469,
+        "listPriceUsd": 0.00026953
+      },
+      {
+        "udi": 4450,
+        "failure": true,
+        "modes": [
+          "HDF"
+        ],
+        "risk": 0.903,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 165 min is within the TWF failure window (204-232 min) and tool wear x torque 8960 minNm is elevated versus prior runs, while power 7836 W and torque 54.3 Nm sit at the upper normal range.",
+          "intervention": "Replace the cutting tool now before the scheduled run ends.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2091,
+        "listPriceUsd": 0.00027027999999999997
+      },
+      {
+        "udi": 4470,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.936,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 211 min and tool wear x torque 8630 minNm exceed normal 95th percentiles (205 min, 9111 minNm) and match TWF failure ranges, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1761,
+        "listPriceUsd": 0.00026699
+      },
+      {
+        "udi": 4550,
+        "failure": false,
+        "modes": [],
+        "risk": 0.734,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with wear×torque 7463 minNm elevated versus recent runs while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change now before the tool reaches the observed TWF failure range.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2483,
+        "listPriceUsd": 0.00026951
+      },
+      {
+        "udi": 4630,
+        "failure": false,
+        "modes": [],
+        "risk": 0.708,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 194 min exceeds the normal 95th percentile of 205 min minimally but is within the TWF failure window of 204-232 min, with tool wear x torque at 5063 minNm elevated versus recent runs while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle insert before the next run.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1547,
+        "listPriceUsd": 0.00027113
+      },
+      {
+        "udi": 4650,
+        "failure": false,
+        "modes": [],
+        "risk": 0.96,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age is 4 minutes versus normal median 107 minutes and wear×torque 236 minNm is far above normal strain, while temperature and power remain within normal ranges, indicating tool wear rather than heat, power, or overstrain failure.",
+          "intervention": "Stop and replace the worn cutting tool, then reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1357,
+        "listPriceUsd": 0.00026489
+      },
+      {
+        "udi": 4735,
+        "failure": false,
+        "modes": [],
+        "risk": 0.915,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 225 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 8820 minNm elevated versus normal strain range, while temperature, power, and torque remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1238,
+        "listPriceUsd": 0.00026713999999999997
+      },
+      {
+        "udi": 4755,
+        "failure": false,
+        "modes": [],
+        "risk": 0.71,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 48 min exceeds prior tool lives 207-234 min and wear×torque 2630 minNm is far above normal strain median 3973 minNm, matching TWF failure tool-life range 204-232 min",
+          "intervention": "Replace the cutting tool now before it wears out and causes an unplanned breakdown",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1445,
+        "listPriceUsd": 0.00026910000000000004
+      },
+      {
+        "udi": 4900,
+        "failure": false,
+        "modes": [],
+        "risk": 0.986,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 219 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 3876 minNm far above normal strain, while temperature and power remain within normal ranges",
+          "intervention": "Replace the worn cutting tool and reset tool-life tracking",
+          "confidence": 0.85
+        },
+        "error": null,
+        "latencyMs": 1119,
+        "listPriceUsd": 0.00026291
+      },
+      {
+        "udi": 5060,
+        "failure": false,
+        "modes": [],
+        "risk": 0.798,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 196 min exceeds normal 95th percentile 205 min minimally but is within TWF failure range 204-232 min, with tool wear x torque 9388 minNm above normal 95th percentile 9111 minNm and near TWF strain range, while temperature and power remain normal ruling out HDF/PWF/OSF.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.65
+        },
+        "error": null,
+        "latencyMs": 1597,
+        "listPriceUsd": 0.00027952999999999995
+      },
+      {
+        "udi": 5305,
+        "failure": false,
+        "modes": [],
+        "risk": 0.789,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 199 min is at the upper end of normal and within TWF failure range, with tool wear x torque 9811 minNm above the normal 95th percentile and prior tool lives ending around 202-209 min.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1188,
+        "listPriceUsd": 0.0002665
+      },
+      {
+        "udi": 5385,
+        "failure": false,
+        "modes": [],
+        "risk": 0.639,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 206 min exceeds the normal 95th percentile of 205 min and prior tool lives, with strain 9476 minNm within the TWF failure band.",
+          "intervention": "Replace the cutting tool now before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1949,
+        "listPriceUsd": 0.0002587
+      },
+      {
+        "udi": 5420,
+        "failure": false,
+        "modes": [],
+        "risk": 0.556,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 42 min exceeds normal 95th percentile 205 min? No, 42 is below 205, but tool wear x torque 2243 minNm is far below normal median 3973; however current tool minutes 42 vs previous tool lives 209-253 min indicates near end of life, and screening risk 0.56 with elevated torque 53.4 Nm near 95th percentile 54.8 Nm points to tool wear failure.",
+          "intervention": "Replace the cutting tool now before the planned stop window closes.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 2512,
+        "listPriceUsd": 0.0002935
+      },
+      {
+        "udi": 5575,
+        "failure": false,
+        "modes": [],
+        "risk": 0.543,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 16 min on an 8-run tool versus normal tool-min median 107 and TWF failures at 204-232 min, with wear-torque 786 minNm elevated versus prior runs 185-437, while temperature, power, rpm and strain remain within normal bands, pointing to wear rather than heat, power, or overstrain.",
+          "intervention": "Stop and replace the worn cutting tool, then inspect spindle and tool holder for wear damage before resuming.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1825,
+        "listPriceUsd": 0.00028155
+      },
+      {
+        "udi": 5650,
+        "failure": false,
+        "modes": [],
+        "risk": 0.798,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 205 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque 10578 minNm matching TWF strain range while thermal and power readings remain normal.",
+          "intervention": "Replace the cutting tool during the next planned stop.",
+          "confidence": 0.75
+        },
+        "error": null,
+        "latencyMs": 1580,
+        "listPriceUsd": 0.00026777999999999996
+      },
+      {
+        "udi": 5750,
+        "failure": false,
+        "modes": [],
+        "risk": 0.941,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 31 min exceeds normal 95th percentile 205 min and prior tool lives ~215 min, with wear×torque 1934 minNm far above normal median 3973 minNm but trending into failure-range tool minutes.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1917,
+        "listPriceUsd": 0.00026628
+      },
+      {
+        "udi": 5890,
+        "failure": false,
+        "modes": [],
+        "risk": 0.876,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 152 min is near the 204–232 min TWF failure window and exceeds prior tool lives of 215–223 min, while wear×torque 8482 minNm is elevated versus recent runs.",
+          "intervention": "Replace the cutting tool at the next planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1591,
+        "listPriceUsd": 0.00026575
+      },
+      {
+        "udi": 5985,
+        "failure": false,
+        "modes": [],
+        "risk": 0.772,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 193 min and wear×torque 10036 minNm exceed normal tool-life ranges and approach TWF failure windows, while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle wear before the next H-variant run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1436,
+        "listPriceUsd": 0.0002615
+      },
+      {
+        "udi": 6080,
+        "failure": false,
+        "modes": [],
+        "risk": 0.611,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 205 min is at the 95th percentile of normal runs and within TWF failure range 204-232 min, with strain 9164 minNm matching TWF strain range 4777-10555 minNm, while temperature rise 9.9 K is normal and rules out HDF.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.82
+        },
+        "error": null,
+        "latencyMs": 1473,
+        "listPriceUsd": 0.00027547
+      },
+      {
+        "udi": 6290,
+        "failure": false,
+        "modes": [],
+        "risk": 0.952,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 77 min is within the TWF failure window (204-232 min) and tool wear x torque 4728 minNm is elevated versus normal strain median 3973, while power 8024 W exceeds the 95th percentile 7924 W and torque 61.4 Nm exceeds the 95th percentile 54.8 Nm.",
+          "intervention": "Replace the cutting tool now before the scheduled end of run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2402,
+        "listPriceUsd": 0.00028115
+      },
+      {
+        "udi": 6420,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.78,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 210 min exceeds the 95th percentile of 205 min and prior tool lives, with tool wear x torque at 9807 minNm well above normal strain range, indicating advanced wear despite normal temperatures and power.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 2900,
+        "listPriceUsd": 0.00026479
+      },
+      {
+        "udi": 6505,
+        "failure": false,
+        "modes": [],
+        "risk": 0.567,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 212 min exceeds the 95th percentile of 205 min and prior tool lives of 206–210 min, while wear×torque 5809 minNm is elevated relative to normal runs despite otherwise normal temperature, power, and strain readings.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3653,
+        "listPriceUsd": 0.00026754
+      },
+      {
+        "udi": 6670,
+        "failure": false,
+        "modes": [],
+        "risk": 0.556,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 208 min exceeds the 95th percentile of normal runs (205 min) and prior tool lives (~210–217 min), while wear×torque (7051 minNm) is elevated versus recent runs despite lower torque, indicating end-of-life wear.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 3242,
+        "listPriceUsd": 0.00027073
+      },
+      {
+        "udi": 6760,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.726,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 208 min exceeds the normal 95th percentile of 205 min and prior tool lives of 213-224 min, with wear×torque strain 9214 minNm near the upper normal range and matching TWF failure tool-life percentiles, while temperature and power remain normal.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 2091,
+        "listPriceUsd": 0.00027263
+      },
+      {
+        "udi": 6865,
+        "failure": false,
+        "modes": [],
+        "risk": 0.876,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 53 min is far above the normal median 107 min? Actually below median but above 95th? No, 53 is within normal range; however tool wear x torque 3180 minNm is elevated versus prior runs and tool has 20 runs, with prior tool lives around 210 min, indicating advanced wear and high wear-torque interaction driving the alarm.",
+          "intervention": "Replace the cutting tool and inspect the spindle for wear-related damage.",
+          "confidence": 0.62
+        },
+        "error": null,
+        "latencyMs": 1826,
+        "listPriceUsd": 0.00028095999999999997
+      },
+      {
+        "udi": 6980,
+        "failure": false,
+        "modes": [],
+        "risk": 0.756,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 139 min is near the 205-min 95th percentile and prior tool lives ~210 min, while tool wear x torque 8396 minNm is elevated versus recent runs (~6200-6900), indicating advanced wear despite normal temperatures and power.",
+          "intervention": "Schedule a planned tool change and inspect the spindle insert before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1909,
+        "listPriceUsd": 0.0002737
+      },
+      {
+        "udi": 7250,
+        "failure": false,
+        "modes": [],
+        "risk": 0.592,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 204 min is at the top of the normal range and matches the TWF failure window (204–232 min), with tool wear × torque at 9119 minNm at the 95th percentile of normal runs.",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1099,
+        "listPriceUsd": 0.00026513
+      },
+      {
+        "udi": 7565,
+        "failure": true,
+        "modes": [
+          "PWF"
+        ],
+        "risk": 0.769,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 136 min is near the 204-232 min TWF failure window and far above the normal 95th percentile of 205 min, with torque 65.2 Nm and tool wear x torque 8867 minNm elevated versus prior M runs while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool wear before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1678,
+        "listPriceUsd": 0.00027699
+      },
+      {
+        "udi": 7685,
+        "failure": false,
+        "modes": [],
+        "risk": 0.532,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 224 min exceeds the 95th percentile of 205 min and prior tool lives (~208-216 min), with wear×torque 9498 minNm near the upper failure range, while temperature and power remain normal.",
+          "intervention": "Schedule a planned tool change and inspect the spindle/tool holder before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1407,
+        "listPriceUsd": 0.00027042999999999994
+      },
+      {
+        "udi": 7850,
+        "failure": true,
+        "modes": [
+          "TWF"
+        ],
+        "risk": 0.65,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 222 min exceeds the 95th percentile normal range (205 min) and prior tool lives (203-232 min), with wear-torque strain 10634 minNm near the TWF failure band (4777-10555 minNm).",
+          "intervention": "Replace the cutting tool now during a planned stop.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1207,
+        "listPriceUsd": 0.00027288999999999997
+      },
+      {
+        "udi": 8355,
+        "failure": false,
+        "modes": [],
+        "risk": 0.513,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 196 min is at the 95th percentile of normal runs and within the TWF failure window (204–232 min), with tool wear × torque at 9859 minNm well above normal strain range.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1211,
+        "listPriceUsd": 0.00026820999999999995
+      },
+      {
+        "udi": 8595,
+        "failure": false,
+        "modes": [],
+        "risk": 0.592,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 184 min is at the upper normal range and near the TWF failure window (204–232 min), with wear×torque strain 9550 minNm elevated versus recent runs and tool life history averaging ~204 min.",
+          "intervention": "Schedule a planned tool change and inspect/replace the cutting tool before it reaches the observed failure window.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1568,
+        "listPriceUsd": 0.00027137
+      },
+      {
+        "udi": 8950,
+        "failure": false,
+        "modes": [],
+        "risk": 0.784,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool at 50 min with wear×torque 3015 minNm, far above prior runs (~1400–1970) and near historical TWF tool-life window (204–232 min), while temperature and power remain normal.",
+          "intervention": "Replace the cutting tool now before it reaches the typical TWF life window.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1381,
+        "listPriceUsd": 0.00026934
+      },
+      {
+        "udi": 9165,
+        "failure": false,
+        "modes": [],
+        "risk": 0.852,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 171 min with 67 runs exceeds the normal 95th percentile of 205 min only slightly but is within the TWF failure window of 204-232 min, while wear×torque is elevated at 2462 minNm and power is low at 3595 W, consistent with a worn tool under low load.",
+          "intervention": "Replace the cutting tool and reset tool-life tracking before the next run.",
+          "confidence": 0.72
+        },
+        "error": null,
+        "latencyMs": 1626,
+        "listPriceUsd": 0.00027939999999999996
+      },
+      {
+        "udi": 9415,
+        "failure": true,
+        "modes": [
+          "OSF"
+        ],
+        "risk": 0.873,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 207 min exceeds the 95th percentile of 205 min and prior failure tool-life range, with wear×torque strain 11157 minNm well above normal and near OSF territory, while temperature and power remain normal.",
+          "intervention": "Replace the cutting tool now and reset tool-life tracking.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1275,
+        "listPriceUsd": 0.00026651999999999996
+      },
+      {
+        "udi": 9670,
+        "failure": false,
+        "modes": [],
+        "risk": 0.64,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 242 min exceeds the 95th percentile of 205 min and prior tool lives, with wear×torque 7526 minNm elevated versus normal strain range while thermal and power readings remain normal.",
+          "intervention": "Schedule a planned tool change and inspect spindle/tool condition before the next run.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1372,
+        "listPriceUsd": 0.00026693
+      },
+      {
+        "udi": 9940,
+        "failure": false,
+        "modes": [],
+        "risk": 0.908,
+        "diagnosis": {
+          "action": "intervene",
+          "mode": "TWF",
+          "cause": "Tool age 84 min with 32 runs on tool exceeds prior tool lives of 206-218 min and normal 95th percentile of 205 min, while wear-torque product 1075 minNm is elevated relative to typical strain, indicating advanced wear despite otherwise normal thermal and power readings.",
+          "intervention": "Replace the cutting tool now and inspect spindle/tool holder for wear damage.",
+          "confidence": 0.78
+        },
+        "error": null,
+        "latencyMs": 1423,
+        "listPriceUsd": 0.00027438
+      }
+    ]
+  }
+}
