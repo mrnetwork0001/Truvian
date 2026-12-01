@@ -128,12 +128,24 @@ export function windowRef(byModel: Partial<Record<Model, Day[]>>, today: string,
   return Number((per.reduce((a, b) => a + b, 0) / per.length).toFixed(2));
 }
 
+/**
+ * Whether an answer's location echo is this site: it must name the town and,
+ * when it names more than the town, the site's state or country. Coordinates
+ * in the echo are ignored. Pure.
+ */
+export function placeMatches(site: Pick<Site, 'placeWord' | 'regionWords'>, echoed: string): boolean {
+  const s = echoed.toLowerCase().replace(/\([^)]*\)/g, ' ');
+  if (!s.includes(site.placeWord)) return false;
+  if (!s.includes(',')) return true;
+  return site.regionWords.some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(s));
+}
+
 export function corroborate(b: Bought, site: Site, field: string, reference: number | null, referenceFrom: string, within: (answered: number, ref: number) => boolean, tolerance: string): TelegraphCheck {
   const echoed = typeof b.fields?.location === 'string' ? b.fields.location : null;
   const answered = b.ok ? num(b.fields, field) : null;
   let result: Corroboration;
   if (answered === null) result = 'unanswered';
-  else if (echoed && !echoed.toLowerCase().includes(site.placeWord)) result = 'wrong-place';
+  else if (echoed && !placeMatches(site, echoed)) result = 'wrong-place';
   else if (reference === null) result = 'unchecked';
   else result = within(answered, reference) ? 'agrees' : 'disagrees';
   return {

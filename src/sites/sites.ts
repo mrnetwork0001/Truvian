@@ -38,6 +38,11 @@ export interface Site {
   telegraphLocation: string;
   /** The word an answer's `location` echo must contain to be about this site */
   placeWord: string;
+  /**
+   * When the echo names more than the town, it must also name one of these
+   * (state or country): "Newman, California, United States" is not Newman, WA.
+   */
+  regionWords: string[];
   observer: Observer;
   thresholds: Threshold[];
 }
@@ -49,7 +54,7 @@ export const SITES: Site[] = [
     customer: 'a grain grower or contract harvester in the Moree district during the winter-crop harvest',
     today: 'a public 7-day town forecast and phone calls to neighbours',
     lat: -29.47, lon: 149.85, tz: 'Australia/Sydney',
-    telegraphLocation: 'Moree, New South Wales, Australia', placeWord: 'moree',
+    telegraphLocation: 'Moree, New South Wales, Australia', placeWord: 'moree', regionWords: ['new south wales', 'nsw', 'australia'],
     observer: { kind: 'bom', station: 'Moree Aero (BOM 95527)', url: 'https://www.bom.gov.au/fwo/IDN60801/IDN60801.95527.json' },
     thresholds: [
       { id: 'harvest-rain', label: 'harvest-stopping rain, 5 mm or more in a day', variable: 'precip_mm', op: '>=', value: 5, action: 'harvest ready paddocks before the impact day; line up storage and drying for wet grain' },
@@ -62,7 +67,7 @@ export const SITES: Site[] = [
     customer: 'a mine-site superintendent planning outdoor shifts and lifting work',
     today: 'the site weather station (present conditions only) and a regional forecast',
     lat: -23.36, lon: 119.73, tz: 'Australia/Perth',
-    telegraphLocation: 'Newman, Western Australia, Australia', placeWord: 'newman',
+    telegraphLocation: 'Newman, Western Australia, Australia', placeWord: 'newman', regionWords: ['western australia', 'australia'],
     observer: { kind: 'bom', station: 'Newman Airport (BOM 94317)', url: 'https://www.bom.gov.au/fwo/IDW60801/IDW60801.94317.json' },
     thresholds: [
       { id: 'heat-stress', label: 'heat, 42 °C or more', variable: 'temp_max_c', op: '>=', value: 42, action: 'switch outdoor crews to the heat work/rest roster from the impact day; move heavy outdoor tasks to night shift' },
@@ -75,7 +80,7 @@ export const SITES: Site[] = [
     customer: 'a cattle station manager running water points and road transport',
     today: 'the district forecast and road-condition reports after the fact',
     lat: -23.44, lon: 144.25, tz: 'Australia/Brisbane',
-    telegraphLocation: 'Longreach, Queensland, Australia', placeWord: 'longreach',
+    telegraphLocation: 'Longreach, Queensland, Australia', placeWord: 'longreach', regionWords: ['queensland', 'qld', 'australia'],
     observer: { kind: 'bom', station: 'Longreach Aero (BOM 94346)', url: 'https://www.bom.gov.au/fwo/IDQ60801/IDQ60801.94346.json' },
     thresholds: [
       { id: 'water-heat', label: 'heat, 40 °C or more', variable: 'temp_max_c', op: '>=', value: 40, action: 'daily water-point runs from the day before impact' },
@@ -88,7 +93,7 @@ export const SITES: Site[] = [
     customer: 'a feedlot manager adjusting rations and bedding for cold and wet pens',
     today: 'the NWS point forecast read by hand',
     lat: 37.75, lon: -100.02, tz: 'America/Chicago',
-    telegraphLocation: 'Dodge City, Kansas, USA', placeWord: 'dodge',
+    telegraphLocation: 'Dodge City, Kansas, USA', placeWord: 'dodge', regionWords: ['kansas', 'ks'],
     observer: { kind: 'nws', station: 'Dodge City Regional Airport (NWS KDDC)', url: 'https://api.weather.gov/stations/KDDC/observations' },
     thresholds: [
       { id: 'cold-stress', label: 'cold, minimum of -10 °C or lower', variable: 'temp_min_c', op: '<=', value: -10, action: 'raise rations and lay bedding the day before impact' },

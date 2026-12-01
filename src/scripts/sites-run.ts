@@ -24,11 +24,38 @@ import { escrowLedger } from '../shield/telegraph.js';
 import { createBuyer } from '../treasury/buyer.js';
 import { SITES } from '../sites/sites.js';
 import { runSite, type SiteRun } from '../sites/run.js';
-import type { LedgerForecast } from '../sites/impact.js';
+import { placeMatches, type LedgerForecast } from '../sites/impact.js';
+import { rejudge } from '../sites/decide.js';
 import { KNOWN_ISSUES } from '../consumerCheck/trust.js';
 
 const dir = resolve('sites/runs');
 mkdirSync(dir, { recursive: true });
+
+if (process.env.SITES_REJUDGE) {
+  // Re-judge a recorded run under the current rules; buys nothing.
+  const src = resolve(process.env.SITES_REJUDGE);
+  const recorded = JSON.parse(readFileSync(src, 'utf8')) as { report: { runs: SiteRun[] }; signature: { sha256: string } };
+  const out = recorded.report.runs.map((r) => {
+    const site = SITES.find((s) => s.id === r.site.id) ?? r.site;
+    const { checks, decisions } = rejudge(r.impacts, r.telegraph, (e) => placeMatches(site, e));
+    return { site: r.site.id, checks, decisions, before: r.decisions.map((d) => ({ threshold: d.threshold, status: d.status })) };
+  });
+  const report = {
+    kind: 'truvian.sites.rejudge',
+    of: { file: src.split('/').slice(-3).join('/'), sha256: recorded.signature.sha256 },
+    at: new Date().toISOString(),
+    changes: [
+      'a location echo must name the site\'s state or country when it names more than the town (src/sites/impact.ts placeMatches): "Newman, California, United States" is not Newman, WA',
+      'a Telegraph answer far from both models is reported as doubtful and not used; it holds a near-term impact at WATCH (src/sites/decide.ts)',
+    ],
+    runs: out,
+  };
+  const file = src.replace(/\.json$/, '-rejudged.json');
+  writeFileSync(file, JSON.stringify({ report, signature: await signAnyMemo(report) }, null, 2) + '\n');
+  for (const r of out) for (const d of r.decisions) console.log(`${r.site.padEnd(17)} ${d.threshold.padEnd(14)} ${(r.before.find((b) => b.threshold === d.threshold)?.status ?? '').padEnd(5)} -> ${d.status.padEnd(5)} ${d.why.slice(1).join(' | ')}`);
+  console.log(`wrote ${file}`);
+  process.exit(0);
+}
 const ledgerFile = join(dir, 'forecast-ledger.jsonl');
 const prior: LedgerForecast[] = existsSync(ledgerFile)
   ? readFileSync(ledgerFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as LedgerForecast)
