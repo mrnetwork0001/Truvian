@@ -1,0 +1,241 @@
+{
+  "report": {
+    "kind": "truvian.shopper.run",
+    "mission": "Telegraph Season II Mission 15 (Consumer Automation), route 2: verified price-and-stock purchase",
+    "startedAt": "2026-12-01T18:08:20.204Z",
+    "finishedAt": "2026-12-01T18:09:43.453Z",
+    "note": "Dry run. No order was placed and no cart link was opened. Goals and budgets are examples set by Truvian; stores, prices, stock and Telegraph answers are live.",
+    "rules": "src/shopper/agent.ts (decide): retailer page readable; >=1 bought price and >=1 bought stock answer agree with it and none contradicts; within budget; unchanged at re-read",
+    "telegraph": {
+      "budgetUsd": 0.06,
+      "spentUsd": 0.03,
+      "asks": 6,
+      "escrowSpentBeforeUsd": 14.06,
+      "escrowSpentAfterUsd": 14.15,
+      "escrowNote": "the escrow is shared with Truvian's other apps, so its change can include their asks; spentUsd sums this run's receipts"
+    },
+    "knownIssues": [
+      {
+        "minerId": "20260828",
+        "slug": "a1-preflight",
+        "intent": "LIVE_SHELF_PRICE_GENERAL",
+        "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+        "reportedOn": "2026-11-26",
+        "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+      },
+      {
+        "minerId": "302",
+        "slug": "chainsight-oracle",
+        "intent": "SKU_IN_STOCK_GENERAL",
+        "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+        "reportedOn": "2026-11-26"
+      }
+    ],
+    "runs": [
+      {
+        "goal": {
+          "id": "pihut-pi5-8gb-b180",
+          "label": "Raspberry Pi 5 8GB at The Pi Hut, budget GBP 180",
+          "store": "thepihut.com",
+          "handle": "raspberry-pi-5",
+          "variantId": "42531604955331",
+          "budget": 180,
+          "currency": "GBP",
+          "priceSecond": [
+            "7310457",
+            "1900999010"
+          ],
+          "stockSecond": [
+            "29501",
+            "7310457"
+          ]
+        },
+        "productUrl": "https://thepihut.com/products/raspberry-pi-5?variant=42531604955331",
+        "startedAt": "2026-12-01T18:08:21.682Z",
+        "store": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604955331",
+            "title": "8GB",
+            "sku": "SC1432",
+            "price": 168,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:08:21.682Z",
+          "latencyMs": 736,
+          "error": null
+        },
+        "recheck": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604955331",
+            "title": "8GB",
+            "sku": "SC1432",
+            "price": 168,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:09:41.651Z",
+          "latencyMs": 365,
+          "error": null
+        },
+        "checks": [
+          {
+            "key": "pihut-pi5-8gb-b180-price-routed",
+            "kind": "price",
+            "route": "routed",
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "knownIssue": {
+              "minerId": "20260828",
+              "slug": "a1-preflight",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+              "reportedOn": "2026-11-26",
+              "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5073dbd7f29ba90cb148b8b12fe013e932b152cf463c6f2944a7623a7162f07c",
+            "receipt": "0x440436f428667d2ab9b441c4fee9a9d3d07236b54b4bf050d2a56bc3169dbc57",
+            "costUsd": 0.01,
+            "latencyMs": 15155,
+            "echoedProduct": "Raspberry Pi 5 - 8GB",
+            "answered": 168,
+            "currency": "GBP",
+            "check": "agrees",
+            "why": "168 vs the retailer's 168"
+          },
+          {
+            "key": "pihut-pi5-8gb-b180-price-pinned-7310457",
+            "kind": "price",
+            "route": "pinned",
+            "minerId": "7310457",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 8361,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"type\\\":\\\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\\\",\\\"title\\\":\\\"Error 502: Bad gatewa"
+          },
+          {
+            "key": "pihut-pi5-8gb-b180-price-pinned-1900999010",
+            "kind": "price",
+            "route": "pinned",
+            "minerId": "1900999010",
+            "minerName": "MetricWire Live Shelf Price",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb7acf8246cf5201f6e7380ec0e397578b1ac3f407dd9f8b3fd2c2ea9ddbd254a",
+            "receipt": "0x3137ced43f1ad94a194747a11e9b248edd648dfefe2f64e69e51882955044599",
+            "costUsd": 0.01,
+            "latencyMs": 21838,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "the node could not read the answer into LIVE_SHELF_PRICE_GENERAL's response fields (result_shape raw, shape_error no_fields_found)"
+          },
+          {
+            "key": "pihut-pi5-8gb-b180-stock-routed",
+            "kind": "stock",
+            "route": "routed",
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "knownIssue": {
+              "minerId": "302",
+              "slug": "chainsight-oracle",
+              "intent": "SKU_IN_STOCK_GENERAL",
+              "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+              "reportedOn": "2026-11-26"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x69468cc6eb9ca5cdba192b9d8559878f61dafc92546f8b8dd3c497c69ebd1211",
+            "receipt": "0x11e236fac3e20cfa312fe170ca00656345ccf14ccd083088184e66724a5934b1",
+            "costUsd": 0.01,
+            "latencyMs": 46245,
+            "echoedProduct": "SC1432",
+            "answered": false,
+            "currency": null,
+            "check": "wrong",
+            "why": "in_stock false; the retailer page says available=true"
+          },
+          {
+            "key": "pihut-pi5-8gb-b180-stock-pinned-29501",
+            "kind": "stock",
+            "route": "pinned",
+            "minerId": "29501",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 28478,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"ok\\\": false, \\\"error\\\": \\\"shopify thepihut.com: variant_id=42531604955331 not found in first pages\\\"}\",\"intent\":\"SKU_IN_STOCK_GENERAL\",\"miner_id\":\"29501\""
+          },
+          {
+            "key": "pihut-pi5-8gb-b180-stock-pinned-7310457",
+            "kind": "stock",
+            "route": "pinned",
+            "minerId": "7310457",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 5244,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: circuit opened due to repeated failures\",\"intent\":\"SKU_IN_STOCK_GENERAL\",\"miner_id\":\"7310457\",\"message\":\"upstream call failed: circuit opened due to repeated failures\"}"
+          }
+        ],
+        "decision": {
+          "action": "HOLD",
+          "reasons": [
+            "wrong stock answer from miner 302 (routed): in_stock false; the retailer page says available=true",
+            "stock unverified: no bought stock answer matches the retailer page"
+          ],
+          "priceVerified": true,
+          "stockVerified": false,
+          "withinBudget": true,
+          "dryRunCartUrl": null
+        },
+        "costUsd": 0.03,
+        "latencyMs": 80334,
+        "userApproval": "not requested: dry run only"
+      }
+    ],
+    "summary": [
+      {
+        "goal": "pihut-pi5-8gb-b180",
+        "action": "HOLD",
+        "storePrice": 168,
+        "available": true,
+        "budget": 180,
+        "wrongAnswers": 1,
+        "costUsd": 0.03,
+        "latencyMs": 80334
+      }
+    ]
+  },
+  "signature": {
+    "sha256": "712c004ee78e2255018d0c5c8d93a58906d8a56eacf58ff7fa50e2459bc49dcf",
+    "message": "Truvian Shield memo sha256:712c004ee78e2255018d0c5c8d93a58906d8a56eacf58ff7fa50e2459bc49dcf",
+    "signature": "0x44d34d3b13afa16a6609af87164350938cface403689405abe554a5bef1178af5df80e7f8df14c587ff9c05e7e44c6367be598f6b3727f64adcc92a0ccd526321b",
+    "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+  }
+}

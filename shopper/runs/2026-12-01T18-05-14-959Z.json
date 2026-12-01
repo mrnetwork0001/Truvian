@@ -1,0 +1,519 @@
+{
+  "report": {
+    "kind": "truvian.shopper.run",
+    "mission": "Telegraph Season II Mission 15 (Consumer Automation), route 2: verified price-and-stock purchase",
+    "startedAt": "2026-12-01T18:05:14.959Z",
+    "finishedAt": "2026-12-01T18:07:51.403Z",
+    "note": "Dry run. No order was placed and no cart link was opened. Goals and budgets are examples set by Truvian; stores, prices, stock and Telegraph answers are live.",
+    "rules": "src/shopper/agent.ts (decide): retailer page readable; >=1 bought price and >=1 bought stock answer agree with it and none contradicts; within budget; unchanged at re-read",
+    "telegraph": {
+      "budgetUsd": 0.16,
+      "spentUsd": 0.07,
+      "asks": 12,
+      "escrowSpentBeforeUsd": 13.94,
+      "escrowSpentAfterUsd": 14.06,
+      "escrowNote": "the escrow is shared with Truvian's other apps, so its change can include their asks; spentUsd sums this run's receipts"
+    },
+    "knownIssues": [
+      {
+        "minerId": "20260828",
+        "slug": "a1-preflight",
+        "intent": "LIVE_SHELF_PRICE_GENERAL",
+        "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+        "reportedOn": "2026-11-26",
+        "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+      },
+      {
+        "minerId": "302",
+        "slug": "chainsight-oracle",
+        "intent": "SKU_IN_STOCK_GENERAL",
+        "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+        "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+        "reportedOn": "2026-11-26"
+      }
+    ],
+    "runs": [
+      {
+        "goal": {
+          "id": "pihut-pi5-4gb",
+          "label": "Raspberry Pi 5 4GB at The Pi Hut, budget GBP 110",
+          "store": "thepihut.com",
+          "handle": "raspberry-pi-5",
+          "variantId": "42531604922563",
+          "budget": 110,
+          "currency": "GBP",
+          "priceSecond": [
+            "7310457",
+            "1900999010"
+          ],
+          "stockSecond": [
+            "29501",
+            "7310457"
+          ]
+        },
+        "productUrl": "https://thepihut.com/products/raspberry-pi-5?variant=42531604922563",
+        "startedAt": "2026-12-01T18:05:16.459Z",
+        "store": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604922563",
+            "title": "4GB",
+            "sku": "SC1431",
+            "price": 105.6,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:05:16.459Z",
+          "latencyMs": 287,
+          "error": null
+        },
+        "recheck": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604922563",
+            "title": "4GB",
+            "sku": "SC1431",
+            "price": 105.6,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:06:16.823Z",
+          "latencyMs": 286,
+          "error": null
+        },
+        "checks": [
+          {
+            "key": "pihut-pi5-4gb-price-routed",
+            "kind": "price",
+            "route": "routed",
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "knownIssue": {
+              "minerId": "20260828",
+              "slug": "a1-preflight",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+              "reportedOn": "2026-11-26",
+              "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9c80fd96a278a4ad38b9a7e658aab54391746943b3f9ee469fa62481d09af97e",
+            "receipt": "0xb59771695c3d4bd59438bd6e5dffc015032d05745f908e36c9bc4b3865c648d8",
+            "costUsd": 0.01,
+            "latencyMs": 9177,
+            "echoedProduct": "Raspberry Pi 5 - 4GB",
+            "answered": 105.6,
+            "currency": "GBP",
+            "check": "agrees",
+            "why": "105.6 vs the retailer's 105.6"
+          },
+          {
+            "key": "pihut-pi5-4gb-price-pinned",
+            "kind": "price",
+            "route": "pinned",
+            "minerId": "7310457",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 7144,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"type\\\":\\\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\\\",\\\"title\\\":\\\"Error 502: Bad gatewa"
+          },
+          {
+            "key": "pihut-pi5-4gb-stock-routed",
+            "kind": "stock",
+            "route": "routed",
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x987b63b7d7e8813eecf23aa5ddaa976c056e95a0de7268ab75d91b7c91c4c378",
+            "receipt": "0x71a091c4d342c58174ecc6354a985ec718c23922b67efdef7c13ca4c52291ee1",
+            "costUsd": 0.01,
+            "latencyMs": 31255,
+            "echoedProduct": "SC1431",
+            "answered": true,
+            "currency": null,
+            "check": "agrees",
+            "why": "in_stock true, as the retailer page says"
+          },
+          {
+            "key": "pihut-pi5-4gb-stock-pinned",
+            "kind": "stock",
+            "route": "pinned",
+            "minerId": "29501",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 29107,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"ok\\\": false, \\\"error\\\": \\\"shopify thepihut.com: variant_id=42531604922563 not found in first pages\\\"}\",\"intent\":\"SKU_IN_STOCK_GENERAL\",\"miner_id\":\"29501\""
+          }
+        ],
+        "decision": {
+          "action": "DRY_RUN_CHECKOUT",
+          "reasons": [
+            "price and stock verified by the retailer page and at least one bought answer each, none contradicting; within budget; unchanged at re-read"
+          ],
+          "priceVerified": true,
+          "stockVerified": true,
+          "withinBudget": true,
+          "dryRunCartUrl": "https://thepihut.com/cart/42531604922563:1"
+        },
+        "costUsd": 0.02,
+        "latencyMs": 60651,
+        "userApproval": "not requested: dry run only"
+      },
+      {
+        "goal": {
+          "id": "pihut-pi5-8gb",
+          "label": "Raspberry Pi 5 8GB at The Pi Hut, budget GBP 150",
+          "store": "thepihut.com",
+          "handle": "raspberry-pi-5",
+          "variantId": "42531604955331",
+          "budget": 150,
+          "currency": "GBP",
+          "priceSecond": [
+            "7310457",
+            "1900999010"
+          ],
+          "stockSecond": [
+            "29501",
+            "7310457"
+          ]
+        },
+        "productUrl": "https://thepihut.com/products/raspberry-pi-5?variant=42531604955331",
+        "startedAt": "2026-12-01T18:06:17.110Z",
+        "store": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604955331",
+            "title": "8GB",
+            "sku": "SC1432",
+            "price": 168,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:06:17.110Z",
+          "latencyMs": 125,
+          "error": null
+        },
+        "recheck": {
+          "ok": true,
+          "url": "https://thepihut.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "42531604955331",
+            "title": "8GB",
+            "sku": "SC1432",
+            "price": 168,
+            "available": true
+          },
+          "readAt": "2026-12-01T18:07:14.173Z",
+          "latencyMs": 664,
+          "error": null
+        },
+        "checks": [
+          {
+            "key": "pihut-pi5-8gb-price-routed",
+            "kind": "price",
+            "route": "routed",
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "knownIssue": {
+              "minerId": "20260828",
+              "slug": "a1-preflight",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+              "reportedOn": "2026-11-26",
+              "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5406c3397136a0babd54cceae3f7232ad38ba7ce4ae2058efcfb7577a5df4bfc",
+            "receipt": "0x956209c06bb742d093794d5ef3d041e0db9e9b90996e955fe632707b00c026fa",
+            "costUsd": 0.01,
+            "latencyMs": 14329,
+            "echoedProduct": "Raspberry Pi 5 - 8GB",
+            "answered": 168,
+            "currency": "GBP",
+            "check": "agrees",
+            "why": "168 vs the retailer's 168"
+          },
+          {
+            "key": "pihut-pi5-8gb-price-pinned",
+            "kind": "price",
+            "route": "pinned",
+            "minerId": "7310457",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 1823,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"statusCode\":500,\"message\":\"fetch failed. Please try again; if it keeps happening, report reference 84c03470.\",\"error\":\"Server Error\",\"reference\":\"84c03470\"}"
+          },
+          {
+            "key": "pihut-pi5-8gb-stock-routed",
+            "kind": "stock",
+            "route": "routed",
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "knownIssue": {
+              "minerId": "302",
+              "slug": "chainsight-oracle",
+              "intent": "SKU_IN_STOCK_GENERAL",
+              "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+              "reportedOn": "2026-11-26"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd24d10571c30829d553b1315fd8b06c16a20007a51f0a4c8d7e7e20d356175fb",
+            "receipt": "0xb2c83ed27010b8c118bb46152e462226c916691cf09f579fb04b25c2379ceb77",
+            "costUsd": 0.01,
+            "latencyMs": 27966,
+            "echoedProduct": "SC1432",
+            "answered": false,
+            "currency": null,
+            "check": "wrong",
+            "why": "in_stock false; the retailer page says available=true"
+          },
+          {
+            "key": "pihut-pi5-8gb-stock-pinned",
+            "kind": "stock",
+            "route": "pinned",
+            "minerId": "29501",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 29096,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"ok\\\": false, \\\"error\\\": \\\"shopify thepihut.com: variant_id=42531604955331 not found in first pages\\\"}\",\"intent\":\"SKU_IN_STOCK_GENERAL\",\"miner_id\":\"29501\""
+          }
+        ],
+        "decision": {
+          "action": "HOLD",
+          "reasons": [
+            "over budget: the retailer price is GBP 168.00, the budget GBP 150.00",
+            "wrong stock answer from miner 302 (routed): in_stock false; the retailer page says available=true",
+            "stock unverified: no bought stock answer matches the retailer page"
+          ],
+          "priceVerified": true,
+          "stockVerified": false,
+          "withinBudget": false,
+          "dryRunCartUrl": null
+        },
+        "costUsd": 0.02,
+        "latencyMs": 57727,
+        "userApproval": "not requested: dry run only"
+      },
+      {
+        "goal": {
+          "id": "pimoroni-pi5-4gb",
+          "label": "Raspberry Pi 5 4GB at Pimoroni, budget GBP 100",
+          "store": "shop.pimoroni.com",
+          "handle": "raspberry-pi-5",
+          "variantId": "41044580204627",
+          "budget": 100,
+          "currency": "GBP",
+          "priceSecond": [
+            "7310457",
+            "1900999010"
+          ],
+          "stockSecond": [
+            "29501",
+            "7310457"
+          ]
+        },
+        "productUrl": "https://shop.pimoroni.com/products/raspberry-pi-5?variant=41044580204627",
+        "startedAt": "2026-12-01T18:07:14.838Z",
+        "store": {
+          "ok": true,
+          "url": "https://shop.pimoroni.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "41044580204627",
+            "title": "4GB RAM",
+            "sku": "SC1111",
+            "price": 88,
+            "available": false
+          },
+          "readAt": "2026-12-01T18:07:14.838Z",
+          "latencyMs": 556,
+          "error": null
+        },
+        "recheck": {
+          "ok": true,
+          "url": "https://shop.pimoroni.com/products/raspberry-pi-5.js",
+          "productTitle": "Raspberry Pi 5",
+          "variant": {
+            "id": "41044580204627",
+            "title": "4GB RAM",
+            "sku": "SC1111",
+            "price": 88,
+            "available": false
+          },
+          "readAt": "2026-12-01T18:07:49.353Z",
+          "latencyMs": 458,
+          "error": null
+        },
+        "checks": [
+          {
+            "key": "pimoroni-pi5-4gb-price-routed",
+            "kind": "price",
+            "route": "routed",
+            "minerId": "20260828",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "knownIssue": {
+              "minerId": "20260828",
+              "slug": "a1-preflight",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "issue": "priced the 1GB variant (GBP 43.20) for an 8GB Raspberry Pi 5 variant URL; the answer did not say which variant it priced",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/239",
+              "reportedOn": "2026-11-26",
+              "status": "a reply on the issue (29 Nov) says Shopify variant links are now priced per variant and the answer carries variant_id and sku; not independently re-checked by that report"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x15b28b81cc2ef3eec1b24a4c997c525458626b143f78f490af642150a3eee97e",
+            "receipt": "0x9250eb578776efd5497e2ca6518792c9b95b91c356db4786c03860bcd737be04",
+            "costUsd": 0.01,
+            "latencyMs": 9537,
+            "echoedProduct": "Raspberry Pi 5 - 4GB RAM",
+            "answered": 88,
+            "currency": "GBP",
+            "check": "agrees",
+            "why": "88 vs the retailer's 88"
+          },
+          {
+            "key": "pimoroni-pi5-4gb-price-pinned",
+            "kind": "price",
+            "route": "pinned",
+            "minerId": "7310457",
+            "minerName": null,
+            "knownIssue": null,
+            "signal": null,
+            "receipt": null,
+            "costUsd": null,
+            "latencyMs": 7104,
+            "echoedProduct": null,
+            "answered": null,
+            "currency": null,
+            "check": "unanswered",
+            "why": "http 500: {\"error\":\"upstream call failed: status 502: {\\\"type\\\":\\\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\\\",\\\"title\\\":\\\"Error 502: Bad gatewa"
+          },
+          {
+            "key": "pimoroni-pi5-4gb-stock-routed",
+            "kind": "stock",
+            "route": "routed",
+            "minerId": "302",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "knownIssue": {
+              "minerId": "302",
+              "slug": "chainsight-oracle",
+              "intent": "SKU_IN_STOCK_GENERAL",
+              "issue": "different stock answers to identical asks seconds apart; said in stock for a sold-out variant in 5 of 7 answers",
+              "source": "https://github.com/telegraphprotocol/bounties/issues/240",
+              "reportedOn": "2026-11-26"
+            },
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x47f183fdc12fbcf313d027728064501066cd4aa31327adaf17890131ec0dd26f",
+            "receipt": "0x9557fb07c6d015d6983af6e4a141255cdbe211828225d065ca86714dfc27a1af",
+            "costUsd": 0.01,
+            "latencyMs": 25227,
+            "echoedProduct": "SC1111",
+            "answered": false,
+            "currency": null,
+            "check": "agrees",
+            "why": "in_stock false, as the retailer page says"
+          },
+          {
+            "key": "pimoroni-pi5-4gb-stock-pinned",
+            "kind": "stock",
+            "route": "pinned",
+            "minerId": "29501",
+            "minerName": "Shopify Variant In Stock",
+            "knownIssue": null,
+            "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb6fd707677166e37a570a78e1c1e1bd58fc5818c7ee722ed8fd9486b6598a955",
+            "receipt": "0x99a2a2b42f5ba6e3c8bb0061fe4510ab3935f4d3e065338f8719eda3efd0b02d",
+            "costUsd": 0.01,
+            "latencyMs": 9288,
+            "echoedProduct": "SC1111",
+            "answered": false,
+            "currency": null,
+            "check": "agrees",
+            "why": "in_stock false, as the retailer page says"
+          }
+        ],
+        "decision": {
+          "action": "HOLD",
+          "reasons": [
+            "out of stock: the retailer page says this variant is not available"
+          ],
+          "priceVerified": true,
+          "stockVerified": true,
+          "withinBudget": true,
+          "dryRunCartUrl": null
+        },
+        "costUsd": 0.03,
+        "latencyMs": 34973,
+        "userApproval": "not requested: dry run only"
+      }
+    ],
+    "summary": [
+      {
+        "goal": "pihut-pi5-4gb",
+        "action": "DRY_RUN_CHECKOUT",
+        "storePrice": 105.6,
+        "available": true,
+        "budget": 110,
+        "wrongAnswers": 0,
+        "costUsd": 0.02,
+        "latencyMs": 60651
+      },
+      {
+        "goal": "pihut-pi5-8gb",
+        "action": "HOLD",
+        "storePrice": 168,
+        "available": true,
+        "budget": 150,
+        "wrongAnswers": 1,
+        "costUsd": 0.02,
+        "latencyMs": 57727
+      },
+      {
+        "goal": "pimoroni-pi5-4gb",
+        "action": "HOLD",
+        "storePrice": 88,
+        "available": false,
+        "budget": 100,
+        "wrongAnswers": 0,
+        "costUsd": 0.03,
+        "latencyMs": 34973
+      }
+    ]
+  },
+  "signature": {
+    "sha256": "8ecae54b4bd296b5ccbbe2bced91b63f8156461cbc246e3e99f6188215a49621",
+    "message": "Truvian Shield memo sha256:8ecae54b4bd296b5ccbbe2bced91b63f8156461cbc246e3e99f6188215a49621",
+    "signature": "0x9686b2c39121cf71f6e3c0878f0478a6403d29c824bc6041ed0c830dbcf332a20c92cb11dc083dd5d5d37224516429fc31123b9f4f1a6036c55d20d4402e414b1b",
+    "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+  }
+}
