@@ -209,10 +209,12 @@ rETH and mSOL, one routed and one or two pinned asks each, judged against the
 protocol's own published rate. The routed answers (Telegraph Sentinel Risk
 Intelligence, 501) agreed with all three: 227 vs 229.84 bps (Lido), 184 vs
 184.43 (Rocket Pool), 560 vs 515.56 (Marinade's 30-day APY; within 10%). The
-protocol-named specialists did not answer: Lido stETH Staking Rate (200006)
-and Marinade (200005) returned answers the node could not read into the
-field (billed), and the pinned DefiLlama/Rocket Pool miners were refused by
-the node ("no_compatible_miner", not billed).
+protocol-named specialists did not answer: Lido stETH Staking Rate (200006,
+both runs) and Marinade mSOL Staking Rate (200005, first run) returned
+answers the node could not read into the field (billed $0.01 each); the
+pinned Lido stETH APR (170002) and Rocket Pool rETH APR (170003) miners were
+refused by the node ("no_compatible_miner", not billed), and in the second
+run so was Marinade ("could not route this question now", not billed).
 
 **Where sourced intelligence changed the assessment:** nowhere, by the rules,
 in this run. `NEWS_SEARCH_GENERAL` (LiveCert routed, NewsWire pinned) per
