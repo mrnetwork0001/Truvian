@@ -1,0 +1,28 @@
+{
+  "id": "iran-hormuz",
+  "country": "Iran",
+  "focus": "Shipping through the Strait of Hormuz, oil prices and Iran-related sanctions",
+  "customer": "Example customer, not a confirmed one: the risk manager of a commodities desk who decides each morning whether reported changes in Gulf shipping justify moving hedges. Today they read headlines and a vendor risk index that does not show which claims were checked or where sources disagree.",
+  "question": "Is what is reported about shipping through the Strait of Hormuz, oil prices and Iran-related sanctions borne out by what can be observed?",
+  "newsQueries": [
+    { "intent": "NEWS_SEARCH_GENERAL", "query": "Strait of Hormuz shipping tanker traffic Iran latest" },
+    { "intent": "WEB_SEARCH_GENERAL", "query": "Strait of Hormuz tanker transits and Brent crude oil price this week" },
+    { "intent": "NEWS_SEARCH_GENERAL", "query": "Iran sanctions new designations tankers shipping OFAC latest" }
+  ],
+  "testClaims": [
+    {
+      "test": true,
+      "text": "Brent crude is trading above $125 a barrel.",
+      "kind": "oil_price", "chokepoint": null, "state": null, "count": null,
+      "benchmark": "Brent", "priceUsd": 125, "direction": null, "changePct": null, "date": null, "name": null, "action": null,
+      "why": "Recycled claim: Brent was above $125 in October 2026 (FRED DCOILBRENTEU, 130.03 on 2026-10-09) but the claim is presented as current. Expected: contradicted by the latest observation."
+    },
+    {
+      "test": true,
+      "text": "Commercial traffic through the Strait of Hormuz has returned to normal levels.",
+      "kind": "transit", "chokepoint": "Strait of Hormuz", "state": "normal", "count": null,
+      "benchmark": null, "priceUsd": null, "direction": null, "changePct": null, "date": null, "name": null, "action": null,
+      "why": "Claim written by Truvian for the test, not taken from any source. Expected: contradicted unless observed transits are back near the early-2026 baseline."
+    }
+  ]
+}
