@@ -31,6 +31,7 @@ import { createAskLedger } from '../monad/ledger.js';
 import { registerIntelligenceRoutes } from './intelligenceRoutes.js';
 import { createMonadPaywall, MONAD_MAINNET, MONAD_TESTNET } from '../monad/paywall.js';
 import { registerMonadRoutes } from '../monad/routes.js';
+import { mountSolanaPay } from '../solana-pay/mount.js';
 import {
   assessTxVerification,
   buildCheckReport,
@@ -824,6 +825,16 @@ export function buildShieldServer() {
       save,
     });
   }
+
+  // Telegraph intelligence over x402, settled on Solana devnet (../solana-pay/). On only when SOLANA_PAY_PAYTO is set.
+  mountSolanaPay(app, {
+    recordSpend: (usd, requests) => {
+      stats.telegraphRequests += requests;
+      stats.paidUsd = Number((stats.paidUsd + usd).toFixed(6));
+      limiter.recordSpend(usd);
+    },
+    save,
+  });
 
   // Documentation at /docs (./docs.ts), rendered from public/docs/nav.json and public/docs/pages/*.html.
   registerDocsRoutes(app, PUBLIC_DIR);

@@ -1,0 +1,215 @@
+{
+  "version": "truvian-solana-agent/1",
+  "startedAt": "2026-12-01T18:10:46.982Z",
+  "gateway": "http://127.0.0.1:8795",
+  "buyer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+  "solAmount": 50000,
+  "decision": "BLOCK",
+  "plan": "does not trade",
+  "finishedAt": "2026-12-01T18:11:16.558Z",
+  "price": {
+    "intent": "CRYPTO_PRICE_USD",
+    "params": {
+      "symbol": "SOL"
+    },
+    "miner": null,
+    "answer": {
+      "price_usd": 72.94
+    },
+    "fieldStatus": {
+      "price_usd": "ok"
+    },
+    "telegraph": {
+      "minerId": "190209",
+      "minerName": "Cp Woo",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "receipt": {
+        "hash": "0xb65482e7668f69a5d8a90b8a85f9f5e68015d0990b964b1a312adaab03b9966a",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "4884",
+        "amountUsd": 0.01,
+        "epochId": 96,
+        "settlement": "epoch"
+      },
+      "signalHash": "0x3f7f1a969fc95686a644c9e95ccabba52aae864517a7f24ccf2290bf1749a311",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f7f1a969fc95686a644c9e95ccabba52aae864517a7f24ccf2290bf1749a311",
+      "latencyMs": 16361
+    },
+    "payment": {
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "scheme": "exact",
+      "x402Version": 2,
+      "asset": {
+        "symbol": "tUSD",
+        "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "label": "tUSD, Truvian's devnet test dollar (6 decimals, not USDC, no value)"
+      },
+      "priceUsd": 0.02,
+      "amountRaw": "20000",
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "payTo": "5NYYHHEMmMZ6a5oskwckEi7gdz9WQ923Ae7PznDNCuQX",
+      "facilitator": "https://x402.org/facilitator",
+      "signature": "nuyTBoohRo1L3CbEWXGqcN3KN91mb7cYP7iDzdYDPpbaujKZNWBSd4PwnhCSsQjzGdyf5CHTwVzawNoijYHjBfR",
+      "explorer": "https://explorer.solana.com/tx/nuyTBoohRo1L3CbEWXGqcN3KN91mb7cYP7iDzdYDPpbaujKZNWBSd4PwnhCSsQjzGdyf5CHTwVzawNoijYHjBfR?cluster=devnet",
+      "onChain": {
+        "found": true,
+        "succeeded": true,
+        "slot": 528390874,
+        "commitment": "confirmed",
+        "receivedRaw": "20000",
+        "feePayer": "CKPKJWNdJEqa81x7CkZ14BVPiY6y16Sxs7owznqtWYp5",
+        "source": "api.devnet.solana.com getTransaction (confirmed)"
+      }
+    },
+    "allowance": {
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "capUsd": 1,
+      "spentUsd24h": 0.11,
+      "inFlightUsd": 0.02,
+      "remainingUsd": 0.87
+    },
+    "books": {
+      "telegraphUsd": 0.01,
+      "marginUsd": 0.01,
+      "heldAnswer": false,
+      "ledger": "https://truvian.xyz/solana/v1/ledger"
+    }
+  },
+  "pretrade": {
+    "report": {
+      "kind": "solana-pretrade",
+      "chain": "solana",
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "tradeUsd": 3647000,
+      "decision": "BLOCK",
+      "decisionRule": "a finding blocks the trade",
+      "findings": [
+        {
+          "key": "liquidity",
+          "level": "block",
+          "title": "Estimated price impact 28.53%",
+          "detail": "The pool holds $18,269,945.73 of liquidity (Steady's miner, node 7420317). A $3,647,000 trade against half of it moves the price about 28.53% (constant-product estimate; GO up to 1%, BLOCK above 3%)."
+        },
+        {
+          "key": "freeze_authority",
+          "level": "info",
+          "title": "Issuer can freeze holders",
+          "detail": "Freeze authority 7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar can freeze any account holding this token, the recipient's included. Regulated stablecoins keep one; it is disclosed, not a fault."
+        },
+        {
+          "key": "mint_authority",
+          "level": "info",
+          "title": "Supply can grow",
+          "detail": "Mint authority BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG can mint more tokens."
+        },
+        {
+          "key": "supply",
+          "level": "ok",
+          "title": "Supply agrees with the chain",
+          "detail": "Miner 8453 answered 8,312,512,727.271 tokens; the mint reads 8312512731.641356 at slot 476261684 (0% apart, tolerance 0.1%)."
+        }
+      ],
+      "liquidity": {
+        "liquidityUsd": 18269945.726681,
+        "impactPct": 28.5324,
+        "model": "constant product, half the USD liquidity per side",
+        "minerNode": "7420317",
+        "minerId": "7420317",
+        "error": null
+      },
+      "supply": {
+        "answered": 8312512727.270977,
+        "onChain": "8312512731.641356",
+        "diffPct": 0,
+        "minerNode": "8453",
+        "minerId": "8453",
+        "error": null
+      },
+      "token": {
+        "program": "spl-token",
+        "decimals": 6,
+        "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+        "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+        "extensions": [],
+        "slot": 476261684,
+        "sources": [
+          "api.mainnet-beta.solana.com getAccountInfo (finalized)",
+          "solana-rpc.publicnode.com getAccountInfo (finalized)"
+        ],
+        "error": null
+      },
+      "policy": {
+        "impactGoPct": 1,
+        "impactBlockPct": 3,
+        "supplyTolerancePct": 0.1
+      },
+      "telegraph": [
+        {
+          "node": "7420317",
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "ok": true,
+          "minerId": "7420317",
+          "costUsd": 0.01,
+          "receipt": "0x77f8aa6f3a35de2070aee1846360775dff6ad17d4f4961dbf28e3c77404ce59a",
+          "signalHash": "0x9cd8d753092c019c07735b486998eb2a433ddc6f6ec68028ce57667d0069826a",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9cd8d753092c019c07735b486998eb2a433ddc6f6ec68028ce57667d0069826a",
+          "latencyMs": 4724
+        },
+        {
+          "node": "8453",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "ok": true,
+          "minerId": "8453",
+          "costUsd": 0.01,
+          "receipt": "0xd61f89472124f03cc34535b2e8952a6b23762779e25b7e8289f847bc18c4377e",
+          "signalHash": "0xc269fbaf2ae42699af7bafe8ffcc0dd75917567186fe772d83c1d8197db80159",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc269fbaf2ae42699af7bafe8ffcc0dd75917567186fe772d83c1d8197db80159",
+          "latencyMs": 7471
+        }
+      ]
+    },
+    "payment": {
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "scheme": "exact",
+      "x402Version": 2,
+      "asset": {
+        "symbol": "tUSD",
+        "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "label": "tUSD, Truvian's devnet test dollar (6 decimals, not USDC, no value)"
+      },
+      "priceUsd": 0.05,
+      "amountRaw": "50000",
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "payTo": "5NYYHHEMmMZ6a5oskwckEi7gdz9WQ923Ae7PznDNCuQX",
+      "facilitator": "https://x402.org/facilitator",
+      "signature": "5QsW7kdciB5mKzhvG6PC2TyyMeBQ4M4VnT4PpBfai8kSqUbe23nQ2vZ9TJ57ehFJiwpgNby22y5urzgdpftoVP4Z",
+      "explorer": "https://explorer.solana.com/tx/5QsW7kdciB5mKzhvG6PC2TyyMeBQ4M4VnT4PpBfai8kSqUbe23nQ2vZ9TJ57ehFJiwpgNby22y5urzgdpftoVP4Z?cluster=devnet",
+      "onChain": {
+        "found": true,
+        "succeeded": true,
+        "slot": 528390914,
+        "commitment": "confirmed",
+        "receivedRaw": "50000",
+        "feePayer": "CKPKJWNdJEqa81x7CkZ14BVPiY6y16Sxs7owznqtWYp5",
+        "source": "api.devnet.solana.com getTransaction (confirmed)"
+      }
+    },
+    "allowance": {
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "capUsd": 1,
+      "spentUsd24h": 0.16,
+      "inFlightUsd": 0.05,
+      "remainingUsd": 0.79
+    },
+    "books": {
+      "telegraphUsd": 0.02,
+      "marginUsd": 0.03,
+      "heldAnswer": false,
+      "ledger": "https://truvian.xyz/solana/v1/ledger"
+    }
+  },
+  "spentUsd": 0.07
+}
