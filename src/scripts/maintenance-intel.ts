@@ -29,7 +29,8 @@ import { ASSUMED_COSTS, confusion, fitLogistic, fitStaticLimits, operationalCost
 import { INVESTIGATOR_SYSTEM, incidentLog, investigatorPrompt, lineBaseline, parseDiagnosis, scoreTriage, type Brief, type Triage } from '../industrial/maintenance/diagnose.js';
 
 const startedAt = new Date().toISOString();
-const MODEL = MODELS.ultra;
+// MAINT_MODEL=superVl switches the investigator (Ultra stopped answering NIM calls on 1 Dec after 20:20 UTC)
+const MODEL = process.env.MAINT_MODEL === 'superVl' ? MODELS.superVl : MODELS.ultra;
 const LIMIT = Number(process.env.MAINT_LIMIT ?? 0) || Infinity;
 const NO_TG = process.env.MAINT_NO_TELEGRAPH === '1';
 const CONCURRENCY = Number(process.env.MAINT_CONCURRENCY ?? 4);
@@ -89,6 +90,8 @@ if (process.env.MAINT_BRIEFS) {
   }
 }
 // Does any brief quote the dataset's own thresholds? (leakage check, recorded)
+// Keep the bought briefs at once, so a later run can reuse them (MAINT_BRIEFS) without buying again
+if (!briefsFrom && briefs.length) { mkdirSync(resolve('industrial/runs'), { recursive: true }); writeFileSync(resolve(`industrial/runs/maintenance-briefs-${startedAt.replace(/[:.]/g, '-')}.json`), JSON.stringify({ boughtAt: startedAt, briefs, asks: buyer.asks }, null, 2) + '\n'); }
 const leak = /8\.6\s*K|1380\s*rpm|3500\s*W|9000\s*W|11[,.]?000\s*minNm|ai4i|matzka/i;
 const briefLeakage = briefs.filter((b) => b.answer && leak.test(b.answer + b.sources.join(' '))).map((b) => b.mode);
 
