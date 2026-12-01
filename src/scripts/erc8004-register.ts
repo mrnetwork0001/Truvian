@@ -25,7 +25,7 @@ if (!raw) throw new Error('NVIDIA_MINER_KEY is not set');
 const account = privateKeyToAccount((raw.startsWith('0x') ? raw : `0x${raw}`) as `0x${string}`);
 const pub = createPublicClient({ chain: sepolia, transport: http(RPC) });
 
-const file = await (await fetch(AGENT_URI)).json();
+const file = (await (await fetch(AGENT_URI)).json()) as { type?: string };
 if (file?.type !== 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1') throw new Error('hosted registration file is not served correctly');
 const bal = await pub.getBalance({ address: account.address });
 const sim = await pub.simulateContract({ address: REGISTRY, abi, functionName: 'register', args: [AGENT_URI], account });
