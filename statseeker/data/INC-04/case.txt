@@ -1,0 +1,37 @@
+SIMULATED CASE INC-04 (invented telemetry, Statseeker API v2.1 shapes). Window 2025-08-14T13:05Z to 2025-08-14T19:05Z, polled every 5 min. Times UTC.
+Ticket: ST-105: tills declining or timing out since opening; network team please check.
+Business impact lasted 1.92 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  st-105-pos (ST-105, Windows 10 IoT Enterprise POS lane controller): ping_state=up rtt avg 140.618 max 416.642, lost max 5.21%
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 50.653/98.98% TxUtil avg/max 15.475/23.96% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 33.199/43.7% TxUtil avg/max 18.259/24.03% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 38.153/43.66% TxUtil avg/max 20.984/24.01% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 35.77/43.61% TxUtil avg/max 19.674/23.99% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 40
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 37.772/43.53% TxUtil avg/max 20.775/23.94% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 35
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 31.071/35.65% TxUtil avg/max 17.089/19.61% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 23.231/35.63% TxUtil avg/max 12.776/19.59% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 23.733/27.59% TxUtil avg/max 13.053/15.18% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 2511
+
+event_record (state changes):
+  none
+
+syslog:
+  2025-08-14T14:59Z st-105-sw: DHCP: 14 new leases on VLAN 40 (back-office imaging)
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  payments @ ST-105: min 81.17% (authorisation timeouts at peak)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.5% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.5% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.5% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.5% 
+
+Change log (last 24 h):
+  2025-08-13T16:05Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2025-08-14T03:25Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners
+  2025-08-14T14:59Z st-105 back-office PCs by desktop-team: CHG-48390: OS image push to 14 back-office PCs, 08:00 local, from cloud CDN

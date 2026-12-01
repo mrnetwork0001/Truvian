@@ -1,0 +1,45 @@
+{
+ "version": "2.1",
+ "revision": "15",
+ "info": "The Statseeker RESTful API",
+ "simulated": true,
+ "data": {
+  "success": true,
+  "errmsg": "ok",
+  "time": 1760958300,
+  "objects": [
+   {
+    "type": "syslog",
+    "sequence": 0,
+    "status": {
+     "success": true,
+     "errcode": 0
+    },
+    "data_total": 2,
+    "data": [
+     {
+      "id": 9000,
+      "time": 1760944020,
+      "device": "dist-1-wms",
+      "deviceid": 1040,
+      "entity": "dist-1-wms",
+      "entityid": 1040,
+      "text": "wms: order pull from order-management API failed (HTTP 503); retrying",
+      "type": "syslog"
+     },
+     {
+      "id": 9001,
+      "time": 1760944080,
+      "device": "dist-2-wms",
+      "deviceid": 1044,
+      "entity": "dist-2-wms",
+      "entityid": 1044,
+      "text": "wms: order pull from order-management API failed (HTTP 503); retrying",
+      "type": "syslog"
+     }
+    ]
+   }
+  ]
+ },
+ "links": []
+}

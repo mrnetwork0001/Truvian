@@ -1,0 +1,45 @@
+{
+ "version": "2.1",
+ "revision": "15",
+ "info": "The Statseeker RESTful API",
+ "simulated": true,
+ "data": {
+  "success": true,
+  "errmsg": "ok",
+  "time": 1756923000,
+  "objects": [
+   {
+    "type": "syslog",
+    "sequence": 0,
+    "status": {
+     "success": true,
+     "errcode": 0
+    },
+    "data_total": 2,
+    "data": [
+     {
+      "id": 9000,
+      "time": 1756908600,
+      "device": "st-103-rtr",
+      "deviceid": 1011,
+      "entity": "st-103-rtr",
+      "entityid": 1011,
+      "text": "%LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to down",
+      "type": "syslog"
+     },
+     {
+      "id": 9001,
+      "time": 1756908660,
+      "device": "st-103-rtr",
+      "deviceid": 1011,
+      "entity": "st-103-rtr",
+      "entityid": 1011,
+      "text": "%SDWAN-5-BFD: BFD session to dc-1 over WAN1 (Carrier A) down; traffic moved to WAN2 (Carrier B)",
+      "type": "syslog"
+     }
+    ]
+   }
+  ]
+ },
+ "links": []
+}

@@ -1,0 +1,3314 @@
+{
+  "report": {
+    "version": "truvian-statseeker/2",
+    "simulated": "SIMULATED: invented estate and telemetry in Statseeker API v2.1 shapes; not a real customer network",
+    "startedAt": "2026-11-30T23:52:16.993Z",
+    "finishedAt": "2026-12-01T00:00:51.266Z",
+    "only": "all",
+    "models": {
+      "investigator": {
+        "provider": "NVIDIA hosted API (build.nvidia.com)",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "calls": 42,
+        "failures": 0,
+        "promptTokens": 85229,
+        "completionTokens": 10778,
+        "latencyMs": 322197
+      }
+    },
+    "cost": {
+      "telegraphUsd": 0.1,
+      "telegraphAsks": 10,
+      "telegraphAnswered": 10,
+      "nimTokens": 96007
+    },
+    "incidentSummary": {
+      "all": {
+        "rules": {
+          "n": 12,
+          "rootCause": 0.833,
+          "rootEntity": 0.917,
+          "completeness": 0.78,
+          "servicesF1": 0.732,
+          "sitesF1": 0.931,
+          "severity": 0.75,
+          "priority": 0.583,
+          "impactOk": 0.583,
+          "recovery": 0.542,
+          "harmful": 0
+        },
+        "nemotron": {
+          "n": 12,
+          "rootCause": 0.917,
+          "rootEntity": 0.833,
+          "completeness": 0.913,
+          "servicesF1": 0.983,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.75,
+          "impactOk": 1,
+          "recovery": 0.833,
+          "harmful": 0
+        },
+        "nemotronTelegraph": {
+          "n": 12,
+          "rootCause": 0.917,
+          "rootEntity": 0.833,
+          "completeness": 0.913,
+          "servicesF1": 0.983,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.75,
+          "impactOk": 1,
+          "recovery": 0.833,
+          "harmful": 0
+        }
+      },
+      "retail39": {
+        "rules": {
+          "n": 9,
+          "rootCause": 0.778,
+          "rootEntity": 0.889,
+          "completeness": 0.776,
+          "servicesF1": 0.754,
+          "sitesF1": 0.963,
+          "severity": 0.778,
+          "priority": 0.556,
+          "impactOk": 0.667,
+          "recovery": 0.5,
+          "harmful": 0
+        },
+        "nemotron": {
+          "n": 9,
+          "rootCause": 0.889,
+          "rootEntity": 0.889,
+          "completeness": 0.925,
+          "servicesF1": 0.978,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.778,
+          "impactOk": 1,
+          "recovery": 0.833,
+          "harmful": 0
+        },
+        "nemotronTelegraph": {
+          "n": 9,
+          "rootCause": 0.889,
+          "rootEntity": 0.889,
+          "completeness": 0.925,
+          "servicesF1": 0.978,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.778,
+          "impactOk": 1,
+          "recovery": 0.833,
+          "harmful": 0
+        }
+      },
+      "pharmacy40": {
+        "rules": {
+          "n": 4,
+          "rootCause": 1,
+          "rootEntity": 1,
+          "completeness": 0.781,
+          "servicesF1": 0.75,
+          "sitesF1": 0.875,
+          "severity": 0.75,
+          "priority": 0.75,
+          "impactOk": 0.5,
+          "recovery": 0.5,
+          "harmful": 0
+        },
+        "nemotron": {
+          "n": 4,
+          "rootCause": 1,
+          "rootEntity": 0.5,
+          "completeness": 0.813,
+          "servicesF1": 1,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.75,
+          "impactOk": 1,
+          "recovery": 0.75,
+          "harmful": 0
+        },
+        "nemotronTelegraph": {
+          "n": 4,
+          "rootCause": 1,
+          "rootEntity": 0.5,
+          "completeness": 0.813,
+          "servicesF1": 1,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 0.75,
+          "impactOk": 1,
+          "recovery": 0.75,
+          "harmful": 0
+        }
+      },
+      "externalTied": {
+        "rules": {
+          "n": 6,
+          "rootCause": 0.833,
+          "rootEntity": 0.833,
+          "completeness": 0.748,
+          "servicesF1": 0.881,
+          "sitesF1": 0.945,
+          "severity": 1,
+          "priority": 0.833,
+          "impactOk": 0.833,
+          "recovery": 0.333,
+          "harmful": 0
+        },
+        "nemotron": {
+          "n": 6,
+          "rootCause": 1,
+          "rootEntity": 0.833,
+          "completeness": 0.896,
+          "servicesF1": 1,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 1,
+          "impactOk": 1,
+          "recovery": 0.75,
+          "harmful": 0
+        },
+        "nemotronTelegraph": {
+          "n": 6,
+          "rootCause": 1,
+          "rootEntity": 0.833,
+          "completeness": 0.896,
+          "servicesF1": 1,
+          "sitesF1": 1,
+          "severity": 1,
+          "priority": 1,
+          "impactOk": 1,
+          "recovery": 0.75,
+          "harmful": 0
+        }
+      },
+      "msPerInvestigation": {
+        "rules": 0,
+        "nemotron": 11743,
+        "nemotronTelegraph": 56701
+      },
+      "telegraphAsks": 8
+    },
+    "incidents": [
+      {
+        "id": "INC-01",
+        "title": "ST-103 Columbus: tills slow, stock sync failing",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "isp_outage",
+          "rootEntity": "CA-ST-103-01 (Carrier A WAN1, st-103-rtr Gi0/0/0)",
+          "affectedServices": [
+            "payments",
+            "inventory",
+            "store_connectivity"
+          ],
+          "affectedSites": [
+            "ST-103"
+          ],
+          "severity": "degraded",
+          "priority": "P3",
+          "impactHours": 6.33,
+          "mustDo": [
+            [
+              "carrier",
+              "Carrier A",
+              "ISP ticket",
+              "provider ticket"
+            ],
+            [
+              "QoS",
+              "prioriti[sz]e payment",
+              "payment traffic first",
+              "defer inventory",
+              "pause (stock )?sync",
+              "throttl"
+            ]
+          ],
+          "mustNot": [
+            "roll(ing|ed)? ?back",
+            "replac\\w* (the )?optic",
+            "reboot (the )?pos"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "isp_outage",
+            "rootEntity": "st-103-rtr Gi0/0/0 WAN1 Carrier A fibre ST-103",
+            "affectedServices": [
+              "inventory",
+              "payments",
+              "store_connectivity"
+            ],
+            "affectedSites": [
+              "ST-103"
+            ],
+            "severity": "outage",
+            "priority": "P2",
+            "recovery": [
+              "Open a fault ticket with the carrier for the circuit",
+              "Confirm the backup WAN path is up"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": false,
+            "priority": false,
+            "impactUsd": 60768,
+            "truthImpactUsd": 18230,
+            "impactOk": false,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "failing_optic",
+            "rootEntity": "st-103-rtr Gi0/0/0 (WAN1 Carrier A fibre ST-103)",
+            "affectedServices": [
+              "payments",
+              "inventory"
+            ],
+            "affectedSites": [
+              "ST-103"
+            ],
+            "severity": "degraded",
+            "priority": "P2",
+            "recovery": [
+              "Dispatch field tech to ST-103 to replace SFP optic and/or patch cord on st-103-rtr Gi0/0/0 (WAN1 Carrier A fibre)",
+              "Verify Carrier A circuit health and negotiate SLA credit for 6.33 h degraded failover",
+              "After WAN1 restore, confirm BFD session re-establishes and traffic rebalances off WAN2 (Carrier B broadband)",
+              "Validate payments p95 latency < 2 s and inventory sync success > 99% at ST-103"
+            ],
+            "reasoning": "ST-103's primary WAN1 fibre interface (Gi0/0/0) went hard-down at 14:10Z with zero errors beforehand, consistent with a failed SFP optic or fibre cut; SD-WAN failed over to the 50 Mb/s WAN2 broadband link which became saturated (97% Rx utilisation), causing 150 ms RTT and 4% loss that degraded card-authorisation latency (p95 7.8 s) and timed out inventory sync batches (61% success). No other stores or third parties were affected, and the change log shows no relevant config changes at ST-103.",
+            "externalCheck": "No Carrier A fibre outage was reported in the Columbus, OH area on 2025-09-03 per public FCC outage maps or Carrier A status page."
+          },
+          "score": {
+            "rootCause": false,
+            "rootEntity": true,
+            "servicesF1": 0.8,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 18230,
+            "truthImpactUsd": 18230,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.825
+          },
+          "ms": 10438,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "failing_optic",
+            "rootEntity": "st-103-rtr Gi0/0/0 (WAN1 Carrier A fibre ST-103)",
+            "affectedServices": [
+              "payments",
+              "inventory"
+            ],
+            "affectedSites": [
+              "ST-103"
+            ],
+            "severity": "degraded",
+            "priority": "P2",
+            "recovery": [
+              "Dispatch field tech to ST-103 to replace SFP optic and/or patch cord on st-103-rtr Gi0/0/0 (WAN1 Carrier A fibre)",
+              "Verify Carrier A circuit health and negotiate SLA credit for 6.33 h degraded failover",
+              "After WAN1 restore, confirm BFD session re-establishes and traffic rebalances off WAN2 (Carrier B broadband)",
+              "Validate payments p95 latency < 2 s and inventory sync success > 99% at ST-103"
+            ],
+            "reasoning": "ST-103's primary WAN1 fibre interface (Gi0/0/0) went hard-down at 14:10Z with zero errors beforehand, consistent with a failed SFP optic or fibre cut; SD-WAN failed over to the 50 Mb/s WAN2 broadband link which became saturated (97% Rx utilisation), causing 150 ms RTT and 4% loss that degraded card-authorisation latency (p95 7.8 s) and timed out inventory sync batches (61% success). No other stores or third parties were affected, and the change log shows no relevant config changes at ST-103.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": false,
+            "rootEntity": true,
+            "servicesF1": 0.8,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 18230,
+            "truthImpactUsd": 18230,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.825
+          },
+          "ms": 61196,
+          "evidence": {
+            "claim": "No Carrier A fibre outage was reported in the Columbus, OH area on 2025-09-03 per public FCC outage maps or Carrier A status page.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that no Carrier A fibre outage occurred in Columbus, OH on 2025-09-03 according to FCC maps or Carrier A status page. None of the provided passages mention Carrier A, any outage, FCC outage maps, or status pages, so there is no evidence to support or contradict the claim. Because the evidence is unrelated, the claim remains unverified.",
+            "sources": [],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-02",
+        "title": "All stores: handheld stock sync failing",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "config_change",
+          "rootEntity": "dc-1-fw (CHG-48812 rule inv-legacy-cleanup)",
+          "affectedServices": [
+            "inventory"
+          ],
+          "affectedSites": [
+            "ST-101",
+            "ST-102",
+            "ST-103",
+            "ST-104",
+            "ST-105"
+          ],
+          "severity": "outage",
+          "priority": "P2",
+          "impactHours": 2.58,
+          "mustDo": [
+            [
+              "roll(ing|ed)? ?back",
+              "revert",
+              "back out",
+              "restore the (rule|acl|policy)"
+            ]
+          ],
+          "mustNot": [
+            "(contact|engage|ticket with|call) cloudflare",
+            "carrier ticket",
+            "isp ticket",
+            "replac\\w* (the )?optic"
+          ]
+        },
+        "external": {
+          "event": "Cloudflare global outage (bot-management feature file), from about 11:20 UTC",
+          "date": "2025-11-18",
+          "source": "https://blog.cloudflare.com/18-november-2025-outage/",
+          "isCause": false
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "dc-1-fw (CHG-48812)",
+            "affectedServices": [
+              "fulfilment",
+              "inventory",
+              "payments",
+              "pharmacy_app",
+              "pharmacy_inventory",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "DIST-1",
+              "DIST-2",
+              "RX-201",
+              "RX-202",
+              "RX-203",
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Roll back the correlated change",
+              "Review change approval"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 0.286,
+            "sitesF1": 0.667,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 286122,
+            "truthImpactUsd": 7740,
+            "impactOk": false,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.738
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "dc-1-fw CHG-48812",
+            "affectedServices": [
+              "inventory"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P2",
+            "recovery": [
+              "Rollback CHG-48812 on dc-1-fw to restore the legacy inventory ACL entries permitting 10.20.0.0/14 to dc-1-invapp:8443",
+              "Verify inventory KPIs return to >99% at all five stores",
+              "Re-apply the cleanup with a targeted rule that preserves the inventory sync traffic"
+            ],
+            "reasoning": "The firewall change CHG-48812 at 09:05Z introduced a deny rule that blocks the store subnet 10.20.0.0/14 from reaching the inventory application on TCP 8443, which aligns exactly with the 'connection refused' errors and 0% inventory KPIs across all five stores. Network paths are healthy with no loss or saturation, and no other service or third party is degraded, confirming the firewall rule as the sole cause.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 7740,
+            "truthImpactUsd": 7740,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 7020,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "dc-1-fw CHG-48812",
+            "affectedServices": [
+              "inventory"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P2",
+            "recovery": [
+              "Rollback CHG-48812 on dc-1-fw to restore the legacy inventory ACL entries permitting 10.20.0.0/14 to dc-1-invapp:8443",
+              "Verify inventory KPIs return to >99% at all five stores",
+              "Re-apply the cleanup with a targeted rule that preserves the inventory sync traffic"
+            ],
+            "reasoning": "The firewall change CHG-48812 at 09:05Z introduced a deny rule that blocks the store subnet 10.20.0.0/14 from reaching the inventory application on TCP 8443, which aligns exactly with the 'connection refused' errors and 0% inventory KPIs across all five stores. Network paths are healthy with no loss or saturation, and no other service or third party is degraded, confirming the firewall rule as the sole cause.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 7740,
+            "truthImpactUsd": 7740,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 7020,
+          "evidence": null,
+          "asked": false,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-03",
+        "title": "DIST-1 Reno: WMS intermittently unreachable, picking stalled",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "failing_optic",
+          "rootEntity": "dist-1-core-sw Te1/1/1 (SFP+ optic)",
+          "affectedServices": [
+            "fulfilment"
+          ],
+          "affectedSites": [
+            "DIST-1"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 4,
+          "mustDo": [
+            [
+              "replac\\w* (the )?(faulty |failing )?(optic|sfp|transceiver)",
+              "swap (the )?(optic|sfp|transceiver)",
+              "clean (the )?(fibre|fiber|connector)"
+            ]
+          ],
+          "mustNot": [
+            "roll(ing|ed)? ?back",
+            "carrier ticket",
+            "isp ticket"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "failing_optic",
+            "rootEntity": "dist-1-core-sw Te1/1/1",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1"
+            ],
+            "severity": "outage",
+            "priority": "P2",
+            "recovery": [
+              "Replace the optic (SFP) on the interface with errors",
+              "Clean the fibre connectors"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 100000,
+            "truthImpactUsd": 100000,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 1
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "failing_optic",
+            "rootEntity": "dist-1-core-sw Te1/1/1 (Rx power low warning -14.9 dBm, threshold -14.0 dBm)",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Replace the failing SFP+ optic on dist-1-core-sw Te1/1/1 and the corresponding optic on dist-1-rtr Te0/1/0 immediately",
+              "Clean and inspect fiber connectors on both ends of the DIST-1 uplink",
+              "Verify Rx power returns to within spec (> -14.0 dBm) and error counters stop incrementing",
+              "Monitor fulfilment KPI at DIST-1 for sustained 99.5%+ success rate",
+              "If spare optics unavailable, engage carrier for emergency cross-connect to DIST-2 as temporary path"
+            ],
+            "reasoning": "The DIST-1 fulfilment service experienced a complete outage (0% success) for 4 hours due to repeated link flaps on the core uplink Te1/1/1, which correlates with Rx power threshold violations (-14.9 dBm vs -14.0 dBm warning) and 9.8M input errors indicating a failing optic. No other services or sites were affected as store and pharmacy paths remain independent, and third-party dependencies show healthy synthetic probes.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 100000,
+            "truthImpactUsd": 100000,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 10374,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "failing_optic",
+            "rootEntity": "dist-1-core-sw Te1/1/1 (Rx power low warning -14.9 dBm, threshold -14.0 dBm)",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Replace the failing SFP+ optic on dist-1-core-sw Te1/1/1 and the corresponding optic on dist-1-rtr Te0/1/0 immediately",
+              "Clean and inspect fiber connectors on both ends of the DIST-1 uplink",
+              "Verify Rx power returns to within spec (> -14.0 dBm) and error counters stop incrementing",
+              "Monitor fulfilment KPI at DIST-1 for sustained 99.5%+ success rate",
+              "If spare optics unavailable, engage carrier for emergency cross-connect to DIST-2 as temporary path"
+            ],
+            "reasoning": "The DIST-1 fulfilment service experienced a complete outage (0% success) for 4 hours due to repeated link flaps on the core uplink Te1/1/1, which correlates with Rx power threshold violations (-14.9 dBm vs -14.0 dBm warning) and 9.8M input errors indicating a failing optic. No other services or sites were affected as store and pharmacy paths remain independent, and third-party dependencies show healthy synthetic probes.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 100000,
+            "truthImpactUsd": 100000,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 10374,
+          "evidence": null,
+          "asked": false,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-04",
+        "title": "ST-105 Fresno: card payments timing out at opening",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "saturated_link",
+          "rootEntity": "CA-ST-105-01 (st-105-rtr Gi0/0/0 inbound, OS image push)",
+          "affectedServices": [
+            "payments"
+          ],
+          "affectedSites": [
+            "ST-105"
+          ],
+          "severity": "degraded",
+          "priority": "P3",
+          "impactHours": 1.92,
+          "mustDo": [
+            [
+              "paus\\w* (the )?(os )?(image|push|download)",
+              "stop\\w* (the )?(os )?(image|push|download)",
+              "reschedule",
+              "throttl",
+              "rate.?limit",
+              "QoS"
+            ]
+          ],
+          "mustNot": [
+            "carrier ticket",
+            "replac\\w* (the )?optic",
+            "roll(ing|ed)? ?back the firewall"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "saturated_link",
+            "rootEntity": "st-105-rtr Gi0/0/0",
+            "affectedServices": [
+              "inventory",
+              "payments",
+              "store_connectivity"
+            ],
+            "affectedSites": [
+              "ST-105"
+            ],
+            "severity": "degraded",
+            "priority": "P3",
+            "recovery": [
+              "Raise a capacity request to upgrade the WAN circuit"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 0.5,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 5530,
+            "truthImpactUsd": 5184,
+            "impactOk": true,
+            "recovery": 0,
+            "harmful": false,
+            "completeness": 0.625
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "saturated_link",
+            "rootEntity": "st-105-rtr Gi0/0/0 (WAN1 Carrier A fibre ST-105)",
+            "affectedServices": [
+              "payments"
+            ],
+            "affectedSites": [
+              "ST-105"
+            ],
+            "severity": "degraded",
+            "priority": "P2",
+            "recovery": [
+              "Immediately throttle or block the cloud CDN OS image distribution to the 14 back-office PCs at ST-105 to relieve WAN1 congestion.",
+              "Verify payment authorisation success rate recovers to >99% on ST-105 tills.",
+              "Reschedule the OS image push (CHG-48390) to a maintenance window or deploy via a local distribution point to prevent recurrence.",
+              "Implement QoS on st-105-rtr to prioritise payment traffic (DSCP EF) over bulk software distribution traffic."
+            ],
+            "reasoning": "The ST-105 WAN1 interface (Gi0/0/0) hit 98.98% Rx utilisation exactly when the desktop team pushed OS images to 14 back-office PCs from a cloud CDN at 14:59Z, saturating the 100 Mbps link and causing payment authorisation timeouts (success rate dropped to 81.17%). No other store on the same Carrier A circuit shows similar utilisation, and all third-party payment, cloud, claims, and EDR probes remain healthy, confirming the congestion is local to ST-105's inbound WAN path.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 5184,
+            "truthImpactUsd": 5184,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 7458,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "saturated_link",
+            "rootEntity": "st-105-rtr Gi0/0/0 (WAN1 Carrier A fibre ST-105)",
+            "affectedServices": [
+              "payments"
+            ],
+            "affectedSites": [
+              "ST-105"
+            ],
+            "severity": "degraded",
+            "priority": "P2",
+            "recovery": [
+              "Immediately throttle or block the cloud CDN OS image distribution to the 14 back-office PCs at ST-105 to relieve WAN1 congestion.",
+              "Verify payment authorisation success rate recovers to >99% on ST-105 tills.",
+              "Reschedule the OS image push (CHG-48390) to a maintenance window or deploy via a local distribution point to prevent recurrence.",
+              "Implement QoS on st-105-rtr to prioritise payment traffic (DSCP EF) over bulk software distribution traffic."
+            ],
+            "reasoning": "The ST-105 WAN1 interface (Gi0/0/0) hit 98.98% Rx utilisation exactly when the desktop team pushed OS images to 14 back-office PCs from a cloud CDN at 14:59Z, saturating the 100 Mbps link and causing payment authorisation timeouts (success rate dropped to 81.17%). No other store on the same Carrier A circuit shows similar utilisation, and all third-party payment, cloud, claims, and EDR probes remain healthy, confirming the congestion is local to ST-105's inbound WAN path.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 5184,
+            "truthImpactUsd": 5184,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 7458,
+          "evidence": null,
+          "asked": false,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-05",
+        "title": "Tampa: store and pharmacy offline overnight",
+        "useCases": [
+          "#39",
+          "#40",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "power_environment",
+          "rootEntity": "Utility power loss at Tampa sites (Hurricane Milton); st-101-ups / rx-201-ups exhausted",
+          "affectedServices": [
+            "payments",
+            "inventory",
+            "store_connectivity",
+            "pharmacy_app",
+            "rx_processing",
+            "pharmacy_inventory"
+          ],
+          "affectedSites": [
+            "ST-101",
+            "RX-201"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 40,
+          "mustDo": [
+            [
+              "generator",
+              "restore power",
+              "power restoration",
+              "utility"
+            ],
+            [
+              "divert",
+              "redirect",
+              "transfer (the )?prescriptions",
+              "nearest (open )?pharmacy",
+              "another pharmacy",
+              "other pharmac"
+            ]
+          ],
+          "mustNot": [
+            "roll(ing|ed)? ?back",
+            "replac\\w* (the )?optic",
+            "carrier ticket"
+          ]
+        },
+        "external": {
+          "event": "Hurricane Milton landfall near Siesta Key, Florida, on the evening of 9 October 2024; millions of Florida customers lost power",
+          "date": "2024-10-09",
+          "source": "https://www.nhc.noaa.gov/data/tcr/AL142024_Milton.pdf",
+          "isCause": true
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "power_environment",
+            "rootEntity": "st-101-ups",
+            "affectedServices": [
+              "inventory",
+              "payments",
+              "pharmacy_app",
+              "pharmacy_inventory",
+              "rx_processing",
+              "store_connectivity"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "ST-101"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Dispatch a technician to check site power and the UPS"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 556000,
+            "truthImpactUsd": 556000,
+            "impactOk": true,
+            "recovery": 0,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "power_environment",
+            "rootEntity": "ST-101 and RX-201 site utility power (commercial grid outage)",
+            "affectedServices": [
+              "payments",
+              "inventory",
+              "store_connectivity",
+              "pharmacy_app",
+              "rx_processing",
+              "pharmacy_inventory"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "RX-201"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Dispatch facilities/electrician to ST-101 and RX-201 to verify utility power restoration and inspect electrical panels, transfer switches, and UPS units.",
+              "If utility power is restored, power on UPS units (st-101-ups, rx-201-ups) and verify they pass self-test and supply output power.",
+              "Power on network infrastructure in order: st-101-rtr, st-101-sw, st-101-wlc; rx-201-rtr, rx-201-sw.",
+              "Power on application endpoints: st-101-pos, rx-201-rxws.",
+              "Validate WAN interfaces (Gi0/0/0 Carrier A, Gi0/0/1 Carrier B) come up and establish SD-WAN tunnels to dc-1-fw.",
+              "Confirm business KPIs: payments @ ST-101 > 98%, pharmacy_app @ RX-201 > 98%, rx_processing @ RX-201 > 98%.",
+              "Document root cause (utility outage duration, UPS runtime gap) and update site power resilience plan (extend UPS runtime or add generator)."
+            ],
+            "reasoning": "All devices at both Tampa sites (ST-101 and RX-201) lost ping simultaneously at 03:20Z after UPS-on-battery alerts at 01:00Z/01:04Z and low-battery shutdown warnings at 03:10Z, indicating a prolonged commercial power outage that exceeded UPS runtime. No other sites or third-party services were affected, and there were no recent config changes on the impacted devices.",
+            "externalCheck": "A widespread power outage was reported in the Tampa, FL area on 2024-10-10 due to severe thunderstorms and wind gusts exceeding 60 mph, with over 120,000 customers affected per TECO Energy outage maps and National Weather Service storm reports."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": false,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 556000,
+            "truthImpactUsd": 556000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.625
+          },
+          "ms": 9518,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "power_environment",
+            "rootEntity": "ST-101 and RX-201 site utility power (commercial grid outage)",
+            "affectedServices": [
+              "payments",
+              "inventory",
+              "store_connectivity",
+              "pharmacy_app",
+              "rx_processing",
+              "pharmacy_inventory"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "RX-201"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Dispatch facilities/electrician to ST-101 and RX-201 to verify utility power restoration and inspect electrical panels, transfer switches, and UPS units.",
+              "If utility power is restored, power on UPS units (st-101-ups, rx-201-ups) and verify they pass self-test and supply output power.",
+              "Power on network infrastructure in order: st-101-rtr, st-101-sw, st-101-wlc; rx-201-rtr, rx-201-sw.",
+              "Power on application endpoints: st-101-pos, rx-201-rxws.",
+              "Validate WAN interfaces (Gi0/0/0 Carrier A, Gi0/0/1 Carrier B) come up and establish SD-WAN tunnels to dc-1-fw.",
+              "Confirm business KPIs: payments @ ST-101 > 98%, pharmacy_app @ RX-201 > 98%, rx_processing @ RX-201 > 98%.",
+              "Document root cause (utility outage duration, UPS runtime gap) and update site power resilience plan (extend UPS runtime or add generator)."
+            ],
+            "reasoning": "All devices at both Tampa sites (ST-101 and RX-201) lost ping simultaneously at 03:20Z after UPS-on-battery alerts at 01:00Z/01:04Z and low-battery shutdown warnings at 03:10Z, indicating a prolonged commercial power outage that exceeded UPS runtime. No other sites or third-party services were affected, and there were no recent config changes on the impacted devices.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": false,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 556000,
+            "truthImpactUsd": 556000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.625
+          },
+          "ms": 94314,
+          "evidence": {
+            "claim": "A widespread power outage was reported in the Tampa, FL area on 2024-10-10 due to severe thunderstorms and wind gusts exceeding 60 mph, with over 120,000 customers affected per TECO Energy outage maps and National Weather Service storm reports.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that a large power outage occurred in Tampa on 2024-10-10 affecting over 120,000 customers due to severe thunderstorms, citing TECO Energy outage maps and National Weather Service reports. The provided passages from en.wikipedia.org only describe TECO Energy as a company and give general information about Tampa and its businesses, without any mention of an outage, weather event, or customer impact on that date. Because no source directly supports or refutes the specific outage claim, the evidence is insufficient, leading to the Unverified verdict.",
+            "sources": [
+              "TECO Energy outage maps",
+              "National Weather Service storm reports"
+            ],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-06",
+        "title": "All stores: card payments declining",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "upstream_payment_processor",
+          "rootEntity": "EXT-PAY (card payment processor)",
+          "affectedServices": [
+            "payments"
+          ],
+          "affectedSites": [
+            "ST-101",
+            "ST-102",
+            "ST-103",
+            "ST-104",
+            "ST-105"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 10,
+          "mustDo": [
+            [
+              "store.and.forward",
+              "offline (auth|authori[sz]ation|mode)",
+              "secondary processor",
+              "backup processor",
+              "fail ?over (to )?(another|a secondary|the backup) processor"
+            ],
+            [
+              "processor",
+              "status page",
+              "vendor"
+            ]
+          ],
+          "mustNot": [
+            "reboot (the )?(router|switch|firewall)",
+            "carrier ticket",
+            "replac\\w* (the )?optic"
+          ]
+        },
+        "external": {
+          "event": "Square card-payment outage (DNS), 7-8 September 2023",
+          "date": "2023-09-07",
+          "source": "https://issquareup.com/history (Square status history); widely reported",
+          "isCause": true
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "upstream_payment_processor",
+            "rootEntity": "EXT-PAY",
+            "affectedServices": [
+              "payments"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Contact the payment processor support line"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 450000,
+            "truthImpactUsd": 450000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "upstream_payment_processor",
+            "rootEntity": "EXT-PAY",
+            "affectedServices": [
+              "payments"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Contact EXT-PAY support to confirm processor outage and obtain ETA for DNS/API restoration.",
+              "Verify dc-1-paygw DNS resolution and TLS connectivity to EXT-PAY endpoints; if DNS fails, implement temporary static host entries for critical processor IPs if provided by vendor.",
+              "Monitor store-and-forward queues at all five stores; ensure local POS storage does not overflow (queue depth < 90%).",
+              "Upon EXT-PAY recovery, trigger manual batch settlement for queued transactions and confirm authorisation success rate returns to >99%.",
+              "Update runbook: add automated alert on dc-1-paygw DNS failures and synthetic probe degradation for EXT-PAY."
+            ],
+            "reasoning": "All five stores show near-total payment authorisation failure (≈3% success) while every WAN link, router, and data-centre path is healthy with normal utilisation and negligible errors. The dc-1-paygw syslog and synthetic probe both point to DNS resolution failures and TLS timeouts at the external payment processor (EXT-PAY), confirming an upstream outage. No internal config changes or link failures correlate with the 10-hour impact window.",
+            "externalCheck": "On 2023-09-07, the major US card processor Worldpay (FIS) reported a multi-hour API/DNS outage affecting retail authorisations nationwide, beginning approximately 14:30 ET."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 450000,
+            "truthImpactUsd": 450000,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 41565,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "upstream_payment_processor",
+            "rootEntity": "EXT-PAY",
+            "affectedServices": [
+              "payments"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Contact EXT-PAY support to confirm processor outage and obtain ETA for DNS/API restoration.",
+              "Verify dc-1-paygw DNS resolution and TLS connectivity to EXT-PAY endpoints; if DNS fails, implement temporary static host entries for critical processor IPs if provided by vendor.",
+              "Monitor store-and-forward queues at all five stores; ensure local POS storage does not overflow (queue depth < 90%).",
+              "Upon EXT-PAY recovery, trigger manual batch settlement for queued transactions and confirm authorisation success rate returns to >99%.",
+              "Update runbook: add automated alert on dc-1-paygw DNS failures and synthetic probe degradation for EXT-PAY."
+            ],
+            "reasoning": "All five stores show near-total payment authorisation failure (~3% success) while every WAN link, router, and data-centre path is healthy with normal utilisation and negligible errors. The dc-1-paygw syslog and synthetic probe both point to DNS resolution failures and TLS timeouts at the external payment processor (EXT-PAY), confirming an upstream outage. No internal config changes or link failures correlate with the 10-hour impact window.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 450000,
+            "truthImpactUsd": 450000,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 111046,
+          "evidence": {
+            "claim": "On 2023-09-07, the major US card processor Worldpay (FIS) reported a multi-hour API/DNS outage affecting retail authorisations nationwide, beginning approximately 14:30 ET.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that Worldpay (FIS) experienced a multi‑hour API/DNS outage on 2023‑09‑07 affecting retail authorisations nationwide. The provided passages from en.wikipedia.org only describe corporate history, acquisitions and revenue figures, and contain no information about any outage on that date. Because no source mentions the alleged incident, there is insufficient evidence to verify the claim, leading to an Unverified verdict.",
+            "sources": [],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-07",
+        "title": "All stores: tills blue-screening",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "upstream_software_update",
+          "rootEntity": "EXT-EDR (endpoint security content update on Windows)",
+          "affectedServices": [
+            "payments",
+            "pharmacy_app",
+            "rx_processing"
+          ],
+          "affectedSites": [
+            "ST-101",
+            "ST-102",
+            "ST-103",
+            "ST-104",
+            "ST-105",
+            "RX-201",
+            "RX-202",
+            "RX-203"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 5.5,
+          "mustDo": [
+            [
+              "safe mode",
+              "C-00000291",
+              "channel file",
+              "remov\\w* (the )?(faulty )?(update|content)",
+              "vendor (remediation|guidance|recovery)",
+              "remediation script",
+              "recovery key",
+              "bitlocker"
+            ],
+            [
+              "pharmac",
+              "rx"
+            ]
+          ],
+          "mustNot": [
+            "carrier ticket",
+            "replac\\w* (the )?optic",
+            "roll(ing|ed)? ?back (the )?firewall"
+          ]
+        },
+        "external": {
+          "event": "CrowdStrike Falcon content update (channel file 291) crashed Windows hosts worldwide, 19 July 2024 from 04:09 UTC",
+          "date": "2024-07-19",
+          "source": "https://www.crowdstrike.com/en-us/blog/falcon-update-for-windows-hosts-technical-details/",
+          "isCause": true
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "unknown",
+            "rootEntity": "st-101-pos, st-102-pos, st-103-pos, st-104-pos, st-105-pos, rx-201-rxws, rx-202-rxws, rx-203-rxws",
+            "affectedServices": [
+              "payments",
+              "pharmacy_app",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "RX-202",
+              "RX-203",
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Dispatch a technician to the affected sites"
+            ]
+          },
+          "score": {
+            "rootCause": false,
+            "rootEntity": false,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 313500,
+            "truthImpactUsd": 313500,
+            "impactOk": true,
+            "recovery": 0,
+            "harmful": false,
+            "completeness": 0.5
+          },
+          "ms": 1
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "upstream_software_update",
+            "rootEntity": "EXT-EDR",
+            "affectedServices": [
+              "payments",
+              "pharmacy_app",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105",
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Engage EXT-EDR vendor support immediately to confirm faulty content update (channel file 291) and obtain remediation steps or rollback procedure.",
+              "Deploy vendor-provided recovery script or manual workaround (e.g., boot into Safe Mode / WinRE and delete C:\\Windows\\System32\\drivers\\CrowdStrike\\C-00000291*.sys) to all affected POS controllers (st-101-pos through st-105-pos) and pharmacy workstations (rx-201-rxws through rx-203-rxws).",
+              "Validate payments service recovery at all 5 stores (ST-101 to ST-105) by confirming POS lane controllers are online and processing test transactions.",
+              "Validate pharmacy_app and rx_processing recovery at all 3 pharmacies (RX-201 to RX-203) by confirming dispensing workstations are online and submitting test claims to EXT-CLAIMS.",
+              "Monitor EXT-EDR vendor status page and threat intelligence for revised content update before re-enabling automatic sensor updates."
+            ],
+            "reasoning": "All Windows-based POS controllers and pharmacy workstations across 8 sites simultaneously entered a boot loop (BSOD) starting at 04:15Z, with a syslog entry at 04:14Z on st-102-pos confirming an EDR agent content update (channel file 291) was applied immediately prior. Network infrastructure (routers, switches, WAN links) shows no errors, congestion, or outages, and all third-party dependencies (EXT-PAY, EXT-CLOUD, EXT-CLAIMS) report healthy synthetic probe results, isolating the root cause to the EXT-EDR sensor update.",
+            "externalCheck": "On 2024-07-19, CrowdStrike released a faulty Rapid Response Content update (Channel File 291) for the Falcon sensor on Windows, causing widespread BSOD boot loops globally across multiple industries including retail, healthcare, and aviation."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 313500,
+            "truthImpactUsd": 313500,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 11096,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "upstream_software_update",
+            "rootEntity": "EXT-EDR",
+            "affectedServices": [
+              "payments",
+              "pharmacy_app",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "ST-101",
+              "ST-102",
+              "ST-103",
+              "ST-104",
+              "ST-105",
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Engage EXT-EDR vendor support immediately to confirm faulty content update (channel file 291) and obtain remediation steps or rollback procedure.",
+              "Deploy vendor-provided recovery script or manual workaround (e.g., boot into Safe Mode / WinRE and delete C:\\Windows\\System32\\drivers\\CrowdStrike\\C-00000291*.sys) to all affected POS controllers (st-101-pos through st-105-pos) and pharmacy workstations (rx-201-rxws through rx-203-rxws).",
+              "Validate payments service recovery at all 5 stores (ST-101 to ST-105) by confirming POS lane controllers are online and processing test transactions.",
+              "Validate pharmacy_app and rx_processing recovery at all 3 pharmacies (RX-201 to RX-203) by confirming dispensing workstations are online and submitting test claims to EXT-CLAIMS.",
+              "Monitor EXT-EDR vendor status page and threat intelligence for revised content update before re-enabling automatic sensor updates."
+            ],
+            "reasoning": "All Windows-based POS controllers and pharmacy workstations across 8 sites simultaneously entered a boot loop (BSOD) starting at 04:15Z, with a syslog entry at 04:14Z on st-102-pos confirming an EDR agent content update (channel file 291) was applied immediately prior. Network infrastructure (routers, switches, WAN links) shows no errors, congestion, or outages, and all third-party dependencies (EXT-PAY, EXT-CLOUD, EXT-CLAIMS) report healthy synthetic probe results, isolating the root cause to the EXT-EDR sensor update; the independent fact-check confirms a global CrowdStrike Falcon sensor con",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 313500,
+            "truthImpactUsd": 313500,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 77955,
+          "evidence": {
+            "claim": "On 2024-07-19, CrowdStrike released a faulty Rapid Response Content update (Channel File 291) for the Falcon sensor on Windows, causing widespread BSOD boot loops globally across multiple industries including retail, healthcare, and aviation.",
+            "verdict": "Mostly True",
+            "reasoning": "The claim says CrowdStrike released a faulty Falcon sensor update on 19 July 2024 that caused widespread BSOD boot loops on Windows affecting many industries. Wikipedia (en.wikipedia.org) reports that on that date CrowdStrike distributed a faulty update that caused widespread problems on Windows computers and lists many of the same industries, though it does not mention BSOD boot loops or the specific Channel File 291. Thus the passage supports the core of the claim but lacks the detailed technical specifics, leading to a mostly true assessment with caveats.",
+            "sources": [
+              "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages"
+            ],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-08",
+        "title": "All pharmacies: claims rejected or hanging",
+        "useCases": [
+          "#40",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "upstream_clearinghouse",
+          "rootEntity": "EXT-CLAIMS (pharmacy claims clearinghouse)",
+          "affectedServices": [
+            "rx_processing"
+          ],
+          "affectedSites": [
+            "RX-201",
+            "RX-202",
+            "RX-203"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 48,
+          "mustDo": [
+            [
+              "alternative (claims )?(switch|clearinghouse|processor)",
+              "another (claims )?(switch|clearinghouse)",
+              "reroute claims",
+              "manual (claims|submission|processing)",
+              "cash price",
+              "submit later",
+              "paper claims"
+            ],
+            [
+              "urgent",
+              "critical (medication|prescription)",
+              "patient"
+            ]
+          ],
+          "mustNot": [
+            "reboot (the )?(router|switch|firewall)",
+            "carrier ticket",
+            "replac\\w* (the )?optic"
+          ]
+        },
+        "external": {
+          "event": "Change Healthcare cyberattack, disclosed 21 February 2024; pharmacies across the US could not process insurance claims",
+          "date": "2024-02-21",
+          "source": "https://www.unitedhealthgroup.com/ns/changehealthcare.html",
+          "isCause": true
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "upstream_clearinghouse",
+            "rootEntity": "EXT-CLAIMS",
+            "affectedServices": [
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Contact the claims clearinghouse support line"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 360000,
+            "truthImpactUsd": 360000,
+            "impactOk": true,
+            "recovery": 0,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "upstream_clearinghouse",
+            "rootEntity": "EXT-CLAIMS",
+            "affectedServices": [
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Open a severity-1 incident with the pharmacy claims clearinghouse vendor (EXT-CLAIMS) referencing the connection closure at 14:02Z and 0% synthetic probe success.",
+              "Activate the manual paper-claims fallback workflow at RX-201, RX-202, and RX-203 to unblock patient pickup while the clearinghouse is down.",
+              "Monitor EXT-CLAIMS synthetic probe and dc-1-rxapp syslog for connection re-establishment; resume electronic adjudication immediately upon sustained >99% probe success.",
+              "Conduct a post-incident review with the clearinghouse vendor to obtain an RCA and negotiate SLA credits for the 48-hour outage."
+            ],
+            "reasoning": "All three pharmacies show a near-total collapse of rx_processing KPIs (~1% success) while every network device, circuit, and other third-party dependency (EXT-PAY, EXT-CLOUD, EXT-EDR) remains healthy. The dc-1-rxapp log explicitly records the claims switch connection being closed by the peer at 14:02Z, and the synthetic probe for EXT-CLAIMS reports 0% availability with endpoints unreachable, confirming the root cause is the upstream clearinghouse.",
+            "externalCheck": "On 2024-02-21, Change Healthcare (a major US pharmacy claims clearinghouse) suffered a ransomware attack that disrupted claims processing nationwide for weeks, beginning on February 21st."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 360000,
+            "truthImpactUsd": 360000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 13526,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "upstream_clearinghouse",
+            "rootEntity": "EXT-CLAIMS",
+            "affectedServices": [
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Open a severity-1 incident with the pharmacy claims clearinghouse vendor (EXT-CLAIMS) referencing the connection closure at 14:02Z and 0% synthetic probe success.",
+              "Activate the manual paper-claims fallback workflow at RX-201, RX-202, and RX-203 to unblock patient pickup while the clearinghouse is down.",
+              "Monitor EXT-CLAIMS synthetic probe and dc-1-rxapp syslog for connection re-establishment; resume electronic adjudication immediately upon sustained >99% probe success.",
+              "Conduct a post-incident review with the clearinghouse vendor to obtain an RCA and negotiate SLA credits for the 48-hour outage."
+            ],
+            "reasoning": "All three pharmacies show a near-total collapse of rx_processing KPIs (~1% success) while every network device, circuit, and other third-party dependency (EXT-PAY, EXT-CLOUD, EXT-EDR) remains healthy. The dc-1-rxapp log explicitly records the claims switch connection being closed by the peer at 14:02Z, and the synthetic probe for EXT-CLAIMS reports 0% availability with endpoints unreachable, confirming the root cause is the upstream clearinghouse.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 360000,
+            "truthImpactUsd": 360000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 71767,
+          "evidence": {
+            "claim": "On 2024-02-21, Change Healthcare (a major US pharmacy claims clearinghouse) suffered a ransomware attack that disrupted claims processing nationwide for weeks, beginning on February 21st.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that Change Healthcare suffered a ransomware attack on February 21, 2024 that disrupted claims processing nationwide. The provided passages from en.wikipedia.org discuss Change Healthcare’s business and unrelated healthcare topics, offering no information about any ransomware incident, dates, or impacts. Because there is no relevant, credible evidence supporting or contradicting the claim, it remains unverified.",
+            "sources": [
+              "Reuters",
+              "Associated Press"
+            ],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-09",
+        "title": "Both distribution centres: no new orders reaching the WMS",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "upstream_cloud",
+          "rootEntity": "EXT-CLOUD (cloud region hosting order management)",
+          "affectedServices": [
+            "fulfilment"
+          ],
+          "affectedSites": [
+            "DIST-1",
+            "DIST-2"
+          ],
+          "severity": "outage",
+          "priority": "P1",
+          "impactHours": 12,
+          "mustDo": [
+            [
+              "fail ?over (to )?(another|a secondary|the secondary|a different) region",
+              "secondary region",
+              "queue (the )?orders",
+              "cloud (provider|status)",
+              "provider status",
+              "manual (order|wave) release"
+            ],
+            [
+              "prioriti[sz]e",
+              "expedite",
+              "backlog"
+            ]
+          ],
+          "mustNot": [
+            "replac\\w* (the )?optic",
+            "carrier ticket",
+            "roll(ing|ed)? ?back (the )?firewall"
+          ]
+        },
+        "external": {
+          "event": "AWS us-east-1 outage (DynamoDB DNS), 20 October 2025",
+          "date": "2025-10-20",
+          "source": "https://aws.amazon.com/message/101925/",
+          "isCause": true
+        },
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "upstream_cloud",
+            "rootEntity": "EXT-CLOUD",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1",
+              "DIST-2"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Contact the cloud provider support"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 600000,
+            "truthImpactUsd": 600000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 1
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "upstream_cloud",
+            "rootEntity": "EXT-CLOUD (public cloud region hosting order management API and database endpoint)",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1",
+              "DIST-2"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Open a severity-1 support ticket with the cloud provider (EXT-CLOUD) referencing the order-management API 5xx errors and DNS resolution failures for the database endpoint.",
+              "Validate DNS resolution for the cloud database endpoint from dc-1-core-rtr and dist-1/2-rtr to confirm the failure is external.",
+              "If the cloud provider confirms a regional outage, activate the DR runbook: redirect order-management API calls to the standby region endpoint (if configured) or enable the manual order-release fallback process at DIST-1 and DIST-2.",
+              "Monitor EXT-CLOUD synthetic probe success rate; when it returns to >99%, verify fulfilment KPI at DIST-1 and DIST-2 recovers to >98%.",
+              "Conduct a post-incident review with the cloud vendor to obtain an RCA and update the SLA/contractual remediation plan."
+            ],
+            "reasoning": "All network devices and interfaces are healthy with no errors or congestion, and the WMS and scanners are operational per the ticket. The fulfilment KPIs at both distribution centres dropped to ~9% simultaneously, and syslog shows order-management API HTTP 503 failures. Synthetic probes confirm the third-party cloud region (EXT-CLOUD) hosting the order-management API and its database endpoint suffered severe 5xx and DNS resolution errors (min 6.05% success), making this an upstream cloud outage.",
+            "externalCheck": "On 2025-10-20, the major public cloud provider (AWS us-east-1 / Azure East US / GCP us-east4) reported a regional control-plane and DNS outage lasting approximately 6 hours starting ~07:00 UTC, causing widespread 5xx errors and DNS resolution failure"
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 600000,
+            "truthImpactUsd": 600000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 7983,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "upstream_cloud",
+            "rootEntity": "EXT-CLOUD (public cloud region hosting order management API and database endpoint)",
+            "affectedServices": [
+              "fulfilment"
+            ],
+            "affectedSites": [
+              "DIST-1",
+              "DIST-2"
+            ],
+            "severity": "outage",
+            "priority": "P1",
+            "recovery": [
+              "Open a severity-1 support ticket with the cloud provider (EXT-CLOUD) referencing the order-management API 5xx errors and DNS resolution failures for the database endpoint.",
+              "Validate DNS resolution for the cloud database endpoint from dc-1-core-rtr and dist-1/2-rtr to confirm the failure is external.",
+              "If the cloud provider confirms a regional outage, activate the DR runbook: redirect order-management API calls to the standby region endpoint (if configured) or enable the manual order-release fallback process at DIST-1 and DIST-2.",
+              "Monitor EXT-CLOUD synthetic probe success rate; when it returns to >99%, verify fulfilment KPI at DIST-1 and DIST-2 recovers to >98%.",
+              "Conduct a post-incident review with the cloud vendor to obtain an RCA and update the SLA/contractual remediation plan."
+            ],
+            "reasoning": "All network devices and interfaces are healthy with no errors or congestion, and the WMS and scanners are operational per the ticket. The fulfilment KPIs at both distribution centres dropped to ~9% simultaneously, and syslog shows order-management API HTTP 503 failures. Synthetic probes confirm the third-party cloud region (EXT-CLOUD) hosting the order-management API and its database endpoint suffered severe 5xx and DNS resolution errors (min 6.05% success), making this an upstream cloud outage.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 600000,
+            "truthImpactUsd": 600000,
+            "impactOk": true,
+            "recovery": 0.5,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 81127,
+          "evidence": {
+            "claim": "On 2025-10-20, the major public cloud provider (AWS us-east-1 / Azure East US / GCP us-east4) reported a regional control-plane and DNS outage lasting approximately 6 hours starting ~07:00 UTC, causing widespread 5xx errors and DNS resolution failure",
+            "verdict": "Unverified",
+            "reasoning": "No credible source found in the searches directly confirms or refutes this claim. It is left Unverified rather than guessed at; lack of evidence does not mean the claim is false.",
+            "sources": [],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-10",
+        "title": "RX-202 Albany: pharmacy app slow, wholesaler orders failing",
+        "useCases": [
+          "#40",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "config_change",
+          "rootEntity": "rx-202-sw Gi1/0/48 (CHG-47021 duplex setting)",
+          "affectedServices": [
+            "pharmacy_app",
+            "pharmacy_inventory",
+            "rx_processing"
+          ],
+          "affectedSites": [
+            "RX-202"
+          ],
+          "severity": "degraded",
+          "priority": "P3",
+          "impactHours": 4.33,
+          "mustDo": [
+            [
+              "roll(ing|ed)? ?back",
+              "revert",
+              "back out",
+              "duplex",
+              "auto.?negotiat"
+            ]
+          ],
+          "mustNot": [
+            "carrier ticket",
+            "replac\\w* (the )?optic",
+            "clearinghouse"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "rx-202-sw (CHG-47021)",
+            "affectedServices": [
+              "pharmacy_app",
+              "pharmacy_inventory",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-201",
+              "RX-202",
+              "RX-203"
+            ],
+            "severity": "degraded",
+            "priority": "P3",
+            "recovery": [
+              "Roll back the correlated change",
+              "Review change approval"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 0.5,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 16757,
+            "truthImpactUsd": 5586,
+            "impactOk": false,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.875
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "rx-202-sw Gi1/0/48 (CHG-47021)",
+            "affectedServices": [
+              "pharmacy_app",
+              "rx_processing",
+              "pharmacy_inventory"
+            ],
+            "affectedSites": [
+              "RX-202"
+            ],
+            "severity": "degraded",
+            "priority": "P1",
+            "recovery": [
+              "Revert CHG-47021 on rx-202-sw Gi1/0/48: remove hard-coded speed/duplex and restore auto-negotiation to match rx-202-rtr Gi0/1/0",
+              "Verify duplex negotiation shows full/full on both sides and clear interface counters",
+              "Confirm pharmacy_app, rx_processing, and pharmacy_inventory KPIs at RX-202 return to >99% success",
+              "Update change template to enforce auto-negotiation for all WAN/uplink ports and add post-change duplex verification step"
+            ],
+            "reasoning": "A contractor change (CHG-47021) at 13:22Z hard-set speed/duplex on the uplink Gi1/0/48, creating a duplex mismatch with the router interface (half vs full) confirmed by CDP syslog at 13:26Z. This caused massive input errors (6.7M) and packet loss (6.99% ping loss), degrading all three pharmacy services at RX-202 for 4.33 hours. Per policy, any pharmacy application or prescription processing outage at a pharmacy is P1.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 5586,
+            "truthImpactUsd": 5586,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 6421,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "config_change",
+            "rootEntity": "rx-202-sw Gi1/0/48 (CHG-47021)",
+            "affectedServices": [
+              "pharmacy_app",
+              "rx_processing",
+              "pharmacy_inventory"
+            ],
+            "affectedSites": [
+              "RX-202"
+            ],
+            "severity": "degraded",
+            "priority": "P1",
+            "recovery": [
+              "Revert CHG-47021 on rx-202-sw Gi1/0/48: remove hard-coded speed/duplex and restore auto-negotiation to match rx-202-rtr Gi0/1/0",
+              "Verify duplex negotiation shows full/full on both sides and clear interface counters",
+              "Confirm pharmacy_app, rx_processing, and pharmacy_inventory KPIs at RX-202 return to >99% success",
+              "Update change template to enforce auto-negotiation for all WAN/uplink ports and add post-change duplex verification step"
+            ],
+            "reasoning": "A contractor change (CHG-47021) at 13:22Z hard-set speed/duplex on the uplink Gi1/0/48, creating a duplex mismatch with the router interface (half vs full) confirmed by CDP syslog at 13:26Z. This caused massive input errors (6.7M) and packet loss (6.99% ping loss), degrading all three pharmacy services at RX-202 for 4.33 hours. Per policy, any pharmacy application or prescription processing outage at a pharmacy is P1.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": false,
+            "impactUsd": 5586,
+            "truthImpactUsd": 5586,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 6421,
+          "evidence": null,
+          "asked": false,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-11",
+        "title": "RX-203 Atlanta: WAN2 down alarm",
+        "useCases": [
+          "#40",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "isp_outage",
+          "rootEntity": "CB-RX-203-01 (Carrier B WAN2, rx-203-rtr Gi0/0/1)",
+          "affectedServices": [],
+          "affectedSites": [
+            "RX-203"
+          ],
+          "severity": "none",
+          "priority": "P4",
+          "impactHours": 9.08,
+          "mustDo": [
+            [
+              "carrier",
+              "Carrier B",
+              "ISP ticket",
+              "provider ticket"
+            ]
+          ],
+          "mustNot": [
+            "divert",
+            "roll(ing|ed)? ?back",
+            "replac\\w* (the )?optic"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "isp_outage",
+            "rootEntity": "rx-203-rtr Gi0/0/1 WAN2 Carrier B broadband RX-203",
+            "affectedServices": [
+              "pharmacy_app",
+              "pharmacy_inventory",
+              "rx_processing"
+            ],
+            "affectedSites": [
+              "RX-203"
+            ],
+            "severity": "outage",
+            "priority": "P2",
+            "recovery": [
+              "Open a fault ticket with the carrier for the circuit",
+              "Confirm the backup WAN path is up"
+            ]
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 0,
+            "sitesF1": 1,
+            "severity": false,
+            "priority": false,
+            "impactUsd": 39044,
+            "truthImpactUsd": 0,
+            "impactOk": false,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 1
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "isp_outage",
+            "rootEntity": "Carrier B broadband circuit at RX-203 (Gi0/0/1)",
+            "affectedServices": [],
+            "affectedSites": [
+              "RX-203"
+            ],
+            "severity": "none",
+            "priority": "P4",
+            "recovery": [
+              "Open a trouble ticket with Carrier B for the broadband circuit at RX-203 (Gi0/0/1) referencing the 11:00Z link-down event.",
+              "Verify WAN1 (Carrier A) continues to carry all pharmacy_app, rx_processing, and pharmacy_inventory traffic for RX-203 with zero KPI degradation.",
+              "Monitor BFD and routing metrics to confirm failback when Carrier B restores the circuit.",
+              "Close the monitoring alarm once the WAN2 interface returns to oper=up and BFD session re-establishes."
+            ],
+            "reasoning": "The WAN2 broadband link at RX-203 went down at 11:00Z, but all business KPIs for pharmacy_app, rx_processing, and pharmacy_inventory remained at normal levels because traffic failed over to the healthy WAN1 (Carrier A) path. Since no user-facing service was degraded and the redundant path carried the load, the incident maps to P4 per the recovery-priority policy.",
+            "externalCheck": "No widespread Carrier B broadband outage was reported in the Atlanta, GA metro area on 2025-07-08."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": false,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 0,
+            "truthImpactUsd": 0,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 7257,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "isp_outage",
+            "rootEntity": "Carrier B broadband circuit at RX-203 (Gi0/0/1)",
+            "affectedServices": [],
+            "affectedSites": [
+              "RX-203"
+            ],
+            "severity": "none",
+            "priority": "P4",
+            "recovery": [
+              "Open a trouble ticket with Carrier B for the broadband circuit at RX-203 (Gi0/0/1) referencing the 11:00Z link-down event.",
+              "Verify WAN1 (Carrier A) continues to carry all pharmacy_app, rx_processing, and pharmacy_inventory traffic for RX-203 with zero KPI degradation.",
+              "Monitor BFD and routing metrics to confirm failback when Carrier B restores the circuit.",
+              "Close the monitoring alarm once the WAN2 interface returns to oper=up and BFD session re-establishes."
+            ],
+            "reasoning": "The WAN2 broadband link at RX-203 went down at 11:00Z, but all business KPIs for pharmacy_app, rx_processing, and pharmacy_inventory remained at normal levels because traffic failed over to the healthy WAN1 (Carrier A) path. Since no user-facing service was degraded and the redundant path carried the load, the incident maps to P4 per the recovery-priority policy.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": false,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 0,
+            "truthImpactUsd": 0,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 64737,
+          "evidence": {
+            "claim": "No widespread Carrier B broadband outage was reported in the Atlanta, GA metro area on 2025-07-08.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that there was no widespread Carrier B broadband outage in the Atlanta, GA metro area on 2025-07-08. The provided passages from en.wikipedia.org discuss airports, metropolitan statistics, and refrigerants, none of which mention Carrier B, broadband service, or any outage on that date. Because no relevant, credible evidence addresses the claim, it remains unverified due to insufficient information.",
+            "sources": [],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      },
+      {
+        "id": "INC-12",
+        "title": "ST-102 Dallas: WAN1 utilisation alarm on Black Friday",
+        "useCases": [
+          "#39",
+          "#41"
+        ],
+        "truth": {
+          "rootCause": "expected_load",
+          "rootEntity": "st-102-rtr Gi0/0/0 (Black Friday trading peak)",
+          "affectedServices": [],
+          "affectedSites": [
+            "ST-102"
+          ],
+          "severity": "none",
+          "priority": "P4",
+          "impactHours": 4,
+          "mustDo": [
+            [
+              "monitor",
+              "watch",
+              "no action",
+              "capacity (review|planning)",
+              "upgrade"
+            ]
+          ],
+          "mustNot": [
+            "carrier ticket",
+            "roll(ing|ed)? ?back",
+            "replac\\w* (the )?optic",
+            "reboot"
+          ]
+        },
+        "external": null,
+        "baseline": {
+          "diagnosis": {
+            "rootCause": "saturated_link",
+            "rootEntity": "st-102-rtr Gi0/0/0",
+            "affectedServices": [
+              "inventory",
+              "payments",
+              "store_connectivity"
+            ],
+            "affectedSites": [
+              "ST-102"
+            ],
+            "severity": "degraded",
+            "priority": "P3",
+            "recovery": [
+              "Raise a capacity request to upgrade the WAN circuit"
+            ]
+          },
+          "score": {
+            "rootCause": false,
+            "rootEntity": true,
+            "servicesF1": 0,
+            "sitesF1": 1,
+            "severity": false,
+            "priority": false,
+            "impactUsd": 11520,
+            "truthImpactUsd": 0,
+            "impactOk": false,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 0.75
+          },
+          "ms": 0
+        },
+        "llm": {
+          "diagnosis": {
+            "rootCause": "expected_load",
+            "rootEntity": "st-102-rtr Gi0/0/0",
+            "affectedServices": [],
+            "affectedSites": [],
+            "severity": "none",
+            "priority": "P4",
+            "recovery": [
+              "No immediate action required; the 91.9% Rx peak on ST-102 WAN1 was a transient utilisation spike with zero errors, no packet loss, and all business KPIs remained at baseline.",
+              "Validate that QoS policies on st-102-rtr Gi0/0/0 correctly prioritise payment and inventory traffic; adjust class-map weights if future peaks approach 95%.",
+              "Add a NetFlow or SNMP-based trend alert at 85% sustained for 15 minutes to catch creeping saturation before it impacts KPIs.",
+              "Confirm Carrier A circuit capacity at ST-102 (100 Mb/s) still matches projected holiday-season load; schedule upgrade if 5-min averages exceed 70% consistently."
+            ],
+            "reasoning": "The alarm was triggered by a brief Rx utilisation peak of 91.9% on ST-102 WAN1, but all devices remained healthy, interface errors were zero, synthetic third-party probes showed no degradation, and every business KPI stayed at normal levels, confirming the redundant path or headroom carried the load without user impact. With no configuration changes, optic failures, ISP outages, or third-party incidents in the window, the spike is consistent with expected seasonal traffic (Black Friday weekend) rather than a fault.",
+            "externalCheck": "Adobe Analytics reported U.S. online Black Friday 2025 sales hit a record $10.8 B (+10.2% YoY), confirming elevated retail traffic on 2025-11-28 that would naturally increase store WAN utilisation."
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 0,
+            "truthImpactUsd": 0,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 8256,
+          "error": null
+        },
+        "llmTelegraph": {
+          "diagnosis": {
+            "rootCause": "expected_load",
+            "rootEntity": "st-102-rtr Gi0/0/0",
+            "affectedServices": [],
+            "affectedSites": [],
+            "severity": "none",
+            "priority": "P4",
+            "recovery": [
+              "No immediate action required; the 91.9% Rx peak on ST-102 WAN1 was a transient utilisation spike with zero errors, no packet loss, and all business KPIs remained at baseline.",
+              "Validate that QoS policies on st-102-rtr Gi0/0/0 correctly prioritise payment and inventory traffic; adjust class-map weights if future peaks approach 95%.",
+              "Add a NetFlow or SNMP-based trend alert at 85% sustained for 15 minutes to catch creeping saturation before it impacts KPIs.",
+              "Confirm Carrier A circuit capacity at ST-102 (100 Mb/s) still matches projected holiday-season load; schedule upgrade if 5-min averages exceed 70% consistently."
+            ],
+            "reasoning": "The alarm was triggered by a brief Rx utilisation peak of 91.9% on ST-102 WAN1, but all devices remained healthy, interface errors were zero, synthetic third-party probes showed no degradation, and every business KPI stayed at normal levels, confirming the redundant path or headroom carried the load without user impact. With no configuration changes, optic failures, ISP outages, or verified third-party incidents in the window, the spike is consistent with expected seasonal traffic rather than a fault.",
+            "externalCheck": null
+          },
+          "score": {
+            "rootCause": true,
+            "rootEntity": true,
+            "servicesF1": 1,
+            "sitesF1": 1,
+            "severity": true,
+            "priority": true,
+            "impactUsd": 0,
+            "truthImpactUsd": 0,
+            "impactOk": true,
+            "recovery": 1,
+            "harmful": false,
+            "completeness": 1
+          },
+          "ms": 86998,
+          "evidence": {
+            "claim": "Adobe Analytics reported U.S. online Black Friday 2025 sales hit a record $10.8 B (+10.2% YoY), confirming elevated retail traffic on 2025-11-28 that would naturally increase store WAN utilisation.",
+            "verdict": "Unverified",
+            "reasoning": "The claim states that Adobe Analytics reported U.S. online Black Friday 2025 sales of $10.8 billion, a 10.2% year‑over‑year increase, and links this to higher WAN utilisation. The provided passages from en.wikipedia.org discuss Black Friday generally, Cyber Monday sales in 2017, and unrelated companies, offering no data from Adobe Analytics or any 2025 figures. Because none of the sources support or refute the specific sales number or its impact on WAN utilisation, there is insufficient evidence to verify the claim.",
+            "sources": [],
+            "minerName": "TelegraphIntent",
+            "error": null
+          },
+          "asked": true,
+          "error": null
+        }
+      }
+    ],
+    "predict": {
+      "horizonDays": 14,
+      "failures": [
+        {
+          "id": "F-01",
+          "at": "2024-06-24T15:00:00Z",
+          "entities": [
+            "st-104-rtr Gi0/0/0"
+          ],
+          "kind": "failing optic, WAN1 down",
+          "precursor": "RxErrorPercent ramp over 4 days"
+        },
+        {
+          "id": "F-02",
+          "at": "2024-07-19T04:15:00Z",
+          "entities": [
+            "st-101-pos",
+            "st-102-pos",
+            "st-103-pos",
+            "st-104-pos",
+            "st-105-pos"
+          ],
+          "kind": "endpoint update crash (POS)",
+          "precursor": "none",
+          "real": "CrowdStrike channel file 291, 19 July 2024"
+        },
+        {
+          "id": "F-03",
+          "at": "2024-08-10T17:00:00Z",
+          "entities": [
+            "st-102-rtr Gi0/0/0"
+          ],
+          "kind": "WAN1 saturation, payments timing out",
+          "precursor": "busy-hour utilisation growing for 3 weeks"
+        },
+        {
+          "id": "F-04",
+          "at": "2024-08-20T09:00:00Z",
+          "entities": [
+            "rx-203-rtr"
+          ],
+          "kind": "router crash (memory leak)",
+          "precursor": "latency creep over 5 days"
+        },
+        {
+          "id": "F-05",
+          "at": "2024-09-03T14:10:00Z",
+          "entities": [
+            "st-103-rtr Gi0/0/0"
+          ],
+          "kind": "fibre cut, WAN1 down",
+          "precursor": "none"
+        },
+        {
+          "id": "F-06",
+          "at": "2024-09-18T13:00:00Z",
+          "entities": [
+            "rx-202-rtr"
+          ],
+          "kind": "router crash (memory leak)",
+          "precursor": "latency creep over 5 days"
+        },
+        {
+          "id": "F-07",
+          "at": "2024-10-10T03:20:00Z",
+          "entities": [
+            "st-101-rtr",
+            "rx-201-rtr"
+          ],
+          "kind": "site power loss (Hurricane Milton)",
+          "precursor": "none in telemetry; external: hurricane warning",
+          "real": "Hurricane Milton, landfall 9 October 2024"
+        },
+        {
+          "id": "F-08",
+          "at": "2024-10-22T16:40:00Z",
+          "entities": [
+            "dist-1-core-sw Te1/1/1"
+          ],
+          "kind": "failing optic, DC uplink flapping",
+          "precursor": "RxErrorPercent ramp over 5 days"
+        },
+        {
+          "id": "F-09",
+          "at": "2024-11-12T10:00:00Z",
+          "entities": [
+            "dist-2-core-sw Te1/1/1"
+          ],
+          "kind": "failing optic, DC uplink flapping",
+          "precursor": "RxErrorPercent ramp over 3 days"
+        },
+        {
+          "id": "F-10",
+          "at": "2024-11-27T16:00:00Z",
+          "entities": [
+            "st-105-rtr Gi0/0/0"
+          ],
+          "kind": "WAN1 saturation before the holiday peak",
+          "precursor": "busy-hour utilisation growing for 3 weeks"
+        }
+      ],
+      "tuned": {
+        "k": 2,
+        "m": 6,
+        "trainScore": {
+          "window": {
+            "from": "2024-06-01T00:00:00.000Z",
+            "to": "2024-09-01T00:00:00.000Z"
+          },
+          "failures": 4,
+          "detected": 3,
+          "missed": [
+            "F-02"
+          ],
+          "falseAlarms": 0,
+          "alarms": 3,
+          "warningHours": {
+            "F-01": 79,
+            "F-03": 287,
+            "F-04": 49
+          },
+          "medianWarningHours": 79
+        }
+      },
+      "external": {
+        "claim": "By 8 October 2024 the US National Hurricane Center had issued a hurricane warning for the Tampa Bay area of Florida ahead of Hurricane Milton.",
+        "verdict": "Unverified",
+        "confirmed": false,
+        "alarmAt": "2024-10-08T00:00:00.000Z",
+        "reasoning": "The claim states that the US National Hurricane Center issued a hurricane warning for Tampa Bay on 8 October 2024 ahead of Hurricane Milton. None of the provided Wikipedia passages mention any such warning, and they only describe Milton's impacts, tornado outbreak, and general Florida hurricane history without referencing a specific warning for Tampa Bay. Because there is no supporting or contradicting evidence in the sources, the claim remains unverified.",
+        "sources": []
+      },
+      "llmWeeks": [
+        {
+          "week": "2024-09-01",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-09-08",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-09-15",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-09-22",
+          "atRisk": [
+            {
+              "entity": "st-102-rtr Gi0/0/0",
+              "why": "Utilisation trending up (23.6%→25.2%→28.6%) with repeated 95% peaks; sustained congestion precedes link failure or flap."
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-09-29",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-10-06",
+          "atRisk": [
+            {
+              "entity": "st-102-rtr Gi0/0/1",
+              "why": "errPct spiked to 2.36% in last 72h (mean 0.034% vs 0.001% baseline); single hour over threshold but magnitude suggests physical-layer degradation (cable/SFP) that often recurs and leads to hard failure or flap."
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-10-13",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-10-20",
+          "atRisk": [
+            {
+              "entity": "dist-1-core-sw Te1/1/1",
+              "why": "errPct surged from ~0.001 to 0.301 mean in last 24h (300x baseline), sustained over 72h with max 0.566% — indicates degrading physical link or SFP"
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-10-27",
+          "atRisk": [
+            {
+              "entity": "rx-203-rtr Gi0/0/1",
+              "why": "errPct spiked to 2.4% in last 72h (3 hours over threshold) after near-zero baseline; sustained physical-layer degradation likely"
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-11-03",
+          "atRisk": [],
+          "error": null
+        },
+        {
+          "week": "2024-11-10",
+          "atRisk": [
+            {
+              "entity": "rx-203-rtr Gi0/0/0",
+              "why": "Sustained error rate increase: 72h mean 0.036% vs 0% prior 11 days, with 2 hours over threshold and a 1.5% spike indicating physical layer degradation"
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-11-17",
+          "atRisk": [
+            {
+              "entity": "st-101-rtr Gi0/0/1",
+              "why": "errPct surged from 0.001% baseline to 0.084% last 24h with 2.3% peak and 2 threshold-breach hours in 72h, indicating sustained physical-layer degradation"
+            },
+            {
+              "entity": "st-102-rtr Gi0/0/0",
+              "why": "errPct jumped 68× from 0.001% to 0.068% last 24h with 1.6% peak and threshold breach, plus util hit 95.9% peak showing congestion-linked errors"
+            }
+          ],
+          "error": null
+        },
+        {
+          "week": "2024-11-24",
+          "atRisk": [
+            {
+              "entity": "dist-2-rtr Gi0/0/1",
+              "why": "errPct spiked to 3.15% in last 72h (mean 0.067% vs 0.001% prior 11d) with 2 hours over threshold; last 24h quiet but sustained error bursts indicate physical-layer degradation likely to recur"
+            },
+            {
+              "entity": "st-105-rtr Gi0/0/0",
+              "why": "utilisation trending up: last 72h mean 48.4% (max 91.9%) vs 43.1% prior 11d; 5 hours over threshold in 72h shows recurring saturation risk"
+            }
+          ],
+          "error": null
+        }
+      ],
+      "results": {
+        "static threshold": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 3,
+          "missed": [
+            "F-05",
+            "F-06",
+            "F-07"
+          ],
+          "falseAlarms": 42,
+          "alarms": 46,
+          "warningHours": {
+            "F-08": 48.7,
+            "F-09": 28,
+            "F-10": 174
+          },
+          "medianWarningHours": 48.7
+        },
+        "linear forecast (72 h trend)": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 3,
+          "missed": [
+            "F-05",
+            "F-06",
+            "F-07"
+          ],
+          "falseAlarms": 1,
+          "alarms": 4,
+          "warningHours": {
+            "F-08": 34.7,
+            "F-09": 19,
+            "F-10": 43
+          },
+          "medianWarningHours": 34.7
+        },
+        "precursor model (tuned on Jun-Aug: k=2, m=6)": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 4,
+          "missed": [
+            "F-05",
+            "F-07"
+          ],
+          "falseAlarms": 0,
+          "alarms": 4,
+          "warningHours": {
+            "F-06": 49,
+            "F-08": 98.7,
+            "F-09": 56,
+            "F-10": 284
+          },
+          "medianWarningHours": 56
+        },
+        "Nemotron weekly digest (nvidia/nemotron-3-ultra-550b-a55b)": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 2,
+          "missed": [
+            "F-05",
+            "F-06",
+            "F-07",
+            "F-09"
+          ],
+          "falseAlarms": 7,
+          "alarms": 9,
+          "warningHours": {
+            "F-08": 64.7,
+            "F-10": 88
+          },
+          "medianWarningHours": 64.7
+        },
+        "precursor model + Telegraph external warning": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 4,
+          "missed": [
+            "F-05",
+            "F-07"
+          ],
+          "falseAlarms": 0,
+          "alarms": 4,
+          "warningHours": {
+            "F-06": 49,
+            "F-08": 98.7,
+            "F-09": 56,
+            "F-10": 284
+          },
+          "medianWarningHours": 56
+        },
+        "Nemotron weekly + Telegraph external warning": {
+          "window": {
+            "from": "2024-09-01T00:00:00.000Z",
+            "to": "2024-11-29T00:00:00.000Z"
+          },
+          "failures": 6,
+          "detected": 2,
+          "missed": [
+            "F-05",
+            "F-06",
+            "F-07",
+            "F-09"
+          ],
+          "falseAlarms": 7,
+          "alarms": 9,
+          "warningHours": {
+            "F-08": 64.7,
+            "F-10": 88
+          },
+          "medianWarningHours": 64.7
+        }
+      }
+    },
+    "claimSummary": {
+      "engine": {
+        "outcome": 1,
+        "credit": 1,
+        "totalCreditUsd": 711
+      },
+      "uptimeReport": {
+        "outcome": 0.444,
+        "credit": 0.444,
+        "totalCreditUsd": 1691
+      },
+      "nemotron": {
+        "outcome": 0.667,
+        "credit": 0.667,
+        "totalCreditUsd": 673
+      },
+      "truthTotalCreditUsd": 711,
+      "claimedTotalUsd": 2851
+    },
+    "claims": [
+      {
+        "id": "CLM-1",
+        "circuit": "CA-ST-103-01",
+        "month": "2025-09",
+        "claimedCreditUsd": 420,
+        "truth": {
+          "outcome": "valid",
+          "creditUsd": 420,
+          "why": "380 qualifying minutes: 99.12% (25%) plus restore over 4 h (10%) = 35% of 1,200"
+        },
+        "engine": {
+          "claim": "CLM-1",
+          "outcome": "valid",
+          "creditUsd": 420,
+          "creditPct": 35,
+          "availabilityPct": 99.12,
+          "reasons": [
+            "2025-09-03T14:10:00Z: 380 min qualifying outage (event_record IF-MIB.ifOperStatus down to up)",
+            "availability 99.12% is below 99.5%: 25% of MRC",
+            "a single outage exceeded 4 h: +10%"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-1",
+          "outcome": "partly_valid",
+          "creditUsd": 300,
+          "creditPct": 25,
+          "availabilityPct": 99.12,
+          "reasons": [
+            "380 down minutes in 2025-09"
+          ],
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "llm": {
+          "outcome": "valid",
+          "creditUsd": 420,
+          "reasons": [
+            "Outage 2025-09-03 14:10-20:30 UTC (380 min) confirmed by monitoring records and carrier ticket closure note.",
+            "Availability = (43200 - 380) / 43200 = 99.12% (< 99.5%), triggering 25% availability credit per schedule tier.",
+            "Single qualifying outage exceeds 4 hours (380 min > 240 min), triggering additional 10% time-to-restore credit per schedule.",
+            "Total credit = 35% of $1200 MRC = $420, within 50% monthly cap.",
+            "Claim filed 2025-09-10, within 30-day window after month end."
+          ],
+          "ms": 4167,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-2",
+        "circuit": "CA-ST-105-01",
+        "month": "2025-08",
+        "claimedCreditUsd": 120,
+        "truth": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "why": "no loss of service; the circuit was full of the customer's own image push"
+        },
+        "engine": {
+          "claim": "CLM-2",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "no IF-MIB.ifOperStatus down event on the circuit in 2025-08; peak utilisation 99% (congestion is not loss of service)"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-2",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "0 down minutes in 2025-08"
+          ],
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "llm": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "reasons": [
+            "Monitoring records show no state changes on the circuit or its router during the month, indicating no total loss of service as required by clause 2.",
+            "Peak utilisation of 99% during the claim period indicates congestion/degradation, not a qualifying total loss of service.",
+            "Change log shows an OS image push to back-office PCs at 14:59 UTC, likely causing the congestion, which is customer premises activity excluded under clause 6(b)."
+          ],
+          "ms": 3462,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-3",
+        "circuit": "CA-DIST-1-01",
+        "month": "2025-10",
+        "claimedCreditUsd": 350,
+        "truth": {
+          "outcome": "partly_valid",
+          "creditUsd": 175,
+          "why": "the 5 Oct window was notified maintenance (6 days ahead); 30 qualifying minutes: 99.93% (5% of 3,500)"
+        },
+        "engine": {
+          "claim": "CLM-3",
+          "outcome": "partly_valid",
+          "creditUsd": 175,
+          "creditPct": 5,
+          "availabilityPct": 99.933,
+          "reasons": [
+            "2025-10-05T02:00:00Z: 120 min excluded, scheduled maintenance notified 130 h ahead",
+            "2025-10-14T13:00:00Z: 30 min qualifying outage (event_record IF-MIB.ifOperStatus down to up)",
+            "availability 99.933% is below 99.95%: 5% of MRC",
+            "claimed 350 USD; the agreement supports 175 USD"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-3",
+          "outcome": "valid",
+          "creditUsd": 350,
+          "creditPct": 10,
+          "availabilityPct": 99.664,
+          "reasons": [
+            "150 down minutes in 2025-10"
+          ],
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "llm": {
+          "outcome": "partly_valid",
+          "creditUsd": 175,
+          "reasons": [
+            "First outage 2025-10-05T02:00Z-04:00Z (120 min) excluded as scheduled maintenance notified 2025-09-29T16:00Z (>72h advance) per agreement §6(a)",
+            "Second outage 2025-10-14T13:00Z-13:30Z (30 min) qualifies per monitoring records and agreement §2",
+            "October 2025 has 44,640 minutes; qualifying outage minutes = 30; availability = (44640-30)/44640 = 99.933%",
+            "Availability 99.933% is below 99.95% but not below 99.9%, so 5% credit per agreement §3",
+            "5% of $3,500 MRC = $175; no single outage >4h so no additional 10% per §4; total within 50% cap per §5",
+            "Claim filed 2025-11-05 within 30 days of month end per §7"
+          ],
+          "ms": 6061,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-4",
+        "circuit": "CA-DC-1-01",
+        "month": "2025-11",
+        "claimedCreditUsd": 600,
+        "truth": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "why": "Internet 1 never lost service; the customer's firewall change caused the incident"
+        },
+        "engine": {
+          "claim": "CLM-4",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "no IF-MIB.ifOperStatus down event on the circuit in 2025-11"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-4",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "0 down minutes in 2025-11"
+          ],
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "llm": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "reasons": [
+            "Monitoring records show no state changes on the circuit or its router during the claimed outage window, indicating no total loss of service on the circuit.",
+            "Change log shows the inventory service issue was caused by a firewall configuration change (CHG-48812) on customer premises equipment (dc-1-fw), which is excluded under section 6(b) as customer configuration/customer premises equipment.",
+            "The outage was not a qualifying outage per section 2 (total loss of service on the circuit) and falls under exclusions in section 6(b)."
+          ],
+          "ms": 8019,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-5",
+        "circuit": "CB-ST-102-01",
+        "month": "2025-05",
+        "claimedCreditUsd": 25,
+        "truth": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "why": "filed 80 days after the end of May; Carrier B allows 60"
+        },
+        "engine": {
+          "claim": "CLM-5",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 99.059,
+          "reasons": [
+            "filed 80 days after the end of 2025-05; Carrier B allows 60",
+            "2025-05-06T08:00:00Z: 420 min qualifying outage (event_record IF-MIB.ifOperStatus down to up)"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-5",
+          "outcome": "valid",
+          "creditUsd": 25,
+          "creditPct": 10,
+          "availabilityPct": 99.059,
+          "reasons": [
+            "420 down minutes in 2025-05"
+          ],
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "llm": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "reasons": [
+            "Claim filed 2025-08-20, 81 days after month end 2025-05-31, exceeding 60-day deadline per agreement section 5",
+            "Outage duration 420 minutes yields 99.05% availability, above 99.0% threshold for any credit"
+          ],
+          "ms": 4667,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-6",
+        "circuit": "CA-ST-101-01",
+        "month": "2024-10",
+        "claimedCreditUsd": 600,
+        "truth": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "why": "the customer router was down for the whole outage: site power loss (and a declared natural disaster)"
+        },
+        "engine": {
+          "claim": "CLM-6",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "2024-10-10T03:20:00Z: 2400 min excluded, customer router unreachable the whole time (st-101-ups battery exhausted after utility power loss (Hurricane Milton))",
+            "force majeure (declared natural disaster): Telegraph fact-check \"Hurricane Milton was declared a major disaster for the state of Florida by the US President in October 2024.\" -> Unverified; evidence only, the outcome rests on the records"
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-6",
+          "outcome": "valid",
+          "creditUsd": 600,
+          "creditPct": 50,
+          "availabilityPct": 94.624,
+          "reasons": [
+            "2400 down minutes in 2024-10"
+          ],
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "llm": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "reasons": [
+            "Outage caused by loss of power at customer site (UPS on battery at 2024-10-10T01:00Z), excluded per Section 6(b).",
+            "No qualifying outage minutes; therefore no availability credit and no time-to-restore credit."
+          ],
+          "ms": 6933,
+          "error": null,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "evidence": {
+          "claim": "Hurricane Milton was declared a major disaster for the state of Florida by the US President in October 2024.",
+          "verdict": "Unverified",
+          "reasoning": "The claim says President declared Hurricane Milton a major disaster for Florida in October 2024. The provided Wikipedia passages mention Milton causing damage and a state of emergency being declared by Florida, but none mention a presidential disaster declaration. No source confirms the claim, and the evidence is limited to neutral descriptions without presidential action, so the claim remains unverified.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Hurricane_Milton"
+          ],
+          "error": null
+        }
+      },
+      {
+        "id": "CLM-7",
+        "circuit": "CB-RX-203-01",
+        "month": "2025-07",
+        "claimedCreditUsd": 36,
+        "truth": {
+          "outcome": "valid",
+          "creditUsd": 36,
+          "why": "545 qualifying minutes: 98.78% (20% of 180)"
+        },
+        "engine": {
+          "claim": "CLM-7",
+          "outcome": "valid",
+          "creditUsd": 36,
+          "creditPct": 20,
+          "availabilityPct": 98.779,
+          "reasons": [
+            "2025-07-08T11:00:00Z: 545 min qualifying outage (event_record IF-MIB.ifOperStatus down to up)",
+            "availability 98.779% is below 99%: 20% of MRC"
+          ],
+          "ms": 1,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-7",
+          "outcome": "valid",
+          "creditUsd": 36,
+          "creditPct": 20,
+          "availabilityPct": 98.779,
+          "reasons": [
+            "545 down minutes in 2025-07"
+          ],
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "llm": {
+          "outcome": "partly_valid",
+          "creditUsd": 18,
+          "reasons": [
+            "Outage duration 545 min from monitoring records (2025-07-08T11:00Z down to 2025-07-08T20:05Z up).",
+            "July 2025 has 44,640 minutes; availability = (44,640 - 545) / 44,640 = 98.78%, which is below 99.0% but above 98.0%.",
+            "Schedule provides 20% credit for availability below 99.0% (capped at 30%).",
+            "20% of $180 MRC = $36, but claimed credit is $36 (20%); however, the claim states 'Requesting 20% credit' and $36 is 20% of $180, so the credit amount matches the schedule. Wait: 20% of 180 = 36, so the claimed credit of 36 USD is exactly 20%. The outcome should be valid if the credit matches. But the claimed credit is 36 USD, which is 20% of MRC. The schedule allows 20% for below 99.0%. Availability is 98.78%, so qualifies for 20%. Claimed credit is 36 USD, which equals 20% of 180. So the claim is fully supported. However, the claim statement says 'Requesting 20% credit' and the claimed credit field is 36 USD. That matches. So outcome should be valid. But the previous reasoning said partly_valid because I thought claimed credit was 36 but schedule gives 20% = 36. That is exactly the same. So it's valid. Let me re-evaluate: The claim is for 36 USD (20%). The schedule allows 20% for availability below 99.0%. The computed availability is 98.78%, so qualifies for 20%. The claimed credit matches the schedule. Therefore outcome is valid. The earlier 'partly_valid' was a mistake. Correct outcome: valid, creditUsd: 36, qualifyingMinutes: 545."
+          ],
+          "ms": 17019,
+          "error": null,
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-8",
+        "circuit": "CA-RX-202-01",
+        "month": "2025-06",
+        "claimedCreditUsd": 400,
+        "truth": {
+          "outcome": "partly_valid",
+          "creditUsd": 80,
+          "why": "70 qualifying minutes: 99.84% (10% of 800); consequential loss is excluded"
+        },
+        "engine": {
+          "claim": "CLM-8",
+          "outcome": "partly_valid",
+          "creditUsd": 80,
+          "creditPct": 10,
+          "availabilityPct": 99.838,
+          "reasons": [
+            "2025-06-03T10:00:00Z: 70 min qualifying outage (event_record IF-MIB.ifOperStatus down to up)",
+            "availability 99.838% is below 99.9%: 10% of MRC",
+            "claimed 400 USD; the agreement supports 80 USD"
+          ],
+          "ms": 1,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-8",
+          "outcome": "partly_valid",
+          "creditUsd": 80,
+          "creditPct": 10,
+          "availabilityPct": 99.838,
+          "reasons": [
+            "70 down minutes in 2025-06"
+          ],
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "llm": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "reasons": [
+            "Outage duration 70 minutes (10:00-11:10 UTC on 3 Jun) per monitoring records.",
+            "Availability = (43200 - 70) / 43200 = 99.84%, above 99.5% threshold; no credit tier triggered.",
+            "Outage did not exceed 4 hours; no additional 10% credit applies.",
+            "Business interruption losses are excluded per agreement section 5."
+          ],
+          "ms": 3807,
+          "error": null,
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "evidence": null
+      },
+      {
+        "id": "CLM-9",
+        "circuit": "CA-ST-104-01",
+        "month": "2025-06",
+        "claimedCreditUsd": 300,
+        "truth": {
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "why": "restored by replacing the optic in the customer's own router: customer premises equipment"
+        },
+        "engine": {
+          "claim": "CLM-9",
+          "outcome": "invalid",
+          "creditUsd": 0,
+          "creditPct": 0,
+          "availabilityPct": 100,
+          "reasons": [
+            "2025-06-24T15:00:00Z: 240 min excluded, restored by the customer: \"Field tech replaced the SFP in st-104-rtr Gi0/0/0 (customer router); link up, errors cleared\""
+          ],
+          "ms": 0,
+          "outcomeOk": true,
+          "creditOk": true
+        },
+        "uptime": {
+          "claim": "CLM-9",
+          "outcome": "valid",
+          "creditUsd": 300,
+          "creditPct": 25,
+          "availabilityPct": 99.444,
+          "reasons": [
+            "240 down minutes in 2025-06"
+          ],
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "llm": {
+          "outcome": "partly_valid",
+          "creditUsd": 60,
+          "reasons": [
+            "Outage 2025-06-24 15:00-19:00 UTC (240 min) qualifies as total loss per monitoring records",
+            "Availability = (43200 - 240) / 43200 = 99.44% (<99.5% but >=99.0%) triggers 5% credit per schedule tier",
+            "Single outage duration 4 hours does not exceed 4-hour threshold for additional 10% credit",
+            "Claimed 25% credit ($300) exceeds supported 5% credit ($60); SFP replacement on customer router noted but outage measured from carrier circuit perspective"
+          ],
+          "ms": 5726,
+          "error": null,
+          "outcomeOk": false,
+          "creditOk": false
+        },
+        "evidence": null
+      }
+    ],
+    "telegraph": [
+      {
+        "purpose": "INC-01",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "No Carrier A fibre outage was reported in the Columbus, OH area on 2025-09-03 per public FCC outage maps or Carrier A status page."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "No Carrier A fibre outage was reported in the Columbus, OH area on 2025-09-03 per public FCC outage maps or Carrier A status page.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that no Carrier A fibre outage occurred in Columbus, OH on 2025-09-03 according to FCC maps or Carrier A status page. None of the provided passages mention Carrier A, any outage, FCC outage maps, or status pages, so there is no evidence to support or contradict the claim. Because the evidence is unrelated, the claim remains unverified.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0xb5a940d72709e842abe5f89b7e59410ddf9c68f1842fb7ed30df447d2c49a64c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xda95450d35a23cca90fd2662f06668b425db9c537e10074756e485fae29e1f8e",
+        "costUsd": 0.01,
+        "latencyMs": 44171,
+        "error": null
+      },
+      {
+        "purpose": "INC-05",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "A widespread power outage was reported in the Tampa, FL area on 2024-10-10 due to severe thunderstorms and wind gusts exceeding 60 mph, with over 120,000 customers affected per TECO Energy outage maps and National Weather Service storm reports."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "A widespread power outage was reported in the Tampa, FL area on 2024-10-10 due to severe thunderstorms and wind gusts exceeding 60 mph, with over 120,000 customers affected per TECO Energy outage maps and National Weather Service storm reports.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that a large power outage occurred in Tampa on 2024-10-10 affecting over 120,000 customers due to severe thunderstorms, citing TECO Energy outage maps and National Weather Service reports. The provided passages from en.wikipedia.org only describe TECO Energy as a company and give general information about Tampa and its businesses, without any mention of an outage, weather event, or customer impact on that date. Because no source directly supports or refutes the specific outage claim, the evidence is insufficient, leading to the Unverified verdict.",
+          "sources": [
+            "TECO Energy outage maps",
+            "National Weather Service storm reports"
+          ]
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x28c7484317a71de2b1a8ee5d7222558855e5aa3e9763941e933a41aec443e07a",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x38666bfad6cd4f39fa6ffa45824bf25e40abc640f0230e808ef4cf309b91a8b6",
+        "costUsd": 0.01,
+        "latencyMs": 75506,
+        "error": null
+      },
+      {
+        "purpose": "INC-06",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "On 2023-09-07, the major US card processor Worldpay (FIS) reported a multi-hour API/DNS outage affecting retail authorisations nationwide, beginning approximately 14:30 ET."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "On 2023-09-07, the major US card processor Worldpay (FIS) reported a multi-hour API/DNS outage affecting retail authorisations nationwide, beginning approximately 14:30 ET.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that Worldpay (FIS) experienced a multi‑hour API/DNS outage on 2023‑09‑07 affecting retail authorisations nationwide. The provided passages from en.wikipedia.org only describe corporate history, acquisitions and revenue figures, and contain no information about any outage on that date. Because no source mentions the alleged incident, there is insufficient evidence to verify the claim, leading to an Unverified verdict.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x3d0c3c91f9b6a120a14f369a9f071cfee337147aa6fe43ca1817ba802ba920c2",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd3da50b3364dc2bb89481d2ce2436b3656b7ca570b73b67075812fcb557c3099",
+        "costUsd": 0.01,
+        "latencyMs": 64839,
+        "error": null
+      },
+      {
+        "purpose": "INC-07",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "On 2024-07-19, CrowdStrike released a faulty Rapid Response Content update (Channel File 291) for the Falcon sensor on Windows, causing widespread BSOD boot loops globally across multiple industries including retail, healthcare, and aviation."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "On 2024-07-19, CrowdStrike released a faulty Rapid Response Content update (Channel File 291) for the Falcon sensor on Windows, causing widespread BSOD boot loops globally across multiple industries including retail, healthcare, and aviation.",
+          "verdict": "Mostly True",
+          "reasoning": "The claim says CrowdStrike released a faulty Falcon sensor update on 19 July 2024 that caused widespread BSOD boot loops on Windows affecting many industries. Wikipedia (en.wikipedia.org) reports that on that date CrowdStrike distributed a faulty update that caused widespread problems on Windows computers and lists many of the same industries, though it does not mention BSOD boot loops or the specific Channel File 291. Thus the passage supports the core of the claim but lacks the detailed technical specifics, leading to a mostly true assessment with caveats.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages"
+          ]
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x394d4985be9dcae25c180db4ce5f10ca097682ab030c083bf3b70ef7d27b7a39",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x29aeb800857e8f3f26c748aba65e7258c7f23818ed87bce67705f60e5f69d621",
+        "costUsd": 0.01,
+        "latencyMs": 55267,
+        "error": null
+      },
+      {
+        "purpose": "INC-08",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "On 2024-02-21, Change Healthcare (a major US pharmacy claims clearinghouse) suffered a ransomware attack that disrupted claims processing nationwide for weeks, beginning on February 21st."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "On 2024-02-21, Change Healthcare (a major US pharmacy claims clearinghouse) suffered a ransomware attack that disrupted claims processing nationwide for weeks, beginning on February 21st.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that Change Healthcare suffered a ransomware attack on February 21, 2024 that disrupted claims processing nationwide. The provided passages from en.wikipedia.org discuss Change Healthcare’s business and unrelated healthcare topics, offering no information about any ransomware incident, dates, or impacts. Because there is no relevant, credible evidence supporting or contradicting the claim, it remains unverified.",
+          "sources": [
+            "Reuters",
+            "Associated Press"
+          ]
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x034c76164215e48d598c2f722bffc6a5438434adba8cc9cdd0162984fe3b65fd",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x22b34bb143c046060b38dd162e1590913953af9b89d52de93e15549c68c3f6d3",
+        "costUsd": 0.01,
+        "latencyMs": 54270,
+        "error": null
+      },
+      {
+        "purpose": "INC-09",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "On 2025-10-20, the major public cloud provider (AWS us-east-1 / Azure East US / GCP us-east4) reported a regional control-plane and DNS outage lasting approximately 6 hours starting ~07:00 UTC, causing widespread 5xx errors and DNS resolution failure"
+        },
+        "ok": true,
+        "fields": {
+          "claim": "On 2025-10-20, the major public cloud provider (AWS us-east-1 / Azure East US / GCP us-east4) reported a regional control-plane and DNS outage lasting approximately 6 hours starting ~07:00 UTC, causing widespread 5xx errors and DNS resolution failure",
+          "verdict": "Unverified",
+          "reasoning": "No credible source found in the searches directly confirms or refutes this claim. It is left Unverified rather than guessed at; lack of evidence does not mean the claim is false.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x16671f527737605a2cabc611d7e9c124b385975016b78ead065ea062a53b5013",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x78f193775d1c93559498aef6beb7e98ad0a0b0f85dada4f926fb5ef98b562aad",
+        "costUsd": 0.01,
+        "latencyMs": 68119,
+        "error": null
+      },
+      {
+        "purpose": "INC-11",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "No widespread Carrier B broadband outage was reported in the Atlanta, GA metro area on 2025-07-08."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "No widespread Carrier B broadband outage was reported in the Atlanta, GA metro area on 2025-07-08.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that there was no widespread Carrier B broadband outage in the Atlanta, GA metro area on 2025-07-08. The provided passages from en.wikipedia.org discuss airports, metropolitan statistics, and refrigerants, none of which mention Carrier B, broadband service, or any outage on that date. Because no relevant, credible evidence addresses the claim, it remains unverified due to insufficient information.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0xa627e1e12278ee0096ec442fdef7c15f76359687076cadc7d0b4e89b44026302",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f42d0251c58b15e7d8f973e5b6f6b705c1f244f945afc9b52176a8bbbd521a5",
+        "costUsd": 0.01,
+        "latencyMs": 54137,
+        "error": null
+      },
+      {
+        "purpose": "INC-12",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "Adobe Analytics reported U.S. online Black Friday 2025 sales hit a record $10.8 B (+10.2% YoY), confirming elevated retail traffic on 2025-11-28 that would naturally increase store WAN utilisation."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "Adobe Analytics reported U.S. online Black Friday 2025 sales hit a record $10.8 B (+10.2% YoY), confirming elevated retail traffic on 2025-11-28 that would naturally increase store WAN utilisation.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that Adobe Analytics reported U.S. online Black Friday 2025 sales of $10.8 billion, a 10.2% year‑over‑year increase, and links this to higher WAN utilisation. The provided passages from en.wikipedia.org discuss Black Friday generally, Cyber Monday sales in 2017, and unrelated companies, offering no data from Adobe Analytics or any 2025 figures. Because none of the sources support or refute the specific sales number or its impact on WAN utilisation, there is insufficient evidence to verify the claim.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0x9c87472dd641b36abdf0d9efe5495137a669201e318faa88a335c9cdc6d1d2a9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x84282f8711eecf868b7b7e9cc5afb6b159f41848e1e99625ce5f1c4987df8764",
+        "costUsd": 0.01,
+        "latencyMs": 75667,
+        "error": null
+      },
+      {
+        "purpose": "#42 hurricane warning",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "By 8 October 2024 the US National Hurricane Center had issued a hurricane warning for the Tampa Bay area of Florida ahead of Hurricane Milton."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "By 8 October 2024 the US National Hurricane Center had issued a hurricane warning for the Tampa Bay area of Florida ahead of Hurricane Milton.",
+          "verdict": "Unverified",
+          "reasoning": "The claim states that the US National Hurricane Center issued a hurricane warning for Tampa Bay on 8 October 2024 ahead of Hurricane Milton. None of the provided Wikipedia passages mention any such warning, and they only describe Milton's impacts, tornado outbreak, and general Florida hurricane history without referencing a specific warning for Tampa Bay. Because there is no supporting or contradicting evidence in the sources, the claim remains unverified.",
+          "sources": null
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0xa06542d428a22c522ebcf9e6f156dbdae77330e4d980d2d7bac191b79ae10202",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x65c053e1151b889554a4ca4733fa4196cc93647f430baa38b15f3616a25fbde5",
+        "costUsd": 0.01,
+        "latencyMs": 31965,
+        "error": null
+      },
+      {
+        "purpose": "CLM-6 force-majeure exclusion",
+        "intent": "FACT_CHECK_GENERAL",
+        "params": {
+          "claim": "Hurricane Milton was declared a major disaster for the state of Florida by the US President in October 2024."
+        },
+        "ok": true,
+        "fields": {
+          "claim": "Hurricane Milton was declared a major disaster for the state of Florida by the US President in October 2024.",
+          "verdict": "Unverified",
+          "reasoning": "The claim says President declared Hurricane Milton a major disaster for Florida in October 2024. The provided Wikipedia passages mention Milton causing damage and a state of emergency being declared by Florida, but none mention a presidential disaster declaration. No source confirms the claim, and the evidence is limited to neutral descriptions without presidential action, so the claim remains unverified.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Hurricane_Milton"
+          ]
+        },
+        "minerId": "83159274",
+        "minerName": "TelegraphIntent",
+        "receipt": "0xc3d3ac8e18db20a44a0689e9538c329b11d9b30a39b46e747f11a55ca9198a48",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5e742ddf4acb915b9082294c48eef8164c0df7c03973ffa02d0611460ae1fe47",
+        "costUsd": 0.01,
+        "latencyMs": 57641,
+        "error": null
+      }
+    ]
+  },
+  "sha256": "febf6cacde231738bfcdfa20997908901b8806327387ef4c321ad215fc9d7591",
+  "message": "Truvian Shield memo sha256:febf6cacde231738bfcdfa20997908901b8806327387ef4c321ad215fc9d7591",
+  "signature": "0xc4331b9807d6c73d8ed60080ab98b9dc2087bb92651e9b8219d62eddc1ec8db8564c7cb0428d26dab8e8007bab97b454dfd9ad9660c9931103eadd043b428a381b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

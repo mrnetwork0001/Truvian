@@ -1,0 +1,41 @@
+SIMULATED CASE INC-02 (invented telemetry, Statseeker API v2.1 shapes). Window 2025-11-18T07:12Z to 2025-11-18T13:12Z, polled every 5 min. Times UTC.
+Ticket: Five stores report handheld stock counts failing to upload since about 04:15 Eastern. Tills working.
+Business impact lasted 2.58 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  none: all devices up, rtt normal, no loss
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 9.021/26.13% TxUtil avg/max 4.961/14.37% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 7
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 9.041/26.12% TxUtil avg/max 4.972/14.37% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 5
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 6.137/21.58% TxUtil avg/max 3.375/11.87% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 7.292/21.25% TxUtil avg/max 4.011/11.69% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 5.723/16.52% TxUtil avg/max 3.148/9.09% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 490
+  rx-202-rtr Gi0/0/0 "WAN1 Carrier A fibre RX-202" 50 Mb/s oper=up RxUtil avg/max 5.298/15.09% TxUtil avg/max 2.914/8.3% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 1
+  rx-201-rtr Gi0/0/0 "WAN1 Carrier A fibre RX-201" 50 Mb/s oper=up RxUtil avg/max 5.331/15.07% TxUtil avg/max 2.932/8.29% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  rx-203-rtr Gi0/0/0 "WAN1 Carrier A fibre RX-203" 50 Mb/s oper=up RxUtil avg/max 5.178/14.7% TxUtil avg/max 2.847/8.09% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 4
+
+event_record (state changes):
+  none
+
+syslog:
+  2025-11-18T09:12Z dc-1-fw: TRAFFIC deny rule "inv-legacy-cleanup" src=10.20.0.0/14 dst=dc-1-invapp dport=8443 action=deny count=4211
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  inventory @ ST-101: min 0% (stock sync: connection refused to inventory service on tcp/8443)
+  inventory @ ST-102: min 0% (stock sync: connection refused to inventory service on tcp/8443)
+  inventory @ ST-103: min 0% (stock sync: connection refused to inventory service on tcp/8443)
+  inventory @ ST-104: min 0% (stock sync: connection refused to inventory service on tcp/8443)
+  inventory @ ST-105: min 0% (stock sync: connection refused to inventory service on tcp/8443)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.5% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 68.12% (some third-party web APIs returning 5xx (unrelated to stock sync path))
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.5% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.51% 
+
+Change log (last 24 h):
+  2025-11-17T10:12Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2025-11-17T21:32Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners
+  2025-11-18T09:05Z dc-1-fw by k.lee: CHG-48812: remove legacy inventory ACL entries (policy cleanup)

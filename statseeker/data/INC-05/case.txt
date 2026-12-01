@@ -1,0 +1,71 @@
+SIMULATED CASE INC-05 (invented telemetry, Statseeker API v2.1 shapes). Window 2024-10-10T01:20Z to 2024-10-10T07:20Z, polled every 5 min. Times UTC.
+Ticket: Overnight: ST-101 and RX-201 (both Tampa) unreachable. Nobody on site.
+Business impact lasted 40 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  st-101-rtr (ST-101, Cisco IOS XE Software, ISR4331 SD-WAN edge): ping_state=down rtt avg 24.352 max 26.058, lost max 100%
+  st-101-sw (ST-101, Cisco IOS Software, C9200L access switch): ping_state=down rtt avg 26.949 max 29.667, lost max 100%
+  st-101-pos (ST-101, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 30.025 max 32.946, lost max 100%
+  st-101-wlc (ST-101, ArubaOS controller, inventory handhelds): ping_state=down rtt avg 33.563 max 35.978, lost max 100%
+  st-101-ups (ST-101, APC Smart-UPS 3000 network management card): ping_state=down rtt avg 35.681 max 39.402, lost max 100%
+  rx-201-rtr (RX-201, Cisco IOS XE Software, ISR1100 SD-WAN edge): ping_state=down rtt avg 35.452 max 39.21, lost max 100%
+  rx-201-sw (RX-201, Cisco IOS Software, C9200L access switch): ping_state=down rtt avg 39.467 max 42.805, lost max 100%
+  rx-201-rxws (RX-201, Windows 11 Enterprise, pharmacy dispensing workstation): ping_state=down rtt avg 41.394 max 46.14, lost max 100%
+  rx-201-ups (RX-201, APC Smart-UPS 1500 network management card): ping_state=down rtt avg 23.928 max 26.34, lost max 100%
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 19.36/43.57% TxUtil avg/max 10.648/23.96% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 25
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 13.528/42.76% TxUtil avg/max 7.44/23.52% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 15
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 24.447/42.2% TxUtil avg/max 13.446/23.21% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 9
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 19.83/35.2% TxUtil avg/max 10.907/19.36% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 74
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=down RxUtil avg/max 5.457/21.84% TxUtil avg/max 3.002/12.01% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 9.481/21.69% TxUtil avg/max 5.214/11.93% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 10
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 7.599/17.71% TxUtil avg/max 4.179/9.74% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 74
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 5.816/13.42% TxUtil avg/max 3.199/7.38% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 183
+  st-101-rtr Gi0/0/1 "WAN2 Carrier B broadband ST-101" 50 Mb/s oper=down RxUtil avg/max 0.577/2.29% TxUtil avg/max 0.317/1.26% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 0
+  st-101-rtr Gi0/1/0 "LAN to st-101-sw" 1000 Mb/s oper=down RxUtil avg/max 0.881/3.44% TxUtil avg/max 0.485/1.89% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-101-sw Gi1/0/48 "Uplink to st-101-rtr" 1000 Mb/s oper=down RxUtil avg/max 0.89/3.42% TxUtil avg/max 0.489/1.88% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 14
+  rx-201-rtr Gi0/0/0 "WAN1 Carrier A fibre RX-201" 50 Mb/s oper=down RxUtil avg/max 3.242/12.62% TxUtil avg/max 1.783/6.94% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 5
+  rx-201-rtr Gi0/0/1 "WAN2 Carrier B broadband RX-201" 25 Mb/s oper=down RxUtil avg/max 0.586/2.29% TxUtil avg/max 0.322/1.26% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 0
+  rx-201-rtr Gi0/1/0 "LAN to rx-201-sw" 1000 Mb/s oper=down RxUtil avg/max 0.894/3.36% TxUtil avg/max 0.492/1.85% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 30
+  rx-201-sw Gi1/0/48 "Uplink to rx-201-rtr" 1000 Mb/s oper=down RxUtil avg/max 0.869/3.44% TxUtil avg/max 0.478/1.89% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 15
+
+event_record (state changes):
+  2024-10-10T03:20Z st-101-rtr .ping_state -> down
+  2024-10-10T03:20Z st-101-sw .ping_state -> down
+  2024-10-10T03:20Z st-101-pos .ping_state -> down
+  2024-10-10T03:20Z st-101-wlc .ping_state -> down
+  2024-10-10T03:20Z st-101-ups .ping_state -> down
+  2024-10-10T03:20Z rx-201-rtr .ping_state -> down
+  2024-10-10T03:20Z rx-201-sw .ping_state -> down
+  2024-10-10T03:20Z rx-201-rxws .ping_state -> down
+  2024-10-10T03:20Z rx-201-ups .ping_state -> down
+  2024-10-10T03:20Z st-101-rtr Gi0/0/0 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z st-101-rtr Gi0/0/1 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z st-101-rtr Gi0/1/0 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z st-101-sw Gi1/0/48 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z rx-201-rtr Gi0/0/0 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z rx-201-rtr Gi0/0/1 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z rx-201-rtr Gi0/1/0 IF-MIB.ifOperStatus -> down
+  2024-10-10T03:20Z rx-201-sw Gi1/0/48 IF-MIB.ifOperStatus -> down
+
+syslog:
+  2024-10-10T01:00Z st-101-ups: UPS: On battery power in response to an input power problem
+  2024-10-10T01:04Z rx-201-ups: UPS: On battery power in response to an input power problem
+  2024-10-10T03:10Z st-101-ups: UPS: Battery capacity below 10 percent; graceful shutdown
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  payments @ ST-101: min 0% (store dark)
+  pharmacy_app @ RX-201: min 0% (pharmacy dark)
+  rx_processing @ RX-201: min 0% (pharmacy dark)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.53% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.5% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.51% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.5% 
+
+Change log (last 24 h):
+  2024-10-09T04:20Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2024-10-09T15:40Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners

@@ -1,0 +1,55 @@
+{
+ "version": "2.1",
+ "revision": "15",
+ "info": "The Statseeker RESTful API",
+ "simulated": true,
+ "data": {
+  "success": true,
+  "errmsg": "ok",
+  "time": 1729629600,
+  "objects": [
+   {
+    "type": "syslog",
+    "sequence": 0,
+    "status": {
+     "success": true,
+     "errcode": 0
+    },
+    "data_total": 3,
+    "data": [
+     {
+      "id": 9000,
+      "time": 1729613400,
+      "device": "dist-1-core-sw",
+      "deviceid": 1039,
+      "entity": "dist-1-core-sw",
+      "entityid": 1039,
+      "text": "%SFF8472-5-THRESHOLD_VIOLATION: Te1/1/1: Rx power low warning; -14.9 dBm < -14.0 dBm",
+      "type": "syslog"
+     },
+     {
+      "id": 9001,
+      "time": 1729616520,
+      "device": "dist-1-core-sw",
+      "deviceid": 1039,
+      "entity": "dist-1-core-sw",
+      "entityid": 1039,
+      "text": "%LINK-3-UPDOWN: Interface TenGigabitEthernet1/1/1, changed state to down",
+      "type": "syslog"
+     },
+     {
+      "id": 9002,
+      "time": 1729616760,
+      "device": "dist-1-core-sw",
+      "deviceid": 1039,
+      "entity": "dist-1-core-sw",
+      "entityid": 1039,
+      "text": "%LINK-3-UPDOWN: Interface TenGigabitEthernet1/1/1, changed state to up",
+      "type": "syslog"
+     }
+    ]
+   }
+  ]
+ },
+ "links": []
+}

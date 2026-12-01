@@ -1,0 +1,46 @@
+SIMULATED CASE INC-03 (invented telemetry, Statseeker API v2.1 shapes). Window 2024-10-22T14:40Z to 2024-10-22T20:40Z, polled every 5 min. Times UTC.
+Ticket: DIST-1 shift lead: WMS keeps disconnecting the pickers, waves stalled since 09:40 Pacific.
+Business impact lasted 4 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  dist-1-wms (DIST-1, Linux 5.15 warehouse management system host): ping_state=up rtt avg 27.628 max 38.209, lost max 8.37%
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 38.057/43.68% TxUtil avg/max 20.931/24.02% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 34.919/43.65% TxUtil avg/max 19.205/24.01% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 18
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 37.856/43.46% TxUtil avg/max 20.821/23.9% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 16
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 37.606/43.46% TxUtil avg/max 20.683/23.9% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 35
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 37.378/43.38% TxUtil avg/max 20.558/23.86% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 31.505/35.62% TxUtil avg/max 17.328/19.59% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 617
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 28.398/35.39% TxUtil avg/max 15.619/19.47% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 420
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 23.957/27.55% TxUtil avg/max 13.176/15.15% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 989
+  dist-1-core-sw Te1/1/1 "Optic uplink to dist-1-rtr" 10000 Mb/s oper=up RxUtil avg/max 7.649/10.33% TxUtil avg/max 4.207/5.68% RxErrorPercent first-hour/last-hour/max 0.995/5.649/6.32 InErrors total 98091855
+
+event_record (state changes):
+  2024-10-22T17:02Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> down
+  2024-10-22T17:06Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> up
+  2024-10-22T17:41Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> down
+  2024-10-22T17:44Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> up
+  2024-10-22T18:38Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> down
+  2024-10-22T18:45Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> up
+  2024-10-22T19:30Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> down
+  2024-10-22T19:36Z dist-1-core-sw Te1/1/1 IF-MIB.ifOperStatus -> up
+
+syslog:
+  2024-10-22T16:10Z dist-1-core-sw: %SFF8472-5-THRESHOLD_VIOLATION: Te1/1/1: Rx power low warning; -14.9 dBm < -14.0 dBm
+  2024-10-22T17:02Z dist-1-core-sw: %LINK-3-UPDOWN: Interface TenGigabitEthernet1/1/1, changed state to down
+  2024-10-22T17:06Z dist-1-core-sw: %LINK-3-UPDOWN: Interface TenGigabitEthernet1/1/1, changed state to up
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  fulfilment @ DIST-1: min 0% (pick waves stalled; WMS sessions dropping)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.51% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.51% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.51% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.5% 
+
+Change log (last 24 h):
+  2024-10-21T17:40Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2024-10-22T05:00Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners

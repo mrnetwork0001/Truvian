@@ -1,0 +1,68 @@
+{
+  "note": "Probe asks made while designing the Statseeker product, to pick intents. Real paid Telegraph answers, as returned.",
+  "at": "2026-11-30T23:02:43.888Z",
+  "asks": [
+    {
+      "intent": "WEB_SEARCH_GENERAL",
+      "params": {
+        "query": "Square payments outage September 7 2023 sellers unable to process card payments cause"
+      },
+      "ok": false,
+      "fields": null,
+      "fieldStatus": {},
+      "latencyMs": 49614,
+      "minerId": "78221",
+      "minerName": "Revision-linked Wikipedia Source Search",
+      "receipt": {
+        "hash": "0xb29228dd0d691c05b977a956f57c701be85ef802596e9837b94714db34d306d8",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "4874",
+        "amountUsd": 0.01,
+        "epochId": 90,
+        "settlement": "epoch"
+      },
+      "costUsd": 0.01,
+      "servedRank": 1,
+      "signalHash": "0x10d8dd71f4b998080d693a402ae0f46ee8a388b7d8270b90deef2a2c8c37a377",
+      "error": "the node could not read the answer into WEB_SEARCH_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+    },
+    {
+      "intent": "FACT_CHECK_GENERAL",
+      "params": {
+        "claim": "On 19 July 2024 a faulty CrowdStrike Falcon sensor update crashed Windows computers worldwide, disrupting retail point-of-sale systems."
+      },
+      "ok": true,
+      "fields": {
+        "claim": "On 19 July 2024 a faulty CrowdStrike Falcon sensor update crashed Windows computers worldwide, disrupting retail point-of-sale systems.",
+        "verdict": "Misleading",
+        "reasoning": "The claim says a faulty CrowdStrike Falcon sensor update on 19 July 2024 crashed Windows computers worldwide and disrupted retail point‑of‑sale systems. Wikipedia passages (ids 3 and 2) confirm that a faulty update was distributed on that date and caused a massive outage affecting many Windows systems and various services, but they do not mention retail point‑of‑sale systems specifically. Because the evidence supports the outage but lacks confirmation of the retail POS impact, the claim is partially accurate but framed to imply a broader effect than documented, leading to a misleading verdict.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+          "https://en.wikipedia.org/wiki/CrowdStrike"
+        ]
+      },
+      "fieldStatus": {
+        "claim": "ok",
+        "verdict": "ok",
+        "reasoning": "ok",
+        "sources": "ok"
+      },
+      "latencyMs": 24763,
+      "minerId": "83159274",
+      "minerName": "TelegraphIntent",
+      "receipt": {
+        "hash": "0x7e38ae6134de3caf3a53e5ad053601bbafdd32d7852fd34bd605a650ed5e2651",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "6183",
+        "amountUsd": 0.01,
+        "epochId": 90,
+        "settlement": "epoch"
+      },
+      "costUsd": 0.01,
+      "servedRank": 1,
+      "signalHash": "0x3962bd154eb60a78c7160c96f1ae5b5a0ededc3bb08544dd290b6c9f3ac0f1bf"
+    }
+  ]
+}

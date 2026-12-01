@@ -1,0 +1,35 @@
+{
+ "version": "2.1",
+ "revision": "15",
+ "info": "The Statseeker RESTful API",
+ "simulated": true,
+ "data": {
+  "success": true,
+  "errmsg": "ok",
+  "time": 1763471520,
+  "objects": [
+   {
+    "type": "syslog",
+    "sequence": 0,
+    "status": {
+     "success": true,
+     "errcode": 0
+    },
+    "data_total": 1,
+    "data": [
+     {
+      "id": 9000,
+      "time": 1763457120,
+      "device": "dc-1-fw",
+      "deviceid": 1047,
+      "entity": "dc-1-fw",
+      "entityid": 1047,
+      "text": "TRAFFIC deny rule \"inv-legacy-cleanup\" src=10.20.0.0/14 dst=dc-1-invapp dport=8443 action=deny count=4211",
+      "type": "syslog"
+     }
+    ]
+   }
+  ]
+ },
+ "links": []
+}

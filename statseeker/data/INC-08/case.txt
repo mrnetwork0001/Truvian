@@ -1,0 +1,38 @@
+SIMULATED CASE INC-08 (invented telemetry, Statseeker API v2.1 shapes). Window 2024-02-21T12:00Z to 2024-02-21T18:00Z, polled every 5 min. Times UTC.
+Ticket: All three pharmacies: insurance claims not going through since about 09:00 Eastern; patients waiting.
+Business impact lasted 48 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  none: all devices up, rtt normal, no loss
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 33.096/43.67% TxUtil avg/max 18.203/24.02% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 16.893/43.64% TxUtil avg/max 9.291/24% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 22
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 22.447/43.53% TxUtil avg/max 12.345/23.94% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 23
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 27.521/43.52% TxUtil avg/max 15.136/23.94% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 32.797/42.75% TxUtil avg/max 18.038/23.51% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 10
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 27/35.5% TxUtil avg/max 14.851/19.52% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 417
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 13.71/34.57% TxUtil avg/max 7.541/19.02% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 157
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 20.81/27.54% TxUtil avg/max 11.446/15.15% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 659
+
+event_record (state changes):
+  none
+
+syslog:
+  2024-02-21T14:02Z dc-1-rxapp: rxapp: claims switch connection closed by peer; 87 claims pending adjudication
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  rx_processing @ RX-201: min 1% (claims adjudication failing at the clearinghouse)
+  rx_processing @ RX-202: min 1.05% (claims adjudication failing at the clearinghouse)
+  rx_processing @ RX-203: min 1.08% (claims adjudication failing at the clearinghouse)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.5% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.5% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 0% (clearinghouse endpoints unreachable; connection disconnected by the provider)
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.5% 
+
+Change log (last 24 h):
+  2024-02-20T15:00Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2024-02-21T02:20Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners

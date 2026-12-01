@@ -1,0 +1,60 @@
+SIMULATED CASE INC-07 (invented telemetry, Statseeker API v2.1 shapes). Window 2024-07-19T02:15Z to 2024-07-19T08:15Z, polled every 5 min. Times UTC.
+Ticket: Overnight crews: POS controllers and pharmacy PCs showing blue screen and rebooting in a loop, all sites.
+Business impact lasted 5.5 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  st-101-pos (ST-101, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 29.694 max 31.995, lost max 100%
+  st-102-pos (ST-102, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 23.856 max 26.198, lost max 100%
+  st-103-pos (ST-103, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 39.001 max 42.418, lost max 100%
+  st-104-pos (ST-104, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 32.485 max 36.128, lost max 100%
+  st-105-pos (ST-105, Windows 10 IoT Enterprise POS lane controller): ping_state=down rtt avg 26.828 max 29.442, lost max 100%
+  rx-201-rxws (RX-201, Windows 11 Enterprise, pharmacy dispensing workstation): ping_state=down rtt avg 41.926 max 45.965, lost max 100%
+  rx-202-rxws (RX-202, Windows 11 Enterprise, pharmacy dispensing workstation): ping_state=down rtt avg 33.503 max 36.266, lost max 100%
+  rx-203-rxws (RX-203, Windows 11 Enterprise, pharmacy dispensing workstation): ping_state=down rtt avg 23.649 max 26.319, lost max 100%
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 14.34/43.65% TxUtil avg/max 7.887/24.01% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 24
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 19.249/42.83% TxUtil avg/max 10.587/23.56% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 23
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 15.915/34.53% TxUtil avg/max 8.753/18.99% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 159
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 7.323/21.8% TxUtil avg/max 4.028/11.99% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 8
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 9.36/21.59% TxUtil avg/max 5.148/11.88% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 20
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 7.38/20.8% TxUtil avg/max 4.059/11.44% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 3
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 5.963/16.98% TxUtil avg/max 3.28/9.34% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 22
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 4.689/13.58% TxUtil avg/max 2.58/7.47% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 559
+
+event_record (state changes):
+  2024-07-19T04:15Z st-101-pos .ping_state -> down
+  2024-07-19T04:15Z st-102-pos .ping_state -> down
+  2024-07-19T04:15Z st-103-pos .ping_state -> down
+  2024-07-19T04:15Z st-104-pos .ping_state -> down
+  2024-07-19T04:15Z st-105-pos .ping_state -> down
+  2024-07-19T04:20Z rx-201-rxws .ping_state -> down
+  2024-07-19T04:20Z rx-202-rxws .ping_state -> down
+  2024-07-19T04:20Z rx-203-rxws .ping_state -> down
+
+syslog:
+  2024-07-19T04:14Z st-102-pos: EDR agent: content update applied (channel file 291)
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  payments @ ST-101: min 0% (POS lane controllers in boot loop (BSOD))
+  payments @ ST-102: min 0% (POS lane controllers in boot loop (BSOD))
+  payments @ ST-103: min 0% (POS lane controllers in boot loop (BSOD))
+  payments @ ST-104: min 0% (POS lane controllers in boot loop (BSOD))
+  payments @ ST-105: min 0% (POS lane controllers in boot loop (BSOD))
+  pharmacy_app @ RX-201: min 0% (dispensing workstations in boot loop (BSOD))
+  rx_processing @ RX-201: min 0% (no workstation to submit claims)
+  pharmacy_app @ RX-202: min 0% (dispensing workstations in boot loop (BSOD))
+  rx_processing @ RX-202: min 0% (no workstation to submit claims)
+  pharmacy_app @ RX-203: min 0% (dispensing workstations in boot loop (BSOD))
+  rx_processing @ RX-203: min 0% (no workstation to submit claims)
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.5% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.5% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.53% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.51% 
+
+Change log (last 24 h):
+  2024-07-18T05:15Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2024-07-18T16:35Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners

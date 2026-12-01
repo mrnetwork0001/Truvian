@@ -1,0 +1,36 @@
+SIMULATED CASE INC-12 (invented telemetry, Statseeker API v2.1 shapes). Window 2025-11-28T12:00Z to 2025-11-28T18:00Z, polled every 5 min. Times UTC.
+Ticket: Monitoring alarm: ST-102 WAN1 above 90% utilisation. No user reports; record trading day.
+Business impact lasted 4 h per the ops record (from the start of impact to recovery).
+
+Devices not healthy (cdt_device: ping_state now, ping_rtt ms avg/max, ping_lost_percent max):
+  none: all devices up, rtt normal, no loss
+  (50 devices polled in all)
+
+Interfaces, top 8 by max utilisation and every interface with errors or down (cdt_port):
+  st-102-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-102" 100 Mb/s oper=up RxUtil avg/max 65.15/91.91% TxUtil avg/max 58.159/84.55% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-105-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-105" 100 Mb/s oper=up RxUtil avg/max 17.012/43.68% TxUtil avg/max 9.357/24.02% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 10
+  st-104-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-104" 100 Mb/s oper=up RxUtil avg/max 22.031/43.67% TxUtil avg/max 12.117/24.02% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 35
+  st-103-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-103" 100 Mb/s oper=up RxUtil avg/max 32.27/43.65% TxUtil avg/max 17.748/24.01% RxErrorPercent first-hour/last-hour/max 0/0/0 InErrors total 0
+  st-101-rtr Gi0/0/0 "WAN1 Carrier A fibre ST-101" 100 Mb/s oper=up RxUtil avg/max 32.61/43.25% TxUtil avg/max 17.935/23.79% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 33
+  dist-2-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-2" 1000 Mb/s oper=up RxUtil avg/max 26.924/35.49% TxUtil avg/max 14.808/19.52% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 76
+  dist-1-rtr Gi0/0/0 "WAN1 Carrier A fibre DIST-1" 1000 Mb/s oper=up RxUtil avg/max 13.497/34.28% TxUtil avg/max 7.423/18.85% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 25
+  dc-1-core-rtr et-0/0/0 "Internet 1 Carrier A 10G" 10000 Mb/s oper=up RxUtil avg/max 20.563/27.2% TxUtil avg/max 11.31/14.96% RxErrorPercent first-hour/last-hour/max 0/0/0.001 InErrors total 621
+
+event_record (state changes):
+  none
+
+syslog:
+  none
+
+Business KPIs (ops feed, not Statseeker), success % normal ~99.5; showing those below 98 at any point:
+  all business KPIs normal
+
+Synthetic probes of third parties (not Statseeker):
+  EXT-PAY Card payment processor (third party): min 99.5% 
+  EXT-CLOUD Public cloud region hosting order management (third party): min 99.51% 
+  EXT-CLAIMS Pharmacy claims clearinghouse (third party): min 99.5% 
+  EXT-EDR Endpoint security agent vendor on Windows POS and Rx workstations (third party): min 99.5% 
+
+Change log (last 24 h):
+  2025-11-27T15:00Z st-104-wlc by netops-bot: Scheduled AP firmware staging (no reboot)
+  2025-11-28T02:20Z dist-2-wlc by j.ortiz: Added SSID for seasonal scanners
