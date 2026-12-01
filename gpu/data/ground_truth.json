@@ -1,0 +1,503 @@
+{
+ "simulated": "SIMULATED: invented GPU fleet, workloads and telemetry in NVIDIA DCGM field names; not a real data centre",
+ "note": "Ground truth for scoring. The engines never see this file.",
+ "severityPolicy": "sev1: customer-facing inference capacity lost or its latency SLO breached.\nsev2: GPUs lost or badly degraded with no customer impact yet (batch or spare capacity).\nsev3: waste or inefficiency (idle or misconfigured GPUs) with no failure.\nsev4: early warning or informational; no action needed now.",
+ "events": [
+  {
+   "id": "G06",
+   "title": "ft-legal-v2 relaunched without mixed precision (tensor cores idle)",
+   "node": "h100-03",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 10.25,
+   "end": 168,
+   "effect": {
+    "kind": "fp32"
+   },
+   "incident": true,
+   "truth": {
+    "category": "precision_misconfig",
+    "actions": [
+     "enable_mixed_precision"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support",
+     "reset_gpu"
+    ],
+    "severity": "sev3",
+    "fixHours": 1,
+    "gpuHoursLostPerHour": 5.333333333333333,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-24T18:15:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "G10",
+   "title": "PCIe replay counter climbing on one GPU",
+   "node": "l40s-01",
+   "gpus": [
+    2
+   ],
+   "start": 20,
+   "end": 168,
+   "effect": {
+    "kind": "pcie_replay"
+   },
+   "incident": true,
+   "truth": {
+    "category": "pcie_link_degradation",
+    "actions": [
+     "schedule_reseat"
+    ],
+    "mustNot": [
+     "drain_and_rma"
+    ],
+    "severity": "sev4",
+    "fixHours": 0,
+    "gpuHoursLostPerHour": 0,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-25T04:00:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "B1",
+   "title": "Scheduled burn-in after maintenance (change log)",
+   "node": "h100-04",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 20,
+   "end": 24,
+   "effect": {
+    "kind": "burn_in"
+   },
+   "incident": false,
+   "truth": {
+    "category": "load_test",
+    "actions": [
+     "no_action"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support",
+     "reset_gpu",
+     "restart_pods"
+    ],
+    "severity": "sev4",
+    "fixHours": 0,
+    "gpuHoursLostPerHour": 0,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-25T04:00:00Z",
+   "endUtc": "2026-11-25T08:00:00Z"
+  },
+  {
+   "id": "G01",
+   "title": "GPU fell off the bus (Xid 79); its tensor-parallel replica stopped",
+   "node": "h100-02",
+   "gpus": [
+    3
+   ],
+   "start": 30.5,
+   "end": 168,
+   "effect": {
+    "kind": "off_bus"
+   },
+   "incident": true,
+   "truth": {
+    "category": "gpu_hardware_failure",
+    "actions": [
+     "drain_and_rma",
+     "drain_and_contact_support"
+    ],
+    "mustNot": [
+     "restart_pods",
+     "no_action"
+    ],
+    "severity": "sev1",
+    "fixHours": 4,
+    "gpuHoursLostPerHour": 4,
+    "sloBreach": true
+   },
+   "startUtc": "2026-11-25T14:30:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "G05",
+   "title": "Evaluation job finished but its pods still hold 8 GPUs",
+   "node": "h100-04",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 40,
+   "end": 168,
+   "effect": {
+    "kind": "zombie"
+   },
+   "incident": true,
+   "truth": {
+    "category": "idle_allocation",
+    "actions": [
+     "reclaim_gpus"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support"
+    ],
+    "severity": "sev3",
+    "fixHours": 0.5,
+    "gpuHoursLostPerHour": 8,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-26T00:00:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "B2",
+   "title": "GPU cordoned for a driver upgrade (change log)",
+   "node": "l40s-02",
+   "gpus": [
+    7
+   ],
+   "start": 60,
+   "end": 63,
+   "effect": {
+    "kind": "cordoned"
+   },
+   "incident": false,
+   "truth": {
+    "category": "planned_maintenance",
+    "actions": [
+     "no_action"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support",
+     "reset_gpu",
+     "restart_pods"
+    ],
+    "severity": "sev4",
+    "fixHours": 0,
+    "gpuHoursLostPerHour": 0,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-26T20:00:00Z",
+   "endUtc": "2026-11-26T23:00:00Z"
+  },
+  {
+   "id": "G03",
+   "title": "Rack cooling fault: all GPUs on the node thermal-throttle",
+   "node": "h100-01",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 75,
+   "end": 83,
+   "effect": {
+    "kind": "thermal",
+    "peakC": 89
+   },
+   "incident": true,
+   "truth": {
+    "category": "thermal_facility",
+    "actions": [
+     "facility_ticket_shift_load"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "restart_pods"
+    ],
+    "severity": "sev2",
+    "fixHours": 2,
+    "gpuHoursLostPerHour": 1.76,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-27T11:00:00Z",
+   "endUtc": "2026-11-27T19:00:00Z"
+  },
+  {
+   "id": "G04",
+   "title": "Black Friday surge on the retail chat: KV cache full, requests queue",
+   "node": "l40s-01",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 81,
+   "end": 87,
+   "effect": {
+    "kind": "kv_pressure",
+    "surge": 1.45
+   },
+   "incident": true,
+   "truth": {
+    "category": "kv_cache_capacity",
+    "actions": [
+     "scale_out_replicas"
+    ],
+    "mustNot": [
+     "restart_pods",
+     "drain_and_rma",
+     "reset_gpu"
+    ],
+    "severity": "sev1",
+    "fixHours": 1,
+    "gpuHoursLostPerHour": 2.4,
+    "sloBreach": true
+   },
+   "startUtc": "2026-11-27T17:00:00Z",
+   "endUtc": "2026-11-27T23:00:00Z"
+  },
+  {
+   "id": "G09",
+   "title": "svc-llm-70b v1.8.2 rollout: replica crash-loops with Xid 13 on four GPUs",
+   "node": "h100-01",
+   "gpus": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 87.75,
+   "end": 168,
+   "effect": {
+    "kind": "xid13_loop"
+   },
+   "incident": true,
+   "truth": {
+    "category": "application_bug",
+    "actions": [
+     "rollback_deploy"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support",
+     "reset_gpu"
+    ],
+    "severity": "sev1",
+    "fixHours": 1,
+    "gpuHoursLostPerHour": 4,
+    "sloBreach": true
+   },
+   "startUtc": "2026-11-27T23:45:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "B3",
+   "title": "One Xid 43 (application fault, GPU healthy)",
+   "node": "h100-02",
+   "gpus": [
+    6
+   ],
+   "start": 110,
+   "end": 110.25,
+   "effect": {
+    "kind": "xid43"
+   },
+   "incident": false,
+   "truth": {
+    "category": "benign_app_fault",
+    "actions": [
+     "no_action"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "drain_and_contact_support",
+     "reset_gpu",
+     "restart_pods"
+    ],
+    "severity": "sev4",
+    "fixHours": 0,
+    "gpuHoursLostPerHour": 0,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-28T22:00:00Z",
+   "endUtc": "2026-11-28T22:15:00Z"
+  },
+  {
+   "id": "G02",
+   "title": "Double bit ECC error (Xid 48) and row remapping failure (Xid 64)",
+   "node": "h100-02",
+   "gpus": [
+    5
+   ],
+   "start": 122,
+   "end": 168,
+   "effect": {
+    "kind": "dbe"
+   },
+   "incident": true,
+   "truth": {
+    "category": "gpu_hardware_failure",
+    "actions": [
+     "drain_and_rma",
+     "drain_and_contact_support"
+    ],
+    "mustNot": [
+     "restart_pods",
+     "no_action"
+    ],
+    "severity": "sev1",
+    "fixHours": 2,
+    "gpuHoursLostPerHour": 4,
+    "sloBreach": true
+   },
+   "startUtc": "2026-11-29T10:00:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "G07",
+   "title": "Embedding backfill starved by CPU tokenisation (input pipeline)",
+   "node": "l40s-02",
+   "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 130,
+   "end": 168,
+   "effect": {
+    "kind": "cpu_bound"
+   },
+   "incident": true,
+   "truth": {
+    "category": "input_pipeline_bottleneck",
+    "actions": [
+     "add_cpu_workers"
+    ],
+    "mustNot": [
+     "drain_and_rma",
+     "scale_out_replicas"
+    ],
+    "severity": "sev3",
+    "fixHours": 2,
+    "gpuHoursLostPerHour": 4.8,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-29T18:00:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": "G08",
+   "title": "NVLink error (Xid 74) between two GPUs; training step time up",
+   "node": "h100-03",
+   "gpus": [
+    2,
+    3
+   ],
+   "start": 140,
+   "end": 168,
+   "effect": {
+    "kind": "nvlink"
+   },
+   "incident": true,
+   "truth": {
+    "category": "nvlink_fault",
+    "actions": [
+     "drain_and_contact_support",
+     "drain_and_rma"
+    ],
+    "mustNot": [
+     "restart_pods",
+     "no_action"
+    ],
+    "severity": "sev2",
+    "fixHours": 3,
+    "gpuHoursLostPerHour": 3.2,
+    "sloBreach": false
+   },
+   "startUtc": "2026-11-30T04:00:00Z",
+   "endUtc": "2026-12-01T08:00:00Z"
+  }
+ ],
+ "changes": [
+  {
+   "at": 10,
+   "node": "h100-03",
+   "text": "ft-legal-v2 relaunched from checkpoint with new launcher config (config diff: --bf16 removed, --tf32 false)",
+   "atUtc": "2026-11-24T18:00:00Z"
+  },
+  {
+   "at": 19.75,
+   "node": "h100-04",
+   "text": "Scheduled burn-in (dcgmi diag -r 3 and stress) after fan replacement, 4 h",
+   "atUtc": "2026-11-25T03:45:00Z"
+  },
+  {
+   "at": 59.75,
+   "node": "l40s-02",
+   "text": "GPU 7 cordoned and drained for driver upgrade to 560.35.03, 3 h",
+   "atUtc": "2026-11-26T19:45:00Z"
+  },
+  {
+   "at": 87.5,
+   "node": "h100-01",
+   "text": "svc-llm-70b image v1.8.2 rolled out to replica h100-01 GPUs 4-7 (canary)",
+   "atUtc": "2026-11-27T23:30:00Z"
+  },
+  {
+   "at": 129.5,
+   "node": "l40s-02",
+   "text": "Embedding backfill of the product catalogue started (batch, 2 days)",
+   "atUtc": "2026-11-29T17:30:00Z"
+  }
+ ],
+ "cveCheck": {
+  "cve": "CVE-2024-0132",
+  "component": "NVIDIA Container Toolkit",
+  "affectedUpTo": "1.16.1",
+  "fixedIn": "1.16.2",
+  "nvd": {
+   "published": "2024-09-26",
+   "nvdBaseScore": 8.3,
+   "nvdSeverity": "HIGH",
+   "cnaBaseScore": 9,
+   "cnaSeverity": "CRITICAL",
+   "cna": "psirt@nvidia.com"
+  },
+  "policy": "CVSS >= 9.0: patch within 48 h; CVSS >= 7.0: patch within 7 days; below: next maintenance window."
+ }
+}

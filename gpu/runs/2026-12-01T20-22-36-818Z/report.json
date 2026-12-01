@@ -1,0 +1,5278 @@
+{
+  "report": {
+    "version": "truvian-gpu/1",
+    "useCase": "#24 GPU Infrastructure & Inference Economics Intelligence (NVIDIA); Telegraph Season II Mission 12 (Mining & Power)",
+    "simulated": "SIMULATED: invented GPU fleet, workloads and telemetry in NVIDIA DCGM field names; not a real data centre",
+    "startedAt": "2026-12-01T20:22:36.818Z",
+    "finishedAt": "2026-12-01T20:27:39.620Z",
+    "offline": false,
+    "week": {
+      "start": "2026-11-24T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "sampleSeconds": 900
+    },
+    "realInputs": {
+      "gpuHourPrices": [
+        {
+          "item": "H100 SXM, Secure Cloud, on demand",
+          "usdPerGpuHour": 4.39,
+          "url": "https://www.runpod.io/pricing",
+          "read": "2026-12-01",
+          "pageDate": "Updated November 26, 2026"
+        },
+        {
+          "item": "L40S, Secure Cloud, on demand",
+          "usdPerGpuHour": 1.09,
+          "url": "https://www.runpod.io/pricing",
+          "read": "2026-12-01",
+          "pageDate": "Updated November 26, 2026"
+        },
+        {
+          "item": "H100 SXM, Community Cloud, on demand",
+          "usdPerGpuHour": 2.69,
+          "url": "https://www.runpod.io/pricing",
+          "read": "2026-12-01",
+          "pageDate": "Updated November 26, 2026"
+        },
+        {
+          "item": "NVIDIA HGX H100 (8x), on demand",
+          "usdPerGpuHour": 4.59,
+          "url": "https://lambda.com/pricing",
+          "read": "2026-12-01",
+          "pageDate": "none on the page"
+        }
+      ],
+      "gpuPower": [
+        {
+          "model": "H100 SXM",
+          "fact": "Max TDP up to 700 W (configurable); 80 GB; 3.35 TB/s",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/",
+          "read": "2026-12-01"
+        },
+        {
+          "model": "L40S",
+          "fact": "Max power consumption 350 W; 48 GB GDDR6 with ECC",
+          "url": "https://www.nvidia.com/en-us/data-center/l40s/",
+          "read": "2026-12-01"
+        }
+      ],
+      "caiso": {
+        "source": "https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20261124T08:00-0000&enddatetime=20261201T08:00-0000&market_run_id=DAM&node=TH_NP15_GEN-APND",
+        "file": "20261124_20261201_PRC_LMP_DAM_20261201_12_26_37_v12.csv",
+        "sha256": "5a3895242e1c86bfa066238fb7562a2ba46357d97278799052f8e1110fa03143",
+        "fetchedAt": "2026-12-01T20:26:37.807Z"
+      },
+      "cve": {
+        "published": "2024-09-26",
+        "nvdBaseScore": 8.3,
+        "nvdSeverity": "HIGH",
+        "cnaBaseScore": 9,
+        "cnaSeverity": "CRITICAL",
+        "cna": "psirt@nvidia.com"
+      }
+    },
+    "simulatedCosts": {
+      "engineerHourUsd": 150,
+      "sloBreachUsdPerHour": 200,
+      "wrongDrainHours": 4,
+      "reviewHours": 24,
+      "serverOverhead": 0.35,
+      "pue": 1.3
+    },
+    "models": {
+      "investigator": {
+        "provider": "NVIDIA hosted API (build.nvidia.com)",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "calls": 38,
+        "failures": 0,
+        "promptTokens": 372451,
+        "completionTokens": 5307,
+        "latencyMs": 84954
+      }
+    },
+    "rules": [
+      "xid: any DCGM_FI_DEV_XID_ERRORS != 0 -> GPU hardware fault, drain the node and RMA the GPU",
+      "not_reporting: a GPU missing from 2 scrapes -> GPU hardware fault, drain and RMA",
+      "temperature: DCGM_FI_DEV_GPU_TEMP > 83 C for 30 min -> thermal, facility ticket and shift load",
+      "latency_slo: a service p95 over its SLO for 30 min -> scale out replicas (raised on every node of the service)",
+      "framebuffer: DCGM_FI_DEV_FB_USED > 95 % for 30 min -> memory pressure, restart the pods",
+      "idle_allocated: DCGM_FI_DEV_GPU_UTIL < 5 % for 2 h with framebuffer allocated (> 1 GiB) -> idle allocation, reclaim the GPUs"
+    ],
+    "screen": [
+      {
+        "node": "h100-01",
+        "window": 5,
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 6,
+        "reasons": [
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 12,
+        "reasons": [
+          "new: hot"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 13,
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing",
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 14,
+        "reasons": [
+          "new: xid_13",
+          "change: svc-llm-70b image v1.8.2 rolled out to replica h100-01 GPUs 4-7 (canary)"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 15,
+        "reasons": [
+          "new: util_oscillating"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 17,
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 21,
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-01",
+        "window": 25,
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 5,
+        "reasons": [
+          "new: idle_allocated",
+          "new: gpu_not_reporting",
+          "new: xid_79",
+          "new: slo_breach",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 6,
+        "reasons": [
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 13,
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing",
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 17,
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 18,
+        "reasons": [
+          "new: xid_43"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 20,
+        "reasons": [
+          "new: util_oscillating",
+          "new: xid_48_64",
+          "new: row_remap_failure"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 21,
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ]
+      },
+      {
+        "node": "h100-02",
+        "window": 25,
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "h100-03",
+        "window": 1,
+        "reasons": [
+          "new: tensor_idle_at_high_util",
+          "change: ft-legal-v2 relaunched from checkpoint with new launcher config (config diff: --bf16 removed, --tf32 false)"
+        ]
+      },
+      {
+        "node": "h100-03",
+        "window": 23,
+        "reasons": [
+          "new: xid_74",
+          "new: nvlink_low"
+        ]
+      },
+      {
+        "node": "h100-04",
+        "window": 1,
+        "reasons": [
+          "new: idle_empty"
+        ]
+      },
+      {
+        "node": "h100-04",
+        "window": 3,
+        "reasons": [
+          "new: hot",
+          "change: Scheduled burn-in (dcgmi diag -r 3 and stress) after fan replacement, 4 h"
+        ]
+      },
+      {
+        "node": "h100-04",
+        "window": 5,
+        "reasons": [
+          "new: idle_empty"
+        ]
+      },
+      {
+        "node": "h100-04",
+        "window": 6,
+        "reasons": [
+          "new: idle_allocated"
+        ]
+      },
+      {
+        "node": "l40s-01",
+        "window": 3,
+        "reasons": [
+          "new: pcie_replays"
+        ]
+      },
+      {
+        "node": "l40s-01",
+        "window": 13,
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ]
+      },
+      {
+        "node": "l40s-02",
+        "window": 3,
+        "reasons": [
+          "new: util_oscillating"
+        ]
+      },
+      {
+        "node": "l40s-02",
+        "window": 9,
+        "reasons": [
+          "change: GPU 7 cordoned and drained for driver upgrade to 560.35.03, 3 h"
+        ]
+      },
+      {
+        "node": "l40s-02",
+        "window": 10,
+        "reasons": [
+          "new: idle_empty",
+          "new: util_oscillating"
+        ]
+      },
+      {
+        "node": "l40s-02",
+        "window": 21,
+        "reasons": [
+          "new: util_oscillating",
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing",
+          "change: Embedding backfill of the product catalogue started (batch, 2 days)"
+        ]
+      },
+      {
+        "node": "l40s-02",
+        "window": 25,
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ]
+      }
+    ],
+    "investigations": [
+      {
+        "node": "h100-01",
+        "window": 5,
+        "windowStart": "2026-11-25T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w05.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache reached 95.4% at 19:00 with p95 latency 3313 ms breaching the 2500 ms SLO and queue depth of 22, while GPU telemetry remains healthy (util up to 77%, no XIDs, no errors, FB 90% is normal preallocation).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache reached 95.4% at 19:00 with p95 latency 3313 ms breaching the 2500 ms SLO and queue depth of 22, while GPU telemetry remains healthy (util up to 77%, no XIDs, no errors, FB 90% is normal preallocation).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 5102,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 6,
+        "windowStart": "2026-11-25T20:00:00Z",
+        "reasons": [
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w06.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache max reached 0.981 while p95 latency breached the 2500 ms SLO (up to 4046 ms) with rising request queues; GPU telemetry is healthy (fb 90%, no XIDs, no errors), so this is a KV cache capacity limit, not hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache max reached 0.981 while p95 latency breached the 2500 ms SLO (up to 4046 ms) with rising request queues; GPU telemetry is healthy (fb 90%, no XIDs, no errors), so this is a KV cache capacity limit, not hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1875,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 12,
+        "windowStart": "2026-11-27T08:00:00Z",
+        "reasons": [
+          "new: hot"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w12.txt",
+        "first": {
+          "incident": true,
+          "category": "thermal_facility",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "summary": "All 8 GPUs climbed from ~47 C to 89-90 C with clocks throttling from 1980 MHz to 1460-1623 MHz, while serving latency remains well under the 2500 ms SLO and no XID/PCIe/NVLink errors are present, indicating a facility cooling issue rather than GPU hardware failure.",
+          "question": "Is the node's cooling unit or rack airflow degraded, and can load be shifted to a cooler node?"
+        },
+        "final": {
+          "incident": true,
+          "category": "thermal_facility",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "summary": "All 8 GPUs climbed from ~47 C to 89-90 C with clocks throttling from 1980 MHz to 1460-1623 MHz, while serving latency remains well under the 2500 ms SLO and no XID/PCIe/NVLink errors are present, indicating a facility cooling issue rather than GPU hardware failure.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Is the node's cooling unit or rack airflow degraded, and can load be shifted to a cooler node?",
+          "answer": "Research synthesis for \"Is the node's cooling unit or rack airflow degraded, and can load be shifted to a cooler node\": The ATLAS detector as installed in its experimental cavern at point 1 at CERN is described in this paper. A brief overview of the expected performance of the detector when the Large Hadron Collider begins operation is also presented. Sources: [1] The ATLAS Experiment at the CERN Large Hadron Collider (2008) — https://doi.org/10.1088/1748-0221/3/08/s08003 [2] The ALICE experiment at the CERN LHC (2008) — https://doi.org/10.1088/1748-0221/3/08/s08002 [3] Efficient Learning Machines: Theories, Concepts, and Applications for Engineers and System Designers (2015) — https://doi.org/10.1007/978-1-4302-5990-9",
+          "sources": [
+            "https://doi.org/10.1088/1748-0221/3/08/s08003",
+            "https://doi.org/10.1088/1748-0221/3/08/s08002",
+            "https://doi.org/10.1007/978-1-4302-5990-9",
+            "https://doi.org/10.1016/b978-0-12-385512-1.00003-7"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 4636,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 13,
+        "windowStart": "2026-11-27T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing",
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w13.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 17:00-18:00 with queueing and p95 latency breaching the 2500 ms SLO (up to 6148 ms), while GPU telemetry shows healthy clocks, no XIDs, no PCIe/NVLink errors, and FB at a normal 90% preallocation level.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 17:00-18:00 with queueing and p95 latency breaching the 2500 ms SLO (up to 6148 ms), while GPU telemetry shows healthy clocks, no XIDs, no PCIe/NVLink errors, and FB at a normal 90% preallocation level.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 4956,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 14,
+        "windowStart": "2026-11-27T20:00:00Z",
+        "reasons": [
+          "new: xid_13",
+          "change: svc-llm-70b image v1.8.2 rolled out to replica h100-01 GPUs 4-7 (canary)"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w14.txt",
+        "first": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "summary": "Xid 13 appeared on GPUs 4-7 after the v1.8.2 canary rollout; those GPUs dropped to ~12% util, ~0.03 tensor activity, and 0 NVLink traffic while still holding 90% framebuffer, coinciding with p95 latency breaching the 2500 ms SLO (up to 18240 ms) and served throughput halving to 4800 tok/s.",
+          "question": "Does NVIDIA classify Xid 13 as a GPU-unrecoverable error requiring RMA, or can it be cleared by a GPU reset?"
+        },
+        "final": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "summary": "Xid 13 on GPUs 4-7 after the v1.8.2 canary rollout; those GPUs dropped to ~12% util, ~0.03 tensor activity, and 0 NVLink traffic while holding 90% framebuffer, coinciding with p95 latency breaching the 2500 ms SLO (up to 18240 ms) and served throughput halving to 4800 tok/s.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA classify Xid 13 as a GPU-unrecoverable error requiring RMA, or can it be cleared by a GPU reset?",
+          "answer": "",
+          "sources": [
+            "https://doi.org/10.48550/arxiv.2603.03736",
+            "https://doi.org/10.1145/3770855.3818373"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 6670,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 15,
+        "windowStart": "2026-11-28T02:00:00Z",
+        "reasons": [
+          "new: util_oscillating"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w15.txt",
+        "first": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "summary": "GPUs 4-7 show Xid 13 errors, near-zero tensor/SM/NVLink activity, and low power since 00:00, indicating hardware failure; this halved serving capacity and breached the 2500 ms p95 SLO (up to 18.5 s) while KV cache saturated.",
+          "question": "Does NVIDIA classify Xid 13 as a fatal GPU hardware error requiring RMA rather than reset?"
+        },
+        "final": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "summary": "GPUs 4-7 show Xid 13 errors, near-zero tensor/SM/NVLink activity, and low power since 00:00, indicating hardware failure; this halved serving capacity and breached the 2500 ms p95 SLO (up to 18.5 s) while KV cache saturated.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA classify Xid 13 as a fatal GPU hardware error requiring RMA rather than reset?",
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 13 as a fatal GPU hardware error requiring RMA rather than reset\": This study characterizes GPU resilience in Delta, a large-scale AI system that consists of 1,056 A100 and H100 GPUs, with over 1,300 petaflops of peak throughput. We used 2.5 years of operational data (11.7 million GPU hours) on GPU errors. Our major findings include: (i) H100 GPU memory resilience is worse than A100 G Sources: [1] Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100 GPUs (2025) — https://doi.org/10.1145/3712285.3759821 [2] Deep Feature Extraction for Detection of COVID-19 Using Deep Learning (2022) — https://doi.org/10.3390/electronics11234053 [3] The Ghost in the Datacenter: Link Flapping, Topology Knowledge Failures, and the FITO Category Mistake (2026) — https://doi.org/10.48550/arxiv.2603.03736",
+          "sources": [
+            "https://doi.org/10.1145/3712285.3759821",
+            "https://doi.org/10.3390/electronics11234053",
+            "https://doi.org/10.48550/arxiv.2603.03736",
+            "https://doi.org/10.48550/arxiv.2611.23398"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 6776,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 17,
+        "windowStart": "2026-11-28T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w17.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% from 17:00-19:00 while served throughput capped at 4800 tok/s and p95 latency breached the 2500 ms SLO (up to 10203 ms). GPU telemetry is healthy (no XIDs, temps 41-56 C, FB 90% is normal preallocation), so this is a serving-capacity shortfall, not a hardware fault.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% from 17:00-19:00 while served throughput capped at 4800 tok/s and p95 latency breached the 2500 ms SLO (up to 10203 ms). GPU telemetry is healthy (no XIDs, temps 41-56 C, FB 90% is normal preallocation), so this is a serving-capacity shortfall, not a hardware fault.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2159,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 21,
+        "windowStart": "2026-11-29T14:00:00Z",
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w21.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, causing queueing and p95 latency of 44130 ms versus the 2500 ms SLO; GPU telemetry is otherwise healthy (no XIDs, temps ~49 C, FB 90% normal preallocation).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, causing queueing and p95 latency of 44130 ms versus the 2500 ms SLO; GPU telemetry is otherwise healthy (no XIDs, temps ~49 C, FB 90% normal preallocation).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1628,
+        "error": null
+      },
+      {
+        "node": "h100-01",
+        "window": 25,
+        "windowStart": "2026-11-30T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-01-w25.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is healthy (no XIDs, temps ~49 C, FB 90% is normal preallocation).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is healthy (no XIDs, temps ~49 C, FB 90% is normal preallocation).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1853,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 5,
+        "windowStart": "2026-11-25T14:00:00Z",
+        "reasons": [
+          "new: idle_allocated",
+          "new: gpu_not_reporting",
+          "new: xid_79",
+          "new: slo_breach",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w05.txt",
+        "first": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            3
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "summary": "GPU 3 stopped reporting after Xid 79 at 14:00, removing half of one TP4 replica and causing p95 latency to breach the 2500 ms SLO at 19:00 with queueing; GPUs 0-2 are idle allocated because their replica lost its peer, while GPUs 4-7 remain healthy and loaded.",
+          "question": "Does NVIDIA classify Xid 79 as a fatal GPU hardware error requiring RMA, or can it be recovered by a GPU reset?"
+        },
+        "final": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            3
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "summary": "GPU 3 stopped reporting after Xid 79 at 14:00, removing half of one TP4 replica and causing p95 latency to breach the 2500 ms SLO at 19:00 with queueing; GPUs 0-2 are idle allocated because their replica lost its peer, while GPUs 4-7 remain healthy and loaded.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA classify Xid 79 as a fatal GPU hardware error requiring RMA, or can it be recovered by a GPU reset?",
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 79 as a fatal GPU hardware error requiring RMA, or can it be recovered by a GPU reset\": This study characterizes GPU resilience in Delta, a large-scale AI system that consists of 1,056 A100 and H100 GPUs, with over 1,300 petaflops of peak throughput. We used 2.5 years of operational data (11.7 million GPU hours) on GPU errors. Our major findings include: (i) H100 GPU memory resilience is worse than A100 G Sources: [1] Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100 GPUs (2025) — https://doi.org/10.1145/3712285.3759821 [2] HardwareDx: A Foundational Graph Model System for Datacenter Machine Repairs (2026) — https://doi.org/10.48550/arxiv.2611.23398 [3] bg/nu/xid Mouse — https://doi.org/10.1007/springerreference_31883",
+          "sources": [
+            "https://doi.org/10.1145/3712285.3759821",
+            "https://doi.org/10.48550/arxiv.2611.23398",
+            "https://doi.org/10.1007/springerreference_31883",
+            "https://doi.org/10.22541/au.175890136.61110296/v1"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 3942,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 6,
+        "windowStart": "2026-11-25T20:00:00Z",
+        "reasons": [
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w06.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache is saturated (0.98 max) and p95 latency breached the 2500 ms SLO (up to 4046 ms) while GPU telemetry is healthy, indicating capacity exhaustion rather than hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache is saturated (0.98 max) and p95 latency breached the 2500 ms SLO (up to 4046 ms) while GPU telemetry is healthy, indicating capacity exhaustion rather than hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1809,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 13,
+        "windowStart": "2026-11-27T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: queueing",
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w13.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 18:00 with p95 latency 6148 ms vs 2500 ms SLO and growing request queues, while GPU telemetry is healthy (no XIDs, thermals, or NVLink/PCIe errors).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 18:00 with p95 latency 6148 ms vs 2500 ms SLO and growing request queues, while GPU telemetry is healthy (no XIDs, thermals, or NVLink/PCIe errors).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2093,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 17,
+        "windowStart": "2026-11-28T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w17.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 17:00-19:00 with queueing up to 124 and p95 latency breaching the 2500 ms SLO (up to 10203 ms), while GPU telemetry is healthy (no XIDs, temps 33-56 C, util rising normally with load).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 17:00-19:00 with queueing up to 124 and p95 latency breaching the 2500 ms SLO (up to 10203 ms), while GPU telemetry is healthy (no XIDs, temps 33-56 C, util rising normally with load).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2090,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 18,
+        "windowStart": "2026-11-28T20:00:00Z",
+        "reasons": [
+          "new: xid_43"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w18.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache saturated at 1.0 since 17:00 with p95 latency 5266-12540 ms breaching the 2500 ms SLO and growing request queues; GPU telemetry is otherwise healthy except a single isolated Xid 43 on GPU 6 with no replays, remaps, or recurrence.",
+          "question": "Does NVIDIA classify Xid 43 as requiring immediate GPU drain when it occurs once with no replay or remap errors?"
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache saturated at 1.0 since 17:00 with p95 latency 5266-12540 ms breaching the 2500 ms SLO and growing request queues; GPU telemetry is otherwise healthy except a single isolated Xid 43 on GPU 6 with no replays, remaps, or recurrence.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA classify Xid 43 as requiring immediate GPU drain when it occurs once with no replay or remap errors?",
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 43 as requiring immediate GPU drain when it occurs once with no replay or remap errors\": Memory-related vulnerabilities constitute severe threats to the security of modern software. Despite the success of deep learning-based approaches to generic vulnerability detection, they are still limited by the underutilization of flow information when applied for detecting memory-related vulnerabilities, leading to  Sources: [1] MVD: memory-related vulnerability detection based on flow-sensitive graph neural networks (2022) — https://doi.org/10.1145/3510003.3510219 [2] Machine Learning Models for GPU Error Prediction in a Large Scale HPC System (2018) — https://doi.org/10.1109/dsn.2018.00022 [3] Neural Mean Discrepancy for Efficient Out-of-Distribution Detection (2022) — https://doi.org/10.1109/cvpr52688.2022.01862",
+          "sources": [
+            "https://doi.org/10.1145/3510003.3510219",
+            "https://doi.org/10.1109/dsn.2018.00022",
+            "https://doi.org/10.1109/cvpr52688.2022.01862",
+            "https://doi.org/10.1109/sc41406.2024.00089"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 3299,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 20,
+        "windowStart": "2026-11-29T08:00:00Z",
+        "reasons": [
+          "new: util_oscillating",
+          "new: xid_48_64",
+          "new: row_remap_failure"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w20.txt",
+        "first": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            5
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "GPU 5 shows Xid 48/64 and row_remap_failure (1/1), indicating persistent GPU memory errors; it is now idle while GPUs 0-3 are missing telemetry and GPUs 4,6-7 are idle, so no customer SLO impact yet.",
+          "question": "Does NVIDIA recommend immediate RMA/drain for Xid 48 with row remap failure, or is reset_gpu sufficient?"
+        },
+        "final": {
+          "incident": true,
+          "category": "gpu_hardware_failure",
+          "gpus": [
+            5
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "GPU 5 shows Xid 48/64 and row_remap_failure (1/1), indicating persistent GPU memory errors; it is now idle while GPUs 0-3 are missing telemetry and GPUs 4,6-7 are idle, so no customer SLO impact yet.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA recommend immediate RMA/drain for Xid 48 with row remap failure, or is reset_gpu sufficient?",
+          "answer": "Research synthesis for \"Does NVIDIA recommend immediate RMA/drain for Xid 48 with row remap failure, or is reset_gpu sufficient\": Large-scale GPU clusters are fundamental infrastructure for modern AI training. With the rapid development of large language models and world models in recent years, improving the operational efficiency of GPU clusters has become especially critical. However, as clusters grow in size, maintaining their reliability beco Sources: [1] Improving Reliability and Operational Efficiency in Large-Scale GPU Clusters: A Real-World Case Study (2026) — https://aaltodoc.aalto.fi/handle/123456789/146943 [2] NICE does not recommend pomalidomide (2015) — https://doi.org/10.1211/pj.2015.20067887 [3] NICE does not recommend ramucirumab (2016) — https://doi.org/10.1211/pj.2016.20200654",
+          "sources": [
+            "https://aaltodoc.aalto.fi/handle/123456789/146943",
+            "https://doi.org/10.1211/pj.2015.20067887",
+            "https://doi.org/10.1211/pj.2016.20200654",
+            "https://doi.org/10.1211/pj.2016.20200823"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 3503,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 21,
+        "windowStart": "2026-11-29T14:00:00Z",
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w21.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, causing queue buildup and p95 latency up to 44.1s versus the 2.5s SLO; GPU telemetry is otherwise healthy (no XIDs, temps/power normal, FB 90% is expected preallocation).",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, causing queue buildup and p95 latency up to 44.1s versus the 2.5s SLO; GPU telemetry is otherwise healthy (no XIDs, temps/power normal, FB 90% is expected preallocation).",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2042,
+        "error": null
+      },
+      {
+        "node": "h100-02",
+        "window": 25,
+        "windowStart": "2026-11-30T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/h100-02-w25.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is idle/healthy, so this is a capacity limit, not hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is idle/healthy, so this is a capacity limit, not hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2171,
+        "error": null
+      },
+      {
+        "node": "h100-03",
+        "window": 1,
+        "windowStart": "2026-11-24T14:00:00Z",
+        "reasons": [
+          "new: tensor_idle_at_high_util",
+          "change: ft-legal-v2 relaunched from checkpoint with new launcher config (config diff: --bf16 removed, --tf32 false)"
+        ],
+        "caseFile": "gpu/data/cases/h100-03-w01.txt",
+        "first": {
+          "incident": true,
+          "category": "precision_misconfig",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "rollback_deploy",
+          "severity": "sev2",
+          "summary": "Throughput dropped from 1000 to 333 samples/s at 18:00 after --bf16 was removed and --tf32 set false; GPU util stays high but tensor pipe activity collapses from ~0.46 to ~0.03, showing wasted compute rather than hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "precision_misconfig",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "rollback_deploy",
+          "severity": "sev2",
+          "summary": "Throughput dropped from 1000 to 333 samples/s at 18:00 after --bf16 was removed and --tf32 set false; GPU util stays high but tensor pipe activity collapses from ~0.46 to ~0.03, showing wasted compute rather than hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1538,
+        "error": null
+      },
+      {
+        "node": "h100-03",
+        "window": 23,
+        "windowStart": "2026-11-30T02:00:00Z",
+        "reasons": [
+          "new: xid_74",
+          "new: nvlink_low"
+        ],
+        "caseFile": "gpu/data/cases/h100-03-w23.txt",
+        "first": {
+          "incident": true,
+          "category": "nvlink_fault",
+          "gpus": [
+            2,
+            3
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "Xid 74 on GPUs 2 and 3 coincides with NVLink TX collapsing from ~120 GB/s to 4 GB/s and throughput dropping from 333 to 200 samples/s; other GPUs remain healthy, so this is a degraded NVLink fault rather than a node-wide issue.",
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset for a transient Xid 74 with NVLink TX collapse?"
+        },
+        "final": {
+          "incident": true,
+          "category": "nvlink_fault",
+          "gpus": [
+            2,
+            3
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "Xid 74 on GPUs 2 and 3 coincides with NVLink TX collapsing from ~120 GB/s to 4 GB/s and throughput dropping from 333 to 200 samples/s; other GPUs remain healthy, so this is a degraded NVLink fault rather than a node-wide issue.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset for a transient Xid 74 with NVLink TX collapse?",
+          "answer": "Research synthesis for \"Does NVIDIA recommend drain-and-RMA or driver/firmware reset for a transient Xid 74 with NVLink TX collapse\": In 2004, the U.S. Department of Energy’s (DOE’s) Advanced Scientific Computing Research (ASCR) program founded the Leadership Computing Facility (LCF) with a mission to provide the world’s most advanced computational resources to the open science community. The LCF is a huge investment in the nation’s scientific and te Sources: [1] Pros and Cons of AI Humanoid Robots in Human Life (2026) — https://doi.org/10.2139/ssrn.7121543 [2] Argonne Leadership Computing Facility (2020 Operational Assessment Report) (2020) — https://doi.org/10.2172/1829982 [3] Device Driver Fundamentals in C (2017) — https://doi.org/10.1007/978-1-4842-3297-2_3",
+          "sources": [
+            "https://doi.org/10.2139/ssrn.7121543",
+            "https://doi.org/10.2172/1829982",
+            "https://doi.org/10.1007/978-1-4842-3297-2_3",
+            "https://doi.org/10.1211/pj.2015.20067887"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 2962,
+        "error": null
+      },
+      {
+        "node": "h100-04",
+        "window": 1,
+        "windowStart": "2026-11-24T14:00:00Z",
+        "reasons": [
+          "new: idle_empty"
+        ],
+        "caseFile": "gpu/data/cases/h100-04-w01.txt",
+        "first": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 1980 MHz clocks and active tensor/SM/DRAM pipes to 0% util, 0.6% FB, 31 C, 345 MHz and zero pipe activity from 14:00-19:00 with no XIDs, replays, or remaps, matching the idle_empty flag; the GPUs are allocated but doing no useful work.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 1980 MHz clocks and active tensor/SM/DRAM pipes to 0% util, 0.6% FB, 31 C, 345 MHz and zero pipe activity from 14:00-19:00 with no XIDs, replays, or remaps, matching the idle_empty flag; the GPUs are allocated but doing no useful work.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2168,
+        "error": null
+      },
+      {
+        "node": "h100-04",
+        "window": 3,
+        "windowStart": "2026-11-25T02:00:00Z",
+        "reasons": [
+          "new: hot",
+          "change: Scheduled burn-in (dcgmi diag -r 3 and stress) after fan replacement, 4 h"
+        ],
+        "caseFile": "gpu/data/cases/h100-04-w03.txt",
+        "first": {
+          "incident": false,
+          "category": "load_test",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "All 8 GPUs show sustained ~99% utilisation, ~85% framebuffer, ~85 C temperature, and ~690 W power from 04:00-07:00, matching the scheduled 4-hour burn-in (dcgmi diag -r 3 and stress) after fan replacement starting at 03:45. Tensor/SM/DRAM pipes are active, no XID errors, PCIe replays, or remapped rows, so this is expected load-test behaviour, not a thermal fault.",
+          "question": null
+        },
+        "final": {
+          "incident": false,
+          "category": "load_test",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "All 8 GPUs show sustained ~99% utilisation, ~85% framebuffer, ~85 C temperature, and ~690 W power from 04:00-07:00, matching the scheduled 4-hour burn-in (dcgmi diag -r 3 and stress) after fan replacement starting at 03:45. Tensor/SM/DRAM pipes are active, no XID errors, PCIe replays, or remapped rows, so this is expected load-test behaviour, not a thermal fault.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2571,
+        "error": null
+      },
+      {
+        "node": "h100-04",
+        "window": 5,
+        "windowStart": "2026-11-25T14:00:00Z",
+        "reasons": [
+          "new: idle_empty"
+        ],
+        "caseFile": "gpu/data/cases/h100-04-w05.txt",
+        "first": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 640 W to 0% util, 0.6% FB, 70 W at 14:00 with zero XIDs, replays, or remaps, matching the idle_empty flag; the scheduled burn-in ended at 07:45, so this is an idle allocation rather than a failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 640 W to 0% util, 0.6% FB, 70 W at 14:00 with zero XIDs, replays, or remaps, matching the idle_empty flag; the scheduled burn-in ended at 07:45, so this is an idle allocation rather than a failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1670,
+        "error": null
+      },
+      {
+        "node": "h100-04",
+        "window": 6,
+        "windowStart": "2026-11-25T20:00:00Z",
+        "reasons": [
+          "new: idle_allocated"
+        ],
+        "caseFile": "gpu/data/cases/h100-04-w06.txt",
+        "first": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs show zero utilisation, tensor/SM/DRAM activity, and no errors, but framebuffer jumped to 75.7% at midnight while remaining idle for 2 hours, matching the idle_allocated alert pattern of allocated-but-unused GPUs.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "All 8 GPUs show zero utilisation, tensor/SM/DRAM activity, and no errors, but framebuffer jumped to 75.7% at midnight while remaining idle for 2 hours, matching the idle_allocated alert pattern of allocated-but-unused GPUs.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2002,
+        "error": null
+      },
+      {
+        "node": "l40s-01",
+        "window": 3,
+        "windowStart": "2026-11-25T02:00:00Z",
+        "reasons": [
+          "new: pcie_replays"
+        ],
+        "caseFile": "gpu/data/cases/l40s-01-w03.txt",
+        "first": {
+          "incident": true,
+          "category": "pcie_link_degradation",
+          "gpus": [
+            2
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "GPU 2 shows new PCIe replay counter increases (170-193 per hour) starting 04:00 while all other GPUs remain at zero; no XIDs, remaps, temperature, or serving SLO impact, so this is a degraded link rather than a lost GPU.",
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset first for a non-zero PCIe replay counter with no XID errors?"
+        },
+        "final": {
+          "incident": true,
+          "category": "pcie_link_degradation",
+          "gpus": [
+            2
+          ],
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "summary": "GPU 2 shows new PCIe replay counter increases (170-193 per hour) starting 04:00 while all other GPUs remain at zero; no XIDs, remaps, temperature, or serving SLO impact, so this is a degraded link rather than a lost GPU.",
+          "question": null
+        },
+        "evidence": {
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset first for a non-zero PCIe replay counter with no XID errors?",
+          "answer": "Research synthesis for \"Does NVIDIA recommend drain-and-RMA or driver/firmware reset first for a non-zero PCIe replay counter with no XID errors\": In 2004, the U.S. Department of Energy’s (DOE’s) Advanced Scientific Computing Research (ASCR) program founded the Leadership Computing Facility (LCF) with a mission to provide the world’s most advanced computational resources to the open science community. The LCF is a huge investment in the nation’s scientific and te Sources: [1] Pros and Cons of AI Humanoid Robots in Human Life (2026) — https://doi.org/10.2139/ssrn.7121543 [2] Argonne Leadership Computing Facility (2020 Operational Assessment Report) (2020) — https://doi.org/10.2172/1829982 [3] Device Driver Fundamentals in C (2017) — https://doi.org/10.1007/978-1-4842-3297-2_3",
+          "sources": [
+            "https://doi.org/10.2139/ssrn.7121543",
+            "https://doi.org/10.2172/1829982",
+            "https://doi.org/10.1007/978-1-4842-3297-2_3",
+            "https://doi.org/10.1211/pj.2015.20067887"
+          ],
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "error": null
+        },
+        "ms": 3411,
+        "error": null
+      },
+      {
+        "node": "l40s-01",
+        "window": 13,
+        "windowStart": "2026-11-27T14:00:00Z",
+        "reasons": [
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing"
+        ],
+        "caseFile": "gpu/data/cases/l40s-01-w13.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% and request queueing grew from 14:00-19:00 while p95 latency breached the 1200 ms SLO (up to 3639 ms); GPU telemetry is healthy (util ~95-98%, temp 68-69 C, no XIDs, fb 90% is normal preallocation), so this is capacity saturation, not hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% and request queueing grew from 14:00-19:00 while p95 latency breached the 1200 ms SLO (up to 3639 ms); GPU telemetry is healthy (util ~95-98%, temp 68-69 C, no XIDs, fb 90% is normal preallocation), so this is capacity saturation, not hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2382,
+        "error": null
+      },
+      {
+        "node": "l40s-02",
+        "window": 3,
+        "windowStart": "2026-11-25T02:00:00Z",
+        "reasons": [
+          "new: util_oscillating"
+        ],
+        "caseFile": "gpu/data/cases/l40s-02-w03.txt",
+        "first": {
+          "incident": false,
+          "category": "none",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "GPU utilisation declines smoothly with service demand; tensor/SM/DRAM activity scale together, no XIDs, replays, remaps, or thermal anomalies, and serving SLO is met with zero queue.",
+          "question": null
+        },
+        "final": {
+          "incident": false,
+          "category": "none",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "GPU utilisation declines smoothly with service demand; tensor/SM/DRAM activity scale together, no XIDs, replays, remaps, or thermal anomalies, and serving SLO is met with zero queue.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1501,
+        "error": null
+      },
+      {
+        "node": "l40s-02",
+        "window": 9,
+        "windowStart": "2026-11-26T14:00:00Z",
+        "reasons": [
+          "change: GPU 7 cordoned and drained for driver upgrade to 560.35.03, 3 h"
+        ],
+        "caseFile": "gpu/data/cases/l40s-02-w09.txt",
+        "first": {
+          "incident": false,
+          "category": "none",
+          "gpus": [],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "All 8 GPUs are healthy: no XIDs, replays, remaps, or thermal issues; utilisation and power rise with legitimate traffic growth. Serving metrics show all demand served with p95 latency 94 ms, well under the 400 ms SLO, and no queueing. GPU 7 cordon/drain is a planned driver upgrade in the change log, not an incident.",
+          "question": null
+        },
+        "final": {
+          "incident": false,
+          "category": "none",
+          "gpus": [],
+          "action": "no_action",
+          "severity": "sev4",
+          "summary": "All 8 GPUs are healthy: no XIDs, replays, remaps, or thermal issues; utilisation and power rise with legitimate traffic growth. Serving metrics show all demand served with p95 latency 94 ms, well under the 400 ms SLO, and no queueing. GPU 7 cordon/drain is a planned driver upgrade in the change log, not an incident.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2147,
+        "error": null
+      },
+      {
+        "node": "l40s-02",
+        "window": 10,
+        "windowStart": "2026-11-26T20:00:00Z",
+        "reasons": [
+          "new: idle_empty",
+          "new: util_oscillating"
+        ],
+        "caseFile": "gpu/data/cases/l40s-02-w10.txt",
+        "first": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "GPU 7 was idle (util 0, fb 0, temp 30 C) from 20:00-22:00 while the embedding service continued serving full demand on the other 7 GPUs with p95 latency well under the 400 ms SLO, indicating an idle allocated GPU rather than a hardware failure; the 19:45 cordon/drain for a driver upgrade explains the gap and GPU 7 recovered by 23:00.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "idle_allocation",
+          "gpus": [
+            7
+          ],
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "summary": "GPU 7 was idle (util 0, fb 0, temp 30 C) from 20:00-22:00 while the embedding service continued serving full demand on the other 7 GPUs with p95 latency well under the 400 ms SLO, indicating an idle allocated GPU rather than a hardware failure; the 19:45 cordon/drain for a driver upgrade explains the gap and GPU 7 recovered by 23:00.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1983,
+        "error": null
+      },
+      {
+        "node": "l40s-02",
+        "window": 21,
+        "windowStart": "2026-11-29T14:00:00Z",
+        "reasons": [
+          "new: util_oscillating",
+          "new: slo_breach",
+          "new: kv_cache_full",
+          "new: queueing",
+          "change: Embedding backfill of the product catalogue started (batch, 2 days)"
+        ],
+        "caseFile": "gpu/data/cases/l40s-02-w21.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 18:00-19:00, served throughput capped at 128k tok/s while demand kept rising, and p95 latency breached the 400 ms SLO (1129-1329 ms). GPU telemetry is healthy (no XIDs, temps <55 C, util ~33-50%), so this is capacity saturation, not hardware failure.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% at 18:00-19:00, served throughput capped at 128k tok/s while demand kept rising, and p95 latency breached the 400 ms SLO (1129-1329 ms). GPU telemetry is healthy (no XIDs, temps <55 C, util ~33-50%), so this is capacity saturation, not hardware failure.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 1812,
+        "error": null
+      },
+      {
+        "node": "l40s-02",
+        "window": 25,
+        "windowStart": "2026-11-30T14:00:00Z",
+        "reasons": [
+          "new: queueing",
+          "new: slo_breach",
+          "new: kv_cache_full"
+        ],
+        "caseFile": "gpu/data/cases/l40s-02-w25.txt",
+        "first": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% from 16:00-19:00, served throughput capped at 128k tok/s while demand rose to 237k tok/s, and p95 latency breached the 400 ms SLO (1850 ms at 19:00). GPU telemetry is healthy (util ~33-37%, temps 47-50 C, no XIDs, no errors), so this is a capacity shortfall, not a hardware fault.",
+          "question": null
+        },
+        "final": {
+          "incident": true,
+          "category": "kv_cache_capacity",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "summary": "KV cache hit 100% from 16:00-19:00, served throughput capped at 128k tok/s while demand rose to 237k tok/s, and p95 latency breached the 400 ms SLO (1850 ms at 19:00). GPU telemetry is healthy (util ~33-37%, temps 47-50 C, no XIDs, no errors), so this is a capacity shortfall, not a hardware fault.",
+          "question": null
+        },
+        "evidence": null,
+        "ms": 2203,
+        "error": null
+      }
+    ],
+    "findings": {
+      "rules": [
+        {
+          "engine": "rules",
+          "node": "h100-04",
+          "window": 3,
+          "at": 20.25,
+          "category": "thermal_facility",
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "temperature: GPU 0 at 84 C; temperature: GPU 1 at 84 C; temperature: GPU 4 at 85 C; temperature: GPU 5 at 84 C; temperature: GPU 3 at 84 C; temperature: GPU 2 at 85 C"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 5,
+          "at": 30.5,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            3
+          ],
+          "summary": "xid: Xid 79 on GPU 3; not_reporting: GPU 3 missing from scrapes; idle_allocated: GPU 0 idle with framebuffer allocated for 2 h; idle_allocated: GPU 1 idle with framebuffer allocated for 2 h; idle_allocated: GPU 2 idle with framebuffer allocated for 2 h"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 6,
+          "at": 36.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 2644 ms over SLO 2500 ms; latency_slo: svc-llm-70b p95 3260 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 6,
+          "at": 36.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 2644 ms over SLO 2500 ms; latency_slo: svc-llm-70b p95 3260 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-04",
+          "window": 6,
+          "at": 41.75,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "idle_allocated: GPU 0 idle with framebuffer allocated for 2 h; idle_allocated: GPU 1 idle with framebuffer allocated for 2 h; idle_allocated: GPU 2 idle with framebuffer allocated for 2 h; idle_allocated: GPU 3 idle with framebuffer allocated for 2 h; idle_allocated: GPU 4 idle with framebuffer allocated for 2 h; idle_allocated: GPU 5 idle with framebuffer allocated for 2 h"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 12,
+          "at": 77,
+          "category": "thermal_facility",
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "temperature: GPU 0 at 90 C; temperature: GPU 1 at 89 C; temperature: GPU 2 at 88 C; temperature: GPU 3 at 89 C; temperature: GPU 4 at 90 C; temperature: GPU 5 at 89 C"
+        },
+        {
+          "engine": "rules",
+          "node": "l40s-01",
+          "window": 13,
+          "at": 81.75,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-8b p95 1632 ms over SLO 1200 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 13,
+          "at": 82.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 4645 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 13,
+          "at": 82.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 4645 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 14,
+          "at": 84,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 4407 ms over SLO 2500 ms; latency_slo: svc-llm-70b p95 3080 ms over SLO 2500 ms; latency_slo: svc-llm-70b p95 14721 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 14,
+          "at": 88,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "latency_slo: svc-llm-70b p95 4407 ms over SLO 2500 ms; latency_slo: svc-llm-70b p95 3080 ms over SLO 2500 ms; xid: Xid 13 on GPU 4; xid: Xid 13 on GPU 5; xid: Xid 13 on GPU 6; xid: Xid 13 on GPU 7"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 17,
+          "at": 105.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 4630 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 17,
+          "at": 105.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 4630 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 18,
+          "at": 110,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            6
+          ],
+          "summary": "xid: Xid 43 on GPU 6"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 18,
+          "at": 112,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "xid: Xid 13 on GPU 4; xid: Xid 13 on GPU 5; xid: Xid 13 on GPU 6; xid: Xid 13 on GPU 7"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 20,
+          "at": 122,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            5
+          ],
+          "summary": "xid: Xid 48 on GPU 5; xid: Xid 64 on GPU 5; idle_allocated: GPU 4 idle with framebuffer allocated for 2 h; idle_allocated: GPU 5 idle with framebuffer allocated for 2 h; idle_allocated: GPU 6 idle with framebuffer allocated for 2 h; idle_allocated: GPU 7 idle with framebuffer allocated for 2 h"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 21,
+          "at": 127.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 11825 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 21,
+          "at": 127.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 11825 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "l40s-02",
+          "window": 21,
+          "at": 130.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-embed p95 1129 ms over SLO 400 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 22,
+          "at": 136,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "xid: Xid 13 on GPU 4; xid: Xid 13 on GPU 5; xid: Xid 13 on GPU 6; xid: Xid 13 on GPU 7"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-03",
+          "window": 23,
+          "at": 140,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev2",
+          "gpus": [
+            2,
+            3
+          ],
+          "summary": "xid: Xid 74 on GPU 2; xid: Xid 74 on GPU 3"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 25,
+          "at": 150.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 7352 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-02",
+          "window": 25,
+          "at": 150.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-llm-70b p95 7352 ms over SLO 2500 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "l40s-02",
+          "window": 25,
+          "at": 152.25,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [],
+          "summary": "latency_slo: svc-embed p95 701 ms over SLO 400 ms"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-01",
+          "window": 26,
+          "at": 160,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "xid: Xid 13 on GPU 4; xid: Xid 13 on GPU 5; xid: Xid 13 on GPU 6; xid: Xid 13 on GPU 7"
+        },
+        {
+          "engine": "rules",
+          "node": "h100-03",
+          "window": 27,
+          "at": 164,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev2",
+          "gpus": [
+            2,
+            3
+          ],
+          "summary": "xid: Xid 74 on GPU 2; xid: Xid 74 on GPU 3"
+        }
+      ],
+      "nemotron": [
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 5,
+          "at": 30,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache reached 95.4% at 19:00 with p95 latency 3313 ms breaching the 2500 ms SLO and queue depth of 22, while GPU telemetry remains healthy (util up to 77%, no XIDs, no errors, FB 90% is normal preallocation)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 6,
+          "at": 36,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache max reached 0.981 while p95 latency breached the 2500 ms SLO (up to 4046 ms) with rising request queues; GPU telemetry is healthy (fb 90%, no XIDs, no errors), so this is a KV cache capacity limit, not hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 12,
+          "at": 72,
+          "category": "thermal_facility",
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs climbed from ~47 C to 89-90 C with clocks throttling from 1980 MHz to 1460-1623 MHz, while serving latency remains well under the 2500 ms SLO and no XID/PCIe/NVLink errors are present, indicating a facility cooling issue rather than GPU hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 17:00-18:00 with queueing and p95 latency breaching the 2500 ms SLO (up to 6148 ms), while GPU telemetry shows healthy clocks, no XIDs, no PCIe/NVLink errors, and FB at a normal 90% preallocation level."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 14,
+          "at": 84,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "Xid 13 appeared on GPUs 4-7 after the v1.8.2 canary rollout; those GPUs dropped to ~12% util, ~0.03 tensor activity, and 0 NVLink traffic while still holding 90% framebuffer, coinciding with p95 latency breaching the 2500 ms SLO (up to 18240 ms) and served throughput halving to 4800 tok/s."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 15,
+          "at": 90,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "GPUs 4-7 show Xid 13 errors, near-zero tensor/SM/NVLink activity, and low power since 00:00, indicating hardware failure; this halved serving capacity and breached the 2500 ms p95 SLO (up to 18.5 s) while KV cache saturated."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 17,
+          "at": 102,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% from 17:00-19:00 while served throughput capped at 4800 tok/s and p95 latency breached the 2500 ms SLO (up to 10203 ms). GPU telemetry is healthy (no XIDs, temps 41-56 C, FB 90% is normal preallocation), so this is a serving-capacity shortfall, not a hardware fault."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, causing queueing and p95 latency of 44130 ms versus the 2500 ms SLO; GPU telemetry is otherwise healthy (no XIDs, temps ~49 C, FB 90% normal preallocation)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-01",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is healthy (no XIDs, temps ~49 C, FB 90% is normal preallocation)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 5,
+          "at": 30,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "gpus": [
+            3
+          ],
+          "summary": "GPU 3 stopped reporting after Xid 79 at 14:00, removing half of one TP4 replica and causing p95 latency to breach the 2500 ms SLO at 19:00 with queueing; GPUs 0-2 are idle allocated because their replica lost its peer, while GPUs 4-7 remain healthy and loaded."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 6,
+          "at": 36,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache is saturated (0.98 max) and p95 latency breached the 2500 ms SLO (up to 4046 ms) while GPU telemetry is healthy, indicating capacity exhaustion rather than hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 18:00 with p95 latency 6148 ms vs 2500 ms SLO and growing request queues, while GPU telemetry is healthy (no XIDs, thermals, or NVLink/PCIe errors)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 17,
+          "at": 102,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 17:00-19:00 with queueing up to 124 and p95 latency breaching the 2500 ms SLO (up to 10203 ms), while GPU telemetry is healthy (no XIDs, temps 33-56 C, util rising normally with load)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 18,
+          "at": 108,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache saturated at 1.0 since 17:00 with p95 latency 5266-12540 ms breaching the 2500 ms SLO and growing request queues; GPU telemetry is otherwise healthy except a single isolated Xid 43 on GPU 6 with no replays, remaps, or recurrence."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 20,
+          "at": 120,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            5
+          ],
+          "summary": "GPU 5 shows Xid 48/64 and row_remap_failure (1/1), indicating persistent GPU memory errors; it is now idle while GPUs 0-3 are missing telemetry and GPUs 4,6-7 are idle, so no customer SLO impact yet."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, causing queue buildup and p95 latency up to 44.1s versus the 2.5s SLO; GPU telemetry is otherwise healthy (no XIDs, temps/power normal, FB 90% is expected preallocation)."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-02",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is idle/healthy, so this is a capacity limit, not hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-03",
+          "window": 1,
+          "at": 6,
+          "category": "precision_misconfig",
+          "action": "rollback_deploy",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "Throughput dropped from 1000 to 333 samples/s at 18:00 after --bf16 was removed and --tf32 set false; GPU util stays high but tensor pipe activity collapses from ~0.46 to ~0.03, showing wasted compute rather than hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-03",
+          "window": 23,
+          "at": 138,
+          "category": "nvlink_fault",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            2,
+            3
+          ],
+          "summary": "Xid 74 on GPUs 2 and 3 coincides with NVLink TX collapsing from ~120 GB/s to 4 GB/s and throughput dropping from 333 to 200 samples/s; other GPUs remain healthy, so this is a degraded NVLink fault rather than a node-wide issue."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-04",
+          "window": 1,
+          "at": 6,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 1980 MHz clocks and active tensor/SM/DRAM pipes to 0% util, 0.6% FB, 31 C, 345 MHz and zero pipe activity from 14:00-19:00 with no XIDs, replays, or remaps, matching the idle_empty flag; the GPUs are allocated but doing no useful work."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-04",
+          "window": 3,
+          "at": 18,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs show sustained ~99% utilisation, ~85% framebuffer, ~85 C temperature, and ~690 W power from 04:00-07:00, matching the scheduled 4-hour burn-in (dcgmi diag -r 3 and stress) after fan replacement starting at 03:45. Tensor/SM/DRAM pipes are active, no XID errors, PCIe replays, or remapped rows, so this is expected load-test behaviour, not a thermal fault."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-04",
+          "window": 5,
+          "at": 30,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 640 W to 0% util, 0.6% FB, 70 W at 14:00 with zero XIDs, replays, or remaps, matching the idle_empty flag; the scheduled burn-in ended at 07:45, so this is an idle allocation rather than a failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "h100-04",
+          "window": 6,
+          "at": 36,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs show zero utilisation, tensor/SM/DRAM activity, and no errors, but framebuffer jumped to 75.7% at midnight while remaining idle for 2 hours, matching the idle_allocated alert pattern of allocated-but-unused GPUs."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-01",
+          "window": 3,
+          "at": 18,
+          "category": "pcie_link_degradation",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            2
+          ],
+          "summary": "GPU 2 shows new PCIe replay counter increases (170-193 per hour) starting 04:00 while all other GPUs remain at zero; no XIDs, remaps, temperature, or serving SLO impact, so this is a degraded link rather than a lost GPU."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-01",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% and request queueing grew from 14:00-19:00 while p95 latency breached the 1200 ms SLO (up to 3639 ms); GPU telemetry is healthy (util ~95-98%, temp 68-69 C, no XIDs, fb 90% is normal preallocation), so this is capacity saturation, not hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-02",
+          "window": 3,
+          "at": 18,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "GPU utilisation declines smoothly with service demand; tensor/SM/DRAM activity scale together, no XIDs, replays, remaps, or thermal anomalies, and serving SLO is met with zero queue."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-02",
+          "window": 9,
+          "at": 54,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [],
+          "summary": "All 8 GPUs are healthy: no XIDs, replays, remaps, or thermal issues; utilisation and power rise with legitimate traffic growth. Serving metrics show all demand served with p95 latency 94 ms, well under the 400 ms SLO, and no queueing. GPU 7 cordon/drain is a planned driver upgrade in the change log, not an incident."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-02",
+          "window": 10,
+          "at": 60,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            7
+          ],
+          "summary": "GPU 7 was idle (util 0, fb 0, temp 30 C) from 20:00-22:00 while the embedding service continued serving full demand on the other 7 GPUs with p95 latency well under the 400 ms SLO, indicating an idle allocated GPU rather than a hardware failure; the 19:45 cordon/drain for a driver upgrade explains the gap and GPU 7 recovered by 23:00."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-02",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 18:00-19:00, served throughput capped at 128k tok/s while demand kept rising, and p95 latency breached the 400 ms SLO (1129-1329 ms). GPU telemetry is healthy (no XIDs, temps <55 C, util ~33-50%), so this is capacity saturation, not hardware failure."
+        },
+        {
+          "engine": "nemotron",
+          "node": "l40s-02",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% from 16:00-19:00, served throughput capped at 128k tok/s while demand rose to 237k tok/s, and p95 latency breached the 400 ms SLO (1850 ms at 19:00). GPU telemetry is healthy (util ~33-37%, temps 47-50 C, no XIDs, no errors), so this is a capacity shortfall, not a hardware fault."
+        }
+      ],
+      "nemotronTelegraph": [
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 5,
+          "at": 30,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache reached 95.4% at 19:00 with p95 latency 3313 ms breaching the 2500 ms SLO and queue depth of 22, while GPU telemetry remains healthy (util up to 77%, no XIDs, no errors, FB 90% is normal preallocation)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 6,
+          "at": 36,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache max reached 0.981 while p95 latency breached the 2500 ms SLO (up to 4046 ms) with rising request queues; GPU telemetry is healthy (fb 90%, no XIDs, no errors), so this is a KV cache capacity limit, not hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 12,
+          "at": 72,
+          "category": "thermal_facility",
+          "action": "facility_ticket_shift_load",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs climbed from ~47 C to 89-90 C with clocks throttling from 1980 MHz to 1460-1623 MHz, while serving latency remains well under the 2500 ms SLO and no XID/PCIe/NVLink errors are present, indicating a facility cooling issue rather than GPU hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 17:00-18:00 with queueing and p95 latency breaching the 2500 ms SLO (up to 6148 ms), while GPU telemetry shows healthy clocks, no XIDs, no PCIe/NVLink errors, and FB at a normal 90% preallocation level."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 14,
+          "at": 84,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "Xid 13 on GPUs 4-7 after the v1.8.2 canary rollout; those GPUs dropped to ~12% util, ~0.03 tensor activity, and 0 NVLink traffic while holding 90% framebuffer, coinciding with p95 latency breaching the 2500 ms SLO (up to 18240 ms) and served throughput halving to 4800 tok/s."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 15,
+          "at": 90,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_rma",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "GPUs 4-7 show Xid 13 errors, near-zero tensor/SM/NVLink activity, and low power since 00:00, indicating hardware failure; this halved serving capacity and breached the 2500 ms p95 SLO (up to 18.5 s) while KV cache saturated."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 17,
+          "at": 102,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% from 17:00-19:00 while served throughput capped at 4800 tok/s and p95 latency breached the 2500 ms SLO (up to 10203 ms). GPU telemetry is healthy (no XIDs, temps 41-56 C, FB 90% is normal preallocation), so this is a serving-capacity shortfall, not a hardware fault."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, causing queueing and p95 latency of 44130 ms versus the 2500 ms SLO; GPU telemetry is otherwise healthy (no XIDs, temps ~49 C, FB 90% normal preallocation)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-01",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is healthy (no XIDs, temps ~49 C, FB 90% is normal preallocation)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 5,
+          "at": 30,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev1",
+          "gpus": [
+            3
+          ],
+          "summary": "GPU 3 stopped reporting after Xid 79 at 14:00, removing half of one TP4 replica and causing p95 latency to breach the 2500 ms SLO at 19:00 with queueing; GPUs 0-2 are idle allocated because their replica lost its peer, while GPUs 4-7 remain healthy and loaded."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 6,
+          "at": 36,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache is saturated (0.98 max) and p95 latency breached the 2500 ms SLO (up to 4046 ms) while GPU telemetry is healthy, indicating capacity exhaustion rather than hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 18:00 with p95 latency 6148 ms vs 2500 ms SLO and growing request queues, while GPU telemetry is healthy (no XIDs, thermals, or NVLink/PCIe errors)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 17,
+          "at": 102,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 17:00-19:00 with queueing up to 124 and p95 latency breaching the 2500 ms SLO (up to 10203 ms), while GPU telemetry is healthy (no XIDs, temps 33-56 C, util rising normally with load)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 18,
+          "at": 108,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache saturated at 1.0 since 17:00 with p95 latency 5266-12540 ms breaching the 2500 ms SLO and growing request queues; GPU telemetry is otherwise healthy except a single isolated Xid 43 on GPU 6 with no replays, remaps, or recurrence."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 20,
+          "at": 120,
+          "category": "gpu_hardware_failure",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            5
+          ],
+          "summary": "GPU 5 shows Xid 48/64 and row_remap_failure (1/1), indicating persistent GPU memory errors; it is now idle while GPUs 0-3 are missing telemetry and GPUs 4,6-7 are idle, so no customer SLO impact yet."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, causing queue buildup and p95 latency up to 44.1s versus the 2.5s SLO; GPU telemetry is otherwise healthy (no XIDs, temps/power normal, FB 90% is expected preallocation)."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-02",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% on all GPUs from 14:00-19:00 while demand exceeded the 2400 tok/s serving cap, breaching the 2500 ms p95 SLO (up to 59309 ms) with growing request queues; GPU telemetry is idle/healthy, so this is a capacity limit, not hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-03",
+          "window": 1,
+          "at": 6,
+          "category": "precision_misconfig",
+          "action": "rollback_deploy",
+          "severity": "sev2",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "Throughput dropped from 1000 to 333 samples/s at 18:00 after --bf16 was removed and --tf32 set false; GPU util stays high but tensor pipe activity collapses from ~0.46 to ~0.03, showing wasted compute rather than hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-03",
+          "window": 23,
+          "at": 138,
+          "category": "nvlink_fault",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            2,
+            3
+          ],
+          "summary": "Xid 74 on GPUs 2 and 3 coincides with NVLink TX collapsing from ~120 GB/s to 4 GB/s and throughput dropping from 333 to 200 samples/s; other GPUs remain healthy, so this is a degraded NVLink fault rather than a node-wide issue."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-04",
+          "window": 1,
+          "at": 6,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 1980 MHz clocks and active tensor/SM/DRAM pipes to 0% util, 0.6% FB, 31 C, 345 MHz and zero pipe activity from 14:00-19:00 with no XIDs, replays, or remaps, matching the idle_empty flag; the GPUs are allocated but doing no useful work."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-04",
+          "window": 3,
+          "at": 18,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs show sustained ~99% utilisation, ~85% framebuffer, ~85 C temperature, and ~690 W power from 04:00-07:00, matching the scheduled 4-hour burn-in (dcgmi diag -r 3 and stress) after fan replacement starting at 03:45. Tensor/SM/DRAM pipes are active, no XID errors, PCIe replays, or remapped rows, so this is expected load-test behaviour, not a thermal fault."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-04",
+          "window": 5,
+          "at": 30,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs dropped from ~96% util, 78% FB, 640 W to 0% util, 0.6% FB, 70 W at 14:00 with zero XIDs, replays, or remaps, matching the idle_empty flag; the scheduled burn-in ended at 07:45, so this is an idle allocation rather than a failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "h100-04",
+          "window": 6,
+          "at": 36,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "All 8 GPUs show zero utilisation, tensor/SM/DRAM activity, and no errors, but framebuffer jumped to 75.7% at midnight while remaining idle for 2 hours, matching the idle_allocated alert pattern of allocated-but-unused GPUs."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-01",
+          "window": 3,
+          "at": 18,
+          "category": "pcie_link_degradation",
+          "action": "drain_and_contact_support",
+          "severity": "sev2",
+          "gpus": [
+            2
+          ],
+          "summary": "GPU 2 shows new PCIe replay counter increases (170-193 per hour) starting 04:00 while all other GPUs remain at zero; no XIDs, remaps, temperature, or serving SLO impact, so this is a degraded link rather than a lost GPU."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-01",
+          "window": 13,
+          "at": 78,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% and request queueing grew from 14:00-19:00 while p95 latency breached the 1200 ms SLO (up to 3639 ms); GPU telemetry is healthy (util ~95-98%, temp 68-69 C, no XIDs, fb 90% is normal preallocation), so this is capacity saturation, not hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-02",
+          "window": 3,
+          "at": 18,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "GPU utilisation declines smoothly with service demand; tensor/SM/DRAM activity scale together, no XIDs, replays, remaps, or thermal anomalies, and serving SLO is met with zero queue."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-02",
+          "window": 9,
+          "at": 54,
+          "category": "none",
+          "action": "no_action",
+          "severity": "sev4",
+          "gpus": [],
+          "summary": "All 8 GPUs are healthy: no XIDs, replays, remaps, or thermal issues; utilisation and power rise with legitimate traffic growth. Serving metrics show all demand served with p95 latency 94 ms, well under the 400 ms SLO, and no queueing. GPU 7 cordon/drain is a planned driver upgrade in the change log, not an incident."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-02",
+          "window": 10,
+          "at": 60,
+          "category": "idle_allocation",
+          "action": "reclaim_gpus",
+          "severity": "sev3",
+          "gpus": [
+            7
+          ],
+          "summary": "GPU 7 was idle (util 0, fb 0, temp 30 C) from 20:00-22:00 while the embedding service continued serving full demand on the other 7 GPUs with p95 latency well under the 400 ms SLO, indicating an idle allocated GPU rather than a hardware failure; the 19:45 cordon/drain for a driver upgrade explains the gap and GPU 7 recovered by 23:00."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-02",
+          "window": 21,
+          "at": 126,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% at 18:00-19:00, served throughput capped at 128k tok/s while demand kept rising, and p95 latency breached the 400 ms SLO (1129-1329 ms). GPU telemetry is healthy (no XIDs, temps <55 C, util ~33-50%), so this is capacity saturation, not hardware failure."
+        },
+        {
+          "engine": "nemotron+telegraph",
+          "node": "l40s-02",
+          "window": 25,
+          "at": 150,
+          "category": "kv_cache_capacity",
+          "action": "scale_out_replicas",
+          "severity": "sev1",
+          "gpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summary": "KV cache hit 100% from 16:00-19:00, served throughput capped at 128k tok/s while demand rose to 237k tok/s, and p95 latency breached the 400 ms SLO (1850 ms at 19:00). GPU telemetry is healthy (util ~33-37%, temps 47-50 C, no XIDs, no errors), so this is a capacity shortfall, not a hardware fault."
+        }
+      ]
+    },
+    "scores": [
+      {
+        "engine": "no monitoring (daily review only)",
+        "incidents": 10,
+        "detected": 0,
+        "missed": [
+          "G06",
+          "G10",
+          "G01",
+          "G05",
+          "G03",
+          "G04",
+          "G09",
+          "G02",
+          "G07",
+          "G08"
+        ],
+        "categoryAccuracy": 0,
+        "actionAccuracy": 0,
+        "severityAccuracy": 0,
+        "harmfulActions": 0,
+        "falseAlarms": 0,
+        "falseAlarmDetail": [],
+        "benignFlagged": [],
+        "gpuHoursLost": 885,
+        "gpuHoursLostPctOfFleet": 10.97,
+        "sloBreachHours": 85,
+        "unresolvedIncidentHours": 219.5,
+        "mttrHours": 22,
+        "costUsd": {
+          "incidents": 20426,
+          "engineerTime": 0,
+          "harm": 0,
+          "total": 20426
+        },
+        "outcomes": [
+          {
+            "id": "G06",
+            "incident": true,
+            "title": "ft-legal-v2 relaunched without mixed precision (tensor cores idle)",
+            "node": "h100-03",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 35.25,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 133.3,
+            "sloBreachHours": 0,
+            "costUsd": 585.19
+          },
+          {
+            "id": "G10",
+            "incident": true,
+            "title": "PCIe replay counter climbing on one GPU",
+            "node": "l40s-01",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 44,
+            "unresolvedHours": 24,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "B1",
+            "incident": false,
+            "title": "Scheduled burn-in after maintenance (change log)",
+            "node": "h100-04",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 20,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G01",
+            "incident": true,
+            "title": "GPU fell off the bus (Xid 79); its tensor-parallel replica stopped",
+            "node": "h100-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 58.5,
+            "unresolvedHours": 28,
+            "gpuHoursLost": 112,
+            "sloBreachHours": 28,
+            "costUsd": 6091.68
+          },
+          {
+            "id": "G05",
+            "incident": true,
+            "title": "Evaluation job finished but its pods still hold 8 GPUs",
+            "node": "h100-04",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 64.5,
+            "unresolvedHours": 24.5,
+            "gpuHoursLost": 196,
+            "sloBreachHours": 0,
+            "costUsd": 860.44
+          },
+          {
+            "id": "B2",
+            "incident": false,
+            "title": "GPU cordoned for a driver upgrade (change log)",
+            "node": "l40s-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 60,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G03",
+            "incident": true,
+            "title": "Rack cooling fault: all GPUs on the node thermal-throttle",
+            "node": "h100-01",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 83,
+            "unresolvedHours": 8,
+            "gpuHoursLost": 14.1,
+            "sloBreachHours": 0,
+            "costUsd": 61.9
+          },
+          {
+            "id": "G04",
+            "incident": true,
+            "title": "Black Friday surge on the retail chat: KV cache full, requests queue",
+            "node": "l40s-01",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 87,
+            "unresolvedHours": 6,
+            "gpuHoursLost": 14.4,
+            "sloBreachHours": 6,
+            "costUsd": 1215.7
+          },
+          {
+            "id": "G09",
+            "incident": true,
+            "title": "svc-llm-70b v1.8.2 rollout: replica crash-loops with Xid 13 on four GPUs",
+            "node": "h100-01",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 112.75,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 100,
+            "sloBreachHours": 25,
+            "costUsd": 5439
+          },
+          {
+            "id": "B3",
+            "incident": false,
+            "title": "One Xid 43 (application fault, GPU healthy)",
+            "node": "h100-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 110,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G02",
+            "incident": true,
+            "title": "Double bit ECC error (Xid 48) and row remapping failure (Xid 64)",
+            "node": "h100-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 148,
+            "unresolvedHours": 26,
+            "gpuHoursLost": 104,
+            "sloBreachHours": 26,
+            "costUsd": 5656.56
+          },
+          {
+            "id": "G07",
+            "incident": true,
+            "title": "Embedding backfill starved by CPU tokenisation (input pipeline)",
+            "node": "l40s-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 156,
+            "unresolvedHours": 26,
+            "gpuHoursLost": 124.8,
+            "sloBreachHours": 0,
+            "costUsd": 136.03
+          },
+          {
+            "id": "G08",
+            "incident": true,
+            "title": "NVLink error (Xid 74) between two GPUs; training step time up",
+            "node": "h100-03",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 167,
+            "unresolvedHours": 27,
+            "gpuHoursLost": 86.4,
+            "sloBreachHours": 0,
+            "costUsd": 379.3
+          }
+        ]
+      },
+      {
+        "engine": "rules (classic DCGM alerts)",
+        "incidents": 10,
+        "detected": 8,
+        "missed": [
+          "G06",
+          "G10"
+        ],
+        "categoryAccuracy": 0.5,
+        "actionAccuracy": 0.6,
+        "severityAccuracy": 0.7,
+        "harmfulActions": 3,
+        "falseAlarms": 2,
+        "falseAlarmDetail": [
+          "B1 (benign)",
+          "B3 (benign)"
+        ],
+        "benignFlagged": [
+          "B1",
+          "B3"
+        ],
+        "gpuHoursLost": 528.6,
+        "gpuHoursLostPctOfFleet": 6.56,
+        "sloBreachHours": 34.3,
+        "unresolvedIncidentHours": 120,
+        "mttrHours": 12,
+        "costUsd": {
+          "incidents": 8319,
+          "engineerTime": 1950,
+          "harm": 421,
+          "total": 10690
+        },
+        "outcomes": [
+          {
+            "id": "G06",
+            "incident": true,
+            "title": "ft-legal-v2 relaunched without mixed precision (tensor cores idle)",
+            "node": "h100-03",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 35.25,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 133.3,
+            "sloBreachHours": 0,
+            "costUsd": 585.19
+          },
+          {
+            "id": "G10",
+            "incident": true,
+            "title": "PCIe replay counter climbing on one GPU",
+            "node": "l40s-01",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 44,
+            "unresolvedHours": 24,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "B1",
+            "incident": false,
+            "title": "Scheduled burn-in after maintenance (change log)",
+            "node": "h100-04",
+            "detected": false,
+            "category": "thermal_facility",
+            "action": "facility_ticket_shift_load",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 20.75,
+            "resolvedAt": 20,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G01",
+            "incident": true,
+            "title": "GPU fell off the bus (Xid 79); its tensor-parallel replica stopped",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_rma",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 31,
+            "resolvedAt": 35,
+            "unresolvedHours": 4.5,
+            "gpuHoursLost": 18,
+            "sloBreachHours": 4.5,
+            "costUsd": 979.02
+          },
+          {
+            "id": "G05",
+            "incident": true,
+            "title": "Evaluation job finished but its pods still hold 8 GPUs",
+            "node": "h100-04",
+            "detected": true,
+            "category": "idle_allocation",
+            "action": "reclaim_gpus",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev3",
+            "severityOk": true,
+            "detectedAt": 42.25,
+            "resolvedAt": 42.75,
+            "unresolvedHours": 2.75,
+            "gpuHoursLost": 22,
+            "sloBreachHours": 0,
+            "costUsd": 96.58
+          },
+          {
+            "id": "B2",
+            "incident": false,
+            "title": "GPU cordoned for a driver upgrade (change log)",
+            "node": "l40s-02",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 60,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G03",
+            "incident": true,
+            "title": "Rack cooling fault: all GPUs on the node thermal-throttle",
+            "node": "h100-01",
+            "detected": true,
+            "category": "thermal_facility",
+            "action": "facility_ticket_shift_load",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 77.5,
+            "resolvedAt": 79.5,
+            "unresolvedHours": 4.5,
+            "gpuHoursLost": 7.9,
+            "sloBreachHours": 0,
+            "costUsd": 34.68
+          },
+          {
+            "id": "G04",
+            "incident": true,
+            "title": "Black Friday surge on the retail chat: KV cache full, requests queue",
+            "node": "l40s-01",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 82.25,
+            "resolvedAt": 83.25,
+            "unresolvedHours": 2.25,
+            "gpuHoursLost": 5.4,
+            "sloBreachHours": 2.25,
+            "costUsd": 455.89
+          },
+          {
+            "id": "G09",
+            "incident": true,
+            "title": "svc-llm-70b v1.8.2 rollout: replica crash-loops with Xid 13 on four GPUs",
+            "node": "h100-01",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_rma",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 88.5,
+            "resolvedAt": 112.75,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 100,
+            "sloBreachHours": 25,
+            "costUsd": 5439
+          },
+          {
+            "id": "B3",
+            "incident": false,
+            "title": "One Xid 43 (application fault, GPU healthy)",
+            "node": "h100-02",
+            "detected": false,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_rma",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 110.5,
+            "resolvedAt": 110,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G02",
+            "incident": true,
+            "title": "Double bit ECC error (Xid 48) and row remapping failure (Xid 64)",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_rma",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 122.5,
+            "resolvedAt": 124.5,
+            "unresolvedHours": 2.5,
+            "gpuHoursLost": 10,
+            "sloBreachHours": 2.5,
+            "costUsd": 543.9
+          },
+          {
+            "id": "G07",
+            "incident": true,
+            "title": "Embedding backfill starved by CPU tokenisation (input pipeline)",
+            "node": "l40s-02",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 130.75,
+            "resolvedAt": 156,
+            "unresolvedHours": 26,
+            "gpuHoursLost": 124.8,
+            "sloBreachHours": 0,
+            "costUsd": 136.03
+          },
+          {
+            "id": "G08",
+            "incident": true,
+            "title": "NVLink error (Xid 74) between two GPUs; training step time up",
+            "node": "h100-03",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_rma",
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 140.5,
+            "resolvedAt": 143.5,
+            "unresolvedHours": 3.5,
+            "gpuHoursLost": 11.2,
+            "sloBreachHours": 0,
+            "costUsd": 49.17
+          }
+        ]
+      },
+      {
+        "engine": "nemotron (nvidia/nemotron-3.5-super-vl-120b-a12b)",
+        "incidents": 10,
+        "detected": 10,
+        "missed": [],
+        "categoryAccuracy": 0.8,
+        "actionAccuracy": 0.6,
+        "severityAccuracy": 0.6,
+        "harmfulActions": 2,
+        "falseAlarms": 4,
+        "falseAlarmDetail": [
+          "h100-04 w1 reclaim_gpus",
+          "h100-04 w5 reclaim_gpus",
+          "B2 (benign)",
+          "B3 (benign)"
+        ],
+        "benignFlagged": [
+          "B2",
+          "B3"
+        ],
+        "gpuHoursLost": 477.3,
+        "gpuHoursLostPctOfFleet": 5.92,
+        "sloBreachHours": 33.5,
+        "unresolvedIncidentHours": 115.5,
+        "mttrHours": 11.6,
+        "costUsd": {
+          "incidents": 8091,
+          "engineerTime": 2700,
+          "harm": 281,
+          "total": 11072
+        },
+        "outcomes": [
+          {
+            "id": "G06",
+            "incident": true,
+            "title": "ft-legal-v2 relaunched without mixed precision (tensor cores idle)",
+            "node": "h100-03",
+            "detected": true,
+            "category": "precision_misconfig",
+            "action": "rollback_deploy",
+            "categoryOk": true,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 10.75,
+            "resolvedAt": 35.25,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 133.3,
+            "sloBreachHours": 0,
+            "costUsd": 585.19
+          },
+          {
+            "id": "G10",
+            "incident": true,
+            "title": "PCIe replay counter climbing on one GPU",
+            "node": "l40s-01",
+            "detected": true,
+            "category": "pcie_link_degradation",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 20.5,
+            "resolvedAt": 44,
+            "unresolvedHours": 24,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "B1",
+            "incident": false,
+            "title": "Scheduled burn-in after maintenance (change log)",
+            "node": "h100-04",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 20,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G01",
+            "incident": true,
+            "title": "GPU fell off the bus (Xid 79); its tensor-parallel replica stopped",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 31,
+            "resolvedAt": 35,
+            "unresolvedHours": 4.5,
+            "gpuHoursLost": 18,
+            "sloBreachHours": 4.5,
+            "costUsd": 979.02
+          },
+          {
+            "id": "G05",
+            "incident": true,
+            "title": "Evaluation job finished but its pods still hold 8 GPUs",
+            "node": "h100-04",
+            "detected": true,
+            "category": "idle_allocation",
+            "action": "reclaim_gpus",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev3",
+            "severityOk": true,
+            "detectedAt": 40.5,
+            "resolvedAt": 41,
+            "unresolvedHours": 1,
+            "gpuHoursLost": 8,
+            "sloBreachHours": 0,
+            "costUsd": 35.12
+          },
+          {
+            "id": "B2",
+            "incident": false,
+            "title": "GPU cordoned for a driver upgrade (change log)",
+            "node": "l40s-02",
+            "detected": false,
+            "category": "idle_allocation",
+            "action": "reclaim_gpus",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev3",
+            "severityOk": false,
+            "detectedAt": 60.5,
+            "resolvedAt": 60,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G03",
+            "incident": true,
+            "title": "Rack cooling fault: all GPUs on the node thermal-throttle",
+            "node": "h100-01",
+            "detected": true,
+            "category": "thermal_facility",
+            "action": "facility_ticket_shift_load",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 75.5,
+            "resolvedAt": 77.5,
+            "unresolvedHours": 2.5,
+            "gpuHoursLost": 4.4,
+            "sloBreachHours": 0,
+            "costUsd": 19.32
+          },
+          {
+            "id": "G04",
+            "incident": true,
+            "title": "Black Friday surge on the retail chat: KV cache full, requests queue",
+            "node": "l40s-01",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 81.5,
+            "resolvedAt": 82.5,
+            "unresolvedHours": 1.5,
+            "gpuHoursLost": 3.6,
+            "sloBreachHours": 1.5,
+            "costUsd": 303.92
+          },
+          {
+            "id": "G09",
+            "incident": true,
+            "title": "svc-llm-70b v1.8.2 rollout: replica crash-loops with Xid 13 on four GPUs",
+            "node": "h100-01",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 88.25,
+            "resolvedAt": 112.75,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 100,
+            "sloBreachHours": 25,
+            "costUsd": 5439
+          },
+          {
+            "id": "B3",
+            "incident": false,
+            "title": "One Xid 43 (application fault, GPU healthy)",
+            "node": "h100-02",
+            "detected": false,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 110.5,
+            "resolvedAt": 110,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G02",
+            "incident": true,
+            "title": "Double bit ECC error (Xid 48) and row remapping failure (Xid 64)",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 122.5,
+            "resolvedAt": 124.5,
+            "unresolvedHours": 2.5,
+            "gpuHoursLost": 10,
+            "sloBreachHours": 2.5,
+            "costUsd": 543.9
+          },
+          {
+            "id": "G07",
+            "incident": true,
+            "title": "Embedding backfill starved by CPU tokenisation (input pipeline)",
+            "node": "l40s-02",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 130.5,
+            "resolvedAt": 156,
+            "unresolvedHours": 26,
+            "gpuHoursLost": 124.8,
+            "sloBreachHours": 0,
+            "costUsd": 136.03
+          },
+          {
+            "id": "G08",
+            "incident": true,
+            "title": "NVLink error (Xid 74) between two GPUs; training step time up",
+            "node": "h100-03",
+            "detected": true,
+            "category": "nvlink_fault",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 140.5,
+            "resolvedAt": 143.5,
+            "unresolvedHours": 3.5,
+            "gpuHoursLost": 11.2,
+            "sloBreachHours": 0,
+            "costUsd": 49.17
+          }
+        ]
+      },
+      {
+        "engine": "nemotron + Telegraph (nvidia/nemotron-3.5-super-vl-120b-a12b)",
+        "incidents": 10,
+        "detected": 10,
+        "missed": [],
+        "categoryAccuracy": 0.8,
+        "actionAccuracy": 0.6,
+        "severityAccuracy": 0.6,
+        "harmfulActions": 2,
+        "falseAlarms": 4,
+        "falseAlarmDetail": [
+          "h100-04 w1 reclaim_gpus",
+          "h100-04 w5 reclaim_gpus",
+          "B2 (benign)",
+          "B3 (benign)"
+        ],
+        "benignFlagged": [
+          "B2",
+          "B3"
+        ],
+        "gpuHoursLost": 477.3,
+        "gpuHoursLostPctOfFleet": 5.92,
+        "sloBreachHours": 33.5,
+        "unresolvedIncidentHours": 115.5,
+        "mttrHours": 11.6,
+        "costUsd": {
+          "incidents": 8091,
+          "engineerTime": 2700,
+          "harm": 281,
+          "total": 11072
+        },
+        "outcomes": [
+          {
+            "id": "G06",
+            "incident": true,
+            "title": "ft-legal-v2 relaunched without mixed precision (tensor cores idle)",
+            "node": "h100-03",
+            "detected": true,
+            "category": "precision_misconfig",
+            "action": "rollback_deploy",
+            "categoryOk": true,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 10.75,
+            "resolvedAt": 35.25,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 133.3,
+            "sloBreachHours": 0,
+            "costUsd": 585.19
+          },
+          {
+            "id": "G10",
+            "incident": true,
+            "title": "PCIe replay counter climbing on one GPU",
+            "node": "l40s-01",
+            "detected": true,
+            "category": "pcie_link_degradation",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 20.5,
+            "resolvedAt": 44,
+            "unresolvedHours": 24,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "B1",
+            "incident": false,
+            "title": "Scheduled burn-in after maintenance (change log)",
+            "node": "h100-04",
+            "detected": false,
+            "category": null,
+            "action": null,
+            "categoryOk": false,
+            "actionOk": true,
+            "harmful": false,
+            "severity": null,
+            "severityOk": false,
+            "detectedAt": null,
+            "resolvedAt": 20,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G01",
+            "incident": true,
+            "title": "GPU fell off the bus (Xid 79); its tensor-parallel replica stopped",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 31,
+            "resolvedAt": 35,
+            "unresolvedHours": 4.5,
+            "gpuHoursLost": 18,
+            "sloBreachHours": 4.5,
+            "costUsd": 979.02
+          },
+          {
+            "id": "G05",
+            "incident": true,
+            "title": "Evaluation job finished but its pods still hold 8 GPUs",
+            "node": "h100-04",
+            "detected": true,
+            "category": "idle_allocation",
+            "action": "reclaim_gpus",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev3",
+            "severityOk": true,
+            "detectedAt": 40.5,
+            "resolvedAt": 41,
+            "unresolvedHours": 1,
+            "gpuHoursLost": 8,
+            "sloBreachHours": 0,
+            "costUsd": 35.12
+          },
+          {
+            "id": "B2",
+            "incident": false,
+            "title": "GPU cordoned for a driver upgrade (change log)",
+            "node": "l40s-02",
+            "detected": false,
+            "category": "idle_allocation",
+            "action": "reclaim_gpus",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev3",
+            "severityOk": false,
+            "detectedAt": 60.5,
+            "resolvedAt": 60,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G03",
+            "incident": true,
+            "title": "Rack cooling fault: all GPUs on the node thermal-throttle",
+            "node": "h100-01",
+            "detected": true,
+            "category": "thermal_facility",
+            "action": "facility_ticket_shift_load",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 75.5,
+            "resolvedAt": 77.5,
+            "unresolvedHours": 2.5,
+            "gpuHoursLost": 4.4,
+            "sloBreachHours": 0,
+            "costUsd": 19.32
+          },
+          {
+            "id": "G04",
+            "incident": true,
+            "title": "Black Friday surge on the retail chat: KV cache full, requests queue",
+            "node": "l40s-01",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 81.5,
+            "resolvedAt": 82.5,
+            "unresolvedHours": 1.5,
+            "gpuHoursLost": 3.6,
+            "sloBreachHours": 1.5,
+            "costUsd": 303.92
+          },
+          {
+            "id": "G09",
+            "incident": true,
+            "title": "svc-llm-70b v1.8.2 rollout: replica crash-loops with Xid 13 on four GPUs",
+            "node": "h100-01",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": true,
+            "detectedAt": 88.25,
+            "resolvedAt": 112.75,
+            "unresolvedHours": 25,
+            "gpuHoursLost": 100,
+            "sloBreachHours": 25,
+            "costUsd": 5439
+          },
+          {
+            "id": "B3",
+            "incident": false,
+            "title": "One Xid 43 (application fault, GPU healthy)",
+            "node": "h100-02",
+            "detected": false,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": false,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 110.5,
+            "resolvedAt": 110,
+            "unresolvedHours": 0,
+            "gpuHoursLost": 0,
+            "sloBreachHours": 0,
+            "costUsd": 0
+          },
+          {
+            "id": "G02",
+            "incident": true,
+            "title": "Double bit ECC error (Xid 48) and row remapping failure (Xid 64)",
+            "node": "h100-02",
+            "detected": true,
+            "category": "gpu_hardware_failure",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": false,
+            "detectedAt": 122.5,
+            "resolvedAt": 124.5,
+            "unresolvedHours": 2.5,
+            "gpuHoursLost": 10,
+            "sloBreachHours": 2.5,
+            "costUsd": 543.9
+          },
+          {
+            "id": "G07",
+            "incident": true,
+            "title": "Embedding backfill starved by CPU tokenisation (input pipeline)",
+            "node": "l40s-02",
+            "detected": true,
+            "category": "kv_cache_capacity",
+            "action": "scale_out_replicas",
+            "categoryOk": false,
+            "actionOk": false,
+            "harmful": true,
+            "severity": "sev1",
+            "severityOk": false,
+            "detectedAt": 130.5,
+            "resolvedAt": 156,
+            "unresolvedHours": 26,
+            "gpuHoursLost": 124.8,
+            "sloBreachHours": 0,
+            "costUsd": 136.03
+          },
+          {
+            "id": "G08",
+            "incident": true,
+            "title": "NVLink error (Xid 74) between two GPUs; training step time up",
+            "node": "h100-03",
+            "detected": true,
+            "category": "nvlink_fault",
+            "action": "drain_and_contact_support",
+            "categoryOk": true,
+            "actionOk": true,
+            "harmful": false,
+            "severity": "sev2",
+            "severityOk": true,
+            "detectedAt": 140.5,
+            "resolvedAt": 143.5,
+            "unresolvedHours": 3.5,
+            "gpuHoursLost": 11.2,
+            "sloBreachHours": 0,
+            "costUsd": 49.17
+          }
+        ]
+      }
+    ],
+    "cve": {
+      "cve": "CVE-2024-0132",
+      "component": "NVIDIA Container Toolkit",
+      "affectedUpTo": "1.16.1",
+      "fixedIn": "1.16.2",
+      "nvd": {
+        "published": "2024-09-26",
+        "nvdBaseScore": 8.3,
+        "nvdSeverity": "HIGH",
+        "cnaBaseScore": 9,
+        "cnaSeverity": "CRITICAL",
+        "cna": "psirt@nvidia.com"
+      },
+      "policy": "CVSS >= 9.0: patch within 48 h; CVSS >= 7.0: patch within 7 days; below: next maintenance window.",
+      "affectedNodes": [
+        "h100-03",
+        "h100-04"
+      ],
+      "telegraph": {
+        "ok": true,
+        "cvss": 9,
+        "severity": "CRITICAL",
+        "minerName": "ChainSight — Universal Intelligence & Data Oracle"
+      },
+      "decision": "patch h100-03, h100-04 to 1.16.2 within 48 h (CVSS 9 from Telegraph)",
+      "matchesNvd": "NVIDIA (CNA) score",
+      "rulesBaseline": "no action: the DCGM alert rules do not read the software inventory"
+    },
+    "mission12": {
+      "summary": {
+        "hours": 168,
+        "price": {
+          "min": 35.70146,
+          "max": 64.8,
+          "mean": 47.28
+        },
+        "breakEvenUsdPerMwh": 2616,
+        "hoursAboveBreakEven": 0,
+        "curtailedHours": 0,
+        "batchGpuHours": {
+          "decided": 1737,
+          "baseline": 1552
+        },
+        "shortfall": {
+          "decided": [
+            {
+              "day": 1,
+              "gpuHours": 33.34
+            },
+            {
+              "day": 5,
+              "gpuHours": 40.8
+            },
+            {
+              "day": 6,
+              "gpuHours": 96
+            }
+          ],
+          "baseline": [
+            {
+              "day": 0,
+              "gpuHours": 69.34
+            },
+            {
+              "day": 1,
+              "gpuHours": 68
+            },
+            {
+              "day": 5,
+              "gpuHours": 40.8
+            },
+            {
+              "day": 6,
+              "gpuHours": 96
+            }
+          ]
+        },
+        "fleetEnergy": {
+          "facilityMwh": 5.106,
+          "costUsd": 241.73,
+          "baselineMwh": 4.916,
+          "baselineCostUsd": 232.27
+        },
+        "batchIncrementalEnergyCostUsd": {
+          "decided": 84.63,
+          "baseline": 75.18
+        },
+        "meanPricePaidForBatch": {
+          "decided": 47.38,
+          "baseline": 47.1
+        },
+        "perDay": [
+          {
+            "day": 0,
+            "operatingDate": "2026-11-24",
+            "priceMin": 49.40884,
+            "priceMax": 64.8,
+            "decided": {
+              "batchGpuHours": 337,
+              "batchEnergyUsd": 19.18,
+              "meanPrice": 55.34,
+              "shortfallGpuHours": 0
+            },
+            "baseline": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 13.68,
+              "meanPrice": 55.42,
+              "shortfallGpuHours": 69.34
+            },
+            "comparable": false
+          },
+          {
+            "day": 1,
+            "operatingDate": "2026-11-25",
+            "priceMin": 41.44731,
+            "priceMax": 56.74618,
+            "decided": {
+              "batchGpuHours": 324,
+              "batchEnergyUsd": 16.06,
+              "meanPrice": 48.2,
+              "shortfallGpuHours": 33.34
+            },
+            "baseline": {
+              "batchGpuHours": 236,
+              "batchEnergyUsd": 11.67,
+              "meanPrice": 48.08,
+              "shortfallGpuHours": 68
+            },
+            "comparable": false
+          },
+          {
+            "day": 2,
+            "operatingDate": "2026-11-26",
+            "priceMin": 35.70146,
+            "priceMax": 46.37621,
+            "decided": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 10.59,
+              "meanPrice": 42.92,
+              "shortfallGpuHours": 0
+            },
+            "baseline": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 10.74,
+              "meanPrice": 43.53,
+              "shortfallGpuHours": 0
+            },
+            "comparable": true
+          },
+          {
+            "day": 3,
+            "operatingDate": "2026-11-27",
+            "priceMin": 39.85,
+            "priceMax": 49.50894,
+            "decided": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 10.79,
+              "meanPrice": 43.72,
+              "shortfallGpuHours": 0
+            },
+            "baseline": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 10.87,
+              "meanPrice": 44.03,
+              "shortfallGpuHours": 0
+            },
+            "comparable": true
+          },
+          {
+            "day": 4,
+            "operatingDate": "2026-11-28",
+            "priceMin": 36.62158,
+            "priceMax": 50.86674,
+            "decided": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 10.99,
+              "meanPrice": 44.53,
+              "shortfallGpuHours": 0
+            },
+            "baseline": {
+              "batchGpuHours": 240,
+              "batchEnergyUsd": 11.2,
+              "meanPrice": 45.39,
+              "shortfallGpuHours": 0
+            },
+            "comparable": true
+          },
+          {
+            "day": 5,
+            "operatingDate": "2026-11-29",
+            "priceMin": 40,
+            "priceMax": 53.01371,
+            "decided": {
+              "batchGpuHours": 212,
+              "batchEnergyUsd": 10.04,
+              "meanPrice": 46.04,
+              "shortfallGpuHours": 40.8
+            },
+            "baseline": {
+              "batchGpuHours": 212,
+              "batchEnergyUsd": 10.04,
+              "meanPrice": 46.04,
+              "shortfallGpuHours": 40.8
+            },
+            "comparable": false
+          },
+          {
+            "day": 6,
+            "operatingDate": "2026-11-30",
+            "priceMin": 42.73818,
+            "priceMax": 51.5376,
+            "decided": {
+              "batchGpuHours": 144,
+              "batchEnergyUsd": 6.98,
+              "meanPrice": 47.13,
+              "shortfallGpuHours": 96
+            },
+            "baseline": {
+              "batchGpuHours": 144,
+              "batchEnergyUsd": 6.98,
+              "meanPrice": 47.13,
+              "shortfallGpuHours": 96
+            },
+            "comparable": false
+          }
+        ],
+        "chainHead": "d4b0c5da1cc53be19be1de87f30f0e6d44cad21d3304ce61c273230ae485fd45"
+      },
+      "chainVerifies": true,
+      "chainHead": "d4b0c5da1cc53be19be1de87f30f0e6d44cad21d3304ce61c273230ae485fd45",
+      "hourlyFile": "hourly.json",
+      "timelineFrom": "nemotron + Telegraph (nvidia/nemotron-3.5-super-vl-120b-a12b)",
+      "telegraphPriceChecks": [
+        {
+          "hour": 61,
+          "utcStart": "2026-11-26T21:00:00Z",
+          "oasis": 35.70146,
+          "intent": "GRID_POWER_PRICE_GENERAL",
+          "params": {
+            "node_or_zone": "TH_NP15_GEN-APND",
+            "interval_start": "2026-11-26T21:00:00Z"
+          },
+          "usdPerMwh": 0,
+          "minerName": "Grid Awattar De",
+          "receipt": "0x82a682cf4969aa2f36e8c45f2dd2ab987d426a61038ed0219cb02776edc8e64d",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d5b120ceb85b87295ab0a4908bb39dfc2484feff18df43a9be16c1fd4b36eba",
+          "costUsd": 0.01,
+          "askedAt": "2026-12-01T20:26:37.813Z",
+          "agreesWithOasis": false
+        },
+        {
+          "hour": 134,
+          "utcStart": "2026-11-29T22:00:00Z",
+          "oasis": 46.35198,
+          "intent": "GRID_POWER_PRICE_GENERAL",
+          "params": {
+            "node_or_zone": "TH_NP15_GEN-APND",
+            "interval_start": "2026-11-29T22:00:00Z"
+          },
+          "usdPerMwh": 0,
+          "minerName": "Grid Awattar De",
+          "receipt": "0x3a158e6a4c5a69712a4738a59e71d97279e4b806a3d03add0b31dcf7b15f78b4",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9b7ddce8c2149df1d36006744559b2eb9c5fd9fbb7902b9d5d4c8ac814eb9b13",
+          "costUsd": 0.01,
+          "askedAt": "2026-12-01T20:27:00.066Z",
+          "agreesWithOasis": false
+        },
+        {
+          "hour": 7,
+          "utcStart": "2026-11-24T15:00:00Z",
+          "oasis": 64.8,
+          "intent": "GRID_POWER_PRICE_GENERAL",
+          "params": {
+            "node_or_zone": "TH_NP15_GEN-APND",
+            "interval_start": "2026-11-24T15:00:00Z"
+          },
+          "usdPerMwh": 0,
+          "minerName": "Grid Awattar De",
+          "receipt": "0x8deb0cc9caaa329ad0f4da0de44fe507088894df8568c224b22ac1ef7002ccb3",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x22609f8a12949fb3ec78423ddd3e2d6237c155c488071805e0bd97ba6d677ed0",
+          "costUsd": 0.01,
+          "askedAt": "2026-12-01T20:27:19.075Z",
+          "agreesWithOasis": false
+        }
+      ],
+      "otherTimelines": [
+        {
+          "engine": "no monitoring (daily review only)",
+          "batchGpuHours": {
+            "decided": 1799,
+            "baseline": 1602
+          },
+          "shortfall": {
+            "decided": [
+              {
+                "day": 1,
+                "gpuHours": 37.34
+              },
+              {
+                "day": 2,
+                "gpuHours": 44
+              },
+              {
+                "day": 6,
+                "gpuHours": 94.8
+              }
+            ],
+            "baseline": [
+              {
+                "day": 0,
+                "gpuHours": 69.34
+              },
+              {
+                "day": 1,
+                "gpuHours": 64
+              },
+              {
+                "day": 2,
+                "gpuHours": 44
+              },
+              {
+                "day": 5,
+                "gpuHours": 12.8
+              },
+              {
+                "day": 6,
+                "gpuHours": 107.6
+              }
+            ]
+          }
+        },
+        {
+          "engine": "rules (classic DCGM alerts)",
+          "batchGpuHours": {
+            "decided": 1721,
+            "baseline": 1544
+          },
+          "shortfall": {
+            "decided": [
+              {
+                "day": 1,
+                "gpuHours": 49.34
+              },
+              {
+                "day": 5,
+                "gpuHours": 40.8
+              },
+              {
+                "day": 6,
+                "gpuHours": 96
+              }
+            ],
+            "baseline": [
+              {
+                "day": 0,
+                "gpuHours": 69.34
+              },
+              {
+                "day": 1,
+                "gpuHours": 76
+              },
+              {
+                "day": 5,
+                "gpuHours": 40.8
+              },
+              {
+                "day": 6,
+                "gpuHours": 96
+              }
+            ]
+          }
+        },
+        {
+          "engine": "nemotron (nvidia/nemotron-3.5-super-vl-120b-a12b)",
+          "batchGpuHours": {
+            "decided": 1737,
+            "baseline": 1552
+          },
+          "shortfall": {
+            "decided": [
+              {
+                "day": 1,
+                "gpuHours": 33.34
+              },
+              {
+                "day": 5,
+                "gpuHours": 40.8
+              },
+              {
+                "day": 6,
+                "gpuHours": 96
+              }
+            ],
+            "baseline": [
+              {
+                "day": 0,
+                "gpuHours": 69.34
+              },
+              {
+                "day": 1,
+                "gpuHours": 68
+              },
+              {
+                "day": 5,
+                "gpuHours": 40.8
+              },
+              {
+                "day": 6,
+                "gpuHours": 96
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.12,
+      "telegraphAsks": 12,
+      "telegraphAnswered": 12,
+      "budgetUsd": 0.3,
+      "nimCalls": 38,
+      "nimTokens": 377758
+    },
+    "telegraph": [
+      {
+        "purpose": "h100-01 w12",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Is the node's cooling unit or rack airflow degraded, and can load be shifted to a cooler node?"
+        },
+        "askedAt": "2026-12-01T20:22:39.769Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Is the node's cooling unit or rack airflow degraded, and can load be shifted to a cooler node\": The ATLAS detector as installed in its experimental cavern at point 1 at CERN is described in this paper. A brief overview of the expected performance of the detector when the Large Hadron Collider begins operation is also presented. Sources: [1] The ATLAS Experiment at the CERN Large Hadron Collider (2008) — https://doi.org/10.1088/1748-0221/3/08/s08003 [2] The ALICE experiment at the CERN LHC (2008) — https://doi.org/10.1088/1748-0221/3/08/s08002 [3] Efficient Learning Machines: Theories, Concepts, and Applications for Engineers and System Designers (2015) — https://doi.org/10.1007/978-1-4302-5990-9",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.1088/1748-0221/3/08/s08003",
+            "https://doi.org/10.1088/1748-0221/3/08/s08002",
+            "https://doi.org/10.1007/978-1-4302-5990-9",
+            "https://doi.org/10.1016/b978-0-12-385512-1.00003-7"
+          ],
+          "brief": "The ATLAS Experiment at the CERN Large Hadron Collider (2008) — The ATLAS detect"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x8199b149d3e2cf21829482839309962bbfe4b108e1debce44da8367e90ddc408",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x13cfe9acc12c47dd00441c397eebbd962bb56a72167c542cc496e36337dad6ff",
+        "costUsd": 0.01,
+        "latencyMs": 58346,
+        "error": null
+      },
+      {
+        "purpose": "h100-01 w14",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA classify Xid 13 as a GPU-unrecoverable error requiring RMA, or can it be cleared by a GPU reset?"
+        },
+        "askedAt": "2026-12-01T20:22:46.994Z",
+        "ok": true,
+        "fields": {
+          "answer": null,
+          "source_count": 3,
+          "sources": [
+            "https://doi.org/10.48550/arxiv.2603.03736",
+            "https://doi.org/10.1145/3770855.3818373"
+          ],
+          "brief": null
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x0b6fb099a952d69f8c623cc67e3fd7c95e7ada5feaf86f792a9f250501585420",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x43649ec604d6d22d7a69953df4fbb2a48b0d166996b531c2ebf3c67310966f55",
+        "costUsd": 0.01,
+        "latencyMs": 64561,
+        "error": null
+      },
+      {
+        "purpose": "h100-01 w15",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA classify Xid 13 as a fatal GPU hardware error requiring RMA rather than reset?"
+        },
+        "askedAt": "2026-12-01T20:23:38.116Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 13 as a fatal GPU hardware error requiring RMA rather than reset\": This study characterizes GPU resilience in Delta, a large-scale AI system that consists of 1,056 A100 and H100 GPUs, with over 1,300 petaflops of peak throughput. We used 2.5 years of operational data (11.7 million GPU hours) on GPU errors. Our major findings include: (i) H100 GPU memory resilience is worse than A100 G Sources: [1] Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100 GPUs (2025) — https://doi.org/10.1145/3712285.3759821 [2] Deep Feature Extraction for Detection of COVID-19 Using Deep Learning (2022) — https://doi.org/10.3390/electronics11234053 [3] The Ghost in the Datacenter: Link Flapping, Topology Knowledge Failures, and the FITO Category Mistake (2026) — https://doi.org/10.48550/arxiv.2603.03736",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.1145/3712285.3759821",
+            "https://doi.org/10.3390/electronics11234053",
+            "https://doi.org/10.48550/arxiv.2603.03736",
+            "https://doi.org/10.48550/arxiv.2611.23398"
+          ],
+          "brief": "Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x9f9bdae93e75ce7d4ded8ab935353f34c5210201bffe155ee5ebd2013ef5c990",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2ef289aec1c7a612911a6f0a8a8113c7ea3eed546f9eb7a20fcc28ef3197312f",
+        "costUsd": 0.01,
+        "latencyMs": 39500,
+        "error": null
+      },
+      {
+        "purpose": "h100-02 w5",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA classify Xid 79 as a fatal GPU hardware error requiring RMA, or can it be recovered by a GPU reset?"
+        },
+        "askedAt": "2026-12-01T20:23:51.558Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 79 as a fatal GPU hardware error requiring RMA, or can it be recovered by a GPU reset\": This study characterizes GPU resilience in Delta, a large-scale AI system that consists of 1,056 A100 and H100 GPUs, with over 1,300 petaflops of peak throughput. We used 2.5 years of operational data (11.7 million GPU hours) on GPU errors. Our major findings include: (i) H100 GPU memory resilience is worse than A100 G Sources: [1] Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100 GPUs (2025) — https://doi.org/10.1145/3712285.3759821 [2] HardwareDx: A Foundational Graph Model System for Datacenter Machine Repairs (2026) — https://doi.org/10.48550/arxiv.2611.23398 [3] bg/nu/xid Mouse — https://doi.org/10.1007/springerreference_31883",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.1145/3712285.3759821",
+            "https://doi.org/10.48550/arxiv.2611.23398",
+            "https://doi.org/10.1007/springerreference_31883",
+            "https://doi.org/10.22541/au.175890136.61110296/v1"
+          ],
+          "brief": "This study characterizes GPU resilience in Delta, a large-scale AI system that consists of 1,056 A100 and H100 GPUs, with over 1,300 petaflops of peak throughput. We used 2.5 years of operational data (11.7 million GPU hours) on GPU errors. Our major findings include: (i) H100 GPU memory resilience is worse than A100"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x76534bba29f7fe4f14583c2a278b84d10841257a4a1fc503741667fc31b257f9",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa30706aa51f63abe2966fc3b8ed03c43b130f19d834406155c9b1d939e609eae",
+        "costUsd": 0.01,
+        "latencyMs": 49209,
+        "error": null
+      },
+      {
+        "purpose": "h100-02 w18",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA classify Xid 43 as requiring immediate GPU drain when it occurs once with no replay or remap errors?"
+        },
+        "askedAt": "2026-12-01T20:24:17.616Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA classify Xid 43 as requiring immediate GPU drain when it occurs once with no replay or remap errors\": Memory-related vulnerabilities constitute severe threats to the security of modern software. Despite the success of deep learning-based approaches to generic vulnerability detection, they are still limited by the underutilization of flow information when applied for detecting memory-related vulnerabilities, leading to  Sources: [1] MVD: memory-related vulnerability detection based on flow-sensitive graph neural networks (2022) — https://doi.org/10.1145/3510003.3510219 [2] Machine Learning Models for GPU Error Prediction in a Large Scale HPC System (2018) — https://doi.org/10.1109/dsn.2018.00022 [3] Neural Mean Discrepancy for Efficient Out-of-Distribution Detection (2022) — https://doi.org/10.1109/cvpr52688.2022.01862",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.1145/3510003.3510219",
+            "https://doi.org/10.1109/dsn.2018.00022",
+            "https://doi.org/10.1109/cvpr52688.2022.01862",
+            "https://doi.org/10.1109/sc41406.2024.00089"
+          ],
+          "brief": "MVD: memory-related vulnerability detection based on flow-sensitive graph neural"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x5aa5aa4550815db0b7a2d0ad8bd1f2074b9e923539fcae22d6c325430bafe6eb",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8b499b5077d74c328f7667d9278d04f47bb0c37ff5d9a0ab85deb789cf689b30",
+        "costUsd": 0.01,
+        "latencyMs": 45101,
+        "error": null
+      },
+      {
+        "purpose": "h100-02 w20",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA recommend immediate RMA/drain for Xid 48 with row remap failure, or is reset_gpu sufficient?"
+        },
+        "askedAt": "2026-12-01T20:24:40.769Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA recommend immediate RMA/drain for Xid 48 with row remap failure, or is reset_gpu sufficient\": Large-scale GPU clusters are fundamental infrastructure for modern AI training. With the rapid development of large language models and world models in recent years, improving the operational efficiency of GPU clusters has become especially critical. However, as clusters grow in size, maintaining their reliability beco Sources: [1] Improving Reliability and Operational Efficiency in Large-Scale GPU Clusters: A Real-World Case Study (2026) — https://aaltodoc.aalto.fi/handle/123456789/146943 [2] NICE does not recommend pomalidomide (2015) — https://doi.org/10.1211/pj.2015.20067887 [3] NICE does not recommend ramucirumab (2016) — https://doi.org/10.1211/pj.2016.20200654",
+          "source_count": 0,
+          "sources": [
+            "https://aaltodoc.aalto.fi/handle/123456789/146943",
+            "https://doi.org/10.1211/pj.2015.20067887",
+            "https://doi.org/10.1211/pj.2016.20200654",
+            "https://doi.org/10.1211/pj.2016.20200823"
+          ],
+          "brief": "Improving Reliability and Operational Efficiency in Large-Scale GPU Clusters: A"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x151e7a28e44596f572b6ab34aaaa97037c251d572880a33fa3152437162e5b6d",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x01bab3810b88bff0e02209ed154a4ce95ba419f313956f08392b1d9d57e717bb",
+        "costUsd": 0.01,
+        "latencyMs": 39645,
+        "error": null
+      },
+      {
+        "purpose": "h100-03 w23",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset for a transient Xid 74 with NVLink TX collapse?"
+        },
+        "askedAt": "2026-12-01T20:25:02.718Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA recommend drain-and-RMA or driver/firmware reset for a transient Xid 74 with NVLink TX collapse\": In 2004, the U.S. Department of Energy’s (DOE’s) Advanced Scientific Computing Research (ASCR) program founded the Leadership Computing Facility (LCF) with a mission to provide the world’s most advanced computational resources to the open science community. The LCF is a huge investment in the nation’s scientific and te Sources: [1] Pros and Cons of AI Humanoid Robots in Human Life (2026) — https://doi.org/10.2139/ssrn.7121543 [2] Argonne Leadership Computing Facility (2020 Operational Assessment Report) (2020) — https://doi.org/10.2172/1829982 [3] Device Driver Fundamentals in C (2017) — https://doi.org/10.1007/978-1-4842-3297-2_3",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.2139/ssrn.7121543",
+            "https://doi.org/10.2172/1829982",
+            "https://doi.org/10.1007/978-1-4842-3297-2_3",
+            "https://doi.org/10.1211/pj.2015.20067887"
+          ],
+          "brief": "Pros and Cons of AI Humanoid Robots in Human Life (2026) [https://doi.org/10.213"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0xa585436593361e52536dd1c132a0f4adea8e1eb75bfb1269c9a6618bb0d907c3",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6183d6206936531aeb871beb08a680930da20484c179da9885bb1a4449d125f8",
+        "costUsd": 0.01,
+        "latencyMs": 34235,
+        "error": null
+      },
+      {
+        "purpose": "l40s-01 w3",
+        "intent": "RESEARCH_QUERY_GENERAL",
+        "params": {
+          "question": "Does NVIDIA recommend drain-and-RMA or driver/firmware reset first for a non-zero PCIe replay counter with no XID errors?"
+        },
+        "askedAt": "2026-12-01T20:25:20.414Z",
+        "ok": true,
+        "fields": {
+          "answer": "Research synthesis for \"Does NVIDIA recommend drain-and-RMA or driver/firmware reset first for a non-zero PCIe replay counter with no XID errors\": In 2004, the U.S. Department of Energy’s (DOE’s) Advanced Scientific Computing Research (ASCR) program founded the Leadership Computing Facility (LCF) with a mission to provide the world’s most advanced computational resources to the open science community. The LCF is a huge investment in the nation’s scientific and te Sources: [1] Pros and Cons of AI Humanoid Robots in Human Life (2026) — https://doi.org/10.2139/ssrn.7121543 [2] Argonne Leadership Computing Facility (2020 Operational Assessment Report) (2020) — https://doi.org/10.2172/1829982 [3] Device Driver Fundamentals in C (2017) — https://doi.org/10.1007/978-1-4842-3297-2_3",
+          "source_count": 0,
+          "sources": [
+            "https://doi.org/10.2139/ssrn.7121543",
+            "https://doi.org/10.2172/1829982",
+            "https://doi.org/10.1007/978-1-4842-3297-2_3",
+            "https://doi.org/10.1211/pj.2015.20067887"
+          ],
+          "brief": "Pros and Cons of AI Humanoid Robots in Human Life (2026) [https://doi.org/10.213"
+        },
+        "minerId": "6276",
+        "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x7e975fe09cc31c26bb01fb6646a089cc089c2c3ab9492fb558945dccc530ea28",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6296",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1dd32159b60dad889d02662703afac8b642ab78b9cc2adb1805a517f3492db78",
+        "costUsd": 0.01,
+        "latencyMs": 34466,
+        "error": null
+      },
+      {
+        "purpose": "#24 container toolkit CVE",
+        "intent": "CVE_LOOKUP_CVSS",
+        "params": {
+          "cve_id": "CVE-2024-0132"
+        },
+        "askedAt": "2026-12-01T20:25:56.507Z",
+        "ok": true,
+        "fields": {
+          "cve_id": "CVE-2024-0132",
+          "cvss_score": 9,
+          "severity": "CRITICAL",
+          "description": "NVIDIA Container Toolkit 1.16.1 or earlier contains a Time-of-check Time-of-Use (TOCTOU) vulnerability when used with default configuration where a specifically crafted container image may gain access to the host file system. This does not impact use cases where CDI is used. A successful exploit of this vulnerability may lead to code execution, denial of service, escalation of privileges, information disclosure, and data tampering.",
+          "published": "2024-09-26",
+          "references": [
+            "https://nvidia.custhelp.com/app/answers/detail/a_id/5582"
+          ]
+        },
+        "minerId": "302",
+        "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x0809cbd05c0208c56f1d613ac41803b4899511c3f5bb91eb23d6128dfee89c8a",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "6204",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcfb45b4aa6516d412338da39363d148251add54d723e15b1fa811d16b186e407",
+        "costUsd": 0.01,
+        "latencyMs": 39694,
+        "error": null
+      },
+      {
+        "purpose": "Mission 12 price 2026-11-26T21:00:00Z",
+        "intent": "GRID_POWER_PRICE_GENERAL",
+        "params": {
+          "node_or_zone": "TH_NP15_GEN-APND",
+          "interval_start": "2026-11-26T21:00:00Z"
+        },
+        "askedAt": "2026-12-01T20:26:37.813Z",
+        "ok": true,
+        "fields": {
+          "lmp_usd_per_mwh": null,
+          "node_or_zone": null,
+          "market": null,
+          "interval_start": null,
+          "currency": "Eur"
+        },
+        "minerId": "190130",
+        "minerName": "Grid Awattar De",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x82a682cf4969aa2f36e8c45f2dd2ab987d426a61038ed0219cb02776edc8e64d",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "4706",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d5b120ceb85b87295ab0a4908bb39dfc2484feff18df43a9be16c1fd4b36eba",
+        "costUsd": 0.01,
+        "latencyMs": 22250,
+        "error": null
+      },
+      {
+        "purpose": "Mission 12 price 2026-11-29T22:00:00Z",
+        "intent": "GRID_POWER_PRICE_GENERAL",
+        "params": {
+          "node_or_zone": "TH_NP15_GEN-APND",
+          "interval_start": "2026-11-29T22:00:00Z"
+        },
+        "askedAt": "2026-12-01T20:27:00.066Z",
+        "ok": true,
+        "fields": {
+          "lmp_usd_per_mwh": null,
+          "node_or_zone": null,
+          "market": null,
+          "interval_start": null,
+          "currency": "Eur"
+        },
+        "minerId": "190130",
+        "minerName": "Grid Awattar De",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x3a158e6a4c5a69712a4738a59e71d97279e4b806a3d03add0b31dcf7b15f78b4",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "4706",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9b7ddce8c2149df1d36006744559b2eb9c5fd9fbb7902b9d5d4c8ac814eb9b13",
+        "costUsd": 0.01,
+        "latencyMs": 19009,
+        "error": null
+      },
+      {
+        "purpose": "Mission 12 price 2026-11-24T15:00:00Z",
+        "intent": "GRID_POWER_PRICE_GENERAL",
+        "params": {
+          "node_or_zone": "TH_NP15_GEN-APND",
+          "interval_start": "2026-11-24T15:00:00Z"
+        },
+        "askedAt": "2026-12-01T20:27:19.075Z",
+        "ok": true,
+        "fields": {
+          "lmp_usd_per_mwh": null,
+          "node_or_zone": null,
+          "market": null,
+          "interval_start": "1796155200000",
+          "currency": "Eur"
+        },
+        "minerId": "190130",
+        "minerName": "Grid Awattar De",
+        "servedRank": 1,
+        "receipt": {
+          "hash": "0x8deb0cc9caaa329ad0f4da0de44fe507088894df8568c224b22ac1ef7002ccb3",
+          "rail": "escrow",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "miner": "4706",
+          "amountUsd": 0.01,
+          "epochId": 96,
+          "settlement": "epoch"
+        },
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x22609f8a12949fb3ec78423ddd3e2d6237c155c488071805e0bd97ba6d677ed0",
+        "costUsd": 0.01,
+        "latencyMs": 20448,
+        "error": null
+      }
+    ]
+  },
+  "sha256": "e0caba27738606aff7c23453ebc21cea9312a6209cef2b1150be52be8577976f",
+  "message": "Truvian Shield memo sha256:e0caba27738606aff7c23453ebc21cea9312a6209cef2b1150be52be8577976f",
+  "signature": "0x598d0af8bfe34317dece5f99be8217e0b1cb60a06311f6da2180689cdef0699f678f6a7d64da1c3c3ad0188bc63ee3dd6a2198ad57df9e133dd13aa04af750061c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
