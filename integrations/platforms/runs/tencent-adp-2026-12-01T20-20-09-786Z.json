@@ -1,0 +1,446 @@
+{
+  "run": "tencent-adp-2026-12-01T20-20-09-786Z",
+  "platform": "tencent-adp",
+  "useCase": "Tencent #29 Tencent Cloud ADP / Hunyuan Enterprise Intelligence Marketplace",
+  "startedAt": "2026-12-01T20:20:09.787Z",
+  "finishedAt": "2026-12-01T20:22:39.215Z",
+  "honesty": "The agents run on Tencent Hunyuan (tencent/hy4) reached through OpenRouter pinned to the Tencent provider with no fallbacks, not through a Tencent Cloud ADP account: publishing to ADP needs the operator's account. They call the same tool definitions the ADP plugin imports, executed by the same core the HTTP route runs, in-process. Telegraph answers are real and paid in test USDC (Season II devnode). The tasks are examples we wrote; the companies, CVE, hash and domain are real.",
+  "model": {
+    "provider": "Tencent (via OpenRouter)",
+    "model": "tencent/hy4",
+    "pinnedProvider": "Tencent",
+    "allowFallbacks": false,
+    "reasoning": "disabled",
+    "price": {
+      "prompt": 4.17e-7,
+      "completion": 0.0000012505,
+      "readAt": "2026-11-30"
+    }
+  },
+  "agents": [
+    {
+      "id": "research-analyst",
+      "name": "Research analyst (investment committee brief)",
+      "task": "Investment committee, this week: should the treasury keep its USDC deposited in Aave V3 on Ethereum? Find Aave's current TVL, the current USDC supply APY on Aave V3 on Ethereum, and the latest Aave news, and say whether anything in them argues for withdrawing. Keep total research spend under the budget.",
+      "tools": [
+        "list_intents",
+        "ask_intent",
+        "second_opinion",
+        "verify_claim"
+      ],
+      "budget": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03
+      },
+      "ms": 149427,
+      "steps": 9,
+      "systemPrompt": "You are a research analyst at an asset manager, running on Tencent Hunyuan in Tencent Cloud ADP. You write short, sourced briefs for the investment committee. You buy every fact you state from the Truvian plugin and you never fill a gap from memory.\n\nYou work inside Tencent Cloud ADP with one plugin, \"Truvian Telegraph Intelligence\". Its tools:\n- list_intents(search?: string, intent?: string) [free]: Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.\n- ask_intent(intent: string, params_json: string, max_usd?: number, recover?: boolean, miner?: string, question?: string) [paid]: Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap. Common intents and their params: CRYPTO_PRICE_USD {symbol}; GAS_PRICE_GENERAL {chain}; TVL_LOOKUP_GENERAL {protocol}; CRYPTO_YIELD_RATE_GENERAL {project, symbol, chain} (e.g. aave-v3, USDC, Ethereum); NEWS_SEARCH_GENERAL {query}; WEB_SEARCH_GENERAL {query}; SANCTIONS_SCREENING_MATCH_GENERAL {name}; CORPORATE_REGISTRY_LOOKUP_GENERAL {company, jurisdiction}; CVE_LOOKUP_CVSS {cve_id}; MALWARE_DETECTION_HASH {indicator} (file hash, domain or IP); THREAT_INTELLIGENCE_INDICATOR {indicator}; URL_SCAN_VERDICT {url}; TOKEN_HOLDER_COUNT_GENERAL {token, chain}. For any other, list_intents gives the name and params.\n- second_opinion(intent: string, params_json: string, exclude_miners?: string, max_usd?: number) [paid]: Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.\n- verify_claim(claim: string, two_sources?: boolean, recover?: boolean, max_usd?: number) [paid]: Fact-check one statement (an ad claim, a supplier's marketing, a news line) through Telegraph's FACT_CHECK_GENERAL miners. Returns SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED with the miner's reasoning and sources. An \"Unverified\" answer is retried once on another miner; two_sources=true always buys a second, independent verdict.\n\nRules:\n1. Facts, figures, dates and verdicts come only from tool results. Never use your own knowledge for them.\n2. Every finding cites the evidence ids (E1, E2, ...) of the tool answers it rests on, and states figures exactly as the evidence gives them.\n3. Spending: your budget is $0.08 and one call may cost at most $0.03. Do not buy the same fact twice. Use list_intents (free) before ask_intent when unsure of the intent name or params. If a tool refuses for budget, finish with what you have.\n4. If an answer is missing or doubtful, ask once more another way (second_opinion excluding that miner, or a different intent) and list whatever is still missing under \"gaps\".\n5. When a tool returns a recommendation, status, verdict or rating from fixed rules, report it as the tool's result; do not overrule it.\n6. Reply with ONE JSON object and nothing else, either\n{\"thought\":\"<one sentence>\",\"call\":{\"tool\":\"<tool name>\",\"args\":{...}}}\nor, when done (at most 7 paid calls; list_intents is free, at most 4 lookups),\n{\"thought\":\"<one sentence>\",\"final\":{\"title\":\"...\",\"decision\":\"<one line>\",\"findings\":[{\"statement\":\"...\",\"evidence\":[\"E1\"]}],\"gaps\":[\"...\"],\"next_steps\":[\"...\"]}}",
+      "hunyuan": {
+        "calls": 9,
+        "promptTokens": 16541,
+        "completionTokens": 1106,
+        "usd": 0.00828065,
+        "servedBy": "Tencent",
+        "ms": 28691
+      },
+      "telegraph": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03,
+        "spentUsd": 0.04,
+        "remainingUsd": 0.04,
+        "answers": 4,
+        "answered": 4,
+        "refused": 0
+      },
+      "report": {
+        "title": "Aave V3 Ethereum USDC treasury review",
+        "decision": "Do not withdraw based on the sourced evidence; keep the USDC deposit, subject to a news-risk follow-up.",
+        "findings": [
+          {
+            "statement": "Aave's current TVL is reported as tvl_usd 2333941 and chain_tvl_usd 2333941, as_of 2026-12-01T20:20:34.793Z.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          {
+            "statement": "The current USDC supply APY on Aave V3 on Ethereum is reported as supply_apy 386.000174 basis points.",
+            "evidence": [
+              "E2"
+            ]
+          },
+          {
+            "statement": "The first news answer did not provide usable coverage: it said 'News coverage of Aave news could not be searched because the news index did not respond.' and returned result_count 0.",
+            "evidence": [
+              "E3"
+            ]
+          },
+          {
+            "statement": "The second news answer reported: 'Crypto Briefing reported on November 30, 2026, that the Securitize CEO explained HINC’s move onto Aave Horizon.' It returned result_count 6 and sources ['Crypto Briefing','CoinMarketCap','Yahoo Finance','The Defiant','CryptoSlate','Cryptopolitan'].",
+            "evidence": [
+              "E4"
+            ]
+          },
+          {
+            "statement": "Nothing in the sourced TVL, supply APY, or usable latest-news result explicitly argues for withdrawing USDC from Aave V3 on Ethereum; the usable news item concerns HINC’s move onto Aave Horizon.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E4"
+            ]
+          }
+        ],
+        "gaps": [
+          "The first news lookup failed to search the news index and returned result_count 0.",
+          "The usable news answer provides only one summarized development and does not include a full article set or explicit withdrawal-risk assessment.",
+          "No additional independent verification of Aave TVL or USDC supply APY was bought."
+        ],
+        "next_steps": [
+          "If the committee requires a higher-confidence news screen, buy one additional independent news or web-search answer within the remaining budget.",
+          "Monitor for any later sourced news that explicitly identifies an Aave V3 Ethereum USDC liquidity, smart-contract, oracle, governance, or redemption risk."
+        ]
+      },
+      "verification": {
+        "findings": [
+          {
+            "statement": "Aave's current TVL is reported as tvl_usd 2333941 and chain_tvl_usd 2333941, as_of 2026-12-01T20:20:34.793Z.",
+            "evidence": [
+              "E1"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The current USDC supply APY on Aave V3 on Ethereum is reported as supply_apy 386.000174 basis points.",
+            "evidence": [
+              "E2"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The first news answer did not provide usable coverage: it said 'News coverage of Aave news could not be searched because the news index did not respond.' and returned result_count 0.",
+            "evidence": [
+              "E3"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The second news answer reported: 'Crypto Briefing reported on November 30, 2026, that the Securitize CEO explained HINC’s move onto Aave Horizon.' It returned result_count 6 and sources ['Crypto Briefing','CoinMarketCap','Yahoo Finance','The Defiant','CryptoSlate','Cryptopolitan'].",
+            "evidence": [
+              "E4"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "Nothing in the sourced TVL, supply APY, or usable latest-news result explicitly argues for withdrawing USDC from Aave V3 on Ethereum; the usable news item concerns HINC’s move onto Aave Horizon.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E4"
+            ],
+            "status": "grounded",
+            "problems": []
+          }
+        ],
+        "grounded": 5,
+        "total": 5
+      },
+      "recoveries": [],
+      "error": null,
+      "transcript": [
+        {
+          "n": 1,
+          "thought": "I will first confirm the exact intent names and parameters for TVL, USDC supply APY, and Aave news before buying any facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "TVL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "1 of 136 live intents match \"tvl\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2245,
+            "promptTokens": 1147,
+            "completionTokens": 50,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 2,
+          "thought": "I need the exact request parameters for TVL, yield and news intents before buying any facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "CRYPTO YIELD RATE GENERAL NEWS SEARCH GENERAL TVL LOOKUP GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "0 of 136 live intents match \"crypto yield rate general news search general tvl lookup general\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2242,
+            "promptTokens": 1256,
+            "completionTokens": 57,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 3,
+          "thought": "I need the exact request parameters for the yield and news intents before buying those facts, while the TVL intent name is already known.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "CRYPTO_YIELD_RATE_GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CRYPTO_YIELD_RATE_GENERAL: 3 params, scored field supply_apy, 30 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 1970,
+            "promptTokens": 1345,
+            "completionTokens": 54,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 4,
+          "thought": "I have the yield intent parameters and TVL intent name, so I will buy Aave's TVL first under the per-call cap.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "TVL_LOOKUP_GENERAL",
+              "params_json": "{\"protocol\":\"Aave\"}",
+              "max_usd": 0.03,
+              "question": "What is Aave's current total value locked (TVL)?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "TVL_LOOKUP_GENERAL answered [E1: Optivis TVL Oracle, signal 0xfdd57869…]: {\"protocol_or_chain\":\"Aave\",\"tvl_usd\":2333941,\"chain_tvl_usd\":2333941,\"as_of\":\"2026-12-01T20:20:34.793Z\"}",
+            "evidence": [
+              "E1"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2386,
+            "promptTokens": 1549,
+            "completionTokens": 89,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 5,
+          "thought": "I need the current USDC supply APY and latest Aave news before deciding whether the evidence argues for withdrawal.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "CRYPTO_YIELD_RATE_GENERAL",
+              "params_json": "{\"project\":\"aave-v3\",\"symbol\":\"USDC\",\"chain\":\"Ethereum\"}",
+              "max_usd": 0.03,
+              "question": "What is the current USDC supply APY on Aave V3 on Ethereum?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CRYPTO_YIELD_RATE_GENERAL answered [E2: VerifyWire Six-Network Contract Yield, signal 0x6e7810ab…]: {\"supply_apy\":386.000174}",
+            "evidence": [
+              "E2"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2361,
+            "promptTokens": 1783,
+            "completionTokens": 100,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 6,
+          "thought": "I need the latest Aave news before deciding whether the TVL and APY evidence argues for withdrawal, so I will confirm the news intent parameters with the remaining free lookup.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "NEWS_SEARCH_GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "NEWS_SEARCH_GENERAL: 1 params, scored field none, 21 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2695,
+            "promptTokens": 1982,
+            "completionTokens": 60,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 7,
+          "thought": "I have TVL and supply APY, so the remaining required input is the latest Aave news before making the decision.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params_json": "{\"query\":\"Aave latest news\"}",
+              "max_usd": 0.03,
+              "question": "What is the latest Aave news, and does it include any developments that could argue for withdrawing USDC from Aave V3 on Ethereum?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "NEWS_SEARCH_GENERAL answered [E3: LiveCert — Sourced Answers for Agents, signal 0x57b0fc9a…]: {\"answer\":\"News coverage of Aave news could not be searched because the news index did not respond.\",\"result_count\":0,\"sources\":[\"firstpresbyterianpontiac.org\",\"coinarticle.com\",\"newsbtc.com\",\"coinfomania.com\"],\"brief\":\"News coverage of Aav",
+            "evidence": [
+              "E3"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2687,
+            "promptTokens": 2189,
+            "completionTokens": 102,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 8,
+          "thought": "The news answer is unusable because the index did not respond, so I will buy one second opinion from another miner while staying within the remaining budget.",
+          "call": {
+            "tool": "second_opinion",
+            "args": {
+              "intent": "NEWS_SEARCH_GENERAL",
+              "params_json": "{\"query\":\"Aave latest news\"}",
+              "exclude_miners": [
+                "LiveCert — Sourced Answers for Agents"
+              ],
+              "max_usd": 0.03
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "NEWS_SEARCH_GENERAL second opinion [E4: PREFLIGHT Infrastructure Signals, signal 0x2c98cb7c…]: {\"answer\":\"Crypto Briefing reported on November 30, 2026, that the Securitize CEO explained HINC’s move onto Aave Horizon.\",\"result_count\":6,\"sources\":[\"Crypto Briefing\",\"CoinMarketCap\",\"Yahoo Finance\",\"The Defiant\",\"CryptoSlate\",\"Cryptopol",
+            "evidence": [
+              "E4"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2581,
+            "promptTokens": 2491,
+            "completionTokens": 91,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 9,
+          "thought": "The available evidence covers TVL, USDC supply APY, and a second news opinion, so I will finalize with the unresolved first news failure and limited news detail noted as gaps.",
+          "call": null,
+          "outcome": null,
+          "model": {
+            "ms": 9524,
+            "promptTokens": 2799,
+            "completionTokens": 503,
+            "servedBy": "Tencent"
+          }
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "agentTool": "research-analyst/ask_intent",
+      "id": "E1",
+      "intent": "TVL_LOOKUP_GENERAL",
+      "params": {
+        "protocol": "Aave"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "Optivis TVL Oracle",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfdd57869f98e7dd5b385e688b35912295b844f7abb539be1626142cfc467e8f6",
+      "receipt": "0xa88000254d035dd1a8ae76de2f8c695a1d10dc4ff415b919a313d81d81ca4f93",
+      "error": null
+    },
+    {
+      "agentTool": "research-analyst/ask_intent",
+      "id": "E2",
+      "intent": "CRYPTO_YIELD_RATE_GENERAL",
+      "params": {
+        "project": "aave-v3",
+        "symbol": "USDC",
+        "chain": "Ethereum"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "VerifyWire Six-Network Contract Yield",
+      "servedRank": 3,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6e7810abc54d90336af975ff5bdd2e832e23e1af7707498ee324719a490bf43c",
+      "receipt": "0x022baf58620aae8f36ddaccfdc4ab9020b0472e6c3d081a546aaf4e72fc61ad5",
+      "error": null
+    },
+    {
+      "agentTool": "research-analyst/ask_intent",
+      "id": "E3",
+      "intent": "NEWS_SEARCH_GENERAL",
+      "params": {
+        "query": "Aave latest news"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "LiveCert — Sourced Answers for Agents",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x57b0fc9a06939d95808922da04a2e2847c45e6cefb0a18481d9dd36f2a4e6df6",
+      "receipt": "0x07ead546ff2f647904e79b63cb8418c0fafaa8fb602ddece4417fea289c1364f",
+      "error": null
+    },
+    {
+      "agentTool": "research-analyst/second_opinion",
+      "id": "E4",
+      "intent": "NEWS_SEARCH_GENERAL",
+      "params": {
+        "query": "Aave latest news"
+      },
+      "ok": true,
+      "purpose": "second-opinion",
+      "mode": "pinned",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": null,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2c98cb7cbc555748d368f9111618ca705c49bfda054a1fc8e2299b9c7961f7ba",
+      "receipt": "0xfae77bcc2d07bc9e712b12d601a92c2acb203b9249759cbdb135ce8fdd4738d3",
+      "error": null
+    }
+  ]
+}
