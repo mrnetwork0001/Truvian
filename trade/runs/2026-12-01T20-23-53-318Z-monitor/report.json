@@ -1,0 +1,406 @@
+{
+  "report": {
+    "version": "truvian-trade-monitor/1",
+    "useCase": "Alibaba #58 Global Trade Profitability & Market Access Intelligence; Telegraph Season II Mission 08 (priced intelligence ROI decision)",
+    "mode": "monitor",
+    "startedAt": "2026-12-01T20:23:53.320Z",
+    "finishedAt": "2026-12-01T20:28:06.089Z",
+    "baseline": {
+      "startedAt": "2026-12-01T20:23:13.304Z"
+    },
+    "honesty": "The orders are PAPER: each is the pick of the baseline decision run, treated as placed on that run's date. Everything re-read on this run (tariff, ECB, Drewry, requirement pages, Telegraph answers) is REAL.",
+    "orders": [
+      {
+        "caseId": "uk-tshirts",
+        "order": {
+          "option": "BD",
+          "supplier": "Supplier BD-1 (PAPER)",
+          "orderedOn": "2026-12-01",
+          "baseline": {
+            "dutyPct": 0,
+            "fx": 0.7659576418813606,
+            "eta": "2027-03-05",
+            "landedPerUnit": 1.956
+          }
+        },
+        "now": {
+          "dutyPct": 0,
+          "dutyLines": [
+            {
+              "kind": "preference",
+              "pct": 0,
+              "measureId": "20205227",
+              "area": "1062",
+              "areaName": "Developing Countries Trading Scheme (DCTS) - Comprehensive Preferences",
+              "label": "Tariff preference (Developing Countries Trading Scheme (DCTS) - Comprehensive Preferences)",
+              "end": null
+            }
+          ],
+          "fx": 0.7659576418813606,
+          "eta": "2027-03-04",
+          "originWaitHours": 48,
+          "destWaitHours": 16.3,
+          "tariffError": null
+        },
+        "changes": [
+          {
+            "severity": "info",
+            "topic": "tariff",
+            "text": "duty unchanged at 0%"
+          },
+          {
+            "severity": "info",
+            "topic": "fx",
+            "text": "USD/GBP 0.766 at order, 0.766 now (+0%): unpaid $36510 now costs +0 GBP"
+          },
+          {
+            "severity": "watch",
+            "topic": "timing",
+            "text": "arrival moves from 2027-03-05 to 2027-03-04 with the latest port waiting times (48 h at Chittagong, 16.3 h at Felixstowe); need-by 2027-03-05"
+          },
+          {
+            "severity": "info",
+            "topic": "freight",
+            "text": "freight index unchanged (WCI 2026-11-26)"
+          }
+        ],
+        "news": "Recent coverage of UK garment imports Bangladesh Vietnam tariff rules of origin 2026 includes: \"India-UK FTA: Zero tariffs open UK market, but can Indian MSMEs beat China, Bangladesh and Vietnam?\""
+      },
+      {
+        "caseId": "uk-bicycles",
+        "order": {
+          "option": "VN",
+          "supplier": "Supplier VN-2 (PAPER)",
+          "orderedOn": "2026-12-01",
+          "baseline": {
+            "dutyPct": 2.8,
+            "fx": 0.7659576418813606,
+            "eta": "2027-03-02",
+            "landedPerUnit": 132.1361
+          }
+        },
+        "now": {
+          "dutyPct": 2.8,
+          "dutyLines": [
+            {
+              "kind": "preference",
+              "pct": 2.8,
+              "measureId": "20276669",
+              "area": "2051",
+              "areaName": "CPTPP All Members",
+              "label": "Tariff preference (CPTPP All Members)",
+              "end": "2026-12-31"
+            }
+          ],
+          "fx": 0.7659576418813606,
+          "eta": "2027-03-01",
+          "originWaitHours": 48,
+          "destWaitHours": 16.3,
+          "tariffError": null
+        },
+        "changes": [
+          {
+            "severity": "info",
+            "topic": "tariff",
+            "text": "duty unchanged at 2.8%"
+          },
+          {
+            "severity": "act",
+            "topic": "tariff",
+            "text": "Tariff preference (CPTPP All Members) at 2.8% ends 2026-12-31, before the order arrives (2027-03-01): confirm the rate that follows it"
+          },
+          {
+            "severity": "info",
+            "topic": "fx",
+            "text": "USD/GBP 0.766 at order, 0.766 now (+0%): unpaid $47480 now costs +0 GBP"
+          },
+          {
+            "severity": "watch",
+            "topic": "timing",
+            "text": "arrival moves from 2027-03-02 to 2027-03-01 with the latest port waiting times (48 h at Cat Lai, Ho Chi Minh City, 16.3 h at Felixstowe); need-by 2027-03-20"
+          },
+          {
+            "severity": "info",
+            "topic": "freight",
+            "text": "freight index unchanged (WCI 2026-11-26)"
+          }
+        ],
+        "news": "No news articles covering UK anti-dumping duty bicycles China Cambodia circumvention 2026 were found."
+      },
+      {
+        "caseId": "eu-ebikes",
+        "order": {
+          "option": "VN",
+          "supplier": "Supplier VN-3 (PAPER)",
+          "orderedOn": "2026-12-01",
+          "baseline": {
+            "dutyPct": 6,
+            "fx": 0.9168423947923352,
+            "eta": "2027-03-08",
+            "landedPerUnit": 775.6515
+          }
+        },
+        "now": {
+          "dutyPct": 6,
+          "dutyLines": [
+            {
+              "kind": "third-country",
+              "pct": 6,
+              "measureId": "3515922",
+              "area": "1011",
+              "areaName": "ERGA OMNES",
+              "label": "Third country duty (ERGA OMNES)",
+              "end": null
+            }
+          ],
+          "fx": 0.9168423947923352,
+          "eta": "2027-03-08",
+          "originWaitHours": 48,
+          "destWaitHours": 24.4,
+          "tariffError": null
+        },
+        "changes": [
+          {
+            "severity": "info",
+            "topic": "tariff",
+            "text": "duty unchanged at 6%"
+          },
+          {
+            "severity": "info",
+            "topic": "fx",
+            "text": "USD/EUR 0.9168 at order, 0.9168 now (+0%): unpaid $85400 now costs +0 EUR"
+          },
+          {
+            "severity": "watch",
+            "topic": "requirement",
+            "text": "Machinery Regulation (EU) 2023/1230 applies: the declaration of conformity must cite it (from 2027-01-20; order arrives 2027-03-08)"
+          },
+          {
+            "severity": "info",
+            "topic": "timing",
+            "text": "arrival still 2027-03-08 (need-by 2027-03-15)"
+          },
+          {
+            "severity": "info",
+            "topic": "freight",
+            "text": "freight index unchanged (WCI 2026-11-26)"
+          }
+        ],
+        "news": "Recent coverage of EU anti-dumping countervailing duties e-bikes China 2026 includes: \"'EU court ruling threatens future of European e-bike assembly'\" (Bike Europe, 21 October 2026); \"LEVA-EU Warns Court Ruling puts European e-bike Assembly at Risk\" (Bike Biz, 20 October 2026); \"Exclusive: Inside the EU’s struggle to police China's tariff circumvention\" (Euronews.com, 8 June 2026); \"EU extends Chinese import duties to safeguard ebike industry\" (BikeRadar, 27 January 2025); \"Imported components shipped in stages: the EU General Court classifies them as finished products\" (PwC, 29 October 2026)."
+      }
+    ],
+    "summary": {
+      "text": "**uk-tshirts (BD):** Arrival advanced to 2027-03-04, meeting the 2027-03-05 need-by date. No action needed.\n\n**uk-bicycles (VN):** Arrival advanced to 2027-03-01, well before the 2027-03-20 need-by date. However, the 2.8% CPTPP tariff preference ends 2026-12-31, prior to arrival. Action needed: confirm the subsequent tariff rate.\n\n**eu-ebikes (VN):** Machinery Regulation (EU) 2023/1230 applies as the order arrives 2027-03-08, after the 2027-01-20 effective date. Action needed: ensure the declaration of conformity cites this regulation.",
+      "writer": {
+        "model": "qwen/qwen3.7-plus",
+        "provider": "Alibaba",
+        "via": "openrouter"
+      },
+      "use": {
+        "provider": "openai-compatible",
+        "model": "qwen/qwen3.7-plus",
+        "calls": 1,
+        "promptTokens": 342,
+        "completionTokens": 194,
+        "totalTokens": 536,
+        "latencyMs": 4853,
+        "via": "openrouter",
+        "servedBy": "Alibaba"
+      },
+      "numbersNotInFacts": [],
+      "errors": []
+    },
+    "telegraph": [
+      {
+        "key": "port-felixstowe",
+        "label": "Vessels waiting and average wait at Felixstowe port",
+        "intent": "LIVE_PORT_CONGESTION_GENERAL",
+        "params": {
+          "port": "Felixstowe"
+        },
+        "ok": true,
+        "fields": {
+          "port": "Felixstowe",
+          "vessels_waiting": 36,
+          "wait_hours": 16.3,
+          "congestion_level": "high",
+          "as_of": "2026-12-01T20:23:59.857Z"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x8000db3abed272897b887f10ca53207a29b1151444320d1164c3caf1247d8201",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf1c350447d67ea7e02ccfb40eada115d6b6d87c662cc385033b7bcb8317c6f5e",
+        "costUsd": 0.01,
+        "latencyMs": 23126,
+        "error": null
+      },
+      {
+        "key": "port-chittagong",
+        "label": "Vessels waiting and average wait at Chittagong port",
+        "intent": "LIVE_PORT_CONGESTION_GENERAL",
+        "params": {
+          "port": "Chittagong"
+        },
+        "ok": true,
+        "fields": {
+          "port": "Chittagong",
+          "vessels_waiting": 48,
+          "wait_hours": 48,
+          "congestion_level": "high",
+          "as_of": "2026-12-01T20:23:57.708Z"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x02f7f5686f4f5bd2ea32e3e648ffd2b64705dabd67047e06710bc00d83c8b8d7",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1ad6f4b00ce34579acaf54844609902450ae166567e7e9981ea77b4583fb13f2",
+        "costUsd": 0.01,
+        "latencyMs": 24708,
+        "error": null
+      },
+      {
+        "key": "news-uk-tshirts",
+        "label": "News: UK garment imports Bangladesh Vietnam tariff rules of origin 2026",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "UK garment imports Bangladesh Vietnam tariff rules of origin 2026"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of UK garment imports Bangladesh Vietnam tariff rules of origin 2026 includes: \"India-UK FTA: Zero tariffs open UK market, but can Indian MSMEs beat China, Bangladesh and Vietnam?\"",
+          "result_count": 5,
+          "sources": [
+            "https://www.tbsnews.net/analysis/what-vietnam-got-right-and-bangladesh-missed-1615411"
+          ],
+          "brief": "The headlines discuss India-UK trade deals and US tariffs."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0xb4d534c68e2676347b364e5246b3a95d5a1be123b9caea5d71a1367a72cfb005",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc68a12cf849604875e15c93a8b8232d71138ea6f1b005cf195e52a7d924ceaea",
+        "costUsd": 0.01,
+        "latencyMs": 59019,
+        "error": null
+      },
+      {
+        "key": "port-cat-lai-ho-chi-minh-city",
+        "label": "Vessels waiting and average wait at Cat Lai, Ho Chi Minh City port",
+        "intent": "LIVE_PORT_CONGESTION_GENERAL",
+        "params": {
+          "port": "Cat Lai, Ho Chi Minh City"
+        },
+        "ok": true,
+        "fields": {
+          "port": "Cat Lai, Ho Chi Minh City",
+          "vessels_waiting": 48,
+          "wait_hours": 48,
+          "congestion_level": "high",
+          "as_of": "2026-12-01T20:25:20.276Z"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xeb0ee55aae9e099f696df8e036578284379eeab5064341fe6c2a7521956066b3",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x256de0927a129ddbea5eb04f4f9964080b68e06044846eccbd906e2b8969635c",
+        "costUsd": 0.01,
+        "latencyMs": 78303,
+        "error": null
+      },
+      {
+        "key": "news-uk-bicycles",
+        "label": "News: UK anti-dumping duty bicycles China Cambodia circumvention 2026",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "UK anti-dumping duty bicycles China Cambodia circumvention 2026"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "No news articles covering UK anti-dumping duty bicycles China Cambodia circumvention 2026 were found.",
+          "result_count": 0,
+          "sources": [
+            "https://www.msn.com/en-in/news/other/india-tightens-scrutiny-of-hydraulic-rock-breaker-imports-from-malaysia-over-suspected-anti-dumping-duty-evasion/ar-AA2gRkCK"
+          ],
+          "brief": "No news articles covering UK anti-dumping duty bicycles China Cambodia."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0xeb70096861390eba4b2526ae3b0625b8a1de4cf53e9d6cf9de3a0615cdeceb51",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x82f4f8b38056b6186cbe68f3fa9c28925495ef1a4ad70a6a0a07ce7e45b94d05",
+        "costUsd": 0.01,
+        "latencyMs": 78543,
+        "error": null
+      },
+      {
+        "key": "port-hamburg",
+        "label": "Vessels waiting and average wait at Hamburg port",
+        "intent": "LIVE_PORT_CONGESTION_GENERAL",
+        "params": {
+          "port": "Hamburg"
+        },
+        "ok": true,
+        "fields": {
+          "port": "Hamburg",
+          "vessels_waiting": 36,
+          "wait_hours": 24.4,
+          "congestion_level": "high",
+          "as_of": "2026-12-01T20:26:44.922Z"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x97b196d138b1fd3fe2fe293205c12041dc268a2310d79e3c843ddc64a4ebac34",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x38a2410d179bcdda334298441fb359d79a2ab81bb3a4d11d2508e6373da0a0e5",
+        "costUsd": 0.01,
+        "latencyMs": 85656,
+        "error": null
+      },
+      {
+        "key": "news-eu-ebikes",
+        "label": "News: EU anti-dumping countervailing duties e-bikes China 2026",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "EU anti-dumping countervailing duties e-bikes China 2026"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of EU anti-dumping countervailing duties e-bikes China 2026 includes: \"'EU court ruling threatens future of European e-bike assembly'\" (Bike Europe, 21 October 2026); \"LEVA-EU Warns Court Ruling puts European e-bike Assembly at Risk\" (Bike Biz, 20 October 2026); \"Exclusive: Inside the EU’s struggle to police China's tariff circumvention\" (Euronews.com, 8 June 2026); \"EU extends Chinese import duties to safeguard ebike industry\" (BikeRadar, 27 January 2025); \"Imported components shipped in stages: the EU General Court classifies them as finished products\" (PwC, 29 October 2026).",
+          "result_count": 5,
+          "sources": [
+            "note",
+            "Malay Mail",
+            "KMIB",
+            "Shanghai Metals Market",
+            "Sahi"
+          ],
+          "brief": "EU court ruling threatens e-bike anti-dumping duties on Chinese imports."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0xcf1d8f4ad74c69fd73d5bb2987efdf77d2d539923ccac4769492860c7378e493",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8cc202c5679602964a24cd1fdae0e2d436232bcb430d709cc66aac870b6c0c8d",
+        "costUsd": 0.01,
+        "latencyMs": 86656,
+        "error": null
+      }
+    ],
+    "cost": {
+      "telegraphUsd": 0.07,
+      "asks": 7,
+      "answered": 7,
+      "budgetUsd": 0.12
+    },
+    "escrow": {
+      "spentBefore": 16.58,
+      "spentAfter": 17.19,
+      "account": "https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055"
+    }
+  },
+  "sha256": "de5a66ca31065320975c89490c2ca3fb47c51b2ac6972cf11dfac2c40fcb2fed",
+  "message": "Truvian Shield memo sha256:de5a66ca31065320975c89490c2ca3fb47c51b2ac6972cf11dfac2c40fcb2fed",
+  "signature": "0x2c2b55c2c343271e40d2eba72d52bf9616bfe0e4935e6b9897a0b12cd4ef44cd3111c2d19bfdccf36f1483374c7fdb913cc2907f4832029d658d813821f49ca31b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
