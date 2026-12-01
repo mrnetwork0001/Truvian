@@ -13,6 +13,7 @@
  * what can move under it.
  */
 import { createBuyer, num, type Bought, type Buyer } from '../treasury/buyer.js';
+import { askPinnedIntent, BLOCKED_MINER_IDS, intentRanking } from '../shield/telegraph.js';
 import { recheckPage } from '../treasury/read.js';
 import { CASES, REAL, PAPER, REQUIREMENTS, type Basis, type SourcingOption, type TradeCase } from './cases.js';
 import { cross, fxRange, readEcb, readWci, type FreightIndex, type FxFacts } from './market.js';
@@ -27,6 +28,42 @@ export function isoFromDayMonth(dayMonth: string | null, year: string | null): s
   const m = dayMonth?.match(/^(\d{1,2}) (\w+)$/);
   const mi = m ? MONTHS.indexOf(m[2]!.toLowerCase()) : -1;
   return m && mi >= 0 && year ? `${year}-${String(mi + 1).padStart(2, '0')}-${m[1]!.padStart(2, '0')}` : null;
+}
+
+const once = <T>(f: () => Promise<T>) => { let p: Promise<T> | null = null; return () => (p ??= f()); };
+export const slackDays = (eta: string, needBy: string) => Math.round((Date.parse(`${needBy}T00:00:00Z`) - Date.parse(`${eta}T00:00:00Z`)) / 86_400_000);
+
+/**
+ * The Telegraph FX answer against the ECB cross. CURRENCY_EXCHANGE_CONVERT may give only the converted amount
+ * (the rate is then amount out / amount in); FX_NOW asks "how many {key} one USD buys", and an answer in the
+ * inverse unit (USD per EUR) is recognised as such. Pure.
+ */
+export function fxAnswer(b: Bought | undefined, ecb: number): { answered: number | null; deviationPct: number | null; status: 'agrees' | 'agrees (inverse quote)' | 'disagrees' | 'unanswered' } {
+  if (!b?.ok) return { answered: null, deviationPct: null, status: 'unanswered' };
+  let rate = num(b.fields, b.intent.startsWith('FX_NOW') ? 'rate' : 'exchange_rate');
+  const amount = Number((b.params as Record<string, unknown>).amount);
+  const converted = num(b.fields, 'converted_amount');
+  if (rate === null && converted !== null && amount > 0) rate = converted / amount;
+  if (rate === null || rate <= 0) return { answered: null, deviationPct: null, status: 'unanswered' };
+  const dev = r2(((rate - ecb) / ecb) * 100);
+  if (Math.abs(dev) <= 1.5) return { answered: rate, deviationPct: dev, status: 'agrees' };
+  const inv = r2(((1 / rate - ecb) / ecb) * 100);
+  if (Math.abs(inv) <= 1.5) return { answered: rate, deviationPct: inv, status: 'agrees (inverse quote)' };
+  return { answered: rate, deviationPct: dev, status: 'disagrees' };
+}
+
+export interface PortAnswer { key: string; port: string; minerId: string | null; waitHours: number | null; vesselsWaiting: number | null; level: string | null; flags: string[] }
+
+/** Port answers with what makes them weak evidence: the same figure for vessels and hours, or one figure repeated across ports by one miner. Pure. */
+export function portAudit(answers: Bought[]): PortAnswer[] {
+  const rows: PortAnswer[] = answers.map((b) => ({ key: b.key, port: String(b.params.port ?? ''), minerId: b.minerId, waitHours: waitHours(b), vesselsWaiting: num(b.fields, 'vessels_waiting'), level: b.fields?.congestion_level ? String(b.fields.congestion_level) : null, flags: [] }));
+  for (const r of rows) {
+    if (r.waitHours !== null && r.vesselsWaiting !== null && r.waitHours === r.vesselsWaiting) r.flags.push('vessels waiting equals hours waiting');
+    const same = rows.filter((x) => x.minerId === r.minerId && x.waitHours !== null && x.waitHours === r.waitHours);
+    if (same.length >= 3) r.flags.push(`miner ${r.minerId} gave ${r.waitHours} h for ${same.length} ports`);
+    if (r.waitHours === null) r.flags.push('no usable wait');
+  }
+  return rows;
 }
 
 export interface Input { name: string; value: string; basis: Basis; source: string }
@@ -90,6 +127,8 @@ export interface CaseResult {
   }>;
   shelf: ReturnType<typeof shelfCheck> & { key: string };
   decision: Decision;
+  /** The decision on the routed answers alone, before any pinned second opinion */
+  firstOpinion: Decision;
   withoutTelegraph: Decision;
   naive: { pick: string; landed: number };
   sanctions: { key: string; name: string; why: string; matched: boolean | null; lists: unknown; ok: boolean } | null;
@@ -116,12 +155,27 @@ export interface Roi {
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-export async function runDecide(opts: { budgetUsd: number; log: (s: string) => void; buyer?: Buyer; cases?: TradeCase[] }) {
+export async function runDecide(opts: { budgetUsd: number; log: (s: string) => void; buyer?: Buyer; pinnedBuyer?: (minerId: string) => Buyer; cases?: TradeCase[]; secondOpinion?: boolean; replayedFrom?: string }) {
   const { log } = opts;
   const cases = opts.cases ?? CASES;
   const startedAt = new Date().toISOString();
   const orderDate = startedAt.slice(0, 10);
   const buyer = opts.buyer ?? createBuyer({ budgetUsd: opts.budgetUsd, maxInFlight: 2, log });
+  // Pinned second opinions: one buyer per miner, sharing what is left of the budget
+  const pinnedBuyers: Buyer[] = [];
+  const pinned = { get bought() { return pinnedBuyers.flatMap((b) => b.bought); }, spentUsd: () => pinnedBuyers.reduce((s, b) => s + b.spentUsd(), 0) };
+  const seconds = new Map<string, Bought>();
+  const secondUsers = new Map<string, number>();
+  const ranking = once(() => intentRanking('LIVE_PORT_CONGESTION_GENERAL'));
+  const secondOpinion = async (key: string, port: string, firstMiner: string | null): Promise<Bought | null> => {
+    const r = await ranking();
+    const m = r.miners.find((x) => x.minerId !== firstMiner && !BLOCKED_MINER_IDS.has(x.minerId));
+    if (!m) { log(`  second opinion ${key}: no other ranked miner (${r.error ?? 'none'})`); return null; }
+    const left = opts.budgetUsd - buyer.spentUsd() - pinned.spentUsd();
+    const pb = opts.pinnedBuyer ? opts.pinnedBuyer(m.minerId) : createBuyer({ budgetUsd: Math.max(0, left), maxInFlight: 1, log, askFn: (intent, params) => askPinnedIntent(m.minerId, intent, params) });
+    pinnedBuyers.push(pb);
+    return pb.ask(`${key}-second`, `Second opinion (pinned miner ${m.minerId}, rank ${m.rank} in epoch ${r.epoch}): vessels waiting and average wait at ${port} port`, 'LIVE_PORT_CONGESTION_GENERAL', { port });
+  };
 
   // 1. Telegraph asks, queued first so they run while the public sources are read
   const asks = new Map<string, Promise<Bought>>();
@@ -166,23 +220,47 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
     const range = fxRange(ecb.history, 'USD', c.currency);
     const fxKey = c.currency === 'EUR' ? 'fx-usd-eur' : `fx-usd-${c.currency.toLowerCase()}`;
     const fxB = bought.get(fxKey);
-    const fxAns = fxB?.ok ? (c.currency === 'EUR' ? num(fxB.fields, 'rate') : num(fxB.fields, 'exchange_rate')) : null;
-    const fxDev = fxAns !== null ? r2(((fxAns - fxNow) / fxNow) * 100) : null;
-    const destWait = waitHours(bought.get(portKey(c.destinationPort)));
+    const fxCheck = fxAnswer(fxB, fxNow);
+    const fxAns = fxCheck.answered;
+    const fxDev = fxCheck.deviationPct;
     const shelfB = bought.get(`shelf-${c.id}`);
     const shelf = { key: `shelf-${c.id}`, ...shelfCheck(c, shelfB?.ok ? num(shelfB.fields, 'price') : null, shelfB?.ok ? String(shelfB.fields?.currency ?? '') || null : null) };
 
+    // Port waiting: the routed answer, or the larger of it and a pinned second opinion when one was bought
+    const wait = (port: string) => {
+      const first = waitHours(bought.get(portKey(port)));
+      const second = seconds.get(portKey(port));
+      const h2 = second ? waitHours(second) : null;
+      return first === null ? h2 : h2 === null ? first : Math.max(first, h2);
+    };
     const evaluate = (withTelegraph: boolean) => c.options.map((o) => {
       const facts: OptionFacts = {
         fx: fxNow, duty: t.duty.get(o.id) ?? null, origin: t.origin.get(o.id) ?? [], pss,
-        originWaitHours: withTelegraph ? waitHours(bought.get(portKey(o.originPort))) : null,
-        destWaitHours: withTelegraph ? destWait : null,
+        originWaitHours: withTelegraph ? wait(o.originPort) : null,
+        destWaitHours: withTelegraph ? wait(c.destinationPort) : null,
       };
       return { o, facts, landed: landedCost(c, o, facts, orderDate, REQUIREMENTS) };
     });
-    const full = evaluate(true);
+    let full = evaluate(true);
     const noTg = evaluate(false);
-    const decision = decide(c, full.map((x) => x.landed), shelf);
+    let decision = decide(c, full.map((x) => x.landed), shelf);
+    // The pick's timing rests on bought waiting times: when it has 3 days or less to spare, buy a second opinion
+    // on its two ports from the best-ranked other miner (pinned) and decide again on the larger figures.
+    const firstOpinion = decision;
+    const pickedL = full.find((x) => x.o.id === decision.pick);
+    const secondAsked: string[] = [];
+    if (pickedL && opts.secondOpinion !== false && slackDays(pickedL.landed.eta, c.needBy) <= 3) {
+      for (const port of [pickedL.o.originPort, c.destinationPort]) {
+        const k = portKey(port);
+        if (!seconds.has(k)) {
+          const b = await secondOpinion(k, portQuery(port), bought.get(k)?.minerId ?? null);
+          if (b) seconds.set(k, b);
+        }
+        if (seconds.has(k)) secondAsked.push(`${k}-second`);
+      }
+      full = evaluate(true);
+      decision = decide(c, full.map((x) => x.landed), shelf);
+    }
     const withoutTelegraph = decide(c, noTg.map((x) => x.landed), { observed: null, usable: false, note: 'Telegraph facts removed' });
     const naiveRank = c.options.map((o) => ({ id: o.id, v: naiveLanded(c, o, fxNow) })).sort((a, b) => a.v - b.v);
     const naive = { pick: naiveRank[0]!.id, landed: naiveRank[0]!.v };
@@ -210,9 +288,12 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
       const overstated = r2((c.plannedRetail - decision.retailUsed) / (1 + c.vatPct / 100) * c.quantity);
       telegraphValue = (telegraphValue ?? 0) + overstated;
     }
-    if (fxDev !== null && Math.abs(fxDev) > 1.5) telegraphChanged.push(`FX check disagreed with the ECB reference by ${fxDev}% (not used; ECB used)`);
-    const keys = caseAsks.get(c.id)!;
-    const telegraphUsd = r2(keys.reduce((s, k) => s + (bought.get(k)?.costUsd ?? 0) / (users.get(k) ?? 1), 0) * 10_000) / 10_000;
+    if (fxCheck.status === 'disagrees') telegraphChanged.push(`FX check disagreed with the ECB reference by ${fxDev}% (not used; ECB used)`);
+    if (firstOpinion.pick !== decision.pick || firstOpinion.action !== decision.action) telegraphChanged.push(`the pinned second opinion on port waiting moved the decision from ${firstOpinion.action} ${firstOpinion.pick} to ${decision.action} ${decision.pick}`);
+    const keys = [...caseAsks.get(c.id)!, ...secondAsked];
+    for (const k of secondAsked) secondUsers.set(k, (secondUsers.get(k) ?? 0) + 1);
+    const costOf = (k: string) => (k.endsWith('-second') ? (seconds.get(k.replace(/-second$/, ''))?.costUsd ?? 0) / (secondUsers.get(k) ?? 1) : (bought.get(k)?.costUsd ?? 0) / (users.get(k) ?? 1));
+    const telegraphUsd = Math.round(keys.reduce((s, k) => s + costOf(k), 0) * 10_000) / 10_000;
     const roiLine = `Telegraph $${telegraphUsd} (${keys.length} facts, shared asks split). `
       + (lossAvoided ? `Quote-only pick ${naive.pick} would really land at ${nt.orderTotal} ${c.currency}; the desk's pick ${decision.pick} lands at ${pickL?.orderTotal} ${c.currency}: ${lossAvoided} ${c.currency} avoided, found in free public sources (tariff, origin rules, freight index, regulations). ` : 'The pick is the quote-only pick; nothing avoided. ')
       + (telegraphChanged.length ? `Bought facts changed the decision: ${telegraphChanged.join('; ')}${telegraphValue !== null ? ` (${telegraphValue} ${c.currency})` : ''}.` : 'Bought facts changed no decision this run (they confirmed timing, FX and the market price).');
@@ -232,13 +313,13 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
       { name: 'Freight index and PSS', value: wci.error ? `unavailable: ${wci.error}` : `WCI ${wci.assessedOn}: Shanghai-Rotterdam $${wci.shanghaiRotterdamUsd40}/40ft; PSS $${pss?.range.join('-')} from ${pss?.effective}`, basis: REAL, source: wci.source },
       ...REQUIREMENTS.filter((r) => r.caseIds.includes(c.id)).map((r) => ({ name: r.title, value: r.quote.slice(0, 160), basis: REAL, source: r.url } as Input)),
       { name: 'VAT rate', value: `${c.vatPct}%`, basis: REAL, source: c.vatSource },
-      ...keys.map((k) => { const b = bought.get(k)!; return { name: `Telegraph: ${b.label}`, value: b.ok ? JSON.stringify(b.fields).slice(0, 200) : `no answer: ${b.error}`, basis: REAL, source: b.signal ?? b.intent } as Input; }),
+      ...keys.map((k) => { const b = k.endsWith('-second') ? seconds.get(k.replace(/-second$/, ''))! : bought.get(k)!; return { name: `Telegraph: ${b.label}`, value: b.ok ? JSON.stringify(b.fields).slice(0, 200) : `no answer: ${b.error}`, basis: REAL, source: b.signal ?? b.intent } as Input; }),
     ];
 
     const res: CaseResult = {
       id: c.id, title: c.title, importer: c.importer, product: c.product, quantity: c.quantity, currency: c.currency, destination: c.destination,
       tariffService: c.service === 'xi' ? 'EU tariff via HMRC XI service' : 'UK Global Tariff (HMRC)',
-      fx: { ecbDate: ecb.latest?.date ?? null, usdTo: fxNow, range90d: range, telegraph: fxB ? { key: fxKey, answered: fxAns, deviationPct: fxDev, status: fxAns === null ? 'unanswered' : Math.abs(fxDev!) <= 1.5 ? 'agrees' : 'disagrees' } : null },
+      fx: { ecbDate: ecb.latest?.date ?? null, usdTo: fxNow, range90d: range, telegraph: fxB ? { key: fxKey, answered: fxAns, deviationPct: fxDev, status: fxCheck.status } : null },
       options: full.map(({ o, facts, landed }) => {
         const com = t.commodities.get(o.id)!;
         return {
@@ -251,7 +332,7 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
           telegraph: { originPort: o.originPort, originWaitHours: facts.originWaitHours, destWaitHours: facts.destWaitHours },
         };
       }),
-      shelf, decision, withoutTelegraph, naive,
+      shelf, decision, firstOpinion, withoutTelegraph, naive,
       sanctions: c.screenAsk ? { key: `screen-${c.id}`, name: c.screenAsk.name, why: c.screenAsk.why, matched: sb?.ok ? (sb.fields?.matched === true || /^(true|yes|match)/i.test(String(sb.fields?.matched))) : null, lists: sb?.fields?.lists ?? null, ok: !!sb?.ok } : null,
       news: { key: `news-${c.id}`, text: nb.ok ? String(nb.fields?.answer ?? nb.fields?.brief ?? '').slice(0, 1500) || null : null, sources: nb.fields?.sources ?? null },
       roi: { telegraphUsd, asks: keys, naivePick: naive.pick, pick: decision.pick, lossAvoided, publicSourceFindings, telegraphChanged, telegraphValue, line: roiLine },
@@ -287,8 +368,9 @@ export async function runDecide(opts: { budgetUsd: number; log: (s: string) => v
     sources: { ecb: { source: ecb.source, latest: ecb.latest?.date ?? null, days: ecb.history.length, error: ecb.error }, wci: { ...wci, pssEffectiveIso: pssEffective } },
     requirements: REQUIREMENTS.map((r, i) => ({ ...r, recheck: pages[i]! })),
     cases: results,
-    telegraph: buyer.bought,
-    cost: { telegraphUsd: buyer.spentUsd(), asks: buyer.bought.length, answered: buyer.bought.filter((b) => b.ok).length, budgetUsd: opts.budgetUsd },
+    portAnswers: portAudit([...bought.values(), ...seconds.values()].filter((b) => b.intent === 'LIVE_PORT_CONGESTION_GENERAL')),
+    telegraph: [...buyer.bought, ...pinned.bought],
+    cost: { telegraphUsd: Math.round((buyer.spentUsd() + pinned.spentUsd()) * 1e6) / 1e6, asks: buyer.bought.length + pinned.bought.length, answered: [...buyer.bought, ...pinned.bought].filter((b) => b.ok).length, budgetUsd: opts.budgetUsd, replayedFrom: opts.replayedFrom ?? null },
   };
 }
 

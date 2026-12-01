@@ -172,6 +172,8 @@ export function decide(c: TradeCase, landed: Landed[], shelf: ShelfCheck): Decis
   const best = pool[0];
   if (!best) return { pick: null, action: 'no viable option', retailUsed, retailBasis: marketLower ? 'market (Telegraph shelf price)' : 'plan', marginPct: null, reasons };
   if (!onTime.length) reasons.push('no option arrives by the need-by date; the cheapest late option is shown');
+  const spare = Math.round((Date.parse(`${c.needBy}T00:00:00Z`) - Date.parse(`${best.eta}T00:00:00Z`)) / 86_400_000);
+  if (best.onTime && spare <= 3) reasons.push(`${best.optionId} arrives ${best.eta} with ${spare} day${spare === 1 ? '' : 's'} to spare before ${c.needBy}${best.delayDays ? `, after ${best.delayDays} days of bought port waiting` : ''}: book the earliest sailing and watch the ports`);
   for (const l of best.dutyLines.filter((x) => x.end && x.end < best.eta)) reasons.push(`${l.label} at ${l.pct}% ends ${l.end}, before the goods arrive (${best.eta}): the rate after it must be confirmed`);
   for (const g of best.gaps.filter((x) => x.kind === 'condition')) reasons.push(`order on condition: ${g.text}`);
   if (best.preferenceUpside) reasons.push(`if origin is proved under ${best.preferenceUpside.scheme}, duty falls to ${best.preferenceUpside.pct}% (saves ${best.preferenceUpside.perUnit} ${c.currency} a unit); not counted`);

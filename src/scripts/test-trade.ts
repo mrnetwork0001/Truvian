@@ -9,7 +9,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { BLOCKED_INTENTS } from '../shield/telegraph.js';
 import { CASES, REQUIREMENTS, type SourcingOption, type TradeCase } from '../trade/cases.js';
-import { isoFromDayMonth, waitHours } from '../trade/desk.js';
+import { fxAnswer, isoFromDayMonth, portAudit, slackDays, waitHours } from '../trade/desk.js';
 import { cross, fxRange, parseEcb, parseWci } from '../trade/market.js';
 import { decide, landedCost, naiveLanded, numbersNotInFacts, orderChanges, requirementGaps, shelfCheck, type OptionFacts } from '../trade/rules.js';
 import { checkRule, dutyFor, originVerdict, parseCommodity, parseOrigin, pctOf, schemeForPreference, type Making } from '../trade/tariff.js';
@@ -243,6 +243,27 @@ await t('Telegraph: port waits are accepted only when sane; no intent the desk a
 await t('cases: every supplier is generic and marked PAPER; every requirement cites a URL and a read date', () => {
   for (const c of CASES) for (const o of c.options) assert.match(o.supplier, /^Supplier [A-Z]{2}-\d \(PAPER/);
   for (const r of REQUIREMENTS) { assert.match(r.url, /^https:\/\//); assert.equal(r.readOn, '2026-12-01'); }
+});
+
+await t('FX check: a converted amount gives the rate; an inverse FX_NOW quote is recognised; port answers that repeat are flagged', () => {
+  const mkB = (intent: string, params: Record<string, unknown>, fields: Record<string, unknown>, minerId = '1', key = 'k'): Bought => ({ key, label: '', intent, params, ok: true, fields, minerId, minerName: null, servedRank: 1, receipt: null, signal: null, costUsd: 0.01, latencyMs: 1, error: null });
+  // 1 Dec 2026: 41,000 USD -> 31,404.26 GBP (miner 8800102); ECB cross 0.765958
+  const gbp = fxAnswer(mkB('CURRENCY_EXCHANGE_CONVERT', { amount: 41000 }, { converted_amount: 31404.263317135785 }), 0.765958);
+  assert.equal(gbp.status, 'agrees');
+  assert.equal(gbp.answered!.toFixed(6), '0.765958');
+  // FX_NOW_EUR answered 1.0907 (USD per EUR, the ECB quote) where the intent asks EUR per USD (0.916843)
+  assert.equal(fxAnswer(mkB('FX_NOW_EUR', { currency: 'EUR' }, { rate: 1.0907 }), 1 / 1.0907).status, 'agrees (inverse quote)');
+  assert.equal(fxAnswer(mkB('FX_NOW_EUR', { currency: 'EUR' }, { rate: 1.3 }), 1 / 1.0907).status, 'disagrees');
+  const ports = portAudit(['A', 'B', 'C', 'D'].map((p, i) => mkB('LIVE_PORT_CONGESTION_GENERAL', { port: p }, { wait_hours: 48, vessels_waiting: i === 0 ? 2 : 48 }, '9002', p)));
+  assert.deepEqual(ports[0]!.flags, ['miner 9002 gave 48 h for 4 ports']);
+  assert.ok(ports[1]!.flags.includes('vessels waiting equals hours waiting'));
+  assert.equal(slackDays('2027-03-01', '2027-03-05'), 4);
+});
+
+await t('decide: an on-time pick with 3 days or less to spare says so', () => {
+  const a = landedCost({ ...base, needBy: '2027-02-04' }, opt({}), facts(), '2026-12-01', REQUIREMENTS);
+  const d = decide({ ...base, needBy: '2027-02-04' }, [a], shelfCheck(base, null, null));
+  assert.ok(d.reasons.some((r) => r.includes('2 days to spare')));
 });
 
 console.log(`\n${passed} passed`);

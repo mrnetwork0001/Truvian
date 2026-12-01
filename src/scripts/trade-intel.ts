@@ -14,8 +14,8 @@ import 'dotenv/config';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { signAnyMemo } from '../shield/memo.js';
-import { escrowLedger, type TypedAnswer } from '../shield/telegraph.js';
-import { createBuyer } from '../treasury/buyer.js';
+import { askTypedIntent, escrowLedger, type TypedAnswer } from '../shield/telegraph.js';
+import { createBuyer, type Bought } from '../treasury/buyer.js';
 import { runDecide, runMonitor, type DecideReport, type MonitorReport } from '../trade/desk.js';
 
 const monitor = process.argv.includes('--monitor');
@@ -24,7 +24,22 @@ const budget = Number(process.env.TRADE_BUDGET_USD ?? (monitor ? 0.12 : 0.25));
 const root = resolve(process.env.TRADE_DIR ?? 'trade/runs');
 const log = (s: string) => console.error(s);
 const dryAsk = async (intent: string, params: Record<string, unknown>): Promise<TypedAnswer> => ({ intent, params, ok: false, fields: null, fieldStatus: {}, latencyMs: 0, error: 'dry run: not asked' });
-const buyer = createBuyer({ budgetUsd: budget, maxInFlight: 2, log, ...(dry ? { askFn: dryAsk } : {}) });
+// --replay <run dir>: reuse the answers that run bought (same intent and params), with their receipts and signals;
+// anything that run did not buy is bought live. Used to re-render a decision after a desk fix without paying twice.
+const replayAt = process.argv.indexOf('--replay');
+const replayDir = replayAt > 0 ? process.argv[replayAt + 1] : undefined;
+const replayed = replayDir ? (JSON.parse(readFileSync(join(resolve(replayDir), 'report.json'), 'utf8')).report.telegraph as Bought[]) : [];
+const replayAsk = async (intent: string, params: Record<string, unknown>, question: string): Promise<TypedAnswer> => {
+  const b = replayed.find((x) => x.intent === intent && JSON.stringify(x.params) === JSON.stringify(params));
+  if (!b) return askTypedIntent(intent, params, question);
+  return {
+    intent, params, ok: b.ok, fields: b.fields, fieldStatus: {}, latencyMs: b.latencyMs, ...(b.error ? { error: `${b.error}` } : {}),
+    ...(b.minerId ? { minerId: b.minerId } : {}), ...(b.minerName ? { minerName: b.minerName } : {}), ...(b.servedRank ? { servedRank: b.servedRank } : {}),
+    ...(b.costUsd !== null ? { costUsd: b.costUsd } : {}), ...(b.signal ? { signalHash: b.signal.split('/').at(-1)! } : {}),
+    ...(b.receipt ? { receipt: { hash: b.receipt, rail: 'replayed', payer: '', miner: '', amountUsd: b.costUsd ?? 0, epochId: null, settlement: `bought by run ${replayDir}` } } : {}),
+  };
+};
+const buyer = createBuyer({ budgetUsd: budget, maxInFlight: 2, log, ...(dry ? { askFn: dryAsk } : replayDir ? { askFn: replayAsk } : {}) });
 
 const escrowBefore = dry ? null : await escrowLedger();
 log(`trade: ${monitor ? 'monitor' : 'decide'}${dry ? ' (dry)' : ''}, budget $${budget}, escrow spent before $${escrowBefore?.spentUsd ?? '?'}`);
@@ -44,10 +59,12 @@ function decideMarkdown(r: DecideReport, signed: { signer: string | null; sha256
     `# Trade profitability and market access, ${r.startedAt}`, '',
     `> ${r.honesty}`, '',
     `Signed: \`${signed.signer ?? 'unsigned'}\`, sha256 \`${signed.sha256}\`. Telegraph: ${r.cost.asks} asks, ${r.cost.answered} answered, $${r.cost.telegraphUsd}. ECB rates of ${r.sources.ecb.latest}; Drewry WCI of ${r.sources.wci.assessedOn ?? 'n/a'} (Shanghai-Rotterdam $${r.sources.wci.shanghaiRotterdamUsd40 ?? 'n/a'}/40ft; PSS $${r.sources.wci.pssAsiaEuropeUsd40?.join('-') ?? 'n/a'} from ${r.sources.wci.pssEffectiveIso ?? 'n/a'}).`, '',
+    ...(r.cost.replayedFrom ? [`Routed Telegraph answers are **replayed** from run \`${r.cost.replayedFrom}\` (bought there, with the receipts and signals shown; not bought again); asks that run did not make, such as pinned second opinions, were bought on this run. Public sources were all re-read on this run.`, ''] : []),
   ];
   for (const c of r.cases) {
     md.push(`## ${c.title}`, '', `${c.importer}. ${c.product}. ${c.tariffService}. USD/${c.currency} ${fmt(c.fx.usdTo, 6)} (ECB ${c.fx.ecbDate}; 90-day ${fmt(c.fx.range90d?.min ?? null, 4)}-${fmt(c.fx.range90d?.max ?? null, 4)}); Telegraph FX check: ${c.fx.telegraph ? `${c.fx.telegraph.answered ?? 'no answer'} (${c.fx.telegraph.status}${c.fx.telegraph.deviationPct !== null ? `, ${c.fx.telegraph.deviationPct}%` : ''})` : 'not asked'}.`, '');
     md.push(`**Decision: ${c.decision.action}${c.decision.pick ? ` ${c.decision.pick}` : ''}** at ${c.decision.retailUsed} ${c.currency} retail (${c.decision.retailBasis}), margin ${c.decision.marginPct ?? 'n/a'}%.${c.decision.reasons.length ? ` ${c.decision.reasons.join('; ')}.` : ''}`, '');
+    if (c.firstOpinion.pick !== c.decision.pick || c.firstOpinion.action !== c.decision.action) md.push(`On the routed port answers alone the decision was ${c.firstOpinion.action} ${c.firstOpinion.pick}; the pinned second opinion changed it.`, '');
     md.push(`**Intelligence ROI (Mission 08):** ${c.roi.line}`, '');
     md.push(`| Option | FOB | Pro-forma duty | Tariff duty | Preference | Freight/40ft (+PSS) | Landed/unit (PSS low-high) | Order total | Margin at plan | ETA (port wait) | Requirement gaps | Unpaid USD, worst 90-day FX |`, '|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const o of c.options) {
@@ -69,6 +86,8 @@ function decideMarkdown(r: DecideReport, signed: { signer: string | null; sha256
   }
   md.push('## Requirement pages (re-fetched this run)', '', '| Requirement | Quote | Read | Page |', '|---|---|---|---|',
     ...r.requirements.map((q) => `| ${q.title} | ${cell(q.quote)} | ${q.readOn} | [${new URL(q.url).host}](${q.url}): HTTP ${q.recheck.status ?? 'failed'}, marker ${q.recheck.markerFound === null ? 'n/a' : q.recheck.markerFound ? 'found' : 'missing'} |`), '');
+  md.push('## Port waiting answers (Telegraph LIVE_PORT_CONGESTION) and how far they can be trusted', '', '| Ask | Port | Miner | Hours waiting | Vessels waiting | Level | Weakness |', '|---|---|---|---|---|---|---|',
+    ...r.portAnswers.map((p) => `| ${p.key} | ${cell(p.port)} | ${p.minerId ?? '-'} | ${p.waitHours ?? 'n/a'} | ${p.vesselsWaiting ?? 'n/a'} | ${p.level ?? 'n/a'} | ${p.flags.join('; ') || '-'} |`), '');
   md.push(...telegraphTable(r.telegraph));
   return md;
 }
@@ -103,7 +122,7 @@ if (monitor) {
   log(`trade: monitoring the orders of ${base.dir}`);
   report = await runMonitor(base.report, { budgetUsd: budget, log, buyer });
 } else {
-  report = await runDecide({ budgetUsd: budget, log, buyer });
+  report = await runDecide({ budgetUsd: budget, log, buyer, ...(replayDir ? { replayedFrom: replayDir } : {}) });
 }
 const escrowAfter = dry ? null : await escrowLedger();
 const full = { ...report, escrow: { spentBefore: escrowBefore?.spentUsd ?? null, spentAfter: escrowAfter?.spentUsd ?? null, account: escrowAfter?.url ?? null } };
