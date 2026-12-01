@@ -1,0 +1,710 @@
+{
+  "record": {
+    "version": "truvian-erc8183-evidence/1",
+    "readAt": "2026-11-30T23:24:03.380Z",
+    "honesty": "All transactions are read back from chain receipts on this run. In the ACP jobs the buyer (Truvian Demo Buyer) and, in 83057-83059, the provider (Truvian Demo Seller, delivering labelled fixtures) are Truvian's own demo agents: our runs, not customers. In Acceptor job 10 the buyer and the judge are Acceptor's, another Season II team.",
+    "acceptorJob10": {
+      "network": "Base Sepolia (84532)",
+      "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+      "truvianRole": "provider (seller)",
+      "outcome": "completed and paid by Acceptor's judge",
+      "steps": {
+        "createJob": {
+          "hash": "0x84874d19ba2b689d089b3c7319bb42f25c5ef2e729b2f3d5f73b1242fbc386a3",
+          "url": "https://sepolia.basescan.org/tx/0x84874d19ba2b689d089b3c7319bb42f25c5ef2e729b2f3d5f73b1242fbc386a3",
+          "status": "success",
+          "block": "65553899",
+          "events": [
+            {
+              "event": "JobCreated",
+              "args": {
+                "jobId": "10",
+                "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+                "provider": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+                "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+                "expiredAt": 1796119033,
+                "hook": "0xB37C4439B1578aa034433f130ed3dfbff4944A46"
+              }
+            }
+          ]
+        },
+        "setBudget": {
+          "hash": "0x9034efd96717cfb5dd9842e9db9e02eef7abb140963cd8bb2ea87fd1130e7fb9",
+          "url": "https://sepolia.basescan.org/tx/0x9034efd96717cfb5dd9842e9db9e02eef7abb140963cd8bb2ea87fd1130e7fb9",
+          "status": "success",
+          "block": "65555615",
+          "events": [
+            {
+              "event": "BudgetSet",
+              "args": {
+                "jobId": "10",
+                "token": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+                "amount": "10000000"
+              }
+            }
+          ]
+        },
+        "fund": {
+          "hash": "0xeff3dace8a9271805d4e226cec417a030297a43a964bea554d25946a93029ec5",
+          "url": "https://sepolia.basescan.org/tx/0xeff3dace8a9271805d4e226cec417a030297a43a964bea554d25946a93029ec5",
+          "status": "success",
+          "block": "65561196",
+          "events": [
+            {
+              "event": "JobFunded",
+              "args": {
+                "jobId": "10",
+                "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+                "amount": "10000000"
+              }
+            }
+          ]
+        },
+        "submit": {
+          "hash": "0x4be7a1a4cecde33b118181ecd84353a5bf4fe504e183c1b9b4a0ecdf88cb7430",
+          "url": "https://sepolia.basescan.org/tx/0x4be7a1a4cecde33b118181ecd84353a5bf4fe504e183c1b9b4a0ecdf88cb7430",
+          "status": "success",
+          "block": "65561289",
+          "events": [
+            {
+              "event": "JobSubmitted",
+              "args": {
+                "jobId": "10",
+                "provider": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+                "deliverable": "0x070d66872a1b546ddc3f60558b9aaf0103fc3b5656286945721c40a250efcf52"
+              }
+            }
+          ]
+        },
+        "complete": {
+          "hash": "0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455",
+          "url": "https://sepolia.basescan.org/tx/0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455",
+          "status": "success",
+          "block": "65565391",
+          "events": [
+            {
+              "event": "PlatformFeePaid",
+              "args": {
+                "jobId": "10",
+                "treasury": "0x0B4B98cbfF22488DD03B416cfBd9657ab97b0B57",
+                "amount": "100000"
+              }
+            },
+            {
+              "event": "PaymentReleased",
+              "args": {
+                "jobId": "10",
+                "provider": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+                "amount": "9900000"
+              }
+            },
+            {
+              "event": "JobCompleted",
+              "args": {
+                "jobId": "10",
+                "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+                "reason": "0x3c31acdcd6bcecc808f123aff6b6728e481c8e9b0daea9b8fb47839605945e13"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "acpV2": [
+      {
+        "jobId": 83055,
+        "scenario": "Truvian sells counterparty due diligence (Coinbase, Inc.)",
+        "truvianRole": "provider (seller)",
+        "outcome": "completed and paid",
+        "memo": "yFfiYka5",
+        "record": "acp/runs/2026-11-26T13-41-24-989Z.json",
+        "txs": {
+          "created": "0x48df00e896d6f44eff3eb19dfc1f9d0008577d85e107627a9ddc45c15bf93496",
+          "budget": "0x34ad1af8554cf4620db1f44a9890dd03df84fcde656693dfa8b18e08776b4682",
+          "funded": "0x72c14f5e9b79b8a8e7a1687f685dbaa3835488e1612bc65f8653465945fc3325",
+          "submitted": "0x98ad54c271f660a4516fcb59cd858ee5012b62744826c85e3971040692833286",
+          "settled": "0x22501be1de0f8acd844e4bd41d325301415d966a699a8d5535b13a9245234ce2"
+        },
+        "network": "Base mainnet (8453)",
+        "contract": "0x238E541BfefD82238730D00a2208E5497F1832E0",
+        "steps": {
+          "created": {
+            "hash": "0x48df00e896d6f44eff3eb19dfc1f9d0008577d85e107627a9ddc45c15bf93496",
+            "url": "https://basescan.org/tx/0x48df00e896d6f44eff3eb19dfc1f9d0008577d85e107627a9ddc45c15bf93496",
+            "status": "success",
+            "block": "62550136",
+            "events": [
+              {
+                "event": "JobCreated",
+                "args": {
+                  "jobId": "83055",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "evaluator": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "expiredAt": "1795702189",
+                  "hook": "0x0000000000000000000000000000000000000000"
+                }
+              }
+            ]
+          },
+          "budget": {
+            "hash": "0x34ad1af8554cf4620db1f44a9890dd03df84fcde656693dfa8b18e08776b4682",
+            "url": "https://basescan.org/tx/0x34ad1af8554cf4620db1f44a9890dd03df84fcde656693dfa8b18e08776b4682",
+            "status": "success",
+            "block": "62550234",
+            "events": [
+              {
+                "event": "unknown 0x869e2577b006bf47ee981cf6fec2e25583548081c14b98deab587f77b5068038",
+                "args": {
+                  "topics": [
+                    "0x000000000000000000000000000000000000000000000000000000000001446f"
+                  ],
+                  "data": "0x0000000000000000000000000000000000000000000000000000000000002710"
+                }
+              }
+            ]
+          },
+          "funded": {
+            "hash": "0x72c14f5e9b79b8a8e7a1687f685dbaa3835488e1612bc65f8653465945fc3325",
+            "url": "https://basescan.org/tx/0x72c14f5e9b79b8a8e7a1687f685dbaa3835488e1612bc65f8653465945fc3325",
+            "status": "success",
+            "block": "62550246",
+            "events": [
+              {
+                "event": "JobFunded",
+                "args": {
+                  "jobId": "83055",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              }
+            ]
+          },
+          "submitted": {
+            "hash": "0x98ad54c271f660a4516fcb59cd858ee5012b62744826c85e3971040692833286",
+            "url": "https://basescan.org/tx/0x98ad54c271f660a4516fcb59cd858ee5012b62744826c85e3971040692833286",
+            "status": "success",
+            "block": "62550526",
+            "events": [
+              {
+                "event": "JobSubmitted",
+                "args": {
+                  "jobId": "83055",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "deliverable": "0x80d5ff86e4adc04e98bf8ebf86130df1a556b1b4528f65b8819e9bde11158fa3"
+                }
+              }
+            ]
+          },
+          "settled": {
+            "hash": "0x22501be1de0f8acd844e4bd41d325301415d966a699a8d5535b13a9245234ce2",
+            "url": "https://basescan.org/tx/0x22501be1de0f8acd844e4bd41d325301415d966a699a8d5535b13a9245234ce2",
+            "status": "success",
+            "block": "62550542",
+            "events": [
+              {
+                "event": "unknown 0x253dd534010ac976fa263caa123bae79b9c50292adf7ce67bdc5ec309f784e61",
+                "args": {
+                  "topics": [
+                    "0x000000000000000000000000000000000000000000000000000000000001446f",
+                    "0x000000000000000000000000e7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7"
+                  ],
+                  "data": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+                }
+              },
+              {
+                "event": "JobCompleted",
+                "args": {
+                  "jobId": "83055",
+                  "evaluator": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "reason": "0x11987766ee2df977e6d358a702efd1fc66bf744093656cb165569be29ed74b8c"
+                }
+              },
+              {
+                "event": "PaymentReleased",
+                "args": {
+                  "jobId": "83055",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "amount": "9000"
+                }
+              }
+            ]
+          }
+        },
+        "memoUrl": "https://truvian.xyz/api/work/yFfiYka5"
+      },
+      {
+        "jobId": 83057,
+        "scenario": "correct delivery",
+        "truvianRole": "evaluator",
+        "outcome": "ACCEPTED: completed, provider paid",
+        "memo": "Hehi_9kr",
+        "record": "acp/runs/2026-11-26T15-47-40-998Z.json",
+        "txs": {
+          "created": "0x550be48f6850ac30790f3393b6fdc153e4094b8bd35b5f9fd7baea90e0c083e1",
+          "budget": "0x33a910eb67a5aac83c2f3a538d3b03fd1c764849f169e35ff3d390dcab839363",
+          "funded": "0x0973e09167e5128e29e9fb2c2d1b76dd2ec9068eeb08f3aed6d20c320a3318a1",
+          "submitted": "0xa40342324cc9a9384776f304e98a65287c55cd7f63ca4859df5bf605f331e724",
+          "settled": "0x24e351854814fc1d0b9c9a7d078b07e31af8d8d14874fa3bdab4660bc1e16d69"
+        },
+        "network": "Base mainnet (8453)",
+        "contract": "0x238E541BfefD82238730D00a2208E5497F1832E0",
+        "steps": {
+          "created": {
+            "hash": "0x550be48f6850ac30790f3393b6fdc153e4094b8bd35b5f9fd7baea90e0c083e1",
+            "url": "https://basescan.org/tx/0x550be48f6850ac30790f3393b6fdc153e4094b8bd35b5f9fd7baea90e0c083e1",
+            "status": "success",
+            "block": "62587318",
+            "events": [
+              {
+                "event": "JobCreated",
+                "args": {
+                  "jobId": "83057",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "evaluator": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "expiredAt": "1795709635",
+                  "hook": "0x0000000000000000000000000000000000000000"
+                }
+              }
+            ]
+          },
+          "budget": {
+            "hash": "0x33a910eb67a5aac83c2f3a538d3b03fd1c764849f169e35ff3d390dcab839363",
+            "url": "https://basescan.org/tx/0x33a910eb67a5aac83c2f3a538d3b03fd1c764849f169e35ff3d390dcab839363",
+            "status": "success",
+            "block": "62587619",
+            "events": [
+              {
+                "event": "unknown 0x869e2577b006bf47ee981cf6fec2e25583548081c14b98deab587f77b5068038",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014471"
+                  ],
+                  "data": "0x0000000000000000000000000000000000000000000000000000000000002710"
+                }
+              }
+            ]
+          },
+          "funded": {
+            "hash": "0x0973e09167e5128e29e9fb2c2d1b76dd2ec9068eeb08f3aed6d20c320a3318a1",
+            "url": "https://basescan.org/tx/0x0973e09167e5128e29e9fb2c2d1b76dd2ec9068eeb08f3aed6d20c320a3318a1",
+            "status": "success",
+            "block": "62587642",
+            "events": [
+              {
+                "event": "JobFunded",
+                "args": {
+                  "jobId": "83057",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              }
+            ]
+          },
+          "submitted": {
+            "hash": "0xa40342324cc9a9384776f304e98a65287c55cd7f63ca4859df5bf605f331e724",
+            "url": "https://basescan.org/tx/0xa40342324cc9a9384776f304e98a65287c55cd7f63ca4859df5bf605f331e724",
+            "status": "success",
+            "block": "62587834",
+            "events": [
+              {
+                "event": "JobSubmitted",
+                "args": {
+                  "jobId": "83057",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "deliverable": "0xd4240ccf135de3e295b57c9913425d5e404ab4464050c1fcc013a93a8cbe9492"
+                }
+              }
+            ]
+          },
+          "settled": {
+            "hash": "0x24e351854814fc1d0b9c9a7d078b07e31af8d8d14874fa3bdab4660bc1e16d69",
+            "url": "https://basescan.org/tx/0x24e351854814fc1d0b9c9a7d078b07e31af8d8d14874fa3bdab4660bc1e16d69",
+            "status": "success",
+            "block": "62587998",
+            "events": [
+              {
+                "event": "unknown 0x253dd534010ac976fa263caa123bae79b9c50292adf7ce67bdc5ec309f784e61",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014471",
+                    "0x00000000000000000000000068c06925413593c1f374a4875e0a4fc2c7700e7e"
+                  ],
+                  "data": "0x00000000000000000000000000000000000000000000000000000000000001f4"
+                }
+              },
+              {
+                "event": "JobCompleted",
+                "args": {
+                  "jobId": "83057",
+                  "evaluator": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "reason": "0xcf32b495737306bfef91f9d1bd2496b5e31e11efbac26011b34bce01ef9429c0"
+                }
+              },
+              {
+                "event": "PaymentReleased",
+                "args": {
+                  "jobId": "83057",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "amount": "9000"
+                }
+              }
+            ]
+          }
+        },
+        "memoUrl": "https://truvian.xyz/api/work/Hehi_9kr"
+      },
+      {
+        "jobId": 83058,
+        "scenario": "incorrect delivery (sanctions claim flipped)",
+        "truvianRole": "evaluator",
+        "outcome": "REJECTED: rejected, buyer refunded",
+        "memo": "pqnUapI_",
+        "record": "acp/runs/2026-11-26T15-47-40-998Z.json",
+        "txs": {
+          "created": "0xc75edf9b6c8b0117ef2bd9fb14d121ce90ffa28aa49210719b5bb2d2ef37fd7d",
+          "budget": "0xa5cfa22e389fe9a7a42ae80c532410001b4bfac4b58ccb974490d1c7c241a749",
+          "funded": "0x07c6ac828e1f92084043449c24573a0d44ce680f9c04dc197eab06e8fedf0fe7",
+          "submitted": "0x40d29014872ad693a5b9c0e7f0f22040cd4f95d7477892464b0670dae3ef4e75",
+          "settled": "0x2d34a514f27055d7af18805d8f3d5f138929eb1c2f5553e84eb14272a7b45435"
+        },
+        "network": "Base mainnet (8453)",
+        "contract": "0x238E541BfefD82238730D00a2208E5497F1832E0",
+        "steps": {
+          "created": {
+            "hash": "0xc75edf9b6c8b0117ef2bd9fb14d121ce90ffa28aa49210719b5bb2d2ef37fd7d",
+            "url": "https://basescan.org/tx/0xc75edf9b6c8b0117ef2bd9fb14d121ce90ffa28aa49210719b5bb2d2ef37fd7d",
+            "status": "success",
+            "block": "62588014",
+            "events": [
+              {
+                "event": "JobCreated",
+                "args": {
+                  "jobId": "83058",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "evaluator": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "expiredAt": "1795709776",
+                  "hook": "0x0000000000000000000000000000000000000000"
+                }
+              }
+            ]
+          },
+          "budget": {
+            "hash": "0xa5cfa22e389fe9a7a42ae80c532410001b4bfac4b58ccb974490d1c7c241a749",
+            "url": "https://basescan.org/tx/0xa5cfa22e389fe9a7a42ae80c532410001b4bfac4b58ccb974490d1c7c241a749",
+            "status": "success",
+            "block": "62588039",
+            "events": [
+              {
+                "event": "unknown 0x869e2577b006bf47ee981cf6fec2e25583548081c14b98deab587f77b5068038",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014472"
+                  ],
+                  "data": "0x0000000000000000000000000000000000000000000000000000000000002710"
+                }
+              }
+            ]
+          },
+          "funded": {
+            "hash": "0x07c6ac828e1f92084043449c24573a0d44ce680f9c04dc197eab06e8fedf0fe7",
+            "url": "https://basescan.org/tx/0x07c6ac828e1f92084043449c24573a0d44ce680f9c04dc197eab06e8fedf0fe7",
+            "status": "success",
+            "block": "62588062",
+            "events": [
+              {
+                "event": "JobFunded",
+                "args": {
+                  "jobId": "83058",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              }
+            ]
+          },
+          "submitted": {
+            "hash": "0x40d29014872ad693a5b9c0e7f0f22040cd4f95d7477892464b0670dae3ef4e75",
+            "url": "https://basescan.org/tx/0x40d29014872ad693a5b9c0e7f0f22040cd4f95d7477892464b0670dae3ef4e75",
+            "status": "success",
+            "block": "62588094",
+            "events": [
+              {
+                "event": "JobSubmitted",
+                "args": {
+                  "jobId": "83058",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "deliverable": "0x2c56e6a6e4fa4adeb2e180a5cca0e45df2628b55b0b202a8c188097dcc7bfde2"
+                }
+              }
+            ]
+          },
+          "settled": {
+            "hash": "0x2d34a514f27055d7af18805d8f3d5f138929eb1c2f5553e84eb14272a7b45435",
+            "url": "https://basescan.org/tx/0x2d34a514f27055d7af18805d8f3d5f138929eb1c2f5553e84eb14272a7b45435",
+            "status": "success",
+            "block": "62588239",
+            "events": [
+              {
+                "event": "Refunded",
+                "args": {
+                  "jobId": "83058",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              },
+              {
+                "event": "JobRejected",
+                "args": {
+                  "jobId": "83058",
+                  "rejector": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "reason": "0x5d9eebf411084f7dc965a273ebf3662af8194afd0a7dfc61be2db4987d0e6fa8"
+                }
+              }
+            ]
+          }
+        },
+        "memoUrl": "https://truvian.xyz/api/work/pqnUapI_"
+      },
+      {
+        "jobId": 83059,
+        "scenario": "incomplete delivery (registry claim left out)",
+        "truvianRole": "evaluator",
+        "outcome": "INCOMPLETE: rejected, buyer refunded",
+        "memo": "DpzCNrrm",
+        "record": "acp/runs/2026-11-26T15-47-40-998Z.json",
+        "txs": {
+          "created": "0x763fa9415b65cb8cebf4bfbdcaaf687f9b265f88fff2f000e7943cb9d14d359e",
+          "budget": "0xfa331c995d9175682f7f7968061eddeb47ea1c768c926a22d89f124037283ddb",
+          "funded": "0x068d08636308bdd64d9eff777790047cec06da1a8ae526614eb453e43661f010",
+          "submitted": "0xba2694d737992d69976b4da6338013345ca52f635e4de6f96b27d1d54d7515cc",
+          "settled": "0x9da99bf242ac5b0d4b3479569ab163f95bdeaf4e2c79d908c23ea887d4137773"
+        },
+        "network": "Base mainnet (8453)",
+        "contract": "0x238E541BfefD82238730D00a2208E5497F1832E0",
+        "steps": {
+          "created": {
+            "hash": "0x763fa9415b65cb8cebf4bfbdcaaf687f9b265f88fff2f000e7943cb9d14d359e",
+            "url": "https://basescan.org/tx/0x763fa9415b65cb8cebf4bfbdcaaf687f9b265f88fff2f000e7943cb9d14d359e",
+            "status": "success",
+            "block": "62588262",
+            "events": [
+              {
+                "event": "JobCreated",
+                "args": {
+                  "jobId": "83059",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "evaluator": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "expiredAt": "1795709825",
+                  "hook": "0x0000000000000000000000000000000000000000"
+                }
+              }
+            ]
+          },
+          "budget": {
+            "hash": "0xfa331c995d9175682f7f7968061eddeb47ea1c768c926a22d89f124037283ddb",
+            "url": "https://basescan.org/tx/0xfa331c995d9175682f7f7968061eddeb47ea1c768c926a22d89f124037283ddb",
+            "status": "success",
+            "block": "62588279",
+            "events": [
+              {
+                "event": "unknown 0x869e2577b006bf47ee981cf6fec2e25583548081c14b98deab587f77b5068038",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014473"
+                  ],
+                  "data": "0x0000000000000000000000000000000000000000000000000000000000002710"
+                }
+              }
+            ]
+          },
+          "funded": {
+            "hash": "0x068d08636308bdd64d9eff777790047cec06da1a8ae526614eb453e43661f010",
+            "url": "https://basescan.org/tx/0x068d08636308bdd64d9eff777790047cec06da1a8ae526614eb453e43661f010",
+            "status": "success",
+            "block": "62588293",
+            "events": [
+              {
+                "event": "JobFunded",
+                "args": {
+                  "jobId": "83059",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              }
+            ]
+          },
+          "submitted": {
+            "hash": "0xba2694d737992d69976b4da6338013345ca52f635e4de6f96b27d1d54d7515cc",
+            "url": "https://basescan.org/tx/0xba2694d737992d69976b4da6338013345ca52f635e4de6f96b27d1d54d7515cc",
+            "status": "success",
+            "block": "62588327",
+            "events": [
+              {
+                "event": "JobSubmitted",
+                "args": {
+                  "jobId": "83059",
+                  "provider": "0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+                  "deliverable": "0x641dd0321023a7389f894bf3fe4e2b0eaba5edb14a2b533a02ab99228f1dc52e"
+                }
+              }
+            ]
+          },
+          "settled": {
+            "hash": "0x9da99bf242ac5b0d4b3479569ab163f95bdeaf4e2c79d908c23ea887d4137773",
+            "url": "https://basescan.org/tx/0x9da99bf242ac5b0d4b3479569ab163f95bdeaf4e2c79d908c23ea887d4137773",
+            "status": "success",
+            "block": "62588424",
+            "events": [
+              {
+                "event": "Refunded",
+                "args": {
+                  "jobId": "83059",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "10000"
+                }
+              },
+              {
+                "event": "JobRejected",
+                "args": {
+                  "jobId": "83059",
+                  "rejector": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "reason": "0xdd7315ba0bc8a3775e08b9ae7870635e817985c6c31159aa0001b2d4f204f469"
+                }
+              }
+            ]
+          }
+        },
+        "memoUrl": "https://truvian.xyz/api/work/DpzCNrrm"
+      },
+      {
+        "jobId": 83096,
+        "scenario": "Truvian sells a Telegraph intelligence answer (ETH price)",
+        "truvianRole": "provider (seller)",
+        "outcome": "completed and paid",
+        "memo": null,
+        "record": "acp/runs/2026-11-30T14-11-08-081Z.json",
+        "txs": {
+          "created": "0xb420d33722bb05a1e78d0cfa04b434740ba0592de7b419d6003e19ee51e176ef",
+          "budget": "0xe7fd6756ef54f0764a6e14c62619bdf88aa72bfbe9441f093a757e5a085662d6",
+          "funded": "0xc158d3727f006e6f1f3ae72c3fc8bebed1824c3a19127da9ec7c6af522c60272",
+          "submitted": "0xc969cae63534b95cffe5da337fc010072c4479ad7cd73b610fb4532e998b3c1d",
+          "settled": "0x804a910397acaab4d582504a4b7acf3425ac70c62e416c800d6abfb87663173d"
+        },
+        "network": "Base mainnet (8453)",
+        "contract": "0x238E541BfefD82238730D00a2208E5497F1832E0",
+        "steps": {
+          "created": {
+            "hash": "0xb420d33722bb05a1e78d0cfa04b434740ba0592de7b419d6003e19ee51e176ef",
+            "url": "https://basescan.org/tx/0xb420d33722bb05a1e78d0cfa04b434740ba0592de7b419d6003e19ee51e176ef",
+            "status": "success",
+            "block": "64287284",
+            "events": [
+              {
+                "event": "JobCreated",
+                "args": {
+                  "jobId": "83096",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "evaluator": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "expiredAt": "1796048429",
+                  "hook": "0x0000000000000000000000000000000000000000"
+                }
+              }
+            ]
+          },
+          "budget": {
+            "hash": "0xe7fd6756ef54f0764a6e14c62619bdf88aa72bfbe9441f093a757e5a085662d6",
+            "url": "https://basescan.org/tx/0xe7fd6756ef54f0764a6e14c62619bdf88aa72bfbe9441f093a757e5a085662d6",
+            "status": "success",
+            "block": "64287308",
+            "events": [
+              {
+                "event": "unknown 0x869e2577b006bf47ee981cf6fec2e25583548081c14b98deab587f77b5068038",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014498"
+                  ],
+                  "data": "0x0000000000000000000000000000000000000000000000000000000000004e20"
+                }
+              }
+            ]
+          },
+          "funded": {
+            "hash": "0xc158d3727f006e6f1f3ae72c3fc8bebed1824c3a19127da9ec7c6af522c60272",
+            "url": "https://basescan.org/tx/0xc158d3727f006e6f1f3ae72c3fc8bebed1824c3a19127da9ec7c6af522c60272",
+            "status": "success",
+            "block": "64287319",
+            "events": [
+              {
+                "event": "JobFunded",
+                "args": {
+                  "jobId": "83096",
+                  "client": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "amount": "20000"
+                }
+              }
+            ]
+          },
+          "submitted": {
+            "hash": "0xc969cae63534b95cffe5da337fc010072c4479ad7cd73b610fb4532e998b3c1d",
+            "url": "https://basescan.org/tx/0xc969cae63534b95cffe5da337fc010072c4479ad7cd73b610fb4532e998b3c1d",
+            "status": "success",
+            "block": "64287390",
+            "events": [
+              {
+                "event": "JobSubmitted",
+                "args": {
+                  "jobId": "83096",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "deliverable": "0x22ccb0d82eb4a2fc490fcdb73a8bb77d0a82fd3d6c283ce8c4e80babd790bccc"
+                }
+              }
+            ]
+          },
+          "settled": {
+            "hash": "0x804a910397acaab4d582504a4b7acf3425ac70c62e416c800d6abfb87663173d",
+            "url": "https://basescan.org/tx/0x804a910397acaab4d582504a4b7acf3425ac70c62e416c800d6abfb87663173d",
+            "status": "success",
+            "block": "64287456",
+            "events": [
+              {
+                "event": "unknown 0x253dd534010ac976fa263caa123bae79b9c50292adf7ce67bdc5ec309f784e61",
+                "args": {
+                  "topics": [
+                    "0x0000000000000000000000000000000000000000000000000000000000014498",
+                    "0x000000000000000000000000e7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7"
+                  ],
+                  "data": "0x00000000000000000000000000000000000000000000000000000000000003e8"
+                }
+              },
+              {
+                "event": "JobCompleted",
+                "args": {
+                  "jobId": "83096",
+                  "evaluator": "0xe7ed0a9354FCbeCf4787097c8FD4fa5fF546E8E7",
+                  "reason": "0xa59430604d3db01931656687c581edd05b41275ca33baa6570cdae0e7680ff0b"
+                }
+              },
+              {
+                "event": "PaymentReleased",
+                "args": {
+                  "jobId": "83096",
+                  "provider": "0x68c06925413593c1F374A4875e0a4fc2C7700e7E",
+                  "amount": "18000"
+                }
+              }
+            ]
+          }
+        },
+        "memoUrl": null
+      }
+    ]
+  },
+  "sha256": "46f4c92470f9e4702a016e2c3aa284cde5c16c93aaa111b9b3f5c88323c7522c",
+  "message": "Truvian Shield memo sha256:46f4c92470f9e4702a016e2c3aa284cde5c16c93aaa111b9b3f5c88323c7522c",
+  "signature": "0x16e2668a803a2673efd5a1987feac858f17aadf6f637d1c223b77884162960bb6b6f0d450ceb93de55abf2b708988f2072d39238f0a7febd573a5f56194d60de1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

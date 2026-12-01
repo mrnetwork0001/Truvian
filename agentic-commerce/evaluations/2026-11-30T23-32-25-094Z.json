@@ -1,0 +1,591 @@
+{
+  "record": {
+    "version": "truvian-erc8183-evaluations/1",
+    "startedAt": "2026-11-30T23:32:25.094Z",
+    "finishedAt": "2026-11-30T23:35:07.603Z",
+    "order": {
+      "entity": "Circle Internet Group, Inc.",
+      "jurisdiction": "US-DE",
+      "ask": "Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists."
+    },
+    "note": "The three deliverables are test fixtures written for this demonstration (demoFixture in each). The evaluation is real: Telegraph answers bought on this run, checked by the same code that judges ACP jobs.",
+    "evaluations": [
+      {
+        "fixture": "correct",
+        "deliverable": {
+          "demoFixture": "correct",
+          "company": "Circle Internet Group, Inc.",
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc.",
+              "listed": false
+            }
+          ]
+        },
+        "deliverableBytes": "{\"claims\":[{\"active\":true,\"entity\":\"Circle Internet Group, Inc.\",\"jurisdiction\":\"US-DE\",\"kind\":\"registry\"},{\"entity\":\"Circle Internet Group, Inc.\",\"kind\":\"sanctions\",\"listed\":false}],\"company\":\"Circle Internet Group, Inc.\",\"demoFixture\":\"correct\"}",
+        "deliverableKeccak256": "0xf222dcf26d46f4410ee9eaed2aa2b0d634ecf3513930d06e2bba75b1d0de8114",
+        "verdict": "ACCEPTED",
+        "rule": "every required item is covered and every claim is confirmed by independent evidence",
+        "onChain": "complete",
+        "reasonBytes32": "0xb046aa4a1d2c0a1dc7707e9ca0cfef5747db89cbeffd412c3cfdc99e6e8c8fa6",
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-11-30T23:32:26.429Z",
+          "task": "Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.",
+          "worker": "demo provider (fixture: correct)",
+          "requirements": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc."
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc."
+            }
+          ],
+          "claimsFrom": "structured",
+          "extraction": null,
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc.",
+              "listed": false
+            }
+          ],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [
+            {
+              "index": 0,
+              "claim": {
+                "kind": "registry",
+                "entity": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE",
+                "active": true
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Circle Internet Group, Inc.'s registry record",
+              "detail": "jurisdiction US-DE, active agree with the registry answer. miner 6261 (Praman Desk Sovereign Compliance & Spend Guard Miner), signal 0x84beb4279b89d18f1f5c58202aad033ea5a455a9963532382089c0ffd390074f.",
+              "source": "telegraph",
+              "notes": []
+            },
+            {
+              "index": 1,
+              "claim": {
+                "kind": "sanctions",
+                "entity": "Circle Internet Group, Inc.",
+                "listed": false
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Circle Internet Group, Inc. is not on the lists checked",
+              "detail": "The screening found no match (OFAC SDN, OFAC Consolidated, UN Security Council). miner 20260828 (PREFLIGHT Infrastructure Signals), signal 0x86cf8798e18610394d133b4eaab08c8ba72d3563da6a668b9b1e2901f0b8054c.",
+              "source": "telegraph",
+              "notes": []
+            }
+          ],
+          "missing": [],
+          "chainReads": [],
+          "purchases": [
+            {
+              "key": "registry",
+              "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "params": {
+                "company": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE"
+              },
+              "ok": true,
+              "fields": {
+                "legal_name": "CIRCLE INTERNET GROUP, INC.",
+                "registration_id": "254900HFVVR6NPMQVN93",
+                "active": true,
+                "jurisdiction": "US-DE",
+                "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+                "incorporated": "2024-03-19"
+              },
+              "fieldStatus": {
+                "legal_name": "ok",
+                "registration_id": "ok",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "ok",
+                "incorporated": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 14964,
+              "minerId": "6261",
+              "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "signalHash": "0x84beb4279b89d18f1f5c58202aad033ea5a455a9963532382089c0ffd390074f",
+              "receipt": {
+                "hash": "0x7f74a7c171ba621e5a528e04c9ce384c55282c7b2bcc393395052f896bb45200",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6265",
+                "amountUsd": 0.01,
+                "epochId": 90,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-11-30T23:32:27.137Z",
+              "holding": 0
+            },
+            {
+              "key": "sanctions",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "params": {
+                "name": "Circle Internet Group, Inc."
+              },
+              "ok": true,
+              "fields": {
+                "name": "Circle Internet Group, Inc.",
+                "matched": false,
+                "matches": null,
+                "lists": [
+                  "OFAC SDN",
+                  "OFAC Consolidated",
+                  "UN Security Council"
+                ],
+                "match_score": 0
+              },
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "missing",
+                "lists": "ok",
+                "match_score": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 74086,
+              "minerId": "20260828",
+              "minerName": "PREFLIGHT Infrastructure Signals",
+              "signalHash": "0x86cf8798e18610394d133b4eaab08c8ba72d3563da6a668b9b1e2901f0b8054c",
+              "receipt": {
+                "hash": "0x65ac6302ce454d734b77cd66748f7a364e264a7d0b3aa9f179955c8d21be281d",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6255",
+                "amountUsd": 0.01,
+                "epochId": 90,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-11-30T23:32:27.137Z",
+              "holding": 1
+            }
+          ],
+          "policyFindings": [],
+          "verdict": "ACCEPTED",
+          "verdictRule": "every required item is covered and every claim is confirmed by independent evidence",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0.02,
+            "paidRequests": 2,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.06,
+            "escrowBeforeUsd": 11.72,
+            "llmTokens": null
+          },
+          "latencyMs": 74796,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "memoSignature": "0x10d1b2e1e319662debd8c4a9d67a54d4c0786b91ff5580f7416b27b9481bbd38661a69d05fcd12d9ef423d76d2242b8141e2e8b2642cd77645cc69cc96e795171c",
+        "memoSigner": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "memoMessage": "Truvian Shield memo sha256:b046aa4a1d2c0a1dc7707e9ca0cfef5747db89cbeffd412c3cfdc99e6e8c8fa6"
+      },
+      {
+        "fixture": "incorrect",
+        "deliverable": {
+          "demoFixture": "incorrect",
+          "company": "Circle Internet Group, Inc.",
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc.",
+              "listed": true
+            }
+          ]
+        },
+        "deliverableBytes": "{\"claims\":[{\"active\":true,\"entity\":\"Circle Internet Group, Inc.\",\"jurisdiction\":\"US-DE\",\"kind\":\"registry\"},{\"entity\":\"Circle Internet Group, Inc.\",\"kind\":\"sanctions\",\"listed\":true}],\"company\":\"Circle Internet Group, Inc.\",\"demoFixture\":\"incorrect\"}",
+        "deliverableKeccak256": "0xd9809aa95ba107699286f9e9f47ce5d2119a2ea1f8f70ed8e380968d1f12202b",
+        "verdict": "REJECTED",
+        "rule": "at least one claim is contradicted by the evidence",
+        "onChain": "reject",
+        "reasonBytes32": "0xd3dd63a4f88a64d9a498dd6f426ec27998ed1964bb6e0c071887d69f28856706",
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-11-30T23:33:41.258Z",
+          "task": "Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.",
+          "worker": "demo provider (fixture: incorrect)",
+          "requirements": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc."
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc."
+            }
+          ],
+          "claimsFrom": "structured",
+          "extraction": null,
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc.",
+              "listed": true
+            }
+          ],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [
+            {
+              "index": 0,
+              "claim": {
+                "kind": "registry",
+                "entity": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE",
+                "active": true
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Circle Internet Group, Inc.'s registry record",
+              "detail": "jurisdiction US-DE, active agree with the registry answer. miner 6261 (Praman Desk Sovereign Compliance & Spend Guard Miner), signal 0xdb7d75da4334b7b50ae71b0045ad57aa6991d850e4e6fde59f0063bf98ebf0e9.",
+              "source": "telegraph",
+              "notes": []
+            },
+            {
+              "index": 1,
+              "claim": {
+                "kind": "sanctions",
+                "entity": "Circle Internet Group, Inc.",
+                "listed": true
+              },
+              "status": "contradicted",
+              "title": "Contradicted: Circle Internet Group, Inc. is not on the lists checked",
+              "detail": "The work says \"Circle Internet Group, Inc.\" is sanctioned; the screening found no match (OFAC SDN, OFAC Consolidated, UN Security Council). miner 20260828 (PREFLIGHT Infrastructure Signals), signal 0x1a70eebadff3d6ec0a2d241f2d084e975127769a7387fa1ea4bf307b8688fd9f.",
+              "source": "telegraph",
+              "notes": []
+            }
+          ],
+          "missing": [],
+          "chainReads": [],
+          "purchases": [
+            {
+              "key": "registry",
+              "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "params": {
+                "company": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE"
+              },
+              "ok": true,
+              "fields": {
+                "legal_name": "CIRCLE INTERNET GROUP, INC.",
+                "registration_id": "254900HFVVR6NPMQVN93",
+                "active": true,
+                "jurisdiction": "US-DE",
+                "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+                "incorporated": "2024-03-19"
+              },
+              "fieldStatus": {
+                "legal_name": "ok",
+                "registration_id": "ok",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "ok",
+                "incorporated": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 12834,
+              "minerId": "6261",
+              "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "signalHash": "0xdb7d75da4334b7b50ae71b0045ad57aa6991d850e4e6fde59f0063bf98ebf0e9",
+              "receipt": {
+                "hash": "0x4d3fc2bc138f490947d54808977ab0eb8a5e3be4a9a13f5fcf982f07f46ea227",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6265",
+                "amountUsd": 0.01,
+                "epochId": 90,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-11-30T23:33:42.975Z",
+              "holding": 0
+            },
+            {
+              "key": "sanctions",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "params": {
+                "name": "Circle Internet Group, Inc."
+              },
+              "ok": true,
+              "fields": {
+                "name": "Circle Internet Group, Inc.",
+                "matched": false,
+                "matches": null,
+                "lists": [
+                  "OFAC SDN",
+                  "OFAC Consolidated",
+                  "UN Security Council"
+                ],
+                "match_score": 0
+              },
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "missing",
+                "lists": "ok",
+                "match_score": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 70134,
+              "minerId": "20260828",
+              "minerName": "PREFLIGHT Infrastructure Signals",
+              "signalHash": "0x1a70eebadff3d6ec0a2d241f2d084e975127769a7387fa1ea4bf307b8688fd9f",
+              "receipt": {
+                "hash": "0x291c5ca2f9953efaec71eb7aa6fd8747b21355cb7de4aeb4e55d362b356c2479",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6255",
+                "amountUsd": 0.01,
+                "epochId": 90,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-11-30T23:33:42.975Z",
+              "holding": 1
+            }
+          ],
+          "policyFindings": [],
+          "verdict": "REJECTED",
+          "verdictRule": "at least one claim is contradicted by the evidence",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0.02,
+            "paidRequests": 2,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.06,
+            "escrowBeforeUsd": 11.62,
+            "llmTokens": null
+          },
+          "latencyMs": 71852,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "memoSignature": "0x529e9c1a5dbdc89a00bc1ba004487f9a2fdc1d4594be71a45ace552acff267fd5773cad7d713a02098b5744d3c566fa4ad704f5ffe0d1fb4aee3d27c67c8e2181c",
+        "memoSigner": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "memoMessage": "Truvian Shield memo sha256:d3dd63a4f88a64d9a498dd6f426ec27998ed1964bb6e0c071887d69f28856706"
+      },
+      {
+        "fixture": "incomplete",
+        "deliverable": {
+          "demoFixture": "incomplete",
+          "company": "Circle Internet Group, Inc.",
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            }
+          ]
+        },
+        "deliverableBytes": "{\"claims\":[{\"active\":true,\"entity\":\"Circle Internet Group, Inc.\",\"jurisdiction\":\"US-DE\",\"kind\":\"registry\"}],\"company\":\"Circle Internet Group, Inc.\",\"demoFixture\":\"incomplete\"}",
+        "deliverableKeccak256": "0xb1cba0b1d71ba4bc9d64f3ed68dfd6f6ec3d44ca4fc9a01f155d8e867d7d9c77",
+        "verdict": "INCOMPLETE",
+        "rule": "nothing is contradicted, but 1 required item is not covered",
+        "onChain": "reject",
+        "reasonBytes32": "0x4efc5ea1ef0df15b25fabe879fd0f925a9f973a5c1901ce0d980753c753b402b",
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-11-30T23:34:53.112Z",
+          "task": "Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.",
+          "worker": "demo provider (fixture: incomplete)",
+          "requirements": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc."
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc."
+            }
+          ],
+          "claimsFrom": "structured",
+          "extraction": null,
+          "claims": [
+            {
+              "kind": "registry",
+              "entity": "Circle Internet Group, Inc.",
+              "jurisdiction": "US-DE",
+              "active": true
+            }
+          ],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [
+            {
+              "index": 0,
+              "claim": {
+                "kind": "registry",
+                "entity": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE",
+                "active": true
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Circle Internet Group, Inc.'s registry record",
+              "detail": "jurisdiction US-DE, active agree with the registry answer. miner 6261 (Praman Desk Sovereign Compliance & Spend Guard Miner), signal 0x1e825fcc9c4f47e5bda957c2b725b1db07b7cef4e6167459f063fee248fabed6.",
+              "source": "telegraph",
+              "notes": []
+            }
+          ],
+          "missing": [
+            {
+              "kind": "sanctions",
+              "entity": "Circle Internet Group, Inc."
+            }
+          ],
+          "chainReads": [],
+          "purchases": [
+            {
+              "key": "registry",
+              "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "params": {
+                "company": "Circle Internet Group, Inc.",
+                "jurisdiction": "US-DE"
+              },
+              "ok": true,
+              "fields": {
+                "legal_name": "CIRCLE INTERNET GROUP, INC.",
+                "registration_id": "254900HFVVR6NPMQVN93",
+                "active": true,
+                "jurisdiction": "US-DE",
+                "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+                "incorporated": "2024-03-19"
+              },
+              "fieldStatus": {
+                "legal_name": "ok",
+                "registration_id": "ok",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "ok",
+                "incorporated": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 12426,
+              "minerId": "6261",
+              "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "signalHash": "0x1e825fcc9c4f47e5bda957c2b725b1db07b7cef4e6167459f063fee248fabed6",
+              "receipt": {
+                "hash": "0xde51d12fbdd92b054f1fca6e5b7a0415494ee11ba143b2302611667e07ce4cb7",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6265",
+                "amountUsd": 0.01,
+                "epochId": 90,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-11-30T23:34:53.893Z",
+              "holding": 0
+            }
+          ],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 1 required item is not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0.01,
+            "paidRequests": 1,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.06,
+            "escrowBeforeUsd": 11.55,
+            "llmTokens": null
+          },
+          "latencyMs": 13208,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "memoSignature": "0x48d0805bca884a698ec3c1bb448542bd39a37e1b86c04cdb0e9356be9e4cd390584df8443227b96b38c5da27e2fe6cdb8301f53298d91db097ee5a47bdd0724c1b",
+        "memoSigner": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "memoMessage": "Truvian Shield memo sha256:4efc5ea1ef0df15b25fabe879fd0f925a9f973a5c1901ce0d980753c753b402b"
+      }
+    ],
+    "escrowSpent": {
+      "before": 10.28,
+      "after": 10.46
+    }
+  },
+  "sha256": "cb583f8206a94ad047a989451d9172de005e759ba3d46a678f5a4287fb4d7325",
+  "message": "Truvian Shield memo sha256:cb583f8206a94ad047a989451d9172de005e759ba3d46a678f5a4287fb4d7325",
+  "signature": "0xa18df86af2a0674a71260b9c05b429b3ef6b4dcebe012032693e17356ba198966aaaac882d6df2eee1a2e97e5d823ab331ab02e23cddcf138aa2c9078102d2af1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

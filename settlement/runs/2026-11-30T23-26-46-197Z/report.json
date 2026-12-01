@@ -1,0 +1,1095 @@
+{
+  "report": {
+    "version": "truvian-settlement-intel/1",
+    "useCase": "Ethereum #54 Cross-Chain Commercial Settlement",
+    "startedAt": "2026-11-30T23:26:46.197Z",
+    "finishedAt": "2026-11-30T23:32:14.981Z",
+    "honesty": "Every transaction is a real public USDC transaction and every reading is from this run. The agreements (payee, amount, deadline, chain) are EXAMPLES written around those transactions to show each outcome; no party to them is a Truvian customer.",
+    "ethUsd": {
+      "value": 1664.42861451,
+      "updatedAt": "2026-11-30T23:06:35.000Z",
+      "source": "https://eth.drpc.org",
+      "error": null
+    },
+    "telegraphEthPrice": {
+      "answered": 1663.8309676,
+      "miner": "20260828",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7a27c3dcf04b2f11bc79a0e9c195be53861d8e98377e05247a727c75e21a2923"
+    },
+    "alternatives": [
+      {
+        "chain": "ethereum",
+        "usdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "gasUnits": 45528,
+        "gasPriceGwei": 0.07730951,
+        "l1FeeWei": "0",
+        "costEth": 0.00000351974737128,
+        "costUsd": 0.0058583682406047844,
+        "latest": {
+          "number": "26531384",
+          "time": "2026-11-30T23:28:35.000Z"
+        },
+        "finalized": {
+          "number": "26531303",
+          "time": "2026-11-30T23:12:23.000Z"
+        },
+        "finalityLagSec": 972,
+        "telegraph": {
+          "key": "gas-ethereum",
+          "answered": null,
+          "chain": 0.07730951,
+          "deviationPct": null,
+          "status": "unanswered",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://eth.drpc.org",
+          "gasPrice: https://eth.drpc.org",
+          "blocks: https://eth.drpc.org"
+        ],
+        "errors": [],
+        "usdcExplorer": "https://etherscan.io/token/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      {
+        "chain": "base",
+        "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "gasUnits": 45439,
+        "gasPriceGwei": 0.006,
+        "l1FeeWei": "1083541421",
+        "costEth": 2.73717541421e-7,
+        "costUsd": 0.0004555833082344386,
+        "latest": {
+          "number": "64454754",
+          "time": "2026-11-30T23:28:46.000Z"
+        },
+        "finalized": {
+          "number": "64449765",
+          "time": "2026-11-30T23:12:08.000Z"
+        },
+        "finalityLagSec": 998,
+        "telegraph": {
+          "key": "gas-base",
+          "answered": 0.006,
+          "chain": 0.006,
+          "deviationPct": 0,
+          "status": "agrees",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://mainnet.base.org",
+          "gasPrice: https://mainnet.base.org",
+          "blocks: https://mainnet.base.org",
+          "l1Fee: https://mainnet.base.org"
+        ],
+        "errors": [],
+        "usdcExplorer": "https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      {
+        "chain": "optimism",
+        "usdc": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+        "gasUnits": 45439,
+        "gasPriceGwei": 0.001001963,
+        "l1FeeWei": "1464035967",
+        "costEth": 4.6992232724e-8,
+        "costUsd": 0.0000782152168055388,
+        "latest": {
+          "number": "160241274",
+          "time": "2026-11-30T23:28:45.000Z"
+        },
+        "finalized": {
+          "number": "160240758",
+          "time": "2026-11-30T23:11:33.000Z"
+        },
+        "finalityLagSec": 1032,
+        "telegraph": {
+          "key": "gas-optimism",
+          "answered": 0.001001941,
+          "chain": 0.001001963,
+          "deviationPct": -0.0022,
+          "status": "agrees",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://mainnet.optimism.io",
+          "gasPrice: https://mainnet.optimism.io",
+          "blocks: https://mainnet.optimism.io",
+          "l1Fee: https://mainnet.optimism.io"
+        ],
+        "errors": [],
+        "usdcExplorer": "https://optimistic.etherscan.io/token/0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85"
+      },
+      {
+        "chain": "arbitrum",
+        "usdc": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "gasUnits": 46033,
+        "gasPriceGwei": 0.02002,
+        "l1FeeWei": "0",
+        "costEth": 9.2158066e-7,
+        "costUsd": 0.0015339052210830114,
+        "latest": {
+          "number": "528982981",
+          "time": "2026-11-30T23:28:45.000Z"
+        },
+        "finalized": {
+          "number": "528979291",
+          "time": "2026-11-30T23:11:03.000Z"
+        },
+        "finalityLagSec": 1062,
+        "telegraph": {
+          "key": "gas-arbitrum",
+          "answered": 0.020048,
+          "chain": 0.02002,
+          "deviationPct": 0.1399,
+          "status": "agrees",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://arb1.arbitrum.io/rpc",
+          "gasPrice: https://arb1.arbitrum.io/rpc",
+          "blocks: https://arb1.arbitrum.io/rpc"
+        ],
+        "errors": [],
+        "usdcExplorer": "https://arbiscan.io/token/0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+      }
+    ],
+    "records": [
+      {
+        "agreement": {
+          "id": "S-1",
+          "label": "EXAMPLE agreement on a real Base transfer",
+          "chain": "base",
+          "txHash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+          "payee": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
+          "minUsdc": "3007.588864",
+          "deadline": "2026-12-01T00:00:00Z",
+          "why": "payment as agreed, before the deadline"
+        },
+        "evidence": {
+          "chain": "base",
+          "found": true,
+          "asked": [
+            "https://mainnet.base.org"
+          ],
+          "status": "success",
+          "blockNumber": "64441254",
+          "blockTime": "2026-11-30T22:43:46.000Z",
+          "finalizedBlock": "64449765",
+          "final": true,
+          "transfers": [
+            {
+              "from": "0xbD149B1e915D5A6A70D1aCEC0A198aFb43A29681",
+              "to": "0x264bd8291fAE1D75DB2c5F573b07faA6715997B5",
+              "raw": "3007588864"
+            }
+          ],
+          "feeWei": "220585544361",
+          "foundOn": [],
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-1",
+          "label": "Status of 0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5 on base",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+            "chain": "base"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+            "status": "confirmed",
+            "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+            "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "block_number": 64441254,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0xeea091375808aa301835dd9758fe806e07bbf0c9cd5e817ec6dd162d223f0a1c",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7cd1107a4ffab5a49b282a04371b93234f6355ff28a4c0ae9c0fbd94c28685fc",
+          "costUsd": 0.01,
+          "latencyMs": 17941,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "confirmed",
+          "blockNumber": "64441254",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "delivered",
+          "reasons": [
+            "the payee received 3007.588864 USDC (agreed at least 3007.588864) in block 64441254 at 2026-11-30T22:43:46.000Z",
+            "block 64441254 is final (finalized head 64449765)"
+          ],
+          "paidRaw": "3007588864",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://basescan.org/tx/0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5"
+      },
+      {
+        "agreement": {
+          "id": "S-2",
+          "label": "EXAMPLE agreement on a real Ethereum transfer",
+          "chain": "ethereum",
+          "txHash": "0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b",
+          "payee": "0x09b92f2a8c01e8c41e47d0649ef9169c4530535c",
+          "minUsdc": "1000",
+          "why": "an invoice of 1,000 USDC paid with a smaller transfer"
+        },
+        "evidence": {
+          "chain": "ethereum",
+          "found": true,
+          "asked": [
+            "https://rpc.mevblocker.io"
+          ],
+          "status": "success",
+          "blockNumber": "26530864",
+          "blockTime": "2026-11-30T21:43:59.000Z",
+          "finalizedBlock": "26531303",
+          "final": true,
+          "transfers": [
+            {
+              "from": "0xf34a53357ae012ebda1E39203f64eEf8E78c7402",
+              "to": "0x09b92F2A8C01E8C41e47D0649Ef9169c4530535C",
+              "raw": "943603783"
+            }
+          ],
+          "feeWei": "40360000000000",
+          "foundOn": [],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-2",
+          "label": "Status of 0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b on ethereum",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b",
+            "chain": "ethereum"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b",
+            "status": "confirmed",
+            "from": "0xf34a53357ae012ebda1e39203f64eef8e78c7402",
+            "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "block_number": 26530864,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0x24ba099ae0b2e5b73fe880cdc776a46ff4e9098a4e9d4560bb3024ab0195e650",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35cabef0f7b05e3105d59b626db91d5d458e10f26c776a365c4ded07f700fc37",
+          "costUsd": 0.01,
+          "latencyMs": 18992,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "confirmed",
+          "blockNumber": "26530864",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "not_delivered",
+          "reasons": [
+            "the payee received 943.603783 USDC, 56.396217 short of the agreed 1000"
+          ],
+          "paidRaw": "943603783",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://etherscan.io/tx/0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b"
+      },
+      {
+        "agreement": {
+          "id": "S-3",
+          "label": "EXAMPLE agreement on a real, reverted Ethereum transfer",
+          "chain": "ethereum",
+          "txHash": "0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de",
+          "payee": "0x3b7736cb95b1049d6a9f919cd0bce407841cd980",
+          "minUsdc": "5413.033344",
+          "why": "the payer offers a transaction hash as proof, but the transaction failed"
+        },
+        "evidence": {
+          "chain": "ethereum",
+          "found": true,
+          "asked": [
+            "https://eth.drpc.org"
+          ],
+          "status": "reverted",
+          "blockNumber": "26530864",
+          "blockTime": "2026-11-30T21:43:59.000Z",
+          "finalizedBlock": "26531303",
+          "final": true,
+          "transfers": [],
+          "feeWei": "10350393472070",
+          "foundOn": [],
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-3",
+          "label": "Status of 0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de on ethereum",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de",
+            "chain": "ethereum"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de",
+            "status": "reverted",
+            "from": "0x016904f2e6c874c1aa6c2cc850820300f9722ba6",
+            "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "block_number": 26530864,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0xac2469227f88f3c6e9b225e417eb0b455e7ad3e2bcb5ba13868da24445a24a54",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b91c75b3016ecc4c667d6e3950d5818cf72611a34580e6cb8fbbaeb5f7c9a5f",
+          "costUsd": 0.01,
+          "latencyMs": 16842,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "reverted",
+          "blockNumber": "26530864",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "not_delivered",
+          "reasons": [
+            "the transaction reverted in block 26530864: no USDC moved"
+          ],
+          "paidRaw": "0",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://etherscan.io/tx/0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de"
+      },
+      {
+        "agreement": {
+          "id": "S-4",
+          "label": "EXAMPLE agreement on a real Base transfer",
+          "chain": "base",
+          "txHash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+          "payee": "0x77b0d999195a301477494de535720b58fd085ab2",
+          "minUsdc": "15",
+          "why": "the right amount sent to a different address than the agreed payee"
+        },
+        "evidence": {
+          "chain": "base",
+          "found": true,
+          "asked": [
+            "https://mainnet.base.org"
+          ],
+          "status": "success",
+          "blockNumber": "64441250",
+          "blockTime": "2026-11-30T22:43:45.000Z",
+          "finalizedBlock": "64449765",
+          "final": true,
+          "transfers": [
+            {
+              "from": "0x73a62A55fb46E1E105f6Dca4A4d0742FA414B25d",
+              "to": "0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31",
+              "raw": "15000000"
+            }
+          ],
+          "feeWei": "752576062420",
+          "foundOn": [],
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-4",
+          "label": "Status of 0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1 on base",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+            "chain": "base"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+            "status": "confirmed",
+            "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+            "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "block_number": 64441250,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0xc9a0d44b89eb416d2b33c890c191a3536093da566c02bdf5be9f19d5853e89d7",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x27f4993c68b8f0a7d21c35d17e520709ffc84af1e8772f2d057e18de05c4e162",
+          "costUsd": 0.01,
+          "latencyMs": 18718,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "confirmed",
+          "blockNumber": "64441250",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "not_delivered",
+          "reasons": [
+            "no USDC reached the payee 0x77b0d999195a301477494de535720b58fd085ab2; the transaction moved 15 USDC to 0x307576Dd4F73f91BB8c4A2EdB762938E8e067d31"
+          ],
+          "paidRaw": "0",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://basescan.org/tx/0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1"
+      },
+      {
+        "agreement": {
+          "id": "S-5",
+          "label": "EXAMPLE agreement on a real Base transfer, claimed on Arbitrum",
+          "chain": "arbitrum",
+          "txHash": "0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a",
+          "payee": "0x77b0d999195a301477494de535720b58fd085ab2",
+          "minUsdc": "10",
+          "why": "settlement agreed on Arbitrum; the hash given is not on Arbitrum"
+        },
+        "evidence": {
+          "chain": "arbitrum",
+          "found": false,
+          "asked": [
+            "https://arb1.arbitrum.io/rpc",
+            "https://arb-pokt.nodies.app",
+            "https://arbitrum-one.public.blastapi.io",
+            "https://42161.rpc.thirdweb.com"
+          ],
+          "status": null,
+          "blockNumber": null,
+          "blockTime": null,
+          "finalizedBlock": null,
+          "final": null,
+          "transfers": [],
+          "feeWei": null,
+          "foundOn": [
+            "base (block 64441231, success)"
+          ],
+          "source": null,
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-5",
+          "label": "Status of 0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a on arbitrum",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a",
+            "chain": "arbitrum"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a",
+            "status": "not_found",
+            "from": null,
+            "to": null,
+            "block_number": null,
+            "value_eth": null
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0x0a130b5ece4742e7590a9f5ee794b25c42528aa1e7d80a64cd79dc26b5ef24b2",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2d31519c92d21fce41b48d2a785fd8e8f78565c71a06c419dfebed101a49f3e8",
+          "costUsd": 0.01,
+          "latencyMs": 54284,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "not_found",
+          "blockNumber": null,
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "needs_investigation",
+          "reasons": [
+            "not found on arbitrum (asked 4 receipt archives), but the same hash exists on base (block 64441231, success): the payer settled on a chain other than the one agreed, so the payee must confirm it can receive there"
+          ],
+          "paidRaw": "0",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://arbiscan.io/tx/0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a"
+      },
+      {
+        "agreement": {
+          "id": "S-6",
+          "label": "EXAMPLE agreement on a real Ethereum transfer picked from the newest block at run time",
+          "chain": "ethereum",
+          "txHash": "0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0",
+          "payee": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "minUsdc": "11411",
+          "why": "paid as agreed, but seconds ago: not final yet"
+        },
+        "evidence": {
+          "chain": "ethereum",
+          "found": true,
+          "asked": [
+            "https://rpc.mevblocker.io"
+          ],
+          "status": "success",
+          "blockNumber": "26531384",
+          "blockTime": "2026-11-30T23:28:35.000Z",
+          "finalizedBlock": "26531303",
+          "final": false,
+          "transfers": [
+            {
+              "from": "0xB96F4926435433B069E91E707f1d337E050A9A40",
+              "to": "0x4E5B2e1dc63F6b91cb6Cd759936495434C7e972F",
+              "raw": "11411000000"
+            }
+          ],
+          "feeWei": "3121154112012",
+          "foundOn": [],
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        "telegraph": {
+          "key": "tx-S-6",
+          "label": "Status of 0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0 on ethereum",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0",
+            "chain": "ethereum"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0",
+            "status": "confirmed",
+            "from": "0xb96f4926435433b069e91e707f1d337e050a9a40",
+            "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "block_number": 26531384,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0x50e04f25092011206298547908a0bfd56c50f24b715bdce224622685e26613fd",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3b3db8705a8f93930ba5b4b56e195b7214cd8f4fed7e236b886bc3f6938a6d39",
+          "costUsd": 0.01,
+          "latencyMs": 25070,
+          "error": null
+        },
+        "crossChainTelegraph": null,
+        "check": {
+          "status": "confirmed",
+          "blockNumber": "26531384",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "needs_investigation",
+          "reasons": [
+            "the payee received 11411 USDC (agreed at least 11411) in block 26531384 at 2026-11-30T23:28:35.000Z",
+            "block 26531384 is not yet final on ethereum (finalized head 26531303): a reorganisation could still undo it; check again once it is final"
+          ],
+          "paidRaw": "11411000000",
+          "telegraphConsistent": true
+        },
+        "explorer": "https://etherscan.io/tx/0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0"
+      },
+      {
+        "agreement": {
+          "id": "S-7",
+          "label": "EXAMPLE agreement on a real CCTP transfer, Base to Arbitrum",
+          "chain": "base",
+          "txHash": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "payee": "0x8694405ea183a604a9ed5eb94020614c40beb947",
+          "minUsdc": "1242.201229",
+          "crossChain": {
+            "destChain": "arbitrum",
+            "destDomain": 3
+          },
+          "why": "cross-chain settlement: delivered only when minted on Arbitrum"
+        },
+        "evidence": {
+          "source": {
+            "chain": "base",
+            "found": true,
+            "asked": [
+              "https://mainnet.base.org"
+            ],
+            "status": "success",
+            "blockNumber": "64441049",
+            "blockTime": "2026-11-30T22:43:05.000Z",
+            "finalizedBlock": "64449765",
+            "final": true,
+            "transfers": [
+              {
+                "from": "0x8694405ea183a604a9ED5eB94020614C40BEb947",
+                "to": "0x8eEd5E28216C0Bc6F817df40Ae6CA11C2294CC1c",
+                "raw": "1242201229"
+              },
+              {
+                "from": "0x8eEd5E28216C0Bc6F817df40Ae6CA11C2294CC1c",
+                "to": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                "raw": "1242201229"
+              },
+              {
+                "from": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                "to": "0x64ED4dE33769349F8C4bD6e8d1866f19D29bef79",
+                "raw": "0"
+              },
+              {
+                "from": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                "to": "0xfd78EE919681417d192449715b2594ab58f5D002",
+                "raw": "1242201229"
+              },
+              {
+                "from": "0xfd78EE919681417d192449715b2594ab58f5D002",
+                "to": "0x0000000000000000000000000000000000000000",
+                "raw": "1242201229"
+              }
+            ],
+            "feeWei": "1140314914820",
+            "foundOn": [],
+            "source": "https://mainnet.base.org",
+            "error": null
+          },
+          "cctp": {
+            "burn": {
+              "amountRaw": "1242201229",
+              "mintRecipient": "0x0000000000000000000000008694405ea183a604a9ed5eb94020614c40beb947",
+              "destinationDomain": 3,
+              "maxFeeRaw": "0",
+              "minFinalityThreshold": 2000
+            },
+            "attestation": {
+              "status": "complete",
+              "nonce": "0x01eb23bbfd25192820ff939d8daf75ecaf0cd187a5c00f2ea9c79d0809fb52bc",
+              "url": "https://iris-api.circle.com/v2/messages/6?transactionHash=0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+              "error": null
+            },
+            "destinationUsed": true,
+            "destinationSource": "https://arb1.arbitrum.io/rpc",
+            "destinationError": null
+          }
+        },
+        "telegraph": {
+          "key": "tx-S-7",
+          "label": "Status of 0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951 on base",
+          "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+          "params": {
+            "tx_hash": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+            "chain": "base"
+          },
+          "ok": true,
+          "fields": {
+            "tx_hash": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+            "status": "confirmed",
+            "from": "0x8694405ea183a604a9ed5eb94020614c40beb947",
+            "to": "0x8eed5e28216c0bc6f817df40ae6ca11c2294cc1c",
+            "block_number": 64441049,
+            "value_eth": 0
+          },
+          "minerId": "7377307",
+          "minerName": "ChainWire Context-Preserving Transaction Lookup",
+          "servedRank": 1,
+          "receipt": "0x52d426b93a9ee7a673b4dba59057161e39b9a5ad65dc336e7a55d250613919d5",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffa6232ed5621709130f0354a02ecd28c274452e20364994d78a7acd594a24d7",
+          "costUsd": 0.01,
+          "latencyMs": 22862,
+          "error": null
+        },
+        "crossChainTelegraph": {
+          "key": "xchain-S-7",
+          "label": "Cross-chain state of 0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+          "params": {
+            "reference": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+            "chains": "base,arbitrum"
+          },
+          "ok": true,
+          "fields": {
+            "address": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+            "status": "base: present, status success; arbitrum: absent",
+            "chains": [
+              "base",
+              "arbitrum"
+            ],
+            "consistent": false,
+            "summary": "NOT consistent: 0x9576921e… differs across chains (base: present, status success; arbitrum: absent). Each chain was checked independently via its own RPC quorum; this says nothing about why the states differ and does NOT verify or refute a bridge transfer."
+          },
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "servedRank": 1,
+          "receipt": "0x7a4eb0fd49a53cfa6c126655d724acec081578281873f99e112a4bf2d6565bc8",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13d7f1a8f9118f87e482dc454e0276af015657e3f3fa921ffb2d87f0de0e59b",
+          "costUsd": 0.01,
+          "latencyMs": 17548,
+          "error": null
+        },
+        "check": {
+          "status": "confirmed",
+          "blockNumber": "64441049",
+          "consistent": true,
+          "note": "miner answer agrees with the chain"
+        },
+        "decision": {
+          "verdict": "delivered",
+          "reasons": [
+            "burned 1242.201229 USDC on base in block 64441049 for 0x8694405ea183a604a9ed5eb94020614c40beb947 on arbitrum (fee at most 0, finality threshold 2000)",
+            "the miner says the transfer did not complete on the destination; the chain says minted",
+            "attested by Circle, and the nonce 0x01eb23bbfd25192820ff939d8daf75ecaf0cd187a5c00f2ea9c79d0809fb52bc is used on arbitrum: the USDC was minted to the payee"
+          ],
+          "paidRaw": "1242201229",
+          "telegraphConsistent": false
+        },
+        "explorer": "https://basescan.org/tx/0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951"
+      }
+    ],
+    "telegraph": [
+      {
+        "key": "price-ETH",
+        "label": "ETH price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "ETH"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 1663.8309676
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xf65881093e966670dfbff3c8e693330fb60416561b155e54e218c4a8febbe803",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7a27c3dcf04b2f11bc79a0e9c195be53861d8e98377e05247a727c75e21a2923",
+        "costUsd": 0.01,
+        "latencyMs": 24531,
+        "error": null
+      },
+      {
+        "key": "gas-ethereum",
+        "label": "Gas price on ethereum",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "ethereum",
+          "gas_price_gwei": null,
+          "transfer_fee_usd": null,
+          "as_of": null
+        },
+        "minerId": "190172",
+        "minerName": "Gas Publicnode Rpc",
+        "servedRank": 1,
+        "receipt": "0xb4905c8c98f0173c315b865b2f18347e1a57acd18132ae1b05209f8196ac7c26",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2c317352cc28a50c71ab24810b59187419adcd6b745b7a61ba19a92c96f96dc",
+        "costUsd": 0.01,
+        "latencyMs": 28540,
+        "error": null
+      },
+      {
+        "key": "gas-base",
+        "label": "Gas price on base",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "base"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "base",
+          "gas_price_gwei": 0.006,
+          "transfer_fee_usd": 0.0002,
+          "as_of": "2026-11-30T23:27:37.767Z"
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0x8dcc4f627916ec9f1d80d7a156e6cdf1668c187af396407bcaf86d63edf294ca",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf4ba7e055ab1f72d7ec217ce7768b898a2bd30076f38202e39ff93eaaebf179c",
+        "costUsd": 0.01,
+        "latencyMs": 32792,
+        "error": null
+      },
+      {
+        "key": "gas-optimism",
+        "label": "Gas price on optimism",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "optimism"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "optimism",
+          "gas_price_gwei": 0.001001941,
+          "transfer_fee_usd": 0,
+          "as_of": "2026-11-30T23:28:06.828Z"
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0x0049e47c80251c141cb362f22cab9d63ca79b47c0a618637defdc7b8f08946bb",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xaabc044326e0b78a1f91e514f0fe56f2ddb88972b94b8bf6a3198037de3dad7d",
+        "costUsd": 0.01,
+        "latencyMs": 57406,
+        "error": null
+      },
+      {
+        "key": "gas-arbitrum",
+        "label": "Gas price on arbitrum",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "arbitrum"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "arbitrum",
+          "gas_price_gwei": 0.020048,
+          "transfer_fee_usd": null,
+          "as_of": null
+        },
+        "minerId": "190172",
+        "minerName": "Gas Publicnode Rpc",
+        "servedRank": 1,
+        "receipt": "0x2f4e30fd3d89c93d5445eebb9015d9e87ea307b01d42af940bcb05b890b3e3cf",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc7cb6690edaf89a47592f3d285981305b0137789fd2c0d59421678f226a527ad",
+        "costUsd": 0.01,
+        "latencyMs": 61188,
+        "error": null
+      },
+      {
+        "key": "tx-S-1",
+        "label": "Status of 0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5 on base",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+          "chain": "base"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5",
+          "status": "confirmed",
+          "from": "0xbd149b1e915d5a6a70d1acec0a198afb43a29681",
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "block_number": 64441254,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0xeea091375808aa301835dd9758fe806e07bbf0c9cd5e817ec6dd162d223f0a1c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7cd1107a4ffab5a49b282a04371b93234f6355ff28a4c0ae9c0fbd94c28685fc",
+        "costUsd": 0.01,
+        "latencyMs": 17941,
+        "error": null
+      },
+      {
+        "key": "tx-S-2",
+        "label": "Status of 0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b on ethereum",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b",
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x02f1bfc6dfaf426a1dcf537f116bfbd33b6343ae962cb19b6c3cd9503c1b7c5b",
+          "status": "confirmed",
+          "from": "0xf34a53357ae012ebda1e39203f64eef8e78c7402",
+          "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "block_number": 26530864,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0x24ba099ae0b2e5b73fe880cdc776a46ff4e9098a4e9d4560bb3024ab0195e650",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x35cabef0f7b05e3105d59b626db91d5d458e10f26c776a365c4ded07f700fc37",
+        "costUsd": 0.01,
+        "latencyMs": 18992,
+        "error": null
+      },
+      {
+        "key": "tx-S-3",
+        "label": "Status of 0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de on ethereum",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de",
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de",
+          "status": "reverted",
+          "from": "0x016904f2e6c874c1aa6c2cc850820300f9722ba6",
+          "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "block_number": 26530864,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0xac2469227f88f3c6e9b225e417eb0b455e7ad3e2bcb5ba13868da24445a24a54",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b91c75b3016ecc4c667d6e3950d5818cf72611a34580e6cb8fbbaeb5f7c9a5f",
+        "costUsd": 0.01,
+        "latencyMs": 16842,
+        "error": null
+      },
+      {
+        "key": "tx-S-4",
+        "label": "Status of 0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1 on base",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+          "chain": "base"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1",
+          "status": "confirmed",
+          "from": "0x73a62a55fb46e1e105f6dca4a4d0742fa414b25d",
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "block_number": 64441250,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0xc9a0d44b89eb416d2b33c890c191a3536093da566c02bdf5be9f19d5853e89d7",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x27f4993c68b8f0a7d21c35d17e520709ffc84af1e8772f2d057e18de05c4e162",
+        "costUsd": 0.01,
+        "latencyMs": 18718,
+        "error": null
+      },
+      {
+        "key": "tx-S-5",
+        "label": "Status of 0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a on arbitrum",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a",
+          "chain": "arbitrum"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a",
+          "status": "not_found",
+          "from": null,
+          "to": null,
+          "block_number": null,
+          "value_eth": null
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0x0a130b5ece4742e7590a9f5ee794b25c42528aa1e7d80a64cd79dc26b5ef24b2",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2d31519c92d21fce41b48d2a785fd8e8f78565c71a06c419dfebed101a49f3e8",
+        "costUsd": 0.01,
+        "latencyMs": 54284,
+        "error": null
+      },
+      {
+        "key": "tx-S-6",
+        "label": "Status of 0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0 on ethereum",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0",
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x4f4fa7fc4d995a2e4a868058e0f06d02c19d1ad7192673c179f0cec280ece0c0",
+          "status": "confirmed",
+          "from": "0xb96f4926435433b069e91e707f1d337e050a9a40",
+          "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "block_number": 26531384,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0x50e04f25092011206298547908a0bfd56c50f24b715bdce224622685e26613fd",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3b3db8705a8f93930ba5b4b56e195b7214cd8f4fed7e236b886bc3f6938a6d39",
+        "costUsd": 0.01,
+        "latencyMs": 25070,
+        "error": null
+      },
+      {
+        "key": "tx-S-7",
+        "label": "Status of 0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951 on base",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "chain": "base"
+        },
+        "ok": true,
+        "fields": {
+          "tx_hash": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "status": "confirmed",
+          "from": "0x8694405ea183a604a9ed5eb94020614c40beb947",
+          "to": "0x8eed5e28216c0bc6f817df40ae6ca11c2294cc1c",
+          "block_number": 64441049,
+          "value_eth": 0
+        },
+        "minerId": "7377307",
+        "minerName": "ChainWire Context-Preserving Transaction Lookup",
+        "servedRank": 1,
+        "receipt": "0x52d426b93a9ee7a673b4dba59057161e39b9a5ad65dc336e7a55d250613919d5",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xffa6232ed5621709130f0354a02ecd28c274452e20364994d78a7acd594a24d7",
+        "costUsd": 0.01,
+        "latencyMs": 22862,
+        "error": null
+      },
+      {
+        "key": "xchain-S-7",
+        "label": "Cross-chain state of 0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+        "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+        "params": {
+          "reference": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "chains": "base,arbitrum"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951",
+          "status": "base: present, status success; arbitrum: absent",
+          "chains": [
+            "base",
+            "arbitrum"
+          ],
+          "consistent": false,
+          "summary": "NOT consistent: 0x9576921e… differs across chains (base: present, status success; arbitrum: absent). Each chain was checked independently via its own RPC quorum; this says nothing about why the states differ and does NOT verify or refute a bridge transfer."
+        },
+        "minerId": "774921",
+        "minerName": "VeriReceipt Deterministic Oracle",
+        "servedRank": 1,
+        "receipt": "0x7a4eb0fd49a53cfa6c126655d724acec081578281873f99e112a4bf2d6565bc8",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc13d7f1a8f9118f87e482dc454e0276af015657e3f3fa921ffb2d87f0de0e59b",
+        "costUsd": 0.01,
+        "latencyMs": 17548,
+        "error": null
+      }
+    ],
+    "cost": {
+      "telegraphUsd": 0.13,
+      "asks": 13,
+      "answered": 13,
+      "budgetUsd": 0.25,
+      "escrowSpentBefore": 9.85,
+      "escrowSpentAfter": 10.27
+    }
+  },
+  "sha256": "bfdc43f96d9af4a704cdabcb47037435da6bb8ebe75974ab3b755b58b3642769",
+  "message": "Truvian Shield memo sha256:bfdc43f96d9af4a704cdabcb47037435da6bb8ebe75974ab3b755b58b3642769",
+  "signature": "0x8b9d3d3dd8549a69a2ee1c2a085dd040c2e0daf20162e02cb49cfd00257c8e32528c07ca2a8e5d32621871d2dc95cf8b6ad086d57f2a4ff79a44e5379b7b51121c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,2523 @@
+{
+  "report": {
+    "version": "truvian-treasury/1",
+    "useCase": "Ethereum #51 Institutional Stablecoin Treasury",
+    "startedAt": "2026-11-30T23:12:52.096Z",
+    "finishedAt": "2026-11-30T23:26:11.558Z",
+    "honesty": "Stablecoins, contracts, chain reads, Telegraph answers and issuer pages are real and read on this run. The three portfolios are EXAMPLES, not a client's holdings. Disclosure quotes were read from the issuers' pages on 2026-11-30 and re-fetched on this run (status and marker recorded).",
+    "ethUsd": {
+      "value": 1664.42861451,
+      "updatedAt": "2026-11-30T23:06:35.000Z",
+      "source": "https://rpc.mevblocker.io",
+      "error": null
+    },
+    "market": {
+      "asOf": "2026-11-30T23:12:52.096Z",
+      "coins": {
+        "USDC": {
+          "symbol": "USDC",
+          "price": {
+            "key": "price-USDC",
+            "chainlink": 0.99985,
+            "chainlinkAt": "2026-11-30T09:01:59.000Z",
+            "telegraph": {
+              "answered": 0.9997687699999999,
+              "chain": 0.99985,
+              "deviationPct": -0.0081,
+              "status": "agrees",
+              "tolerancePct": 0.5
+            },
+            "used": 0.99985
+          },
+          "supply": [
+            {
+              "key": "supply-USDC-ethereum",
+              "chain": "ethereum",
+              "chainWhole": 45083234453.21275,
+              "telegraph": {
+                "answered": 69294247463.6819,
+                "chain": 45083234453.21275,
+                "deviationPct": 53.7029,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            },
+            {
+              "key": "supply-USDC-base",
+              "chain": "base",
+              "chainWhole": 4233765953.222698,
+              "telegraph": {
+                "answered": 69295125419.6287,
+                "chain": 4233765953.222698,
+                "deviationPct": 1536.7255,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            }
+          ],
+          "aave": [
+            {
+              "key": "yield-USDC-ethereum",
+              "chain": "ethereum",
+              "chainApyPct": 3.040351172286626,
+              "availableUsd": 890016348.7786211,
+              "telegraph": {
+                "answered": 3.02,
+                "chain": 3.040351172286626,
+                "deviationPct": -0.6694,
+                "status": "agrees",
+                "tolerancePct": 15
+              }
+            },
+            {
+              "key": "yield-USDC-base",
+              "chain": "base",
+              "chainApyPct": 4.353187081857501,
+              "availableUsd": 14382384.448796483,
+              "telegraph": {
+                "answered": 4.37,
+                "chain": 4.353187081857501,
+                "deviationPct": 0.3862,
+                "status": "agrees",
+                "tolerancePct": 15
+              }
+            }
+          ],
+          "reserve": {
+            "key": "reserve-USDC",
+            "answeredWhole": 69295.12541962869,
+            "source": "defillama",
+            "error": null
+          },
+          "news": {
+            "key": "news-USDC",
+            "text": null,
+            "hits": []
+          },
+          "disclosures": [
+            {
+              "symbol": "USDC",
+              "topic": "reserves",
+              "quote": "The majority of the USDC reserve is held in the Circle Reserve Fund (USDXX), an SEC-registered 2a-7 government money market fund.",
+              "asOf": "2026-11-23",
+              "url": "https://www.circle.com/transparency",
+              "marker": "USDXX",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "USDC",
+              "topic": "attestation",
+              "quote": "Circle publishes monthly reserve attestations by a Big Four accounting firm. (Latest linked report: October 2026.)",
+              "asOf": "2026-10",
+              "url": "https://www.circle.com/transparency",
+              "marker": "attestation",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "USDC",
+              "topic": "supply",
+              "quote": "$67.8B USDC in circulation",
+              "asOf": "2026-11-23",
+              "url": "https://www.circle.com/usdc",
+              "marker": "circulation",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "USDC",
+              "topic": "redemption",
+              "quote": "You may not redeem USDC with Circle unless and until you open a Circle Mint account. / Mint is not available to individuals or small businesses.",
+              "asOf": "2026-10-15",
+              "url": "https://www.circle.com/legal/usdc-terms",
+              "marker": "Circle Mint",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            }
+          ]
+        },
+        "USDT": {
+          "symbol": "USDT",
+          "price": {
+            "key": "price-USDT",
+            "chainlink": 0.99880281,
+            "chainlinkAt": "2026-11-30T14:59:59.000Z",
+            "telegraph": {
+              "answered": 0.998695,
+              "chain": 0.99880281,
+              "deviationPct": -0.0108,
+              "status": "agrees",
+              "tolerancePct": 0.5
+            },
+            "used": 0.99880281
+          },
+          "supply": [
+            {
+              "key": "supply-USDT-ethereum",
+              "chain": "ethereum",
+              "chainWhole": 80281676136.94473,
+              "telegraph": {
+                "answered": 69294474409.69212,
+                "chain": 80281676136.94473,
+                "deviationPct": -13.6858,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            },
+            {
+              "key": "supply-USDT-base",
+              "chain": "base",
+              "chainWhole": 24446031.363426,
+              "telegraph": {
+                "answered": 69294474409.69212,
+                "chain": 24446031.363426,
+                "deviationPct": 283358.9933,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "bridged",
+              "issuanceEvidence": "l1Token() on Base returns 0xdAC17F958D2ee523a2206206994597C13D831ec7, the Ethereum USDT contract"
+            }
+          ],
+          "aave": [
+            {
+              "key": "yield-USDT-ethereum",
+              "chain": "ethereum",
+              "chainApyPct": 3.0808939586001616,
+              "availableUsd": 519562382.25277454,
+              "telegraph": {
+                "answered": 3.03,
+                "chain": 3.0808939586001616,
+                "deviationPct": -1.6519,
+                "status": "agrees",
+                "tolerancePct": 15
+              }
+            }
+          ],
+          "reserve": {
+            "key": "reserve-USDT",
+            "answeredWhole": 179164.6300511762,
+            "source": "Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum",
+            "error": null
+          },
+          "news": {
+            "key": "news-USDT",
+            "text": null,
+            "hits": []
+          },
+          "disclosures": [
+            {
+              "symbol": "USDT",
+              "topic": "reserves",
+              "quote": "All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% by Tether's Reserves.",
+              "asOf": null,
+              "url": "https://tether.to/en/transparency/",
+              "marker": "Reserves",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "USDT",
+              "topic": "redemption",
+              "quote": "Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: the greater of $1,000 or 0.1%. Verification: 150 USD in Tether Tokens.",
+              "asOf": null,
+              "url": "https://tether.to/en/fees/",
+              "marker": "100,000",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            }
+          ]
+        },
+        "DAI": {
+          "symbol": "DAI",
+          "price": {
+            "key": "price-DAI",
+            "chainlink": 0.99948005,
+            "chainlinkAt": "2026-11-30T22:35:11.000Z",
+            "telegraph": {
+              "answered": 0.999741,
+              "chain": 0.99948005,
+              "deviationPct": 0.0261,
+              "status": "agrees",
+              "tolerancePct": 0.5
+            },
+            "used": 0.99948005
+          },
+          "supply": [
+            {
+              "key": "supply-DAI-ethereum",
+              "chain": "ethereum",
+              "chainWhole": 4311505740.238271,
+              "telegraph": {
+                "answered": 69292777451.66614,
+                "chain": 4311505740.238271,
+                "deviationPct": 1507.1596,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            },
+            {
+              "key": "supply-DAI-base",
+              "chain": "base",
+              "chainWhole": 1700607.051930716,
+              "telegraph": {
+                "answered": 69292998753.61995,
+                "chain": 1700607.051930716,
+                "deviationPct": 4074503.7525,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "bridged",
+              "issuanceEvidence": "remoteToken() on Base returns 0x6B175474E89094C44Da98b954EedeAC495271d0F, the Ethereum DAI contract"
+            }
+          ],
+          "aave": [],
+          "reserve": null,
+          "news": {
+            "key": "news-DAI",
+            "text": null,
+            "hits": []
+          },
+          "disclosures": [
+            {
+              "symbol": "DAI",
+              "topic": "redemption",
+              "quote": "1:1 USDC to USDS conversion. Both ways. Swap anytime. No fees, no slippage.",
+              "asOf": null,
+              "url": "https://sky.money/",
+              "marker": "USDC",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            }
+          ]
+        },
+        "USDS": {
+          "symbol": "USDS",
+          "price": {
+            "key": "price-USDS",
+            "chainlink": 0.99985958,
+            "chainlinkAt": "2026-11-30T11:03:35.000Z",
+            "telegraph": {
+              "answered": 0.9999787680000001,
+              "chain": 0.99985958,
+              "deviationPct": 0.0119,
+              "status": "agrees",
+              "tolerancePct": 0.5
+            },
+            "used": 0.99985958
+          },
+          "supply": [
+            {
+              "key": "supply-USDS-ethereum",
+              "chain": "ethereum",
+              "chainWhole": 3101479907.194189,
+              "telegraph": {
+                "answered": 69292996070.23804,
+                "chain": 3101479907.194189,
+                "deviationPct": 2134.1914,
+                "status": "disagrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            },
+            {
+              "key": "supply-USDS-base",
+              "chain": "base",
+              "chainWhole": 4075129.7112696124,
+              "telegraph": {
+                "answered": 4075129.7112696124,
+                "chain": 4075129.7112696124,
+                "deviationPct": 0,
+                "status": "agrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "unknown",
+              "issuanceEvidence": "the token has neither remoteToken() nor l1Token()"
+            }
+          ],
+          "aave": [],
+          "reserve": null,
+          "news": {
+            "key": "news-USDS",
+            "text": null,
+            "hits": []
+          },
+          "disclosures": [
+            {
+              "symbol": "USDS",
+              "topic": "reserves",
+              "quote": "USDS Collateral $9.62B; USDS Supply 6.21B (total and circulating supply across USDS and DAI).",
+              "asOf": null,
+              "url": "https://sky.money/",
+              "marker": "Collateral",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            }
+          ]
+        },
+        "PYUSD": {
+          "symbol": "PYUSD",
+          "price": {
+            "key": "price-PYUSD",
+            "chainlink": 0.99988852,
+            "chainlinkAt": "2026-11-30T20:15:11.000Z",
+            "telegraph": {
+              "answered": 0.99995,
+              "chain": 0.99988852,
+              "deviationPct": 0.0061,
+              "status": "agrees",
+              "tolerancePct": 0.5
+            },
+            "used": 0.99988852
+          },
+          "supply": [
+            {
+              "key": "supply-PYUSD-ethereum",
+              "chain": "ethereum",
+              "chainWhole": 1321702345.804932,
+              "telegraph": {
+                "answered": 1321702345.804932,
+                "chain": 1321702345.804932,
+                "deviationPct": 0,
+                "status": "agrees",
+                "tolerancePct": 0.5
+              },
+              "issuance": "issuer-native",
+              "issuanceEvidence": "issuer-native contract"
+            }
+          ],
+          "aave": [
+            {
+              "key": "yield-PYUSD-ethereum",
+              "chain": "ethereum",
+              "chainApyPct": 3.8763616346630947,
+              "availableUsd": 1019500.1779286173,
+              "telegraph": {
+                "answered": 3.8,
+                "chain": 3.8763616346630947,
+                "deviationPct": -1.9699,
+                "status": "agrees",
+                "tolerancePct": 15
+              }
+            }
+          ],
+          "reserve": {
+            "key": "reserve-PYUSD",
+            "answeredWhole": 2754709360,
+            "source": "defillama",
+            "error": null
+          },
+          "news": {
+            "key": "news-PYUSD",
+            "text": null,
+            "hits": []
+          },
+          "disclosures": [
+            {
+              "symbol": "PYUSD",
+              "topic": "attestation",
+              "quote": "Attestation reports posted on or after February 28, 2025 are issued by KPMG LLP. (Latest linked report: October 2026.)",
+              "asOf": "2026-10",
+              "url": "https://www.paxos.com/pyusd-transparency",
+              "marker": "KPMG",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "PYUSD",
+              "topic": "reserves",
+              "quote": "Reserves are held 100% in US dollar deposits, US treasuries and cash equivalents. $2.5B+ PYUSD in circulation.",
+              "asOf": null,
+              "url": "https://www.paxos.com/pyusd",
+              "marker": "treasuries",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            },
+            {
+              "symbol": "PYUSD",
+              "topic": "redemption",
+              "quote": "Only Customers may purchase USD Stablecoins from us or redeem USD Stablecoins from us. / Paxos will not charge you fees for redeeming USD Stablecoins.",
+              "asOf": "2026-06-30",
+              "url": "https://paxos.com/stablecoin-terms-conditions/",
+              "marker": "redeem",
+              "live": {
+                "status": 200,
+                "markerFound": true,
+                "error": null
+              }
+            }
+          ]
+        }
+      },
+      "pools": [
+        {
+          "key": "pool-curve-3pool",
+          "label": "Curve 3pool (DAI/USDC/USDT)",
+          "chainUsd": 160296255.21474814,
+          "perCoinUsd": {
+            "DAI": 24785071.69513401,
+            "USDC": 24838684.543063298,
+            "USDT": 110672498.97655083
+          },
+          "telegraph": {
+            "answered": null,
+            "chain": 160296255.21474814,
+            "deviationPct": null,
+            "status": "unanswered",
+            "tolerancePct": 10
+          }
+        },
+        {
+          "key": "pool-univ3-usdc-usdt",
+          "label": "Uniswap v3 USDC/USDT 0.01%",
+          "chainUsd": 33347311.764425576,
+          "perCoinUsd": {
+            "USDC": 6290650.885488298,
+            "USDT": 27056660.878937278
+          },
+          "telegraph": {
+            "answered": null,
+            "chain": 33347311.764425576,
+            "deviationPct": null,
+            "status": "unanswered",
+            "tolerancePct": 10
+          }
+        },
+        {
+          "key": "pool-curve-pyusd-usdc",
+          "label": "Curve PYUSD/USDC",
+          "chainUsd": 21579019.101068843,
+          "perCoinUsd": {
+            "PYUSD": 6939172.771645217,
+            "USDC": 14639846.329423627
+          },
+          "telegraph": {
+            "answered": 21582503.74,
+            "chain": 21579019.101068843,
+            "deviationPct": 0.0161,
+            "status": "agrees",
+            "tolerancePct": 10
+          }
+        }
+      ],
+      "psm": {
+        "pocketUsdc": 2113725718.125938,
+        "tinPct": 0,
+        "toutPct": 0
+      },
+      "baseWithdrawalDelaySec": 86400,
+      "settlement": [
+        {
+          "chain": "ethereum",
+          "usdPerTransfer": 0.006527797030022886
+        },
+        {
+          "chain": "base",
+          "usdPerTransfer": 0.0004558496969217094
+        }
+      ]
+    },
+    "chain": {
+      "prices": [
+        {
+          "symbol": "USDC",
+          "feed": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
+          "value": 0.99985,
+          "updatedAt": "2026-11-30T09:01:59.000Z",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "USDT",
+          "feed": "0x3E7d1eAB13ad0104d2750B8863b489D65364e32D",
+          "value": 0.99880281,
+          "updatedAt": "2026-11-30T14:59:59.000Z",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "symbol": "DAI",
+          "feed": "0xAed0c38402a5d19df6E4c03F4E2DceD6e29c1ee9",
+          "value": 0.99948005,
+          "updatedAt": "2026-11-30T22:35:11.000Z",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "symbol": "USDS",
+          "feed": "0xfF30586cD0F29eD462364C7e81375FC0C71219b1",
+          "value": 0.99985958,
+          "updatedAt": "2026-11-30T11:03:35.000Z",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "PYUSD",
+          "feed": "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1",
+          "value": 0.99988852,
+          "updatedAt": "2026-11-30T20:15:11.000Z",
+          "source": "https://eth.drpc.org",
+          "error": null
+        }
+      ],
+      "supplies": [
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "explorer": "https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "whole": 45083234453.21275,
+          "raw": "45083234453212755",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "USDC",
+          "chain": "base",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "explorer": "https://basescan.org/address/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "whole": 4233765953.222698,
+          "raw": "4233765953222698",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        {
+          "symbol": "USDT",
+          "chain": "ethereum",
+          "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "explorer": "https://etherscan.io/address/0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "whole": 80281676136.94473,
+          "raw": "80281676136944737",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "USDT",
+          "chain": "base",
+          "address": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+          "explorer": "https://basescan.org/address/0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+          "whole": 24446031.363426,
+          "raw": "24446031363426",
+          "issuance": "bridged",
+          "issuanceEvidence": "l1Token() on Base returns 0xdAC17F958D2ee523a2206206994597C13D831ec7, the Ethereum USDT contract",
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        {
+          "symbol": "DAI",
+          "chain": "ethereum",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "explorer": "https://etherscan.io/address/0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "whole": 4311505740.238271,
+          "raw": "4311505740238270741337033623",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "symbol": "DAI",
+          "chain": "base",
+          "address": "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb",
+          "explorer": "https://basescan.org/address/0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb",
+          "whole": 1700607.051930716,
+          "raw": "1700607051930716175377979",
+          "issuance": "bridged",
+          "issuanceEvidence": "remoteToken() on Base returns 0x6B175474E89094C44Da98b954EedeAC495271d0F, the Ethereum DAI contract",
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        {
+          "symbol": "USDS",
+          "chain": "ethereum",
+          "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "explorer": "https://etherscan.io/address/0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "whole": 3101479907.194189,
+          "raw": "3101479907194188904791470236",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "USDS",
+          "chain": "base",
+          "address": "0x820C137fa70C8691f0e44Dc420a5e53c168921Dc",
+          "explorer": "https://basescan.org/address/0x820C137fa70C8691f0e44Dc420a5e53c168921Dc",
+          "whole": 4075129.7112696124,
+          "raw": "4075129711269612199640828",
+          "issuance": "unknown",
+          "issuanceEvidence": "the token has neither remoteToken() nor l1Token()",
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        {
+          "symbol": "PYUSD",
+          "chain": "ethereum",
+          "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+          "explorer": "https://etherscan.io/address/0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+          "whole": 1321702345.804932,
+          "raw": "1321702345804932",
+          "issuance": "issuer-native",
+          "issuanceEvidence": "issuer-native contract",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        }
+      ],
+      "aave": [
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "apyPct": 3.040351172286626,
+          "availableUsdUnits": 890149871.25931,
+          "aToken": "0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "USDC",
+          "chain": "base",
+          "apyPct": 4.353187081857501,
+          "availableUsdUnits": 14384542.130116,
+          "aToken": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+          "source": "https://mainnet.base.org",
+          "error": null
+        },
+        {
+          "symbol": "USDT",
+          "chain": "ethereum",
+          "apyPct": 3.0808939586001616,
+          "availableUsdUnits": 520185142.703768,
+          "aToken": "0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "symbol": "PYUSD",
+          "chain": "ethereum",
+          "apyPct": 3.8763616346630947,
+          "availableUsdUnits": 1019613.84448,
+          "aToken": "0x0C0d01AbF3e6aDfcA0989eBbA9d6e85dD58EaB1E",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        }
+      ],
+      "pools": [
+        {
+          "key": "curve-3pool",
+          "address": "0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "balances": {
+            "DAI": 24797965.397242308,
+            "USDC": 24842410.904699,
+            "USDT": 110805153.798627
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "key": "univ3-usdc-usdt",
+          "address": "0x3416cF6C708Da44DB2624D63ea0AAef7113527C6",
+          "balances": {
+            "USDC": 6291594.624682,
+            "USDT": 27089091.668592
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "key": "curve-pyusd-usdc",
+          "address": "0x383E6b4437b59fff47B619CBA855CA29342A8559",
+          "balances": {
+            "PYUSD": 6939946.436874,
+            "USDC": 14642042.635819
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        }
+      ],
+      "psm": {
+        "pocketUsdc": 2113725718.125938,
+        "tinPct": 0,
+        "toutPct": 0,
+        "source": "https://eth-pokt.nodies.app",
+        "error": null
+      },
+      "sUsdsSavingsRate": {
+        "apyPct": 3.7999998803906365,
+        "source": "https://rpc.mevblocker.io",
+        "error": null
+      },
+      "basePortal": {
+        "proofMaturitySec": 86400,
+        "gameFinalitySec": 0,
+        "source": "https://eth-pokt.nodies.app",
+        "error": null
+      }
+    },
+    "settlementCosts": [
+      {
+        "chain": "ethereum",
+        "usdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "gasUnits": 45528,
+        "gasPriceGwei": 0.086143576,
+        "l1FeeWei": "0",
+        "costEth": 0.000003921944728128,
+        "costUsd": 0.006527797030022886,
+        "latest": {
+          "number": "26531371",
+          "time": "2026-11-30T23:25:59.000Z"
+        },
+        "finalized": {
+          "number": "26531303",
+          "time": "2026-11-30T23:12:23.000Z"
+        },
+        "finalityLagSec": 816,
+        "telegraph": {
+          "key": "gas-ethereum",
+          "answered": null,
+          "chain": 0.086143576,
+          "deviationPct": null,
+          "status": "unanswered",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://eth.drpc.org",
+          "gasPrice: https://eth.drpc.org",
+          "blocks: https://eth.drpc.org"
+        ],
+        "errors": []
+      },
+      {
+        "chain": "base",
+        "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "gasUnits": 45439,
+        "gasPriceGwei": 0.006002788,
+        "l1FeeWei": "1116905619",
+        "costEth": 2.73877589551e-7,
+        "costUsd": 0.0004558496969217094,
+        "latest": {
+          "number": "64453973",
+          "time": "2026-11-30T23:26:10.000Z"
+        },
+        "finalized": {
+          "number": "64449765",
+          "time": "2026-11-30T23:12:08.000Z"
+        },
+        "finalityLagSec": 842,
+        "telegraph": {
+          "key": "gas-base",
+          "answered": 0.006001773,
+          "chain": 0.006002788,
+          "deviationPct": -0.0169,
+          "status": "agrees",
+          "tolerancePct": 50
+        },
+        "sources": [
+          "estimateGas: https://mainnet.base.org",
+          "gasPrice: https://mainnet.base.org",
+          "blocks: https://mainnet.base.org",
+          "l1Fee: https://mainnet.base.org"
+        ],
+        "errors": []
+      }
+    ],
+    "disclosures": [
+      {
+        "symbol": "USDC",
+        "topic": "reserves",
+        "quote": "The majority of the USDC reserve is held in the Circle Reserve Fund (USDXX), an SEC-registered 2a-7 government money market fund.",
+        "asOf": "2026-11-23",
+        "url": "https://www.circle.com/transparency",
+        "marker": "USDXX",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "55047182c389275c2df30480619e40e9bd3f134c7c4c2cc7224c08c247eddd09",
+          "bytes": 424301,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDC",
+        "topic": "attestation",
+        "quote": "Circle publishes monthly reserve attestations by a Big Four accounting firm. (Latest linked report: October 2026.)",
+        "asOf": "2026-10",
+        "url": "https://www.circle.com/transparency",
+        "marker": "attestation",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "55047182c389275c2df30480619e40e9bd3f134c7c4c2cc7224c08c247eddd09",
+          "bytes": 424301,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDC",
+        "topic": "supply",
+        "quote": "$67.8B USDC in circulation",
+        "asOf": "2026-11-23",
+        "url": "https://www.circle.com/usdc",
+        "marker": "circulation",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "d89f1331bcc4a4c58efc8cd6f5aa9aa99474792e4827bfa99fe3e890a26ee985",
+          "bytes": 356550,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDC",
+        "topic": "redemption",
+        "quote": "You may not redeem USDC with Circle unless and until you open a Circle Mint account. / Mint is not available to individuals or small businesses.",
+        "asOf": "2026-10-15",
+        "url": "https://www.circle.com/legal/usdc-terms",
+        "marker": "Circle Mint",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "ffe6ae2ee7ad863cc6b8cfff9cf7f219ddba470286e0bb97c7912f090484c37c",
+          "bytes": 345946,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDT",
+        "topic": "reserves",
+        "quote": "All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% by Tether's Reserves.",
+        "asOf": null,
+        "url": "https://tether.to/en/transparency/",
+        "marker": "Reserves",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "782f75f35a1914780a8c7361bb57bd444520f2d26254be2241efc914a1ab6141",
+          "bytes": 48921,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDT",
+        "topic": "redemption",
+        "quote": "Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: the greater of $1,000 or 0.1%. Verification: 150 USD in Tether Tokens.",
+        "asOf": null,
+        "url": "https://tether.to/en/fees/",
+        "marker": "100,000",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "07892dc5b9d811755b2e226864bdb59eb5c19265d3327217aba520f2a9bd7eb7",
+          "bytes": 47506,
+          "error": null
+        }
+      },
+      {
+        "symbol": "USDS",
+        "topic": "reserves",
+        "quote": "USDS Collateral $9.62B; USDS Supply 6.21B (total and circulating supply across USDS and DAI).",
+        "asOf": null,
+        "url": "https://sky.money/",
+        "marker": "Collateral",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "f73bf851c3b04d28338bb4f04399c8ce013ee8f4411374ebdf0d908415d50230",
+          "bytes": 139672,
+          "error": null
+        }
+      },
+      {
+        "symbol": "DAI",
+        "topic": "redemption",
+        "quote": "1:1 USDC to USDS conversion. Both ways. Swap anytime. No fees, no slippage.",
+        "asOf": null,
+        "url": "https://sky.money/",
+        "marker": "USDC",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "f73bf851c3b04d28338bb4f04399c8ce013ee8f4411374ebdf0d908415d50230",
+          "bytes": 139672,
+          "error": null
+        }
+      },
+      {
+        "symbol": "PYUSD",
+        "topic": "attestation",
+        "quote": "Attestation reports posted on or after February 28, 2025 are issued by KPMG LLP. (Latest linked report: October 2026.)",
+        "asOf": "2026-10",
+        "url": "https://www.paxos.com/pyusd-transparency",
+        "marker": "KPMG",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "13f2cc2fd838f76e46583a1facc649636c7c6021f2d93d79d73efab611454140",
+          "bytes": 437319,
+          "error": null
+        }
+      },
+      {
+        "symbol": "PYUSD",
+        "topic": "reserves",
+        "quote": "Reserves are held 100% in US dollar deposits, US treasuries and cash equivalents. $2.5B+ PYUSD in circulation.",
+        "asOf": null,
+        "url": "https://www.paxos.com/pyusd",
+        "marker": "treasuries",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "0ec73813c1dd623824880cbf1f5c42e7085eec1eb38513bd60178d7b9ed02846",
+          "bytes": 888150,
+          "error": null
+        }
+      },
+      {
+        "symbol": "PYUSD",
+        "topic": "redemption",
+        "quote": "Only Customers may purchase USD Stablecoins from us or redeem USD Stablecoins from us. / Paxos will not charge you fees for redeeming USD Stablecoins.",
+        "asOf": "2026-06-30",
+        "url": "https://paxos.com/stablecoin-terms-conditions/",
+        "marker": "redeem",
+        "readOn": "2026-11-30",
+        "recheck": {
+          "status": 200,
+          "markerFound": true,
+          "sha256": "4968996168dc7944220724293f35c475cdc80bec5030487efbb886b38d956edf",
+          "bytes": 452672,
+          "error": null
+        }
+      }
+    ],
+    "telegraph": [
+      {
+        "key": "price-USDC",
+        "label": "USDC price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "USDC"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 0.9997687699999999
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xbb141ea6dbcea1de2ed723376b7e97abf41c4149d6680ff3cae51d9f0114ec63",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd9e922dc8f9d35e004bcd152c13e82db915b6a01fc17345bf35c17edcf73f32c",
+        "costUsd": 0.01,
+        "latencyMs": 9757,
+        "error": null
+      },
+      {
+        "key": "supply-USDC-ethereum",
+        "label": "USDC total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69294247463.6819
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x120d1460420072bf794bb0e9f4efd3f31c79799cc5ce5129c22fb79057cdce60",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x82227c6ad93c9c077847e5029dd3b96b7ce42ac9c1f71d103208f74470f75e37",
+        "costUsd": 0.01,
+        "latencyMs": 9732,
+        "error": null
+      },
+      {
+        "key": "supply-USDC-base",
+        "label": "USDC total supply on Base",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69295125419.6287
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x833fbf5f672ee82f307ff26efa6eb13b27ff3f388a76a64336814de6ba3254bc",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2349ecf173e2a5b2f5d0499b53b56f74967912cb926aaadd910630f6a146b1d6",
+        "costUsd": 0.01,
+        "latencyMs": 9186,
+        "error": null
+      },
+      {
+        "key": "yield-USDC-ethereum",
+        "label": "Aave v3 USDC supply APY on Ethereum",
+        "intent": "CRYPTO_YIELD_RATE_GENERAL",
+        "params": {
+          "project": "aave-v3",
+          "symbol": "USDC",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "supply_apy": 3.02
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xd94f0082e24c87ac7a5ef32fa7a752fa4d6b09f9648d0f0e42af8c2265eef11e",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x94a796fc0edab57f5555da5bdf82e2ca6705b1278acdca9ca913cc46e3decbf2",
+        "costUsd": 0.01,
+        "latencyMs": 22018,
+        "error": null
+      },
+      {
+        "key": "yield-USDC-base",
+        "label": "Aave v3 USDC supply APY on Base",
+        "intent": "CRYPTO_YIELD_RATE_GENERAL",
+        "params": {
+          "project": "aave-v3",
+          "symbol": "USDC",
+          "chain": "Base"
+        },
+        "ok": true,
+        "fields": {
+          "supply_apy": 4.37
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x0a914e3c79153f419f302b0ef7c09db3d78b59cfaba6af8de72cc8ec8a31bc21",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcaac798b72fe4b712cef7bfad5195fb049cbe60f05ee53883e28f25b91827d63",
+        "costUsd": 0.01,
+        "latencyMs": 20295,
+        "error": null
+      },
+      {
+        "key": "reserve-USDC",
+        "label": "USDC attested reserve",
+        "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+        "params": {
+          "asset": "USDC"
+        },
+        "ok": true,
+        "fields": {
+          "attested_reserve": 69295125419.6287,
+          "asset": "USDC",
+          "block": "USDC",
+          "source": "defillama"
+        },
+        "minerId": "81007",
+        "minerName": "Circle Stablecoin Supply",
+        "servedRank": 1,
+        "receipt": "0xc8de2172c4ecde17648c3c02a5d29b4cae47d80aba066eab30c16c3e81d44e60",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf085a317d53bcbe8dce87677e1daa4bb618a3f9df8c995496230a3c64c9c4202",
+        "costUsd": 0.01,
+        "latencyMs": 39509,
+        "error": null
+      },
+      {
+        "key": "news-USDC",
+        "label": "Recent news: Circle USDC",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Circle USDC"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 89998,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "key": "price-USDT",
+        "label": "USDT price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "USDT"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 0.998695
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xffa69b337615e2ce43d401594c8be069cb58bee642a1230781def607b0c192a9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x153562e58d0fcddc19c7dc52ce12e7f426a211a896ddac11f0acb781b414dd2e",
+        "costUsd": 0.01,
+        "latencyMs": 66830,
+        "error": null
+      },
+      {
+        "key": "supply-USDT-ethereum",
+        "label": "USDT total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDT 0xdAC17F958D2ee523a2206206994597C13D831ec7 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69294474409.69212
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0xfc71cd8dbc8b338b753346babe71f44b84adebd9f2e952a65bbb2e578c569957",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xef71a1d6f094cc0f0729379ba90b040bdeba7041202447efedd2aa7aff3fc308",
+        "costUsd": 0.01,
+        "latencyMs": 18631,
+        "error": null
+      },
+      {
+        "key": "supply-USDT-base",
+        "label": "USDT total supply on Base",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDT 0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2 on Base"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69294474409.69212
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x978b696436266744d4a36c8f8e5bf4001fa00632acab80bf401685448759aa43",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1c24b9be6a8d1b224a949140b2e737d25087e8ac6b0883f2695e3dfa2b57c22c",
+        "costUsd": 0.01,
+        "latencyMs": 19687,
+        "error": null
+      },
+      {
+        "key": "yield-USDT-ethereum",
+        "label": "Aave v3 USDT supply APY on Ethereum",
+        "intent": "CRYPTO_YIELD_RATE_GENERAL",
+        "params": {
+          "project": "aave-v3",
+          "symbol": "USDT",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "supply_apy": 303
+        },
+        "minerId": "501",
+        "minerName": "Telegraph Sentinel Risk Intelligence",
+        "servedRank": 4,
+        "receipt": "0xeec22fcd2f67ab24bbf227b46924bf01b9d694762749889f60bd4c557ecef67f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x487f656f1be182ae2a9bee37c33b2a9630387f135a6a5bc7acd9f4db6e772a08",
+        "costUsd": 0.01,
+        "latencyMs": 26841,
+        "error": null
+      },
+      {
+        "key": "reserve-USDT",
+        "label": "USDT attested reserve",
+        "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+        "params": {
+          "asset": "USDT"
+        },
+        "ok": true,
+        "fields": {
+          "attested_reserve": 179164630051.1762,
+          "asset": "USDT",
+          "block": "USDC",
+          "source": "Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum"
+        },
+        "minerId": "81007",
+        "minerName": "Circle Stablecoin Supply",
+        "servedRank": 1,
+        "receipt": "0x843ff71015f02139fffe33ac67fd766769a5e9ef82ef11855a9c0b023cb44c66",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc51f1114471d5eaaeb80db770d7892711c9c1f50e7169993ceae6c0840f34280",
+        "costUsd": 0.01,
+        "latencyMs": 56580,
+        "error": null
+      },
+      {
+        "key": "news-USDT",
+        "label": "Recent news: Tether USDT",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Tether USDT"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 90009,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "key": "price-DAI",
+        "label": "DAI price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "DAI"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 0.999741
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x28707b5b67224c11f844f6ec7b1c9cb8fa81432a8999448841ca28442a47d2c4",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x09c792360a62dcc532fe7cdc520958df1de5d2195f3588286c865274384af8ad",
+        "costUsd": 0.01,
+        "latencyMs": 71031,
+        "error": null
+      },
+      {
+        "key": "supply-DAI-ethereum",
+        "label": "DAI total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "DAI 0x6B175474E89094C44Da98b954EedeAC495271d0F on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69292777451.66614
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x0d965c507cf41e0af45533a415f54f37dc9b000a196771ded065dd3eec04ad1c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1d6125ed774fc4abcdaf4537e2b4e4a0f1e218f062b666bf81e168f2fe049fb6",
+        "costUsd": 0.01,
+        "latencyMs": 40360,
+        "error": null
+      },
+      {
+        "key": "supply-DAI-base",
+        "label": "DAI total supply on Base",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "DAI 0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb on Base"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69292998753.61995
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x44a8875d2ca4d8cc84b883d6e2c1945d117c086cda411b305916f57831875360",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x99f732e2964aab21b52783d5c05eb2d87cde2be8e9e49e6c65b3152531f06345",
+        "costUsd": 0.01,
+        "latencyMs": 29937,
+        "error": null
+      },
+      {
+        "key": "news-DAI",
+        "label": "Recent news: Sky USDS DAI stablecoin",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Sky USDS DAI stablecoin"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 70688,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\""
+      },
+      {
+        "key": "price-USDS",
+        "label": "USDS price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "USDS"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 0.9999787680000001
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x4165858e114e8906845656a0b59ba862017886081a82de12bc04535303717980",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5333411da77458dba86119da25554cb37916b3895eb134084e4c9e069f7ff59b",
+        "costUsd": 0.01,
+        "latencyMs": 68277,
+        "error": null
+      },
+      {
+        "key": "supply-USDS-ethereum",
+        "label": "USDS total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDS 0xdC035D45d973E3EC169d2276DDab16f1e407384F on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 69292996070.23804
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x20e3421bff088888347fd8a0eea54b1cc76515b0ff358f4055b15cd3c5cbdb52",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x122fb59fa9ec25d81614317d0dd7cfdb96feff0cc7e574bdc865e4159479bb79",
+        "costUsd": 0.01,
+        "latencyMs": 23823,
+        "error": null
+      },
+      {
+        "key": "supply-USDS-base",
+        "label": "USDS total supply on Base",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDS 0x820C137fa70C8691f0e44Dc420a5e53c168921Dc on Base"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 4075129.7112696124
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 3,
+        "receipt": "0xeefc35ecc6204bbddb274da74ffe26a07f655d852c9a3731db9cbbe58ece0251",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9f31de280c69f2b7b51e762260cfe1f3bbd8cd1cc50b9d3f816bad1956afcf79",
+        "costUsd": 0.01,
+        "latencyMs": 30292,
+        "error": null
+      },
+      {
+        "key": "news-USDS",
+        "label": "Recent news: Sky USDS",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Sky USDS"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 74483,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\""
+      },
+      {
+        "key": "price-PYUSD",
+        "label": "PYUSD price in USD",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "PYUSD"
+        },
+        "ok": true,
+        "fields": {
+          "price_usd": 0.99995
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0x707bb4031b49aa43ff65a2c8c100ed012efd42e38dde88d3d17081d142f7f9df",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x09035fb467ec1eec258e94f253214b5968c758aaac4549dbf4d43d9b5a16e6d8",
+        "costUsd": 0.01,
+        "latencyMs": 68190,
+        "error": null
+      },
+      {
+        "key": "supply-PYUSD-ethereum",
+        "label": "PYUSD total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "PYUSD 0x6c3ea9036406852006290770BEdFcAbA0e23A0e8 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 1321702345.804932
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 3,
+        "receipt": "0xd2a3f009c4f864638e3a103f8e8b75e9dfbe951a21cd3711c1e420885887cd47",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f9e3dec071a09a3db53d46eec872c9f8e1d1f90e3635cb9e7c547df3bdc1e45",
+        "costUsd": 0.01,
+        "latencyMs": 20441,
+        "error": null
+      },
+      {
+        "key": "yield-PYUSD-ethereum",
+        "label": "Aave v3 PYUSD supply APY on Ethereum",
+        "intent": "CRYPTO_YIELD_RATE_GENERAL",
+        "params": {
+          "project": "aave-v3",
+          "symbol": "PYUSD",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "supply_apy": 3.8
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x9dccc473b5ca373bf81cf3551f8c1209f8fd6a09a70188eb038ae55611b5e8e9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9aabfbd9213e7459f06946651058a6af509f687c96bde13eba4c6b7df313c1a6",
+        "costUsd": 0.01,
+        "latencyMs": 22509,
+        "error": null
+      },
+      {
+        "key": "reserve-PYUSD",
+        "label": "PYUSD attested reserve",
+        "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+        "params": {
+          "asset": "PYUSD"
+        },
+        "ok": true,
+        "fields": {
+          "attested_reserve": 2754709360000000,
+          "asset": "PYUSD",
+          "block": "USDC",
+          "source": "defillama"
+        },
+        "minerId": "81007",
+        "minerName": "Circle Stablecoin Supply",
+        "servedRank": 1,
+        "receipt": "0x63e6fb628602cc2096c0e8fec9be892821776afd966e1e1b88821d0884e964c9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x164d52359be62af49370eb9002b0bd7ca1119abe84ddca286ae7f06f6ecb3966",
+        "costUsd": 0.01,
+        "latencyMs": 58835,
+        "error": null
+      },
+      {
+        "key": "news-PYUSD",
+        "label": "Recent news: PayPal PYUSD",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "PayPal PYUSD"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 90011,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "key": "pool-curve-3pool",
+        "label": "Curve 3pool (DAI/USDC/USDT) liquidity",
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "params": {
+          "pool": "0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "chain": "ethereum"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "receipt": null,
+        "signal": null,
+        "costUsd": null,
+        "latencyMs": 90007,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "key": "pool-univ3-usdc-usdt",
+        "label": "Uniswap v3 USDC/USDT 0.01% liquidity",
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "params": {
+          "pool": "0x3416cF6C708Da44DB2624D63ea0AAef7113527C6",
+          "chain": "ethereum"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": "190137",
+        "minerName": "Liq Bitstamp Book",
+        "servedRank": 2,
+        "receipt": "0xb0d147955371be43887245cf0831d8af9d8c9fe431dfbd281d4135842123fc7a",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9ab514ad98715be1e7a8551d1ea5e9169cc11025b643e1f22a4e1526b2d80c11",
+        "costUsd": 0.01,
+        "latencyMs": 78467,
+        "error": "the node could not read the answer into LIQUIDITY_DEPTH_VERIFY_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+      },
+      {
+        "key": "pool-curve-pyusd-usdc",
+        "label": "Curve PYUSD/USDC liquidity",
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "params": {
+          "pool": "0x383E6b4437b59fff47B619CBA855CA29342A8559",
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "liquidity_usd": 21582503.74
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 4,
+        "receipt": "0x84be3961605f7f98577f2c78f97f5c27f8967191654ed347321a1930a0493d93",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd808db9d89891712922ee60292ac1bc8ab62faafc1c26a8bd2fb483c6c3e1ce6",
+        "costUsd": 0.01,
+        "latencyMs": 89649,
+        "error": null
+      },
+      {
+        "key": "gas-ethereum",
+        "label": "Gas price on ethereum",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "ethereum",
+          "gas_price_gwei": null,
+          "transfer_fee_usd": null,
+          "as_of": null
+        },
+        "minerId": "190172",
+        "minerName": "Gas Publicnode Rpc",
+        "servedRank": 1,
+        "receipt": "0xcdacc5a1bc1a8e089df78ce89de829e36f41bf3c4b05e6f167345cfc7027ee3f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3b39037e7fd0120f354d6a40f4a570d05ac46e291ecc44b84e8b3ce976441865",
+        "costUsd": 0.01,
+        "latencyMs": 80024,
+        "error": null
+      },
+      {
+        "key": "gas-base",
+        "label": "Gas price on base",
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "base"
+        },
+        "ok": true,
+        "fields": {
+          "chain": "base",
+          "gas_price_gwei": 0.006001773,
+          "transfer_fee_usd": null,
+          "as_of": null
+        },
+        "minerId": "190172",
+        "minerName": "Gas Publicnode Rpc",
+        "servedRank": 1,
+        "receipt": "0x970f8a268e40f6e21d314943e30581c4029811770540844e1f1a2dc1e08bf97d",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7ee0a67475b507c4aa0b6d52e8946fc3b69ce7c5fa0b7253103b0f4f4a5d648f",
+        "costUsd": 0.01,
+        "latencyMs": 63693,
+        "error": null
+      }
+    ],
+    "coinFlags": [
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDC",
+        "text": "USDC supply on ethereum: the Telegraph answer (69294247463.6819) differs from the chain (45083234453.21275) by 53.7029% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-USDC-ethereum"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDC",
+        "text": "USDC supply on base: the Telegraph answer (69295125419.6287) differs from the chain (4233765953.222698) by 1536.7255% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-USDC-base"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDC",
+        "text": "USDC reserve attestation answered $69,295 (source: defillama), less than the $49,317,000,406 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+        "evidence": [
+          "reserve-USDC",
+          "supply-USDC-ethereum",
+          "supply-USDC-base"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDT",
+        "text": "USDT supply on ethereum: the Telegraph answer (69294474409.69212) differs from the chain (80281676136.94473) by -13.6858% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-USDT-ethereum"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDT",
+        "text": "USDT supply on base: the Telegraph answer (69294474409.69212) differs from the chain (24446031.363426) by 283358.9933% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-USDT-base"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "subject": "USDT",
+        "text": "USDT reserves: the page gives no date for \"All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% b\" (https://tether.to/en/transparency/).",
+        "evidence": [
+          "https://tether.to/en/transparency/"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "subject": "USDT",
+        "text": "USDT redemption: the page gives no date for \"Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: th\" (https://tether.to/en/fees/).",
+        "evidence": [
+          "https://tether.to/en/fees/"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDT",
+        "text": "USDT reserve attestation answered $179,165 (source: Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum), less than the $80,306,122,168 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+        "evidence": [
+          "reserve-USDT",
+          "supply-USDT-ethereum",
+          "supply-USDT-base"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "DAI",
+        "text": "DAI supply on ethereum: the Telegraph answer (69292777451.66614) differs from the chain (4311505740.238271) by 1507.1596% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-DAI-ethereum"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "DAI",
+        "text": "DAI supply on base: the Telegraph answer (69292998753.61995) differs from the chain (1700607.051930716) by 4074503.7525% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-DAI-base"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "subject": "DAI",
+        "text": "DAI redemption: the page gives no date for \"1:1 USDC to USDS conversion. Both ways. Swap anytime. No fees, no slippage.\" (https://sky.money/).",
+        "evidence": [
+          "https://sky.money/"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "USDS",
+        "text": "USDS supply on ethereum: the Telegraph answer (69292996070.23804) differs from the chain (3101479907.194189) by 2134.1914% (tolerance 0.5%); the answer was rejected and the chain value used.",
+        "evidence": [
+          "supply-USDS-ethereum"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "subject": "USDS",
+        "text": "USDS reserves: the page gives no date for \"USDS Collateral $9.62B; USDS Supply 6.21B (total and circulating supply across USDS and DA\" (https://sky.money/).",
+        "evidence": [
+          "https://sky.money/"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "subject": "PYUSD",
+        "text": "PYUSD reserves: the page gives no date for \"Reserves are held 100% in US dollar deposits, US treasuries and cash equivalents. $2.5B+ P\" (https://www.paxos.com/pyusd).",
+        "evidence": [
+          "https://www.paxos.com/pyusd"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "information",
+        "subject": "PYUSD",
+        "text": "PYUSD reserve attestation answered $2,754,709,360 (source: defillama), at least the $1,321,702,346 on Ethereum and Base.",
+        "evidence": [
+          "reserve-PYUSD"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "Curve 3pool (DAI/USDC/USDT)",
+        "text": "Curve 3pool (DAI/USDC/USDT): no usable Telegraph liquidity answer; the chain figure is used alone.",
+        "evidence": [
+          "pool-curve-3pool"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "Uniswap v3 USDC/USDT 0.01%",
+        "text": "Uniswap v3 USDC/USDT 0.01%: no usable Telegraph liquidity answer; the chain figure is used alone.",
+        "evidence": [
+          "pool-univ3-usdc-usdt"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "information",
+        "subject": "gas on ethereum",
+        "text": "Gas on ethereum: Telegraph gave no usable answer; the chain figure is used.",
+        "evidence": [
+          "gas-ethereum"
+        ]
+      }
+    ],
+    "portfolios": [
+      {
+        "id": "EX-1",
+        "label": "EXAMPLE: corporate operating treasury, $40M",
+        "purpose": "Operating cash a company holds on chain to pay suppliers; must be redeemable with the issuer.",
+        "holdings": [
+          {
+            "symbol": "USDC",
+            "chain": "ethereum",
+            "venue": "wallet",
+            "usd": 20000000
+          },
+          {
+            "symbol": "USDC",
+            "chain": "base",
+            "venue": "wallet",
+            "usd": 8000000
+          },
+          {
+            "symbol": "USDT",
+            "chain": "ethereum",
+            "venue": "wallet",
+            "usd": 8000000
+          },
+          {
+            "symbol": "PYUSD",
+            "chain": "ethereum",
+            "venue": "wallet",
+            "usd": 4000000
+          }
+        ],
+        "policy": {
+          "maxIssuerSharePct": 60,
+          "mustRedeemDirect": true,
+          "maxPoolSharePct": 5,
+          "maxAaveSharePct": 10
+        },
+        "flags": [
+          {
+            "severity": "watch",
+            "topic": "concentration",
+            "subject": "USDC",
+            "text": "70.0% of the portfolio depends on one issuer (USDC), above the policy's 60%.",
+            "evidence": []
+          },
+          {
+            "severity": "watch",
+            "topic": "liquidity",
+            "subject": "USDC on Ethereum",
+            "text": "USDC on Ethereum: selling it through the measured DEX pools would take 43.7% of the $45,769,182 of USDC they hold (policy 5%); expect slippage, and use redemption or OTC instead.",
+            "evidence": [
+              "pool-curve-3pool",
+              "pool-univ3-usdc-usdt",
+              "pool-curve-pyusd-usdc"
+            ]
+          },
+          {
+            "severity": "watch",
+            "topic": "liquidity",
+            "subject": "USDT on Ethereum",
+            "text": "USDT on Ethereum: selling it through the measured DEX pools would take 5.8% of the $137,729,160 of USDT they hold (policy 5%); expect slippage, and use redemption or OTC instead.",
+            "evidence": [
+              "pool-curve-3pool",
+              "pool-univ3-usdc-usdt"
+            ]
+          },
+          {
+            "severity": "watch",
+            "topic": "liquidity",
+            "subject": "PYUSD on Ethereum",
+            "text": "PYUSD on Ethereum: selling it through the measured DEX pools would take 57.6% of the $6,939,173 of PYUSD they hold (policy 5%); expect slippage, and use redemption or OTC instead.",
+            "evidence": [
+              "pool-curve-pyusd-usdc"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDC on Ethereum",
+            "text": "USDC on Ethereum: redeemable with Circle Mint by Circle Mint account holders (not individuals or small businesses); fee not stated on the issuer page read.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDC on Base",
+            "text": "USDC on Base: redeemable with Circle Mint by Circle Mint account holders (not individuals or small businesses); fee not stated on the issuer page read.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDT on Ethereum",
+            "text": "USDT on Ethereum: redeeming it with Tether costs $8,000 (0.100%), for verified Tether customers (150 USD verification fee).",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "PYUSD on Ethereum",
+            "text": "PYUSD on Ethereum: redeemable with Paxos by Paxos customers; fee none.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "ethereum",
+            "text": "Moving a holding on ethereum costs about $0.00653 per USDC transfer now.",
+            "evidence": [
+              "gas-ethereum"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "base",
+            "text": "Moving a holding on base costs about $0.00046 per USDC transfer now.",
+            "evidence": [
+              "gas-base"
+            ]
+          }
+        ],
+        "totals": {
+          "usd": 40000000,
+          "byIssuer": {
+            "USDC": 28000000,
+            "USDT": 8000000,
+            "PYUSD": 4000000
+          },
+          "byChain": {
+            "ethereum": 32000000,
+            "base": 8000000
+          }
+        },
+        "informationFlags": [
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on ethereum: the Telegraph answer (69294247463.6819) differs from the chain (45083234453.21275) by 53.7029% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on base: the Telegraph answer (69295125419.6287) differs from the chain (4233765953.222698) by 1536.7255% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC reserve attestation answered $69,295 (source: defillama), less than the $49,317,000,406 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDC",
+              "supply-USDC-ethereum",
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on ethereum: the Telegraph answer (69294474409.69212) differs from the chain (80281676136.94473) by -13.6858% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on base: the Telegraph answer (69294474409.69212) differs from the chain (24446031.363426) by 283358.9933% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT reserves: the page gives no date for \"All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% b\" (https://tether.to/en/transparency/).",
+            "evidence": [
+              "https://tether.to/en/transparency/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT redemption: the page gives no date for \"Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: th\" (https://tether.to/en/fees/).",
+            "evidence": [
+              "https://tether.to/en/fees/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT reserve attestation answered $179,165 (source: Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum), less than the $80,306,122,168 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDT",
+              "supply-USDT-ethereum",
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "PYUSD",
+            "text": "PYUSD reserves: the page gives no date for \"Reserves are held 100% in US dollar deposits, US treasuries and cash equivalents. $2.5B+ P\" (https://www.paxos.com/pyusd).",
+            "evidence": [
+              "https://www.paxos.com/pyusd"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "information",
+            "subject": "PYUSD",
+            "text": "PYUSD reserve attestation answered $2,754,709,360 (source: defillama), at least the $1,321,702,346 on Ethereum and Base.",
+            "evidence": [
+              "reserve-PYUSD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EX-2",
+        "label": "EXAMPLE: fund yield sleeve, $15M",
+        "purpose": "Stablecoins a fund lends on Aave v3 and holds in USDS; must be able to leave within a day.",
+        "holdings": [
+          {
+            "symbol": "USDC",
+            "chain": "ethereum",
+            "venue": "aave-v3",
+            "usd": 6000000
+          },
+          {
+            "symbol": "USDT",
+            "chain": "ethereum",
+            "venue": "aave-v3",
+            "usd": 4000000
+          },
+          {
+            "symbol": "USDS",
+            "chain": "ethereum",
+            "venue": "wallet",
+            "usd": 3000000
+          },
+          {
+            "symbol": "USDC",
+            "chain": "base",
+            "venue": "aave-v3",
+            "usd": 2000000
+          }
+        ],
+        "policy": {
+          "maxIssuerSharePct": 70,
+          "mustRedeemDirect": false,
+          "maxPoolSharePct": 5,
+          "maxAaveSharePct": 10
+        },
+        "flags": [
+          {
+            "severity": "watch",
+            "topic": "exposure",
+            "subject": "USDC on Base (supplied to Aave v3)",
+            "text": "USDC on Base (supplied to Aave v3): Aave v3 has $14,382,384 of USDC available to withdraw now; this position is 13.9% of it, earning 4.35% APY (read from Aave). Smart-contract and utilisation risk of Aave apply.",
+            "evidence": [
+              "yield-USDC-base"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDC on Ethereum (supplied to Aave v3)",
+            "text": "USDC on Ethereum (supplied to Aave v3): redeemable with Circle Mint by Circle Mint account holders (not individuals or small businesses); fee not stated on the issuer page read.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "exposure",
+            "subject": "USDC on Ethereum (supplied to Aave v3)",
+            "text": "USDC on Ethereum (supplied to Aave v3): Aave v3 has $890,016,349 of USDC available to withdraw now; this position is 0.7% of it, earning 3.04% APY (read from Aave). Smart-contract and utilisation risk of Aave apply.",
+            "evidence": [
+              "yield-USDC-ethereum"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDT on Ethereum (supplied to Aave v3)",
+            "text": "USDT on Ethereum (supplied to Aave v3): redeeming it with Tether costs $4,000 (0.100%), for verified Tether customers (150 USD verification fee).",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "exposure",
+            "subject": "USDT on Ethereum (supplied to Aave v3)",
+            "text": "USDT on Ethereum (supplied to Aave v3): Aave v3 has $519,562,382 of USDT available to withdraw now; this position is 0.8% of it, earning 3.08% APY (read from Aave). Smart-contract and utilisation risk of Aave apply.",
+            "evidence": [
+              "yield-USDT-ethereum"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDS on Ethereum",
+            "text": "USDS on Ethereum: the exit to USDC is the LitePSM, which holds $2,113,725,718 USDC now (fees in 0%, out 0%); this holding is 0.1% of it.",
+            "evidence": [
+              "psm"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDC on Base (supplied to Aave v3)",
+            "text": "USDC on Base (supplied to Aave v3): redeemable with Circle Mint by Circle Mint account holders (not individuals or small businesses); fee not stated on the issuer page read.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "ethereum",
+            "text": "Moving a holding on ethereum costs about $0.00653 per USDC transfer now.",
+            "evidence": [
+              "gas-ethereum"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "base",
+            "text": "Moving a holding on base costs about $0.00046 per USDC transfer now.",
+            "evidence": [
+              "gas-base"
+            ]
+          }
+        ],
+        "totals": {
+          "usd": 15000000,
+          "byIssuer": {
+            "USDC": 8000000,
+            "USDT": 4000000,
+            "Sky": 3000000
+          },
+          "byChain": {
+            "ethereum": 13000000,
+            "base": 2000000
+          }
+        },
+        "informationFlags": [
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on ethereum: the Telegraph answer (69294247463.6819) differs from the chain (45083234453.21275) by 53.7029% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on base: the Telegraph answer (69295125419.6287) differs from the chain (4233765953.222698) by 1536.7255% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC reserve attestation answered $69,295 (source: defillama), less than the $49,317,000,406 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDC",
+              "supply-USDC-ethereum",
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on ethereum: the Telegraph answer (69294474409.69212) differs from the chain (80281676136.94473) by -13.6858% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on base: the Telegraph answer (69294474409.69212) differs from the chain (24446031.363426) by 283358.9933% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT reserves: the page gives no date for \"All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% b\" (https://tether.to/en/transparency/).",
+            "evidence": [
+              "https://tether.to/en/transparency/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT redemption: the page gives no date for \"Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: th\" (https://tether.to/en/fees/).",
+            "evidence": [
+              "https://tether.to/en/fees/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT reserve attestation answered $179,165 (source: Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum), less than the $80,306,122,168 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDT",
+              "supply-USDT-ethereum",
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDS",
+            "text": "USDS supply on ethereum: the Telegraph answer (69292996070.23804) differs from the chain (3101479907.194189) by 2134.1914% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDS-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDS",
+            "text": "USDS reserves: the page gives no date for \"USDS Collateral $9.62B; USDS Supply 6.21B (total and circulating supply across USDS and DA\" (https://sky.money/).",
+            "evidence": [
+              "https://sky.money/"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EX-3",
+        "label": "EXAMPLE: payments company settlement float, $2M",
+        "purpose": "Float a payments company keeps on Base and Ethereum to settle merchant payouts.",
+        "holdings": [
+          {
+            "symbol": "USDC",
+            "chain": "base",
+            "venue": "wallet",
+            "usd": 1400000
+          },
+          {
+            "symbol": "PYUSD",
+            "chain": "ethereum",
+            "venue": "wallet",
+            "usd": 550000
+          },
+          {
+            "symbol": "USDT",
+            "chain": "base",
+            "venue": "wallet",
+            "usd": 50000
+          }
+        ],
+        "policy": {
+          "maxIssuerSharePct": 75,
+          "mustRedeemDirect": true,
+          "maxPoolSharePct": 5,
+          "maxAaveSharePct": 10
+        },
+        "flags": [
+          {
+            "severity": "act",
+            "topic": "redemption",
+            "subject": "USDT on Base",
+            "text": "USDT on Base: $50,000 is below USDT's $100,000 redemption minimum, so it cannot be redeemed with the issuer; it can only be sold in the market.",
+            "evidence": []
+          },
+          {
+            "severity": "watch",
+            "topic": "liquidity",
+            "subject": "PYUSD on Ethereum",
+            "text": "PYUSD on Ethereum: selling it through the measured DEX pools would take 7.9% of the $6,939,173 of PYUSD they hold (policy 5%); expect slippage, and use redemption or OTC instead.",
+            "evidence": [
+              "pool-curve-pyusd-usdc"
+            ]
+          },
+          {
+            "severity": "watch",
+            "topic": "bridge",
+            "subject": "USDT on Base",
+            "text": "USDT on Base is a bridged token (l1Token() on Base returns 0xdAC17F958D2ee523a2206206994597C13D831ec7, the Ethereum USDT contract), not issued on Base by USDT's issuer: redemption first needs a withdrawal to Ethereum, which waits at least 24 h after it is proven (Base portal), and the holding carries the bridge's risk.",
+            "evidence": [
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDC on Base",
+            "text": "USDC on Base: redeemable with Circle Mint by Circle Mint account holders (not individuals or small businesses); fee not stated on the issuer page read.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "PYUSD on Ethereum",
+            "text": "PYUSD on Ethereum: redeemable with Paxos by Paxos customers; fee none.",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "redemption",
+            "subject": "USDT on Base",
+            "text": "USDT on Base: redeeming it with Tether costs $1,000 (2.000%), for verified Tether customers (150 USD verification fee).",
+            "evidence": []
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "ethereum",
+            "text": "Moving a holding on ethereum costs about $0.00653 per USDC transfer now.",
+            "evidence": [
+              "gas-ethereum"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "settlement",
+            "subject": "base",
+            "text": "Moving a holding on base costs about $0.00046 per USDC transfer now.",
+            "evidence": [
+              "gas-base"
+            ]
+          }
+        ],
+        "totals": {
+          "usd": 2000000,
+          "byIssuer": {
+            "USDC": 1400000,
+            "PYUSD": 550000,
+            "USDT": 50000
+          },
+          "byChain": {
+            "base": 1450000,
+            "ethereum": 550000
+          }
+        },
+        "informationFlags": [
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on ethereum: the Telegraph answer (69294247463.6819) differs from the chain (45083234453.21275) by 53.7029% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC supply on base: the Telegraph answer (69295125419.6287) differs from the chain (4233765953.222698) by 1536.7255% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDC",
+            "text": "USDC reserve attestation answered $69,295 (source: defillama), less than the $49,317,000,406 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDC",
+              "supply-USDC-ethereum",
+              "supply-USDC-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on ethereum: the Telegraph answer (69294474409.69212) differs from the chain (80281676136.94473) by -13.6858% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-ethereum"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT supply on base: the Telegraph answer (69294474409.69212) differs from the chain (24446031.363426) by 283358.9933% (tolerance 0.5%); the answer was rejected and the chain value used.",
+            "evidence": [
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT reserves: the page gives no date for \"All Tether tokens are pegged at 1-to-1 with a matching fiat currency and are backed 100% b\" (https://tether.to/en/transparency/).",
+            "evidence": [
+              "https://tether.to/en/transparency/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "USDT",
+            "text": "USDT redemption: the page gives no date for \"Minimum Tether Token acquisition or redemption amount: 100,000 USD. Fee per redemption: th\" (https://tether.to/en/fees/).",
+            "evidence": [
+              "https://tether.to/en/fees/"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "information",
+            "subject": "USDT",
+            "text": "USDT reserve attestation answered $179,165 (source: Tether transparency report (https://app.tether.to/transparency.json) and the USDT contract on Ethereum), less than the $80,306,122,168 on Ethereum and Base alone: the answer is stale, partial or wrong. Use the issuer's own report.",
+            "evidence": [
+              "reserve-USDT",
+              "supply-USDT-ethereum",
+              "supply-USDT-base"
+            ]
+          },
+          {
+            "severity": "uncertain",
+            "topic": "disclosure",
+            "subject": "PYUSD",
+            "text": "PYUSD reserves: the page gives no date for \"Reserves are held 100% in US dollar deposits, US treasuries and cash equivalents. $2.5B+ P\" (https://www.paxos.com/pyusd).",
+            "evidence": [
+              "https://www.paxos.com/pyusd"
+            ]
+          },
+          {
+            "severity": "info",
+            "topic": "information",
+            "subject": "PYUSD",
+            "text": "PYUSD reserve attestation answered $2,754,709,360 (source: defillama), at least the $1,321,702,346 on Ethereum and Base.",
+            "evidence": [
+              "reserve-PYUSD"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": {
+      "telegraphUsd": 0.25,
+      "asks": 31,
+      "answered": 24,
+      "budgetUsd": 0.45,
+      "escrowSpentBefore": 8.85,
+      "escrowSpentAfter": 9.83,
+      "escrowAccount": "https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055"
+    }
+  },
+  "sha256": "343b2ccfb5954e5eb444f8e1bb2231e69c407168b1a97df2fed29fd95e05a557",
+  "message": "Truvian Shield memo sha256:343b2ccfb5954e5eb444f8e1bb2231e69c407168b1a97df2fed29fd95e05a557",
+  "signature": "0xdb30fd309708541c8a3de299821e509b9cbce6122bd72ce3a6f3a65312d241846c2fc7722e0bc8df4a324048c19cc2f52d43f783e1f956502822a2f4fb3e738e1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

@@ -1,0 +1,394 @@
+{
+  "plan": {
+    "version": "truvian-erc8183-plan/1",
+    "useCase": "Ethereum #53 Independently Evaluated Agentic Commerce",
+    "startedAt": "2026-11-30T23:35:15.573Z",
+    "finishedAt": "2026-11-30T23:35:31.653Z",
+    "sentToNetwork": false,
+    "network": {
+      "name": "Base Sepolia",
+      "chainId": 84532,
+      "rpc": "https://sepolia.base.org",
+      "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+      "token": "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+      "explorer": "https://sepolia.basescan.org/address/0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92"
+    },
+    "evaluations": "agentic-commerce/evaluations/2026-11-30T23-32-25-094Z.json",
+    "read": {
+      "jobCounter": "10",
+      "job10": {
+        "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+        "status": "Completed",
+        "provider": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "expiredAt": "1796119033",
+        "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+        "createdAt": "1796034126",
+        "budget": "10000000",
+        "hook": "0xB37C4439B1578aa034433f130ed3dfbff4944A46",
+        "token": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+        "field9": "0",
+        "description": "{\"type\":\"due_diligence\",\"company\":\"Circle Internet Group, Inc.\",\"requires\":[\"registration\",\"sanctions\"],\"ask\":\"Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.\"}",
+        "field11": "0",
+        "field12": "0"
+      },
+      "job10Txs": {
+        "createJob": "0x84874d19ba2b689d089b3c7319bb42f25c5ef2e729b2f3d5f73b1242fbc386a3",
+        "setBudget": "0x9034efd96717cfb5dd9842e9db9e02eef7abb140963cd8bb2ea87fd1130e7fb9",
+        "fund": "0xeff3dace8a9271805d4e226cec417a030297a43a964bea554d25946a93029ec5",
+        "submit": "0x4be7a1a4cecde33b118181ecd84353a5bf4fe504e183c1b9b4a0ecdf88cb7430",
+        "complete": "0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455"
+      },
+      "zeroHookWhitelisted": false,
+      "balances": {
+        "client": {
+          "eth": "9999134354371182",
+          "testUsdc": "9900000"
+        },
+        "provider": {
+          "eth": "19289849152529558650",
+          "testUsdc": "0"
+        },
+        "evaluator": {
+          "eth": "0",
+          "testUsdc": "0"
+        }
+      },
+      "block": "65799235"
+    },
+    "realNetworkChecks": {
+      "approve": {
+        "ok": true,
+        "returns": "true",
+        "gas": "46713"
+      },
+      "createJob": {
+        "ok": true,
+        "returns": "11",
+        "gas": "379486"
+      }
+    },
+    "wallets": {
+      "client": {
+        "address": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "keyInEnv": "ACCEPTOR_SELLER_KEY",
+        "note": "Truvian wallet that was the seller in job 10; holds the 9.90 test USDC that job paid",
+        "transactions": 5,
+        "gas": "1021200"
+      },
+      "provider": {
+        "address": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "keyInEnv": "TELEGRAPH_PAYER_KEY",
+        "note": "Truvian test wallet with Base Sepolia ETH; acts as the DEMO provider that delivers the fixtures",
+        "transactions": 5,
+        "gas": "277286"
+      },
+      "evaluator": {
+        "address": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "keyInEnv": "SHIELD_MEMO_KEY",
+        "note": "Truvian's memo signer: the same key signs the evaluation memos, so the reject comes from the evaluator whose memo it cites",
+        "transactions": 2,
+        "gas": "119202"
+      }
+    },
+    "steps": [
+      {
+        "n": 1,
+        "job": "setup",
+        "from": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "role": "provider-funds-evaluator",
+        "to": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "fn": "(ETH transfer)",
+        "args": [],
+        "calldata": "0x",
+        "fork": {
+          "status": "success",
+          "gasUsed": "21000",
+          "events": []
+        },
+        "value": "500000000000000"
+      },
+      {
+        "n": 2,
+        "job": "setup",
+        "from": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "role": "client",
+        "to": "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+        "fn": "approve",
+        "args": [
+          "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+          "2000000"
+        ],
+        "calldata": "0x095ea7b30000000000000000000000009d4277ceb09dcfe557ddd1c06a593aa740d22b9200000000000000000000000000000000000000000000000000000000001e8480",
+        "fork": {
+          "status": "success",
+          "gasUsed": "46330",
+          "events": [
+            "Approval(0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, 2000000)"
+          ]
+        }
+      },
+      {
+        "n": 3,
+        "job": "job (incorrect)",
+        "from": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "role": "client",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "createJob",
+        "args": [
+          "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+          "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+          1796686515,
+          "{\"type\":\"due_diligence\",\"company\":\"Circle Internet Group, Inc.\",\"requires\":[\"registration\",\"sanctions\"],\"ask\":\"Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.\",\"demo\":\"Truvian evaluator demonstration; the provider delivers a incorrect test fixture\"}",
+          "0x0000000000000000000000000000000000000000",
+          "0"
+        ],
+        "calldata": "0xbaf3ede2000000000000000000000000cd0a2370f2dc12c1802707b7d9ab3fec891e3c02000000000000000000000000956aecb0b0defc2f2631c26ec0ff7366ebb53245000000000000000000000000000000000000000000000000000000006b1742b300000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001427b2274797065223a226475655f64696c6967656e6365222c22636f6d70616e79223a22436972636c6520496e7465726e65742047726f75702c20496e632e222c227265717569726573223a5b22726567697374726174696f6e222c2273616e6374696f6e73225d2c2261736b223a22436f6e6669726d20776865726520436972636c6520496e7465726e65742047726f75702c20496e632e206973207265676973746572656420616e642077686574686572206974206973206163746976652c20616e642073637265656e20697420616761696e73742073616e6374696f6e73206c697374732e222c2264656d6f223a225472757669616e206576616c7561746f722064656d6f6e7374726174696f6e3b207468652070726f76696465722064656c6976657273206120696e636f727265637420746573742066697874757265227d000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "375340",
+          "events": [
+            "JobCreated(11, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02, 0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245, 1796686515, 0x0000000000000000000000000000000000000000)"
+          ]
+        }
+      },
+      {
+        "n": 4,
+        "job": "job (incorrect)",
+        "from": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "role": "provider",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "setBudget",
+        "args": [
+          "11",
+          "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+          "1000000",
+          "0x"
+        ],
+        "calldata": "0xf3302b89000000000000000000000000000000000000000000000000000000000000000b000000000000000000000000ecc22a8f6fd62388498fba19813e214605a2bdb300000000000000000000000000000000000000000000000000000000000f424000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "83397",
+          "events": [
+            "BudgetSet(11, 0xECc22a8F6fD62388498fBa19813E214605a2BDb3, 1000000)"
+          ]
+        }
+      },
+      {
+        "n": 5,
+        "job": "job (incorrect)",
+        "from": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "role": "client",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "fund",
+        "args": [
+          "11",
+          "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+          "1000000",
+          "0x"
+        ],
+        "calldata": "0x1f989ec8000000000000000000000000000000000000000000000000000000000000000b000000000000000000000000ecc22a8f6fd62388498fba19813e214605a2bdb300000000000000000000000000000000000000000000000000000000000f424000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "114489",
+          "events": [
+            "Transfer(0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, 1000000)",
+            "JobFunded(11, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)"
+          ]
+        }
+      },
+      {
+        "n": 6,
+        "job": "job (incorrect)",
+        "from": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "role": "provider",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "submit",
+        "args": [
+          "11",
+          "0xd9809aa95ba107699286f9e9f47ce5d2119a2ea1f8f70ed8e380968d1f12202b",
+          "0x"
+        ],
+        "calldata": "0x9e63798d000000000000000000000000000000000000000000000000000000000000000bd9809aa95ba107699286f9e9f47ce5d2119a2ea1f8f70ed8e380968d1f12202b00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "44746",
+          "events": [
+            "JobSubmitted(11, 0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02, 0xd9809aa95ba107699286f9e9f47ce5d2119a2ea1f8f70ed8e380968d1f12202b)"
+          ]
+        }
+      },
+      {
+        "n": 7,
+        "job": "job (incorrect)",
+        "from": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "role": "evaluator",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "reject",
+        "args": [
+          "11",
+          "0xd3dd63a4f88a64d9a498dd6f426ec27998ed1964bb6e0c071887d69f28856706",
+          "0x"
+        ],
+        "calldata": "0x41dd26f5000000000000000000000000000000000000000000000000000000000000000bd3dd63a4f88a64d9a498dd6f426ec27998ed1964bb6e0c071887d69f2885670600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "59601",
+          "events": [
+            "Transfer(0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)",
+            "Refunded(11, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)",
+            "JobRejected(11, 0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245, 0xd3dd63a4f88a64d9a498dd6f426ec27998ed1964bb6e0c071887d69f28856706)"
+          ]
+        }
+      },
+      {
+        "n": 8,
+        "job": "job (incomplete)",
+        "from": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "role": "client",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "createJob",
+        "args": [
+          "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+          "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+          1796686515,
+          "{\"type\":\"due_diligence\",\"company\":\"Circle Internet Group, Inc.\",\"requires\":[\"registration\",\"sanctions\"],\"ask\":\"Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists.\",\"demo\":\"Truvian evaluator demonstration; the provider delivers a incomplete test fixture\"}",
+          "0x0000000000000000000000000000000000000000",
+          "0"
+        ],
+        "calldata": "0xbaf3ede2000000000000000000000000cd0a2370f2dc12c1802707b7d9ab3fec891e3c02000000000000000000000000956aecb0b0defc2f2631c26ec0ff7366ebb53245000000000000000000000000000000000000000000000000000000006b1742b300000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001437b2274797065223a226475655f64696c6967656e6365222c22636f6d70616e79223a22436972636c6520496e7465726e65742047726f75702c20496e632e222c227265717569726573223a5b22726567697374726174696f6e222c2273616e6374696f6e73225d2c2261736b223a22436f6e6669726d20776865726520436972636c6520496e7465726e65742047726f75702c20496e632e206973207265676973746572656420616e642077686574686572206974206973206163746976652c20616e642073637265656e20697420616761696e73742073616e6374696f6e73206c697374732e222c2264656d6f223a225472757669616e206576616c7561746f722064656d6f6e7374726174696f6e3b207468652070726f76696465722064656c6976657273206120696e636f6d706c65746520746573742066697874757265227d0000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "375352",
+          "events": [
+            "JobCreated(12, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02, 0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245, 1796686515, 0x0000000000000000000000000000000000000000)"
+          ]
+        }
+      },
+      {
+        "n": 9,
+        "job": "job (incomplete)",
+        "from": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "role": "provider",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "setBudget",
+        "args": [
+          "12",
+          "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+          "1000000",
+          "0x"
+        ],
+        "calldata": "0xf3302b89000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000ecc22a8f6fd62388498fba19813e214605a2bdb300000000000000000000000000000000000000000000000000000000000f424000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "83397",
+          "events": [
+            "BudgetSet(12, 0xECc22a8F6fD62388498fBa19813E214605a2BDb3, 1000000)"
+          ]
+        }
+      },
+      {
+        "n": 10,
+        "job": "job (incomplete)",
+        "from": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+        "role": "client",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "fund",
+        "args": [
+          "12",
+          "0xecc22a8f6fd62388498fba19813e214605a2bdb3",
+          "1000000",
+          "0x"
+        ],
+        "calldata": "0x1f989ec8000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000ecc22a8f6fd62388498fba19813e214605a2bdb300000000000000000000000000000000000000000000000000000000000f424000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "109689",
+          "events": [
+            "Transfer(0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, 1000000)",
+            "JobFunded(12, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)"
+          ]
+        }
+      },
+      {
+        "n": 11,
+        "job": "job (incomplete)",
+        "from": "0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02",
+        "role": "provider",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "submit",
+        "args": [
+          "12",
+          "0xb1cba0b1d71ba4bc9d64f3ed68dfd6f6ec3d44ca4fc9a01f155d8e867d7d9c77",
+          "0x"
+        ],
+        "calldata": "0x9e63798d000000000000000000000000000000000000000000000000000000000000000cb1cba0b1d71ba4bc9d64f3ed68dfd6f6ec3d44ca4fc9a01f155d8e867d7d9c7700000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "44746",
+          "events": [
+            "JobSubmitted(12, 0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02, 0xb1cba0b1d71ba4bc9d64f3ed68dfd6f6ec3d44ca4fc9a01f155d8e867d7d9c77)"
+          ]
+        }
+      },
+      {
+        "n": 12,
+        "job": "job (incomplete)",
+        "from": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "role": "evaluator",
+        "to": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+        "fn": "reject",
+        "args": [
+          "12",
+          "0x4efc5ea1ef0df15b25fabe879fd0f925a9f973a5c1901ce0d980753c753b402b",
+          "0x"
+        ],
+        "calldata": "0x41dd26f5000000000000000000000000000000000000000000000000000000000000000c4efc5ea1ef0df15b25fabe879fd0f925a9f973a5c1901ce0d980753c753b402b00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+        "fork": {
+          "status": "success",
+          "gasUsed": "59601",
+          "events": [
+            "Transfer(0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)",
+            "Refunded(12, 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3, 1000000)",
+            "JobRejected(12, 0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245, 0x4efc5ea1ef0df15b25fabe879fd0f925a9f973a5c1901ce0d980753c753b402b)"
+          ]
+        }
+      }
+    ],
+    "fork": {
+      "jobs": [
+        {
+          "fixture": "incorrect",
+          "jobId": "11",
+          "status": "Rejected"
+        },
+        {
+          "fixture": "incomplete",
+          "jobId": "12",
+          "status": "Rejected"
+        }
+      ],
+      "testUsdcBefore": {
+        "client": "9900000",
+        "provider": "0",
+        "evaluator": "0"
+      },
+      "testUsdcAfter": {
+        "client": "9900000",
+        "provider": "0",
+        "evaluator": "0"
+      }
+    },
+    "cost": {
+      "totalGas": "1417688",
+      "gasPriceWei": "6000000",
+      "estimatedEth": 0.000008506128,
+      "note": "Base Sepolia test ETH; L1 data fees on Base Sepolia add a few gwei-scale amounts per transaction (job 10 paid 0.0000007-0.0000025 ETH per transaction in total)",
+      "testUsdcLocked": "2000000",
+      "testUsdcReturnedOnReject": "see fork.testUsdcAfter"
+    }
+  },
+  "sha256": "6e854f11e920b2fb176821f17efa78b1de1aec0d6e6dbb12363055d6dff9673a",
+  "message": "Truvian Shield memo sha256:6e854f11e920b2fb176821f17efa78b1de1aec0d6e6dbb12363055d6dff9673a",
+  "signature": "0x8b48f043a6214ccb857a4be46202a82cd13db80af5c00a17bb2d838ecbf89e7c0d1ed42140880a23a5ffda5b68c8ed461768f816e9678277c965a02578abee461b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
