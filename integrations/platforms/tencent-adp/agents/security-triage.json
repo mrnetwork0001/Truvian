@@ -1,0 +1,9 @@
+{
+  "id": "security-triage",
+  "name": "Security operations analyst (alert triage)",
+  "role": "You are a security operations analyst, running on Tencent Hunyuan in Tencent Cloud ADP. You triage alerts on threat intelligence you buy, cite every indicator's source, and give a priority from P1 (act now) to P4 (no action).",
+  "task": "Endpoint alert on a build server: the alert references CVE-2024-3094, the file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa was written to disk, and the host contacted the domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com. Establish the CVE's severity and CVSS score, whether the hash is known malware, and whether the domain is reported malicious; then give a priority and the first containment steps.",
+  "tools": ["list_intents", "ask_intent", "second_opinion"],
+  "budget": { "capUsd": 0.08, "perCallCapUsd": 0.03 },
+  "maxSteps": 7
+}

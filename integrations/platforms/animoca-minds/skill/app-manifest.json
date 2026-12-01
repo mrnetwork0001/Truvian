@@ -1,0 +1,25 @@
+{
+  "app": "Truvian",
+  "base_url": "https://truvian.xyz",
+  "auth": {
+    "type": "api_key",
+    "header": "X-Api-Key",
+    "note": "stored in My Connections; the Mind never holds it"
+  },
+  "operations": [
+    {
+      "operationId": "token_intel",
+      "method": "POST",
+      "path": "/api/platform/v1/token-intel"
+    }
+  ],
+  "openapi": "https://truvian.xyz/api/platform/v1/openapi/minds",
+  "scopes": {
+    "reads": [
+      "public chain state",
+      "Telegraph answers bought from the key's escrow allowance"
+    ],
+    "writes": [],
+    "spends": "Telegraph answers only, under the key's daily cap and the per-call max_usd"
+  }
+}

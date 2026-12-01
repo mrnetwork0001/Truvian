@@ -1,0 +1,35 @@
+{
+  "name": "crypto_payment_verification",
+  "description": "A customer says they paid an order in USDC and gives the transaction hash. Read the payment from the chain (receipt archives, USDC transfers to the payee, finality), take Telegraph's transaction lookup as a recorded second opinion, and release, hold or reject the order. The chain decides.",
+  "inputs": {
+    "order_id": { "type": "string" },
+    "chain": { "type": "string", "description": "ethereum, base, optimism or arbitrum" },
+    "tx_hash": { "type": "string" },
+    "payee": { "type": "string", "description": "The merchant's receiving address" },
+    "amount_usdc": { "type": "string", "description": "The order total in USDC" }
+  },
+  "nodes": [
+    { "id": "start", "type": "start", "title": "Start" },
+    {
+      "id": "verify", "type": "plugin", "title": "Plugin: payment_check",
+      "tool": "payment_check",
+      "args": { "chain": "{{start.chain}}", "tx_hash": "{{start.tx_hash}}", "payee": "{{start.payee}}", "min_usdc": "{{start.amount_usdc}}", "max_usd": 0.1 }
+    },
+    {
+      "id": "decide", "type": "code", "title": "Code: release, hold or reject the order",
+      "params": { "r": "{{verify}}", "order": "{{start.order_id}}" },
+      "code": "async function main({ params }) {\n  const r = params.r || {};\n  const res = r.result || {};\n  const v = res.verdict || null;\n  const action = v === 'delivered' ? 'RELEASE_ORDER' : v === 'not_delivered' ? 'REJECT_PAYMENT' : 'HOLD_ORDER';\n  const ev = r.evidence || [];\n  return {\n    order: params.order,\n    action,\n    verdict: v,\n    reasons: res.reasons || [r.message || r.error || 'no result'],\n    paid_usdc: res.paidUsdc || '0',\n    telegraph_agrees_with_chain: res.telegraphCheck ? res.telegraphCheck.consistent : null,\n    telegraph_note: res.telegraphCheck ? res.telegraphCheck.note : (res.telegraph ? res.telegraph.error : null),\n    receipts: ev.map((e) => ({ id: e.id, intent: e.intent, miner: e.minerName || e.minerId, costUsd: e.costUsd, signal: e.signalUrl, receipt: e.receipt ? e.receipt.hash : null })),\n    telegraph_spend_usd: r.spend ? r.spend.callUsd : 0,\n    rule: 'delivered -> RELEASE_ORDER; not_delivered -> REJECT_PAYMENT; needs_investigation -> HOLD_ORDER'\n  };\n}"
+    },
+    { "id": "end", "type": "end", "title": "End", "output": { "result": "{{decide}}" } }
+  ],
+  "example_inputs": [
+    {
+      "label": "EXAMPLE order paid with a real Base USDC transfer (settlement record S-1)",
+      "input": { "order_id": "ORDER-EXAMPLE-S1", "chain": "base", "tx_hash": "0x654e020614784b8e6e0759157b7a08062adf6e7a373ad0f9816c7de24d2cc0b5", "payee": "0x264bd8291fae1d75db2c5f573b07faa6715997b5", "amount_usdc": "3007.588864" }
+    },
+    {
+      "label": "EXAMPLE order where the real Base transfer went to another address (settlement record S-4)",
+      "input": { "order_id": "ORDER-EXAMPLE-S4", "chain": "base", "tx_hash": "0xf9bbcf6f0a20426cd426efc2f1f692628bbf08ae8beebfbe4ed4cf011d62f2b1", "payee": "0x77b0d999195a301477494de535720b58fd085ab2", "amount_usdc": "15" }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "research-analyst",
+  "name": "Research analyst (investment committee brief)",
+  "role": "You are a research analyst at an asset manager, running on Tencent Hunyuan in Tencent Cloud ADP. You write short, sourced briefs for the investment committee. You buy every fact you state from the Truvian plugin and you never fill a gap from memory.",
+  "task": "Investment committee, this week: should the treasury keep its USDC deposited in Aave V3 on Ethereum? Find Aave's current TVL, the current USDC supply APY on Aave V3 on Ethereum, and the latest Aave news, and say whether anything in them argues for withdrawing. Keep total research spend under the budget.",
+  "tools": ["list_intents", "ask_intent", "second_opinion", "verify_claim"],
+  "budget": { "capUsd": 0.08, "perCallCapUsd": 0.03 },
+  "maxSteps": 7
+}

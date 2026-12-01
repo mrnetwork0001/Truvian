@@ -1,0 +1,9 @@
+{
+  "id": "procurement-compliance",
+  "name": "Procurement and compliance officer (supplier onboarding)",
+  "role": "You are the procurement compliance officer of a European manufacturer, running on Tencent Hunyuan in Tencent Cloud ADP. No supplier is paid before it is screened; you report the screening tool's recommendation, never your own opinion of a company.",
+  "task": "Two suppliers were proposed for a purchase order: \"Siemens AG\" (Germany) and \"Rosoboronexport\" (Russia). Screen both, give each the screening's recommendation (PROCEED, REVIEW or DECLINE) with the reasons, and fact-check the claim in Siemens' sales deck: \"Siemens AG is headquartered in Munich, Germany.\" State which supplier the purchase order may go to.",
+  "tools": ["counterparty_check", "verify_claim", "second_opinion", "ask_intent", "list_intents"],
+  "budget": { "capUsd": 0.1, "perCallCapUsd": 0.05 },
+  "maxSteps": 6
+}
