@@ -142,7 +142,7 @@ async function runOnce(endOverride?: number) {
     } as const;
   });
   const baseProduced = await mapLimit(baseDuties, 3, async (d) => !!(await block(d.slot, finalizedSlot)));
-  const act = await inclusionGlobal(Math.floor(fin.headSlot / 32) - 1).catch(() => null);
+  const act = await inclusionGlobal(Math.floor((await finality()).headSlot / 32) - 1).catch(() => null);
   const slotsInWindow = endSlot - startSlot;
   const expProp = act ? expectedProposals(setStake, act.activeGwei, slotsInWindow) : null;
   const produced = proposals.filter((p) => p.produced);

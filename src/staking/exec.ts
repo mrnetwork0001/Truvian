@@ -15,7 +15,7 @@ const hex = (n: number) => `0x${n.toString(16)}`;
 
 async function rpcBatch(calls: Array<{ method: string; params: unknown[] }>): Promise<any[]> {
   const body = calls.map((c, i) => ({ jsonrpc: '2.0', id: i, method: c.method, params: c.params }));
-  const r = await fetchJson<any>(RPC, { method: 'POST', body, timeoutMs: 60_000, retries: 4 });
+  const r = await fetchJson<any>(RPC, { method: 'POST', body, timeoutMs: 60_000, retries: 8 });
   if (!Array.isArray(r.body)) throw new Error(`batch answer is not a list: ${JSON.stringify(r.body).slice(0, 200)}`);
   const byId = new Map<number, any>();
   for (const x of r.body) byId.set(Number(x.id), x);
@@ -41,8 +41,8 @@ export interface ElBlockLite {
 export async function blocksLite(from: number, to: number): Promise<ElBlockLite[]> {
   const nums: number[] = [];
   for (let n = from; n <= to; n++) nums.push(n);
-  const batches = chunk(nums, 40);
-  const got = await mapLimit(batches, 2, (b) => cachedValue(`elLite:${b[0]}-${b[b.length - 1]}`, async () => {
+  const batches = chunk(nums, 20);
+  const got = await mapLimit(batches, 1, (b) => cachedValue(`elLite:${b[0]}-${b[b.length - 1]}`, async () => {
     const res = await rpcBatch(b.map((n) => ({ method: 'eth_getBlockByNumber', params: [hex(n), false] })));
     return res.map((x: any): ElBlockLite => ({
       number: Number(x.number), timestamp: Number(x.timestamp), miner: String(x.miner).toLowerCase(),

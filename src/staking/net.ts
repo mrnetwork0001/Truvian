@@ -117,7 +117,8 @@ export async function fetchJson<T = unknown>(url: string, opts: FetchOpts = {}):
     } finally {
       release(host);
     }
-    await new Promise((r) => setTimeout(r, longWait ? 15_000 : 1500 * (attempt + 1)));
+    const limited = lastErr instanceof HttpError && lastErr.status === 429;
+    await new Promise((r) => setTimeout(r, longWait ? 15_000 : limited ? 5000 * (attempt + 1) : 1500 * (attempt + 1)));
   }
   throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
