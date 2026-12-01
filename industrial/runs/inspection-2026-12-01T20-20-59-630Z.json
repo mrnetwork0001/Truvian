@@ -1,0 +1,4399 @@
+{
+  "useCase": "NVIDIA #27 Industrial Visual Inspection Intelligence",
+  "startedAt": "2026-12-01T20:20:59.630Z",
+  "finishedAt": "2026-12-01T20:41:57.916Z",
+  "dataset": {
+    "name": "DeepPCB",
+    "url": "https://github.com/tangsanli5201/DeepPCB",
+    "commit": "08e98c4db5922613fb97176eb3d6497d48260cb1",
+    "licence": "MIT",
+    "boards": 18,
+    "note": "defects in the tested images were partly added artificially by the dataset authors (README)"
+  },
+  "models": {
+    "nano": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "super": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  },
+  "labels": {
+    "tiles": 162,
+    "defect": 84,
+    "clean": 66,
+    "boundary": 12
+  },
+  "policies": [
+    {
+      "policy": "nano alone",
+      "tiles": 150,
+      "defective": 84,
+      "clean": 66,
+      "caught": 63,
+      "missed": 21,
+      "falsePositives": 21,
+      "cleanPassed": 45,
+      "held": 0,
+      "heldDefective": 0,
+      "missRate": 0.25,
+      "falsePositiveRate": 0.318,
+      "holdRate": 0,
+      "typeMatch": 0.397,
+      "usdPerTileKnown": 0,
+      "costNote": "Nano Omni has no published paid price: unknown, shown as 0"
+    },
+    {
+      "policy": "super alone",
+      "tiles": 150,
+      "defective": 84,
+      "clean": 66,
+      "caught": 79,
+      "missed": 5,
+      "falsePositives": 26,
+      "cleanPassed": 40,
+      "held": 0,
+      "heldDefective": 0,
+      "missRate": 0.06,
+      "falsePositiveRate": 0.394,
+      "holdRate": 0,
+      "typeMatch": 0.633,
+      "usdPerTileKnown": 0.0001355,
+      "costNote": "Super VL list price"
+    },
+    {
+      "policy": "tiered (nano screens, super decides)",
+      "tiles": 150,
+      "defective": 84,
+      "clean": 66,
+      "caught": 63,
+      "missed": 21,
+      "falsePositives": 20,
+      "cleanPassed": 46,
+      "held": 0,
+      "heldDefective": 0,
+      "missRate": 0.25,
+      "falsePositiveRate": 0.303,
+      "holdRate": 0,
+      "typeMatch": 0.667,
+      "usdPerTileKnown": 0.0000728,
+      "costNote": "Super VL list price for the calls the policy makes; Nano Omni unknown (0 here)"
+    },
+    {
+      "policy": "consensus, disagreement escalated",
+      "tiles": 150,
+      "defective": 84,
+      "clean": 66,
+      "caught": 63,
+      "missed": 5,
+      "falsePositives": 20,
+      "cleanPassed": 39,
+      "held": 23,
+      "heldDefective": 16,
+      "missRate": 0.06,
+      "falsePositiveRate": 0.303,
+      "holdRate": 0.153,
+      "typeMatch": 0.667,
+      "usdPerTileKnown": 0.0006293,
+      "costNote": "Super VL list price for the calls the policy makes; Nano Omni unknown (0 here); plus Telegraph escalations"
+    }
+  ],
+  "escalation": {
+    "uncertainBoards": [
+      "00041204",
+      "12100010",
+      "12100038",
+      "12100121",
+      "12100177",
+      "12300064",
+      "12300151",
+      "20085291",
+      "20085319",
+      "44000033",
+      "50600073",
+      "90100000",
+      "90100032",
+      "90100065",
+      "92000115"
+    ],
+    "note": "Telegraph lists no buyable defect-inspection or captioning intent on 2026-12-01 (IMAGE_CAPTIONING_GENERAL and QUESTION_ANSWERING_GENERAL have no response format); the specialist check bought for an uncertain board is IMAGE_VERIFICATION_GENERAL: is the inspection evidence itself edited?",
+    "testImagesCalledManipulated": 0,
+    "testImagesAsked": 6,
+    "escalations": [
+      {
+        "board": "20085291",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085291_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The provided URL points to a raw image file on GitHub, but the image content itself was not supplied as text or visual data for me to analyze. Without access to the actual pixels of the PCB image, I cannot verify what specific features, defects, or components the \"live source\" (the image) displays.",
+        "ok": true,
+        "receipt": "0x1784480780d5207885b72be08259733ec38fe144ac7471077e77aa5e9d1bdd2f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe4ddcf52eeb6be2d192e8341e8962bcf834677ba4c4e1411e7c740abc2a49852",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "20085319",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085319_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The image cannot be examined directly, so its content, date, location, and any claim about it cannot be verified from the provided text alone. Without visual analysis or metadata, no assessment of plausibility can be made.",
+        "ok": true,
+        "receipt": "0x9e13c3865bd7ad62e74b2a177970568fdd312c950bebc74696e8fb75e33b63f3",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcf8995598cfb13baa0cce77d42f37b7fe5b3a202760770c60ff09d622a1f4c93",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "00041204",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group00041/00041/00041204_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. I cannot retrieve or view the image from the provided URL, so I cannot assess the content or any claim about when, where, or what it shows.",
+        "ok": true,
+        "receipt": "0x84b2ab6cf5d723b6ce9ae15eadeb2a7cbedffb1da28850c5c7ad350339b6e0a7",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf9bcb8000c3336316e97d7d2385395322d914b9166eae93e72508f510802b8c9",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "92000115",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group92000/92000/92000115_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The provided query contains only a link to an image without any accompanying claim about when, where, or what the image shows, so there is no statement to evaluate. Additionally, I cannot view the image directly, so its content cannot be assessed. Without a specific claim or visual evidence, a determination cannot be made.",
+        "ok": true,
+        "receipt": "0x273ce6e7abda1185b97b98fb485f5a2eb5274e8c982192e81900ca0eca05b87c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x65709887f88e1c761d099fee2466ec20eea056246b64a7657e197c289cc8a568",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "50600073",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group50600/50600/50600073_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The provided URL points to a raw image file on GitHub, but the image content itself was not supplied as text or visual data for me to inspect. Without access to the actual pixels of the PCB image, I cannot verify what specific features, labels, or defects the \"live source\" (the image) displays.",
+        "ok": true,
+        "receipt": "0xe5c4bef9d993717eb90f7a534fbac1d8d083fabca0c19a0e5f49f5cefeef3be3",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x41baba0740f8aa8a35333a3012b046c3ce522dea420c22e96ec950afecc7ce64",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "44000033",
+        "image": "test",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group44000/44000/44000033_test.jpg",
+        "documented": "artificial defects added by the dataset authors (DeepPCB README)",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The image itself was not provided for analysis, and no specific claim about its content, time, or location was supplied, so the plausibility cannot be assessed.",
+        "ok": true,
+        "receipt": "0xe1b741bee0778f98b8e3090eb66e62684959286750d849c543306ca6cfe24723",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x297f8c45d7debf40f47f1965e9f6ec6c8b5e16c2b6bbcc0afcbb11d798dd367c",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "20085291",
+        "image": "template",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085291_temp.jpg",
+        "documented": "defect-free template, \"manually checked and cleaned\" (DeepPCB README); whether pixels were edited is not stated",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. The image cannot be examined directly, so its content, date, location, and context cannot be checked against the claim. Without visual analysis or metadata, no determination can be made about the plausibility of the statement.",
+        "ok": true,
+        "receipt": "0xde380b0637e393d6bb9420e5912e077d8a259238a15b8d0d4acf3ae13aad62ee",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc0e03019b26a0978b7943a2a657ba5fd2e09500bb86b152ea39bb00bea92516e",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      },
+      {
+        "board": "20085319",
+        "image": "template",
+        "url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085319_temp.jpg",
+        "documented": "defect-free template, \"manually checked and cleaned\" (DeepPCB README); whether pixels were edited is not stated",
+        "verdict": "Inconclusive",
+        "confidence": 0.8,
+        "summary": "Inconclusive. No specific claim about the image’s time, location, or content was provided, and without a description or assertion to evaluate, the plausibility cannot be assessed.",
+        "ok": true,
+        "receipt": "0xad368701d41110b79747f7b7d8c5fd0a8f64c4c9c2f5bfb52bee4766e1b7c32c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x04e353a45ab97dcaa79c891c9d9bc28bbb67da045ebd6dd07a20369e8871e254",
+        "minerName": "TxLens",
+        "costUsd": 0.01,
+        "error": null
+      }
+    ]
+  },
+  "telegraph": {
+    "asks": [
+      {
+        "purpose": "integrity of board 20085291 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085291_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "consistent lighting",
+            "realistic component details",
+            "lack of obvious signs of editing (no mismatched edges, cloning artifacts, or inconsistent shadows)"
+          ],
+          "summary": "Inconclusive. The provided URL points to a raw image file on GitHub, but the image content itself was not supplied as text or visual data for me to analyze. Without access to the actual pixels of the PCB image, I cannot verify what specific features, defects, or components the \"live source\" (the image) displays."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x1784480780d5207885b72be08259733ec38fe144ac7471077e77aa5e9d1bdd2f",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe4ddcf52eeb6be2d192e8341e8962bcf834677ba4c4e1411e7c740abc2a49852",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 58087,
+        "at": "2026-12-01T20:35:09.248Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 20085319 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085319_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "Its visual characteristics-consistent lighting, realistic component placement, and lack of obvious signs of digital alteration (no mismatched edges, cloning artifacts, or inconsistent shadows)-match typical authentic PCB images used for research."
+          ],
+          "summary": "Inconclusive. The image cannot be examined directly, so its content, date, location, and any claim about it cannot be verified from the provided text alone. Without visual analysis or metadata, no assessment of plausibility can be made."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x9e13c3865bd7ad62e74b2a177970568fdd312c950bebc74696e8fb75e33b63f3",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcf8995598cfb13baa0cce77d42f37b7fe5b3a202760770c60ff09d622a1f4c93",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 59026,
+        "at": "2026-12-01T20:36:07.336Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 00041204 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group00041/00041/00041204_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "Likely authentic - Verdict: Likely Authentic The image appears to be a standard photograph of a printed circuit board (PCB) from a publicly available dataset (DeepPCB). Its visual characteristics-consistent lighting, realistic component placement, and lack of obvious signs of digital alteration (no cloning artifacts, mismatched edges, or unnatural color shifts)-match typical authentic PCB inspection photos. Since it originates from a known research dataset, it is reasonable to consider it genuine rather than fabricated or heavily manipulated."
+          ],
+          "summary": "Inconclusive. I cannot retrieve or view the image from the provided URL, so I cannot assess the content or any claim about when, where, or what it shows."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x84b2ab6cf5d723b6ce9ae15eadeb2a7cbedffb1da28850c5c7ad350339b6e0a7",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf9bcb8000c3336316e97d7d2385395322d914b9166eae93e72508f510802b8c9",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 29705,
+        "at": "2026-12-01T20:37:06.363Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 92000115 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group92000/92000/92000115_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "The image URL points to a file within a publicly available PCB dataset repository (DeepPCB).",
+            "Such dataset images are typically raw photographs of printed circuit boards captured for research purposes",
+            "the file naming convention (92000115_test.jpg) matches the standard format used in the dataset",
+            "There is no indication of manipulation",
+            "the source is a reputable open‑source repository"
+          ],
+          "summary": "Inconclusive. The provided query contains only a link to an image without any accompanying claim about when, where, or what the image shows, so there is no statement to evaluate. Additionally, I cannot view the image directly, so its content cannot be assessed. Without a specific claim or visual evidence, a determination cannot be made."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x273ce6e7abda1185b97b98fb485f5a2eb5274e8c982192e81900ca0eca05b87c",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x65709887f88e1c761d099fee2466ec20eea056246b64a7657e197c289cc8a568",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 58789,
+        "at": "2026-12-01T20:37:36.068Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 50600073 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group50600/50600/50600073_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "The image appears to be a standard photograph of a printed‑circuit‑board from a publicly available dataset (DeepPCB).",
+            "Its visual characteristics (lighting, resolution, and lack of obvious compositing artifacts) match typical unaltered PCB inspection photos",
+            "there is no evidence of manipulation"
+          ],
+          "summary": "Inconclusive. The provided URL points to a raw image file on GitHub, but the image content itself was not supplied as text or visual data for me to inspect. Without access to the actual pixels of the PCB image, I cannot verify what specific features, labels, or defects the \"live source\" (the image) displays."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xe5c4bef9d993717eb90f7a534fbac1d8d083fabca0c19a0e5f49f5cefeef3be3",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x41baba0740f8aa8a35333a3012b046c3ce522dea420c22e96ec950afecc7ce64",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 57249,
+        "at": "2026-12-01T20:38:34.859Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 44000033 test image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group44000/44000/44000033_test.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "The image appears to be a standard photograph from the DeepPCB dataset (a collection of printed‑circuit‑board images). Its visual characteristics (resolution, lighting, and lack of obvious editing artifacts) match typical unaltered dataset samples, suggesting it is a genuine, unmanipulated capture."
+          ],
+          "summary": "Inconclusive. The image itself was not provided for analysis, and no specific claim about its content, time, or location was supplied, so the plausibility cannot be assessed."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xe1b741bee0778f98b8e3090eb66e62684959286750d849c543306ca6cfe24723",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x297f8c45d7debf40f47f1965e9f6ec6c8b5e16c2b6bbcc0afcbb11d798dd367c",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 57067,
+        "at": "2026-12-01T20:39:32.109Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 20085291 template image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085291_temp.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "The image URL points to a raw photograph from a publicly available PCB dataset (DeepPCB). Such dataset images are typically unaltered captures of printed circuit boards used for research, and the file name follows the dataset's naming convention. There's no indication of manipulation, and the source is a reputable open‑source repository, making the image credible."
+          ],
+          "summary": "Inconclusive. The image cannot be examined directly, so its content, date, location, and context cannot be checked against the claim. Without visual analysis or metadata, no determination can be made about the plausibility of the statement."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xde380b0637e393d6bb9420e5912e077d8a259238a15b8d0d4acf3ae13aad62ee",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc0e03019b26a0978b7943a2a657ba5fd2e09500bb86b152ea39bb00bea92516e",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 30113,
+        "at": "2026-12-01T20:40:29.181Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "integrity of board 20085319 template image",
+        "intent": "IMAGE_VERIFICATION_GENERAL",
+        "params": {
+          "image_url": "https://raw.githubusercontent.com/tangsanli5201/DeepPCB/08e98c4db5922613fb97176eb3d6497d48260cb1/PCBData/group20085/20085/20085319_temp.jpg"
+        },
+        "fields": {
+          "verdict": "Inconclusive",
+          "confidence": 0.8,
+          "evidence": [
+            "The image URL points to a file within a publicly available PCB dataset (DeepPCB) hosted on GitHub. Such repository files are typically raw captures of printed circuit boards used for research and are not subject to typical manipulation or staging. Without visual anomalies or contradictory metadata, the image can be considered genuine for its intended purpose."
+          ],
+          "summary": "Inconclusive. No specific claim about the image’s time, location, or content was provided, and without a description or assertion to evaluate, the plausibility cannot be assessed."
+        },
+        "fieldStatus": {
+          "verdict": "ok",
+          "confidence": "ok",
+          "evidence": "ok",
+          "summary": "ok"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xad368701d41110b79747f7b7d8c5fd0a8f64c4c9c2f5bfb52bee4766e1b7c32c",
+        "receiptMiner": "6121",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x04e353a45ab97dcaa79c891c9d9bc28bbb67da045ebd6dd07a20369e8871e254",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 58620,
+        "at": "2026-12-01T20:40:59.294Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "bought": 8,
+    "answered": 8,
+    "reused": 0,
+    "refused": 0,
+    "receipts": 8,
+    "spentUsd": 0.08,
+    "possiblyBilledUsd": 0,
+    "worstCaseUsd": 0.08
+  },
+  "nim": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "calls": 162,
+      "failures": 0,
+      "promptTokens": 124902,
+      "completionTokens": 5562,
+      "latencyMs": 691793,
+      "listPriceUsd": null,
+      "listPriceSource": "no published per-token price found",
+      "billedUsd": 0
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "calls": 162,
+      "failures": 0,
+      "promptTokens": 124740,
+      "completionTokens": 6895,
+      "latencyMs": 989393,
+      "listPriceUsd": 0.021952,
+      "listPriceSource": "openrouter.ai/api/v1/models nvidia/nemotron-3.5-super-vl, read 2026-12-01",
+      "billedUsd": 0
+    }
+  ],
+  "tiles": [
+    {
+      "id": "00041204_r1c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on upper trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.92,
+        "where": "bottom-left trace broken with white gap; bottom-right edge has thin copper protrusion and extra copper island; small white hole in lower trace"
+      },
+      "nanoMs": 753,
+      "superMs": 6098
+    },
+    {
+      "id": "00041204_r1c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "pin-hole",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short on the right side of the top trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Top trace has a small white gap (pin-hole) and a thin white protrusion (spur) on the right side; bottom area shows an isolated black copper island (spurious copper) and a small black protrusion (spur)"
+      },
+      "nanoMs": 5218,
+      "superMs": 4895
+    },
+    {
+      "id": "00041204_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 3956,
+      "superMs": 3021
+    },
+    {
+      "id": "00041204_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects detected"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 1802,
+      "superMs": 1875
+    },
+    {
+      "id": "00041204_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "open",
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short on right side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-left corner has a small copper island (spur/copper), bottom trace has a break (open) and a small hole (pin-hole), right edge shows an unwanted copper bridge (short)"
+      },
+      "nanoMs": 835,
+      "superMs": 3701
+    },
+    {
+      "id": "00041204_r2c3",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 2647,
+      "superMs": 1473
+    },
+    {
+      "id": "00041204_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between top two traces, mousebite on middle trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "multiple breaks and small copper artifacts in horizontal traces plus a tiny island near the right edge"
+      },
+      "nanoMs": 1618,
+      "superMs": 2749
+    },
+    {
+      "id": "00041204_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "no visible defects, uniform shift within tolerance"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible difference between template and test tile; only minor JPEG/noise variation."
+      },
+      "nanoMs": 1459,
+      "superMs": 1014
+    },
+    {
+      "id": "00041204_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board)."
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple defects visible: broken trace near top-left, notch in trace edge, thin copper protrusion, copper island, and small hole in copper."
+      },
+      "nanoMs": 1098,
+      "superMs": 1236
+    },
+    {
+      "id": "12100010_r1c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two vertical copper traces"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near center-right has a break and a thin copper protrusion"
+      },
+      "nanoMs": 2351,
+      "superMs": 1248
+    },
+    {
+      "id": "12100010_r1c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between test and template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences beyond JPEG noise and sub-2-pixel shifts"
+      },
+      "nanoMs": 850,
+      "superMs": 78089
+    },
+    {
+      "id": "12100010_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 76848,
+      "superMs": 76066
+    },
+    {
+      "id": "12100010_r2c1",
+      "label": "defect",
+      "types": [
+        "open",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "right edge mid-height small copper protrusion"
+      },
+      "nanoMs": 74690,
+      "superMs": 73569
+    },
+    {
+      "id": "12100010_r2c2",
+      "label": "defect",
+      "types": [
+        "open",
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two vertical conductors"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near center-right has a break and a thin copper protrusion"
+      },
+      "nanoMs": 4139,
+      "superMs": 3278
+    },
+    {
+      "id": "12100010_r2c3",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-right corner: small copper island, thin protrusion, and tiny hole in trace"
+      },
+      "nanoMs": 2102,
+      "superMs": 1225
+    },
+    {
+      "id": "12100010_r3c1",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between adjacent traces and mousebite on lower trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "left vertical trace has a break and a small notch; a thin copper spur protrudes from the middle horizontal trace; an extra copper island appears near the bottom-left corner; a tiny pin-hole is visible"
+      },
+      "nanoMs": 971,
+      "superMs": 1422
+    },
+    {
+      "id": "12100010_r3c2",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "unwanted copper bridge between conductors"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in leftmost vertical trace near top edge"
+      },
+      "nanoMs": 692,
+      "superMs": 1567
+    },
+    {
+      "id": "12100010_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 639,
+      "superMs": 1056
+    },
+    {
+      "id": "12100038_r1c1",
+      "label": "defect",
+      "types": [
+        "copper",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "broken trace in template, copper bridge in test"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near top-right corner has a break"
+      },
+      "nanoMs": 632,
+      "superMs": 1432
+    },
+    {
+      "id": "12100038_r1c2",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-left corner: small copper protrusion on trace edge"
+      },
+      "nanoMs": 576,
+      "superMs": 832
+    },
+    {
+      "id": "12100038_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 998,
+      "superMs": 6870
+    },
+    {
+      "id": "12100038_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "unwanted copper bridge between conductors in the via area"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in the circular pad near center-right"
+      },
+      "nanoMs": 5946,
+      "superMs": 57387
+    },
+    {
+      "id": "12100038_r2c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between top and bottom copper regions"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near top-right corner has a break"
+      },
+      "nanoMs": 56099,
+      "superMs": 54973
+    },
+    {
+      "id": "12100038_r2c3",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "unwanted copper bridge between conductors"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "thin trace between top pad and middle pad is broken"
+      },
+      "nanoMs": 54196,
+      "superMs": 53508
+    },
+    {
+      "id": "12100038_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on left side of tile"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-left small isolated copper dot; left-center trace break; right-center thin bridge between pads"
+      },
+      "nanoMs": 4925,
+      "superMs": 4669
+    },
+    {
+      "id": "12100038_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board). Image 2: the same tile of the board under test."
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 3439,
+      "superMs": 2306
+    },
+    {
+      "id": "12100038_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.9,
+        "where": "bottom-left pad edge"
+      },
+      "nanoMs": 905,
+      "superMs": 6965
+    },
+    {
+      "id": "12100121_r1c1",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two vertical lines on the left"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace on left side has a small break"
+      },
+      "nanoMs": 5735,
+      "superMs": 4821
+    },
+    {
+      "id": "12100121_r1c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.9,
+        "where": "no differences detected between test tile and template"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace on left side has a break"
+      },
+      "nanoMs": 3476,
+      "superMs": 2365
+    },
+    {
+      "id": "12100121_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between test tile and golden template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 1152,
+      "superMs": 1515
+    },
+    {
+      "id": "12100121_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small white speck on black vertical bar"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "two small white holes in the left vertical trace"
+      },
+      "nanoMs": 1057,
+      "superMs": 919
+    },
+    {
+      "id": "12100121_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between two adjacent traces"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the left vertical trace near the top"
+      },
+      "nanoMs": 786,
+      "superMs": 1138
+    },
+    {
+      "id": "12100121_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between test and template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 750,
+      "superMs": 1181
+    },
+    {
+      "id": "12100121_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Image 2 has a small spur on the left side of the vertical line, absent in Image 1"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple small defects along the left vertical trace and board edge: pin-holes, notches, spurs, and spurious copper islands"
+      },
+      "nanoMs": 970,
+      "superMs": 1929
+    },
+    {
+      "id": "12100121_r3c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the left vertical trace near the bottom-left corner"
+      },
+      "nanoMs": 1092,
+      "superMs": 1229
+    },
+    {
+      "id": "12100121_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 919,
+      "superMs": 1275
+    },
+    {
+      "id": "12100149_r1c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small white protrusion and hole in copper near main shape"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper spur near pad and isolated copper island below pad"
+      },
+      "nanoMs": 858,
+      "superMs": 933
+    },
+    {
+      "id": "12100149_r1c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 686,
+      "superMs": 858
+    },
+    {
+      "id": "12100149_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board). Image 2: the same tile of the board under test."
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 4766,
+      "superMs": 3896
+    },
+    {
+      "id": "12100149_r2c1",
+      "label": "defect",
+      "types": [
+        "open",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the top-left pad and the pad below it"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on left side of lower pad; extra copper island on right edge; gap in bottom horizontal trace"
+      },
+      "nanoMs": 2832,
+      "superMs": 6071
+    },
+    {
+      "id": "12100149_r2c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small white speck near hole, small black speck, and thin black line"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small white pin-hole in copper near center-right; thin copper spur below it; tiny copper island below-left"
+      },
+      "nanoMs": 4864,
+      "superMs": 3822
+    },
+    {
+      "id": "12100149_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects detected"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 2810,
+      "superMs": 2293
+    },
+    {
+      "id": "12100149_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on central copper shape"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small white hole in central trace, tiny copper dot near top-left pad, small copper sliver near center-left"
+      },
+      "nanoMs": 1428,
+      "superMs": 2733
+    },
+    {
+      "id": "12100149_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between test board and golden template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 1491,
+      "superMs": 1173
+    },
+    {
+      "id": "12100149_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 693,
+      "superMs": 1333
+    },
+    {
+      "id": "12100177_r1c1",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "crack in copper bridge"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in diagonal trace and broken trace near right edge"
+      },
+      "nanoMs": 735,
+      "superMs": 1060
+    },
+    {
+      "id": "12100177_r1c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.9,
+        "where": "bottom left corner"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-left circular pad has a bite-shaped notch on its right edge"
+      },
+      "nanoMs": 607,
+      "superMs": 842
+    },
+    {
+      "id": "12100177_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences beyond JPEG noise or sub-2-pixel shift"
+      },
+      "nanoMs": 738,
+      "superMs": 1020
+    },
+    {
+      "id": "12100177_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between template and test tile"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small copper protrusion on the right edge of the large circular pad"
+      },
+      "nanoMs": 562,
+      "superMs": 1569
+    },
+    {
+      "id": "12100177_r2c2",
+      "label": "defect",
+      "types": [
+        "pin-hole",
+        "short",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "crack in copper bridge"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "diagonal trace has a break and a small white hole near its upper right"
+      },
+      "nanoMs": 540,
+      "superMs": 1028
+    },
+    {
+      "id": "12100177_r2c3",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 604,
+      "superMs": 965
+    },
+    {
+      "id": "12100177_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "crack in copper bridge on diagonal trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple defects: open trace on diagonal conductor, mousebite/notch on left pad edge, spur on right pad edge, spurious copper island near center, pin-hole in left pad"
+      },
+      "nanoMs": 1170,
+      "superMs": 1541
+    },
+    {
+      "id": "12100177_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 531,
+      "superMs": 1038
+    },
+    {
+      "id": "12100177_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 789,
+      "superMs": 953
+    },
+    {
+      "id": "12300064_r1c1",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.9,
+        "where": "mousebite on bottom left of leftmost trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in copper trace near lower-left corner"
+      },
+      "nanoMs": 996,
+      "superMs": 1283
+    },
+    {
+      "id": "12300064_r1c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "mousebite",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper spur on right side of vertical trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island on right side; tiny notch at bottom edge of circular hole"
+      },
+      "nanoMs": 545,
+      "superMs": 863
+    },
+    {
+      "id": "12300064_r1c3",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "insufficient image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 598,
+      "superMs": 1780
+    },
+    {
+      "id": "12300064_r2c1",
+      "label": "defect",
+      "types": [
+        "pin-hole",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion near the circular feature"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the right side of the circular pad"
+      },
+      "nanoMs": 809,
+      "superMs": 875
+    },
+    {
+      "id": "12300064_r2c2",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on bottom left of image 2"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in copper trace near lower-left corner"
+      },
+      "nanoMs": 660,
+      "superMs": 6370
+    },
+    {
+      "id": "12300064_r2c3",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects detected"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-left corner of the trace shows a thin copper protrusion"
+      },
+      "nanoMs": 4937,
+      "superMs": 6144
+    },
+    {
+      "id": "12300064_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "pin-hole",
+          "short",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "short between the vertical trace and the pad, mousebite on the vertical trace, spur on the diagonal trace, copper island near the pad, and a pin-hole in the pad"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole"
+        ],
+        "confidence": 0.92,
+        "where": "small copper island near top center; breaks/notches in vertical trace near pad and diagonal trace near bend; tiny hole in pad edge"
+      },
+      "nanoMs": 5206,
+      "superMs": 4613
+    },
+    {
+      "id": "12300064_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board)"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 3510,
+      "superMs": 2378
+    },
+    {
+      "id": "12300064_r3c3",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "insufficient image data"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and test tile; only negligible JPEG/shift-level variation."
+      },
+      "nanoMs": 1006,
+      "superMs": 1030
+    },
+    {
+      "id": "12300122_r1c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "hole in copper trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in the copper ring at lower-left of the pad"
+      },
+      "nanoMs": 685,
+      "superMs": 921
+    },
+    {
+      "id": "12300122_r1c2",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on bottom-left of circular pad"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small copper protrusion on bottom edge of trace near lower-left corner"
+      },
+      "nanoMs": 928,
+      "superMs": 879
+    },
+    {
+      "id": "12300122_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects detected"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 825,
+      "superMs": 906
+    },
+    {
+      "id": "12300122_r2c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "small hole in copper"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island bottom-right"
+      },
+      "nanoMs": 752,
+      "superMs": 868
+    },
+    {
+      "id": "12300122_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "hole in copper area"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion at bottom-right edge of the circular pad"
+      },
+      "nanoMs": 715,
+      "superMs": 954
+    },
+    {
+      "id": "12300122_r2c3",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 512,
+      "superMs": 2049
+    },
+    {
+      "id": "12300122_r3c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "spurious copper protrusion and small hole in copper on lower left component, copper island on lower right component"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on top trace near center; spur on middle pad; copper island bottom center; pin-hole bottom right trace"
+      },
+      "nanoMs": 1114,
+      "superMs": 1907
+    },
+    {
+      "id": "12300122_r3c2",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small hole in copper at lower left"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in the black copper area near the bottom center"
+      },
+      "nanoMs": 619,
+      "superMs": 5334
+    },
+    {
+      "id": "12300122_r3c3",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "short between top and bottom copper regions"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion below top trace"
+      },
+      "nanoMs": 4224,
+      "superMs": 3087
+    },
+    {
+      "id": "12300151_r1c1",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "spurious copper island and spur on right side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "two small copper islands in the white area on the right side"
+      },
+      "nanoMs": 2254,
+      "superMs": 1345
+    },
+    {
+      "id": "12300151_r1c2",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "top-left trace has a break and a small copper protrusion"
+      },
+      "nanoMs": 707,
+      "superMs": 1103
+    },
+    {
+      "id": "12300151_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 724,
+      "superMs": 968
+    },
+    {
+      "id": "12300151_r2c1",
+      "label": "defect",
+      "types": [
+        "open",
+        "short",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "unwanted copper bridge between conductors"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "top-right corner: small copper spur and island; bottom-right: pin-hole in copper"
+      },
+      "nanoMs": 2377,
+      "superMs": 1551
+    },
+    {
+      "id": "12300151_r2c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "spurious copper island and thin copper spur on the right side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "two small copper islands in the upper-right white area"
+      },
+      "nanoMs": 699,
+      "superMs": 1232
+    },
+    {
+      "id": "12300151_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 575,
+      "superMs": 887
+    },
+    {
+      "id": "12300151_r3c1",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small white spots on copper areas (pin-holes) and a thin copper protrusion (spur) on the right, plus an extra copper island (copper) near the top right"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.92,
+        "where": "small copper island near top-right pad, tiny spur on right edge of large lower-right pad, and a pin-hole in the lower-right pad"
+      },
+      "nanoMs": 967,
+      "superMs": 2514
+    },
+    {
+      "id": "12300151_r3c2",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.9,
+        "where": "no visible defects in copper patterns"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island in upper right area"
+      },
+      "nanoMs": 1269,
+      "superMs": 1365
+    },
+    {
+      "id": "12300151_r3c3",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 635,
+      "superMs": 1517
+    },
+    {
+      "id": "12300239_r1c1",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small spur on the right side of the central vertical trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the right edge of the central vertical trace near the bottom"
+      },
+      "nanoMs": 734,
+      "superMs": 1345
+    },
+    {
+      "id": "12300239_r1c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 651,
+      "superMs": 1633
+    },
+    {
+      "id": "12300239_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects within 2 pixel tolerance"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 892,
+      "superMs": 1199
+    },
+    {
+      "id": "12300239_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "pin-hole",
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "right side of image 2 has a spur on the copper"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "Top edge: small copper island above board; right edge: tiny copper protrusion; bottom-left trace: small hole in copper near pad."
+      },
+      "nanoMs": 715,
+      "superMs": 1031
+    },
+    {
+      "id": "12300239_r2c2",
+      "label": "defect",
+      "types": [
+        "open",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small spur on the right side of the central vertical trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the right side of the central vertical trace near the bottom"
+      },
+      "nanoMs": 779,
+      "superMs": 1531
+    },
+    {
+      "id": "12300239_r2c3",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "small hole in copper"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island near center-right and tiny hole in trace near bottom-center"
+      },
+      "nanoMs": 1127,
+      "superMs": 1279
+    },
+    {
+      "id": "12300239_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "pin-hole",
+          "short",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "multiple defects detected including short, mousebite, spur, copper island, and pin-hole"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "small copper specks and a tiny hole appear in the white board area near the center-left and center-right"
+      },
+      "nanoMs": 1344,
+      "superMs": 1679
+    },
+    {
+      "id": "12300239_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 659,
+      "superMs": 3419
+    },
+    {
+      "id": "12300239_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 2085,
+      "superMs": 1302
+    },
+    {
+      "id": "20085291_r1c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two horizontal traces on the right, and a spur on the lower horizontal trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island near top center; tiny white hole in vertical trace near bottom center"
+      },
+      "nanoMs": 1438,
+      "superMs": 1220
+    },
+    {
+      "id": "20085291_r1c2",
+      "label": "defect",
+      "types": [
+        "open",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on trace edge in Image 2"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole inside the solid black circular pad"
+      },
+      "nanoMs": 685,
+      "superMs": 4164
+    },
+    {
+      "id": "20085291_r1c3",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 1,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 3217,
+      "superMs": 2469
+    },
+    {
+      "id": "20085291_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between test tile and golden template"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in the fourth vertical trace from the left"
+      },
+      "nanoMs": 1262,
+      "superMs": 1294
+    },
+    {
+      "id": "20085291_r2c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "mousebite",
+        "short",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two horizontal traces and spur on the vertical trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island near top center; tiny white hole in left vertical trace"
+      },
+      "nanoMs": 863,
+      "superMs": 1162
+    },
+    {
+      "id": "20085291_r2c3",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between test tile and golden template"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "leftmost trace has a small copper protrusion on its left edge; bottom-right trace has an extra copper island below it"
+      },
+      "nanoMs": 643,
+      "superMs": 1185
+    },
+    {
+      "id": "20085291_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between pins and mousebite on trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple small defects: breaks in parallel traces near top center, notches on trace edges, tiny copper protrusions, isolated copper dots, and small holes in copper areas."
+      },
+      "nanoMs": 1118,
+      "superMs": 2271
+    },
+    {
+      "id": "20085291_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.9,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 803,
+      "superMs": 954
+    },
+    {
+      "id": "20085291_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 696,
+      "superMs": 1877
+    },
+    {
+      "id": "20085319_r1c1",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 541,
+      "superMs": 914
+    },
+    {
+      "id": "20085319_r1c2",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white spot in black copper area"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole in black copper region near center-bottom"
+      },
+      "nanoMs": 666,
+      "superMs": 10279
+    },
+    {
+      "id": "20085319_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board)"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Top-left trace segment missing (open); small copper protrusion on right trace edge (spur); isolated copper island near center-right (spurious copper); tiny hole in lower-left trace (pin-hole)."
+      },
+      "nanoMs": 8915,
+      "superMs": 8421
+    },
+    {
+      "id": "20085319_r2c1",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test tile"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small horizontal copper protrusion at the top of the diagonal trace near the large circular pad"
+      },
+      "nanoMs": 7010,
+      "superMs": 5999
+    },
+    {
+      "id": "20085319_r2c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 4787,
+      "superMs": 3642
+    },
+    {
+      "id": "20085319_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 2212,
+      "superMs": 1218
+    },
+    {
+      "id": "20085319_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white dot (pin-hole) on copper surface"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole inside the large circular pad"
+      },
+      "nanoMs": 678,
+      "superMs": 1293
+    },
+    {
+      "id": "20085319_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within tolerance."
+      },
+      "nanoMs": 536,
+      "superMs": 1313
+    },
+    {
+      "id": "20085319_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects within 2-pixel tolerance"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near left edge has a break"
+      },
+      "nanoMs": 575,
+      "superMs": 992
+    },
+    {
+      "id": "44000033_r1c1",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "spurious copper protrusion on right edge"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "top trace has a break and a thin protrusion; bottom-left pad has an extra copper island"
+      },
+      "nanoMs": 589,
+      "superMs": 1093
+    },
+    {
+      "id": "44000033_r1c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects found"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "small copper island near bottom center"
+      },
+      "nanoMs": 797,
+      "superMs": 890
+    },
+    {
+      "id": "44000033_r1c3",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "bottom edge: small copper protrusion and extra copper island"
+      },
+      "nanoMs": 715,
+      "superMs": 930
+    },
+    {
+      "id": "44000033_r2c1",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two parallel copper traces"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "small break in the upper-left trace near the corner"
+      },
+      "nanoMs": 719,
+      "superMs": 883
+    },
+    {
+      "id": "44000033_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "top right corner"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "top trace has a break/open near right side; bottom-left pad has a notch/mousebite on its top-left corner"
+      },
+      "nanoMs": 680,
+      "superMs": 1056
+    },
+    {
+      "id": "44000033_r2c3",
+      "label": "defect",
+      "types": [
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small copper protrusion on the right side of the trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the lower trace near the right side"
+      },
+      "nanoMs": 678,
+      "superMs": 975
+    },
+    {
+      "id": "44000033_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the two traces in the lower right corner"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.92,
+        "where": "top-left pad has a break; small isolated white dots in copper areas; thin copper protrusion on right side of central vertical trace"
+      },
+      "nanoMs": 1189,
+      "superMs": 2372
+    },
+    {
+      "id": "44000033_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between test and template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 953,
+      "superMs": 836
+    },
+    {
+      "id": "44000033_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences detected between test tile and golden template"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 849,
+      "superMs": 1435
+    },
+    {
+      "id": "50600073_r1c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between vertical and horizontal trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace has a break (open) and a small diagonal copper protrusion (spur) near bottom-left corner"
+      },
+      "nanoMs": 821,
+      "superMs": 944
+    },
+    {
+      "id": "50600073_r1c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "short on left side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "small copper island on left side; small hole in bottom trace"
+      },
+      "nanoMs": 667,
+      "superMs": 1160
+    },
+    {
+      "id": "50600073_r1c3",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short on lower horizontal trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the bottom edge of the lower horizontal trace near the left side"
+      },
+      "nanoMs": 780,
+      "superMs": 1309
+    },
+    {
+      "id": "50600073_r2c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 815,
+      "superMs": 832
+    },
+    {
+      "id": "50600073_r2c2",
+      "label": "defect",
+      "types": [
+        "open",
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between vertical and horizontal trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace has a break (open) near the top; bottom-left corner of the L-shaped trace has a thin copper protrusion (spur)"
+      },
+      "nanoMs": 574,
+      "superMs": 1416
+    },
+    {
+      "id": "50600073_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between horizontal and vertical trace"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance"
+      },
+      "nanoMs": 1360,
+      "superMs": 983
+    },
+    {
+      "id": "50600073_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short and mousebite on middle row, right side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "Top-right trace has a small white gap (open) and a tiny white dot in the black gap (pin-hole); middle horizontal white bar has a small black dash (copper island); lower-middle trace has a small notch "
+      },
+      "nanoMs": 968,
+      "superMs": 2057
+    },
+    {
+      "id": "50600073_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test image"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 823,
+      "superMs": 1382
+    },
+    {
+      "id": "50600073_r3c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no visible defects"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences beyond JPEG noise and sub-2-pixel shifts"
+      },
+      "nanoMs": 802,
+      "superMs": 910
+    },
+    {
+      "id": "90100000_r1c1",
+      "label": "defect",
+      "types": [
+        "copper",
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "spurious copper protrusion on left edge"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "pin-hole"
+        ],
+        "confidence": 0.9,
+        "where": "left edge notch and small white hole in copper"
+      },
+      "nanoMs": 674,
+      "superMs": 826
+    },
+    {
+      "id": "90100000_r1c2",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board)"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple defects visible: broken trace near top-left, bite-shaped notch on right edge trace, thin copper protrusion bottom-center, copper island center-right, small hole in copper near bottom-left"
+      },
+      "nanoMs": 636,
+      "superMs": 1402
+    },
+    {
+      "id": "90100000_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board). Image 2: the same tile of the board under test."
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-right corner of the tile"
+      },
+      "nanoMs": 732,
+      "superMs": 932
+    },
+    {
+      "id": "90100000_r2c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board)"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple defects visible: broken trace near top-left, bite-shaped notch on right edge trace, thin copper protrusion near center-right, copper island bottom-left, small hole in copper near bottom-cente"
+      },
+      "nanoMs": 714,
+      "superMs": 1945
+    },
+    {
+      "id": "90100000_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.9,
+        "where": "mousebite on left edge"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "left edge notch and small white hole in copper"
+      },
+      "nanoMs": 687,
+      "superMs": 937
+    },
+    {
+      "id": "90100000_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "insufficient image to determine defect status"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible difference between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 558,
+      "superMs": 892
+    },
+    {
+      "id": "90100000_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "short detected in the area under the magnifying glass"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple small defects: top-left corner notch (mousebite), isolated speck above circle (copper), small gap on circle left edge (open/pin-hole), notch on circle right edge (mousebite), jagged trace edg"
+      },
+      "nanoMs": 1007,
+      "superMs": 1665
+    },
+    {
+      "id": "90100000_r3c2",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "spurious copper protrusion on test board"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on top edge of bottom pad"
+      },
+      "nanoMs": 557,
+      "superMs": 793
+    },
+    {
+      "id": "90100000_r3c3",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "white speckle on black copper trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "diagonal trace has a white gap breaking the copper path"
+      },
+      "nanoMs": 687,
+      "superMs": 1251
+    },
+    {
+      "id": "90100032_r1c1",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the circle and the hexagon"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-left corner has a small copper spur; a thin copper bridge connects the left pad to the adjacent trace"
+      },
+      "nanoMs": 806,
+      "superMs": 968
+    },
+    {
+      "id": "90100032_r1c2",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board). Image 2: the same tile of the board under test."
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Multiple defects visible: broken trace near top-left, bite-shaped notch on right edge trace, thin copper protrusion near center-bottom, copper island bottom-right, small hole in copper near center"
+      },
+      "nanoMs": 863,
+      "superMs": 1389
+    },
+    {
+      "id": "90100032_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "defect-free golden template tile of a printed circuit board (binarised, black = copper, white = bare board). Image 2: the same tile of the board under test."
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 694,
+      "superMs": 796
+    },
+    {
+      "id": "90100032_r2c1",
+      "label": "defect",
+      "types": [
+        "copper",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on left circle"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "small white hole inside the left pad"
+      },
+      "nanoMs": 690,
+      "superMs": 976
+    },
+    {
+      "id": "90100032_r2c2",
+      "label": "defect",
+      "types": [
+        "copper",
+        "open",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the circle and the hexagon"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-left corner has a small copper spur; vertical trace near center-right has a small copper island/bridge"
+      },
+      "nanoMs": 812,
+      "superMs": 1192
+    },
+    {
+      "id": "90100032_r2c3",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.85,
+        "where": "Left side: trace broken near bottom-left corner; small copper protrusion on the same trace near the break."
+      },
+      "nanoMs": 601,
+      "superMs": 1065
+    },
+    {
+      "id": "90100032_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on the right side of the tile"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top-left pad has a white pin-hole; isolated black speck above board is spurious copper; small black protrusion on right-side trace near center is a spur"
+      },
+      "nanoMs": 1006,
+      "superMs": 4711
+    },
+    {
+      "id": "90100032_r3c2",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open"
+        ],
+        "confidence": 0.95,
+        "where": "vertical trace near right side has a break"
+      },
+      "nanoMs": 3491,
+      "superMs": 2358
+    },
+    {
+      "id": "90100032_r3c3",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between the leftmost and middle traces"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "left edge near top: small copper protrusion bridging toward the vertical trace"
+      },
+      "nanoMs": 1266,
+      "superMs": 907
+    },
+    {
+      "id": "90100065_r1c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "white pixel on copper in left eye"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "left pad has a small white hole on its left edge"
+      },
+      "nanoMs": 795,
+      "superMs": 1098
+    },
+    {
+      "id": "90100065_r1c2",
+      "label": "defect",
+      "types": [
+        "pin-hole",
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite in bottom-left pad"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "left pad has a white notch (pin-hole); right vertical trace has a small copper dot (spurious copper)"
+      },
+      "nanoMs": 819,
+      "superMs": 1328
+    },
+    {
+      "id": "90100065_r1c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.9,
+        "where": "right side copper island not present in template"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "right vertical trace has jagged edge and small copper islands"
+      },
+      "nanoMs": 905,
+      "superMs": 989
+    },
+    {
+      "id": "90100065_r2c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no defects detected"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "top edge: small copper protrusion above the main trace"
+      },
+      "nanoMs": 718,
+      "superMs": 46734
+    },
+    {
+      "id": "90100065_r2c2",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "left eye of PCB has mousebite"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "left pad has a small white hole on its left edge"
+      },
+      "nanoMs": 45411,
+      "superMs": 44523
+    },
+    {
+      "id": "90100065_r2c3",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "no visible defects in copper patterns"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.98,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 45691,
+      "superMs": 96532
+    },
+    {
+      "id": "90100065_r3c1",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "mousebite on top-left trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Top-left pad has a white gap (open) and a small white notch (mousebite); second pad down has a white gap (open); isolated white speck near top-left pad (spur); small white dot below second pad (pin-ho"
+      },
+      "nanoMs": 58692,
+      "superMs": 58403
+    },
+    {
+      "id": "90100065_r3c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short and copper island on right side"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small copper protrusion on the upper trace near the pad"
+      },
+      "nanoMs": 57132,
+      "superMs": 56061
+    },
+    {
+      "id": "90100065_r3c3",
+      "label": "defect",
+      "types": [
+        "short"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "unwanted copper bridge between conductors"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "open",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "near the left pad, the diagonal trace is broken and a thin copper spur protrudes from the pad"
+      },
+      "nanoMs": 4826,
+      "superMs": 3768
+    },
+    {
+      "id": "92000115_r1c1",
+      "label": "boundary",
+      "types": [],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "two spurs on right"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-right corner: two small white islands (spurious copper) and one tiny white dot (pin-hole) in black copper region"
+      },
+      "nanoMs": 819,
+      "superMs": 1285
+    },
+    {
+      "id": "92000115_r1c2",
+      "label": "defect",
+      "types": [
+        "open"
+      ],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test board"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-left corner of left vertical trace"
+      },
+      "nanoMs": 931,
+      "superMs": 940
+    },
+    {
+      "id": "92000115_r1c3",
+      "label": "defect",
+      "types": [
+        "spur"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small spur on lower left copper area"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion below the bottom edge of the top-left rectangular pad"
+      },
+      "nanoMs": 1040,
+      "superMs": 1132
+    },
+    {
+      "id": "92000115_r2c1",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite"
+        ],
+        "confidence": 0.9,
+        "where": "mousebite on the left side of the trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the upper-left edge of the central white trace"
+      },
+      "nanoMs": 868,
+      "superMs": 931
+    },
+    {
+      "id": "92000115_r2c2",
+      "label": "defect",
+      "types": [
+        "open",
+        "pin-hole"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "two copper dots on the right side of the white bar, one of which is a spur, the other a copper island"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "pin-hole"
+        ],
+        "confidence": 0.95,
+        "where": "bottom-right corner: two small white dots (pin-holes) and top-left corner: extra white notch (copper/spurious copper)"
+      },
+      "nanoMs": 905,
+      "superMs": 1163
+    },
+    {
+      "id": "92000115_r2c3",
+      "label": "defect",
+      "types": [
+        "mousebite"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small copper spur on the right side of the trace"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "small copper protrusion on the right edge of the vertical trace near the middle"
+      },
+      "nanoMs": 786,
+      "superMs": 2294
+    },
+    {
+      "id": "92000115_r3c1",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "mousebite",
+          "short"
+        ],
+        "confidence": 0.95,
+        "where": "short between top-left and top-right conductors, mousebite on bottom-left conductor"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper",
+          "open",
+          "pin-hole",
+          "spur"
+        ],
+        "confidence": 0.95,
+        "where": "Top-right pad has a small copper dot (spur/pin-hole); vertical trace near top center is broken (open); bottom center has two small copper islands (spurious copper); bottom-right trace edge has a small"
+      },
+      "nanoMs": 1289,
+      "superMs": 1606
+    },
+    {
+      "id": "92000115_r3c2",
+      "label": "clean",
+      "types": [],
+      "nano": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.99,
+        "where": "no differences between template and test tile"
+      },
+      "super": {
+        "verdict": "clean",
+        "types": [],
+        "confidence": 0.95,
+        "where": "No visible differences between template and board under test within inspection tolerance."
+      },
+      "nanoMs": 692,
+      "superMs": 1056
+    },
+    {
+      "id": "92000115_r3c3",
+      "label": "defect",
+      "types": [
+        "copper"
+      ],
+      "nano": {
+        "verdict": "defect",
+        "types": [
+          "spur"
+        ],
+        "confidence": 0.9,
+        "where": "small spur on left side of center"
+      },
+      "super": {
+        "verdict": "defect",
+        "types": [
+          "copper"
+        ],
+        "confidence": 0.95,
+        "where": "small curved copper island in center white area"
+      },
+      "nanoMs": 710,
+      "superMs": 1250
+    }
+  ]
+}
