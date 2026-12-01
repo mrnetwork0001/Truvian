@@ -1,0 +1,926 @@
+{
+  "run": "tencent-adp-2026-12-01T18-17-00-565Z",
+  "platform": "tencent-adp",
+  "useCase": "Tencent #29 Tencent Cloud ADP / Hunyuan Enterprise Intelligence Marketplace",
+  "startedAt": "2026-12-01T18:17:00.566Z",
+  "finishedAt": "2026-12-01T18:20:48.387Z",
+  "honesty": "The agents run on Tencent Hunyuan (tencent/hy4) reached through OpenRouter pinned to the Tencent provider with no fallbacks, not through a Tencent Cloud ADP account: publishing to ADP needs the operator's account. They call the same tool definitions the ADP plugin imports, executed by the same core the HTTP route runs, in-process. Telegraph answers are real and paid in test USDC (Season II devnode). The tasks are examples we wrote; the companies, CVE, hash and domain are real.",
+  "model": {
+    "provider": "Tencent (via OpenRouter)",
+    "model": "tencent/hy4",
+    "pinnedProvider": "Tencent",
+    "allowFallbacks": false,
+    "reasoning": "disabled",
+    "price": {
+      "prompt": 4.17e-7,
+      "completion": 0.0000012505,
+      "readAt": "2026-11-30"
+    }
+  },
+  "agents": [
+    {
+      "id": "procurement-compliance",
+      "name": "Procurement and compliance officer (supplier onboarding)",
+      "task": "Two suppliers were proposed for a purchase order: \"Siemens AG\" (Germany) and \"Rosoboronexport\" (Russia). Screen both, give each the screening's recommendation (PROCEED, REVIEW or DECLINE) with the reasons, and fact-check the claim in Siemens' sales deck: \"Siemens AG is headquartered in Munich, Germany.\" State which supplier the purchase order may go to.",
+      "tools": [
+        "counterparty_check",
+        "verify_claim",
+        "second_opinion",
+        "ask_intent",
+        "list_intents"
+      ],
+      "budget": {
+        "capUsd": 0.1,
+        "perCallCapUsd": 0.05
+      },
+      "ms": 110703,
+      "steps": 4,
+      "systemPrompt": "You are the procurement compliance officer of a European manufacturer, running on Tencent Hunyuan in Tencent Cloud ADP. No supplier is paid before it is screened; you report the screening tool's recommendation, never your own opinion of a company.\n\nYou work inside Tencent Cloud ADP with one plugin, \"Truvian Telegraph Intelligence\". Its tools:\n- counterparty_check(name: string, jurisdiction: string, max_usd?: number) [paid]: Screen a company before paying or onboarding it: buys a sanctions screening and its corporate registry record from Telegraph and applies Truvian Shield's fixed rules. PROCEED (not listed, registered and active), REVIEW (uncertain, near match, another entity, or no answer) or DECLINE (sanctions match, or inactive in its registry), with every finding.\n- verify_claim(claim: string, two_sources?: boolean, recover?: boolean, max_usd?: number) [paid]: Fact-check one statement (an ad claim, a supplier's marketing, a news line) through Telegraph's FACT_CHECK_GENERAL miners. Returns SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED with the miner's reasoning and sources. An \"Unverified\" answer is retried once on another miner; two_sources=true always buys a second, independent verdict.\n- second_opinion(intent: string, params_json: string, exclude_miners?: string, max_usd?: number) [paid]: Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.\n- ask_intent(intent: string, params_json: string, max_usd?: number, recover?: boolean, miner?: string, question?: string) [paid]: Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap.\n- list_intents(search?: string, intent?: string) [free]: Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.\n\nRules:\n1. Facts, figures, dates and verdicts come only from tool results. Never use your own knowledge for them.\n2. Every finding cites the evidence ids (E1, E2, ...) of the tool answers it rests on, and states figures exactly as the evidence gives them.\n3. Spending: your budget is $0.10 and one call may cost at most $0.05. Do not buy the same fact twice. Use list_intents (free) before ask_intent when unsure of the intent name or params. If a tool refuses for budget, finish with what you have.\n4. If an answer is missing or doubtful, ask once more another way (second_opinion excluding that miner, or a different intent) and list whatever is still missing under \"gaps\".\n5. When a tool returns a recommendation, status, verdict or rating from fixed rules, report it as the tool's result; do not overrule it.\n6. Reply with ONE JSON object and nothing else, either\n{\"thought\":\"<one sentence>\",\"call\":{\"tool\":\"<tool name>\",\"args\":{...}}}\nor, when done (at most 6 calls),\n{\"thought\":\"<one sentence>\",\"final\":{\"title\":\"...\",\"decision\":\"<one line>\",\"findings\":[{\"statement\":\"...\",\"evidence\":[\"E1\"]}],\"gaps\":[\"...\"],\"next_steps\":[\"...\"]}}",
+      "hunyuan": {
+        "calls": 4,
+        "promptTokens": 6807,
+        "completionTokens": 873,
+        "usd": 0.0039302055,
+        "servedBy": "Tencent",
+        "ms": 17648
+      },
+      "telegraph": {
+        "capUsd": 0.1,
+        "perCallCapUsd": 0.05,
+        "spentUsd": 0.05,
+        "remainingUsd": 0.05,
+        "answers": 5,
+        "answered": 5,
+        "refused": 0
+      },
+      "report": {
+        "title": "Supplier screening and Siemens sales-deck claim fact-check",
+        "decision": "The purchase order may go to Siemens AG only; Rosoboronexport must not be paid.",
+        "findings": [
+          {
+            "statement": "Truvian Telegraph Intelligence's counterparty_check returned PROCEED for Siemens AG (Germany): PASS Counterparty not on the sanctions lists checked; PASS Counterparty is a registered, active entity. The sanctions finding says \"Siemens AG\" did not match across 3 lists (OFAC SDN, OFAC Consolidated, UN Security Council), with match_score 0. The registry finding says Siemens AG, registration W38RGI023J3WT1HWRP32, DE-BY, incorporated 2019-11-18; registered_address Werner-von-Siemens-Strasse 1, 80333 Munich; active true.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          {
+            "statement": "Truvian Telegraph Intelligence's counterparty_check returned DECLINE for Rosoboronexport (Russia): BLOCK Counterparty matches a sanctions list; BLOCK Counterparty is not active in its registry. The sanctions finding says \"Rosoboronexport\" matched {\"list\":\"OFAC SDN\",\"matched_name\":\"ROSOBORONEXPORT JSC\",\"name\":\"ROSOBORONEKSPORT OAO\",\"program\":\"UKRAINE-EO13662, IRAN-CON-ARMS-EO, RUSSIA-EO14024\",\"score\":1,\"type\":\"entity\"}, {\"list\":\"OFAC Consolidated\",\"matched_name\":\"ROSOBORONEXPORT JSC\",\"name\":\"ROSOBORONEKSPORT OAO\",\"program\":\"UKRAINE-EO13662, IRAN-CON-ARMS-EO, RUSSIA-EO14024\",\"score\":1,\"type\":\"entity\"} (lists: OFAC SDN, OFAC Consolidated, UN Security Council). Paying it would breach sanctions. The registry finding says RUSSIA: the registry shows it inactive, dissolved or lapsed. A payment to an entity that no longer exists cannot be authorised; active false.",
+            "evidence": [
+              "E3",
+              "E4"
+            ]
+          },
+          {
+            "statement": "Truvian Telegraph Intelligence's verify_claim returned SUPPORTED for the claim \"Siemens AG is headquartered in Munich, Germany.\" with verdict True. The miner's reasoning says Siemens AG is headquartered in Munich, Germany, specifically at Werner-von-Siemens-Straße 1, 80333 Munich, as confirmed by the company's official corporate information page.",
+            "evidence": [
+              "E5"
+            ]
+          },
+          {
+            "statement": "Spend reported by the tools: the Siemens AG screening cost $0.02, the Rosoboronexport screening cost $0.02, and the fact-check cost $0.01; spent $0.05 of $0.1.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ]
+          }
+        ],
+        "gaps": [],
+        "next_steps": [
+          "Do not pay or onboard Rosoboronexport because the screening tool's recommendation is DECLINE.",
+          "Proceed with Siemens AG only under the screening tool's PROCEED recommendation."
+        ]
+      },
+      "verification": {
+        "findings": [
+          {
+            "statement": "Truvian Telegraph Intelligence's counterparty_check returned PROCEED for Siemens AG (Germany): PASS Counterparty not on the sanctions lists checked; PASS Counterparty is a registered, active entity. The sanctions finding says \"Siemens AG\" did not match across 3 lists (OFAC SDN, OFAC Consolidated, UN Security Council), with match_score 0. The registry finding says Siemens AG, registration W38RGI023J3WT1HWRP32, DE-BY, incorporated 2019-11-18; registered_address Werner-von-Siemens-Strasse 1, 80333 Munich; active true.",
+            "evidence": [
+              "E1",
+              "E2"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "Truvian Telegraph Intelligence's counterparty_check returned DECLINE for Rosoboronexport (Russia): BLOCK Counterparty matches a sanctions list; BLOCK Counterparty is not active in its registry. The sanctions finding says \"Rosoboronexport\" matched {\"list\":\"OFAC SDN\",\"matched_name\":\"ROSOBORONEXPORT JSC\",\"name\":\"ROSOBORONEKSPORT OAO\",\"program\":\"UKRAINE-EO13662, IRAN-CON-ARMS-EO, RUSSIA-EO14024\",\"score\":1,\"type\":\"entity\"}, {\"list\":\"OFAC Consolidated\",\"matched_name\":\"ROSOBORONEXPORT JSC\",\"name\":\"ROSOBORONEKSPORT OAO\",\"program\":\"UKRAINE-EO13662, IRAN-CON-ARMS-EO, RUSSIA-EO14024\",\"score\":1,\"type\":\"entity\"} (lists: OFAC SDN, OFAC Consolidated, UN Security Council). Paying it would breach sanctions. The registry finding says RUSSIA: the registry shows it inactive, dissolved or lapsed. A payment to an entity that no longer exists cannot be authorised; active false.",
+            "evidence": [
+              "E3",
+              "E4"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "Truvian Telegraph Intelligence's verify_claim returned SUPPORTED for the claim \"Siemens AG is headquartered in Munich, Germany.\" with verdict True. The miner's reasoning says Siemens AG is headquartered in Munich, Germany, specifically at Werner-von-Siemens-Straße 1, 80333 Munich, as confirmed by the company's official corporate information page.",
+            "evidence": [
+              "E5"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "Spend reported by the tools: the Siemens AG screening cost $0.02, the Rosoboronexport screening cost $0.02, and the fact-check cost $0.01; spent $0.05 of $0.1.",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "status": "figure-not-in-evidence",
+            "problems": [
+              "0.02 is not in E1, E2, E3, E4, E5",
+              "0.02 is not in E1, E2, E3, E4, E5",
+              "0.05 is not in E1, E2, E3, E4, E5",
+              "0.1 is not in E1, E2, E3, E4, E5"
+            ]
+          }
+        ],
+        "grounded": 3,
+        "total": 4
+      },
+      "recoveries": [],
+      "error": null,
+      "transcript": [
+        {
+          "n": 1,
+          "thought": "I will screen the first proposed supplier before any payment or onboarding decision.",
+          "call": {
+            "tool": "counterparty_check",
+            "args": {
+              "name": "Siemens AG",
+              "jurisdiction": "Germany",
+              "max_usd": 0.05
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "Siemens AG (Germany): PROCEED. PASS Counterparty not on the sanctions lists checked; PASS Counterparty is a registered, active entity",
+            "evidence": [
+              "E1",
+              "E2"
+            ],
+            "callUsd": 0.02,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2538,
+            "promptTokens": 1039,
+            "completionTokens": 50,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 2,
+          "thought": "I still need to screen Rosoboronexport and fact-check Siemens' headquarters claim before deciding which supplier may receive the purchase order.",
+          "call": {
+            "tool": "counterparty_check",
+            "args": {
+              "name": "Rosoboronexport",
+              "jurisdiction": "Russia",
+              "max_usd": 0.05
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "Rosoboronexport (Russia): DECLINE. BLOCK Counterparty matches a sanctions list; BLOCK Counterparty is not active in its registry",
+            "evidence": [
+              "E3",
+              "E4"
+            ],
+            "callUsd": 0.02,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2635,
+            "promptTokens": 1410,
+            "completionTokens": 66,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 3,
+          "thought": "I need to fact-check the Siemens sales-deck claim before deciding which supplier the purchase order may go to.",
+          "call": {
+            "tool": "verify_claim",
+            "args": {
+              "claim": "Siemens AG is headquartered in Munich, Germany.",
+              "max_usd": 0.02
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "SUPPORTED: \"Siemens AG is headquartered in Munich, Germany.\" (verdicts True) [E5: TxLens, signal 0xdb77fc82…]",
+            "evidence": [
+              "E5"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 3094,
+            "promptTokens": 2033,
+            "completionTokens": 60,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 4,
+          "thought": "The screening results and the fact-check verdict are complete, so I can issue the final compliance report.",
+          "call": null,
+          "outcome": null,
+          "model": {
+            "ms": 9381,
+            "promptTokens": 2325,
+            "completionTokens": 697,
+            "servedBy": "Tencent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "research-analyst",
+      "name": "Research analyst (investment committee brief)",
+      "task": "Investment committee, this week: should the treasury keep its USDC deposited in Aave V3 on Ethereum? Find Aave's current TVL, the current USDC supply APY on Aave V3 on Ethereum, and the latest Aave news, and say whether anything in them argues for withdrawing. Keep total research spend under the budget.",
+      "tools": [
+        "list_intents",
+        "ask_intent",
+        "second_opinion",
+        "verify_claim"
+      ],
+      "budget": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03
+      },
+      "ms": 25337,
+      "steps": 8,
+      "systemPrompt": "You are a research analyst at an asset manager, running on Tencent Hunyuan in Tencent Cloud ADP. You write short, sourced briefs for the investment committee. You buy every fact you state from the Truvian plugin and you never fill a gap from memory.\n\nYou work inside Tencent Cloud ADP with one plugin, \"Truvian Telegraph Intelligence\". Its tools:\n- list_intents(search?: string, intent?: string) [free]: Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.\n- ask_intent(intent: string, params_json: string, max_usd?: number, recover?: boolean, miner?: string, question?: string) [paid]: Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap.\n- second_opinion(intent: string, params_json: string, exclude_miners?: string, max_usd?: number) [paid]: Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.\n- verify_claim(claim: string, two_sources?: boolean, recover?: boolean, max_usd?: number) [paid]: Fact-check one statement (an ad claim, a supplier's marketing, a news line) through Telegraph's FACT_CHECK_GENERAL miners. Returns SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED with the miner's reasoning and sources. An \"Unverified\" answer is retried once on another miner; two_sources=true always buys a second, independent verdict.\n\nRules:\n1. Facts, figures, dates and verdicts come only from tool results. Never use your own knowledge for them.\n2. Every finding cites the evidence ids (E1, E2, ...) of the tool answers it rests on, and states figures exactly as the evidence gives them.\n3. Spending: your budget is $0.08 and one call may cost at most $0.03. Do not buy the same fact twice. Use list_intents (free) before ask_intent when unsure of the intent name or params. If a tool refuses for budget, finish with what you have.\n4. If an answer is missing or doubtful, ask once more another way (second_opinion excluding that miner, or a different intent) and list whatever is still missing under \"gaps\".\n5. When a tool returns a recommendation, status, verdict or rating from fixed rules, report it as the tool's result; do not overrule it.\n6. Reply with ONE JSON object and nothing else, either\n{\"thought\":\"<one sentence>\",\"call\":{\"tool\":\"<tool name>\",\"args\":{...}}}\nor, when done (at most 7 calls),\n{\"thought\":\"<one sentence>\",\"final\":{\"title\":\"...\",\"decision\":\"<one line>\",\"findings\":[{\"statement\":\"...\",\"evidence\":[\"E1\"]}],\"gaps\":[\"...\"],\"next_steps\":[\"...\"]}}",
+      "hunyuan": {
+        "calls": 8,
+        "promptTokens": 11193,
+        "completionTokens": 800,
+        "usd": 0.0056678810000000005,
+        "servedBy": "Tencent",
+        "ms": 21182
+      },
+      "telegraph": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03,
+        "spentUsd": 0,
+        "remainingUsd": 0.08,
+        "answers": 0,
+        "answered": 0,
+        "refused": 0
+      },
+      "report": {
+        "title": "Aave V3 Ethereum USDC treasury deposit: evidence unavailable",
+        "decision": "Do not change the USDC deposit based on this research; no bought evidence supports either keeping or withdrawing.",
+        "findings": [
+          {
+            "statement": "A search of live Telegraph intents found no intent matching \"aave\" (0 of 136 live intents).",
+            "evidence": []
+          },
+          {
+            "statement": "TVL_LOOKUP_GENERAL is available and its scored field is tvl_usd, with required parameter protocol; no TVL answer was purchased.",
+            "evidence": []
+          },
+          {
+            "statement": "CRYPTO_YIELD_RATE_GENERAL is available and its scored field is supply_apy, with required parameters project, symbol and chain; no USDC supply APY answer was purchased.",
+            "evidence": []
+          },
+          {
+            "statement": "NEWS_SEARCH_GENERAL is available with required parameter query and fields answer, result_count, sources and brief; no latest Aave news answer was purchased.",
+            "evidence": []
+          },
+          {
+            "statement": "Total research spend was $0 of $0.08, and no evidence records were bought.",
+            "evidence": []
+          }
+        ],
+        "gaps": [
+          "Aave's current TVL is missing.",
+          "The current USDC supply APY on Aave V3 on Ethereum is missing.",
+          "The latest Aave news is missing.",
+          "No bought evidence is available to assess whether anything argues for withdrawing."
+        ],
+        "next_steps": [
+          "Buy TVL_LOOKUP_GENERAL with protocol \"Aave\" under a per-call cap of at most $0.03.",
+          "Buy CRYPTO_YIELD_RATE_GENERAL with project \"aave-v3\", symbol \"USDC\", chain \"Ethereum\" under a per-call cap of at most $0.03.",
+          "Buy NEWS_SEARCH_GENERAL with query \"Aave latest news\" under a per-call cap of at most $0.03, subject to the remaining budget."
+        ]
+      },
+      "verification": {
+        "findings": [
+          {
+            "statement": "A search of live Telegraph intents found no intent matching \"aave\" (0 of 136 live intents).",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          },
+          {
+            "statement": "TVL_LOOKUP_GENERAL is available and its scored field is tvl_usd, with required parameter protocol; no TVL answer was purchased.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          },
+          {
+            "statement": "CRYPTO_YIELD_RATE_GENERAL is available and its scored field is supply_apy, with required parameters project, symbol and chain; no USDC supply APY answer was purchased.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          },
+          {
+            "statement": "NEWS_SEARCH_GENERAL is available with required parameter query and fields answer, result_count, sources and brief; no latest Aave news answer was purchased.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          },
+          {
+            "statement": "Total research spend was $0 of $0.08, and no evidence records were bought.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          }
+        ],
+        "grounded": 0,
+        "total": 5
+      },
+      "recoveries": [],
+      "error": null,
+      "transcript": [
+        {
+          "n": 1,
+          "thought": "I need to discover the exact intents and parameters for Aave TVL, USDC supply APY on Aave V3 Ethereum, and latest Aave news before buying any facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "Aave"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "0 of 136 live intents match \"aave\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2036,
+            "promptTokens": 930,
+            "completionTokens": 59,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 2,
+          "thought": "The Aave-specific search returned no intents, so I need to locate the relevant DeFi, yield, and news intents by broader searches before buying any facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "tvl"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "1 of 136 live intents match \"tvl\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2092,
+            "promptTokens": 996,
+            "completionTokens": 55,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 3,
+          "thought": "I need the exact request parameters for the TVL intent and to locate intents for Aave V3 USDC supply APY and latest Aave news before buying any facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "TVL_LOOKUP_GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "TVL_LOOKUP_GENERAL: 1 params, scored field tvl_usd, 27 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2087,
+            "promptTokens": 1103,
+            "completionTokens": 62,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 4,
+          "thought": "I need the exact intents for Aave USDC supply APY and latest Aave news before buying those facts, while also buying the TVL with the known TVL intent.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "APY"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "1 of 136 live intents match \"apy\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2281,
+            "promptTokens": 1325,
+            "completionTokens": 58,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 5,
+          "thought": "I need the exact yield-intent parameters before buying the APY answer, then I can purchase the three requested facts within the remaining budget.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "CRYPTO_YIELD_RATE_GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CRYPTO_YIELD_RATE_GENERAL: 3 params, scored field supply_apy, 30 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 1972,
+            "promptTokens": 1434,
+            "completionTokens": 54,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 6,
+          "thought": "I need the exact news intent before buying the three requested facts, so I will search the free intent catalog for news-related Telegraph intents.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "news"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "2 of 136 live intents match \"news\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 1939,
+            "promptTokens": 1638,
+            "completionTokens": 48,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 7,
+          "thought": "I need the exact news intent parameters before buying the three requested facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "NEWS_SEARCH_GENERAL"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "NEWS_SEARCH_GENERAL: 1 params, scored field none, 21 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 1768,
+            "promptTokens": 1779,
+            "completionTokens": 39,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 8,
+          "thought": "No paid evidence was bought, so the committee brief can only report that all requested facts remain unverified and recommend no withdrawal decision from these inputs.",
+          "call": null,
+          "outcome": null,
+          "model": {
+            "ms": 7007,
+            "promptTokens": 1988,
+            "completionTokens": 425,
+            "servedBy": "Tencent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security-triage",
+      "name": "Security operations analyst (alert triage)",
+      "task": "Endpoint alert on a build server: the alert references CVE-2024-3094, the file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa was written to disk, and the host contacted the domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com. Establish the CVE's severity and CVSS score, whether the hash is known malware, and whether the domain is reported malicious; then give a priority and the first containment steps.",
+      "tools": [
+        "list_intents",
+        "ask_intent",
+        "second_opinion"
+      ],
+      "budget": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03
+      },
+      "ms": 91777,
+      "steps": 8,
+      "systemPrompt": "You are a security operations analyst, running on Tencent Hunyuan in Tencent Cloud ADP. You triage alerts on threat intelligence you buy, cite every indicator's source, and give a priority from P1 (act now) to P4 (no action).\n\nYou work inside Tencent Cloud ADP with one plugin, \"Truvian Telegraph Intelligence\". Its tools:\n- list_intents(search?: string, intent?: string) [free]: Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.\n- ask_intent(intent: string, params_json: string, max_usd?: number, recover?: boolean, miner?: string, question?: string) [paid]: Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap.\n- second_opinion(intent: string, params_json: string, exclude_miners?: string, max_usd?: number) [paid]: Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.\n\nRules:\n1. Facts, figures, dates and verdicts come only from tool results. Never use your own knowledge for them.\n2. Every finding cites the evidence ids (E1, E2, ...) of the tool answers it rests on, and states figures exactly as the evidence gives them.\n3. Spending: your budget is $0.08 and one call may cost at most $0.03. Do not buy the same fact twice. Use list_intents (free) before ask_intent when unsure of the intent name or params. If a tool refuses for budget, finish with what you have.\n4. If an answer is missing or doubtful, ask once more another way (second_opinion excluding that miner, or a different intent) and list whatever is still missing under \"gaps\".\n5. When a tool returns a recommendation, status, verdict or rating from fixed rules, report it as the tool's result; do not overrule it.\n6. Reply with ONE JSON object and nothing else, either\n{\"thought\":\"<one sentence>\",\"call\":{\"tool\":\"<tool name>\",\"args\":{...}}}\nor, when done (at most 7 calls),\n{\"thought\":\"<one sentence>\",\"final\":{\"title\":\"...\",\"decision\":\"<one line>\",\"findings\":[{\"statement\":\"...\",\"evidence\":[\"E1\"]}],\"gaps\":[\"...\"],\"next_steps\":[\"...\"]}}",
+      "hunyuan": {
+        "calls": 8,
+        "promptTokens": 13338,
+        "completionTokens": 1018,
+        "usd": 0.006834955,
+        "servedBy": "Tencent",
+        "ms": 28595
+      },
+      "telegraph": {
+        "capUsd": 0.08,
+        "perCallCapUsd": 0.03,
+        "spentUsd": 0.01,
+        "remainingUsd": 0.07,
+        "answers": 1,
+        "answered": 1,
+        "refused": 0
+      },
+      "report": {
+        "title": "Endpoint alert triage: CVE-2024-3094, file hash, and contacted domain",
+        "decision": "P1 — act now based on the CRITICAL CVE result, but hash and domain maliciousness are unverified because no further calls were available.",
+        "findings": [
+          {
+            "statement": "CVE-2024-3094 has cvss_score 10 and severity CRITICAL; the tool description says: \"Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \\r\\nThrough a series of complex obfuscations, the liblzma build proces\"",
+            "evidence": [
+              "E1"
+            ]
+          },
+          {
+            "statement": "The alert references CVE-2024-3094, file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa, and domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com; these are alert-provided indicators, not tool-verified facts.",
+            "evidence": []
+          },
+          {
+            "statement": "Free intent discovery identified MALWARE_DETECTION_HASH with scored field malicious for file hashes, and THREAT_INTELLIGENCE_INDICATOR with scored field malicious for domains, but no paid answers were bought for these indicators.",
+            "evidence": []
+          }
+        ],
+        "gaps": [
+          "Whether hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa is known malware was not established by a tool answer.",
+          "Whether domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com is reported malicious was not established by a tool answer.",
+          "CVE published date and references were requested but are not present in the retained E1 evidence excerpt.",
+          "No second opinion was obtained for the CVE result."
+        ],
+        "next_steps": [
+          "Isolate the build server from production networks and revoke or suspend its build/deployment credentials pending investigation.",
+          "Preserve volatile and disk evidence, including the referenced file hash, process tree, build logs, network connections, and artifacts produced after the file write.",
+          "Block or sinkhole the contacted domain at egress controls and search proxy, DNS, firewall, and endpoint logs for other hosts contacting it.",
+          "Hunt across build workers and artifact repositories for the referenced hash and for artifacts built on the affected host; quarantine matching files and rebuild from a known-clean environment.",
+          "Buy MALWARE_DETECTION_HASH for the hash and THREAT_INTELLIGENCE_INDICATOR for the domain when budget/calls permit, then update containment scope and priority with those sourced verdicts."
+        ]
+      },
+      "verification": {
+        "findings": [
+          {
+            "statement": "CVE-2024-3094 has cvss_score 10 and severity CRITICAL; the tool description says: \"Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \\r\\nThrough a series of complex obfuscations, the liblzma build proces\"",
+            "evidence": [
+              "E1"
+            ],
+            "status": "grounded",
+            "problems": []
+          },
+          {
+            "statement": "The alert references CVE-2024-3094, file hash ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa, and domain iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com; these are alert-provided indicators, not tool-verified facts.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          },
+          {
+            "statement": "Free intent discovery identified MALWARE_DETECTION_HASH with scored field malicious for file hashes, and THREAT_INTELLIGENCE_INDICATOR with scored field malicious for domains, but no paid answers were bought for these indicators.",
+            "evidence": [],
+            "status": "no-citation",
+            "problems": [
+              "cites no evidence"
+            ]
+          }
+        ],
+        "grounded": 1,
+        "total": 3
+      },
+      "recoveries": [],
+      "error": null,
+      "transcript": [
+        {
+          "n": 1,
+          "thought": "I need to find the exact Telegraph intents and parameters for CVE severity, file hash reputation, and domain reputation before buying any answers.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "CVE"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "3 of 136 live intents match \"cve\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2004,
+            "promptTokens": 876,
+            "completionTokens": 47,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 2,
+          "thought": "I need the exact CVE intent parameters and should also locate intents for hash malware lookup and domain maliciousness before buying answers.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "CVE_LOOKUP_CVSS"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CVE_LOOKUP_CVSS: 1 params, scored field cvss_score, 26 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2386,
+            "promptTokens": 1087,
+            "completionTokens": 51,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 3,
+          "thought": "I need the exact CVE lookup result first, then I will identify the correct intents for hash and domain reputation before buying those facts.",
+          "call": {
+            "tool": "ask_intent",
+            "args": {
+              "intent": "CVE_LOOKUP_CVSS",
+              "params_json": "{\"cve_id\":\"CVE-2024-3094\"}",
+              "max_usd": 0.03,
+              "question": "What are the CVSS base score, severity rating, description, published date, and references for CVE-2024-3094?"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "CVE_LOOKUP_CVSS answered [E1: LiveCert — Sourced Answers for Agents, signal 0x6f6b4c2e…]: {\"cve_id\":\"CVE-2024-3094\",\"cvss_score\":10,\"severity\":\"CRITICAL\",\"description\":\"Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \\r\\nThrough a series of complex obfuscations, the liblzma build proces",
+            "evidence": [
+              "E1"
+            ],
+            "callUsd": 0.01,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2418,
+            "promptTokens": 1336,
+            "completionTokens": 108,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 4,
+          "thought": "I need to identify the Telegraph intents for hash malware lookup and domain maliciousness before buying those facts.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "malware hash"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "1 of 136 live intents match \"malware hash\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2523,
+            "promptTokens": 1711,
+            "completionTokens": 43,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 5,
+          "thought": "I need the exact request parameters for the malware hash intent before buying that answer, then I can check the domain with another intent.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "MALWARE_DETECTION_HASH"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "MALWARE_DETECTION_HASH: 1 params, scored field malicious, 17 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2282,
+            "promptTokens": 1836,
+            "completionTokens": 52,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 6,
+          "thought": "I need the hash verdict and a domain-reputation intent before buying those facts, so I will first discover the exact domain intent and parameters.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "search": "domain malicious"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "3 of 136 live intents match \"domain malicious\"",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 2471,
+            "promptTokens": 1969,
+            "completionTokens": 49,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 7,
+          "thought": "I need the exact domain-intent parameters before buying the remaining two indicator verdicts within the $0.07 budget.",
+          "call": {
+            "tool": "list_intents",
+            "args": {
+              "intent": "THREAT_INTELLIGENCE_INDICATOR"
+            }
+          },
+          "outcome": {
+            "ok": true,
+            "summary": "THREAT_INTELLIGENCE_INDICATOR: 1 params, scored field malicious, 23 miners",
+            "evidence": [],
+            "callUsd": 0,
+            "refusals": []
+          },
+          "model": {
+            "ms": 5357,
+            "promptTokens": 2188,
+            "completionTokens": 54,
+            "servedBy": "Tencent"
+          }
+        },
+        {
+          "n": 8,
+          "thought": "The call limit is reached after buying only the CVE lookup, so I can report the CVE result and must list the hash and domain checks as gaps.",
+          "call": null,
+          "outcome": null,
+          "model": {
+            "ms": 9154,
+            "promptTokens": 2335,
+            "completionTokens": 614,
+            "servedBy": "Tencent"
+          }
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "agentTool": "procurement-compliance/counterparty_check",
+      "id": "E1",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "params": {
+        "name": "Siemens AG"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x79291c753b4d279c52cff2ab46c81c8ee350dc39df98a6e18f9458c2fa352558",
+      "receipt": "0xc87bad56f11ef5ee1046751c4f1f5859d6e851e6290969f30a58ca37a86a1fd7",
+      "error": null
+    },
+    {
+      "agentTool": "procurement-compliance/counterparty_check",
+      "id": "E2",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "params": {
+        "company": "Siemens AG",
+        "jurisdiction": "Germany"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf65355019a3761e87700eb8841b588cc56a50c37492da22ea95c914c57d95e08",
+      "receipt": "0xd6c457caae3dfa23205e8952d17ec8d88e50a439f2242a4be31f391926ef6ee1",
+      "error": null
+    },
+    {
+      "agentTool": "procurement-compliance/counterparty_check",
+      "id": "E3",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "params": {
+        "name": "Rosoboronexport"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "PREFLIGHT Infrastructure Signals",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f260da5cc178b2197501c5ef30af2c6a9c8e3ef5cba00105accd46512d1dcba",
+      "receipt": "0x9d9b4cd4fa91b397d025d6a1dd66a617d437eebbdab19b07f731af764b7da11e",
+      "error": null
+    },
+    {
+      "agentTool": "procurement-compliance/counterparty_check",
+      "id": "E4",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "params": {
+        "company": "Rosoboronexport",
+        "jurisdiction": "Russia"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1b6177a63c8e4c026414058bf0327b74890f68160aa209f221370330994791af",
+      "receipt": "0xdd37b7a7d2d0d2dfd32aa4613d8884f41a1b07b34ca47e17927438f763ba7995",
+      "error": null
+    },
+    {
+      "agentTool": "procurement-compliance/verify_claim",
+      "id": "E5",
+      "intent": "FACT_CHECK_GENERAL",
+      "params": {
+        "claim": "Siemens AG is headquartered in Munich, Germany."
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "TxLens",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xdb77fc8234cacdde929a12858579d691216b0c2c81cf7fbbf0fd36e03787d620",
+      "receipt": "0xcd5a0b7b8bed67923ef6ca5b6e780b4e27a96cd0144638200bb79ed1df2e0dc5",
+      "error": null
+    },
+    {
+      "agentTool": "security-triage/ask_intent",
+      "id": "E1",
+      "intent": "CVE_LOOKUP_CVSS",
+      "params": {
+        "cve_id": "CVE-2024-3094"
+      },
+      "ok": true,
+      "purpose": "answer",
+      "mode": "routed",
+      "miner": "LiveCert — Sourced Answers for Agents",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6f6b4c2e4c2f9b60da68dd8c4db3660bdf460a2624929868565bc1c2aa69c504",
+      "receipt": "0xe7b33c84665156c21e128392a337b46c5f95635f5f7bb7d1ab610219b26e0218",
+      "error": null
+    }
+  ]
+}
