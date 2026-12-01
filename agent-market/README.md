@@ -114,3 +114,7 @@ maps to the most intents the flow can ask.
 ## Registered (1 Dec 2026)
 
 Truvian is ERC-8004 agent **11510** on Ethereum Sepolia: `register("https://truvian.xyz/agent-registration.json")` on the identity registry `0x8004A818BFB912233c491871b3d84c89A494BD9e`, sent from `0x72E01BA23b7403DEE97093F269fF4545C201db63`, transaction [`0x988c89ce…795c`](https://sepolia.etherscan.io/tx/0x988c89cefd0d1a6bc01a2f9bb813e1b606f57c81951d90e37f1a3c6cc2cf795c) (block 12,252,540, 20:45:48 UTC, 707,352 gas). The registration file is hosted at [`truvian.xyz/agent-registration.json`](https://truvian.xyz/agent-registration.json) rather than stored on chain (about a sixth of the gas of the data-URI version), and its `registrations[]` now names agent 11510. Script: `src/scripts/erc8004-register.ts` (simulates by default; `SEND=1` sends).
+
+## A live x402 purchase (1 Dec 2026)
+
+The loop closed with real payment: client `erc8004-agent-11510` paid Truvian's Monad gateway $0.02 in test USDC over x402 for `GAS_PRICE_GENERAL` (Ethereum): 0.073939 gwei, answered by PREFLIGHT Infrastructure Signals (rank 1), Telegraph escrow receipt `0x46c040e3…e6d1d4`, signal [`0x82132822…`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x821328226bf5a4d2e84cdd106202b4da3220592e84139d1da33828e76665f904), Monad payment `0xeb423527d96984884655b2617db6fc743c213ac3076ddc35e93b3b8f97111a59`. Record: [`runs/x402-purchase-2026-12-01.json`](runs/x402-purchase-2026-12-01.json). The buyer wallet is Truvian's own (`0x3010…C1CD`): this proves the loop, not outside demand.
