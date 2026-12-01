@@ -24,6 +24,8 @@ Two registrations, both in the public repository https://github.com/mrnetwork000
 | --- | --- | --- |
 | **6194** (node id 8453) | Six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification, pool liquidity; 14 EVM chains and Solana, read live over public JSON-RPC | `src/miner/`, descriptor `telegraph/truvian-miner.yaml` |
 | **6234** (node id 7676) | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Nemotron 3.5 Super 120B translates (Riva Translate 4B until 1 Dec) | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
+| **6266** (node id 7677) | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
+| **6267** (node id 7678) | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
 
 ## Track 2: WASM
 
@@ -170,7 +172,7 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 - Telegraph payer ledger: https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
 - Sales with both receipts: https://truvian.xyz/monad/v1/ledger, https://truvian.xyz/api/business
 - Acceptor job 10, every transaction: https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
-- Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234
+- Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234, https://devnode.telegraphprotocol.com/api/miners/6266, https://devnode.telegraphprotocol.com/api/miners/6267
 - Champion evaluators: https://anjoman.ai/dashboard/explore/wasm/312, https://anjoman.ai/dashboard/explore/wasm/316
 - Judges' table, with a run, check, break and reproduce step for each part: https://github.com/mrnetwork0001/Truvian#readme
 
@@ -181,7 +183,7 @@ Truvian Shield decides before money moves. Twelve desks buy each fact from Teleg
 - **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
 - **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
 - **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner on Nemotron, a NeMo Agent Toolkit agent buying from Telegraph (#23), and a benchmark of one translation task on NVIDIA, Tencent and ByteDance models with cost per fulfilled task (#22, #25, #32, #38)); ByteDance localisation of ads and listings into three markets, checked (#35, #36); a Hunyuan case investigator for customer disputes, insurance claims and security alerts (Tencent #30, #31, #33); RPC assurance across 26 public endpoints on three chains, and miner 6194 written up as a data provider (P2P.org #48, #49); network intelligence for retail and pharmacy estates on simulated Statseeker-format telemetry, with Truvian's own SLA and credit engine (Statseeker #39, #40, #41, #42, #44); stablecoin treasury, cross-chain settlement and ERC-8183 evaluated commerce (Ethereum #51, #54, #53). Full list, numbered as in the team's use cases: README, Sponsor use cases.
-- **Same repository:** two miners and two champion evaluators.
+- **Same repository:** four miners and two champion evaluators.
 - **Try it:** https://truvian.xyz, no wallet needed.
 - **Contribute:** https://github.com/mrnetwork0001/Truvian
 

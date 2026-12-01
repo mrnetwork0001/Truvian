@@ -190,3 +190,15 @@ above, which sent them unspaced; the live miner may share the key.
   the evaluation material is not submitted to the node's pool; four tasks
   through Telegraph are a sample, not a ranking; one run per system at
   temperature 0, no repeats.
+
+
+## Registered (1 Dec 2026)
+
+Both prepared providers are now on Telegraph, registered from the translation wallet `0x72E0…db63` (the wallet of 6234), descriptors pinned at commit `2723b2f`:
+
+| Registration | Node id | Model | Endpoint | Transaction | First paid ask (pinned, $0.01) |
+|---|---|---|---|---|---|
+| 6266 | 7677 | Tencent Hunyuan HY-MT2 7B | `https://miner.truvian.xyz/hunyuan/translate` | [`0x513438ee…`](https://sepolia.etherscan.io/tx/0x513438ee43084509967c93004c81e16ae41d4f2ba5cf5080a847baf75d2a0469) | receipt `0x8502ba663df6e1fd8332e9ee44249ed1de805588336421a8184ae5c20ddfaffc`, [signal](https://devnode.telegraphprotocol.com/engine/v1/signal/0xde06f5c0ae2d671200bef01b8ff64c4edd9c1203644da36313139f8c7cd9e4f6), 30.3 s |
+| 6267 | 7678 | ByteDance Seed 2.0 Lite | `https://miner.truvian.xyz/seed/translate` | [`0x7e02f5d1…`](https://sepolia.etherscan.io/tx/0x7e02f5d10cca12755f828b83e78c311b46e7b2027447876395e0ec49d02ca4b9) | receipt `0x3f08b87e7d0a76e57ac829f7b0c5750228988ceda05c4d4ed1813d5f425e0dde`, [signal](https://devnode.telegraphprotocol.com/engine/v1/signal/0xaadffcefeb06d1af702472c3e8cd85b67e2a750521635183338cf7bcd5655e9c), 10.0 s |
+
+Both were active on the node within about 20 minutes. The first asks were ours ("Payment is due within 30 days of the invoice date." into German); they are in their 7-day grace period, so they have no rank yet. Also on 1 Dec, miner 6234 itself moved from Riva Translate 4B, which had stopped answering our server, to Nemotron 3.5 Super 120B (`NIM_TRANSLATE_MODEL`).
