@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 import Fastify from 'fastify';
 import type { IntentRanking, TypedAnswer } from '../shield/telegraph.js';
 import { Desk, SpendGuard, ToolInputError, type TelegraphPort } from '../platforms/core.js';
-import { createTools, claimStatus, paramsOf } from '../platforms/tools.js';
+import { aboutToken, createTools, claimStatus, paramsOf } from '../platforms/tools.js';
 import { judgeClaim, judgeSupplyTelegraphOnly, supplyAgreement, tokenFlags, tokenRating, type ChainView } from '../platforms/tokenIntel.js';
 import { matchKey, parsePlatformKeys, registerPlatformRoutes } from '../platforms/routes.js';
 import { runAgent, verifyReport, figures, type AgentDef, type ChatFn } from '../platforms/agent.js';
@@ -211,6 +211,14 @@ t('token: supply claims are judged on the chain; Telegraph-only judgement uses t
   assert.equal(judgeClaim({ field: 'holders_count', value: '210000' }, sand, tg).verdict, 'TRUE');
   assert.equal(judgeClaim({ field: 'holders_count', value: '1' }, sand, { ...tg, holders: null }).verdict, 'UNVERIFIED');
   assert.equal(judgeSupplyTelegraphOnly({ field: 'total_supply', value: '3000000000' }, { ...tg, supply: 69_290_000_000 }), 'FALSE', 'a wrong miner figure misleads a Telegraph-only judgement');
+});
+
+t('token: an answer about another token is no evidence (USDC holders for a SAND question)', () => {
+  const sandAddr = '0x3845badAde8e6dFF049820680d1F14bD3903a5d0';
+  assert.match(aboutToken({ token: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', token_symbol: 'USDC', holders_count: 9651466 }, sandAddr, 'SAND') ?? '', /USDC/);
+  assert.equal(aboutToken({ token: sandAddr.toLowerCase(), holders_count: 1 }, sandAddr, 'SAND'), null);
+  assert.equal(aboutToken({ token: null, token_symbol: null, holders_count: 1 }, sandAddr, 'SAND'), null);
+  assert.match(aboutToken({ token_symbol: 'MANA' }, sandAddr, 'SAND') ?? '', /MANA/);
 });
 
 t('token: supply cross-check, flags and rating', () => {

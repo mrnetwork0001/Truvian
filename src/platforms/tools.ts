@@ -97,7 +97,19 @@ export function claimStatus(verdicts: string[]): ClaimStatus {
   return 'UNVERIFIED';
 }
 
-const ERC20_BALANCE = parseAbi(['function balanceOf(address) view returns (uint256)']);
+/**
+ * An answer that names another token is no evidence about this one (on 1 Dec a
+ * holder-count miner answered a SAND question with USDC's holders). Pure.
+ */
+export function aboutToken(f: Record<string, unknown>, address: string, symbol: string | null): string | null {
+  const t = typeof f.token === 'string' ? f.token.trim() : '';
+  if (/^0x[0-9a-fA-F]{40}$/.test(t) && t.toLowerCase() !== address.toLowerCase()) return `the answer is about ${t}${typeof f.token_symbol === 'string' ? ` (${f.token_symbol})` : ''}, not ${address}`;
+  const s = typeof f.token_symbol === 'string' ? f.token_symbol.trim() : '';
+  if (!t && s && symbol && s.toUpperCase() !== symbol.toUpperCase()) return `the answer is about ${s}, not ${symbol}`;
+  return null;
+}
+
+const ERC20_BALANCE =parseAbi(['function balanceOf(address) view returns (uint256)']);
 const PAY_CHAINS = ['ethereum', 'base', 'optimism', 'arbitrum'] as const;
 
 export function createTools(desk: Desk): Record<ToolName, ToolHandler> {
@@ -279,7 +291,7 @@ export function createTools(desk: Desk): Record<ToolName, ToolHandler> {
       const name = facts.name ?? facts.symbol ?? 'token';
       const asks: Array<Promise<AskResult> | null> = [
         desk.ask('token_intel', 'TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL', { token: `${name} (${facts.address}) on ${label}` }, { ...o, question: `What is the current total supply of ${name} (${facts.address}) on ${label}, in whole tokens?` }),
-        desk.ask('token_intel', 'TOKEN_HOLDER_COUNT_GENERAL', { token: facts.address, chain }, { ...o, question: `How many addresses hold ${name} (${facts.address}) on ${label}?` }),
+        desk.ask('token_intel', 'TOKEN_HOLDER_COUNT_GENERAL', { token: facts.address, chain }, { ...o, question: `How many addresses hold ${name} (${facts.address}) on ${label}?`, accept: (f) => aboutToken(f, facts.address, facts.symbol) }),
         facts.symbol ? desk.ask('token_intel', 'CRYPTO_PRICE_USD', { symbol: facts.symbol }, { ...o, question: `Price of ${facts.symbol} in USD` }) : null,
         pool ? desk.ask('token_intel', 'LIQUIDITY_DEPTH_VERIFY_GENERAL', { pool, chain }, { ...o, question: `Liquidity in USD of the DEX pool ${pool} on ${label}` }) : null,
         includeNews ? desk.ask('token_intel', 'NEWS_SEARCH_GENERAL', { query: `${name} (${facts.symbol ?? ''}) token` }, { ...o, question: `Latest news on ${name} (${facts.symbol ?? ''})` }) : null,

@@ -1,0 +1,255 @@
+{
+  "run": "minds-2026-12-01T20-17-49-264Z",
+  "kind": "full-profile",
+  "startedAt": "2026-12-01T20:17:49.265Z",
+  "finishedAt": "2026-12-01T20:20:14.401Z",
+  "honesty": "One token_intel call run locally through the skill's tool; Telegraph answers real, paid in test USDC (Season II devnode).",
+  "args": {
+    "chain": "ethereum",
+    "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+    "pool": "SAND/WETH Uniswap V3",
+    "include_news": true,
+    "wallets": [
+      "0x28C6c06298d514Db089934071355E5743bf21d60"
+    ]
+  },
+  "ms": 145136,
+  "envelope": {
+    "ok": true,
+    "tool": "token_intel",
+    "summary": "SAND on ethereum: CLEAR. Supply 3000000000 (chain, block 26537600; Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)); holders 9651466 [E1: ChainWire Sourced Token Holders, signal 0x5fd4ccf0…]; price unknown",
+    "result": {
+      "rating": "CLEAR",
+      "chain": {
+        "chain": "ethereum",
+        "address": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+        "block": "26537600",
+        "blockTime": "2026-12-01T20:17:47.000Z",
+        "symbol": "SAND",
+        "name": "SAND",
+        "decimals": 18,
+        "totalSupply": "3000000000",
+        "upgradeable": false,
+        "proxy": null,
+        "owner": null,
+        "source": "Ethereum JSON-RPC (Truvian chain registry, not Telegraph)"
+      },
+      "telegraph": {
+        "totalSupply": {
+          "answer": {
+            "total_supply": 3000000000
+          },
+          "usedEvidence": "E5",
+          "recovery": null,
+          "error": null
+        },
+        "holders": {
+          "answer": {
+            "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "chain": "ethereum",
+            "holders_count": 9651466,
+            "token_symbol": "USDC"
+          },
+          "usedEvidence": "E1",
+          "recovery": null,
+          "error": null
+        },
+        "price": {
+          "answer": null,
+          "usedEvidence": null,
+          "recovery": {
+            "reason": "The operation was aborted due to timeout",
+            "outcome": "not-attempted",
+            "detail": "could not read the ranking: The operation was aborted due to timeout"
+          },
+          "error": "The operation was aborted due to timeout"
+        },
+        "liquidity": {
+          "answer": null,
+          "usedEvidence": null,
+          "recovery": {
+            "reason": "The operation was aborted due to timeout",
+            "outcome": "not-attempted",
+            "detail": "could not read the ranking: The operation was aborted due to timeout"
+          },
+          "error": "The operation was aborted due to timeout"
+        },
+        "news": {
+          "answer": null,
+          "usedEvidence": null,
+          "recovery": {
+            "reason": "The operation was aborted due to timeout",
+            "outcome": "not-attempted",
+            "detail": "could not read the ranking: The operation was aborted due to timeout"
+          },
+          "error": "The operation was aborted due to timeout"
+        }
+      },
+      "supplyCheck": {
+        "status": "agrees",
+        "bps": 0,
+        "text": "Telegraph's 3000000000 agrees with the chain's 3000000000 (0.00 bps)"
+      },
+      "marketCapUsd": null,
+      "holdersCount": 9651466,
+      "priceUsd": null,
+      "liquidityUsd": null,
+      "walletShares": [
+        {
+          "address": "0x28C6c06298d514Db089934071355E5743bf21d60",
+          "whole": "3.00088098",
+          "pctOfSupply": 0
+        }
+      ],
+      "flags": [],
+      "claims": [],
+      "news": null,
+      "rule": "chain decides supply, decimals, upgradeability, owner and named-wallet balances; Telegraph supplies holders, price, liquidity and news and is cross-checked on supply; RISK if any risk flag, WATCH if any watch flag, else CLEAR"
+    },
+    "evidence": [
+      {
+        "id": "E1",
+        "tool": "token_intel",
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "params": {
+          "token": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
+          "chain": "ethereum"
+        },
+        "mode": "routed",
+        "purpose": "answer",
+        "ok": true,
+        "fields": {
+          "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "chain": "ethereum",
+          "holders_count": 9651466,
+          "token_symbol": "USDC"
+        },
+        "minerId": "73102",
+        "minerName": "ChainWire Sourced Token Holders",
+        "servedRank": 1,
+        "costUsd": 0.01,
+        "signalHash": "0x5fd4ccf071b6f452045ed59725bfa33db049876fa046316dee1fc98270629bea",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5fd4ccf071b6f452045ed59725bfa33db049876fa046316dee1fc98270629bea",
+        "receipt": {
+          "hash": "0x35e9aee6beb1f80dca4bc0c4d50080ef174b877f3550e03e247e9abbd47db90f",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "minerRegistration": "5065",
+          "amountUsd": 0.01,
+          "epoch": 96,
+          "rail": "escrow",
+          "settlement": "epoch"
+        },
+        "latencyMs": 15178,
+        "error": null,
+        "at": "2026-12-01T20:18:07.797Z"
+      },
+      {
+        "id": "E2",
+        "tool": "token_intel",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "SAND (SAND) token"
+        },
+        "mode": "routed",
+        "purpose": "answer",
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": 0,
+        "signalHash": null,
+        "signalUrl": null,
+        "receipt": null,
+        "latencyMs": 110501,
+        "error": "The operation was aborted due to timeout",
+        "at": "2026-12-01T20:19:43.166Z"
+      },
+      {
+        "id": "E3",
+        "tool": "token_intel",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "SAND"
+        },
+        "mode": "routed",
+        "purpose": "answer",
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": 0,
+        "signalHash": null,
+        "signalUrl": null,
+        "receipt": null,
+        "latencyMs": 110396,
+        "error": "The operation was aborted due to timeout",
+        "at": "2026-12-01T20:19:43.237Z"
+      },
+      {
+        "id": "E4",
+        "tool": "token_intel",
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "params": {
+          "pool": "SAND/WETH Uniswap V3",
+          "chain": "ethereum"
+        },
+        "mode": "routed",
+        "purpose": "answer",
+        "ok": false,
+        "fields": null,
+        "minerId": null,
+        "minerName": null,
+        "servedRank": null,
+        "costUsd": 0,
+        "signalHash": null,
+        "signalUrl": null,
+        "receipt": null,
+        "latencyMs": 110394,
+        "error": "The operation was aborted due to timeout",
+        "at": "2026-12-01T20:19:43.238Z"
+      },
+      {
+        "id": "E5",
+        "tool": "token_intel",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "SAND (0x3845badAde8e6dFF049820680d1F14bD3903a5d0) on Ethereum"
+        },
+        "mode": "routed",
+        "purpose": "answer",
+        "ok": true,
+        "fields": {
+          "total_supply": 3000000000
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "costUsd": 0.01,
+        "signalHash": "0x2a2946efe378479fc1f7927d2641c7fb3d6f8bdf698de6287039bd63e8e86913",
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2a2946efe378479fc1f7927d2641c7fb3d6f8bdf698de6287039bd63e8e86913",
+        "receipt": {
+          "hash": "0xcf326eaaff41efb2a5a07fc88752a3832c215f01b3095a51643d096ba29ad430",
+          "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+          "minerRegistration": "6121",
+          "amountUsd": 0.01,
+          "epoch": 96,
+          "rail": "escrow",
+          "settlement": "epoch"
+        },
+        "latencyMs": 139037,
+        "error": null,
+        "at": "2026-12-01T20:20:11.915Z"
+      }
+    ],
+    "spend": {
+      "callUsd": 0.02,
+      "sessionSpentUsd": 0.02,
+      "sessionCapUsd": 0.06,
+      "remainingUsd": 0.04,
+      "refusals": []
+    },
+    "network": "Telegraph devnode (Season II): answers are real miner answers about real facts, paid in test USDC from an escrow on Ethereum Sepolia"
+  }
+}
