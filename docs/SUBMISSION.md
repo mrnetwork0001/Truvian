@@ -100,7 +100,7 @@ Twelve desks are live on truvian.xyz, and each one returns a memo signed under E
 - **Selling to other agents** over three rails:
   - x402 on Base Sepolia.
   - x402 v2 on Monad testnet: 14 sales so far.
-  - Virtuals ACP on Base mainnet in real USDC: 4 jobs.
+  - Virtuals ACP on Base mainnet in real USDC: 5 jobs, all with our own test agents.
 
 **Use of Telegraph so far:** 260 Telegraph requests and $6.41 paid to Telegraph, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
 
