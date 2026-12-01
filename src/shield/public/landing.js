@@ -72,7 +72,7 @@
     if (!list) return;
     var rows = Array.prototype.slice.call(list.querySelectorAll('.uc'));
     var FIRST = 6;
-    var SP = [['all', 'All'], ['nvidia', 'NVIDIA'], ['tencent', 'Tencent'], ['bytedance', 'ByteDance'], ['statseeker', 'Statseeker'], ['p2p', 'P2P.org'], ['ethereum', 'Ethereum'], ['solana', 'Solana'], ['other', 'Virtuals · Monad · Animoca · agents'], ['missions', 'Telegraph missions']];
+    var SP = [['all', 'All'], ['nvidia', 'NVIDIA'], ['tencent', 'Tencent'], ['bytedance', 'ByteDance'], ['statseeker', 'Statseeker'], ['p2p', 'P2P.org'], ['ethereum', 'Ethereum'], ['solana', 'Solana'], ['other', 'Virtuals · Monad · Animoca · Alibaba · agents'], ['missions', 'Telegraph missions']];
     var tags = function (r) { return (r.getAttribute('data-sp') || '').split(/\s+/); };
     var chips = document.createElement('div');
     chips.className = 'uc-chips';
