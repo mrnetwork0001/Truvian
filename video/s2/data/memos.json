@@ -1,0 +1,1881 @@
+{
+ "readAt": "2026-12-01T05:14:29.857Z",
+ "Py5ehwTL": {
+  "id": "Py5ehwTL",
+  "memo": {
+   "version": "truvian-shield-memo/1",
+   "kind": "settlement-assurance",
+   "createdAt": "2026-11-25T11:14:45.288Z",
+   "input": {
+    "mode": "settlement",
+    "chain": "solana-devnet",
+    "token": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+    "pool": null,
+    "tradeUsd": null,
+    "issuer": "Garantex Europe OU",
+    "treasury": null,
+    "wallet": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz"
+   },
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "routing": "one routed ask per fact (POST /engine/ask with intent and params, paid from escrow); at most one more ask per fact, pinned to the next-best ranked miner, when the first answer is no evidence",
+    "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia. The payment itself: SPL transfer on Solana devnet.",
+    "note": "The payment is on Solana devnet; counterparty facts are bought through Telegraph; mint and balances are read directly from Solana devnet."
+   },
+   "chainReads": null,
+   "treasuryRead": null,
+   "purchases": [
+    {
+     "key": "sanctions",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "params": {
+      "name": "Garantex Europe OU"
+     },
+     "ok": true,
+     "fields": {
+      "name": "us_ofac_sdn",
+      "matched": true,
+      "matches": [
+       "GARANTEX EUROPE OU"
+      ],
+      "lists": [
+       "us_ofac_sdn"
+      ],
+      "match_score": 1
+     },
+     "fieldStatus": {
+      "name": "ok",
+      "matched": "ok",
+      "matches": "ok",
+      "lists": "ok",
+      "match_score": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 57676,
+     "minerId": "78004",
+     "minerName": "OpenSanctions US OFAC Index",
+     "signalHash": "0xb152750fe4038b371d9cc0a75970695c2ef76edf77fbd3769ebe57cd89ba0667",
+     "receipt": {
+      "hash": "0xada6814094283b895f124d9ecefec26830b01e97f5ff2ad1d83cfa26f8e25409",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "3829",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-25T11:14:46.389Z"
+    },
+    {
+     "key": "registry",
+     "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "params": {
+      "company": "Garantex Europe OU",
+      "jurisdiction": "Estonia"
+     },
+     "ok": true,
+     "fields": {
+      "legal_name": null,
+      "registration_id": null,
+      "active": false,
+      "jurisdiction": "ESTONIA",
+      "registered_address": null,
+      "incorporated": null
+     },
+     "fieldStatus": {
+      "legal_name": "missing",
+      "registration_id": "missing",
+      "active": "ok",
+      "jurisdiction": "ok",
+      "registered_address": "missing",
+      "incorporated": "missing"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 44517,
+     "minerId": "6164",
+     "minerName": "Praman Desk Compliance & Procurement Auditor",
+     "signalHash": "0x9619457091c62de3e4294796d426e5916cddebf33b2d0d476ec3f63858c695ee",
+     "receipt": {
+      "hash": "0x836cdb42a04f8db5ed7be4a3e7ce7485756c5b6bd3439a92f6b6dc3a854dbb56",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6169",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-25T11:14:46.389Z"
+    },
+    {
+     "key": "balance",
+     "intent": "WALLET_BALANCE_CHECK_GENERAL",
+     "params": {
+      "address": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "chain": "solana-devnet",
+      "token": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb"
+     },
+     "ok": true,
+     "fields": {
+      "address": null,
+      "chain": "solana-devnet",
+      "balance": null,
+      "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+      "as_of": "2026-11-25T11:15:29.022Z"
+     },
+     "fieldStatus": {
+      "address": "missing",
+      "chain": "ok",
+      "balance": "missing",
+      "token_symbol": "ok",
+      "as_of": "ok"
+     },
+     "costUsd": 0.02,
+     "latencyMs": 70588,
+     "minerId": "20260828",
+     "minerName": "PREFLIGHT Infrastructure Signals",
+     "signalHash": "0x24a1159539f46392e8677954095581270e2939bc76f13380c6efa09bba577bfc",
+     "receipt": {
+      "hash": "0x72463065c729b02e197280a4b9b4a85c99c69cafe4b295fc392ab474c7b04206",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "5311",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "secondOpinion": {
+      "reason": "The answer carried no balance (field status {\"address\":\"missing\",\"chain\":\"ok\",\"balance\":\"missing\",\"token_symbol\":\"ok\",\"as_of\":\"ok\"}); the funds check rests on the chain read.",
+      "reasonRule": "balance.missing",
+      "miner": {
+       "id": "9002",
+       "slug": "txlens",
+       "name": "TxLens",
+       "rank": 2,
+       "score": 0.9182,
+       "epoch": 53,
+       "priceUsd": 0.01
+      },
+      "used": false,
+      "outcome": "not used: it is no evidence either (Payer balance (Telegraph): no figure)",
+      "first": {
+       "ok": true,
+       "fields": {
+        "address": null,
+        "chain": "solana-devnet",
+        "balance": null,
+        "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "as_of": "2026-11-25T11:15:29.022Z"
+       },
+       "fieldStatus": {
+        "address": "missing",
+        "chain": "ok",
+        "balance": "missing",
+        "token_symbol": "ok",
+        "as_of": "ok"
+       },
+       "costUsd": 0.01,
+       "latencyMs": 54284,
+       "minerId": "20260828",
+       "minerName": "PREFLIGHT Infrastructure Signals",
+       "signalHash": "0x24a1159539f46392e8677954095581270e2939bc76f13380c6efa09bba577bfc",
+       "receipt": {
+        "hash": "0x72463065c729b02e197280a4b9b4a85c99c69cafe4b295fc392ab474c7b04206",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "5311",
+        "amountUsd": 0.01,
+        "epochId": 54,
+        "settlement": "epoch"
+       },
+       "servedRank": 1
+      },
+      "second": {
+       "ok": true,
+       "fields": {
+        "address": null,
+        "chain": null,
+        "balance": null,
+        "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "as_of": null
+       },
+       "fieldStatus": {
+        "address": "missing",
+        "chain": "rejected",
+        "balance": "missing",
+        "token_symbol": "ok",
+        "as_of": "missing"
+       },
+       "costUsd": 0.01,
+       "latencyMs": 16304,
+       "minerId": "9002",
+       "minerName": "TxLens",
+       "signalHash": "0x671b970bfd503d01abc98f85fd7dcb77cd14963d468869b67572632a070ef33a",
+       "receipt": {
+        "hash": "0x69229152675b805ad3e12b4c45a78b723aaa799fefe58f61feb815c7b7b1afa0",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "6121",
+        "amountUsd": 0.01,
+        "epochId": 54,
+        "settlement": "epoch"
+       }
+      }
+     },
+     "reused": false,
+     "boughtAt": "2026-11-25T11:14:46.389Z"
+    }
+   ],
+   "findings": [
+    {
+     "rule": "sanctions.match",
+     "severity": "block",
+     "title": "Counterparty matches a sanctions list",
+     "detail": "\"Garantex Europe OU\" matched GARANTEX EUROPE OU (lists: us_ofac_sdn). Paying it would breach sanctions.",
+     "source": "telegraph",
+     "evidence": [
+      "sanctions"
+     ]
+    },
+    {
+     "rule": "registry.inactive",
+     "severity": "block",
+     "title": "Counterparty is not active in its registry",
+     "detail": "ESTONIA: the registry shows it inactive, dissolved or lapsed. A payment to an entity that no longer exists cannot be authorised.",
+     "source": "telegraph",
+     "evidence": [
+      "registry"
+     ]
+    },
+    {
+     "rule": "mint.freeze_authority",
+     "severity": "info",
+     "title": "Issuer can freeze holders",
+     "detail": "Freeze authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can freeze any account holding this token, the recipient's included. Regulated stablecoins keep one; it is disclosed, not a fault.",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "mint.mint_authority",
+     "severity": "info",
+     "title": "Supply can grow",
+     "detail": "Mint authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can mint more tokens.",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "balance.missing",
+     "severity": "info",
+     "title": "Payer balance (Telegraph): no figure",
+     "detail": "The answer carried no balance (field status {\"address\":\"missing\",\"chain\":\"ok\",\"balance\":\"missing\",\"token_symbol\":\"ok\",\"as_of\":\"ok\"}); the funds check rests on the chain read.",
+     "source": "telegraph",
+     "evidence": [
+      "balance"
+     ]
+    },
+    {
+     "rule": "payer.funded",
+     "severity": "pass",
+     "title": "Payer can cover the payment",
+     "detail": "The payer holds 999 at slot 526131101 (api.devnet.solana.com getTokenAccountsByOwner (finalized)).",
+     "source": "chain",
+     "evidence": []
+    }
+   ],
+   "decision": "REJECT",
+   "decisionRule": "at least one finding blocks the payment",
+   "action": {
+    "simulated": false,
+    "description": "payment of 1 to Afb8MYs9G63oHAPkZiK6cb5JKzuWy9is3pHc6Zj5voYZ on Solana devnet: not sent: the decision is REJECT",
+    "executed": false
+   },
+   "cost": {
+    "telegraphUsd": 0.04,
+    "paidRequests": 4,
+    "reusedRequests": 0,
+    "failedRequests": 0,
+    "secondOpinions": 1,
+    "budgetUsd": 0.1,
+    "escrowBeforeUsd": 19.46
+   },
+   "latencyMs": 73946,
+   "policy": {
+    "supplyToleranceBps": 50,
+    "treasuryToleranceBps": 5,
+    "washReviewPct": 20,
+    "washBlockPct": 50,
+    "minLiquidityUsd": 100000,
+    "maxTradeShareOfLiquidityPct": 1,
+    "holderConcentrationReviewPct": 50,
+    "concentrationDeepLiquidityUsd": 1000000,
+    "taxReviewPct": 10,
+    "taxBlockPct": 50,
+    "sanctionsNearMatchScore": 0.85
+   },
+   "settlement": {
+    "network": "solana-devnet",
+    "mint": {
+     "network": "solana-devnet",
+     "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+     "isMint": true,
+     "program": "spl-token",
+     "decimals": 6,
+     "supplyRaw": "1000000000",
+     "supply": "1000",
+     "mintAuthority": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "freezeAuthority": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "extensions": [],
+     "slot": 526131101,
+     "sources": [
+      "api.devnet.solana.com getAccountInfo (finalized)"
+     ],
+     "source": "api.devnet.solana.com getAccountInfo (finalized)"
+    },
+    "restrictions": [
+     {
+      "key": "freeze_authority",
+      "level": "info",
+      "title": "Issuer can freeze holders",
+      "detail": "Freeze authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can freeze any account holding this token, the recipient's included. Regulated stablecoins keep one; it is disclosed, not a fault."
+     },
+     {
+      "key": "mint_authority",
+      "level": "info",
+      "title": "Supply can grow",
+      "detail": "Mint authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can mint more tokens."
+     }
+    ],
+    "amountRaw": "1000000",
+    "payerBalance": {
+     "owner": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+     "raw": "999000000",
+     "whole": "999",
+     "accounts": [
+      {
+       "address": "D1HyUyZCHBmmkU7TNPnHLGESaoR3UW4DUzG3CQcNLNN3",
+       "raw": "999000000",
+       "frozen": false
+      }
+     ],
+     "slot": 526131101,
+     "sources": [
+      "api.devnet.solana.com getTokenAccountsByOwner (finalized)"
+     ],
+     "source": "api.devnet.solana.com getTokenAccountsByOwner (finalized)"
+    },
+    "payerBalanceError": null,
+    "recipientIsWallet": true,
+    "recipientAccounts": [
+     {
+      "address": "H2em3c2Gov1bekXQKx4kRMxeJTBgEzxQr5gAZNwXe18A",
+      "raw": "1000000",
+      "frozen": false
+     }
+    ],
+    "execution": {
+     "requested": true,
+     "sent": false,
+     "reason": "not sent: the decision is REJECT",
+     "signature": null,
+     "explorer": null,
+     "check": null
+    }
+   }
+  },
+  "sha256": "6b04009c75358e69c44b4e3f9c2f8429ec596a1cd646b6cfca2803105847ecbb",
+  "message": "Truvian Shield memo sha256:6b04009c75358e69c44b4e3f9c2f8429ec596a1cd646b6cfca2803105847ecbb",
+  "signature": "0xb33e3abbbe1ab508727bcbf57f4d24a8936aaf996222111d75d51b7d593d152f3f50bb3e43a12b2f6b6ba50214734848ec3319d3c63d2e844dbbca096447f60f1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "FKLfi2qT": {
+  "id": "FKLfi2qT",
+  "memo": {
+   "version": "truvian-shield-memo/1",
+   "kind": "token-preflight",
+   "createdAt": "2026-11-20T20:33:52.586Z",
+   "input": {
+    "mode": "trade",
+    "chain": "bsc",
+    "token": "0x87230146E138d3F296a9a77e497A2A83012e9Bc5",
+    "pool": "0x683c425D917E8fEf34c8bbbeab57246Dd2a8B718",
+    "tradeUsd": 1000,
+    "issuer": null,
+    "treasury": null
+   },
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "routing": "one routed ask per fact (POST /agent/chat with intent and params); the node picks its ranked miner",
+    "settlement": "Anjoman escrow, test USDC on Ethereum Sepolia (testnet)",
+    "note": "Telegraph Season II runs on testnet settlement; the facts checked are about the mainnet chain named in input.chain."
+   },
+   "chainReads": {
+    "chain": "bsc",
+    "chainId": 56,
+    "chainLabel": "BNB Smart Chain",
+    "address": "0x87230146E138d3F296a9a77e497A2A83012e9Bc5",
+    "block": "134759947",
+    "blockTime": "2026-11-20T20:33:52.000Z",
+    "isContract": true,
+    "codeBytes": 735,
+    "delegatedTo": null,
+    "name": "Squid Game",
+    "symbol": "SQUID",
+    "decimals": 18,
+    "totalSupplyRaw": "800000000000000000000000000",
+    "totalSupply": "800000000",
+    "proxy": {
+     "implementation": "0xf41bd7d47c8589662E852AcE26C99623fAC9c05f",
+     "admin": "0x6BdB3b0fd9F39427a07b8ab33Bac32Db67EB4E38",
+     "standard": "EIP-1967"
+    },
+    "owner": null,
+    "source": "BNB Smart Chain JSON-RPC at block 134759947 (Truvian chain registry, not Telegraph)"
+   },
+   "treasuryRead": null,
+   "purchases": [
+    {
+     "key": "security",
+     "intent": "SECURITY_REVIEW_GENERAL",
+     "params": {
+      "target": "0x87230146E138d3F296a9a77e497A2A83012e9Bc5 (SQUID token contract) on BNB Smart Chain"
+     },
+     "ok": true,
+     "fields": {
+      "verdict": "Secure",
+      "vulnerability_count": 0,
+      "issues": null,
+      "summary": "Secure. No code, configuration, or system description was provided to evaluate, so there are no observable security weaknesses to address."
+     },
+     "fieldStatus": {
+      "verdict": "ok",
+      "vulnerability_count": "ok",
+      "issues": "missing",
+      "summary": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 38054,
+     "reused": false,
+     "boughtAt": "2026-11-20T20:33:53.357Z",
+     "minerId": "9002",
+     "minerName": "TxLens",
+     "signalHash": "0x693f64e553c9eb36e02e44697b6ba277194240b22b0e28b79dc9cfb0685a76a5"
+    },
+    {
+     "key": "supply",
+     "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "params": {
+      "token": "SQUID (0x87230146E138d3F296a9a77e497A2A83012e9Bc5) on BNB Smart Chain"
+     },
+     "ok": true,
+     "fields": {
+      "total_supply": 758870612.0653371
+     },
+     "fieldStatus": {
+      "total_supply": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 10317,
+     "reused": false,
+     "boughtAt": "2026-11-20T20:33:53.357Z",
+     "minerId": "20260828",
+     "minerName": "PREFLIGHT Infrastructure Signals",
+     "signalHash": "0x77847c7096258b1574d44654fc069dd98f1a51176e48083618458dc729243cc8"
+    },
+    {
+     "key": "wash",
+     "intent": "WASH_TRADING_DETECTION_GENERAL",
+     "params": {
+      "subject": "SQUID pool 0x683c425D917E8fEf34c8bbbeab57246Dd2a8B718 on BNB Smart Chain"
+     },
+     "ok": true,
+     "fields": {
+      "subject": "SQUID pool 0x683c425D917E8fEf34c8bbbeab57246Dd2a8B718 on BNB Smart Chain",
+      "verdict": "organic",
+      "wash_volume_pct": 0,
+      "signals": [
+       "24h volume $2,344 is 0.0x the pool's $321,772 liquidity",
+       "38 buys and 12 sells in 24h"
+      ],
+      "summary": "Insufficient data. The request only contains a query string without any trade records, timestamps, addresses, or volume information to evaluate for wash trading patterns. Without actual transaction data, repeated address activity, round‑trip trades, or price impact analysis cannot be performed. Consequently, no assessment of wash trading can be made."
+     },
+     "fieldStatus": {
+      "subject": "ok",
+      "verdict": "ok",
+      "wash_volume_pct": "ok",
+      "signals": "ok",
+      "summary": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 28686,
+     "reused": false,
+     "boughtAt": "2026-11-20T20:33:53.357Z",
+     "minerId": "9002",
+     "minerName": "TxLens",
+     "signalHash": "0x3f66aa458a06b995e423d4d0a70aad7e25035b4b2617dfbf49102c8d5aab72a2"
+    },
+    {
+     "key": "liquidity",
+     "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+     "params": {
+      "pool": "0x683c425D917E8fEf34c8bbbeab57246Dd2a8B718",
+      "chain": "bsc"
+     },
+     "ok": true,
+     "fields": {
+      "liquidity_usd": 321771.53
+     },
+     "fieldStatus": {
+      "liquidity_usd": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 11814,
+     "reused": false,
+     "boughtAt": "2026-11-20T20:34:03.861Z",
+     "minerId": "7373",
+     "minerName": "VerifyWire Liquidity Depth",
+     "signalHash": "0x86c71b9d1d49a960ed42dc43b5cfa1f55521c6c1b98309d07bbd6e20d3cb3d2c"
+    }
+   ],
+   "findings": [
+    {
+     "rule": "chain.upgradeable",
+     "severity": "info",
+     "title": "Upgradeable proxy",
+     "detail": "EIP-1967 implementation 0xf41bd7d47c8589662E852AcE26C99623fAC9c05f, admin 0x6BdB3b0fd9F39427a07b8ab33Bac32Db67EB4E38: whoever controls the proxy can replace the token's code.",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "security.secure",
+     "severity": "pass",
+     "title": "Security review: secure",
+     "detail": "Secure. No code, configuration, or system description was provided to evaluate, so there are no observable security weaknesses to address.",
+     "source": "telegraph",
+     "evidence": [
+      "security"
+     ]
+    },
+    {
+     "rule": "supply.conflict",
+     "severity": "review",
+     "title": "Total supply conflicts with the chain",
+     "detail": "Telegraph says 758,870,612.065 but the contract reports 800,000,000 at block 134759947 (514 bps apart, tolerance 50). Conflicting sources need a person.",
+     "source": "telegraph+chain",
+     "evidence": [
+      "supply"
+     ]
+    },
+    {
+     "rule": "wash.ok",
+     "severity": "pass",
+     "title": "Wash trading 0% of volume",
+     "detail": "verdict \"organic\"; Insufficient data. The request only contains a query string without any trade records, timestamps, addresses, or volume information to evaluate for wash trading patterns. Without actual transaction data, repeated address activity, round‑trip trades, or price impact analysis cannot be performed. Consequently, no assessment of wash trading can be made.",
+     "source": "telegraph",
+     "evidence": [
+      "wash"
+     ]
+    },
+    {
+     "rule": "liquidity.ok",
+     "severity": "pass",
+     "title": "Pool liquidity $321,772",
+     "detail": "A $1,000 trade is 0.3108% of the pool.",
+     "source": "telegraph",
+     "evidence": [
+      "liquidity"
+     ]
+    }
+   ],
+   "decision": "REVIEW",
+   "decisionRule": "no blocking finding, but at least one finding needs a person",
+   "action": {
+    "simulated": true,
+    "description": "simulated buy of $1000 of SQUID: not placed (REVIEW)",
+    "executed": false
+   },
+   "cost": {
+    "telegraphUsd": 0.04,
+    "paidRequests": 4,
+    "reusedRequests": 0,
+    "failedRequests": 0,
+    "budgetUsd": 0.1,
+    "escrowBeforeUsd": 1.17
+   },
+   "latencyMs": 39007,
+   "policy": {
+    "supplyToleranceBps": 50,
+    "treasuryToleranceBps": 5,
+    "washReviewPct": 20,
+    "washBlockPct": 50,
+    "minLiquidityUsd": 100000,
+    "maxTradeShareOfLiquidityPct": 1,
+    "holderConcentrationReviewPct": 50,
+    "concentrationDeepLiquidityUsd": 1000000,
+    "taxReviewPct": 10,
+    "taxBlockPct": 50,
+    "sanctionsNearMatchScore": 0.85
+   }
+  },
+  "sha256": "13d1fc19dc55c5762b4d6af83469460d153535aab04c5a5c1895068cdffa24f3",
+  "message": "Truvian Shield memo sha256:13d1fc19dc55c5762b4d6af83469460d153535aab04c5a5c1895068cdffa24f3",
+  "signature": "0xb30e06f6340692cedc17f205033e3d67118332e63b5f12ff0494c0077d0a550864ab0342b04f4250ed2a15e41704720eb7a49ec00ec528345648a75b33ddfad91c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "sEDw0qBk": {
+  "id": "sEDw0qBk",
+  "memo": {
+   "version": "truvian-shield-memo/1",
+   "kind": "settlement-assurance",
+   "createdAt": "2026-11-25T11:16:43.649Z",
+   "input": {
+    "mode": "settlement",
+    "chain": "solana-devnet",
+    "token": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+    "pool": null,
+    "tradeUsd": null,
+    "issuer": "Coinbase Global, Inc.",
+    "treasury": null,
+    "wallet": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz"
+   },
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "routing": "one routed ask per fact (POST /engine/ask with intent and params, paid from escrow); at most one more ask per fact, pinned to the next-best ranked miner, when the first answer is no evidence",
+    "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia. The payment itself: SPL transfer on Solana devnet.",
+    "note": "The payment is on Solana devnet; counterparty facts are bought through Telegraph; mint and balances are read directly from Solana devnet."
+   },
+   "chainReads": null,
+   "treasuryRead": null,
+   "purchases": [
+    {
+     "key": "sanctions",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "params": {
+      "name": "Coinbase Global, Inc."
+     },
+     "ok": true,
+     "fields": {
+      "name": "us_ofac_sdn",
+      "matched": false,
+      "matches": null,
+      "lists": [
+       "us_ofac_sdn"
+      ],
+      "match_score": 0
+     },
+     "fieldStatus": {
+      "name": "ok",
+      "matched": "ok",
+      "matches": "missing",
+      "lists": "ok",
+      "match_score": "ok"
+     },
+     "costUsd": 0,
+     "latencyMs": 0,
+     "minerId": "78004",
+     "minerName": "OpenSanctions US OFAC Index",
+     "signalHash": "0x9596ad62898ea6e411b976a5b4fafbaf797b6078b41333b6a6bf445d4987fff7",
+     "receipt": {
+      "hash": "0x160b6dc7d948855cfe8533a1eab98ea796b82edf779a9496c995fda7df74efc4",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "3829",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": true,
+     "boughtAt": "2026-11-25T11:14:46.817Z"
+    },
+    {
+     "key": "registry",
+     "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "params": {
+      "company": "Coinbase Global, Inc.",
+      "jurisdiction": "US-DE"
+     },
+     "ok": true,
+     "fields": {
+      "legal_name": "Coinbase Global, Inc.",
+      "registration_id": "5493004G3J2SC154DU06",
+      "active": true,
+      "jurisdiction": "US-TX",
+      "registered_address": "1999 Bryan St., Ste. 900, Dallas, US-TX, 75201, US",
+      "incorporated": "2014-01-27"
+     },
+     "fieldStatus": {
+      "legal_name": "ok",
+      "registration_id": "ok",
+      "active": "ok",
+      "jurisdiction": "ok",
+      "registered_address": "ok",
+      "incorporated": "ok"
+     },
+     "costUsd": 0,
+     "latencyMs": 0,
+     "minerId": "6164",
+     "minerName": "Praman Desk Compliance & Procurement Auditor",
+     "signalHash": "0x5f427898498d97aed0b1130309a958ddc14f6c24271c11e42e9d5dcba01f0d02",
+     "receipt": {
+      "hash": "0x18ca07735627e71049e111a9efc2d42f7203cb1867791bb714e9685bc7effe7d",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6169",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": true,
+     "boughtAt": "2026-11-25T11:14:46.817Z"
+    },
+    {
+     "key": "balance",
+     "intent": "WALLET_BALANCE_CHECK_GENERAL",
+     "params": {
+      "address": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "chain": "solana-devnet",
+      "token": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb"
+     },
+     "ok": true,
+     "fields": {
+      "address": null,
+      "chain": "solana-devnet",
+      "balance": null,
+      "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+      "as_of": "2026-11-25T11:15:29.022Z"
+     },
+     "fieldStatus": {
+      "address": "missing",
+      "chain": "ok",
+      "balance": "missing",
+      "token_symbol": "ok",
+      "as_of": "ok"
+     },
+     "costUsd": 0,
+     "latencyMs": 0,
+     "minerId": "20260828",
+     "minerName": "PREFLIGHT Infrastructure Signals",
+     "signalHash": "0x24a1159539f46392e8677954095581270e2939bc76f13380c6efa09bba577bfc",
+     "receipt": {
+      "hash": "0x72463065c729b02e197280a4b9b4a85c99c69cafe4b295fc392ab474c7b04206",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "5311",
+      "amountUsd": 0.01,
+      "epochId": 54,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "secondOpinion": {
+      "reason": "The answer carried no balance (field status {\"address\":\"missing\",\"chain\":\"ok\",\"balance\":\"missing\",\"token_symbol\":\"ok\",\"as_of\":\"ok\"}); the funds check rests on the chain read.",
+      "reasonRule": "balance.missing",
+      "miner": {
+       "id": "9002",
+       "slug": "txlens",
+       "name": "TxLens",
+       "rank": 2,
+       "score": 0.9182,
+       "epoch": 53,
+       "priceUsd": 0.01
+      },
+      "used": false,
+      "outcome": "not used: it is no evidence either (Payer balance (Telegraph): no figure)",
+      "first": {
+       "ok": true,
+       "fields": {
+        "address": null,
+        "chain": "solana-devnet",
+        "balance": null,
+        "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "as_of": "2026-11-25T11:15:29.022Z"
+       },
+       "fieldStatus": {
+        "address": "missing",
+        "chain": "ok",
+        "balance": "missing",
+        "token_symbol": "ok",
+        "as_of": "ok"
+       },
+       "costUsd": 0.01,
+       "latencyMs": 54284,
+       "minerId": "20260828",
+       "minerName": "PREFLIGHT Infrastructure Signals",
+       "signalHash": "0x24a1159539f46392e8677954095581270e2939bc76f13380c6efa09bba577bfc",
+       "receipt": {
+        "hash": "0x72463065c729b02e197280a4b9b4a85c99c69cafe4b295fc392ab474c7b04206",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "5311",
+        "amountUsd": 0.01,
+        "epochId": 54,
+        "settlement": "epoch"
+       },
+       "servedRank": 1
+      },
+      "second": {
+       "ok": true,
+       "fields": {
+        "address": null,
+        "chain": null,
+        "balance": null,
+        "token_symbol": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "as_of": null
+       },
+       "fieldStatus": {
+        "address": "missing",
+        "chain": "rejected",
+        "balance": "missing",
+        "token_symbol": "ok",
+        "as_of": "missing"
+       },
+       "costUsd": 0.01,
+       "latencyMs": 16304,
+       "minerId": "9002",
+       "minerName": "TxLens",
+       "signalHash": "0x671b970bfd503d01abc98f85fd7dcb77cd14963d468869b67572632a070ef33a",
+       "receipt": {
+        "hash": "0x69229152675b805ad3e12b4c45a78b723aaa799fefe58f61feb815c7b7b1afa0",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "6121",
+        "amountUsd": 0.01,
+        "epochId": 54,
+        "settlement": "epoch"
+       }
+      }
+     },
+     "reused": true,
+     "boughtAt": "2026-11-25T11:14:46.389Z"
+    }
+   ],
+   "findings": [
+    {
+     "rule": "mint.freeze_authority",
+     "severity": "info",
+     "title": "Issuer can freeze holders",
+     "detail": "Freeze authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can freeze any account holding this token, the recipient's included. Regulated stablecoins keep one; it is disclosed, not a fault.",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "mint.mint_authority",
+     "severity": "info",
+     "title": "Supply can grow",
+     "detail": "Mint authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can mint more tokens.",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "balance.missing",
+     "severity": "info",
+     "title": "Payer balance (Telegraph): no figure",
+     "detail": "The answer carried no balance (field status {\"address\":\"missing\",\"chain\":\"ok\",\"balance\":\"missing\",\"token_symbol\":\"ok\",\"as_of\":\"ok\"}); the funds check rests on the chain read.",
+     "source": "telegraph",
+     "evidence": [
+      "balance"
+     ]
+    },
+    {
+     "rule": "payer.funded",
+     "severity": "pass",
+     "title": "Payer can cover the payment",
+     "detail": "The payer holds 999 at slot 526131595 (api.devnet.solana.com getTokenAccountsByOwner (finalized)).",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "sanctions.clear",
+     "severity": "pass",
+     "title": "Counterparty not on the sanctions lists checked",
+     "detail": "\"Coinbase Global, Inc.\" did not match across 1 lists (us_ofac_sdn).",
+     "source": "telegraph",
+     "evidence": [
+      "sanctions"
+     ]
+    },
+    {
+     "rule": "registry.active",
+     "severity": "pass",
+     "title": "Counterparty is a registered, active entity",
+     "detail": "Coinbase Global, Inc., registration 5493004G3J2SC154DU06, US-TX, incorporated 2014-01-27.",
+     "source": "telegraph",
+     "evidence": [
+      "registry"
+     ]
+    },
+    {
+     "rule": "settlement.verified",
+     "severity": "pass",
+     "title": "Settled and verified on Solana",
+     "detail": "Transaction 382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg is finalized at slot 526131604; the recipient received exactly 1 (api.devnet.solana.com getTransaction (finalized)).",
+     "source": "chain",
+     "evidence": []
+    }
+   ],
+   "decision": "RELEASE",
+   "decisionRule": "every check answered and none holds the payment back",
+   "action": {
+    "simulated": false,
+    "description": "paid 1 to Afb8MYs9G63oHAPkZiK6cb5JKzuWy9is3pHc6Zj5voYZ on Solana devnet: 382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg",
+    "executed": true
+   },
+   "cost": {
+    "telegraphUsd": 0,
+    "paidRequests": 0,
+    "reusedRequests": 3,
+    "failedRequests": 0,
+    "secondOpinions": 0,
+    "budgetUsd": 0.1,
+    "escrowBeforeUsd": 19.27
+   },
+   "latencyMs": 2053,
+   "policy": {
+    "supplyToleranceBps": 50,
+    "treasuryToleranceBps": 5,
+    "washReviewPct": 20,
+    "washBlockPct": 50,
+    "minLiquidityUsd": 100000,
+    "maxTradeShareOfLiquidityPct": 1,
+    "holderConcentrationReviewPct": 50,
+    "concentrationDeepLiquidityUsd": 1000000,
+    "taxReviewPct": 10,
+    "taxBlockPct": 50,
+    "sanctionsNearMatchScore": 0.85
+   },
+   "settlement": {
+    "network": "solana-devnet",
+    "mint": {
+     "network": "solana-devnet",
+     "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+     "isMint": true,
+     "program": "spl-token",
+     "decimals": 6,
+     "supplyRaw": "1000000000",
+     "supply": "1000",
+     "mintAuthority": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "freezeAuthority": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "extensions": [],
+     "slot": 526131595,
+     "sources": [
+      "api.devnet.solana.com getAccountInfo (finalized)"
+     ],
+     "source": "api.devnet.solana.com getAccountInfo (finalized)"
+    },
+    "restrictions": [
+     {
+      "key": "freeze_authority",
+      "level": "info",
+      "title": "Issuer can freeze holders",
+      "detail": "Freeze authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can freeze any account holding this token, the recipient's included. Regulated stablecoins keep one; it is disclosed, not a fault."
+     },
+     {
+      "key": "mint_authority",
+      "level": "info",
+      "title": "Supply can grow",
+      "detail": "Mint authority A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz can mint more tokens."
+     }
+    ],
+    "amountRaw": "1000000",
+    "payerBalance": {
+     "owner": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+     "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+     "raw": "999000000",
+     "whole": "999",
+     "accounts": [
+      {
+       "address": "D1HyUyZCHBmmkU7TNPnHLGESaoR3UW4DUzG3CQcNLNN3",
+       "raw": "999000000",
+       "frozen": false
+      }
+     ],
+     "slot": 526131595,
+     "sources": [
+      "api.devnet.solana.com getTokenAccountsByOwner (finalized)"
+     ],
+     "source": "api.devnet.solana.com getTokenAccountsByOwner (finalized)"
+    },
+    "payerBalanceError": null,
+    "recipientIsWallet": true,
+    "recipientAccounts": [
+     {
+      "address": "H2em3c2Gov1bekXQKx4kRMxeJTBgEzxQr5gAZNwXe18A",
+      "raw": "1000000",
+      "frozen": false
+     }
+    ],
+    "execution": {
+     "requested": true,
+     "sent": true,
+     "reason": "sent and verified at finalized",
+     "signature": "382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg",
+     "explorer": "https://explorer.solana.com/tx/382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg?cluster=devnet",
+     "check": {
+      "signature": "382vFshku8AJtsnPWiPHVbsmDu3DRqKqM9LMzVyGSuQXDsBTRHQ38PCgwfHixRhLw5o2H6Tj6fLipWcFwyF3Ukkg",
+      "network": "solana-devnet",
+      "found": true,
+      "finalized": true,
+      "succeeded": true,
+      "slot": 526131604,
+      "blockTime": "2026-11-25T11:16:45.000Z",
+      "feeLamports": 5000,
+      "receivedRaw": "1000000",
+      "received": "1",
+      "amountMatches": true,
+      "source": "api.devnet.solana.com getTransaction (finalized)"
+     }
+    }
+   }
+  },
+  "sha256": "1a07ebcbadb80bd83953680df87004dc1c95494300ca2411ca9eebf6408a76be",
+  "message": "Truvian Shield memo sha256:1a07ebcbadb80bd83953680df87004dc1c95494300ca2411ca9eebf6408a76be",
+  "signature": "0x30cc8f04b5a44ccf9a12a3fbb5825a66617ccdea7db6731b086d3c1fc1c27f073b4bc385c1eab3bb5f59ff750b73bf01948e066419b912b3feb962b91b4c0c131c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "4SpzhW8i": {
+  "id": "4SpzhW8i",
+  "memo": {
+   "version": "truvian-work-memo/1",
+   "kind": "work-verification",
+   "createdAt": "2026-11-26T11:19:50.447Z",
+   "task": "Market research for a stablecoin listing memo: the total supply of USDC (0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) on Ethereum. The deliverable is gemini-3.1-pro-preview's answer recorded on 2026-11-23 (docs/frontier-comparison/2026-11-23-may-decline.json, case supply-usdc).",
+   "worker": "model:gemini-3.1-pro-preview",
+   "requirements": [
+    {
+     "kind": "token_supply",
+     "chain": "ethereum",
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    }
+   ],
+   "claimsFrom": "structured",
+   "extraction": null,
+   "claims": [
+    {
+     "kind": "token_supply",
+     "chain": "ethereum",
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "totalSupply": "33246830704"
+    }
+   ],
+   "malformed": [],
+   "skipped": 0,
+   "checks": [
+    {
+     "index": 0,
+     "claim": {
+      "kind": "token_supply",
+      "chain": "ethereum",
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "totalSupply": "33246830704"
+     },
+     "status": "contradicted",
+     "title": "Contradicted: total supply is 44817776470.346948, not 33246830704",
+     "detail": "Claimed 33246830704; the chain shows 44817776470.346948 at block 26499032 (2581.77 bps apart, tolerance 10). Ethereum JSON-RPC totalSupply() (Truvian chain registry, not Telegraph).",
+     "source": "chain",
+     "notes": [
+      "Telegraph cross-check agrees: 44817776470.34695 vs chain 44817776470.346948 (0.00 bps; miner 4433 (LiveCert — Sourced Answers for Agents), signal 0x84973139a4a0784f15873b5ace15aa59ab3db5c4a05b5ec1dc2c964cced6a2cc)."
+     ]
+    }
+   ],
+   "missing": [],
+   "chainReads": [
+    {
+     "claim": 0,
+     "kind": "supply",
+     "chain": "ethereum",
+     "whole": "44817776470.346948",
+     "at": "block 26499032",
+     "source": "Ethereum JSON-RPC totalSupply() (Truvian chain registry, not Telegraph)"
+    }
+   ],
+   "purchases": [
+    {
+     "key": "supply",
+     "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "params": {
+      "token": "USDC (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48) on Ethereum"
+     },
+     "ok": true,
+     "fields": {
+      "total_supply": 44817776470.34695
+     },
+     "fieldStatus": {
+      "total_supply": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 4995,
+     "minerId": "4433",
+     "minerName": "LiveCert — Sourced Answers for Agents",
+     "signalHash": "0x84973139a4a0784f15873b5ace15aa59ab3db5c4a05b5ec1dc2c964cced6a2cc",
+     "receipt": {
+      "hash": "0x33fbdd70794b888be50a29efca1e93df576cb6c71b0b304ead6f63776014862a",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6126",
+      "amountUsd": 0.01,
+      "epochId": 60,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-26T11:19:51.744Z",
+     "holding": 0
+    }
+   ],
+   "policyFindings": [],
+   "verdict": "REJECTED",
+   "verdictRule": "at least one claim is contradicted by the evidence",
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+    "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+   },
+   "cost": {
+    "telegraphUsd": 0.01,
+    "paidRequests": 1,
+    "reusedRequests": 0,
+    "failedRequests": 0,
+    "secondOpinions": 0,
+    "budgetUsd": 0.2,
+    "escrowBeforeUsd": 17.55,
+    "llmTokens": null
+   },
+   "latencyMs": 6293,
+   "policy": {
+    "balanceToleranceBps": 50,
+    "supplyToleranceBps": 10,
+    "crossCheckToleranceBps": 50,
+    "sanctionsNearMatchScore": 0.85,
+    "maxClaims": 8,
+    "maxRequirements": 8
+   }
+  },
+  "sha256": "3aa8e5b30080c0ca115864028cde725803a8af9bc4476c4ec66a3f16bee39a40",
+  "message": "Truvian Shield memo sha256:3aa8e5b30080c0ca115864028cde725803a8af9bc4476c4ec66a3f16bee39a40",
+  "signature": "0x90baaa56b3e69b3f0bbd7b58778e90d7a914fa99d7d9f83fc6c68d42ed74b6fb081ee179d49bb6f63529c5b98944e8d3b86a2b84a5ed3b65c329584058a5a0991c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "cez-LgYY": {
+  "id": "cez-LgYY",
+  "memo": {
+   "version": "truvian-work-memo/1",
+   "kind": "investigation",
+   "createdAt": "2026-11-30T12:46:06.549Z",
+   "brief": "We are about to sign a 12-month payment-processing contract with Stripe, Inc. and pay a $40,000 onboarding fee. Before we sign, confirm the company is properly registered and active, and that it is not on any sanctions list. Should we proceed?",
+   "subjectFrom": "given",
+   "reading": {
+    "decision": null,
+    "proposedAction": null,
+    "amountUsd": null,
+    "raw": null
+   },
+   "subject": {
+    "entity": "Stripe, Inc.",
+    "jurisdiction": "United States",
+    "wallets": [],
+    "purpose": "Tencent use case 01 on Hunyuan: registry follow-up"
+   },
+   "diligence": {
+    "version": "truvian-work-memo/1",
+    "kind": "due-diligence",
+    "createdAt": "2026-11-30T12:46:06.549Z",
+    "subject": {
+     "entity": "Stripe, Inc.",
+     "jurisdiction": "United States",
+     "wallets": [],
+     "purpose": "Tencent use case 01 on Hunyuan: registry follow-up"
+    },
+    "purchases": [
+     {
+      "key": "sanctions",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "params": {
+       "name": "Stripe, Inc."
+      },
+      "ok": true,
+      "fields": {
+       "name": "Stripe, Inc.",
+       "matched": false,
+       "matches": null,
+       "lists": [
+        "OFAC SDN list (treasury.gov)"
+       ],
+       "match_score": null
+      },
+      "fieldStatus": {
+       "name": "ok",
+       "matched": "ok",
+       "matches": "missing",
+       "lists": "ok",
+       "match_score": "missing"
+      },
+      "costUsd": 0.01,
+      "latencyMs": 72338,
+      "minerId": "9002",
+      "minerName": "TxLens",
+      "signalHash": "0xe4a71db6cc110ade6aadc47b9836edcfdc44fa04c499005800bc568a8a11e01e",
+      "receipt": {
+       "hash": "0x9a99c9a9eaad34eb753d543d769ec9866c39ed0eb023eeb036f61cbcb15fc787",
+       "rail": "escrow",
+       "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+       "miner": "6121",
+       "amountUsd": 0.01,
+       "epochId": 87,
+       "settlement": "epoch"
+      },
+      "secondOpinion": {
+       "reason": "Telegraph did not return SANCTIONS_SCREENING_MATCH_GENERAL (http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\"). A check that did not answer cannot clear the token.",
+       "reasonRule": "sanctions.unavailable",
+       "miner": {
+        "id": "9002",
+        "slug": "txlens",
+        "name": "TxLens",
+        "rank": 1,
+        "score": 0.197,
+        "epoch": 86,
+        "priceUsd": 0.01
+       },
+       "used": true,
+       "outcome": "used: it is evidence (Counterparty not on the sanctions lists checked)",
+       "first": {
+        "ok": false,
+        "fields": null,
+        "fieldStatus": {},
+        "costUsd": 0,
+        "latencyMs": 60314,
+        "error": "http 504: an HTML error page, \"telegraphprotocol.com | 504: Gateway time-out\""
+       },
+       "second": {
+        "ok": true,
+        "fields": {
+         "name": "Stripe, Inc.",
+         "matched": false,
+         "matches": null,
+         "lists": [
+          "OFAC SDN list (treasury.gov)"
+         ],
+         "match_score": null
+        },
+        "fieldStatus": {
+         "name": "ok",
+         "matched": "ok",
+         "matches": "missing",
+         "lists": "ok",
+         "match_score": "missing"
+        },
+        "costUsd": 0.01,
+        "latencyMs": 12024,
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "signalHash": "0xe4a71db6cc110ade6aadc47b9836edcfdc44fa04c499005800bc568a8a11e01e",
+        "receipt": {
+         "hash": "0x9a99c9a9eaad34eb753d543d769ec9866c39ed0eb023eeb036f61cbcb15fc787",
+         "rail": "escrow",
+         "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+         "miner": "6121",
+         "amountUsd": 0.01,
+         "epochId": 87,
+         "settlement": "epoch"
+        }
+       }
+      },
+      "reused": false,
+      "boughtAt": "2026-11-30T12:46:10.376Z"
+     },
+     {
+      "key": "registry",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "params": {
+       "company": "Stripe, Inc.",
+       "jurisdiction": "United States"
+      },
+      "ok": true,
+      "fields": {
+       "legal_name": "STRIPE GLOBAL HOLDINGS INC.",
+       "registration_id": "254900VYCQ4K0SLSXF22",
+       "active": true,
+       "jurisdiction": "US-DE",
+       "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+       "incorporated": "2025-09-30"
+      },
+      "fieldStatus": {
+       "legal_name": "ok",
+       "registration_id": "ok",
+       "active": "ok",
+       "jurisdiction": "ok",
+       "registered_address": "ok",
+       "incorporated": "ok"
+      },
+      "costUsd": 0.01,
+      "latencyMs": 15477,
+      "minerId": "6223",
+      "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "signalHash": "0x3b3dfc300e74e7181b3f2cd602101670ab387c771e0b6ac6638e8dbeda833b48",
+      "receipt": {
+       "hash": "0xa93558e8397be92dc9313a386fe7706a5a686d92ae942f988ce5a7e0952847dc",
+       "rail": "escrow",
+       "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+       "miner": "6240",
+       "amountUsd": 0.01,
+       "epochId": 87,
+       "settlement": "epoch"
+      },
+      "servedRank": 1,
+      "reused": false,
+      "boughtAt": "2026-11-30T12:46:10.377Z"
+     }
+    ],
+    "walletReads": [],
+    "findings": [
+     {
+      "rule": "registry.name_differs",
+      "severity": "review",
+      "title": "Registry record names a different entity",
+      "detail": "Asked for \"Stripe, Inc.\", the record names \"STRIPE GLOBAL HOLDINGS INC.\" (254900VYCQ4K0SLSXF22), US-DE. It may be a parent, a subsidiary or a namesake; a person must confirm it is the counterparty before it counts.",
+      "source": "telegraph",
+      "evidence": [
+       "registry"
+      ]
+     },
+     {
+      "rule": "sanctions.clear",
+      "severity": "pass",
+      "title": "Counterparty not on the sanctions lists checked",
+      "detail": "\"Stripe, Inc.\" did not match across 1 lists (OFAC SDN list (treasury.gov)).",
+      "source": "telegraph",
+      "evidence": [
+       "sanctions"
+      ]
+     }
+    ],
+    "recommendation": "REVIEW",
+    "recommendationRule": "nothing rules the counterparty out, but at least one finding needs a person",
+    "report": {
+     "summary": "Stripe, Inc. (United States): REVIEW. Held back by: Registry record names a different entity. Cleared: Counterparty not on the sanctions lists checked.",
+     "claims": [
+      {
+       "kind": "sanctions",
+       "entity": "Stripe, Inc.",
+       "listed": false
+      },
+      {
+       "kind": "registry",
+       "entity": "Stripe, Inc.",
+       "jurisdiction": "US-DE",
+       "active": true,
+       "registrationId": "254900VYCQ4K0SLSXF22",
+       "legalName": "STRIPE GLOBAL HOLDINGS INC."
+      }
+     ]
+    },
+    "network": {
+     "telegraphNode": "https://devnode.telegraphprotocol.com",
+     "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Wallet balances: read from the chain named in each wallet."
+    },
+    "cost": {
+     "telegraphUsd": 0.02,
+     "paidRequests": 2,
+     "reusedRequests": 0,
+     "failedRequests": 1,
+     "secondOpinions": 1,
+     "budgetUsd": 0.1,
+     "escrowBeforeUsd": 15.55
+    },
+    "latencyMs": 77774
+   },
+   "followUps": [],
+   "findings": [
+    {
+     "rule": "registry.name_differs",
+     "severity": "review",
+     "title": "Registry record names a different entity",
+     "detail": "Asked for \"Stripe, Inc.\", the record names \"STRIPE GLOBAL HOLDINGS INC.\" (254900VYCQ4K0SLSXF22), US-DE. It may be a parent, a subsidiary or a namesake; a person must confirm it is the counterparty before it counts.",
+     "source": "telegraph",
+     "evidence": [
+      "registry"
+     ]
+    },
+    {
+     "rule": "sanctions.clear",
+     "severity": "pass",
+     "title": "Counterparty not on the sanctions lists checked",
+     "detail": "\"Stripe, Inc.\" did not match across 1 lists (OFAC SDN list (treasury.gov)).",
+     "source": "telegraph",
+     "evidence": [
+      "sanctions"
+     ]
+    }
+   ],
+   "recommendation": "REVIEW",
+   "recommendationRule": "nothing rules the counterparty out, but at least one finding needs a person",
+   "changesOutcome": true,
+   "case": {
+    "text": "The decision is REVIEW. Do not sign yet. A person must confirm that the registry record is for the counterparty before the contract proceeds.\n\nThe registry record does not name the company as asked. We asked for \"Stripe, Inc.\", but the record names \"STRIPE GLOBAL HOLDINGS INC.\" (254900VYCQ4K0SLSXF22), US-DE [registry.name_differs]. That record may be a parent, a subsidiary, or a namesake, so it cannot be treated as proof that Stripe, Inc. is properly registered and active until a person confirms the link [registry.name_differs].\n\nThe sanctions check passed for the name \"Stripe, Inc.\" across 1 list checked: the OFAC SDN list (treasury.gov) [sanctions.clear].\n\nWhat was not verified: that the registry record belongs to Stripe, Inc.; that Stripe, Inc. itself is properly registered and active; and any sanctions lists beyond the one list checked [registry.name_differs] [sanctions.clear]."
+   },
+   "llm": {
+    "provider": "tencent-hunyuan",
+    "model": "tencent/hy4",
+    "calls": 2,
+    "promptTokens": 571,
+    "completionTokens": 312,
+    "totalTokens": 883,
+    "latencyMs": 7860,
+    "via": "openrouter",
+    "servedBy": "Tencent"
+   },
+   "cost": {
+    "telegraphUsd": 0.02,
+    "paidRequests": 2,
+    "failedRequests": 1,
+    "llmTokens": 883
+   },
+   "latencyMs": 85636
+  },
+  "sha256": "24ece2122aaffcf8d743bcf64f57c8e92d931b048751cf94fa6969be31243501",
+  "message": "Truvian Shield memo sha256:24ece2122aaffcf8d743bcf64f57c8e92d931b048751cf94fa6969be31243501",
+  "signature": "0xb3041e59a242f529ba537abc96ac947d7001b27cdd5bcdb4bd684d52f5289a4a2fb1722c30b1d0211873dd5e4aab6d9ca906da7f4e61850d584cdcda9920fa011b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "pqnUapI_": {
+  "id": "pqnUapI_",
+  "memo": {
+   "version": "truvian-work-memo/1",
+   "kind": "work-verification",
+   "createdAt": "2026-11-26T15:46:36.424Z",
+   "task": "ACP job 83058 on mainnet: \"\". Requirement: {\"entity\":\"Garantex Europe OU\",\"jurisdiction\":\"Estonia\",\"mode\":\"incorrect\"}",
+   "worker": "acp:0x6cCDC1aC7AedF136248268860b96BF6B043c0DAB",
+   "requirements": [
+    {
+     "kind": "sanctions",
+     "entity": "Garantex Europe OU"
+    },
+    {
+     "kind": "registry",
+     "entity": "Garantex Europe OU"
+    }
+   ],
+   "claimsFrom": "structured",
+   "extraction": null,
+   "claims": [
+    {
+     "kind": "sanctions",
+     "entity": "Garantex Europe OU",
+     "listed": false
+    },
+    {
+     "kind": "registry",
+     "entity": "Garantex Europe OU",
+     "jurisdiction": "EE",
+     "active": false
+    }
+   ],
+   "malformed": [],
+   "skipped": 0,
+   "checks": [
+    {
+     "index": 0,
+     "claim": {
+      "kind": "sanctions",
+      "entity": "Garantex Europe OU",
+      "listed": false
+     },
+     "status": "contradicted",
+     "title": "Contradicted: Garantex Europe OU IS on a sanctions list",
+     "detail": "The work says \"Garantex Europe OU\" is not sanctioned; the screening matched GARANTEX EUROPE OU, ROOL EUROPE AG, SBERBANK EUROPE AG, GARANT-SV, OOO, GARANTEX (OFAC SDN, OFAC SDN aliases, UN Consolidated). miner 774921 (VeriReceipt Deterministic Oracle), signal 0x5d68424100b7606af025e1c6c73adb3b388b27ffaeecaad06ed2556a68b78381.",
+     "source": "telegraph",
+     "notes": []
+    },
+    {
+     "index": 1,
+     "claim": {
+      "kind": "registry",
+      "entity": "Garantex Europe OU",
+      "jurisdiction": "EE",
+      "active": false
+     },
+     "status": "confirmed",
+     "title": "Confirmed: Garantex Europe OU's registry record",
+     "detail": "jurisdiction EE, inactive agree with the registry answer. miner 9002 (TxLens), signal 0x6f0f1c6c8166e79c27e7f3e2c1d122bcd87ce8e725bebc634b56a466c3b7dc02.",
+     "source": "telegraph",
+     "notes": []
+    }
+   ],
+   "missing": [],
+   "chainReads": [],
+   "purchases": [
+    {
+     "key": "sanctions",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "params": {
+      "name": "Garantex Europe OU"
+     },
+     "ok": true,
+     "fields": {
+      "name": "Garantex Europe OU",
+      "matched": true,
+      "matches": [
+       "GARANTEX EUROPE OU",
+       "ROOL EUROPE AG",
+       "SBERBANK EUROPE AG",
+       "GARANT-SV, OOO",
+       "GARANTEX"
+      ],
+      "lists": [
+       "OFAC SDN",
+       "OFAC SDN aliases",
+       "UN Consolidated"
+      ],
+      "match_score": 1
+     },
+     "fieldStatus": {
+      "name": "ok",
+      "matched": "ok",
+      "matches": "ok",
+      "lists": "ok",
+      "match_score": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 8270,
+     "minerId": "774921",
+     "minerName": "VeriReceipt Deterministic Oracle",
+     "signalHash": "0x5d68424100b7606af025e1c6c73adb3b388b27ffaeecaad06ed2556a68b78381",
+     "receipt": {
+      "hash": "0xfed08ff93713b5f87516af041c1de8f5e825bfe9aacce0104cec6be3cf411dae",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6196",
+      "amountUsd": 0.01,
+      "epochId": 61,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-26T15:46:37.792Z",
+     "holding": 0
+    },
+    {
+     "key": "registry",
+     "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "params": {
+      "company": "Garantex Europe OU",
+      "jurisdiction": "EE"
+     },
+     "ok": true,
+     "fields": {
+      "legal_name": null,
+      "registration_id": null,
+      "active": false,
+      "jurisdiction": "EE",
+      "registered_address": null,
+      "incorporated": null
+     },
+     "fieldStatus": {
+      "legal_name": "missing",
+      "registration_id": "missing",
+      "active": "ok",
+      "jurisdiction": "ok",
+      "registered_address": "missing",
+      "incorporated": "missing"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 22947,
+     "minerId": "9002",
+     "minerName": "TxLens",
+     "signalHash": "0x6f0f1c6c8166e79c27e7f3e2c1d122bcd87ce8e725bebc634b56a466c3b7dc02",
+     "receipt": {
+      "hash": "0xd197e7545a9f097035ec03809f48f3aea74a82692adf164b68a6320c282d0d2a",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6121",
+      "amountUsd": 0.01,
+      "epochId": 61,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-26T15:46:37.792Z",
+     "holding": 1
+    }
+   ],
+   "policyFindings": [],
+   "verdict": "REJECTED",
+   "verdictRule": "at least one claim is contradicted by the evidence",
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+    "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+   },
+   "cost": {
+    "telegraphUsd": 0.02,
+    "paidRequests": 2,
+    "reusedRequests": 0,
+    "failedRequests": 0,
+    "secondOpinions": 0,
+    "budgetUsd": 0.2,
+    "escrowBeforeUsd": 17.44,
+    "llmTokens": null
+   },
+   "latencyMs": 24316,
+   "policy": {
+    "balanceToleranceBps": 50,
+    "supplyToleranceBps": 10,
+    "crossCheckToleranceBps": 50,
+    "sanctionsNearMatchScore": 0.85,
+    "maxClaims": 8,
+    "maxRequirements": 8
+   }
+  },
+  "sha256": "57eb39a740907640c17a62d26aaa8d9b87d9ad663c17de135667389f46f126de",
+  "message": "Truvian Shield memo sha256:57eb39a740907640c17a62d26aaa8d9b87d9ad663c17de135667389f46f126de",
+  "signature": "0xc152de983b39f00921690c59c7e6f255024505359101c0f98a6332d1332d57fa7b7ce06f735000486072ace943824d1967705e65e5720b78b4317dbe54bbe77f1b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ },
+ "rxbIw6al": {
+  "id": "rxbIw6al",
+  "memo": {
+   "version": "truvian-work-memo/1",
+   "kind": "due-diligence",
+   "createdAt": "2026-11-30T01:27:31.263Z",
+   "subject": {
+    "entity": "Coinbase Global, Inc.",
+    "jurisdiction": "United States",
+    "wallets": [
+     {
+      "chain": "ethereum",
+      "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+     }
+    ],
+    "purpose": "onboarding a new counterparty, paid on Monad"
+   },
+   "purchases": [
+    {
+     "key": "sanctions",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "params": {
+      "name": "Coinbase Global, Inc."
+     },
+     "ok": true,
+     "fields": {
+      "name": "eu_fsf",
+      "matched": false,
+      "matches": null,
+      "lists": [
+       "names.txt"
+      ],
+      "match_score": 0
+     },
+     "fieldStatus": {
+      "name": "ok",
+      "matched": "ok",
+      "matches": "missing",
+      "lists": "ok",
+      "match_score": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 45620,
+     "minerId": "78001",
+     "minerName": "OpenSanctions EU FSF Index",
+     "signalHash": "0xc1fb4020a52db8674fad102f4737c1edfbd690e84b8e553d1b4f0cadc14c0775",
+     "receipt": {
+      "hash": "0xb686617df404ee50e56f4d2d9b6573ae0b6e413e90f9072d9998fcc1bea5eeaf",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "3828",
+      "amountUsd": 0.01,
+      "epochId": 83,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-30T01:27:33.493Z"
+    },
+    {
+     "key": "registry",
+     "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "params": {
+      "company": "Coinbase Global, Inc.",
+      "jurisdiction": "United States"
+     },
+     "ok": true,
+     "fields": {
+      "legal_name": "Coinbase Global, Inc.",
+      "registration_id": "5493004G3J2SC154DU06",
+      "active": true,
+      "jurisdiction": "US-TX",
+      "registered_address": "1999 Bryan St., Ste. 900, Dallas, US-TX, 75201, US",
+      "incorporated": "2014-01-27"
+     },
+     "fieldStatus": {
+      "legal_name": "ok",
+      "registration_id": "ok",
+      "active": "ok",
+      "jurisdiction": "ok",
+      "registered_address": "ok",
+      "incorporated": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 17436,
+     "minerId": "6217",
+     "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+     "signalHash": "0xe7a785cdb6999838fe061513f6c4be23f9d298ec0f7b69c7351d2526e2da2548",
+     "receipt": {
+      "hash": "0xadb2b8ff69eef1d16d584560df5722c78f318f21d366ca860ec8c2f874b1ca6c",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6223",
+      "amountUsd": 0.01,
+      "epochId": 83,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-30T01:27:33.494Z"
+    },
+    {
+     "key": "balance",
+     "intent": "WALLET_BALANCE_CHECK_GENERAL",
+     "params": {
+      "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "chain": "ethereum",
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+     },
+     "ok": true,
+     "fields": {
+      "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "chain": "ethereum",
+      "balance": 52363.119552,
+      "token_symbol": "TOKEN",
+      "as_of": "2026-11-30T01:27:38.227Z"
+     },
+     "fieldStatus": {
+      "address": "ok",
+      "chain": "ok",
+      "balance": "ok",
+      "token_symbol": "ok",
+      "as_of": "ok"
+     },
+     "costUsd": 0.01,
+     "latencyMs": 18841,
+     "minerId": "6217",
+     "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+     "signalHash": "0xebad3140846da4dc272e97f9ac0a550793701a860c04ddb5a2b21a4662780036",
+     "receipt": {
+      "hash": "0x8f7e2547edc75053ec06918e50b29af7589ce758e94cc1457479f61bc94290fa",
+      "rail": "escrow",
+      "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+      "miner": "6223",
+      "amountUsd": 0.01,
+      "epochId": 83,
+      "settlement": "epoch"
+     },
+     "servedRank": 1,
+     "reused": false,
+     "boughtAt": "2026-11-30T01:27:33.494Z",
+     "holding": 0
+    }
+   ],
+   "walletReads": [
+    {
+     "chain": "ethereum",
+     "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "whole": "52363.119552",
+     "at": "block 26524794",
+     "source": "Ethereum JSON-RPC balanceOf() (Truvian chain registry, not Telegraph)"
+    }
+   ],
+   "findings": [
+    {
+     "rule": "wallet.read",
+     "severity": "info",
+     "title": "Wallet 0x28c6c0… holds 52363.119552 USDC",
+     "detail": "At block 26524794 (Ethereum JSON-RPC balanceOf() (Truvian chain registry, not Telegraph)).",
+     "source": "chain",
+     "evidence": []
+    },
+    {
+     "rule": "sanctions.clear",
+     "severity": "pass",
+     "title": "Counterparty not on the sanctions lists checked",
+     "detail": "\"Coinbase Global, Inc.\" did not match across 1 lists (names.txt).",
+     "source": "telegraph",
+     "evidence": [
+      "sanctions"
+     ]
+    },
+    {
+     "rule": "registry.active",
+     "severity": "pass",
+     "title": "Counterparty is a registered, active entity",
+     "detail": "Coinbase Global, Inc., registration 5493004G3J2SC154DU06, US-TX, incorporated 2014-01-27.",
+     "source": "telegraph",
+     "evidence": [
+      "registry"
+     ]
+    },
+    {
+     "rule": "balance.agrees",
+     "severity": "pass",
+     "title": "Wallet 0x28c6c0… holds 52363.119552 (Telegraph agrees)",
+     "detail": "52363.119552 vs 52363.119552 at block 26524794.",
+     "source": "telegraph+chain",
+     "evidence": [
+      "balance"
+     ]
+    }
+   ],
+   "recommendation": "PROCEED",
+   "recommendationRule": "every check was answered and none holds the counterparty back",
+   "report": {
+    "summary": "Coinbase Global, Inc. (United States): PROCEED.  Cleared: Counterparty not on the sanctions lists checked; Counterparty is a registered, active entity; Wallet 0x28c6c0… holds 52363.119552 (Telegraph agrees).",
+    "claims": [
+     {
+      "kind": "sanctions",
+      "entity": "Coinbase Global, Inc.",
+      "listed": false
+     },
+     {
+      "kind": "registry",
+      "entity": "Coinbase Global, Inc.",
+      "jurisdiction": "US-TX",
+      "active": true,
+      "registrationId": "5493004G3J2SC154DU06",
+      "legalName": "Coinbase Global, Inc."
+     },
+     {
+      "kind": "token_balance",
+      "chain": "ethereum",
+      "wallet": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "balance": "52363.119552"
+     }
+    ]
+   },
+   "network": {
+    "telegraphNode": "https://devnode.telegraphprotocol.com",
+    "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Wallet balances: read from the chain named in each wallet."
+   },
+   "cost": {
+    "telegraphUsd": 0.03,
+    "paidRequests": 3,
+    "reusedRequests": 0,
+    "failedRequests": 0,
+    "secondOpinions": 0,
+    "budgetUsd": 0.1,
+    "escrowBeforeUsd": 16.98
+   },
+   "latencyMs": 47853
+  },
+  "sha256": "b60eac94cca122886769794a41a481f1ea5270cec923e97d5cd54e9dbfea08bb",
+  "message": "Truvian Shield memo sha256:b60eac94cca122886769794a41a481f1ea5270cec923e97d5cd54e9dbfea08bb",
+  "signature": "0x65aca8aea19799c024efc8607240682c8045cab922835e357dff72f53717e075124e8b0b67a7c0a66b12ef2edcd9615590dde486ef5ef2976bb5bf4dd156bbfb1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+ }
+}
