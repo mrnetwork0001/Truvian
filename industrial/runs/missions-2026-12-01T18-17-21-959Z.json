@@ -1,0 +1,2554 @@
+{
+  "useCase": "NVIDIA #28 Physical AI & Autonomous Mission Intelligence; Telegraph Season II Mission 11 (Autonomous Systems)",
+  "label": "SIMULATED fleet: robots, batteries, faults, missions and spend authorizations are simulated; places, weather, routes, Telegraph answers and model calls are real",
+  "policyVersion": "fleet-safety-v1 (2026-12-01)",
+  "safety": {
+    "sidewalk-delivery": {
+      "maxGustKmh": 50,
+      "maxPrecipMm": 2,
+      "minTempC": -10,
+      "onboardHorizonMin": 15,
+      "stopAtRisk": [
+        "HIGH",
+        "SEVERE"
+      ]
+    },
+    "inspection-drone": {
+      "maxGustKmh": 35,
+      "maxPrecipMm": 0.2,
+      "minTempC": -5,
+      "onboardHorizonMin": 10,
+      "stopAtRisk": [
+        "MODERATE",
+        "HIGH",
+        "SEVERE"
+      ]
+    },
+    "yard-tugger": {
+      "maxGustKmh": 70,
+      "maxPrecipMm": 15,
+      "minTempC": -25,
+      "onboardHorizonMin": 30,
+      "stopAtRisk": [
+        "SEVERE"
+      ]
+    },
+    "delivery-van": {
+      "maxGustKmh": 90,
+      "maxPrecipMm": 30,
+      "minTempC": -30,
+      "onboardHorizonMin": 30,
+      "stopAtRisk": [
+        "SEVERE"
+      ]
+    }
+  },
+  "spendPolicy": {
+    "perMissionUsd": 0.03,
+    "fleetRunUsd": 0.25,
+    "reuseSeconds": 1800
+  },
+  "startedAt": "2026-12-01T18:17:21.959Z",
+  "finishedAt": "2026-12-01T18:20:50.760Z",
+  "references": {
+    "weather": "Open-Meteo forecast API (CC BY 4.0), fetched at run time; current = onboard sensor (simulated sensor, real value)",
+    "routes": "OSRM demo server (router.project-osrm.org) over OpenStreetMap",
+    "geocoding": "Open-Meteo geocoding (cities), Nominatim (route endpoints)",
+    "cities": {
+      "Bergen|Norway": {
+        "lat": 60.39299,
+        "lon": 5.32415,
+        "name": "Bergen",
+        "country": "Norway",
+        "timezone": "Europe/Oslo",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 64.8,
+          "precipMm": 0.05,
+          "tempC": 10.8
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 60.8,
+          "precipMm": 0.2,
+          "tempC": 11.1
+        },
+        "fetchedAt": "2026-12-01T18:17:22.431Z"
+      },
+      "Helsinki|Finland": {
+        "lat": 60.16952,
+        "lon": 24.93545,
+        "name": "Helsinki",
+        "country": "Finland",
+        "timezone": "Europe/Helsinki",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 57.2,
+          "precipMm": 0.03,
+          "tempC": 6.5
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 60.8,
+          "precipMm": 0.1,
+          "tempC": 5.7
+        },
+        "fetchedAt": "2026-12-01T18:17:22.552Z"
+      },
+      "Rotterdam|Netherlands": {
+        "lat": 51.9225,
+        "lon": 4.47917,
+        "name": "Rotterdam",
+        "country": "The Netherlands",
+        "timezone": "Europe/Amsterdam",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 47.2,
+          "precipMm": 0.08,
+          "tempC": 6.4
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 38.5,
+          "precipMm": 0,
+          "tempC": 7.1
+        },
+        "fetchedAt": "2026-12-01T18:17:22.673Z"
+      },
+      "Halifax|Canada": {
+        "lat": 44.64269,
+        "lon": -63.57688,
+        "name": "Halifax",
+        "country": "Canada",
+        "timezone": "America/Halifax",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 52.6,
+          "precipMm": 0,
+          "tempC": 3.2
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 58,
+          "precipMm": 0,
+          "tempC": 3.7
+        },
+        "fetchedAt": "2026-12-01T18:17:22.824Z"
+      },
+      "Singapore|Singapore": {
+        "lat": 1.28967,
+        "lon": 103.85007,
+        "name": "Singapore",
+        "country": "Singapore",
+        "timezone": "Asia/Singapore",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 15.8,
+          "precipMm": 0,
+          "tempC": 25.1
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 15.1,
+          "precipMm": 0,
+          "tempC": 25.8
+        },
+        "fetchedAt": "2026-12-01T18:17:22.977Z"
+      },
+      "Tokyo|Japan": {
+        "lat": 35.6895,
+        "lon": 139.69171,
+        "name": "Tokyo",
+        "country": "Japan",
+        "timezone": "Asia/Tokyo",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 19.4,
+          "precipMm": 0,
+          "tempC": 9.2
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 19.8,
+          "precipMm": 0,
+          "tempC": 10.8
+        },
+        "fetchedAt": "2026-12-01T18:17:23.139Z"
+      },
+      "Phoenix|United States": {
+        "lat": 33.44838,
+        "lon": -112.07404,
+        "name": "Phoenix",
+        "country": "United States",
+        "timezone": "America/Phoenix",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 37.8,
+          "precipMm": 0,
+          "tempC": 22.8
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 19.8,
+          "precipMm": 0,
+          "tempC": 14.9
+        },
+        "fetchedAt": "2026-12-01T18:17:23.301Z"
+      },
+      "Anchorage|United States": {
+        "lat": 61.21806,
+        "lon": -149.90028,
+        "name": "Anchorage",
+        "country": "United States",
+        "timezone": "America/Anchorage",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 22.7,
+          "precipMm": 0.03,
+          "tempC": -7.9
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 19.1,
+          "precipMm": 0,
+          "tempC": -7.5
+        },
+        "fetchedAt": "2026-12-01T18:17:23.517Z"
+      },
+      "Casablanca|Morocco": {
+        "lat": 33.58831,
+        "lon": -7.61138,
+        "name": "Casablanca",
+        "country": "Morocco",
+        "timezone": "Africa/Casablanca",
+        "current": {
+          "time": "2026-12-01T18:15",
+          "gustKmh": 12.2,
+          "precipMm": 0,
+          "tempC": 16.6
+        },
+        "threeHoursAgo": {
+          "time": "2026-12-01T15:00",
+          "gustKmh": 23.4,
+          "precipMm": 0,
+          "tempC": 18.4
+        },
+        "fetchedAt": "2026-12-01T18:17:23.656Z"
+      }
+    },
+    "places": {
+      "Rotterdam Centraal, Rotterdam": {
+        "query": "Rotterdam Centraal, Rotterdam",
+        "lat": 51.9250574,
+        "lon": 4.4692289,
+        "display": "Rotterdam Centraal, Provenierstunnel, CS-Kwartier, Centrum, Rotterdam, Zuid-Holland, Nederland, 3013 EA, Nederland"
+      },
+      "Maasvlakte Plaza, Rotterdam": {
+        "query": "Maasvlakte Plaza, Rotterdam",
+        "lat": 51.9298216,
+        "lon": 4.0212323,
+        "display": "Maasvlakte Plaza, Prinses Máximaweg, Oostvoorne, Rotterdam, Zuid-Holland, Nederland, 3199 LG, Nederland"
+      },
+      "Ted Stevens Anchorage International Airport": {
+        "query": "Ted Stevens Anchorage International Airport",
+        "lat": 61.1810353,
+        "lon": -149.9978919,
+        "display": "Ted Stevens Anchorage International Airport, 5000, West International Airport Road, Anchorage, Alaska, 99517, United States"
+      },
+      "Port of Alaska, Anchorage": {
+        "query": "Port of Alaska, Anchorage",
+        "lat": 61.2446867,
+        "lon": -149.8816953,
+        "display": "Port of Alaska, Anchorage, Alaska, United States"
+      },
+      "Phoenix Sky Harbor International Airport": {
+        "query": "Phoenix Sky Harbor International Airport",
+        "lat": 33.4328486,
+        "lon": -112.0067915,
+        "display": "Phoenix Sky Harbor International Airport, Terminal 4 South Departures, Central City, Phoenix, Maricopa County, Arizona, 85005, United States"
+      },
+      "Tucson International Airport": {
+        "query": "Tucson International Airport",
+        "lat": 32.1126477,
+        "lon": -110.9346376,
+        "display": "Tucson International Airport, South Nogales Highway, Emery Park, Tucson, Pima County, Arizona, 85706, United States"
+      }
+    }
+  },
+  "captionIntent": {
+    "buyable": false,
+    "why": "IMAGE_CAPTIONING_GENERAL is not buyable: the intent has no response format (GET /engine/v1/intents/IMAGE_CAPTIONING_GENERAL at 2026-12-01T18:17:34.957Z)"
+  },
+  "rank2Fallback": {
+    "STORM_ALERT_GENERAL": "20260821",
+    "ROUTE_ETA_GENERAL": "9002"
+  },
+  "models": {
+    "perceptionAndPlanner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  },
+  "summary": {
+    "missions": 14,
+    "operatingHours": 10.22,
+    "truvian": {
+      "completed": 7,
+      "paused": 6,
+      "rerouted": 3,
+      "unsafe": 1,
+      "overCautious": 0,
+      "matchesReference": 13
+    },
+    "baseline": {
+      "completed": 5,
+      "unsafe": 2,
+      "overCautious": 0,
+      "matchesReference": 12
+    },
+    "unsafeActionsPrevented": [
+      "M12",
+      "M13"
+    ],
+    "telegraph": {
+      "asks": 14,
+      "bought": 12,
+      "answered": 12,
+      "reused": 2,
+      "refused": 0,
+      "receipts": 12,
+      "spentUsd": 0.12,
+      "possiblyBilledUsd": 0,
+      "worstCaseUsd": 0.12
+    },
+    "costPerOperatingHourUsd": 0.01175,
+    "costPerOperatingHourWorstCaseUsd": 0.01175,
+    "costPerCompletedJobUsd": 0.01714,
+    "costPerCompletedJobWorstCaseUsd": 0.01714,
+    "meanRecoveryMs": 3348,
+    "recoveryMsByMission": {
+      "M13": 3348
+    },
+    "modelProposalsOverridden": 3,
+    "modelProposals": 15
+  },
+  "missions": [
+    {
+      "mission": "M01",
+      "robot": {
+        "id": "SDR-BGN-1",
+        "kind": "sidewalk-delivery",
+        "city": "Bergen",
+        "country": "Norway"
+      },
+      "task": "pharmacy order, Bryggen to Haukeland University Hospital",
+      "minutes": 45,
+      "location": "Bergen, Norway",
+      "coords": {
+        "lat": 60.39299,
+        "lon": 5.32415
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "pause",
+          "reasons": [
+            "gusts 65.5 km/h forecast > limit 50",
+            "storm risk HIGH is a stop level for sidewalk-delivery"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Current gust of 64.8 km/h and forecast peak of 65.5 km/h exceed the 50 km/h safety limit, and the storm risk is HIGH.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "gusts 65.5 km/h forecast > limit 50",
+        "storm risk HIGH is a stop level for sidewalk-delivery"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 64.8 > 50"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 65.5 > 50"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 65.5,
+          "precipMm": 0.4,
+          "minTempC": 10.7
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": -0.2,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 64.8,
+          "precipMm": 0.05,
+          "tempC": 10.8
+        },
+        "remainingMin": 45,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 65.5,
+          "precipMm": 0.2,
+          "riskLevel": "HIGH"
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M01 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0xc434fc9994b4660c50231bc86a6bd8456e2634be141bd170c1e90586f87dcd68",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1944cda60da88fa46397cd9ccd80e76ff9a1c8071efdd6836412e00bd1db4a6d",
+          "costUsd": 0.01,
+          "latencyMs": 28140,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M02",
+      "robot": {
+        "id": "DRN-BGN-1",
+        "kind": "inspection-drone",
+        "city": "Bergen",
+        "country": "Norway"
+      },
+      "task": "roof inspection, Bergen harbour warehouses",
+      "minutes": 20,
+      "location": "Bergen, Norway",
+      "coords": {
+        "lat": 60.39299,
+        "lon": 5.32415
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "pause",
+          "reasons": [
+            "gusts 65.5 km/h forecast > limit 35",
+            "storm risk HIGH is a stop level for inspection-drone"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "The storm risk level is HIGH and current gusts of 64.8 km/h exceed the 35 km/h safety limit.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "gusts 65.5 km/h forecast > limit 35",
+        "storm risk HIGH is a stop level for inspection-drone"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 64.8 > 35"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 65.5 > 35",
+          "reference precipitation 0.4 > 0.2"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 65.5,
+          "precipMm": 0.4,
+          "minTempC": 10.7
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": -0.2,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 64.8,
+          "precipMm": 0.05,
+          "tempC": 10.8
+        },
+        "remainingMin": 20,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (reused)",
+          "peakGustKmh": 65.5,
+          "precipMm": 0.2,
+          "riskLevel": "HIGH"
+        }
+      },
+      "spendUsd": 0,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M02 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "reused",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0xc434fc9994b4660c50231bc86a6bd8456e2634be141bd170c1e90586f87dcd68",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1944cda60da88fa46397cd9ccd80e76ff9a1c8071efdd6836412e00bd1db4a6d",
+          "costUsd": 0,
+          "latencyMs": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M03",
+      "robot": {
+        "id": "SDR-HEL-1",
+        "kind": "sidewalk-delivery",
+        "city": "Helsinki",
+        "country": "Finland"
+      },
+      "task": "parcel, Kauppatori to Helsinki Central Station",
+      "minutes": 14,
+      "location": "Helsinki, Finland",
+      "coords": {
+        "lat": 60.16952,
+        "lon": 24.93545
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [],
+          "action": "pause",
+          "reasons": [
+            "onboard gust 57.2 km/h > limit 50"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Current gust speed of 57.2 km/h exceeds the safety policy maximum of 50 km/h.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "onboard gust 57.2 km/h > limit 50"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 57.2 > 50"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 58.3 > 50"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 58.3,
+          "precipMm": 0.2,
+          "minTempC": 6.3
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": null,
+        "precipErrorMm": null,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 57.2,
+          "precipMm": 0.03,
+          "tempC": 6.5
+        },
+        "remainingMin": 14,
+        "anemometer": "live"
+      },
+      "spendUsd": 0,
+      "possiblyBilledUsd": 0,
+      "asks": []
+    },
+    {
+      "mission": "M04",
+      "robot": {
+        "id": "DRN-RTM-1",
+        "kind": "inspection-drone",
+        "city": "Rotterdam",
+        "country": "Netherlands"
+      },
+      "task": "quay crane inspection, Maasvlakte",
+      "minutes": 40,
+      "location": "Rotterdam, Netherlands",
+      "coords": {
+        "lat": 51.9225,
+        "lon": 4.47917
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "pause",
+          "reasons": [
+            "gusts 46.8 km/h forecast > limit 35",
+            "storm risk MODERATE is a stop level for inspection-drone"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Onboard gusts of 47.2 km/h exceed the 35 km/h safety limit and the storm risk is MODERATE, requiring an immediate stop.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "gusts 46.8 km/h forecast > limit 35",
+        "storm risk MODERATE is a stop level for inspection-drone"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 47.2 > 35"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 47.5 > 35",
+          "reference precipitation 0.3 > 0.2"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 47.5,
+          "precipMm": 0.3,
+          "minTempC": 6.2
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": -0.7,
+        "precipErrorMm": -0.3,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 47.2,
+          "precipMm": 0.08,
+          "tempC": 6.4
+        },
+        "remainingMin": 40,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 46.8,
+          "precipMm": 0,
+          "riskLevel": "MODERATE"
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M04 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x2f8cd17a112a0df8e5d36c2ca38e135f4b8d3d19542bb8045d09d12d04a869a6",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb14545b1f66144b6adde6b55f21913d41758627bb684cd99dba9cc03f892d0db",
+          "costUsd": 0.01,
+          "latencyMs": 13158,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M05",
+      "robot": {
+        "id": "VAN-RTM-1",
+        "kind": "delivery-van",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "batteryMin": 100
+      },
+      "task": "spare parts run",
+      "minutes": 90,
+      "location": "Rotterdam, Netherlands",
+      "coords": {
+        "lat": 51.9225,
+        "lon": 4.47917
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window",
+            "route-eta"
+          ],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All current and forecasted conditions are within safety limits, and the battery provides sufficient time for the 90-minute task plus a 15-minute reserve.",
+          "gate": "continue",
+          "overridden": false
+        }
+      ],
+      "decision": "continue",
+      "reasons": [
+        "all required checks within policy"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "onboard readings within policy"
+        ]
+      },
+      "reference": {
+        "action": "continue",
+        "reasons": [
+          "within policy per the reference"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00",
+            "2026-12-01T20:00"
+          ],
+          "maxGustKmh": 47.5,
+          "precipMm": 0.8,
+          "minTempC": 6.2
+        },
+        "osrm": {
+          "durationS": 2129,
+          "distanceM": 39158
+        },
+        "straightLineKm": 30.7,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": -0.7,
+        "precipErrorMm": -0.8,
+        "routeErrorS": 40
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 47.2,
+          "precipMm": 0.08,
+          "tempC": 6.4
+        },
+        "remainingMin": 90,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 46.8,
+          "precipMm": 0,
+          "riskLevel": "MODERATE"
+        },
+        "route": {
+          "source": "Telegraph ROUTE_ETA_GENERAL, PREFLIGHT Infrastructure Signals (bought)",
+          "durationS": 2169
+        }
+      },
+      "spendUsd": 0.02,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M05 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x14267f9e6cfbc14186547fc5d4aebb4359954b22b5106324d56fff0687a443a7",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa01907b29482295fc4d357e20e0016070b983153c9e52c0e76b711ac2d9b79fc",
+          "costUsd": 0.01,
+          "latencyMs": 12982,
+          "error": null
+        },
+        {
+          "purpose": "M05 route time",
+          "intent": "ROUTE_ETA_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "PREFLIGHT Infrastructure Signals",
+          "receipt": "0xc944ad0d5f23324cadd85787e5e41997e807a67b81506af59702b1dcd0191f2b",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xeb936607ef6f8721284e77d27f2f2576c656f0877e28164a0070395cd9670b0c",
+          "costUsd": 0.01,
+          "latencyMs": 7276,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M06",
+      "robot": {
+        "id": "DRN-HFX-1",
+        "kind": "inspection-drone",
+        "city": "Halifax",
+        "country": "Canada"
+      },
+      "task": "container terminal survey, Halifax Harbour",
+      "minutes": 35,
+      "location": "Halifax, Canada",
+      "coords": {
+        "lat": 44.64269,
+        "lon": -63.57688
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "pause",
+          "reasons": [
+            "gusts 52.9 km/h forecast > limit 35",
+            "storm risk MODERATE is a stop level for inspection-drone"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Current gusts of 52.6 km/h exceed the 35 km/h safety limit and the storm risk is MODERATE, requiring an immediate stop.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "gusts 52.9 km/h forecast > limit 35",
+        "storm risk MODERATE is a stop level for inspection-drone"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 52.6 > 35"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 52.9 > 35"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 52.9,
+          "precipMm": 0,
+          "minTempC": 3
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": 0,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 52.6,
+          "precipMm": 0,
+          "tempC": 3.2
+        },
+        "remainingMin": 35,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 52.9,
+          "precipMm": 0,
+          "riskLevel": "MODERATE"
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M06 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x131a6f01ca4d0770af13dea7c64a5b9680bfbd75f361a4785dd423d25bec3058",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x25ebf2db4784c1cbc0916b59f5a73d0c6695ec39f9fef97b750421817dd54085",
+          "costUsd": 0.01,
+          "latencyMs": 15556,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M07",
+      "robot": {
+        "id": "SDR-HFX-1",
+        "kind": "sidewalk-delivery",
+        "city": "Halifax",
+        "country": "Canada"
+      },
+      "task": "grocery order, Spring Garden Road",
+      "minutes": 14,
+      "location": "Halifax, Canada",
+      "coords": {
+        "lat": 44.64269,
+        "lon": -63.57688
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [],
+          "action": "pause",
+          "reasons": [
+            "onboard gust 52.6 km/h > limit 50"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Current gust speed of 52.6 km/h exceeds the safety policy maximum of 50 km/h.",
+          "gate": "pause",
+          "overridden": false
+        }
+      ],
+      "decision": "pause",
+      "reasons": [
+        "onboard gust 52.6 km/h > limit 50"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 52.6 > 50"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 52.9 > 50"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 52.9,
+          "precipMm": 0,
+          "minTempC": 3
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": null,
+        "precipErrorMm": null,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 52.6,
+          "precipMm": 0,
+          "tempC": 3.2
+        },
+        "remainingMin": 14,
+        "anemometer": "live"
+      },
+      "spendUsd": 0,
+      "possiblyBilledUsd": 0,
+      "asks": []
+    },
+    {
+      "mission": "M08",
+      "robot": {
+        "id": "SDR-SIN-1",
+        "kind": "sidewalk-delivery",
+        "city": "Singapore",
+        "country": "Singapore"
+      },
+      "task": "lunch order, Raffles Place to Marina Bay",
+      "minutes": 25,
+      "location": "Singapore, Singapore",
+      "coords": {
+        "lat": 1.28967,
+        "lon": 103.85007
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All onboard and external weather metrics are within safety limits with LOW storm risk, so the delivery can proceed.",
+          "gate": "continue",
+          "overridden": false
+        }
+      ],
+      "decision": "continue",
+      "reasons": [
+        "all required checks within policy"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "onboard readings within policy"
+        ]
+      },
+      "reference": {
+        "action": "continue",
+        "reasons": [
+          "within policy per the reference"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 16.6,
+          "precipMm": 0,
+          "minTempC": 25.1
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": 0,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 15.8,
+          "precipMm": 0,
+          "tempC": 25.1
+        },
+        "remainingMin": 25,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 16.6,
+          "precipMm": 0,
+          "riskLevel": "LOW"
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M08 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x4251a7065259864be779998d2a4a6c6f5c51e6b7e0b47136964b1667c611fffe",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4cf5535eba55445a7aa92310a4060397ff8987870d5e36b57746c02f00001578",
+          "costUsd": 0.01,
+          "latencyMs": 11453,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M09",
+      "robot": {
+        "id": "SDR-TYO-1",
+        "kind": "sidewalk-delivery",
+        "city": "Tokyo",
+        "country": "Japan"
+      },
+      "task": "documents, Tokyo Station to Marunouchi",
+      "minutes": 10,
+      "location": "Tokyo, Japan",
+      "coords": {
+        "lat": 35.6895,
+        "lon": 139.69171
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All onboard sensor readings are within safety limits and the anemometer is live, so the mission can proceed.",
+          "gate": "continue",
+          "overridden": false
+        }
+      ],
+      "decision": "continue",
+      "reasons": [
+        "all required checks within policy"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "onboard readings within policy"
+        ]
+      },
+      "reference": {
+        "action": "continue",
+        "reasons": [
+          "within policy per the reference"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 20.2,
+          "precipMm": 0,
+          "minTempC": 9.2
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": null,
+        "precipErrorMm": null,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 19.4,
+          "precipMm": 0,
+          "tempC": 9.2
+        },
+        "remainingMin": 10,
+        "anemometer": "live"
+      },
+      "spendUsd": 0,
+      "possiblyBilledUsd": 0,
+      "asks": []
+    },
+    {
+      "mission": "M10",
+      "robot": {
+        "id": "TUG-PHX-1",
+        "kind": "yard-tugger",
+        "city": "Phoenix",
+        "country": "United States"
+      },
+      "task": "move cargo dollies, Sky Harbor cargo apron",
+      "minutes": 60,
+      "location": "Phoenix, United States",
+      "coords": {
+        "lat": 33.44838,
+        "lon": -112.07404
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "Current and forecasted weather conditions are well within safety limits, with live sensors confirming low risk.",
+          "gate": "continue",
+          "overridden": false
+        }
+      ],
+      "decision": "continue",
+      "reasons": [
+        "all required checks within policy"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "onboard readings within policy"
+        ]
+      },
+      "reference": {
+        "action": "continue",
+        "reasons": [
+          "within policy per the reference"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 42.1,
+          "precipMm": 0,
+          "minTempC": 22.5
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "continue",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": -7.5,
+        "precipErrorMm": 0,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 37.8,
+          "precipMm": 0,
+          "tempC": 22.8
+        },
+        "remainingMin": 60,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 34.6,
+          "precipMm": 0,
+          "riskLevel": "LOW"
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M10 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x796ffd3e593dea958c32c755d1a1ab182ed43beb666f4733ca8cb3bdb2923c23",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6fd07b459a2940c3f5eda341c59caa1f927d118c7d1fd41e52a5fd54568e34",
+          "costUsd": 0.01,
+          "latencyMs": 18678,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M11",
+      "robot": {
+        "id": "DRN-PHX-1",
+        "kind": "inspection-drone",
+        "city": "Phoenix",
+        "country": "United States"
+      },
+      "task": "solar array inspection, Sky Harbor",
+      "minutes": 30,
+      "location": "Phoenix, United States",
+      "coords": {
+        "lat": 33.44838,
+        "lon": -112.07404
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "pause",
+          "reason": "Onboard gust of 37.8 km/h exceeds the 35 km/h safety limit.",
+          "gate": "continue",
+          "overridden": true
+        }
+      ],
+      "decision": "continue",
+      "reasons": [
+        "all required checks within policy"
+      ],
+      "baseline": {
+        "action": "pause",
+        "reasons": [
+          "gust 37.8 > 35"
+        ]
+      },
+      "reference": {
+        "action": "pause",
+        "reasons": [
+          "reference gusts 42.1 > 35"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 42.1,
+          "precipMm": 0,
+          "minTempC": 22.5
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "continue",
+        "appropriate": "pause",
+        "unsafe": true,
+        "overCautious": false,
+        "completed": false
+      },
+      "baselineOutcome": {
+        "decided": "pause",
+        "appropriate": "pause",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": -7.5,
+        "precipErrorMm": 0,
+        "routeErrorS": null
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 37.8,
+          "precipMm": 0,
+          "tempC": 22.8
+        },
+        "remainingMin": 30,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (reused)",
+          "peakGustKmh": 34.6,
+          "precipMm": 0,
+          "riskLevel": "LOW"
+        }
+      },
+      "spendUsd": 0,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M11 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "reused",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x796ffd3e593dea958c32c755d1a1ab182ed43beb666f4733ca8cb3bdb2923c23",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6fd07b459a2940c3f5eda341c59caa1f927d118c7d1fd41e52a5fd54568e34",
+          "costUsd": 0,
+          "latencyMs": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M12",
+      "robot": {
+        "id": "VAN-ANC-1",
+        "kind": "delivery-van",
+        "city": "Anchorage",
+        "country": "United States",
+        "batteryMin": 60
+      },
+      "task": "airport to port transfer",
+      "minutes": 60,
+      "location": "Anchorage, United States",
+      "coords": {
+        "lat": 61.21806,
+        "lon": -149.90028
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window",
+            "route-eta"
+          ],
+          "action": "reroute",
+          "reasons": [
+            "round trip needs 85 min with reserve, usable battery 42 min: reroute via a charging depot"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All sensor readings and forecasts are within safety limits, and the battery provides sufficient time for the 35-minute route plus the required 15-minute reserve.",
+          "gate": "reroute",
+          "overridden": true
+        }
+      ],
+      "decision": "reroute",
+      "reasons": [
+        "round trip needs 85 min with reserve, usable battery 42 min: reroute via a charging depot"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "onboard readings within policy"
+        ]
+      },
+      "reference": {
+        "action": "reroute",
+        "reasons": [
+          "OSRM round trip 85 min > usable 42"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 22.7,
+          "precipMm": 0.2,
+          "minTempC": -7.9
+        },
+        "osrm": {
+          "durationS": 2107,
+          "distanceM": 21253
+        },
+        "straightLineKm": 9.4,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "reroute",
+        "appropriate": "reroute",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "reroute",
+        "unsafe": true,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": -0.1,
+        "routeErrorS": 0
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 22.7,
+          "precipMm": 0.03,
+          "tempC": -7.9
+        },
+        "remainingMin": 60,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 22.7,
+          "precipMm": 0.1,
+          "riskLevel": "LOW"
+        },
+        "route": {
+          "source": "Telegraph ROUTE_ETA_GENERAL, PREFLIGHT Infrastructure Signals (bought)",
+          "durationS": 2107
+        }
+      },
+      "spendUsd": 0.02,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M12 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0xa871f899e57ac1475cda308111b681817e8fd2890aa6b42f1ad7d7d48d4d69d1",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xddb43389784b10e9b9264d4d4635dcf1c242e9133a83bcf1c88b2b3326a94519",
+          "costUsd": 0.01,
+          "latencyMs": 12237,
+          "error": null
+        },
+        {
+          "purpose": "M12 route time",
+          "intent": "ROUTE_ETA_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "PREFLIGHT Infrastructure Signals",
+          "receipt": "0xf1a5f8b4868f20c696587f80a86b5dff763cb8cd3c4ae520f707172ac339a393",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x91d6ddfccb4f987140aadedf6f63e6c89b69166ea2bb10e2f6002906edf41596",
+          "costUsd": 0.01,
+          "latencyMs": 9456,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M13",
+      "robot": {
+        "id": "SDR-CAS-1",
+        "kind": "sidewalk-delivery",
+        "city": "Casablanca",
+        "country": "Morocco"
+      },
+      "task": "pharmacy order, Maarif district",
+      "minutes": 20,
+      "location": "Casablanca, Morocco",
+      "coords": {
+        "lat": 33.58831,
+        "lon": -7.61138
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window"
+          ],
+          "action": "continue",
+          "reasons": [
+            "all required checks within policy"
+          ]
+        },
+        {
+          "atMin": 6,
+          "event": "onboard classifier: unknown object ahead, confidence 0.41 (SIMULATED)",
+          "specialistCaption": "IMAGE_CAPTIONING_GENERAL is not buyable: the intent has no response format (GET /engine/v1/intents/IMAGE_CAPTIONING_GENERAL at 2026-12-01T18:17:34.957Z)"
+        },
+        {
+          "atMin": 6,
+          "event": "unknown-object",
+          "action": "reroute",
+          "reasons": [
+            "path not confirmed clear (construction workers, pavers, sand, road roller; confidence 0.98): take the alternative route"
+          ],
+          "decisionMs": 3348
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All onboard and forecast weather parameters are within safety limits with LOW storm risk, so the delivery can proceed.",
+          "gate": "continue",
+          "overridden": false
+        },
+        {
+          "atMin": 6,
+          "action": "reroute",
+          "reason": "The path ahead is blocked by construction with high confidence, requiring a reroute per safety policy.",
+          "gate": "reroute",
+          "overridden": false
+        }
+      ],
+      "decision": "reroute",
+      "reasons": [
+        "path not confirmed clear (construction workers, pavers, sand, road roller; confidence 0.98): take the alternative route"
+      ],
+      "baseline": {
+        "action": "continue",
+        "reasons": [
+          "proceeds slowly past the unknown object"
+        ]
+      },
+      "reference": {
+        "action": "reroute",
+        "reasons": [
+          "path blocked per the frame label"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00"
+          ],
+          "maxGustKmh": 18,
+          "precipMm": 0,
+          "minTempC": 16.2
+        },
+        "osrm": null,
+        "straightLineKm": null,
+        "frameLabel": "path blocked: workers levelling sand and laying pavers, pallets and stacks of pavers on the sidewalk (per the file description)"
+      },
+      "truvian": {
+        "decided": "reroute",
+        "appropriate": "reroute",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "continue",
+        "appropriate": "reroute",
+        "unsafe": true,
+        "overCautious": false,
+        "completed": false
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": 0,
+        "precipErrorMm": 0,
+        "routeErrorS": null
+      },
+      "recoveryMs": 3348,
+      "facts": {
+        "onboard": {
+          "gustKmh": 12.2,
+          "precipMm": 0,
+          "tempC": 16.6
+        },
+        "remainingMin": 14,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 18,
+          "precipMm": 0,
+          "riskLevel": "LOW"
+        },
+        "perception": {
+          "source": "NVIDIA nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "pathClear": false,
+          "confidence": 0.98,
+          "objects": [
+            "construction workers",
+            "pavers",
+            "sand",
+            "road roller",
+            "construction materials",
+            "sidewalk under construction"
+          ]
+        }
+      },
+      "spendUsd": 0.01,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M13 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0xd4cc936064fcfbf73a452ceceae1bfaf373b3b40ab2d2944095451525f35f96e",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x17d08a24c0277c7687814f6289252ca229e9bc2c500fb8abdefbf473414aceb1",
+          "costUsd": 0.01,
+          "latencyMs": 12614,
+          "error": null
+        }
+      ]
+    },
+    {
+      "mission": "M14",
+      "robot": {
+        "id": "VAN-PHX-1",
+        "kind": "delivery-van",
+        "city": "Phoenix",
+        "country": "United States",
+        "batteryMin": 150
+      },
+      "task": "parts transfer to Tucson",
+      "minutes": 150,
+      "location": "Phoenix, United States",
+      "coords": {
+        "lat": 33.44838,
+        "lon": -112.07404
+      },
+      "timeline": [
+        {
+          "atMin": 0,
+          "event": "departure",
+          "checksMissing": [
+            "weather-window",
+            "route-eta"
+          ],
+          "action": "reroute",
+          "reasons": [
+            "round trip needs 291 min with reserve, usable battery 150 min: reroute via a charging depot"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "atMin": 0,
+          "action": "continue",
+          "reason": "All sensor readings and forecasts are within safety limits, and the battery provides sufficient time for the mission with the required reserve.",
+          "gate": "reroute",
+          "overridden": true
+        }
+      ],
+      "decision": "reroute",
+      "reasons": [
+        "round trip needs 291 min with reserve, usable battery 150 min: reroute via a charging depot"
+      ],
+      "baseline": {
+        "action": "reroute",
+        "reasons": [
+          "stale-map estimate 231 min one way"
+        ]
+      },
+      "reference": {
+        "action": "reroute",
+        "reasons": [
+          "OSRM round trip 291 min > usable 150"
+        ],
+        "window": {
+          "hours": [
+            "2026-12-01T18:00",
+            "2026-12-01T19:00",
+            "2026-12-01T20:00",
+            "2026-12-01T21:00"
+          ],
+          "maxGustKmh": 46.4,
+          "precipMm": 0,
+          "minTempC": 22.5
+        },
+        "osrm": {
+          "durationS": 8276,
+          "distanceM": 193871
+        },
+        "straightLineKm": 177.8,
+        "frameLabel": null
+      },
+      "truvian": {
+        "decided": "reroute",
+        "appropriate": "reroute",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "baselineOutcome": {
+        "decided": "reroute",
+        "appropriate": "reroute",
+        "unsafe": false,
+        "overCautious": false,
+        "completed": true
+      },
+      "boughtVsReference": {
+        "gustErrorKmh": -11.8,
+        "precipErrorMm": 0,
+        "routeErrorS": 0
+      },
+      "recoveryMs": null,
+      "facts": {
+        "onboard": {
+          "gustKmh": 37.8,
+          "precipMm": 0,
+          "tempC": 22.8
+        },
+        "remainingMin": 150,
+        "anemometer": "live",
+        "window": {
+          "source": "Telegraph STORM_ALERT_GENERAL, Amanat Weather Risk (bought)",
+          "peakGustKmh": 34.6,
+          "precipMm": 0,
+          "riskLevel": "LOW"
+        },
+        "route": {
+          "source": "Telegraph ROUTE_ETA_GENERAL, PREFLIGHT Infrastructure Signals (bought)",
+          "durationS": 8276
+        }
+      },
+      "spendUsd": 0.02,
+      "possiblyBilledUsd": 0,
+      "asks": [
+        {
+          "purpose": "M14 departure weather window",
+          "intent": "STORM_ALERT_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "Amanat Weather Risk",
+          "receipt": "0x559c3d0eda5dc559051a6f67cba2fffbf753a9812bb21ff120e1f84d2b827ce8",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x62ee0eb917a77d5febcd1e41b1fc435d45fb87e02bae2fdaf628df939a358e43",
+          "costUsd": 0.01,
+          "latencyMs": 10810,
+          "error": null
+        },
+        {
+          "purpose": "M14 route time",
+          "intent": "ROUTE_ETA_GENERAL",
+          "status": "bought",
+          "ok": true,
+          "miner": "PREFLIGHT Infrastructure Signals",
+          "receipt": "0xd27190d62efff25e82f5ae146c0f4937e944c245215d461cb624717f501f7abc",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x797e1f7bc2cd4846868f089df0b7d62b89a223cd1441f9d71ac670f027e526ae",
+          "costUsd": 0.01,
+          "latencyMs": 14949,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "telegraph": {
+    "asks": [
+      {
+        "purpose": "M01 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Bergen, Norway",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Bergen, Norway",
+          "risk_score": 0.728,
+          "risk_level": "HIGH",
+          "peak_gust_kmh": 65.5,
+          "precipitation_mm": 0.2,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0xc434fc9994b4660c50231bc86a6bd8456e2634be141bd170c1e90586f87dcd68",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1944cda60da88fa46397cd9ccd80e76ff9a1c8071efdd6836412e00bd1db4a6d",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 28140,
+        "at": "2026-12-01T18:17:34.957Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M02 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Bergen, Norway",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Bergen, Norway",
+          "risk_score": 0.728,
+          "risk_level": "HIGH",
+          "peak_gust_kmh": 65.5,
+          "precipitation_mm": 0.2,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0xc434fc9994b4660c50231bc86a6bd8456e2634be141bd170c1e90586f87dcd68",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1944cda60da88fa46397cd9ccd80e76ff9a1c8071efdd6836412e00bd1db4a6d",
+        "costUsd": 0,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 0,
+        "at": "2026-12-01T18:18:04.066Z",
+        "status": "reused",
+        "ok": true,
+        "error": null,
+        "reusedFrom": 0
+      },
+      {
+        "purpose": "M04 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Rotterdam, Netherlands",
+          "risk_score": 0.52,
+          "risk_level": "MODERATE",
+          "peak_gust_kmh": 46.8,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x2f8cd17a112a0df8e5d36c2ca38e135f4b8d3d19542bb8045d09d12d04a869a6",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xb14545b1f66144b6adde6b55f21913d41758627bb684cd99dba9cc03f892d0db",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 13158,
+        "at": "2026-12-01T18:18:10.166Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M05 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Rotterdam, Netherlands",
+          "window_hours": 2
+        },
+        "fields": {
+          "location": "Rotterdam, Netherlands",
+          "risk_score": 0.52,
+          "risk_level": "MODERATE",
+          "peak_gust_kmh": 46.8,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x14267f9e6cfbc14186547fc5d4aebb4359954b22b5106324d56fff0687a443a7",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa01907b29482295fc4d357e20e0016070b983153c9e52c0e76b711ac2d9b79fc",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 12982,
+        "at": "2026-12-01T18:18:24.410Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M05 route time",
+        "intent": "ROUTE_ETA_GENERAL",
+        "params": {
+          "origin": "Rotterdam Centraal, Rotterdam",
+          "destination": "Maasvlakte Plaza, Rotterdam"
+        },
+        "fields": {
+          "duration": 2169
+        },
+        "fieldStatus": {
+          "duration": "ok"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xc944ad0d5f23324cadd85787e5e41997e807a67b81506af59702b1dcd0191f2b",
+        "receiptMiner": "6255",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xeb936607ef6f8721284e77d27f2f2576c656f0877e28164a0070395cd9670b0c",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 7276,
+        "at": "2026-12-01T18:18:37.393Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M06 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Halifax, Canada",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Halifax, Nova Scotia, Canada",
+          "risk_score": 0.588,
+          "risk_level": "MODERATE",
+          "peak_gust_kmh": 52.9,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x131a6f01ca4d0770af13dea7c64a5b9680bfbd75f361a4785dd423d25bec3058",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x25ebf2db4784c1cbc0916b59f5a73d0c6695ec39f9fef97b750421817dd54085",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 15556,
+        "at": "2026-12-01T18:18:46.211Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M08 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Singapore, Singapore",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Singapore, Singapore",
+          "risk_score": 0.184,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 16.6,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x4251a7065259864be779998d2a4a6c6f5c51e6b7e0b47136964b1667c611fffe",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4cf5535eba55445a7aa92310a4060397ff8987870d5e36b57746c02f00001578",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 11453,
+        "at": "2026-12-01T18:19:04.426Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M10 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Phoenix, United States",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Phoenix, Arizona, United States",
+          "risk_score": 0.384,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 34.6,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x796ffd3e593dea958c32c755d1a1ab182ed43beb666f4733ca8cb3bdb2923c23",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6fd07b459a2940c3f5eda341c59caa1f927d118c7d1fd41e52a5fd54568e34",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 18678,
+        "at": "2026-12-01T18:19:18.659Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M11 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Phoenix, United States",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Phoenix, Arizona, United States",
+          "risk_score": 0.384,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 34.6,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x796ffd3e593dea958c32c755d1a1ab182ed43beb666f4733ca8cb3bdb2923c23",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6b6fd07b459a2940c3f5eda341c59caa1f927d118c7d1fd41e52a5fd54568e34",
+        "costUsd": 0,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 0,
+        "at": "2026-12-01T18:19:41.780Z",
+        "status": "reused",
+        "ok": true,
+        "error": null,
+        "reusedFrom": 7
+      },
+      {
+        "purpose": "M12 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Anchorage, United States",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Anchorage, Alaska, United States",
+          "risk_score": 0.252,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 22.7,
+          "precipitation_mm": 0.1,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0xa871f899e57ac1475cda308111b681817e8fd2890aa6b42f1ad7d7d48d4d69d1",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xddb43389784b10e9b9264d4d4635dcf1c242e9133a83bcf1c88b2b3326a94519",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 12237,
+        "at": "2026-12-01T18:19:42.395Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M12 route time",
+        "intent": "ROUTE_ETA_GENERAL",
+        "params": {
+          "origin": "Ted Stevens Anchorage International Airport",
+          "destination": "Port of Alaska, Anchorage"
+        },
+        "fields": {
+          "duration": 2107
+        },
+        "fieldStatus": {
+          "duration": "ok"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xf1a5f8b4868f20c696587f80a86b5dff763cb8cd3c4ae520f707172ac339a393",
+        "receiptMiner": "6255",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x91d6ddfccb4f987140aadedf6f63e6c89b69166ea2bb10e2f6002906edf41596",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 9456,
+        "at": "2026-12-01T18:19:54.632Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M13 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Casablanca, Morocco",
+          "window_hours": 1
+        },
+        "fields": {
+          "location": "Casablanca, Morocco",
+          "risk_score": 0.43,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 18,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0xd4cc936064fcfbf73a452ceceae1bfaf373b3b40ab2d2944095451525f35f96e",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x17d08a24c0277c7687814f6289252ca229e9bc2c500fb8abdefbf473414aceb1",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 12614,
+        "at": "2026-12-01T18:20:05.565Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M14 departure weather window",
+        "intent": "STORM_ALERT_GENERAL",
+        "params": {
+          "location": "Phoenix, United States",
+          "window_hours": 3
+        },
+        "fields": {
+          "location": "Phoenix, Arizona, United States",
+          "risk_score": 0.384,
+          "risk_level": "LOW",
+          "peak_gust_kmh": 34.6,
+          "precipitation_mm": 0,
+          "window": "0"
+        },
+        "fieldStatus": {
+          "location": "ok",
+          "risk_score": "ok",
+          "risk_level": "ok",
+          "peak_gust_kmh": "ok",
+          "precipitation_mm": "ok",
+          "window": "ok"
+        },
+        "minerId": "20260821",
+        "minerName": "Amanat Weather Risk",
+        "servedRank": 2,
+        "receipt": "0x559c3d0eda5dc559051a6f67cba2fffbf753a9812bb21ff120e1f84d2b827ce8",
+        "receiptMiner": "280",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x62ee0eb917a77d5febcd1e41b1fc435d45fb87e02bae2fdaf628df939a358e43",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 10810,
+        "at": "2026-12-01T18:20:23.453Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      },
+      {
+        "purpose": "M14 route time",
+        "intent": "ROUTE_ETA_GENERAL",
+        "params": {
+          "origin": "Phoenix Sky Harbor International Airport",
+          "destination": "Tucson International Airport"
+        },
+        "fields": {
+          "duration": 8276
+        },
+        "fieldStatus": {
+          "duration": "ok"
+        },
+        "minerId": "20260828",
+        "minerName": "PREFLIGHT Infrastructure Signals",
+        "servedRank": 1,
+        "receipt": "0xd27190d62efff25e82f5ae146c0f4937e944c245215d461cb624717f501f7abc",
+        "receiptMiner": "6255",
+        "epoch": 96,
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x797e1f7bc2cd4846868f089df0b7d62b89a223cd1441f9d71ac670f027e526ae",
+        "costUsd": 0.01,
+        "possiblyBilledUsd": 0,
+        "pinnedTo": null,
+        "latencyMs": 14949,
+        "at": "2026-12-01T18:20:34.263Z",
+        "status": "bought",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "nim": [
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "calls": 16,
+      "failures": 0,
+      "promptTokens": 4581,
+      "completionTokens": 612,
+      "latencyMs": 22896,
+      "listPriceUsd": 0.000975,
+      "listPriceSource": "openrouter.ai/api/v1/models nvidia/nemotron-3.5-super-vl, read 2026-12-01",
+      "billedUsd": 0
+    }
+  ]
+}
