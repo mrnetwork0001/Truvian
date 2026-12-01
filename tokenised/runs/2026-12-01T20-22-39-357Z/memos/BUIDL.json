@@ -1,0 +1,666 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "BUIDL",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "address": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://etherscan.io/address/0x7712c34205737192402172409a8F7ccef8aA2AEc",
+        "issuer": false,
+        "note": "no Securitize or BlackRock page read lists the Ethereum address; it is identified by its on-chain name() and symbol() only"
+      },
+      "issuer": {
+        "entity": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+        "jurisdiction": "British Virgin Islands",
+        "role": "fund (issuer); Securitize Markets, LLC is the placement agent named in the Form D",
+        "source": "https://www.sec.gov/Archives/edgar/data/2013810/000201381026000002/0002013810-26-000002.txt"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.083Z",
+    "mark": {
+      "supplyWhole": 167073797.547549,
+      "navUsd": 1,
+      "markUsd": 167073797.55,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (fixed by the issuer: issuer: \"Seeks a stable $1 NAV\"; dividends paid as new BUIDL tokens)",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "PROCEED_WITH_CONDITIONS",
+    "conditions": [
+      "BUIDL's Ethereum address is not on any issuer page read (no Securitize or BlackRock page read lists the Ethereum address; it is identified by its on-chain name() and symbol() only): confirm it with the issuer or its transfer agent before relying on it.",
+      "The issuer's disclosures disagree: Minimum and fee for the Ethereum class: $5M and 50 bps in one table, $1M and 20 bps in another on the same Securitize page, and 100,000 as the minimum investment accepted in the Form D/A."
+    ],
+    "findings": [
+      {
+        "severity": "uncertain",
+        "topic": "identity",
+        "text": "BUIDL's Ethereum address is not on any issuer page read (no Securitize or BlackRock page read lists the Ethereum address; it is identified by its on-chain name() and symbol() only): confirm it with the issuer or its transfer agent before relying on it.",
+        "evidence": [
+          "BUIDL-C1"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "BUIDL-C15",
+          "BUIDL-D2"
+        ]
+      },
+      {
+        "severity": "watch",
+        "topic": "control",
+        "text": "owner (0xe016…b09e) is a single key (no contract code, so no multisig); its role: the token owner can change its services.",
+        "evidence": [
+          "BUIDL-C7"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "text": "The issuer's disclosures disagree: Minimum and fee for the Ethereum class: $5M and 50 bps in one table, $1M and 20 bps in another on the same Securitize page, and 100,000 as the minimum investment accepted in the Form D/A.",
+        "evidence": [
+          "BUIDL-D1",
+          "BUIDL-D3",
+          "BUIDL-D4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "5 of 6 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "BUIDL-D2",
+          "BUIDL-D3",
+          "BUIDL-D4",
+          "BUIDL-D5",
+          "BUIDL-D6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"BlackRock USD Institutional Digital Liquidity Fund Ltd.\" is registered and active (529900P1LBVZISCTYK24).",
+        "evidence": [
+          "BUIDL-T4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 116 mints (113,744), 0 burns (0), 6 transfers (12,739) among 33 addresses.",
+        "evidence": [
+          "BUIDL-C-logs"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "supply",
+        "text": "2,269,231,500 tokens issued on Ethereum to date, 167,073,798 outstanding: 92.6% of all issuance has been redeemed.",
+        "evidence": [
+          "BUIDL-C12",
+          "BUIDL-C4"
+        ]
+      }
+    ],
+    "investigations": [
+      "NAV: fixed at $1 by the fund's objective, not readable on chain; the fund \"cannot guarantee\" it",
+      "Redemption: through the Transfer Agent in USD, 8:00-15:00 ET for same-day settlement; no issuer page read says BUIDL redeems into USDC on Ethereum",
+      "Who holds it: the Form D counts 28 investors (all share classes, 23 Jul 2026); the token counts wallets, not investors",
+      "Fees and minimum: the issuer page contradicts itself (50 bps / $5M against 20 bps / $1M for Ethereum; the Form D says 100,000): ask the placement agent which applies"
+    ],
+    "onChain": {
+      "supplyRaw": "167073797547549",
+      "supplyWhole": 167073797.547549,
+      "decimals": 6,
+      "implementation": null,
+      "proxyAdmin": null,
+      "holderCountOnChain": 54,
+      "controls": [
+        {
+          "label": "owner",
+          "meaning": "the token owner can change its services",
+          "value": "0xe01605f6b6dC593b7d2917F4a0940db2A625b09e",
+          "readId": "BUIDL-C7",
+          "profile": {
+            "address": "0xe01605f6b6dC593b7d2917F4a0940db2A625b09e",
+            "codeBytes": 0,
+            "safe": null
+          }
+        },
+        {
+          "label": "DS service 1",
+          "meaning": "a Securitize DS Protocol service the token calls on transfer (service id 1)",
+          "value": "0x3a68756d0335E75C909bA1e8fEFC1D4832C36c60",
+          "readId": "BUIDL-C9",
+          "profile": null
+        },
+        {
+          "label": "DS service 4",
+          "meaning": "DS Protocol service id 4",
+          "value": "0x0Dac900f26DE70336f2320F7CcEDeE70fF6A1a5B",
+          "readId": "BUIDL-C10",
+          "profile": null
+        },
+        {
+          "label": "DS service 8",
+          "meaning": "DS Protocol service id 8",
+          "value": "0x07A1EBFb9a9A421249DDC71Bddb8860cc077E3a9",
+          "readId": "BUIDL-C11",
+          "profile": null
+        },
+        {
+          "label": "cumulative issued",
+          "meaning": "tokens ever issued (before redemptions burned them)",
+          "value": "2269231499830011",
+          "readId": "BUIDL-C12",
+          "profile": null
+        }
+      ],
+      "holderProbe": {
+        "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+        "balanceWhole": 55177283.68,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 6,
+        "mints": 116,
+        "burns": 0,
+        "mintedWhole": 113744.49,
+        "burnedWhole": 0,
+        "movedWhole": 12739.38,
+        "counterparties": 33,
+        "topRecipients": [
+          {
+            "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+            "receivedWhole": 37564.94
+          },
+          {
+            "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+            "receivedWhole": 21611.7
+          },
+          {
+            "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+            "receivedWhole": 10847.64
+          },
+          {
+            "address": "0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b",
+            "receivedWhole": 7330.89
+          },
+          {
+            "address": "0x569d7dccbf6923350521ecbc28a555a500c4f0ec",
+            "receivedWhole": 6472.37
+          }
+        ],
+        "largest": {
+          "tx": "0x8f9157312f933caef8cd8e4f29ff050f9e705a3d1960e68e749483ef13813c43",
+          "block": "26529181",
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0xEd71aa0dA4fdBA512FfA398fcFf9db8C49A5Cf72",
+          "whole": 16129.26
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 167073797.547549,
+        "chain": 167073797.547549,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": 54,
+        "chain": 54,
+        "status": "agrees"
+      },
+      "balance": {
+        "answered": 55177283.68,
+        "chain": 55177283.68,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+        "registrationId": "529900P1LBVZISCTYK24",
+        "jurisdiction": "VG",
+        "active": true,
+        "note": "\"BlackRock USD Institutional Digital Liquidity Fund Ltd.\" is registered and active (529900P1LBVZISCTYK24)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "BUIDL-C1",
+          "what": "token name",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "name()",
+          "block": "26537545",
+          "value": "BlackRock USD Institutional Digital Liquidity Fund",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C2",
+          "what": "token symbol",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "BUIDL",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C3",
+          "what": "token decimals",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 6,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C4",
+          "what": "total supply",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "167073797547549",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C7",
+          "what": "owner",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "owner()",
+          "block": "26537545",
+          "value": "0xe01605f6b6dC593b7d2917F4a0940db2A625b09e",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C8",
+          "what": "owner: is it a contract?",
+          "contract": "0xe01605f6b6dC593b7d2917F4a0940db2A625b09e",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 0,
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C9",
+          "what": "DS service 1",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getDSService(1)",
+          "block": "26537545",
+          "value": "0x3a68756d0335E75C909bA1e8fEFC1D4832C36c60",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C10",
+          "what": "DS service 4",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getDSService(4)",
+          "block": "26537545",
+          "value": "0x0Dac900f26DE70336f2320F7CcEDeE70fF6A1a5B",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C11",
+          "what": "DS service 8",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getDSService(8)",
+          "block": "26537545",
+          "value": "0x07A1EBFb9a9A421249DDC71Bddb8860cc077E3a9",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C12",
+          "what": "cumulative issued",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "totalIssued()",
+          "block": "26537545",
+          "value": "2269231499830011",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C13",
+          "what": "holding wallets counted by the token",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "walletCount()",
+          "block": "26537545",
+          "value": "54",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C14",
+          "what": "balance of 0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72 (largest recent recipient)",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "balanceOf(0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72)",
+          "block": "26537545",
+          "value": "55177283680000",
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C15",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000) from 0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://eth.drpc.org",
+          "error": null
+        },
+        {
+          "id": "BUIDL-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 116,
+            "burns": 0,
+            "transfers": 6
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "BUIDL-D1",
+          "topic": "issuer",
+          "quote": "Issuer \"BlackRock USD Institutional Digital Liquidity Fund Ltd.\", jurisdiction \"VIRGIN ISLANDS, BRITISH\", incorporated 2023; exemptions 06c, 3C, 3C.7; total amount sold 5,135,523,412; 28 investors; minimum investment accepted 100,000; sales compensation: Securitize Markets, LLC (Form D/A)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2013810/000201381026000002/0002013810-26-000002.txt",
+          "asOf": "2026-07-23 (signed), filed 2026-07-27",
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.155Z",
+            "status": 200,
+            "sha256": "b05e81fa4503d457982c5c589266c04c588fc8b81b5aa36548ac029f652673aa",
+            "bytes": 9932,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BUIDL-D2",
+          "topic": "transfers",
+          "quote": "BUIDL adheres to high KYC/AML standards and only permits token transfers to whitelisted investors.",
+          "url": "https://securitize.io/blackrock/buidl",
+          "asOf": null,
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "88dde35b9f919bcf54c1cab22c01ab7af7a8f5af4a293d9027a5684159e6f413",
+            "bytes": 1639,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BUIDL-D3",
+          "topic": "eligibility",
+          "quote": "Ethereum share class: \"Qualified Purchaser\", minimum \"$5M\", subsequent \"$250k\", in USD",
+          "url": "https://securitize.io/blackrock/buidl",
+          "asOf": null,
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "88dde35b9f919bcf54c1cab22c01ab7af7a8f5af4a293d9027a5684159e6f413",
+            "bytes": 1639,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BUIDL-D4",
+          "topic": "fees",
+          "quote": "The same page shows two tables that disagree for Ethereum: \"50 bps\" management fee with a \"$5M\" minimum, and \"20 bps\" with a \"$1M\" minimum; the page does not say which applies",
+          "url": "https://securitize.io/blackrock/buidl",
+          "asOf": null,
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "88dde35b9f919bcf54c1cab22c01ab7af7a8f5af4a293d9027a5684159e6f413",
+            "bytes": 1639,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BUIDL-D5",
+          "topic": "redemption",
+          "quote": "Requests for redemptions must be received in good order by the Transfer Agent between 8:00 AM and 3:00 PM ET ... to achieve same-day settlement.",
+          "url": "https://securitize.io/blackrock/buidl",
+          "asOf": null,
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "88dde35b9f919bcf54c1cab22c01ab7af7a8f5af4a293d9027a5684159e6f413",
+            "bytes": 1639,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BUIDL-D6",
+          "topic": "nav",
+          "quote": "Seeks a stable $1 NAV ... Dividends are accrued each calendar day to the holder of record at 3:00pm ET, and paid out the following business day in the form of new BUIDL tokens.",
+          "url": "https://securitize.io/blackrock/buidl",
+          "asOf": null,
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.156Z",
+            "status": 200,
+            "sha256": "88dde35b9f919bcf54c1cab22c01ab7af7a8f5af4a293d9027a5684159e6f413",
+            "bytes": 1639,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "BUIDL-T1",
+          "key": "supply-BUIDL",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "BUIDL 0x7712c34205737192402172409a8F7ccef8aA2AEc on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0xbb638b34c29660f20476518a751bcf4dbe809e67c444870a0ac7f5d9d7c1891b",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x017edfd99768227a3628beae4d5b9970f41f9f78c771f6b8cd1a594ed22566d5",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 167073797.547549
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BUIDL-T2",
+          "key": "balance-BUIDL",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+            "chain": "Ethereum",
+            "token": "0x7712c34205737192402172409a8F7ccef8aA2AEc"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0xca7b327064e92903851c1d311e78f2ff56354121afe0dde40479a89936c8a95d",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8d665ddbf408d4a4f646954b12ff96817a4a1753316f259ffa1921b39e475a33",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+            "chain": "ethereum",
+            "balance": 55177283.68,
+            "token_symbol": "BUIDL",
+            "as_of": "2026-12-01T20:32:37.476Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BUIDL-T3",
+          "key": "holders-BUIDL",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+            "chain": "Ethereum"
+          },
+          "ok": true,
+          "minerId": "73102",
+          "servedRank": 1,
+          "receipt": "0xd365dae5b9a94b18ef1771744643e8c5cef562fc37e65b09445c4d6689d251f4",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x450ccccc7a8d3b28079ab3ebfec06bda5f4ec943e778e2966c6a35cea55beb08",
+          "costUsd": 0.01,
+          "fields": {
+            "token": "0x7712c34205737192402172409a8f7ccef8aa2aec",
+            "chain": "ethereum",
+            "holders_count": 54,
+            "token_symbol": "BUIDL"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BUIDL-T4",
+          "key": "registry-blackrock-buidl-ltd",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+            "jurisdiction": "British Virgin Islands"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x9a9426e1cc8ff34419ca5da7393768f70e696b8a1c7693bd4cf0a5bd66dac674",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd5ceab18fb5da411d7489814c72caff97062e2c3788b13dfb186d40a47219bb",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+            "registration_id": "529900P1LBVZISCTYK24",
+            "active": true,
+            "jurisdiction": "VG",
+            "registered_address": "c/o Walkers Corporate (BVI) Limited, 171 Main Street, P.O. Box 92, Road Town, VG1110, VG",
+            "incorporated": "2023-09-17"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BUIDL-T5",
+          "key": "watch-BUIDL",
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "params": {
+            "entity": "BlackRock USD Institutional Digital Liquidity Fund",
+            "period": "last 12 months"
+          },
+          "ok": false,
+          "minerId": "84003",
+          "servedRank": 1,
+          "receipt": "0x303015635521e1b85abd29ccba5a119a269f29628038e6ca938c4e1e1fb62af8",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x04991b3677fbd556c32d7eaf9b843887f47e5c5e1688bfc1f0e4f88f8489d0cb",
+          "costUsd": 0.01,
+          "fields": null,
+          "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.05,
+      "telegraphAsks": 5,
+      "chainReads": 16,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "e4163077ba5ae1772b6d15d745f935b42ae555cdf25b404aa9c8213c2c041887",
+  "message": "Truvian Shield memo sha256:e4163077ba5ae1772b6d15d745f935b42ae555cdf25b404aa9c8213c2c041887",
+  "signature": "0xae81fbcc589c9aa02d8d41e95ecb504ce7842a18c72505ce217e17736317786d49a485a580e83a1647ea5ffa28d1701d6ab5685673860371a6d40ac210ce9c9a1c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

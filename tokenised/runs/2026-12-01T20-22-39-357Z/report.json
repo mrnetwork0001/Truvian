@@ -1,0 +1,1042 @@
+{
+  "report": {
+    "version": "truvian-tokenised/1",
+    "useCase": "Ethereum #52 Institutional Tokenised Asset Intelligence; Telegraph Mission 03 (institutional markets)",
+    "startedAt": "2026-12-01T20:22:39.357Z",
+    "finishedAt": "2026-12-01T20:35:14.976Z",
+    "dryRun": false,
+    "pin": {
+      "number": "26537545",
+      "hash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "timestamp": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized",
+      "source": "https://rpc.mevblocker.io"
+    },
+    "honesty": "Assets, contracts, chain reads (at the pinned block), Telegraph answers and issuer pages are real and read on this run. Quotes were read from the issuers' pages on 2026-12-01 and re-fetched on this run. Decisions apply the desk's rules for an eligible institution; they are not investment advice and do not replace the issuer's onboarding.",
+    "memos": [
+      {
+        "symbol": "BUIDL",
+        "decision": "PROCEED_WITH_CONDITIONS",
+        "markUsd": 167073797.55,
+        "sha256": "e4163077ba5ae1772b6d15d745f935b42ae555cdf25b404aa9c8213c2c041887",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/BUIDL.json"
+      },
+      {
+        "symbol": "OUSG",
+        "decision": "PROCEED_WITH_CONDITIONS",
+        "markUsd": 129971578.83,
+        "sha256": "72e4a3301392289f3f19683cb430d8ce9e3aa360f3aafe4ac9ebb8cde4b16df4",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/OUSG.json"
+      },
+      {
+        "symbol": "USDY",
+        "decision": "PROCEED_WITH_CONDITIONS",
+        "markUsd": 1271047676.29,
+        "sha256": "7ca15655626ddfda39b0fc1b028099b34a189a949936d158741996a59989c114",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/USDY.json"
+      },
+      {
+        "symbol": "USTB",
+        "decision": "PROCEED_WITH_CONDITIONS",
+        "markUsd": 450838301.25,
+        "sha256": "2c7703e3b593f5ddeb46ef09cef630df4ffb821d190858d8bf7b18027ff83493",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/USTB.json"
+      },
+      {
+        "symbol": "BENJI",
+        "decision": "PROCEED_IF_ELIGIBLE",
+        "markUsd": 16121122.88,
+        "sha256": "2b860e8353627899e72f13b1594b4d02a1a1fbcf99a5ffccd6a550e073f76286",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/BENJI.json"
+      },
+      {
+        "symbol": "WTGXX",
+        "decision": "PROCEED_IF_ELIGIBLE",
+        "markUsd": 657267583.17,
+        "sha256": "5aa704efe42766aea4a99313d228d565c37e1ed18ca72031ebfe25971590c068",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/WTGXX.json"
+      },
+      {
+        "symbol": "bIB01",
+        "decision": "REDEEM_OR_EXIT",
+        "markUsd": null,
+        "sha256": "903836f9f8e264fe58346b68bd9ca9d099288582844d0c291cddad2ffd799163",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/bIB01.json"
+      },
+      {
+        "symbol": "bCSPX",
+        "decision": "REDEEM_OR_EXIT",
+        "markUsd": null,
+        "sha256": "5ae578ebee2f57013239caf6874f013704701d207a48209147bb5aee4fa0c8f6",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/bCSPX.json"
+      },
+      {
+        "symbol": "USYC",
+        "decision": "PROCEED_IF_ELIGIBLE",
+        "markUsd": 32583314.99,
+        "sha256": "91e8e69c2f4875e7d0ec6b412689113c567397eb14647ff4d3e01f9c7c150727",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "file": "memos/USYC.json"
+      }
+    ],
+    "telegraph": [
+      {
+        "key": "supply-BUIDL",
+        "label": "BUIDL total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "BUIDL 0x7712c34205737192402172409a8F7ccef8aA2AEc on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 167073797.547549
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0xbb638b34c29660f20476518a751bcf4dbe809e67c444870a0ac7f5d9d7c1891b",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x017edfd99768227a3628beae4d5b9970f41f9f78c771f6b8cd1a594ed22566d5",
+        "costUsd": 0.01,
+        "latencyMs": 14754,
+        "error": null
+      },
+      {
+        "key": "registry-blackrock-buidl-ltd",
+        "label": "BlackRock USD Institutional Digital Liquidity Fund Ltd. in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+          "jurisdiction": "British Virgin Islands"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "BlackRock USD Institutional Digital Liquidity Fund Ltd.",
+          "registration_id": "529900P1LBVZISCTYK24",
+          "active": true,
+          "jurisdiction": "VG",
+          "registered_address": "c/o Walkers Corporate (BVI) Limited, 171 Main Street, P.O. Box 92, Road Town, VG1110, VG",
+          "incorporated": "2023-09-17"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x9a9426e1cc8ff34419ca5da7393768f70e696b8a1c7693bd4cf0a5bd66dac674",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfd5ceab18fb5da411d7489814c72caff97062e2c3788b13dfb186d40a47219bb",
+        "costUsd": 0.01,
+        "latencyMs": 10039,
+        "error": null
+      },
+      {
+        "key": "watch-BUIDL",
+        "label": "BUIDL: regulatory filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "params": {
+          "entity": "BlackRock USD Institutional Digital Liquidity Fund",
+          "period": "last 12 months"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": "84003",
+        "minerName": "Federal Register Agencies",
+        "servedRank": 1,
+        "receipt": "0x303015635521e1b85abd29ccba5a119a269f29628038e6ca938c4e1e1fb62af8",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x04991b3677fbd556c32d7eaf9b843887f47e5c5e1688bfc1f0e4f88f8489d0cb",
+        "costUsd": 0.01,
+        "latencyMs": 21601,
+        "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+      },
+      {
+        "key": "holders-BUIDL",
+        "label": "BUIDL holder count on Ethereum",
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "params": {
+          "token": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "token": "0x7712c34205737192402172409a8f7ccef8aa2aec",
+          "chain": "ethereum",
+          "holders_count": 54,
+          "token_symbol": "BUIDL"
+        },
+        "minerId": "73102",
+        "minerName": "ChainWire Sourced Token Holders",
+        "servedRank": 1,
+        "receipt": "0xd365dae5b9a94b18ef1771744643e8c5cef562fc37e65b09445c4d6689d251f4",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x450ccccc7a8d3b28079ab3ebfec06bda5f4ec943e778e2966c6a35cea55beb08",
+        "costUsd": 0.01,
+        "latencyMs": 29352,
+        "error": null
+      },
+      {
+        "key": "supply-OUSG",
+        "label": "OUSG total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "OUSG 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 1106567.1388933593
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0xb22c72152f8ad9e19c9072f7c7aab259b3e461ce8a76ab93ecbce92f1d2c6236",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa3d52fc661459f30c353dd4dc5b506ecc55918f506458d7a3a0c52ebd3f62058",
+        "costUsd": 0.01,
+        "latencyMs": 27987,
+        "error": null
+      },
+      {
+        "key": "registry-ondo-i-lp",
+        "label": "Ondo I LP in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Ondo I LP",
+          "jurisdiction": "Delaware, United States"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "OnDosis AB",
+          "registration_id": "549300GSVOLIE7XGGH45",
+          "active": false,
+          "jurisdiction": "Delaware, United States",
+          "registered_address": "C/O GoCo House, 5 tr, Gemenskapens gata 9, Mölndal, SE-O, 431 53, SE",
+          "incorporated": "2017-05-23"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x07b3fee4bba58c7a2254a6d82a29d333479ae2b3dd78f68596fbcaaeb36fdd42",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x435cee17f055d0dfc9d5bafc6b9ef826586ea39d106a4e310e8bd20345798013",
+        "costUsd": 0.01,
+        "latencyMs": 33548,
+        "error": null
+      },
+      {
+        "key": "watch-OUSG",
+        "label": "OUSG: news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Ondo Finance OUSG tokenized treasury fund"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of Ondo Finance OUSG tokenized treasury fund includes: \"Tokenized Treasuries on the XRPL: Ondo’s OUSG Unlocks Institutional Finance with RLUSD Settlements\" (genfinity.io, 11 June 2025); \"World Liberty-backed Ondo Finance launches first tokenized Treasury fund on Sei\" (The Block, 17 July 2025); \"Ondo Finance Launches 24/7 Conversions Between OUSG and PayPal USD (PYUSD)\" (Ondo Finance, 15 May 2025); \"Ondo Finance Expands Institutional Reach with OUSG Deployment on the XRP Ledger\" (Ondo Finance, 28 January 2025); \"OUSG is Now Available on Assetera: Expanding Access to Tokenized US Treasuries in Europe\" (Ondo Finance, 20 February 2025).",
+          "result_count": 5,
+          "sources": [
+            "https://www.tmcnet.com/usubmit/2026/11/17/10483451.htm",
+            "https://cryptobriefing.com/ondo-finance-becomes-worlds-largest-tokenization-platform/"
+          ],
+          "brief": "Ondo Finance launched OUSG Treasury on XRPL and Sei, with PYUSD conversions."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0xb9961b20d0ad16f732a684faab074ce4f07a7a4047e1cd4bb87b3a2283319bfd",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a9414d1892d3df0db97b321af5a4caffab31b176113571f2a4a040aba9d03d9",
+        "costUsd": 0.01,
+        "latencyMs": 75641,
+        "error": null
+      },
+      {
+        "key": "holders-OUSG",
+        "label": "OUSG holder count on Ethereum",
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "params": {
+          "token": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "token": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+          "chain": "ethereum",
+          "holders_count": 53,
+          "token_symbol": "OUSG"
+        },
+        "minerId": "73102",
+        "minerName": "ChainWire Sourced Token Holders",
+        "servedRank": 1,
+        "receipt": "0x8eee935d312b616a6a28a2c39084601f8574b20222275f1ac6dc2c1d6ef2f662",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x42e137d0084dbf3981ed6410001ec6370f82e32fa0a0babd4de3970c9425f470",
+        "costUsd": 0.01,
+        "latencyMs": 76670,
+        "error": null
+      },
+      {
+        "key": "supply-USDY",
+        "label": "USDY total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USDY 0x96F6eF951840721AdBF46Ac996b59E0235CB985C on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 1100329049.4957101
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0x4c5a0cac42321702f2881cb54cec1903f25467d7e7427b5d31b977688abd7bfc",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe1c92344ca25810e044450b594e1d5660bae59ea19113a5a2edcfc7014864fed",
+        "costUsd": 0.01,
+        "latencyMs": 33916,
+        "error": null
+      },
+      {
+        "key": "registry-ondo-global-markets-bvi",
+        "label": "Ondo Global Markets (BVI) Limited in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Ondo Global Markets (BVI) Limited",
+          "jurisdiction": "British Virgin Islands"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "Ondo Global Markets (BVI) Limited",
+          "registration_id": "984500Z0Q6A5E8BE2B61",
+          "active": true,
+          "jurisdiction": "British Virgin Islands",
+          "registered_address": "Floor 4, Banco Popular Building, Road Town, Tortola, VG1110, British Virgin Islands",
+          "incorporated": "November 11, 2025"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x51fb12755e3f59deeca6724aa85f6ebb1638197c091bebafa9635455058be2f2",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d8f406739fa2e9cd2d5dda45f2502e74962a69e9323422aa73f54e89cb1b625",
+        "costUsd": 0.01,
+        "latencyMs": 43949,
+        "error": null
+      },
+      {
+        "key": "watch-USDY",
+        "label": "USDY: news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Ondo USDY tokenized note"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of Ondo USDY tokenized note includes: \"Ondo Moves USDY to Continuous Pricing for Weekend Yield Accrual\" (TOKENPOST, 3 November 2026); \"What is Ondo Finance?",
+          "result_count": 5,
+          "sources": [
+            "TMCnet",
+            "TOKENPOST",
+            "https://www.tmcnet.com/usubmit/2026/11/17/10483451.htm",
+            "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ibVZPMXR2UHJUanE4Z3RmSEMteGdpbkJ3QzJyY0VTSkx5UEtuaml2a2dSSldzeEpmUlluOWtrbUZJY0ZBcHlCcC02ZXV0UENFdnMzaUNxM04yLVU?oc=5"
+          ],
+          "brief": "Ondo moved USDY to continuous pricing for weekend yield accrual."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0x22adb6696ba0818e37c6a13f08a50e8bd38f9ef283fa59f7df55c176399ad605",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x132ddc9efceb2791bd49a64cded5cae959c02415f81f5e3685b8c6090872b4ae",
+        "costUsd": 0.01,
+        "latencyMs": 88437,
+        "error": null
+      },
+      {
+        "key": "holders-USDY",
+        "label": "USDY holder count on Ethereum",
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "params": {
+          "token": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "token": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+          "chain": "ethereum",
+          "holders_count": 1378,
+          "token_symbol": "USDY"
+        },
+        "minerId": "73102",
+        "minerName": "ChainWire Sourced Token Holders",
+        "servedRank": 1,
+        "receipt": "0xffcf4b8981486612462c34408ac7134fb15bc383dcc8a011119f8325006560b1",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x261943269f2ceeb128034e08d7a886228093d101f43545221cd8419e6e165bc8",
+        "costUsd": 0.01,
+        "latencyMs": 64387,
+        "error": null
+      },
+      {
+        "key": "supply-USTB",
+        "label": "USTB total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USTB 0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 39899701.772918
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0x4967f11a021ccebf4966882d15518156530582bb3d4f74aabd9e4c88f654691f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8a29d279a48d8d7601efee83b047a7d852da15217b1910858a6929e3544ff800",
+        "costUsd": 0.01,
+        "latencyMs": 18719,
+        "error": null
+      },
+      {
+        "key": "registry-superstate-services-llc",
+        "label": "Superstate Services LLC in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Superstate Services LLC",
+          "jurisdiction": "United States"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": null,
+          "registration_id": null,
+          "active": false,
+          "jurisdiction": "US",
+          "registered_address": null,
+          "incorporated": null
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x16a5a11be8dcaee5daf8faf7fea301bcd7b4bf0f5a30e88f6058c129fe621330",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8156afd45f04844469499f38c1fc6e2b2e5723db683af889ae3264ba3821d987",
+        "costUsd": 0.01,
+        "latencyMs": 32562,
+        "error": null
+      },
+      {
+        "key": "watch-USTB",
+        "label": "USTB: regulatory filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "params": {
+          "entity": "Superstate Short Duration US Government Securities Fund USTB",
+          "period": "last 12 months"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": "84003",
+        "minerName": "Federal Register Agencies",
+        "servedRank": 1,
+        "receipt": "0xb9e557d3351f28bf40d0119ee64e4650691af8b9cdab270714b9459d81ff5fc7",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xfdfa4cada71302e225f803685c53ae8fdbd8eb4c8884e59241486ee3a55ba34c",
+        "costUsd": 0.01,
+        "latencyMs": 38617,
+        "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+      },
+      {
+        "key": "holders-USTB",
+        "label": "USTB holder count on Ethereum",
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "params": {
+          "token": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+          "chain": "Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "token": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+          "chain": "ethereum",
+          "holders_count": 80,
+          "token_symbol": "USTB"
+        },
+        "minerId": "73102",
+        "minerName": "ChainWire Sourced Token Holders",
+        "servedRank": 1,
+        "receipt": "0x66551544797de8d3880c1655a8aff7e618c6c1584cb31cf4a0e2a2bb5e40373c",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8c407aa60420c0d2ec6e56a57e5d1b3a297599def4c946dc6521153fdb62c186",
+        "costUsd": 0.01,
+        "latencyMs": 31656,
+        "error": null
+      },
+      {
+        "key": "supply-BENJI",
+        "label": "BENJI total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "BENJI 0x3DDc84940Ab509C11B20B76B466933f40b750dc9 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 16121122.884960897
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0xf7f9358fe1bbae792aaa2350242b260550e93e2f97acc27b00fed7c5d1c2adc8",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6daa3b2c82d1e70890caadd4332fb9698be7a6821546be4e23b1b2a981648d53",
+        "costUsd": 0.01,
+        "latencyMs": 25860,
+        "error": null
+      },
+      {
+        "key": "registry-franklin-templeton-trust",
+        "label": "Franklin Templeton Trust in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Franklin Templeton Trust",
+          "jurisdiction": "United States"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "Franklin Templeton Trust",
+          "registration_id": "254900NKWTMXPL7XHW39",
+          "active": true,
+          "jurisdiction": "US",
+          "registered_address": "C/O Corporation Service Company, 251 Little Falls Drive, Wilmington, US-DE, 19808, US",
+          "incorporated": "2019-08-02"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0xbcfbbaa7149e61665df18fc202ef4591da973e2ede53f3f7f2f5465c894c9e78",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2bf0f75bef3d58064207bc07aa233b0c24566819839a9f7083b55c962bd334e8",
+        "costUsd": 0.01,
+        "latencyMs": 22791,
+        "error": null
+      },
+      {
+        "key": "watch-BENJI",
+        "label": "BENJI: regulatory filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "params": {
+          "entity": "Franklin OnChain U.S. Government Money Fund FOBXX",
+          "period": "last 12 months"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": "84003",
+        "minerName": "Federal Register Agencies",
+        "servedRank": 1,
+        "receipt": "0x55fc2620684f86ffb1713f56c72fc4330b664fc2d2f7203bba56e55648e02a5f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf12a30cfca222b7a48452958d3abe8a7fa40a67c4a8faad225e95e45c30169ce",
+        "costUsd": 0.01,
+        "latencyMs": 24473,
+        "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+      },
+      {
+        "key": "supply-WTGXX",
+        "label": "WTGXX total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "WTGXX 0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 68915133637.65622
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x8d4fa55e233082aaca0c8c9d3786bb36ac98078c025c1b51b44c06fb51b1bce9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2bad636ff123684c47432ee6288d94ac6f98045d213ce2fc27f09f9b02991b46",
+        "costUsd": 0.01,
+        "latencyMs": 22841,
+        "error": null
+      },
+      {
+        "key": "registry-wisdomtree-digital-trust",
+        "label": "WisdomTree Digital Trust in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "WisdomTree Digital Trust",
+          "jurisdiction": "United States"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "WISDOMTREE DIGITAL TRUST",
+          "registration_id": "549300NY04UPBR9ODB18",
+          "active": true,
+          "jurisdiction": "US",
+          "registered_address": "C/O Corporation Service Company, 251 Little Falls Drive, Wilmington, US-DE, 19808, US",
+          "incorporated": "2021-04-19"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x62e7571e8b3495c8e652849c599a3acdfe6288882d833d81f4464a9f4e2f6354",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x85ee7bcdbe42dbf5a20c3f05350ef4fdb0c9f19653903b3f3c5ccb20e6eee1f4",
+        "costUsd": 0.01,
+        "latencyMs": 14631,
+        "error": null
+      },
+      {
+        "key": "watch-WTGXX",
+        "label": "WTGXX: regulatory filings",
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "params": {
+          "entity": "WisdomTree Treasury Money Market Digital Fund WTGXX",
+          "period": "last 12 months"
+        },
+        "ok": false,
+        "fields": null,
+        "minerId": "84003",
+        "minerName": "Federal Register Agencies",
+        "servedRank": 1,
+        "receipt": "0x529cdb7b8bf266ad5baba310f43a9ce1038b43b39bf74aed972a3c8cf827ba59",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4732f9bc60ed55b11f0adfe7ef992b459a0a4ed411f3bd7aaedd16f7fca5ccb3",
+        "costUsd": 0.01,
+        "latencyMs": 23757,
+        "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)"
+      },
+      {
+        "key": "supply-bIB01",
+        "label": "bIB01 total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "bIB01 0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 68915124136.50822
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0x5e19bcdba0627cd44e03f15a05e170906b95c65ed9e991537cfdb212074e3b18",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xdca3229ac4d0e36590a51e9e29bc80aa347be0c43c1564a1da955d2de6709ce2",
+        "costUsd": 0.01,
+        "latencyMs": 22164,
+        "error": null
+      },
+      {
+        "key": "registry-backed-assets-je",
+        "label": "Backed Assets (JE) Limited in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Backed Assets (JE) Limited",
+          "jurisdiction": "Jersey"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "Backed Assets (JE) Limited",
+          "registration_id": "152608",
+          "active": true,
+          "jurisdiction": "Jersey",
+          "registered_address": "First Floor, La Chasse Chambers, Ten La Chasse, St Helier, Jersey, JE2 4UE",
+          "incorporated": "152608"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x3c15feea82c5a3ad7fc2db8d6def99ca22ded9c968f01993f55ba3a59eda532b",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x589d48cddde9900a10b79e391656d5eb3bef41628d9836104c7b11288b2a6d21",
+        "costUsd": 0.01,
+        "latencyMs": 32130,
+        "error": null
+      },
+      {
+        "key": "watch-bIB01",
+        "label": "bIB01: news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Backed Finance bTokens termination"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "No news articles covering Backed Finance bTokens termination were found.",
+          "result_count": 0,
+          "sources": [
+            "Reuters",
+            "Bitcoin News",
+            "GOV.UK",
+            "Benzinga",
+            "CNBC",
+            "Yahoo! Finance Canada"
+          ],
+          "brief": "No news articles covering Backed Finance bTokens termination were found."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0x124f4386b32c8df3b9556e9c6134fdeb192a941b78a4cb3cb17777f687cccedf",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6f443649f0d505c37b9386a95f18c09dae0675a6650fd336e253a2fdfc94baf0",
+        "costUsd": 0.01,
+        "latencyMs": 68581,
+        "error": null
+      },
+      {
+        "key": "supply-bCSPX",
+        "label": "bCSPX total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "bCSPX 0x1e2c4fb7ede391d116e6b41cd0608260e8801d59 on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 68914467998.656
+        },
+        "minerId": "154005",
+        "minerName": "Circle Stable Supply",
+        "servedRank": 1,
+        "receipt": "0xaa46eecb54948e330a6bdcc308065608d8862cb275912d1a7de0ac3d107ef54a",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7ccea045d5b076e38f9367f26947935264dca4220abb671bb1ed6aea98221b53",
+        "costUsd": 0.01,
+        "latencyMs": 48807,
+        "error": null
+      },
+      {
+        "key": "watch-bCSPX",
+        "label": "bCSPX: news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Backed bCSPX tokenized S&P 500 ETF"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "Recent coverage of Backed bCSPX tokenized S&P 500 ETF includes: \"How BlackRock’s S&P 500 UCITS ETF got tokenised\" (ETF Stream, 13 March 2023).",
+          "result_count": 1,
+          "sources": [
+            "https://www.livebitcoinnews.com/bitget-rtoken-earn-tokenized-etf-yield/"
+          ],
+          "brief": "BlackRock’s S&P 500 UCITS ETF was tokenised by bCSPX."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0xcff850198a97a4cd1d091855e2677feecb65f67721127f063d3572e187c2c42f",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x889e46cd307052fbbd83c94a3730400db9056d8af3c167e4857b5a2825af377b",
+        "costUsd": 0.01,
+        "latencyMs": 51513,
+        "error": null
+      },
+      {
+        "key": "supply-USYC",
+        "label": "USYC total supply on Ethereum",
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "params": {
+          "token": "USYC 0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b on Ethereum"
+        },
+        "ok": true,
+        "fields": {
+          "total_supply": 28445111.371168
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 3,
+        "receipt": "0x17f27f38c6b691662c3593051d6f7a06041b31c73070310871c8e6c0d44d2d75",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf5732f123e60e8c701a792d1f367eaa3b8ee23d71d91e707687ed4bfaec16b56",
+        "costUsd": 0.01,
+        "latencyMs": 58075,
+        "error": null
+      },
+      {
+        "key": "registry-circle-international-bermuda",
+        "label": "Circle International Bermuda Limited in the corporate registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "params": {
+          "company": "Circle International Bermuda Limited",
+          "jurisdiction": "Bermuda"
+        },
+        "ok": true,
+        "fields": {
+          "legal_name": "Circle International Bermuda Limited",
+          "registration_id": "254900HOS8Z6JFRRCO30",
+          "active": true,
+          "jurisdiction": "BM",
+          "registered_address": "C/O Aester Limited, 3rd Floor, 73 Front Street, Pembroke, Hamilton, HM 12, BM",
+          "incorporated": "2019-07-04"
+        },
+        "minerId": "9002",
+        "minerName": "TxLens",
+        "servedRank": 1,
+        "receipt": "0x58d88a7e3a671c126ef910529edc55c9b4df3cec2d6692f56039e5552223b4d0",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x211b0106dd3f82e7691c76fb844f0ae2f238f65945e5c0a314b136a67f9cd837",
+        "costUsd": 0.01,
+        "latencyMs": 22108,
+        "error": null
+      },
+      {
+        "key": "watch-USYC",
+        "label": "USYC: news",
+        "intent": "NEWS_SEARCH_GENERAL",
+        "params": {
+          "query": "Circle USYC tokenized money market fund"
+        },
+        "ok": true,
+        "fields": {
+          "answer": "News coverage of Circle USYC tokenized money market fund could not be searched because the news index did not respond.",
+          "result_count": 0,
+          "sources": [
+            "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLWw4eGZscktRc19NR1pQVWdtcDRRUUVzbmRtRE9aWV9VMnhhRkdXY0c2ZndfaS1wUy1CaVA4b0RZMWZQcU5aa092RjE3UmlROFF1a2RuRmFXYUpqemNxaS1NZEozaVhBT21fZC1iRTRHSzFGMWFqNFJkVXRkcWpYcQ?oc=5",
+            "https://cryptobriefing.com/tokenized-funds-37-8b-tbill-funds-lead/"
+          ],
+          "brief": "News coverage of Circle USYC tokenized money market fund could not be searched."
+        },
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "servedRank": 1,
+        "receipt": "0x716d43c57b9b6c17fb3103f1699f5ccd9501a4e7b11439886fb97e7a6f2affe0",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa12060cfb4649b303a06506efea110290197d8faee11f5f1cc3a0e9bec14914c",
+        "costUsd": 0.01,
+        "latencyMs": 56015,
+        "error": null
+      },
+      {
+        "key": "balance-BUIDL",
+        "label": "BUIDL balance of 0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+          "chain": "Ethereum",
+          "token": "0x7712c34205737192402172409a8F7ccef8aA2AEc"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+          "chain": "ethereum",
+          "balance": 55177283.68,
+          "token_symbol": "BUIDL",
+          "as_of": "2026-12-01T20:32:37.476Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xca7b327064e92903851c1d311e78f2ff56354121afe0dde40479a89936c8a95d",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8d665ddbf408d4a4f646954b12ff96817a4a1753316f259ffa1921b39e475a33",
+        "costUsd": 0.01,
+        "latencyMs": 55907,
+        "error": null
+      },
+      {
+        "key": "balance-OUSG",
+        "label": "OUSG balance of 0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+          "chain": "Ethereum",
+          "token": "0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x391897d4a5fddcb9e66a8cb837cfbfd6e918a437",
+          "chain": "ethereum",
+          "balance": 65856.581091,
+          "token_symbol": "OUSG",
+          "as_of": "2026-12-01T20:32:47.228Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xc1f87b1ab37f73b8a7fb6048dd0a55f8c41a8479a3a3f67d0e93f73ba27de624",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xeccc6b23afa078ccb73d0e0221c01de190c0b2de4d394076566b46ec228b999f",
+        "costUsd": 0.01,
+        "latencyMs": 19021,
+        "error": null
+      },
+      {
+        "key": "balance-USDY",
+        "label": "USDY balance of 0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+          "chain": "Ethereum",
+          "token": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "ETH",
+          "as_of": "2026-12-01T20:32:55.862Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xe7db12c86b05e814c0be3ef8506e7db67a654ac1f35054939695035462444798",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2cf9292d2650645e7387c191b3cd380a5a8046d5eefca6f6b0543e9670c7ba32",
+        "costUsd": 0.01,
+        "latencyMs": 36104,
+        "error": null
+      },
+      {
+        "key": "balance-USTB",
+        "label": "USTB balance of 0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xb677a382df95060fcf0f4fe6e43736f86c23d045",
+          "chain": "Ethereum",
+          "token": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "ETH",
+          "as_of": "2026-12-01T20:33:21.943Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0x0f7185f49ca7be8e77490a97cabba3c80b209c096dc77cb2dcf501f9c52553e6",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc8c027355d5fff046b7098f8ebaa53ba7f17077f4fe1b4917fe5caf9b1073221",
+        "costUsd": 0.01,
+        "latencyMs": 54386,
+        "error": null
+      },
+      {
+        "key": "balance-BENJI",
+        "label": "BENJI balance of 0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+          "chain": "Ethereum",
+          "token": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x3ddc84940ab509c11b20b76b466933f40b750dc9",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "ETH",
+          "as_of": "2026-12-01T20:33:50.794Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0x081a362790c41d86e9ea42d6f8ff54cc2c0417489bba546687cb275103d6d1c8",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbbe7c83a6037267a9c2d9dda83747d7a040e093ac5ceb97b816a4d6dc6b23151",
+        "costUsd": 0.01,
+        "latencyMs": 53629,
+        "error": null
+      },
+      {
+        "key": "balance-WTGXX",
+        "label": "WTGXX balance of 0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0x894bb63432e8c5865a50d6bc495fa70a765cbc84",
+          "chain": "Ethereum",
+          "token": "0x1feCF3d9d4Fee7f2c02917A66028a48C6706c179"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x1fecf3d9d4fee7f2c02917a66028a48c6706c179",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "ETH",
+          "as_of": "2026-12-01T20:34:15.271Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xb708ea4125e56eaf06ce5ff8729f045cd4f9e7a0aed6ae4e3e96eab0b9a356d9",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x025a424d3f8b3a28b0596992b265b1091bf6ece2eb05e74b9250d71de2f4348a",
+        "costUsd": 0.01,
+        "latencyMs": 47740,
+        "error": null
+      },
+      {
+        "key": "balance-bIB01",
+        "label": "bIB01 balance of 0x8f10b468b06c6fd214b65f87778827f7d113f996",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+          "chain": "Ethereum",
+          "token": "0xCA30c93B02514f86d5C86a6e375E3A330B435Fb5"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "bIB01",
+          "as_of": "2026-12-01T20:34:39.305Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xa49ae68ee8cb26517e8c56943f957f4af3e5afd8fc67dc67f68da07cf572c727",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x05150de2f564294de69d33efdecad134e6e4262b33e04dd9d8b41320cdd4612e",
+        "costUsd": 0.01,
+        "latencyMs": 32698,
+        "error": null
+      },
+      {
+        "key": "balance-bCSPX",
+        "label": "bCSPX balance of 0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+          "chain": "Ethereum",
+          "token": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+          "chain": "ethereum",
+          "balance": 3333.499675,
+          "token_symbol": "bCSPX",
+          "as_of": "2026-12-01T20:34:48.597Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0xc7e05a8c6c1b7c25d5c2e2757bdf56124402596dfa59aefa7f62ca90673c81c0",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x159091ae2a75051b32009a91906a8b0e968d3cc9d0bafd85fb5669fa7ae9ab91",
+        "costUsd": 0.01,
+        "latencyMs": 19402,
+        "error": null
+      },
+      {
+        "key": "balance-USYC",
+        "label": "USYC balance of 0xed96e247655361031aee6514cd1b89c7141b59d5",
+        "intent": "WALLET_BALANCE_CHECK_GENERAL",
+        "params": {
+          "address": "0xed96e247655361031aee6514cd1b89c7141b59d5",
+          "chain": "Ethereum",
+          "token": "0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b"
+        },
+        "ok": true,
+        "fields": {
+          "address": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+          "chain": "ethereum",
+          "balance": 0,
+          "token_symbol": "ETH",
+          "as_of": "2026-12-01T20:34:56.595Z"
+        },
+        "minerId": "7107303",
+        "minerName": "ChainWire Verified Wallet Balance",
+        "servedRank": 1,
+        "receipt": "0x3a093c3092d20b0509a0fb5ee003abbc07052309a6bfeaea9912c5b3347f85fa",
+        "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8ab8bd06c79298d1bef2062337ae8c753d52ae3594d7497328b1b64067caabe1",
+        "costUsd": 0.01,
+        "latencyMs": 30256,
+        "error": null
+      }
+    ],
+    "cost": {
+      "telegraphUsd": 0.39,
+      "asks": 39,
+      "answered": 35,
+      "budgetUsd": 0.45,
+      "escrowSpentBefore": 16.41,
+      "escrowSpentAfter": 17.61,
+      "escrowAccount": "https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055"
+    },
+    "logScan": {
+      "fromBlock": "26487146",
+      "toBlock": "26537545",
+      "chunks": 26,
+      "source": "https://1.rpc.thirdweb.com",
+      "error": null
+    }
+  },
+  "sha256": "e84a70598af2cd8025c7e1c5bcc8f9681384ea2bd539afb960084bfc1f183ee3",
+  "message": "Truvian Shield memo sha256:e84a70598af2cd8025c7e1c5bcc8f9681384ea2bd539afb960084bfc1f183ee3",
+  "signature": "0x544cd02a0219999973e5b6e0aebef235e15e65849578aaec17ff0b29a6db40570a87bbbee742c517a47cc9817be4977d142f7193501df4b80aa3d01993a356011c",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

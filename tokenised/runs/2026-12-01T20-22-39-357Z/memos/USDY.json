@@ -1,0 +1,702 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "USDY",
+      "name": "Ondo U.S. Dollar Yield",
+      "address": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://docs.ondo.finance/addresses",
+        "issuer": true,
+        "note": "listed as \"The USDY token on Ethereum\""
+      },
+      "issuer": {
+        "entity": "Ondo Global Markets (BVI) Limited",
+        "jurisdiction": "British Virgin Islands",
+        "role": "issuer (BVI business company)",
+        "source": "https://ondo.finance/usdy"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.117Z",
+    "mark": {
+      "supplyWhole": 1100329049.49571,
+      "navUsd": 1.15515234,
+      "markUsd": 1271047676.29,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (USDYOracleWrapper.getPrice() at 0x87b126e5518b6a1Bb8465779b4607C45C643DF90 (issuer-published on chain))",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "PROCEED_WITH_CONDITIONS",
+    "conditions": [
+      "The issuer's disclosures disagree: Issuer domicile: the page names the issuer as \"Ondo Global Markets (BVI) Limited, a British Virgin Islands business company\", and its own fact table says \"Issuer Domicile United States\"."
+    ],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's balance for 0xc882b111a75c0c657fc507c04fbfcd2cc984f071 (0) differs from balanceOf at block 26537545 (95,218,846): rejected.",
+        "evidence": [
+          "USDY-T2",
+          "USDY-C15"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "A transfer from a holder to a fresh address would go through at block 26537545: the chain enforces no allowlist.",
+        "evidence": [
+          "USDY-C16",
+          "USDY-D3"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0xea0f…7528, proxy admin 0x3ed6…4c19 (contract, 1849 bytes). The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "USDY-C5",
+          "USDY-C6"
+        ]
+      },
+      {
+        "severity": "uncertain",
+        "topic": "disclosure",
+        "text": "The issuer's disclosures disagree: Issuer domicile: the page names the issuer as \"Ondo Global Markets (BVI) Limited, a British Virgin Islands business company\", and its own fact table says \"Issuer Domicile United States\".",
+        "evidence": [
+          "USDY-D1",
+          "USDY-D2"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "6 of 7 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "USDY-D1",
+          "USDY-D2",
+          "USDY-D3",
+          "USDY-D4",
+          "USDY-D5",
+          "USDY-D6"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"Ondo Global Markets (BVI) Limited\" is registered and active (984500Z0Q6A5E8BE2B61).",
+        "evidence": [
+          "USDY-T4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 46 mints (1,151,373), 31 burns (3,114,255), 242 transfers (8,219,756) among 157 addresses.",
+        "evidence": [
+          "USDY-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "NAV: on chain through Ondo's oracle wrapper (the issuer's own rate), not an independent price",
+      "Eligibility: non-US persons only; the chain enforces a blocklist and a sanctions oracle, not nationality",
+      "Collateral: Ondo reports the underlying assets and a collateralisation ratio off chain (daily and monthly attestation reports), not on chain"
+    ],
+    "onChain": {
+      "supplyRaw": "1100329049495710182842792139",
+      "supplyWhole": 1100329049.49571,
+      "decimals": 18,
+      "implementation": "0xea0f7eebdc2ae40edfe33bf03d332f8a7f617528",
+      "proxyAdmin": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "paused",
+          "meaning": "a paused token cannot move",
+          "value": false,
+          "readId": "USDY-C7",
+          "profile": null
+        },
+        {
+          "label": "allowlist",
+          "meaning": "allowlist contract the token consults",
+          "value": "0x5Cd9e3a4C9933133B512Da1b6ba4672160e0C665",
+          "readId": "USDY-C8",
+          "profile": null
+        },
+        {
+          "label": "blocklist",
+          "meaning": "addresses Ondo has blocked",
+          "value": "0xd8c8174691d936E2C80114EC449037b13421B0a8",
+          "readId": "USDY-C9",
+          "profile": null
+        },
+        {
+          "label": "sanctions list",
+          "meaning": "sanctions oracle checked on transfer",
+          "value": "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
+          "readId": "USDY-C10",
+          "profile": null
+        },
+        {
+          "label": "proxy admin",
+          "meaning": "can replace the token's code (upgrade)",
+          "value": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+          "readId": "USDY-C6",
+          "profile": {
+            "address": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+            "codeBytes": 1849,
+            "safe": null
+          }
+        }
+      ],
+      "holderProbe": {
+        "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+        "balanceWhole": 95218846.214546,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": true,
+          "returned": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "revert": null
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 242,
+        "mints": 46,
+        "burns": 31,
+        "mintedWhole": 1151372.953609,
+        "burnedWhole": 3114255.221677,
+        "movedWhole": 8219756.394857,
+        "counterparties": 157,
+        "topRecipients": [
+          {
+            "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+            "receivedWhole": 4391775.645463
+          },
+          {
+            "address": "0xa42613c243b67bf6194ac327795b926b4b491f15",
+            "receivedWhole": 3114255.221677
+          },
+          {
+            "address": "0xce93c2ab2af688d036aa33b115e6852bf893d9f5",
+            "receivedWhole": 523118.486623
+          },
+          {
+            "address": "0x0980ed4362d4a63084279046da364ef2dc873a1b",
+            "receivedWhole": 380916.699008
+          },
+          {
+            "address": "0x67fb799c70ee1ecbc015acb25f0ba8e77f20f251",
+            "receivedWhole": 256254.694605
+          }
+        ],
+        "largest": {
+          "tx": "0x8a1d278aaf67fdf6d9c15c739a1290cb66ddfedec281e12292917963925c8882",
+          "block": "26518517",
+          "from": "0x0D0707963952f2fBA59dD06f2b425ace40b492Fe",
+          "to": "0xC882b111A75C0c657fC507C04FbFcD2cC984F071",
+          "whole": 4391775.645463
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 1100329049.4957101,
+        "chain": 1100329049.49571,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": 1378,
+        "chain": null,
+        "status": "unchecked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 95218846.214546,
+        "deviationPct": -100,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "Ondo Global Markets (BVI) Limited",
+        "registrationId": "984500Z0Q6A5E8BE2B61",
+        "jurisdiction": "British Virgin Islands",
+        "active": true,
+        "note": "\"Ondo Global Markets (BVI) Limited\" is registered and active (984500Z0Q6A5E8BE2B61)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "USDY-C1",
+          "what": "token name",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "name()",
+          "block": "26537545",
+          "value": "Ondo U.S. Dollar Yield",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C2",
+          "what": "token symbol",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "USDY",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C3",
+          "what": "token decimals",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 18,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C4",
+          "what": "total supply",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "1100329049495710182842792139",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0xea0f7eebdc2ae40edfe33bf03d332f8a7f617528",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C7",
+          "what": "paused",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "paused()",
+          "block": "26537545",
+          "value": false,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C8",
+          "what": "allowlist",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "allowlist()",
+          "block": "26537545",
+          "value": "0x5Cd9e3a4C9933133B512Da1b6ba4672160e0C665",
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "USDY-C9",
+          "what": "blocklist",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "blocklist()",
+          "block": "26537545",
+          "value": "0xd8c8174691d936E2C80114EC449037b13421B0a8",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C10",
+          "what": "sanctions list",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "sanctionsList()",
+          "block": "26537545",
+          "value": "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C11",
+          "what": "proxy admin: is it a contract?",
+          "contract": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 1849,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C12",
+          "what": "proxy admin: Safe threshold",
+          "contract": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+          "call": "getThreshold()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The request took too long to respond.; eth-pokt.nodies.app: The contract function \"getThreshold\" reverted.; 1.rpc.thirdweb.com: The contract function \"getThreshold\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getThreshold\" reverted.)"
+        },
+        {
+          "id": "USDY-C13",
+          "what": "proxy admin: Safe owners",
+          "contract": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+          "call": "getOwners()",
+          "block": "26537545",
+          "value": null,
+          "source": null,
+          "error": "no ethereum endpoint answered (eth.drpc.org: RPC Request failed.; rpc.mevblocker.io: The contract function \"getOwners\" reverted.; eth-pokt.nodies.app: The contract function \"getOwners\" reverted.; 1.rpc.thirdweb.com: The contract function \"getOwners\" reverted.; ethereum-rpc.publicnode.com: The contract function \"getOwners\" reverted.)"
+        },
+        {
+          "id": "USDY-C14",
+          "what": "NAV: USDYOracleWrapper.getPrice()",
+          "contract": "0x87b126e5518b6a1Bb8465779b4607C45C643DF90",
+          "call": "getPrice()",
+          "block": "26537545",
+          "value": "1155152344723534935",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C15",
+          "what": "balance of 0xc882b111a75c0c657fc507c04fbfcd2cc984f071 (largest recent recipient)",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "balanceOf(0xc882b111a75c0c657fc507c04fbfcd2cc984f071)",
+          "block": "26537545",
+          "value": "95218846214546185060519327",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C16",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000000000000000) from 0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": true,
+            "returned": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "revert": null
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "USDY-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 46,
+            "burns": 31,
+            "transfers": 242
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "USDY-D1",
+          "topic": "issuer",
+          "quote": "USDY tokens are issued by Ondo Global Markets (BVI) Limited, a British Virgin Islands business company.",
+          "url": "https://ondo.finance/usdy",
+          "asOf": null,
+          "marker": "British Virgin Islands business company",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "4498153f53b9584f0be84fc9e51468c4eca3958a0f1ad9e4085b3944e5da03dc",
+            "bytes": 844933,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USDY-D2",
+          "topic": "issuer",
+          "quote": "The same page's fact table says: \"Issuer Domicile United States\"",
+          "url": "https://ondo.finance/usdy",
+          "asOf": null,
+          "marker": "Issuer Domicile United States",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "4498153f53b9584f0be84fc9e51468c4eca3958a0f1ad9e4085b3944e5da03dc",
+            "bytes": 844933,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USDY-D3",
+          "topic": "transfers",
+          "quote": "Transferability: Freely Transferrable (footnote: subject to jurisdictional and other restrictions, including non-availability in the US)",
+          "url": "https://ondo.finance/usdy",
+          "asOf": null,
+          "marker": "Freely Transferrable",
+          "readBy": "raw",
+          "extract": {
+            "label": "outstanding",
+            "pattern": "Value of USDY Outstanding\\D{0,6}\\$\\s*([\\d.,]+\\s*[MB])"
+          },
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "4498153f53b9584f0be84fc9e51468c4eca3958a0f1ad9e4085b3944e5da03dc",
+            "bytes": 844933,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": {
+            "label": "outstanding",
+            "value": null
+          }
+        },
+        {
+          "id": "USDY-D4",
+          "topic": "eligibility",
+          "quote": "accessible to qualifying non-US individual and institutional investors",
+          "url": "https://docs.ondo.finance/general-access-products/usdy/basics",
+          "asOf": null,
+          "marker": "qualifying non-US individual and institutional investors",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "2eb215980b2dee4d98df85bf701c9ae191c00773cc92632752fb0194fe0dfcb9",
+            "bytes": 185081,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USDY-D5",
+          "topic": "assets",
+          "quote": "USDY issued before 15 Dec 2025 is secured by short-term US Treasuries and bank demand deposits; later issuance by shares of the iShares Short Treasury Bond ETF",
+          "url": "https://docs.ondo.finance/general-access-products/usdy/basics",
+          "asOf": null,
+          "marker": "iShares Short Treasury Bond ETF",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "2eb215980b2dee4d98df85bf701c9ae191c00773cc92632752fb0194fe0dfcb9",
+            "bytes": 185081,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USDY-D6",
+          "topic": "redemption",
+          "quote": "Instant redeem rate limits depend on the available onchain liquidity",
+          "url": "https://docs.ondo.finance/general-access-products/usdy/rate-limits.md",
+          "asOf": null,
+          "marker": "Instant redeem rate limits depend on the available onchain liquidity",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.158Z",
+            "status": 200,
+            "sha256": "09969e3b793dc600a93e7eadfb13e6d9be6fc763e92f71febdd35a72c8f43a00",
+            "bytes": 3103,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "USDY-D7",
+          "topic": "nav",
+          "quote": "USDYOracleWrapper 0x87b126e5518b6a1Bb8465779b4607C45C643DF90: \"A stable entry point for reading the USDY price\"; the ContinuousPriceOracle is \"The USDY price oracle from November 1, 2026\"",
+          "url": "https://docs.ondo.finance/addresses",
+          "asOf": "2026-11-01 (oracle change)",
+          "marker": "0x87b126e5518b6a1Bb8465779b4607C45C643DF90",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.157Z",
+            "status": 200,
+            "sha256": "1a0b6f9378e2b6023d408699d7eaf1c18b728ec5f41ddb8d412821a25706237f",
+            "bytes": 347932,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "USDY-T1",
+          "key": "supply-USDY",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USDY 0x96F6eF951840721AdBF46Ac996b59E0235CB985C on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0x4c5a0cac42321702f2881cb54cec1903f25467d7e7427b5d31b977688abd7bfc",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe1c92344ca25810e044450b594e1d5660bae59ea19113a5a2edcfc7014864fed",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 1100329049.4957101
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USDY-T2",
+          "key": "balance-USDY",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+            "chain": "Ethereum",
+            "token": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0xe7db12c86b05e814c0be3ef8506e7db67a654ac1f35054939695035462444798",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2cf9292d2650645e7387c191b3cd380a5a8046d5eefca6f6b0543e9670c7ba32",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "ETH",
+            "as_of": "2026-12-01T20:32:55.862Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USDY-T3",
+          "key": "holders-USDY",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+            "chain": "Ethereum"
+          },
+          "ok": true,
+          "minerId": "73102",
+          "servedRank": 1,
+          "receipt": "0xffcf4b8981486612462c34408ac7134fb15bc383dcc8a011119f8325006560b1",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x261943269f2ceeb128034e08d7a886228093d101f43545221cd8419e6e165bc8",
+          "costUsd": 0.01,
+          "fields": {
+            "token": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+            "chain": "ethereum",
+            "holders_count": 1378,
+            "token_symbol": "USDY"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USDY-T4",
+          "key": "registry-ondo-global-markets-bvi",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Ondo Global Markets (BVI) Limited",
+            "jurisdiction": "British Virgin Islands"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0x51fb12755e3f59deeca6724aa85f6ebb1638197c091bebafa9635455058be2f2",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d8f406739fa2e9cd2d5dda45f2502e74962a69e9323422aa73f54e89cb1b625",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "Ondo Global Markets (BVI) Limited",
+            "registration_id": "984500Z0Q6A5E8BE2B61",
+            "active": true,
+            "jurisdiction": "British Virgin Islands",
+            "registered_address": "Floor 4, Banco Popular Building, Road Town, Tortola, VG1110, British Virgin Islands",
+            "incorporated": "November 11, 2025"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "USDY-T5",
+          "key": "watch-USDY",
+          "intent": "NEWS_SEARCH_GENERAL",
+          "params": {
+            "query": "Ondo USDY tokenized note"
+          },
+          "ok": true,
+          "minerId": "4433",
+          "servedRank": 1,
+          "receipt": "0x22adb6696ba0818e37c6a13f08a50e8bd38f9ef283fa59f7df55c176399ad605",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x132ddc9efceb2791bd49a64cded5cae959c02415f81f5e3685b8c6090872b4ae",
+          "costUsd": 0.01,
+          "fields": {
+            "answer": "Recent coverage of Ondo USDY tokenized note includes: \"Ondo Moves USDY to Continuous Pricing for Weekend Yield Accrual\" (TOKENPOST, 3 November 2026); \"What is Ondo Finance?",
+            "result_count": 5,
+            "sources": [
+              "TMCnet",
+              "TOKENPOST",
+              "https://www.tmcnet.com/usubmit/2026/11/17/10483451.htm",
+              "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ibVZPMXR2UHJUanE4Z3RmSEMteGdpbkJ3QzJyY0VTSkx5UEtuaml2a2dSSldzeEpmUlluOWtrbUZJY0ZBcHlCcC02ZXV0UENFdnMzaUNxM04yLVU?oc=5"
+            ],
+            "brief": "Ondo moved USDY to continuous pricing for weekend yield accrual."
+          },
+          "error": null,
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.05,
+      "telegraphAsks": 5,
+      "chainReads": 17,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "7ca15655626ddfda39b0fc1b028099b34a189a949936d158741996a59989c114",
+  "message": "Truvian Shield memo sha256:7ca15655626ddfda39b0fc1b028099b34a189a949936d158741996a59989c114",
+  "signature": "0xa4a05c21049ebff2c2910b9b6cb8d0b096d4616acb7c1936526a721501a87977134cdadc87fcdbb163309e0617fe0e55f96e4ba63447bf50f5e1a2dcead88c521b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

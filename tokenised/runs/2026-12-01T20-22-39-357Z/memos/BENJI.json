@@ -1,0 +1,498 @@
+{
+  "memo": {
+    "version": "truvian-tokenised-memo/1",
+    "kind": "Evidence-backed mark and bilateral diligence decision (Telegraph Mission 03; Ethereum use case #52)",
+    "asset": {
+      "symbol": "BENJI",
+      "name": "Franklin OnChain U.S. Government Money Fund",
+      "address": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+      "chain": "Ethereum (1)",
+      "addressSource": {
+        "url": "https://digitalassets.franklintempleton.com/benji/benji-contracts/",
+        "issuer": true,
+        "note": "listed as \"BENJI (Ethereum) Fund Token\""
+      },
+      "issuer": {
+        "entity": "Franklin OnChain U.S. Government Money Fund (FOBXX), a series of Franklin Templeton Trust (SEC CIK 1786958)",
+        "jurisdiction": "United States",
+        "role": "registered money market fund",
+        "source": "https://www.sec.gov/Archives/edgar/data/1786958/000165558926001138/c497k.htm"
+      }
+    },
+    "asOf": {
+      "block": "26537545",
+      "blockHash": "0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7",
+      "blockTime": "2026-12-01T20:06:47.000Z",
+      "tag": "finalized"
+    },
+    "preparedAt": "2026-12-01T20:35:14.121Z",
+    "mark": {
+      "supplyWhole": 16121122.88496,
+      "navUsd": 1,
+      "markUsd": 16121122.88,
+      "basis": "Ethereum totalSupply at the pinned block × NAV (fixed by the issuer: issuer: \"The Fund also tries to maintain a stable $1.00 share price\"; 1 share = 1 BENJI token)",
+      "navUpdatedAt": null,
+      "currency": "USD"
+    },
+    "decision": "PROCEED_IF_ELIGIBLE",
+    "conditions": [],
+    "findings": [
+      {
+        "severity": "watch",
+        "topic": "telegraph",
+        "text": "Telegraph's balance for 0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc (0) differs from balanceOf at block 26537545 (16,115,763): rejected.",
+        "evidence": [
+          "BENJI-T2",
+          "BENJI-C8"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "restrictions",
+        "text": "Enforced on chain: a transfer from a holder to a fresh address reverts at block 26537545 (\"reverted (no reason given)\").",
+        "evidence": [
+          "BENJI-C9",
+          "BENJI-D4"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "control",
+        "text": "Upgradeable: logic at 0x20ca…f4c5. The issuer can change the token's rules without the holder's consent.",
+        "evidence": [
+          "BENJI-C5"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "disclosure",
+        "text": "1 of 5 quoted disclosures carry no date on the page; their date is the read date (2026-12-01) and the fetch time recorded.",
+        "evidence": [
+          "BENJI-D1"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "issuer",
+        "text": "Registry: \"Franklin Templeton Trust\" is registered and active (254900NKWTMXPL7XHW39).",
+        "evidence": [
+          "BENJI-T3"
+        ]
+      },
+      {
+        "severity": "info",
+        "topic": "activity",
+        "text": "Blocks 26487146-26537545 (7 days): 21 mints (11,960), 0 burns (0), 0 transfers (0) among 3 addresses.",
+        "evidence": [
+          "BENJI-C-logs"
+        ]
+      }
+    ],
+    "investigations": [
+      "Ownership of record: the transfer agent's system is the official record, not the token: the chain shows tokens, the fund's books show shares",
+      "NAV: a stable $1.00 is the fund's aim, not on chain",
+      "Redemption: through Franklin's app or institutional portal in USD, business hours only"
+    ],
+    "onChain": {
+      "supplyRaw": "16121122884960896601926355",
+      "supplyWhole": 16121122.88496,
+      "decimals": 18,
+      "implementation": "0x20ca56f1215c3376b25bba1f2f9d3701c5def4c5",
+      "proxyAdmin": null,
+      "holderCountOnChain": null,
+      "controls": [
+        {
+          "label": "Transfer Agent Module has code",
+          "meaning": "the Transfer Agent Module Franklin lists for Ethereum is a deployed contract",
+          "value": 708,
+          "readId": "BENJI-C7",
+          "profile": null
+        }
+      ],
+      "holderProbe": {
+        "address": "0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+        "balanceWhole": 16115762.944054,
+        "note": "largest recipient in the window that still holds the token",
+        "simulation": {
+          "wouldSucceed": false,
+          "returned": null,
+          "revert": "reverted (no reason given)"
+        },
+        "recipient": "0x568d14b819c37f312fc71fa5c6f3714d890d4e68"
+      },
+      "activity7d": {
+        "fromBlock": "26487146",
+        "toBlock": "26537545",
+        "transfers": 0,
+        "mints": 21,
+        "burns": 0,
+        "mintedWhole": 11959.527307,
+        "burnedWhole": 0,
+        "movedWhole": 0,
+        "counterparties": 3,
+        "topRecipients": [
+          {
+            "address": "0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+            "receivedWhole": 11955.551011
+          },
+          {
+            "address": "0x4c0dc59c1caa39e8a262c77b3786b76e5d2f0143",
+            "receivedWhole": 1.9886110000000001
+          },
+          {
+            "address": "0x6618c4d9ebaec82a46f0c8e2d9ece8a22da0e212",
+            "receivedWhole": 1.987684
+          }
+        ],
+        "largest": {
+          "tx": "0xaf46d3bbb170051e520e276e5165d10bd955227478e538ef9bc9b8e0f83b1d3d",
+          "block": "26531427",
+          "from": "0x0000000000000000000000000000000000000000",
+          "to": "0xf7fedFbDc9400fB7DE3363a555A5D45Ed74fe8BC",
+          "whole": 1736.012463
+        },
+        "source": "https://1.rpc.thirdweb.com",
+        "error": null
+      }
+    },
+    "reconciliation": {
+      "supply": {
+        "answered": 16121122.884960897,
+        "chain": 16121122.88496,
+        "deviationPct": 0,
+        "status": "agrees",
+        "tolerancePct": 0.5
+      },
+      "holders": {
+        "answered": null,
+        "chain": null,
+        "status": "not asked"
+      },
+      "balance": {
+        "answered": 0,
+        "chain": 16115762.944054,
+        "deviationPct": -100,
+        "status": "disagrees",
+        "tolerancePct": 0.5
+      },
+      "registry": {
+        "status": "confirmed",
+        "legalName": "Franklin Templeton Trust",
+        "registrationId": "254900NKWTMXPL7XHW39",
+        "jurisdiction": "US",
+        "active": true,
+        "note": "\"Franklin Templeton Trust\" is registered and active (254900NKWTMXPL7XHW39)"
+      }
+    },
+    "inputs": {
+      "chain": [
+        {
+          "id": "BENJI-C1",
+          "what": "token name",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "name()",
+          "block": "26537545",
+          "value": "Franklin OnChain U.S. Government Money Fund",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C2",
+          "what": "token symbol",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "symbol()",
+          "block": "26537545",
+          "value": "BENJI",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C3",
+          "what": "token decimals",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "decimals()",
+          "block": "26537545",
+          "value": 18,
+          "source": "https://eth-pokt.nodies.app",
+          "error": null
+        },
+        {
+          "id": "BENJI-C4",
+          "what": "total supply",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "totalSupply()",
+          "block": "26537545",
+          "value": "16121122884960896601926355",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C5",
+          "what": "EIP-1967 implementation slot",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "getStorageAt(0x360894a1…)",
+          "block": "26537545",
+          "value": "0x20ca56f1215c3376b25bba1f2f9d3701c5def4c5",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C6",
+          "what": "EIP-1967 admin slot",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "getStorageAt(0xb5312768…)",
+          "block": "26537545",
+          "value": null,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C7",
+          "what": "Transfer Agent Module has code",
+          "contract": "0x8C8Bfc3151C2161a4baD77268e246A08e5D9c666",
+          "call": "getCode (bytes)",
+          "block": "26537545",
+          "value": 708,
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C8",
+          "what": "balance of 0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc (largest recent recipient)",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "balanceOf(0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc)",
+          "block": "26537545",
+          "value": "16115762944054478777967940",
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C9",
+          "what": "transfer from a holder to a fresh address (0x568d14b819c37f312fc71fa5c6f3714d890d4e68)",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "eth_call transfer(0x568d14b819c37f312fc71fa5c6f3714d890d4e68, 1000000000000000000) from 0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+          "block": "26537545",
+          "value": {
+            "wouldSucceed": false,
+            "returned": null,
+            "revert": "reverted (no reason given)"
+          },
+          "source": "https://rpc.mevblocker.io",
+          "error": null
+        },
+        {
+          "id": "BENJI-C-logs",
+          "what": "Transfer events (eth_getLogs) of the token",
+          "contract": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+          "call": "getLogs Transfer 26487146-26537545",
+          "block": "26537545",
+          "value": {
+            "mints": 21,
+            "burns": 0,
+            "transfers": 0
+          },
+          "source": "https://1.rpc.thirdweb.com",
+          "error": null
+        }
+      ],
+      "disclosures": [
+        {
+          "id": "BENJI-D1",
+          "topic": "address",
+          "quote": "BENJI (Ethereum) Fund Token 0x3DDc84940Ab509C11B20B76B466933f40b750dc9 ... Transfer Agent Module 0x8C8Bfc3151C2161a4baD77268e246A08e5D9c666",
+          "url": "https://digitalassets.franklintempleton.com/benji/benji-contracts/",
+          "asOf": null,
+          "marker": "0x8C8Bfc3151C2161a4baD77268e246A08e5D9c666",
+          "readBy": "raw",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "16cb7136ccf0e5c07237608498fe6bd0e1c658449a4736dd317292555ca1982a",
+            "bytes": 136708,
+            "markerFound": true,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BENJI-D2",
+          "topic": "assets",
+          "quote": "The Fund invests at least 99.5% of its total assets in Government securities, cash and repurchase agreements",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786958/000165558926001138/c497k.htm",
+          "asOf": "2026-08-01 (summary prospectus)",
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "f6276b87598562b81f6264f10dbdcf2e8584d337720a9fecd824e534b23009fe",
+            "bytes": 84063,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BENJI-D3",
+          "topic": "nav",
+          "quote": "The Fund also tries to maintain a stable $1.00 share price.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786958/000165558926001138/c497k.htm",
+          "asOf": "2026-08-01 (summary prospectus)",
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "f6276b87598562b81f6264f10dbdcf2e8584d337720a9fecd824e534b23009fe",
+            "bytes": 84063,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BENJI-D4",
+          "topic": "transfers",
+          "quote": "The Fund's transfer agent maintains the official record of share ownership via a proprietary blockchain-integrated system ... incorporate a whitelist of permissioned wallets into the relevant smart contract ... limit the transferability of, Fund shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786958/000165558926001138/c497k.htm",
+          "asOf": "2026-08-01 (summary prospectus)",
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "f6276b87598562b81f6264f10dbdcf2e8584d337720a9fecd824e534b23009fe",
+            "bytes": 84063,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        },
+        {
+          "id": "BENJI-D5",
+          "topic": "redemption",
+          "quote": "The minimum initial purchase for most accounts is $20; shares are redeemed through the App or the Institutional Web Portal, during normal business hours on business days",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786958/000165558926001138/c497k.htm",
+          "asOf": "2026-08-01 (summary prospectus)",
+          "marker": null,
+          "readBy": "rendered",
+          "readOn": "2026-12-01",
+          "recheck": {
+            "fetchedAt": "2026-12-01T20:22:41.159Z",
+            "status": 200,
+            "sha256": "f6276b87598562b81f6264f10dbdcf2e8584d337720a9fecd824e534b23009fe",
+            "bytes": 84063,
+            "markerFound": null,
+            "error": null
+          },
+          "extracted": null
+        }
+      ],
+      "telegraph": [
+        {
+          "id": "BENJI-T1",
+          "key": "supply-BENJI",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "BENJI 0x3DDc84940Ab509C11B20B76B466933f40b750dc9 on Ethereum"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 3,
+          "receipt": "0xf7f9358fe1bbae792aaa2350242b260550e93e2f97acc27b00fed7c5d1c2adc8",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x6daa3b2c82d1e70890caadd4332fb9698be7a6821546be4e23b1b2a981648d53",
+          "costUsd": 0.01,
+          "fields": {
+            "total_supply": 16121122.884960897
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BENJI-T2",
+          "key": "balance-BENJI",
+          "intent": "WALLET_BALANCE_CHECK_GENERAL",
+          "params": {
+            "address": "0xf7fedfbdc9400fb7de3363a555a5d45ed74fe8bc",
+            "chain": "Ethereum",
+            "token": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9"
+          },
+          "ok": true,
+          "minerId": "7107303",
+          "servedRank": 1,
+          "receipt": "0x081a362790c41d86e9ea42d6f8ff54cc2c0417489bba546687cb275103d6d1c8",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbbe7c83a6037267a9c2d9dda83747d7a040e093ac5ceb97b816a4d6dc6b23151",
+          "costUsd": 0.01,
+          "fields": {
+            "address": "0x3ddc84940ab509c11b20b76b466933f40b750dc9",
+            "chain": "ethereum",
+            "balance": 0,
+            "token_symbol": "ETH",
+            "as_of": "2026-12-01T20:33:50.794Z"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BENJI-T3",
+          "key": "registry-franklin-templeton-trust",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Franklin Templeton Trust",
+            "jurisdiction": "United States"
+          },
+          "ok": true,
+          "minerId": "9002",
+          "servedRank": 1,
+          "receipt": "0xbcfbbaa7149e61665df18fc202ef4591da973e2ede53f3f7f2f5465c894c9e78",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x2bf0f75bef3d58064207bc07aa233b0c24566819839a9f7083b55c962bd334e8",
+          "costUsd": 0.01,
+          "fields": {
+            "legal_name": "Franklin Templeton Trust",
+            "registration_id": "254900NKWTMXPL7XHW39",
+            "active": true,
+            "jurisdiction": "US",
+            "registered_address": "C/O Corporation Service Company, 251 Little Falls Drive, Wilmington, US-DE, 19808, US",
+            "incorporated": "2019-08-02"
+          },
+          "error": null,
+          "sharedWith": []
+        },
+        {
+          "id": "BENJI-T4",
+          "key": "watch-BENJI",
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "params": {
+            "entity": "Franklin OnChain U.S. Government Money Fund FOBXX",
+            "period": "last 12 months"
+          },
+          "ok": false,
+          "minerId": "84003",
+          "servedRank": 1,
+          "receipt": "0x55fc2620684f86ffb1713f56c72fc4330b664fc2d2f7203bba56e55648e02a5f",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf12a30cfca222b7a48452958d3abe8a7fa40a67c4a8faad225e95e45c30169ce",
+          "costUsd": 0.01,
+          "fields": null,
+          "error": "the node could not read the answer into REGULATORY_FILING_MONITOR_GENERAL's response fields (result_shape raw, shape_error parser_unavailable)",
+          "sharedWith": []
+        }
+      ]
+    },
+    "cost": {
+      "telegraphUsd": 0.04,
+      "telegraphAsks": 4,
+      "chainReads": 10,
+      "chainCostUsd": 0,
+      "note": "Chain reads are free (public endpoints). A registry answer shared by two assets is costed to the first."
+    },
+    "reconstruct": "Re-run every chain input at block 26537545 (hash 0xd5d4bc27a73fd551deec9e9b82cf86bd22d83742b7137bee1d70e6a0ef6414b7) on any Ethereum archive node: the values must match. Re-fetch each disclosure URL and compare its sha256 (pages change; the quote and read date stand). Fetch each Telegraph signal URL and match its receipt in the escrow account."
+  },
+  "sha256": "2b860e8353627899e72f13b1594b4d02a1a1fbcf99a5ffccd6a550e073f76286",
+  "message": "Truvian Shield memo sha256:2b860e8353627899e72f13b1594b4d02a1a1fbcf99a5ffccd6a550e073f76286",
+  "signature": "0x7b1220f02a397e0443c849ec87569702130618e797010d80234fd58f3403d8be4673b52e720f664cfa7a707832b14d91b011c9af7de271ec070eaa68bf31d8e41b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}

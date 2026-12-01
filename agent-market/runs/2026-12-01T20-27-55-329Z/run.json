@@ -1,0 +1,853 @@
+{
+  "run": {
+    "version": "truvian-agent-market/1",
+    "useCase": "Ethereum #50 Agent Intelligence Marketplace",
+    "startedAt": "2026-12-01T20:27:55.329Z",
+    "finishedAt": "2026-12-01T20:29:25.426Z",
+    "honesty": "Registry reads, registration files, the 402 quotes, the escrow answers and the receipt checks are real and made on this run. The \"example agent\" is a real registered agent whose description chose the intents; it did not take part and Truvian bought the answers. No x402 payment was signed, no identity registered, no transaction sent.",
+    "registries": {
+      "source": "https://github.com/erc-8004/erc-8004-contracts/blob/b9e466c250744a7e06b13dff9d3c2844ed64f825/README.md",
+      "deployments": {
+        "ethereum": {
+          "chainId": 1,
+          "identity": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+          "reputation": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
+          "explorer": "https://etherscan.io"
+        },
+        "sepolia": {
+          "chainId": 11155111,
+          "identity": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "reputation": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+          "explorer": "https://sepolia.etherscan.io"
+        },
+        "baseSepolia": {
+          "chainId": 84532,
+          "identity": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "reputation": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+          "explorer": "https://sepolia.basescan.org"
+        },
+        "monadTestnet": {
+          "chainId": 10143,
+          "identity": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "reputation": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+          "explorer": "https://testnet.monadscan.com"
+        }
+      },
+      "read": [
+        {
+          "net": "ethereum",
+          "address": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+          "name": "AgentIdentity",
+          "symbol": "AGENT",
+          "version": "2.0.0",
+          "highestAgentId": 56829,
+          "block": "26537651",
+          "source": "https://eth-pokt.nodies.app"
+        },
+        {
+          "net": "sepolia",
+          "address": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "name": "AgentIdentity",
+          "symbol": "AGENT",
+          "version": "2.0.0",
+          "highestAgentId": 11509,
+          "block": "12252464",
+          "source": "https://ethereum-sepolia-rpc.publicnode.com"
+        }
+      ]
+    },
+    "agents": [
+      {
+        "net": "ethereum",
+        "agentId": 56829,
+        "owner": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "agentWallet": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56828,
+        "owner": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
+        "agentWallet": "0x0000000000000000000000000000000000000000",
+        "uriScheme": "https",
+        "name": "Normie #4753 - Fune",
+        "x402Support": false,
+        "services": [
+          "web",
+          "A2A"
+        ],
+        "intents": [
+          "WEB_SEARCH_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "web search",
+            "word": "web",
+            "intents": [
+              "WEB_SEARCH_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56827,
+        "owner": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
+        "agentWallet": "0x0000000000000000000000000000000000000000",
+        "uriScheme": "https",
+        "name": "Normie #71 - Ulbel",
+        "x402Support": false,
+        "services": [
+          "web",
+          "A2A"
+        ],
+        "intents": [
+          "WEB_SEARCH_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "web search",
+            "word": "web",
+            "intents": [
+              "WEB_SEARCH_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56826,
+        "owner": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "agentWallet": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "uriScheme": "https",
+        "name": "WATCH-156",
+        "x402Support": null,
+        "services": [],
+        "intents": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "security review",
+            "word": "audit",
+            "intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56825,
+        "owner": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "agentWallet": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "uriScheme": "https",
+        "name": "WATCH-155",
+        "x402Support": null,
+        "services": [],
+        "intents": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "security review",
+            "word": "audit",
+            "intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56824,
+        "owner": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "agentWallet": "0x28556846b891F349817F8731AD85caE5800aCd86",
+        "uriScheme": "https",
+        "name": "WATCH-154",
+        "x402Support": null,
+        "services": [],
+        "intents": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "security review",
+            "word": "audit",
+            "intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56823,
+        "owner": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
+        "agentWallet": "0x0000000000000000000000000000000000000000",
+        "uriScheme": "https",
+        "name": "Normie #2414 - Lena",
+        "x402Support": false,
+        "services": [
+          "web",
+          "A2A"
+        ],
+        "intents": [
+          "ONCHAIN_TX_LOOKUP_GENERAL",
+          "WEB_SEARCH_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "transaction facts",
+            "word": "transaction",
+            "intents": [
+              "ONCHAIN_TX_LOOKUP_GENERAL"
+            ]
+          },
+          {
+            "need": "web search",
+            "word": "web",
+            "intents": [
+              "WEB_SEARCH_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56822,
+        "owner": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "agentWallet": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56821,
+        "owner": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "agentWallet": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "ethereum",
+        "agentId": 56820,
+        "owner": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "agentWallet": "0xDa977767452C5DD021624511f14dF67B6c9c2C1b",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11509,
+        "owner": "0xD77784D9c060503eCebb7307a22215fec23F287f",
+        "agentWallet": "0xD77784D9c060503eCebb7307a22215fec23F287f",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11508,
+        "owner": "0x1b8dA39AD240a593F670249a4310834353394688",
+        "agentWallet": "0x0000000000000000000000000000000000000000",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11507,
+        "owner": "0x1b8dA39AD240a593F670249a4310834353394688",
+        "agentWallet": "0x0000000000000000000000000000000000000000",
+        "uriScheme": "ipfs",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "fetch failed"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11506,
+        "owner": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+        "agentWallet": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+        "uriScheme": "https",
+        "name": "Paydate treasury intelligence",
+        "x402Support": false,
+        "services": [
+          "web",
+          "MCP",
+          "OpenAPI"
+        ],
+        "intents": [
+          "CRYPTO_PRICE_USD",
+          "CRYPTO_YIELD_RATE_GENERAL",
+          "GAS_PRICE_GENERAL",
+          "ONCHAIN_TX_LOOKUP_GENERAL",
+          "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "WALLET_BALANCE_CHECK_GENERAL",
+          "WEB_SEARCH_GENERAL"
+        ],
+        "matches": [
+          {
+            "need": "token prices",
+            "word": "price",
+            "intents": [
+              "CRYPTO_PRICE_USD"
+            ]
+          },
+          {
+            "need": "gas prices",
+            "word": "gas",
+            "intents": [
+              "GAS_PRICE_GENERAL"
+            ]
+          },
+          {
+            "need": "transaction facts",
+            "word": "transaction",
+            "intents": [
+              "ONCHAIN_TX_LOOKUP_GENERAL"
+            ]
+          },
+          {
+            "need": "wallet balances",
+            "word": "balance",
+            "intents": [
+              "WALLET_BALANCE_CHECK_GENERAL"
+            ]
+          },
+          {
+            "need": "token supply",
+            "word": "supply",
+            "intents": [
+              "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+            ]
+          },
+          {
+            "need": "yields",
+            "word": "staking",
+            "intents": [
+              "CRYPTO_YIELD_RATE_GENERAL"
+            ]
+          },
+          {
+            "need": "web search",
+            "word": "web",
+            "intents": [
+              "WEB_SEARCH_GENERAL"
+            ]
+          }
+        ],
+        "fileError": null
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11505,
+        "owner": "0x6719a70e3B9652d0Cd3D4Cd28A93556497e2bF96",
+        "agentWallet": "0x6719a70e3B9652d0Cd3D4Cd28A93556497e2bF96",
+        "uriScheme": "https",
+        "name": "entitytest",
+        "x402Support": null,
+        "services": [
+          "ENS",
+          "Entity.ID"
+        ],
+        "intents": [],
+        "matches": [],
+        "fileError": null
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11504,
+        "owner": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "agentWallet": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11503,
+        "owner": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "agentWallet": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11502,
+        "owner": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "agentWallet": "0x1Bc861F78c79c64C30d667C05cF9E1fc0b920057",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11501,
+        "owner": "0xBAb1e1344755A071cE7b529e4809a3A242DB0A16",
+        "agentWallet": "0xBAb1e1344755A071cE7b529e4809a3A242DB0A16",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      },
+      {
+        "net": "sepolia",
+        "agentId": 11500,
+        "owner": "0xBAb1e1344755A071cE7b529e4809a3A242DB0A16",
+        "agentWallet": "0x1526840D990c04fA5eA4fbe3c944dB9301d67dc3",
+        "uriScheme": "",
+        "name": null,
+        "x402Support": null,
+        "services": [],
+        "intents": [],
+        "matches": [],
+        "fileError": "empty agentURI"
+      }
+    ],
+    "intentDemand": {
+      "WEB_SEARCH_GENERAL": 4,
+      "SECURITY_REVIEW_GENERAL": 3,
+      "ONCHAIN_TX_LOOKUP_GENERAL": 2,
+      "CRYPTO_PRICE_USD": 1,
+      "CRYPTO_YIELD_RATE_GENERAL": 1,
+      "GAS_PRICE_GENERAL": 1,
+      "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL": 1,
+      "WALLET_BALANCE_CHECK_GENERAL": 1
+    },
+    "exampleAgent": {
+      "net": "sepolia",
+      "agentId": 11506,
+      "name": "Paydate treasury intelligence",
+      "intents": [
+        "CRYPTO_PRICE_USD",
+        "CRYPTO_YIELD_RATE_GENERAL",
+        "GAS_PRICE_GENERAL",
+        "ONCHAIN_TX_LOOKUP_GENERAL",
+        "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "WALLET_BALANCE_CHECK_GENERAL",
+        "WEB_SEARCH_GENERAL"
+      ]
+    },
+    "offer": {
+      "service": "Truvian: Telegraph intelligence paid over x402, settled on Monad",
+      "network": "eip155:10143",
+      "asset": {
+        "symbol": "USDC",
+        "address": "0x534b2f3A21130d7a60830c2Df862319e593943A3"
+      },
+      "payTo": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+      "facilitator": "https://x402-facilitator.molandak.org",
+      "x402Version": 2,
+      "products": [
+        {
+          "route": "POST /monad/v1/ask",
+          "priceUsd": 0.02,
+          "body": "{intent, params, question?}",
+          "what": "one answer to any Telegraph V2 intent from its top-ranked miner, with the escrow receipt"
+        },
+        {
+          "route": "POST /monad/v1/diligence",
+          "priceUsd": 0.1,
+          "body": "{entity, jurisdiction, wallets?, purpose?}",
+          "what": "a signed due diligence report: sanctions, company registry and up to three wallet balances, in checkable claims"
+        }
+      ],
+      "charging": "the payment settles only after an answer came back; nothing is charged for an unanswered ask",
+      "intents": "GET https://devnode.telegraphprotocol.com/engine/v1/intents lists the intents and their params",
+      "ledger": "/monad/v1/ledger"
+    },
+    "flow": [
+      {
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "ETH"
+        },
+        "quote": {
+          "status": 402,
+          "resource": "https://truvian.xyz/monad/v1/ask",
+          "description": "One Telegraph answer to CRYPTO_PRICE_USD",
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:10143",
+              "amount": "20000",
+              "asset": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+              "payTo": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "check": {
+          "pay": true,
+          "reasons": [],
+          "chosen": {
+            "scheme": "exact",
+            "network": "eip155:10143",
+            "amount": "20000",
+            "asset": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+            "payTo": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USDC",
+              "version": "2"
+            }
+          },
+          "priceUsd": 0.02,
+          "wouldSign": {
+            "primaryType": "TransferWithAuthorization",
+            "domain": {
+              "name": "USDC",
+              "version": "2",
+              "chainId": 10143,
+              "verifyingContract": "0x534b2f3A21130d7a60830c2Df862319e593943A3"
+            },
+            "message": {
+              "from": null,
+              "to": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "value": "20000"
+            }
+          }
+        },
+        "x402": "DRY RUN: quote checked, nothing signed or paid",
+        "escrowPurchase": {
+          "key": "example-CRYPTO_PRICE_USD",
+          "label": "CRYPTO_PRICE_USD for the example agent",
+          "intent": "CRYPTO_PRICE_USD",
+          "params": {
+            "symbol": "ETH"
+          },
+          "ok": true,
+          "fields": {
+            "price_usd": 1685.785
+          },
+          "minerId": "9107",
+          "minerName": "CryptoPulse Multi-Source Price",
+          "servedRank": 2,
+          "receipt": "0xd706f2a6c751e80411bb358840673149eb7abd3c15d201e120f1d397b14af7d6",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1eae2af75cefc4f13b0872f19d75ed8900c71853f5d246da6521a985755a10d5",
+          "costUsd": 0.01,
+          "latencyMs": 14826,
+          "error": null
+        }
+      },
+      {
+        "intent": "GAS_PRICE_GENERAL",
+        "params": {
+          "chain": "ethereum"
+        },
+        "quote": {
+          "status": 402,
+          "resource": "https://truvian.xyz/monad/v1/ask",
+          "description": "One Telegraph answer to GAS_PRICE_GENERAL",
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:10143",
+              "amount": "20000",
+              "asset": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+              "payTo": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "name": "USDC",
+                "version": "2"
+              }
+            }
+          ]
+        },
+        "check": {
+          "pay": true,
+          "reasons": [],
+          "chosen": {
+            "scheme": "exact",
+            "network": "eip155:10143",
+            "amount": "20000",
+            "asset": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+            "payTo": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USDC",
+              "version": "2"
+            }
+          },
+          "priceUsd": 0.02,
+          "wouldSign": {
+            "primaryType": "TransferWithAuthorization",
+            "domain": {
+              "name": "USDC",
+              "version": "2",
+              "chainId": 10143,
+              "verifyingContract": "0x534b2f3A21130d7a60830c2Df862319e593943A3"
+            },
+            "message": {
+              "from": null,
+              "to": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "value": "20000"
+            }
+          }
+        },
+        "x402": "DRY RUN: quote checked, nothing signed or paid",
+        "escrowPurchase": {
+          "key": "example-GAS_PRICE_GENERAL",
+          "label": "GAS_PRICE_GENERAL for the example agent",
+          "intent": "GAS_PRICE_GENERAL",
+          "params": {
+            "chain": "ethereum"
+          },
+          "ok": true,
+          "fields": {
+            "chain": "ethereum",
+            "gas_price_gwei": 0.076361,
+            "transfer_fee_usd": 0.0027,
+            "as_of": "2026-12-01T20:29:17.797Z"
+          },
+          "minerId": "20260828",
+          "minerName": "PREFLIGHT Infrastructure Signals",
+          "servedRank": 1,
+          "receipt": "0x664363cdea4292c31370307d1a5944b2a9cd2e3f8a5a9517ac63a16d2ab25e8e",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x14441e8601bdee04f528362fc2f87d73fb658948375b29be9e6de217ea362e3b",
+          "costUsd": 0.01,
+          "latencyMs": 8611,
+          "error": null
+        }
+      }
+    ],
+    "receipts": [
+      {
+        "entry": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "client": "truvian-defi-watch",
+          "payer": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+          "priceUsd": 0.02,
+          "telegraphUsd": 0.01,
+          "minerId": "154005",
+          "telegraphReceipt": "0x1e0075a790af088ea2f159db3e2ab07234dfd703149a1bcce7bb9c6377f0540c",
+          "signalHash": "0x7cb862e75fc07b9f3da157877ad19c1a860aa87c80cc37f0e811f95abb5cde2d",
+          "network": "eip155:10143",
+          "transaction": "0x9d5a6be0a0d2c4b74fbeaf226ea00d823174e806bd1f13fde7302c124420b524",
+          "at": "2026-12-01T19:34:25.283Z",
+          "marginUsd": 0.01,
+          "explorer": "https://testnet.monadscan.com/tx/0x9d5a6be0a0d2c4b74fbeaf226ea00d823174e806bd1f13fde7302c124420b524"
+        },
+        "check": {
+          "transaction": "0x9d5a6be0a0d2c4b74fbeaf226ea00d823174e806bd1f13fde7302c124420b524",
+          "explorer": "https://testnet.monadscan.com/tx/0x9d5a6be0a0d2c4b74fbeaf226ea00d823174e806bd1f13fde7302c124420b524",
+          "onChain": {
+            "status": "success",
+            "block": "84465253",
+            "transfer": {
+              "from": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+              "to": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "value": "20000"
+            },
+            "matches": true,
+            "error": null
+          },
+          "signal": {
+            "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7cb862e75fc07b9f3da157877ad19c1a860aa87c80cc37f0e811f95abb5cde2d",
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "minerSubnet": "154005",
+            "createdAt": "2026-12-01T19:34:24.157473Z",
+            "matches": true,
+            "error": null
+          },
+          "verified": true
+        }
+      },
+      {
+        "entry": {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "client": "truvian-defi-watch",
+          "payer": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+          "priceUsd": 0.02,
+          "telegraphUsd": 0.01,
+          "minerId": "20260828",
+          "telegraphReceipt": "0xc339b3c1c879f138bd3b421a8923f4849f74dddb8ba9868b01e1a38f268e78dc",
+          "signalHash": "0xd8a39c917305a9adc11fe7ea27a68d52acdcf134802c00fbb613e6b52ee7fba2",
+          "network": "eip155:10143",
+          "transaction": "0x6297d206b3bd4359b19df1f54c506598a87093c64bedf340bf8504b84844e8ce",
+          "at": "2026-12-01T19:34:16.838Z",
+          "marginUsd": 0.01,
+          "explorer": "https://testnet.monadscan.com/tx/0x6297d206b3bd4359b19df1f54c506598a87093c64bedf340bf8504b84844e8ce"
+        },
+        "check": {
+          "transaction": "0x6297d206b3bd4359b19df1f54c506598a87093c64bedf340bf8504b84844e8ce",
+          "explorer": "https://testnet.monadscan.com/tx/0x6297d206b3bd4359b19df1f54c506598a87093c64bedf340bf8504b84844e8ce",
+          "onChain": {
+            "status": "success",
+            "block": "84465225",
+            "transfer": {
+              "from": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+              "to": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "value": "20000"
+            },
+            "matches": true,
+            "error": null
+          },
+          "signal": {
+            "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xd8a39c917305a9adc11fe7ea27a68d52acdcf134802c00fbb613e6b52ee7fba2",
+            "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+            "minerSubnet": "20260828",
+            "createdAt": "2026-12-01T19:34:15.649104Z",
+            "matches": true,
+            "error": null
+          },
+          "verified": true
+        }
+      },
+      {
+        "entry": {
+          "intent": "CRYPTO_PRICE_USD",
+          "client": "truvian-defi-watch",
+          "payer": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+          "priceUsd": 0.02,
+          "telegraphUsd": 0.01,
+          "minerId": "9107",
+          "telegraphReceipt": "0xf5975300bc7e797947f831ad25df6ac0c23af73e92a450f9505d44191019b4e7",
+          "signalHash": "0xc517e2ec4a27d18a5b37876ea63c5d921d8a3441612153cf60c66c9fbff434be",
+          "network": "eip155:10143",
+          "transaction": "0x4fbf0b40d0c916ab7416b6f2dfe3b4bd56c544310970e8d72ac4c124462a6402",
+          "at": "2026-12-01T19:33:56.911Z",
+          "marginUsd": 0.01,
+          "explorer": "https://testnet.monadscan.com/tx/0x4fbf0b40d0c916ab7416b6f2dfe3b4bd56c544310970e8d72ac4c124462a6402"
+        },
+        "check": {
+          "transaction": "0x4fbf0b40d0c916ab7416b6f2dfe3b4bd56c544310970e8d72ac4c124462a6402",
+          "explorer": "https://testnet.monadscan.com/tx/0x4fbf0b40d0c916ab7416b6f2dfe3b4bd56c544310970e8d72ac4c124462a6402",
+          "onChain": {
+            "status": "success",
+            "block": "84465159",
+            "transfer": {
+              "from": "0x3010b283FA851702061EA0150667BDe2b6F4C1CD",
+              "to": "0x04b10904205acE6A944065E972E8D6f5f8F4091A",
+              "value": "20000"
+            },
+            "matches": true,
+            "error": null
+          },
+          "signal": {
+            "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc517e2ec4a27d18a5b37876ea63c5d921d8a3441612153cf60c66c9fbff434be",
+            "intent": "CRYPTO_PRICE_USD",
+            "minerSubnet": "9107",
+            "createdAt": "2026-12-01T19:33:55.958915Z",
+            "matches": true,
+            "error": null
+          },
+          "verified": true
+        }
+      }
+    ],
+    "registration": {
+      "file": {
+        "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+        "name": "Truvian",
+        "description": "Telegraph intelligence for agents, paid per answer over x402 (USDC, Monad testnet, $0.02 an answer): any Telegraph V2 intent answered by the node's top-ranked miner, returned with the escrow receipt and the node's signal. Intents mapped for Ethereum agents: CRYPTO_PRICE_USD, CRYPTO_YIELD_RATE_GENERAL, GAS_PRICE_GENERAL, ONCHAIN_TX_LOOKUP_GENERAL, SECURITY_REVIEW_GENERAL, TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL, WALLET_BALANCE_CHECK_GENERAL, WEB_SEARCH_GENERAL. Also signed due diligence reports ($0.10).",
+        "image": "https://truvian.xyz/brand/truvian-header.png",
+        "services": [
+          {
+            "name": "web",
+            "endpoint": "https://truvian.xyz/"
+          },
+          {
+            "name": "x402",
+            "endpoint": "https://truvian.xyz/monad/v1",
+            "version": "2"
+          }
+        ],
+        "x402Support": true,
+        "active": true,
+        "registrations": [],
+        "supportedTrust": [
+          "reputation"
+        ]
+      },
+      "agentURIBytes": 1197,
+      "tx": {
+        "status": "PREPARED, NOT SENT: needs the user's approval and a wallet of the user's choosing",
+        "chainId": 11155111,
+        "to": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+        "value": "0",
+        "function": "register(string agentURI)",
+        "data": "0xf2c298be000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004ad646174613a6170706c69636174696f6e2f6a736f6e3b6261736536342c65794a306558426c496a6f696148523063484d364c79396c6158427a4c6d5630614756795a5856744c6d39795a793946535642544c325670634330344d44413049334a6c5a326c7a64484a6864476c76626931324d534973496d3568625755694f694a55636e563261574675496977695a47567a59334a7063485270623234694f694a555a57786c5a334a6863476767615735305a5778736157646c626d4e6c49475a76636942685a32567564484d73494842686157516763475679494746756333646c63694276646d5679494867304d4449674b46565452454d7349453176626d466b4948526c633352755a585173494351774c6a417949474675494746756333646c63696b3649474675655342555a57786c5a334a6863476767566a4967615735305a573530494746756333646c636d566b49474a354948526f5a5342756232526c4a334d67644739774c584a68626d746c5a4342746157356c63697767636d563064584a755a57516764326c3061434230614755675a584e6a636d393349484a6c59325670634851675957356b4948526f5a5342756232526c4a334d6763326c6e626d46734c69424a626e526c626e527a494731686348426c5a43426d623349675258526f5a584a6c645730675957646c626e527a4f694244556c6c515645396655464a4a5130566656564e454c434244556c6c515645396657556c4654455266556b46555256394852553546556b464d4c43424851564e6655464a4a513056665230564f52564a4254437767543035445345464a546c39555746394d5430394c565642665230564f52564a42544377675530564456564a4a56466c66556b56575355565858306446546b565351557773494652505330564f583152505645464d58314e565546424d5756395752564a4a526c6c665230564f52564a42544377675630464d5445565558304a425445464f5130566651306846513074665230564f52564a42544377675630564358314e4651564a445346394852553546556b464d4c69424262484e7649484e705a32356c5a43426b645755675a476c736157646c626d4e6c49484a6c6347397964484d674b4351774c6a45774b5334694c434a706257466e5a534936496d68306448427a4f69387664484a31646d6c686269353465586f76596e4a68626d517664484a31646d6c686269316f5a57466b5a5849756347356e4969776963325679646d6c6a5a584d694f6c7437496d3568625755694f694a335a5749694c434a6c626d527762326c7564434936496d68306448427a4f69387664484a31646d6c686269353465586f76496e307365794a755957316c496a6f69654451774d694973496d56755a48427661573530496a6f696148523063484d364c793930636e5632615746754c6e683565693974623235685a4339324d534973496e5a6c636e4e70623234694f694979496e31644c434a344e44417955335677634739796443493664484a315a53776959574e3061585a6c496a7030636e566c4c434a795a57647063335279595852706232357a496a70625853776963335677634739796447566b56484a31633351694f6c7369636d56776458526864476c7662694a6466513d3d00000000000000000000000000000000000000",
+        "after": "once mined, read agentId from the Registered event, add {agentId, agentRegistry: \"eip155:<chainId>:<registry>\"} to registrations[] and call setAgentURI (also a transaction, also for the user to approve)"
+      },
+      "dryRun": {
+        "returnedAgentId": "11510",
+        "gas": "4679120",
+        "from": "0x000000000000000000000000000000000000dEaD",
+        "source": "https://ethereum-sepolia-rpc.publicnode.com",
+        "error": null
+      },
+      "approvalNeeded": "The user must approve and send this from a wallet of their choosing (not the Telegraph payer 0xcd0a…3c02)."
+    },
+    "cost": {
+      "telegraphUsd": 0.02,
+      "asks": 2,
+      "answered": 2,
+      "x402PaidUsd": 0
+    }
+  },
+  "sha256": "06a57e1d5f19ca455f04c0d5c7e467a953b3d3e48b827fde6bc85f402eb317f5",
+  "message": "Truvian Shield memo sha256:06a57e1d5f19ca455f04c0d5c7e467a953b3d3e48b827fde6bc85f402eb317f5",
+  "signature": "0x064696513016553f4e71d33b80518f19b82c429a28de753eaf0fde5cc091d91c1fcc25662c0fedf8030d7dfd0bd11dff95b801560b3bae5f402f6891cde5c6071b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
