@@ -3,25 +3,11 @@
   "info": {
     "title": "Truvian Telegraph Intelligence (Coze plugin)",
     "version": "1.0.0",
-    "description": "Live, specialist intelligence bought from Telegraph Protocol's ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph's devnode."
+    "description": "Telegraph miner answers with receipts and caps"
   },
   "servers": [
     {
       "url": "https://truvian.xyz"
-    }
-  ],
-  "components": {
-    "securitySchemes": {
-      "ApiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Api-Key"
-      }
-    }
-  },
-  "security": [
-    {
-      "ApiKeyAuth": []
     }
   ],
   "paths": {
@@ -30,7 +16,6 @@
         "operationId": "list_intents",
         "summary": "List Telegraph intents",
         "description": "Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.",
-        "security": [],
         "requestBody": {
           "required": true,
           "content": {

@@ -43,7 +43,9 @@ export function openApi(flavor: Flavor, origin = PUBLIC_ORIGIN): Record<string, 
         operationId: t.name,
         summary: t.title,
         description: t.description,
-        ...(t.paid ? {} : { security: [] }),
+        // Coze sets the key at plugin level (Service token, header X-Api-Key); an OpenAPI security
+        // requirement on its tools fails there with "missing AuthenticationFunc", so the coze file declares none.
+        ...(t.paid || flavor === 'coze' ? {} : { security: [] }),
         requestBody: { required: true, content: { 'application/json': { schema: t.input, example: t.example } } },
         responses: {
           200: { description: 'The tool envelope: summary, result, evidence (receipts and signals) and spend', content: { 'application/json': { schema: ENVELOPE_SCHEMA(t.result) } } },
@@ -62,11 +64,14 @@ export function openApi(flavor: Flavor, origin = PUBLIC_ORIGIN): Record<string, 
     info: {
       title: TITLES[flavor],
       version: '1.0.0',
-      description: 'Live, specialist intelligence bought from Telegraph Protocol\'s ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph\'s devnode.',
+      // Coze limits a plugin's description to 50 characters when it is edited.
+      description: flavor === 'coze' ? 'Telegraph miner answers with receipts and caps' : 'Live, specialist intelligence bought from Telegraph Protocol\'s ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph\'s devnode.',
     },
     servers: [{ url: origin }],
-    components: { securitySchemes: { ApiKeyAuth: { type: 'apiKey', in: 'header', name: 'X-Api-Key' } } },
-    security: [{ ApiKeyAuth: [] }],
+    ...(flavor === 'coze' ? {} : {
+      components: { securitySchemes: { ApiKeyAuth: { type: 'apiKey', in: 'header', name: 'X-Api-Key' } } },
+      security: [{ ApiKeyAuth: [] }],
+    }),
     paths,
   };
 }
