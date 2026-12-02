@@ -1,17 +1,17 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 import X from "../../data/extension.json";
 import { Flap, K, Line, Meta, Panel, Plates, Row, Shot, ease, springAt } from "../ui/v2";
 import { day, short, utc, useCue } from "./common";
 import { Dot } from "./Open";
 
-const usd = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : `$${(v / 1e6).toFixed(2)}M`);
-
-/** The 48-hour extension: all 15 missions, P2P.org's validators, nine tokenised funds, ERC-8004 agent 11510. */
+/** The 48-hour extension: all 15 missions, P2P.org's validators, the three agent platforms, ERC-8004 agent 11510. */
 export const Extension: React.FC = () => {
   const { rel } = useCue("extension");
   const f = useCurrentFrame();
-  const s2 = rel("All") - 6, s3 = rel("P2P.org's") - 6, s4 = rel("Nine") - 6, s5 = rel("And") - 6;
+  // "and" is spoken twice ("ADP and Animoca", "And Truvian"): the shot changes on the second.
+  const s2 = rel("All") - 6, s3 = rel("P2P.org's") - 6, s4 = rel("Its") - 6, s5 = rel("And", 1) - 6;
+  const cardAt = [rel("Coze,"), rel("Tencent's"), rel("Animoca")];
   const p = X.p2p;
   return (
     <>
@@ -44,22 +44,26 @@ export const Extension: React.FC = () => {
         <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", opacity: ease(f, s3 + 30) }}><Meta mode="dark">found on chain in Lido's registry · read from the beacon chain</Meta></div>
       </Shot>
       <Shot from={s4} to={s5} mode="light">
-        <Line text="Nine tokenised funds, marked at one block." at={rel("Nine")} every={5} mode="light" y={120} size={52} />
-        <div style={{ position: "absolute", left: 360, top: 240, width: 1200 }}>
-          {X.tokenised.memos.map((m, i) => {
-            const at = rel("tokenised") + i * 3;
-            const pp = ease(f, at, 10);
-            const exit = m.decision === "REDEEM_OR_EXIT";
+        <Line text="Live inside three agent platforms." at={rel("Its")} every={5} mode="light" y={120} size={52} />
+        <div style={{ position: "absolute", left: 160, top: 300, width: 1600, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
+          {X.platforms.map((pl, i) => {
+            const at = cardAt[i] - 4;
+            const sp = springAt(f, at, 16, 170);
+            const wide = pl.logo.includes("tencent");
             return (
-              <div key={m.symbol} style={{ display: "flex", alignItems: "center", padding: "11px 0", borderTop: "1px solid #e3e0d8", opacity: pp, transform: `translateY(${(1 - pp) * 8}px)` }}>
-                <span style={{ fontFamily: "monospace", fontSize: 24, width: 160, color: K.inkDark }}>{m.symbol}</span>
-                <span style={{ flex: 1, fontSize: 24, color: K.inkDark }}>{m.markUsd ? usd(m.markUsd) : "no mark: price off chain"}</span>
-                <span style={{ fontFamily: "monospace", fontSize: 17, color: exit ? K.red : K.grayDark }}>{m.decision.replace(/_/g, " ").toLowerCase()}</span>
+              <div key={pl.name} style={{ height: 370, borderRadius: 18, background: "#ffffff", boxShadow: "0 0 0 1px #e3e0d8", padding: "34px 34px", opacity: Math.min(1, sp * 1.4), transform: `translateY(${(1 - sp) * 18}px)` }}>
+                <div style={{ height: 74, display: "flex", alignItems: "center", gap: 18 }}>
+                  <Img src={staticFile(pl.logo)} style={wide ? { height: 40 } : { height: 70, width: 70, borderRadius: 16 }} />
+                  {!wide && <span style={{ fontSize: 34, color: K.inkDark, letterSpacing: "-0.02em" }}>{pl.name}</span>}
+                </div>
+                <div style={{ marginTop: 10 }}><Meta mode="light">{pl.by} · published {day(pl.at + "T12:00:00Z")}</Meta></div>
+                <div style={{ fontSize: 27, marginTop: 34, color: K.inkDark, lineHeight: 1.25 }}>{pl.what}</div>
+                <div style={{ fontSize: 23, marginTop: 22, color: K.grayDark, lineHeight: 1.35, opacity: ease(f, at + 10) }}>{pl.result}</div>
               </div>
             );
           })}
-          <div style={{ marginTop: 14, opacity: ease(f, rel("block.")) }}><Meta mode="light">every read at finalized block {Number(X.tokenised.block).toLocaleString("en-US")} · one signed memo per fund</Meta></div>
         </div>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", opacity: ease(f, rel("Minds.")) }}><Meta mode="light">one live route · every answer bought from Telegraph with a receipt and a public signal</Meta></div>
       </Shot>
       <Shot from={s5} mode="dark">
         <Plates x={960} y={330} w={80} mode="dark" gap={14} at={s5 - 4} />
