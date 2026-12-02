@@ -26,6 +26,8 @@ import { createTools, type ToolName } from './tools.js';
 
 /** A platform call starts a second-opinion recovery only this soon after it began (plugin calls end at ~60 s) */
 const RECOVERY_WINDOW_MS = 15_000;
+/** ...and waits for a miner's answer only this long, so the tool replies inside the plugin's limit */
+const ANSWER_WINDOW_MS = 45_000;
 
 export interface PlatformKey { label: string; secret: string; dailyCapUsd: number }
 
@@ -142,7 +144,8 @@ export function registerPlatformRoutes(app: FastifyInstance, deps: PlatformDeps)
       // One call's guard: everything this call buys (a recovery included) fits under callCap.
       const guard = new SpendGuard({ capUsd: spec.paid ? callCap : 0, perCallCapUsd: spec.paid ? callCap : 0 }, (e) => keep(label, e));
       // A second opinion starts only within 15 s of the call: Coze and ADP end a tool call at about 60 s.
-      const tools = createTools(new Desk(deps.port, guard, Date.now() + RECOVERY_WINDOW_MS));
+      const started = Date.now();
+      const tools = createTools(new Desk(deps.port, guard, started + RECOVERY_WINDOW_MS, started + ANSWER_WINDOW_MS));
       const done = tools[spec.name as ToolName](body).finally(() => {
         if (key) {
           inFlight[key.label] = Math.max(0, (inFlight[key.label] ?? 0) - callCap);

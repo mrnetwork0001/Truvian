@@ -131,6 +131,16 @@ t('desk: no recovery once the platform time window has passed; the first answer 
   assert.equal(calls.length, 1);
 });
 
+t('desk: a miner slower than the platform window counts as no answer, and the call returns in time', async () => {
+  const { port } = fakePort(() => ({ fields: { price_usd: 1701 } }));
+  const slow: TelegraphPort = { ...port, routed: (i, p, q) => new Promise((r) => setTimeout(() => r(port.routed(i, p, q)), 300)) };
+  const t0 = Date.now();
+  const a = await new Desk(slow, guard(), Date.now() - 1, Date.now() + 50).ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });
+  assert.equal(a.ok, false);
+  assert.match(a.error ?? '', /time limit/);
+  assert.ok(Date.now() - t0 < 250, 'returned at the window, not when the miner answered');
+});
+
 t('desk: no recovery when the cap cannot pay for it', async () => {
   const { port, calls } = fakePort(() => ({ ok: false, error: 'timeout' }));
   const a = await new Desk(port, guard(0.015, 0.01)).ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });

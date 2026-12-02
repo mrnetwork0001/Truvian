@@ -267,7 +267,9 @@ export class Desk {
    * (Coze, ADP) give a tool about a minute; a miner can take 45 s to answer, so a recovery that starts
    * late turns a usable first answer into a timeout. Undefined: no limit.
    */
-  constructor(readonly port: TelegraphPort, readonly guard: SpendGuard, readonly recoverBy?: number) {}
+  constructor(readonly port: TelegraphPort, readonly guard: SpendGuard, readonly recoverBy?: number,
+    /** The time (epoch ms) by which a miner must have answered; a later answer is treated as none (it is still paid for). Undefined: no limit. */
+    readonly answerBy?: number) {}
 
   private tooLateToRecover(): string | null {
     return this.recoverBy !== undefined && Date.now() > this.recoverBy
@@ -290,7 +292,18 @@ export class Desk {
     if (!r.ok) return { refused: r.reason };
     let answer: TypedAnswer;
     try {
-      answer = pin ? await this.port.pinned(pin.minerId, intent, params) : await this.port.routed(intent, params, opts.question ?? `${intent} ${JSON.stringify(params)}`);
+      const asked = pin ? this.port.pinned(pin.minerId, intent, params) : this.port.routed(intent, params, opts.question ?? `${intent} ${JSON.stringify(params)}`);
+      const left = this.answerBy === undefined ? null : Math.max(0, this.answerBy - Date.now());
+      if (left === null) answer = await asked;
+      else {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const late = new Promise<TypedAnswer>((resolve) => {
+          timer = setTimeout(() => resolve({ intent, params, ok: false, fields: null, fieldStatus: {}, latencyMs: left,
+            error: 'no answer within the calling platform\'s time limit' }), left);
+        });
+        asked.catch(() => undefined);
+        answer = await Promise.race([asked, late]).finally(() => clearTimeout(timer));
+      }
     } catch (err) {
       answer = { intent, params, ok: false, fields: null, fieldStatus: {}, latencyMs: 0, error: err instanceof Error ? err.message : String(err) };
     }
