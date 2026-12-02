@@ -94,12 +94,15 @@ registered in [`src/shield/server.ts`](../../../src/shield/server.ts) only when
   USDC transfers, the HTTP route and the workflows' code as run.
 - **Examples:** the ad, the brand, the order ids and the purchase order; the two
   suppliers are real companies screened for the example.
-- **Not run:** nothing has been published to or run inside Coze (that needs the
-  operator's Coze account); the workflows ran through the local runner
+- **Published 2 Dec:** the plugin was imported into Coze, all seven tools passed
+  Coze's test runs with live paid asks, and the Truvian Fact Desk agent built
+  on it was submitted to the Coze Agent Store (in review on 2 Dec). Coze needed two changes to
+  the file: no OpenAPI security block (it sets `X-Api-Key` at plugin level) and a
+  description within 50 characters. Tool calls end at about a minute in Coze, so
+  a miner gets at most 45 s and a recovery starts only in the first 15 s.
+- **Not run:** the workflows ran through the local runner
   ([`src/platforms/workflow.ts`](../../../src/platforms/workflow.ts)), not Coze's
-  engine. Coze's importer has not seen `openapi.json`; it avoids the constructs
-  importers commonly reject (OpenAPI 3.1, `oneOf`, non-object response bodies), but
-  its acceptance is untested. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec.
+  engine; they were not rebuilt in Coze's canvas. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec.
 - **Found:** Shield's legal-name rule treats "Gesellschaft mit beschränkter Haftung"
   and "GmbH" as different names, and a registry record in Cyrillic as another
   entity; both send the supplier to a person (REVIEW), never to PROCEED.

@@ -119,8 +119,10 @@ live: liquidity and news have therefore not yet been shown working end to end.
 - **Real:** the chain reads, the Telegraph answers (rank-1 miners, test USDC on
   the Season II devnode), the labels and the measured results above.
 - **Ours:** the claims in the labelled set, and the choice of tokens.
-- **Not run:** nothing has been published to or run inside Minds; Minds assembles
-  a Skill from a conversation, and its internal schema for the four parts is not
-  published, so the JSON files are the content to give the Mind, not a format
-  Minds is known to import. Whether **My Connections** lists a custom HTTP API is
-  unknown. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec, so external apps with a key can call it.
+- **Published 2 Dec:** the operator's Mind built the skill from the playbook and
+  the OpenAPI document, and listed it on the [Ethoswarm Bazaar](https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11). Its first
+  run inside Minds profiled SAND: CLEAR, chain supply 3,000,000,000 with Telegraph
+  agreeing (0.00 bps), the supply claim TRUE, three Telegraph answers for $0.03.
+  **My Connections** has no custom HTTP API, so the key lives in the Mind's own
+  credential store; a Mind that equips the public skill uses its own Truvian key.
+  The Bazaar has no price field, so the cost is stated in the description. The route is live at https://truvian.xyz/api/platform/v1 since 1 Dec, so external apps with a key can call it.

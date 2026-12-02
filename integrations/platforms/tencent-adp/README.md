@@ -102,8 +102,14 @@ added there without an HTTP transport; the API plugin is the supported path.
 - **Real:** Hunyuan hy4 calls (served by Tencent through OpenRouter), the Telegraph
   answers (test USDC, Season II devnode), the companies, CVE, hash and domain.
 - **Examples:** the tasks and the treasury/PO scenarios are ours.
-- **Not run:** nothing has been created in or run inside Tencent Cloud ADP; Hunyuan
-  was reached through OpenRouter, not a Tencent Cloud account; the agents ran
-  in-process on the same tool code the HTTP route serves. ADP's importer has not seen
-  `openapi.json`. The procurement agent ran once, before the fixes (its result did
+- **Published 2 Dec:** the plugin was imported into Tencent Cloud ADP (all seven
+  tools, descriptions cut to ADP's 200-character limit), and a public
+  [procurement agent](https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK) built on it (Multi-Agent mode, five tools) screened
+  Siemens AG (PROCEED) and Rosoboronexport (DECLINE) and fact-checked the
+  Munich claim inside ADP. ADP ends a tool call between about 26 s and 45 s, so
+  its key gives a miner at most 25 s; slow miners come back as "no answer" and
+  the agent lists them under Gaps.
+- **Earlier runs:** Hunyuan was reached through OpenRouter, not a Tencent Cloud
+  account; those three agents ran in-process on the same tool code the HTTP route
+  serves. The research and security agents were not rebuilt in ADP. The procurement agent ran once, before the fixes (its result did
   not depend on them). One run per agent after the fixes; not repeated.

@@ -25,4 +25,4 @@ DOTENV_CONFIG_PATH=.env npx tsx src/scripts/platforms-minds-eval.ts [--full-only
 
 The HTTP route ([`src/platforms/routes.ts`](../../src/platforms/routes.ts),
 `/api/platform/v1`) is registered in Shield only when `PLATFORM_API_KEYS` is set;
-it is deployed at https://truvian.xyz/api/platform/v1 since 1 Dec (one key and one daily cap per platform). Nothing has been published to Coze, ADP or Minds yet.
+it is deployed at https://truvian.xyz/api/platform/v1 since 1 Dec (one key and one daily cap per platform). Published on 2 Dec: the Coze plugin and the Truvian Fact Desk agent (submitted to the Coze Agent Store, in review), the Tencent Cloud ADP plugin and a [public procurement agent](https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK), and the Minds skill on the [Ethoswarm Bazaar](https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11).
