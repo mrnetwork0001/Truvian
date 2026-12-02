@@ -1342,7 +1342,7 @@ function toReceipt(raw: Record<string, unknown> | undefined): PaymentReceipt | u
  * routed ask could land on it; an answer from it that arrives anyway is
  * discarded. TELEGRAPH_BLOCKED_MINERS adds ids (comma list).
  */
-export const BLOCKED_MINER_IDS = new Set(['2611217', ...(process.env.TELEGRAPH_BLOCKED_MINERS ?? '').split(',').map((s) => s.trim()).filter(Boolean)]);
+export const BLOCKED_MINER_IDS = new Set(['2611217', '6198', ...(process.env.TELEGRAPH_BLOCKED_MINERS ?? '').split(',').map((s) => s.trim()).filter(Boolean)]);
 export const BLOCKED_INTENTS = new Set(['SLA_COMPLIANCE_GENERAL', 'SERVER_UPTIME_MONITOR_GENERAL', 'API_HEALTH_CHECK_GENERAL', 'CONTRACT_OBLIGATION_AUDIT_GENERAL']);
 export function blockedAsk(intent: string, minerId?: string | null): string | null {
   if (minerId && BLOCKED_MINER_IDS.has(String(minerId))) return `miner ${minerId} is on Truvian's do-not-ask list`;
@@ -1443,11 +1443,36 @@ export async function askPinnedIntent(minerId: string, intent: string, params: R
   if (blocked) return blockedAnswer(intent, params, blocked);
   const key = apiKey();
   if (!key) return noKeyAnswer(intent, params);
+  const id = RETIRED_IDS.get(minerId) ?? minerId;
   try {
-    return typedAnswerFrom(intent, params, await askEngineApiKey(intent, params, key, minerId));
+    return typedAnswerFrom(intent, params, await askEngineApiKey(intent, params, key, id));
   } catch (err) {
+    // Since 2 Dec 2026 a miner is addressed by its on-chain registration id. A YAML id (8453, 7420317)
+    // is answered 400 {"error":"retired_miner_id","registration_id":"6194"}: ask once more by that id.
+    const now = retiredIdFrom(err);
+    if (now && now !== id) {
+      RETIRED_IDS.set(minerId, now);
+      const again = blockedAsk(intent, now);
+      if (again) return blockedAnswer(intent, params, again);
+      try {
+        return typedAnswerFrom(intent, params, await askEngineApiKey(intent, params, key, now));
+      } catch (err2) {
+        return failedAnswer(intent, params, startedAt, err2);
+      }
+    }
     return failedAnswer(intent, params, startedAt, err);
   }
+}
+
+/** YAML ids the node has told us are retired, with the registration id it named for each. */
+const RETIRED_IDS = new Map<string, string>([['8453', '6194'], ['7676', '6234'], ['7677', '6266'], ['7678', '6267'], ['7420317', '6203']]);
+
+/** The registration id in a 400 retired_miner_id error, or null. */
+export function retiredIdFrom(err: unknown): string | null {
+  const text = err instanceof Error ? err.message : String(err);
+  if (!/retired_miner_id/.test(text)) return null;
+  const m = text.match(/registration_id\\?"\s*:\s*\\?"(\d+)/) ?? text.match(/Use (\d+)/);
+  return m ? m[1]! : null;
 }
 
 // ---------------------------------------------------------------------------

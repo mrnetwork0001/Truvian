@@ -19,7 +19,7 @@ export const SIGNAL_URL = 'https://devnode.telegraphprotocol.com/engine/v1/signa
 const CATALOG = `${(process.env.TELEGRAPH_NODE_URL ?? 'https://devnode.telegraphprotocol.com').replace(/\/+$/, '')}/api/miners`;
 export const OWN_SLUGS = new Set(['truvian-onchain-truth', 'truvian-nvidia-translate', 'truvian-hunyuan-translate', 'truvian-seed-translate']);
 /** Truvian's own catalog ids (miner node ids): never asked */
-const OWN_IDS = new Set(['8453', '7676', '7677', '7678']);
+const OWN_IDS = new Set(['8453', '7676', '7677', '7678', '6194', '6234', '6266', '6267']);
 const MAX_PRICE_USD = 0.02;
 export const RUNS_DIR = resolve(process.cwd(), 'staking/runs');
 

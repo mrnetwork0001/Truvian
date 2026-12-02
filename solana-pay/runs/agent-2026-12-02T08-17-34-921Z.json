@@ -1,0 +1,104 @@
+{
+  "version": "truvian-solana-agent/1",
+  "startedAt": "2026-12-02T08:17:34.921Z",
+  "gateway": "https://truvian.xyz",
+  "buyer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+  "solAmount": 25,
+  "error": {
+    "status": 502,
+    "body": {
+      "error": "NO_ANSWER",
+      "message": "neither miner answered; nothing was settled",
+      "charged": false,
+      "telegraph": [
+        {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "minerId": null,
+          "costUsd": 0,
+          "receipt": null,
+          "signalHash": null
+        },
+        {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "minerId": null,
+          "costUsd": 0,
+          "receipt": null,
+          "signalHash": null
+        }
+      ]
+    }
+  },
+  "finishedAt": "2026-12-02T08:17:49.723Z",
+  "price": {
+    "intent": "CRYPTO_PRICE_USD",
+    "params": {
+      "symbol": "SOL"
+    },
+    "miner": null,
+    "answer": {
+      "price_usd": 73.315
+    },
+    "fieldStatus": {
+      "price_usd": "ok"
+    },
+    "telegraph": {
+      "minerId": "2864",
+      "minerName": "Coinbase Spot Price",
+      "servedRank": 1,
+      "costUsd": 0.01,
+      "receipt": {
+        "hash": "0x556579c57541fe88e953d64e883ade4caba6332c89f9ed3311120b8cf6e2f0e2",
+        "rail": "escrow",
+        "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+        "miner": "2864",
+        "amountUsd": 0.01,
+        "epochId": 99,
+        "settlement": "epoch"
+      },
+      "signalHash": "0x4a644241307b5a97b6aa2b09a5943c1bd164052f0b077ce24382fb6b56e8e9a2",
+      "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x4a644241307b5a97b6aa2b09a5943c1bd164052f0b077ce24382fb6b56e8e9a2",
+      "latencyMs": 7037
+    },
+    "payment": {
+      "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "scheme": "exact",
+      "x402Version": 2,
+      "asset": {
+        "symbol": "tUSD",
+        "mint": "DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb",
+        "label": "tUSD, Truvian's devnet test dollar (6 decimals, not USDC, no value)"
+      },
+      "priceUsd": 0.02,
+      "amountRaw": "20000",
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "payTo": "5NYYHHEMmMZ6a5oskwckEi7gdz9WQ923Ae7PznDNCuQX",
+      "facilitator": "https://x402.org/facilitator",
+      "signature": "o3BaHzfqgoCwaabv6YGn7pLCXbDxGmrqmHGAb5Y3cfAiuctvEWBQxUEj1z17fdib7Rhz6bZyHqY8KTeUQzVTHPS",
+      "explorer": "https://explorer.solana.com/tx/o3BaHzfqgoCwaabv6YGn7pLCXbDxGmrqmHGAb5Y3cfAiuctvEWBQxUEj1z17fdib7Rhz6bZyHqY8KTeUQzVTHPS?cluster=devnet",
+      "onChain": {
+        "found": true,
+        "succeeded": true,
+        "slot": 528602043,
+        "commitment": "confirmed",
+        "receivedRaw": "20000",
+        "feePayer": "CKPKJWNdJEqa81x7CkZ14BVPiY6y16Sxs7owznqtWYp5",
+        "source": "api.devnet.solana.com getTransaction (confirmed)"
+      }
+    },
+    "allowance": {
+      "payer": "A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz",
+      "capUsd": 1,
+      "spentUsd24h": 0.02,
+      "inFlightUsd": 0.02,
+      "remainingUsd": 0.96
+    },
+    "books": {
+      "telegraphUsd": 0.01,
+      "marginUsd": 0.01,
+      "heldAnswer": false,
+      "ledger": "https://truvian.xyz/solana/v1/ledger"
+    }
+  },
+  "pretrade": null,
+  "spentUsd": 0.02
+}

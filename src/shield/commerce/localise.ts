@@ -50,7 +50,7 @@ export interface Market {
  * NVIDIA miner (7676) instead, and the record says so.
  */
 export const CORRECTION_MINER = '9002';
-export const FALLBACK_CORRECTION_MINER = '7676';
+export const FALLBACK_CORRECTION_MINER = '6234';
 
 export const MARKETS: Market[] = [
   {

@@ -21,7 +21,7 @@ import { checkOutput, fulfilled, sentenceChrf } from './metrics.js';
 import { TARGET_NAME, type Target } from './providers.js';
 
 const INTENT = 'LANGUAGE_TRANSLATION_GENERAL';
-const OUR_NODE_ID = '7676';
+const OUR_NODE_ID = '6234';
 const DATA = resolve('nvidia/econ/data/flores200-devtest-40.jsonl');
 // One task per target language, from different sentences (rows 3, 13, 23, 33 of the workload)
 const SAMPLE: Array<{ row: number; target: Target }> = [{ row: 3, target: 'de' }, { row: 13, target: 'zh' }, { row: 23, target: 'ja' }, { row: 33, target: 'es' }];

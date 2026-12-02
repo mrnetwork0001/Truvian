@@ -21,8 +21,8 @@ import type { TypedAnswer } from '../shield/telegraph.js';
 import { mintRestrictions, type MintRead } from '../shield/solana.js';
 import type { TelegraphLine } from './ledger.js';
 
-export const STEADY_LIQUIDITY_NODE = '7420317';
-export const TRUVIAN_MINER_NODE = '8453';
+export const STEADY_LIQUIDITY_NODE = '6203'; // registration id (its YAML id 7420317 was retired by the node on 2 Dec)
+export const TRUVIAN_MINER_NODE = '6194'; // registration id (YAML id 8453 retired on 2 Dec)
 
 /** Stablecoins whose issuer is expected to keep a freeze authority (Solana mainnet). */
 const REGULATED_STABLES = new Set([

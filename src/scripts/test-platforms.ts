@@ -179,9 +179,13 @@ t('tools: verify_claim retries an "Unverified" verdict on another miner', async 
 });
 
 t('tools: counterparty_check declines a sanctions match and proceeds on a clean, active registry record', async () => {
-  const listed = fakePort((i) => (i === 'SANCTIONS_SCREENING_MATCH_GENERAL' ? { fields: { matched: true, matches: ['SDN entry'], lists: ['OFAC SDN'] } } : { fields: { legal_name: 'Acme Ltd', active: true, jurisdiction: 'GB' } }));
+  const listed = fakePort((i) => (i === 'SANCTIONS_SCREENING_MATCH_GENERAL' ? { fields: { matched: true, matches: ['ACME LTD'], lists: ['OFAC SDN'] } } : { fields: { legal_name: 'Acme Ltd', active: true, jurisdiction: 'GB' } }));
   const a = await createTools(new Desk(listed.port, guard())).counterparty_check({ name: 'Acme Ltd', jurisdiction: 'United Kingdom' });
   assert.equal(a.result.recommendation, 'DECLINE');
+  // A match on a name that shares no word with the counterparty is for a person to compare, not a decline.
+  const other = fakePort((i) => (i === 'SANCTIONS_SCREENING_MATCH_GENERAL' ? { fields: { matched: true, matches: ['ACNE HOLDING'], lists: ['OFAC SDN'] } } : { fields: { legal_name: 'Acme Ltd', active: true, jurisdiction: 'GB' } }));
+  const o = await createTools(new Desk(other.port, guard())).counterparty_check({ name: 'Acme Ltd', jurisdiction: 'United Kingdom' });
+  assert.equal(o.result.recommendation, 'REVIEW');
   const clean = fakePort((i) => (i === 'SANCTIONS_SCREENING_MATCH_GENERAL' ? { fields: { matched: false, match_score: 0.2, lists: ['OFAC SDN'] } } : { fields: { legal_name: 'Acme Ltd', active: true, jurisdiction: 'GB' } }));
   const b = await createTools(new Desk(clean.port, guard())).counterparty_check({ name: 'Acme Ltd', jurisdiction: 'United Kingdom' });
   assert.equal(b.result.recommendation, 'PROCEED');

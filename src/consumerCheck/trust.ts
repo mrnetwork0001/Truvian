@@ -53,7 +53,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
 ];
 
 /** The known issue for this miner on this intent, or null. Pure. */
+/** YAML id -> registration id, read from the node's catalog on 2 Dec 2026. */
+const REGISTRATION_ID: Record<string, string> = { '20260828': '6255', '302': '6204', '5001': '121', '79448': '5213', '78131': '4929', '731004': '5299' };
+
 export function knownIssue(minerId: string | null | undefined, intent: string, list: KnownIssue[] = KNOWN_ISSUES): KnownIssue | null {
   if (!minerId) return null;
-  return list.find((k) => k.minerId === String(minerId) && k.intent === intent) ?? null;
+  // Since 2 Dec 2026 the node names a miner by its registration id; the entries above carry the YAML ids they were recorded under.
+  const id = String(minerId);
+  return list.find((k) => (k.minerId === id || REGISTRATION_ID[k.minerId] === id) && k.intent === intent) ?? null;
 }
