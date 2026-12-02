@@ -262,7 +262,18 @@ export function checkIntentName(intent: string): void {
 }
 
 export class Desk {
-  constructor(readonly port: TelegraphPort, readonly guard: SpendGuard) {}
+  /**
+   * recoverBy: the time (epoch ms) after which no second-opinion recovery is started. Platform plugins
+   * (Coze, ADP) give a tool about a minute; a miner can take 45 s to answer, so a recovery that starts
+   * late turns a usable first answer into a timeout. Undefined: no limit.
+   */
+  constructor(readonly port: TelegraphPort, readonly guard: SpendGuard, readonly recoverBy?: number) {}
+
+  private tooLateToRecover(): string | null {
+    return this.recoverBy !== undefined && Date.now() > this.recoverBy
+      ? 'no time left for a second opinion within the calling platform\'s time limit; the first answer is returned as it is'
+      : null;
+  }
 
   /** Why an answer is no evidence: failed, or the intent's scored field missing, or the caller's test. Null when usable. */
   async rejectReason(a: TypedAnswer, accept?: AskOptions['accept']): Promise<string | null> {
@@ -319,6 +330,11 @@ export class Desk {
     if (opts.recover === false || opts.pin) return out;
     if (first.answer.refused) {
       out.recovery = { reason: why, outcome: 'not-attempted', detail: 'the request itself was refused, so another miner would refuse it the same way' };
+      return out;
+    }
+    const late = this.tooLateToRecover();
+    if (late) {
+      out.recovery = { reason: why, outcome: 'not-attempted', detail: late };
       return out;
     }
     const second = await this.secondMiner(intent, [first.answer.minerId ?? null], opts.maxUsd);

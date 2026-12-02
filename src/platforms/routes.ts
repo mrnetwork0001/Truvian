@@ -24,6 +24,9 @@ import { Desk, SpendGuard, ToolInputError, type Evidence, type TelegraphPort } f
 import { openApi, type Flavor } from './specs.js';
 import { createTools, type ToolName } from './tools.js';
 
+/** A platform call starts a second-opinion recovery only this soon after it began (plugin calls end at ~60 s) */
+const RECOVERY_WINDOW_MS = 15_000;
+
 export interface PlatformKey { label: string; secret: string; dailyCapUsd: number }
 
 /** Parse PLATFORM_API_KEYS. Malformed entries are skipped, never half-used. Pure. */
@@ -138,7 +141,8 @@ export function registerPlatformRoutes(app: FastifyInstance, deps: PlatformDeps)
       const label = key?.label ?? 'free';
       // One call's guard: everything this call buys (a recovery included) fits under callCap.
       const guard = new SpendGuard({ capUsd: spec.paid ? callCap : 0, perCallCapUsd: spec.paid ? callCap : 0 }, (e) => keep(label, e));
-      const tools = createTools(new Desk(deps.port, guard));
+      // A second opinion starts only within 15 s of the call: Coze and ADP end a tool call at about 60 s.
+      const tools = createTools(new Desk(deps.port, guard, Date.now() + RECOVERY_WINDOW_MS));
       const done = tools[spec.name as ToolName](body).finally(() => {
         if (key) {
           inFlight[key.label] = Math.max(0, (inFlight[key.label] ?? 0) - callCap);

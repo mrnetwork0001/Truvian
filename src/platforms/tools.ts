@@ -183,7 +183,7 @@ export function createTools(desk: Desk): Record<ToolName, ToolHandler> {
       if (maxUsd !== undefined) opts.maxUsd = maxUsd;
       const first = await desk.ask('verify_claim', FACT_CHECK, { claim }, opts);
       const answers = [first];
-      if (twoSources && first.ok) {
+      if (twoSources && first.ok && !(desk.recoverBy !== undefined && Date.now() > desk.recoverBy)) {
         const used = first.evidence.find((e) => e.id === first.used);
         answers.push(await desk.secondOpinion('verify_claim', FACT_CHECK, { claim }, used?.minerId ? [used.minerId] : [], maxUsd));
       }

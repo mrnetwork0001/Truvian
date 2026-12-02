@@ -122,6 +122,15 @@ t('desk: a refused request is not retried on another miner', async () => {
   assert.equal(calls.length, 1);
 });
 
+t('desk: no recovery once the platform time window has passed; the first answer is returned', async () => {
+  const { port, calls } = fakePort((_i, _p, miner) => (miner === null ? { minerId: 'm1', fields: { price_usd: null } } : { fields: { price_usd: 1701 } }));
+  const a = await new Desk(port, guard(), Date.now() - 1).ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });
+  assert.equal(a.ok, false);
+  assert.equal(a.recovery?.outcome, 'not-attempted');
+  assert.match(a.recovery!.detail, /time limit/);
+  assert.equal(calls.length, 1);
+});
+
 t('desk: no recovery when the cap cannot pay for it', async () => {
   const { port, calls } = fakePort(() => ({ ok: false, error: 'timeout' }));
   const a = await new Desk(port, guard(0.015, 0.01)).ask('t', 'CRYPTO_PRICE_USD', { symbol: 'ETH' });
