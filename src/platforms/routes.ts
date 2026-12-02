@@ -28,6 +28,8 @@ import { createTools, type ToolName } from './tools.js';
 const RECOVERY_WINDOW_MS = 15_000;
 /** ...and waits for a miner's answer only this long, so the tool replies inside the plugin's limit */
 const ANSWER_WINDOW_MS = 45_000;
+/** Tencent Cloud ADP ends a tool call sooner ("context deadline exceeded" at a 45 s answer, 2 Dec), so its key gets a shorter window */
+const KEY_WINDOWS: Record<string, { recoverMs: number; answerMs: number }> = { adp: { recoverMs: 8_000, answerMs: 25_000 } };
 
 export interface PlatformKey { label: string; secret: string; dailyCapUsd: number }
 
@@ -145,7 +147,8 @@ export function registerPlatformRoutes(app: FastifyInstance, deps: PlatformDeps)
       const guard = new SpendGuard({ capUsd: spec.paid ? callCap : 0, perCallCapUsd: spec.paid ? callCap : 0 }, (e) => keep(label, e));
       // A second opinion starts only within 15 s of the call: Coze and ADP end a tool call at about 60 s.
       const started = Date.now();
-      const tools = createTools(new Desk(deps.port, guard, started + RECOVERY_WINDOW_MS, started + ANSWER_WINDOW_MS));
+      const win = KEY_WINDOWS[label] ?? { recoverMs: RECOVERY_WINDOW_MS, answerMs: ANSWER_WINDOW_MS };
+      const tools = createTools(new Desk(deps.port, guard, started + win.recoverMs, started + win.answerMs));
       const done = tools[spec.name as ToolName](body).finally(() => {
         if (key) {
           inFlight[key.label] = Math.max(0, (inFlight[key.label] ?? 0) - callCap);
