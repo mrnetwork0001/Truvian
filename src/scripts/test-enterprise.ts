@@ -72,4 +72,12 @@ t('the brief names the company, its role and jurisdiction, and asks for a recomm
   assert.ok(b.length >= 20 && b.length <= 4000);
 });
 
+t('a sanctions match on another name is a near match, not a sanction', () => {
+  const k = snapshotFrom({ company: 'Kraken (Payward, Inc.)', jurisdiction: 'United States', role: 'counterparty' }, { sanctions: { matched: true, matches: ['KRAKERN LIMITED'] }, registry: { active: true, legal_name: 'Payward, Inc.' }, filings: null, news: null }, {});
+  assert.equal(k.sanctioned, null);
+  assert.equal(k.sanctionOtherName, 'KRAKERN LIMITED');
+  const e = events([k], null);
+  assert.deepEqual(e.map((x) => `${x.kind}:${x.severity}:${x.investigate}`), ['sanction-near-match:watch:false']);
+});
+
 console.log(`\n${passed} passed`);

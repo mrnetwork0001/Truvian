@@ -40,6 +40,8 @@ export interface Snapshot {
   role: Role;
   sanctioned: boolean | null;
   sanctionMatches: string[];
+  /** Set when the screen said "matched" but no matched name shares a word with the company's name */
+  sanctionOtherName?: string | null;
   registryActive: boolean | null;
   legalName: string | null;
   filingCount: number | null;
@@ -52,7 +54,7 @@ export interface Snapshot {
 export interface WatchEvent {
   company: string;
   severity: 'act' | 'watch';
-  kind: 'sanctioned' | 'sanction-cleared' | 'registry-inactive' | 'registry-restored' | 'new-filings' | 'news';
+  kind: 'sanctioned' | 'sanction-near-match' | 'sanction-cleared' | 'registry-inactive' | 'registry-restored' | 'new-filings' | 'news';
   text: string;
   /** Whether it goes to the investigation desk */
   investigate: boolean;
@@ -83,12 +85,19 @@ export function snapshotFrom(w: WatchedCompany, f: {
   // "No matching reports for <query> were found" names the company because it repeats the query: not a mention.
   const nothing = newsText ? /\b(no (dated |matching |relevant )*(reports|results|articles|news|coverage)|not found|were not found|no matches|nothing (was )?found)\b/i.test(newsText) : true;
   const mentions = newsText && !nothing && tokens.some((t) => newsText.toLowerCase().includes(t)) ? newsText.slice(0, 400) : null;
+  // A "match" on another name ("KRAKERN LIMITED" for Kraken, 2 Dec) is not the company: it must share an
+  // identifying word with the company's name to count. Otherwise it is kept as a near match for a person.
+  const matches = asList(f.sanctions?.matches).slice(0, 5);
+  const said = f.sanctions ? asBool(f.sanctions.matched) : null;
+  const named = matches.filter((m) => { const words = new Set(nameTokens(m)); return tokens.some((t) => words.has(t)); });
+  const otherName = said === true && matches.length > 0 && named.length === 0;
   return {
     company: w.company,
     jurisdiction: w.jurisdiction,
     role: w.role,
-    sanctioned: f.sanctions ? asBool(f.sanctions.matched) : null,
-    sanctionMatches: asList(f.sanctions?.matches).slice(0, 5),
+    sanctioned: otherName ? null : said,
+    sanctionMatches: otherName ? [] : matches,
+    sanctionOtherName: otherName ? matches[0]!.slice(0, 160) : null,
     registryActive: f.registry ? asBool(f.registry.active) : null,
     legalName: typeof f.registry?.legal_name === 'string' ? f.registry.legal_name : null,
     filingCount: f.filings ? asNum(f.filings.filing_count) : null,
@@ -112,6 +121,10 @@ export function events(now: Snapshot[], before: Snapshot[] | null): WatchEvent[]
     if (s.sanctioned === true && p?.sanctioned !== true) {
       out.push({ company: s.company, severity: 'act', kind: 'sanctioned', investigate: true,
         text: `${who} ${p ? 'is now' : 'is'} on a sanctions list${s.sanctionMatches[0] ? `: ${s.sanctionMatches[0].slice(0, 160)}` : ''}. Stop payments and new business until a person reviews it.` });
+    }
+    if (s.sanctionOtherName && p?.sanctionOtherName !== s.sanctionOtherName) {
+      out.push({ company: s.company, severity: 'watch', kind: 'sanction-near-match', investigate: false,
+        text: `${who}: the sanctions screen matched another name, "${s.sanctionOtherName}". It shares no word with the company's name, so it is not counted as a match; a person should compare them.` });
     }
     if (p?.sanctioned === true && s.sanctioned === false) {
       out.push({ company: s.company, severity: 'watch', kind: 'sanction-cleared', investigate: false, text: `${who} no longer matches a sanctions list. Confirm the delisting before resuming business.` });

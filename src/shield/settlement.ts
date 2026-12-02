@@ -178,6 +178,15 @@ export function sanctionsJudge(p: Purchase, name: string): Finding[] {
   const score = num(p.fields.match_score);
   const lists = list(p.fields.lists);
   const matches = list(p.fields.matches);
+  // A match on a name that shares no identifying word with the counterparty ("KRAKERN LIMITED" for Kraken)
+  // is not a match on the counterparty: a person compares the names; it neither blocks nor clears.
+  if (matched === true && matches.length > 0) {
+    const words = (s: string) => normName(s).split(' ').filter((w) => w.length > 2);
+    const want = new Set(words(name));
+    if (want.size > 0 && !matches.some((m) => words(m.split('|')[0] ?? m).some((w) => want.has(w)) || words(m).some((w) => want.has(w)))) {
+      return [{ rule: 'sanctions.other_name', severity: 'review', title: 'Sanctions screen matched another name', detail: `"${name}" was screened and the match returned is ${matches.slice(0, 3).join(', ')}, which shares no word with the counterparty's name. A person must compare them before paying.`, source: 'telegraph', evidence: ['sanctions'] }];
+    }
+  }
   if (matched === true) return [{ rule: 'sanctions.match', severity: 'block', title: 'Counterparty matches a sanctions list', detail: `"${name}" matched ${matches.join(', ') || 'an entry'}${lists.length ? ` (lists: ${lists.slice(0, 4).join(', ')})` : ''}. Paying it would breach sanctions.`, source: 'telegraph', evidence: ['sanctions'] }];
   if (matched !== false) return [{ rule: 'sanctions.uncertain', severity: 'review', title: 'Sanctions screening uncertain', detail: `The screening returned no clear match result (field status ${JSON.stringify(p.fieldStatus)}).`, source: 'telegraph', evidence: ['sanctions'] }];
   if (score !== null && score >= POLICY.sanctionsNearMatchScore) return [{ rule: 'sanctions.near_match', severity: 'review', title: 'Close name match on a sanctions list', detail: `No exact match, but the best fuzzy score is ${score}; a person must compare the names before paying.`, source: 'telegraph', evidence: ['sanctions'] }];

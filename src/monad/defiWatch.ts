@@ -101,6 +101,10 @@ export function readingFrom(w: Watch, r: AskResponse | null, error: string | nul
   // seen 30 Nov from miner 9002). A lending yield under 50 bps (0.5%) is far below any real one,
   // so such a figure is read as percent and converted, and the reading says so.
   let unitNote: string | null = null;
+  // A lending market never pays exactly 0 (or less) on a stablecoin it lists: seen 2 Dec, when a 0 for
+  // sparklend produced a false "300 bps more" finding. Such an answer is no evidence.
+  let zeroYield = false;
+  if (w.kind === 'yield' && answered !== null && answered <= 0) { zeroYield = true; answered = null; }
   if (w.kind === 'yield' && answered !== null && answered > 0 && answered < 50) {
     unitNote = `answered ${answered} (percent); converted to ${Number((answered * 100).toFixed(4))} bps`;
     answered = Number((answered * 100).toFixed(4));
@@ -110,7 +114,7 @@ export function readingFrom(w: Watch, r: AskResponse | null, error: string | nul
     minerId: r?.telegraph.minerId ?? null, telegraphReceipt: r?.telegraph.receipt?.hash ?? null, signal: r?.telegraph.signal ?? null,
     telegraphUsd: r?.telegraph.costUsd ?? null, paidUsd: r?.payment.priceUsd ?? null,
     monadTx: r?.payment.transaction ?? null, monadExplorer: r?.payment.explorer ?? null,
-    error: error ?? (r && answered === null ? `no ${FIELD[w.kind].field} in the answer` : check?.status === 'disagrees' ? `rejected: ${check.note}` : null),
+    error: error ?? (zeroYield ? 'rejected: a yield of 0 or less is not a reading' : r && answered === null ? `no ${FIELD[w.kind].field} in the answer` : check?.status === 'disagrees' ? `rejected: ${check.note}` : null),
   };
 }
 
