@@ -102,7 +102,13 @@ export function registerPlatformRoutes(app: FastifyInstance, deps: PlatformDeps)
     network: 'Telegraph devnode (Season II), paid in test USDC from Truvian\'s escrow on Ethereum Sepolia',
   }));
 
+  // The OpenAPI files are public and are fetched by the platforms' own pages in the browser (Coze's
+  // "Import plugin from URL" reads it from coze.com), so they carry an open CORS header.
+  app.options('/api/platform/v1/openapi/:flavor', async (_req, reply) => {
+    reply.header('access-control-allow-origin', '*').header('access-control-allow-methods', 'GET, OPTIONS').header('access-control-allow-headers', '*').code(204).send();
+  });
   app.get('/api/platform/v1/openapi/:flavor', async (req, reply) => {
+    reply.header('access-control-allow-origin', '*');
     const flavor = (req.params as { flavor: string }).flavor as Flavor;
     if (!['coze', 'adp', 'minds', 'full'].includes(flavor)) return fail(reply, 404, 'NOT_FOUND', 'flavor must be coze, adp, minds or full');
     return openApi(flavor, deps.origin);
