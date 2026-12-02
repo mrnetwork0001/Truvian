@@ -29,6 +29,31 @@ const TITLES: Record<Flavor, string> = {
   minds: 'Truvian Game-Token Intelligence (Minds skill)',
   full: 'Truvian platform tools',
 };
+/**
+ * Tencent Cloud ADP's tool form takes a description of at most 200 characters (a longer one is
+ * refused on import), so its file carries these briefs instead of the catalog's full descriptions.
+ */
+const ADP_BRIEF: Record<string, string> = {
+  list_intents: 'Find the Telegraph intent that answers a question (130+ live: prices, gas, sanctions, registries, CVEs, news, token data, fact-checks). Free. Use it before ask_intent.',
+  ask_intent: 'Buy one answer to any Telegraph intent from the top-ranked miner under a spend cap: the typed answer, a receipt and a public signal; one retry on another miner if it fails.',
+  second_opinion: 'Buy one more answer to an intent from the best-ranked miner not in exclude_miners. Use it when an answer looks wrong or a decision rests on one source.',
+  verify_claim: 'Fact-check one statement through Telegraph miners: SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED, with the reasoning, sources and a receipt.',
+  counterparty_check: 'Screen a company before paying it: sanctions and corporate registry answers from Telegraph, judged by fixed rules into PROCEED, REVIEW or DECLINE.',
+  payment_check: 'Was an agreed USDC payment delivered? Reads the transaction on Ethereum, Base, OP or Arbitrum plus a Telegraph lookup: delivered, not_delivered or needs_investigation.',
+  token_intel: "One token's profile: on-chain supply and owner, Telegraph holders, price and liquidity, and a CLEAR / WATCH / RISK rating; optional claims judged TRUE / FALSE / UNVERIFIED.",
+};
+const ADP_PARAM_BRIEF: Record<string, string> = {
+  params_json: 'The intent\'s params as JSON text, e.g. {"symbol":"ETH"}',
+  max_usd: 'Per-call spend cap in USD (an answer costs about $0.01)',
+};
+function adpInput(schema: JsonSchema): JsonSchema {
+  const props = (schema as { properties?: Record<string, JsonSchema> }).properties;
+  if (!props) return schema;
+  const out: Record<string, JsonSchema> = {};
+  for (const [k, v] of Object.entries(props)) out[k] = ADP_PARAM_BRIEF[k] ? { ...v, description: ADP_PARAM_BRIEF[k] } : v;
+  return { ...schema, properties: out };
+}
+
 const ERROR_SCHEMA: JsonSchema = { type: 'object', properties: { ok: { type: 'boolean' }, error: { type: 'string' }, message: { type: 'string' } } };
 
 export function toolsFor(flavor: Flavor): ToolSpec[] {
@@ -42,11 +67,11 @@ export function openApi(flavor: Flavor, origin = PUBLIC_ORIGIN): Record<string, 
       post: {
         operationId: t.name,
         summary: t.title,
-        description: t.description,
+        description: flavor === 'adp' ? ADP_BRIEF[t.name] ?? t.description.slice(0, 200) : t.description,
         // Coze sets the key at plugin level (Service token, header X-Api-Key); an OpenAPI security
         // requirement on its tools fails there with "missing AuthenticationFunc", so the coze file declares none.
-        ...(t.paid || flavor === 'coze' ? {} : { security: [] }),
-        requestBody: { required: true, content: { 'application/json': { schema: t.input, example: t.example } } },
+        ...(t.paid || flavor === 'coze' || flavor === 'adp' ? {} : { security: [] }),
+        requestBody: { required: true, content: { 'application/json': { schema: flavor === 'adp' ? adpInput(t.input) : t.input, example: t.example } } },
         responses: {
           200: { description: 'The tool envelope: summary, result, evidence (receipts and signals) and spend', content: { 'application/json': { schema: ENVELOPE_SCHEMA(t.result) } } },
           400: { description: 'Invalid input', content: { 'application/json': { schema: ERROR_SCHEMA } } },
@@ -65,10 +90,11 @@ export function openApi(flavor: Flavor, origin = PUBLIC_ORIGIN): Record<string, 
       title: TITLES[flavor],
       version: '1.0.0',
       // Coze limits a plugin's description to 50 characters when it is edited.
-      description: flavor === 'coze' ? 'Telegraph miner answers with receipts and caps' : 'Live, specialist intelligence bought from Telegraph Protocol\'s ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph\'s devnode.',
+      description: flavor === 'coze' ? 'Telegraph miner answers with receipts and caps' : flavor === 'adp' ? 'Telegraph Protocol miner answers with spend caps, receipts and public signals.' : 'Live, specialist intelligence bought from Telegraph Protocol\'s ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph\'s devnode.',
     },
     servers: [{ url: origin }],
-    ...(flavor === 'coze' ? {} : {
+    // Coze and ADP set the key at plugin level; a security requirement in the file fails there.
+    ...(flavor === 'coze' || flavor === 'adp' ? {} : {
       components: { securitySchemes: { ApiKeyAuth: { type: 'apiKey', in: 'header', name: 'X-Api-Key' } } },
       security: [{ ApiKeyAuth: [] }],
     }),

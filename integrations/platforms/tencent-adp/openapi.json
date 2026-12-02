@@ -3,25 +3,11 @@
   "info": {
     "title": "Truvian Telegraph Intelligence (Tencent Cloud ADP plugin)",
     "version": "1.0.0",
-    "description": "Live, specialist intelligence bought from Telegraph Protocol's ranked miners, with a spend cap, a receipt and a public signal for every answer, and fixed rules for every decision. Season II: answers are real, paid in test USDC on Telegraph's devnode."
+    "description": "Telegraph Protocol miner answers with spend caps, receipts and public signals."
   },
   "servers": [
     {
       "url": "https://truvian.xyz"
-    }
-  ],
-  "components": {
-    "securitySchemes": {
-      "ApiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Api-Key"
-      }
-    }
-  },
-  "security": [
-    {
-      "ApiKeyAuth": []
     }
   ],
   "paths": {
@@ -29,8 +15,7 @@
       "post": {
         "operationId": "list_intents",
         "summary": "List Telegraph intents",
-        "description": "Find which Telegraph intent answers a question (130+ live intents: prices, gas, sanctions, company registries, CVEs, malware, news, token supply and holders, liquidity, fact-checks...). With `search`, the intents whose name or description contain every word; with `intent`, that intent's request params and response fields (the scored one marked). Free. Call it before ask_intent to get the exact name and params.",
-        "security": [],
+        "description": "Find the Telegraph intent that answers a question (130+ live: prices, gas, sanctions, registries, CVEs, news, token data, fact-checks). Free. Use it before ask_intent.",
         "requestBody": {
           "required": true,
           "content": {
@@ -319,7 +304,7 @@
       "post": {
         "operationId": "ask_intent",
         "summary": "Ask Telegraph (spend-capped, with receipt)",
-        "description": "Buy one answer to any Telegraph intent from the node's top-ranked miner, under a spend cap. Returns the typed answer, the evidence record (miner, cost, escrow receipt, public signal hash) and what the call spent. If the answer fails or lacks the intent's scored field, one second opinion is bought from the best-ranked other miner the cap allows (recover=false turns this off). Refused before any spending when the intent's worst-case price does not fit the cap. Common intents and their params: CRYPTO_PRICE_USD {symbol}; GAS_PRICE_GENERAL {chain}; TVL_LOOKUP_GENERAL {protocol}; CRYPTO_YIELD_RATE_GENERAL {project, symbol, chain} (e.g. aave-v3, USDC, Ethereum); NEWS_SEARCH_GENERAL {query}; WEB_SEARCH_GENERAL {query}; SANCTIONS_SCREENING_MATCH_GENERAL {name}; CORPORATE_REGISTRY_LOOKUP_GENERAL {company, jurisdiction}; CVE_LOOKUP_CVSS {cve_id}; MALWARE_DETECTION_HASH {indicator} (file hash, domain or IP); THREAT_INTELLIGENCE_INDICATOR {indicator}; URL_SCAN_VERDICT {url}; TOKEN_HOLDER_COUNT_GENERAL {token, chain}. For any other, list_intents gives the name and params.",
+        "description": "Buy one answer to any Telegraph intent from the top-ranked miner under a spend cap: the typed answer, a receipt and a public signal; one retry on another miner if it fails.",
         "requestBody": {
           "required": true,
           "content": {
@@ -337,11 +322,11 @@
                   },
                   "params_json": {
                     "type": "string",
-                    "description": "The intent's request params as a JSON object in text, e.g. {\"symbol\":\"ETH\"} (list_intents with `intent` shows them)"
+                    "description": "The intent's params as JSON text, e.g. {\"symbol\":\"ETH\"}"
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call spend cap in USD for this call (each Telegraph answer is about $0.01; never above the key's own cap)"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   },
                   "recover": {
                     "type": "boolean",
@@ -646,7 +631,7 @@
       "post": {
         "operationId": "second_opinion",
         "summary": "Second opinion from another miner",
-        "description": "Buy one more answer to an intent, pinned to the best-ranked miner not in `exclude_miners` (use the minerId of the answer you doubt). Use it when an answer looks wrong, is missing a field, or a decision rests on one source.",
+        "description": "Buy one more answer to an intent from the best-ranked miner not in exclude_miners. Use it when an answer looks wrong or a decision rests on one source.",
         "requestBody": {
           "required": true,
           "content": {
@@ -663,7 +648,7 @@
                   },
                   "params_json": {
                     "type": "string",
-                    "description": "The intent's request params as a JSON object in text, e.g. {\"symbol\":\"ETH\"} (list_intents with `intent` shows them)"
+                    "description": "The intent's params as JSON text, e.g. {\"symbol\":\"ETH\"}"
                   },
                   "exclude_miners": {
                     "type": "string",
@@ -671,7 +656,7 @@
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call spend cap in USD for this call (each Telegraph answer is about $0.01; never above the key's own cap)"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   }
                 }
               },
@@ -940,7 +925,7 @@
       "post": {
         "operationId": "verify_claim",
         "summary": "Fact-check a claim",
-        "description": "Fact-check one statement (an ad claim, a supplier's marketing, a news line) through Telegraph's FACT_CHECK_GENERAL miners. Returns SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED with the miner's reasoning and sources. An \"Unverified\" answer is retried once on another miner; two_sources=true always buys a second, independent verdict.",
+        "description": "Fact-check one statement through Telegraph miners: SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED, with the reasoning, sources and a receipt.",
         "requestBody": {
           "required": true,
           "content": {
@@ -964,7 +949,7 @@
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call spend cap in USD for this call (each Telegraph answer is about $0.01; never above the key's own cap)"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   }
                 }
               },
@@ -1264,7 +1249,7 @@
       "post": {
         "operationId": "counterparty_check",
         "summary": "Counterparty check (sanctions + registry)",
-        "description": "Screen a company before paying or onboarding it: buys a sanctions screening and its corporate registry record from Telegraph and applies Truvian Shield's fixed rules. PROCEED (not listed, registered and active), REVIEW (uncertain, near match, another entity, or no answer) or DECLINE (sanctions match, or inactive in its registry), with every finding.",
+        "description": "Screen a company before paying it: sanctions and corporate registry answers from Telegraph, judged by fixed rules into PROCEED, REVIEW or DECLINE.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1286,7 +1271,7 @@
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call spend cap in USD for this call (each Telegraph answer is about $0.01; never above the key's own cap)"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   }
                 }
               },
@@ -1646,7 +1631,7 @@
       "post": {
         "operationId": "payment_check",
         "summary": "Crypto payment verification (USDC)",
-        "description": "Was an agreed USDC payment delivered? Reads the transaction from receipt archives on Ethereum, Base, OP Mainnet or Arbitrum (status, USDC transfers to the payee, block time, finality) and buys Telegraph's transaction lookup as a recorded second opinion. delivered, not_delivered (reverted, short-paid, wrong payee, late) or needs_investigation (not found, wrong chain, not final). The chain decides.",
+        "description": "Was an agreed USDC payment delivered? Reads the transaction on Ethereum, Base, OP or Arbitrum plus a Telegraph lookup: delivered, not_delivered or needs_investigation.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1686,7 +1671,7 @@
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call cap in USD; transaction lookups can cost up to $0.10 on some miners, so set at least 0.10"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   }
                 }
               },
@@ -2034,7 +2019,7 @@
       "post": {
         "operationId": "token_intel",
         "summary": "Digital-asset / game-token intelligence",
-        "description": "One token's profile for a trader, game studio or listing desk: the chain's own supply, decimals, upgradeability and owner (read at one block), Telegraph's holder count, USD price and supply (cross-checked against the chain), optional pool liquidity and news, the share of supply held by wallets you name, and a CLEAR / WATCH / RISK rating from fixed flags. Give `claims` (e.g. a whitepaper's \"total supply 3,000,000,000\") to have each judged TRUE / FALSE / UNVERIFIED. An address that is not a token is reported without buying anything.",
+        "description": "One token's profile: on-chain supply and owner, Telegraph holders, price and liquidity, and a CLEAR / WATCH / RISK rating; optional claims judged TRUE / FALSE / UNVERIFIED.",
         "requestBody": {
           "required": true,
           "content": {
@@ -2091,7 +2076,7 @@
                   },
                   "max_usd": {
                     "type": "number",
-                    "description": "Per-call spend cap in USD for this call (each Telegraph answer is about $0.01; never above the key's own cap)"
+                    "description": "Per-call spend cap in USD (an answer costs about $0.01)"
                   }
                 }
               },
