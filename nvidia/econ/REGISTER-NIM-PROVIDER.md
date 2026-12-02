@@ -4,8 +4,8 @@ NVIDIA use case #25: make it straightforward to register NIM-backed services
 as Telegraph providers, contribute evaluation material, establish measured
 performance and receive requests from independent applications.
 
-This is the path we took for our own NIM miner, **registration 6234, node id
-7676** (`LANGUAGE_TRANSLATION_GENERAL` on NVIDIA Riva Translate 4B and
+This is the path we took for our own NIM miner, **registration 6234** (YAML id
+7676, which the node no longer accepts for asks since 2 Dec) (`LANGUAGE_TRANSLATION_GENERAL` on NVIDIA Riva Translate 4B and
 Nemotron 3.5 Bolt), written so you can repeat it with your own NIM model.
 Every command below is one we ran or a read anyone can run; the values are
 ours, as read back from the chain and the node. Check the
@@ -112,7 +112,7 @@ curl -s $NODE/api/miners/<registration id> | jq '.miner | {activation_status, re
 ```
 
 6234 was active about 15 minutes after the transaction. Then ask it through
-the node, pinned by **node id** (not registration id), from a Telegraph API
+the node, pinned by **registration id** (since 2 Dec 2026; before that the node took the YAML id and now answers it with `retired_miner_id`), from a Telegraph API
 key with escrow:
 
 ```ts

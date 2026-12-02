@@ -7,7 +7,7 @@ Two things are sold:
 | Route | Price | What the agent gets |
 |---|---|---|
 | `POST /solana/v1/ask` `{intent, params, question?, miner?}` | $0.02 | One answer to any Telegraph V2 intent, from its top-ranked miner, or from the miner node you pin with `miner` |
-| `POST /solana/v1/pretrade` `{pool, mint, tradeUsd, symbol?}` | $0.05 | **GO / REVIEW / BLOCK** before a swap on a Solana mainnet pool: the pool's depth from **Steady's** miner (node 7420317) turned into a price-impact estimate, the token's supply from **Truvian's** miner (node 8453) checked against the mint, and what the issuer can still do to the tokens, read from the mint itself |
+| `POST /solana/v1/pretrade` `{pool, mint, tradeUsd, symbol?}` | $0.05 | **GO / REVIEW / BLOCK** before a swap on a Solana mainnet pool: the pool's depth from **Steady's** miner (registration 6203; cited as node 7420317 until the node retired YAML ids on 2 Dec) turned into a price-impact estimate, the token's supply from **Truvian's** miner (registration 6194; node 8453 until 2 Dec) checked against the mint, and what the issuer can still do to the tokens, read from the mint itself |
 
 Free: `GET /solana/v1` (catalog), `GET /solana/v1/ledger` (the public books), `GET /solana/v1/allowance/<payer>` (a wallet's spend cap).
 
@@ -87,8 +87,8 @@ curl -i -X POST https://truvian.xyz/solana/v1/ask -H 'content-type: application/
 
 An agent about to swap `tradeUsd` into `mint` through `pool` gets three readings in parallel:
 
-1. **Pool depth**: `LIQUIDITY_DEPTH_VERIFY_GENERAL`, pinned to Steady's miner (node 7420317), which reads Orca Whirlpool, Raydium AMM v4/CLMM/CPMM and Meteora DLMM pools on Solana. Turned into an estimated price impact: the trade against half the pool's USD liquidity (constant product). GO up to 1%, REVIEW to 3%, BLOCK above. A concentrated-liquidity pool can be deeper or shallower at the current price; the report says it is an estimate.
-2. **Supply**: `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL`, pinned to Truvian's miner (node 8453), compared with the mint read below (tolerance 0.1%).
+1. **Pool depth**: `LIQUIDITY_DEPTH_VERIFY_GENERAL`, pinned to Steady's miner (registration 6203; cited as node 7420317 until the node retired YAML ids on 2 Dec), which reads Orca Whirlpool, Raydium AMM v4/CLMM/CPMM and Meteora DLMM pools on Solana. Turned into an estimated price impact: the trade against half the pool's USD liquidity (constant product). GO up to 1%, REVIEW to 3%, BLOCK above. A concentrated-liquidity pool can be deeper or shallower at the current price; the report says it is an estimate.
+2. **Supply**: `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL`, pinned to Truvian's miner (registration 6194; node 8453 until 2 Dec), compared with the mint read below (tolerance 0.1%).
 3. **Issuer powers**: the mint account read from two Solana mainnet RPC providers at finalized, which must agree: freeze and mint authorities and Token-2022 extensions (permanent delegate, transfer hook, transfer fee, pause, default-frozen accounts, non-transferable). A live freeze authority on a token that is not a regulated stablecoin is a REVIEW: the issuer can freeze what the agent buys.
 
 The buyer is charged only if at least one of the two miners answered.

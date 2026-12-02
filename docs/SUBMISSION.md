@@ -20,12 +20,14 @@ The answers for the Telegraph Season II submission form (development deadline ex
 
 Two registrations, both in the public repository https://github.com/mrnetwork0001/Truvian
 
+Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engine/ask/6194`); the YAML ids we cited earlier (8453, 7676, 7677, 7678) are answered with `retired_miner_id`.
+
 | Miner | What it serves | Code |
 | --- | --- | --- |
-| **6194** (node id 8453) | Six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification, pool liquidity; 14 EVM chains and Solana, read live over public JSON-RPC | `src/miner/`, descriptor `telegraph/truvian-miner.yaml` |
-| **6234** (node id 7676) | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Nemotron 3.5 Super 120B translates (Riva Translate 4B until 1 Dec) | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
-| **6266** (node id 7677) | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
-| **6267** (node id 7678) | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
+| **6194** | Six on-chain intents: transaction lookup, gas price, wallet balance, total supply, transfer verification, pool liquidity; 14 EVM chains and Solana, read live over public JSON-RPC | `src/miner/`, descriptor `telegraph/truvian-miner.yaml` |
+| **6234** | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Nemotron 3.5 Super 120B translates (Riva Translate 4B until 1 Dec) | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
+| **6266** | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
+| **6267** | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
 
 ## Track 2: WASM
 
