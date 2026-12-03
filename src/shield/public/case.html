@@ -34,8 +34,12 @@
   .reasons li { margin: .35rem 0; color: var(--bone-dim); font-size: .9rem; line-height: 1.5; }
   .recent li { font: 400 .74rem/1.6 var(--mono); color: var(--bone-dim); margin: .35rem 0; }
   .recent a { color: var(--bone); text-decoration-color: var(--gold); }
-  #facts-table td:first-child { width: 34%; }
-  #facts-table td:nth-child(2) { width: 44%; word-break: break-word; }
+  #facts-table { table-layout: fixed; width: 100%; }
+  #facts-table th:nth-child(1) { width: 30%; } #facts-table th:nth-child(2) { width: 48%; } #facts-table th:nth-child(3) { width: 22%; }
+  #facts-table td { overflow-wrap: anywhere; vertical-align: top; }
+  .kv { font: 400 .74rem/1.55 var(--mono); color: var(--bone-dim); }
+  .kv b { color: var(--bone); font-weight: 500; }
+  .why { margin-top: .4rem; font-size: .78rem; line-height: 1.45; color: var(--bone-faint); }
   .typepick { margin-bottom: .6rem; }
   .hidden { display: none !important; }
 </style>

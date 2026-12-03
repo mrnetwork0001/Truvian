@@ -37,8 +37,9 @@
 
   function factRow(f) {
     const params = Object.entries(f.params || {}).map(([k, v]) => `${k}=${String(v).length > 48 ? `${String(v).slice(0, 46)}…` : v}`).join(', ');
+    const val = (v) => { const t = typeof v === 'string' ? v : JSON.stringify(v); return t.length > 220 ? `${t.slice(0, 218)}…` : t; };
     const answer = f.ok
-      ? el('span', { class: 'mono', text: JSON.stringify(f.fields || {}).slice(0, 260) })
+      ? el('div', {}, Object.entries(f.fields || {}).filter(([, v]) => v !== null && v !== '').slice(0, 10).map(([k, v]) => el('div', { class: 'kv' }, [el('b', { text: `${k}: ` }), val(v)])))
       : el('span', { class: 'detail', text: `no answer: ${f.error || 'failed'}` });
     const who = el('div', {}, [
       el('div', { text: `${f.minerName || f.minerId || '-'}${f.servedRank ? ` (rank ${f.servedRank})` : ''}` }),
@@ -46,7 +47,7 @@
       f.signal ? el('a', { href: f.signal, target: '_blank', rel: 'noopener', class: 'mono', text: 'signal ↗' }) : null,
     ]);
     return el('tr', {}, [
-      el('td', {}, [el('div', { class: 'mono', text: f.intent }), el('div', { class: 'detail', text: params }), el('div', { class: 'detail', text: f.why || '' })]),
+      el('td', {}, [el('div', { class: 'mono', text: f.intent.replace(/_GENERAL$/, '') }), el('div', { class: 'detail', text: params }), f.why ? el('div', { class: 'why', text: f.why }) : null]),
       el('td', {}, [answer]),
       el('td', {}, [who]),
     ]);
