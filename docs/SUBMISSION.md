@@ -104,7 +104,7 @@ Twelve desks are live on truvian.xyz, and each one returns a memo signed under E
   - x402 v2 on Monad testnet: 14 sales so far.
   - Virtuals ACP on Base mainnet in real USDC: 5 jobs, all with our own test agents.
 
-**Use of Telegraph so far:** 260 Telegraph requests and $6.41 paid to Telegraph, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
+**Use of Telegraph so far (3 Dec, 09:17 UTC):** 669 Telegraph requests and $23.52 paid to Telegraph miners, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
 
 Each answer's latency is recorded in its memo. The sample listing review below bought its answers and decided in 80 seconds end to end ([vqIwW-wF](https://truvian.xyz/preflight?m=vqIwW-wF), 30 Nov).
 
