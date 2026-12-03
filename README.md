@@ -671,7 +671,7 @@ The Season I runbook is kept at the bottom of [`telegraph/REGISTRATION.md`](tele
 
 ## License
 
-[ISC](LICENSE) (Internet Systems Consortium), as `package.json` declares. The Truvian name and logo are not covered by it; they belong to the author.
+[Apache License 2.0](LICENSE): use, modify and distribute the code, commercially included, with an explicit patent grant; see [NOTICE](NOTICE). The Truvian name and logo are not covered by it; they belong to the author.
 
 ---
 
