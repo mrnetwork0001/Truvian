@@ -2,8 +2,6 @@
 
 **Truvian decides before money moves: Telegraph's specialist miners supply the evidence, the chain checks it, and a signed memo records the decision.**
 
-[![Watch the 3-minute demo film](docs/media/demo-thumbnail.jpg)](https://youtu.be/oXroUA0iw6g)
-
 **▶ [Watch the 3-minute demo film on YouTube](https://youtu.be/oXroUA0iw6g)** · **[Try it live at truvian.xyz](https://truvian.xyz)**
 
 Truvian enters all three tracks of Telegraph Protocol's Season II hackathon from one codebase. **Truvian Shield** is twelve decision desks that buy each fact from Telegraph's ranked miners, check it against the chain where the fact lives on a chain, apply fixed public rules and sign the result. Two **miners** answer the network's questions (six onchain intents, and translation on NVIDIA models), and two **evaluator adapters**, champions from 29 Nov to 2 Dec, judge other teams' miners. Everything is measured by one rule: **nothing is cleared on an answer nobody checked**.
@@ -11,6 +9,10 @@ Truvian enters all three tracks of Telegraph Protocol's Season II hackathon from
 Built for Telegraph Protocol Season II (Nov 1 to Dec 3, 2026, after a 48-hour extension) · **2nd place, Season I Applications track** ([results](https://x.com/Telegraphprotoc/status/2104484144684098021)) · **Independent entry, not affiliated with Telegraph Protocol or Anjoman** · App: [truvian.xyz](https://truvian.xyz) · Docs: [truvian.xyz/docs](https://truvian.xyz/docs) · Miners: [miner.truvian.xyz](https://miner.truvian.xyz) · Truth source: [truth.truvian.xyz](https://truth.truvian.xyz) · Demo: `<VIDEO_URL>` · Code: [github.com/mrnetwork0001/Truvian](https://github.com/mrnetwork0001/Truvian)
 
 **Network:** Telegraph's devnode. Answers are paid in test USD Coin (USDC), which has no value, from an escrow on Ethereum Sepolia. Shield's own charges are test USDC on Base Sepolia and on Monad testnet, and settlements are sent on Solana devnet in test tokens. Token, pool, registry and sanctions facts are real and read from mainnets. The one exception to "test money" is the Virtuals Agent Commerce Protocol (ACP) agent, which is paid $0.01 per job in real USDC on Base.
+
+![truvian.xyz: the landing page, with a signed decision memo](docs/media/site-landing.jpg)
+
+*[truvian.xyz](https://truvian.xyz): every decision is a signed memo. This one rejected a payment to a sanctioned, dissolved exchange.*
 
 **Judges, start here:** open [truvian.xyz](https://truvian.xyz), pick a desk, and press **Verify signature** on any memo: the hash is recomputed and the signer recovered in your browser. No wallet or login. Each track is below in the rules' five steps. Figures in this file were checked on Nov 30, 2026 unless a line gives another date.
 
@@ -36,6 +38,10 @@ Built for Telegraph Protocol Season II (Nov 1 to Dec 3, 2026, after a 48-hour ex
 ---
 
 ## Eleven verbs, no wallet needed
+
+![A desk decision: findings, cost and sources](docs/media/site-desk.jpg)
+
+*A desk run ([`Py5ehwTL`](https://truvian.xyz/preflight?m=Py5ehwTL)): two Telegraph findings block the payment, each with its miner, and the memo shows the cost, time and budget.*
 
 | Verb | What it is | Try it without a wallet |
 | --- | --- | --- |
@@ -74,6 +80,10 @@ The landing page shows the live counters, the latest signed decisions, the twelv
 ## Sponsor use cases
 
 The commercial use cases Telegraph's team set for Season II, numbered as in their list. Only what has actually run is listed; examples and our own test runs are labelled.
+
+![The Case Desk deciding an insurance claim](docs/media/site-case.jpg)
+
+*The Case Desk ([truvian.xyz/case](https://truvian.xyz/case), Tencent #30, #31, #33): Hunyuan plans the facts, Telegraph miners supply them, and a claim for a hack that never happened is denied, with every answer's miner, cost and signal.*
 
 | # | Sponsor | What runs | Record |
 |---|---|---|---|
