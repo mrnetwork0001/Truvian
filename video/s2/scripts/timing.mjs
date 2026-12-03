@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(import.meta.url), "../..");
 const FPS = 30, MAX = 5300; // 2:56.7, inside the 177 s score and the 3:00 cap
-const END_HOLD = { close: 120, turn: 40, open: 24 }; // min frames after last word, per scene
+const END_HOLD = { close: 75, turn: 40, open: 24 }; // min frames after last word, per scene
 const TRIM_ORDER = ["extension", "usecases", "tracks", "agents", "desks", "how", "proof", "next", "telegraph", "problem", "unique", "open"];
 // Words the voice is given phonetically (script.json `say`) are shown as written.
 const DISPLAY = { troovian: "Truvian", hoonyooen: "Hunyuan", neemo: "NeMo", statseeker: "Statseeker" };

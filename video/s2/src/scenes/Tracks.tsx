@@ -7,7 +7,7 @@ import { Settle } from "./kit";
 
 const ev = OC.telegraph.evaluators;
 
-/** All three tracks: we answer (four miners), we judge (two champions), we use (twelve desks). */
+/** All three tracks: we answer (four miners), we judge (two evaluators, champions 29 Nov to 2 Dec), we use (twelve desks). */
 export const Tracks: React.FC = () => {
   const { rel } = useCue("tracks");
   const f = useCurrentFrame();
@@ -42,11 +42,11 @@ export const Tracks: React.FC = () => {
       </Shot>
       <Shot from={s3} mode="dark">
         <Line text="We judge." at={rel("judge,") - 4} every={5} mode="dark" x={160} y={150} align="left" width={800} />
-        <div style={{ position: "absolute", left: 160, top: 230 }}><Meta mode="dark">two champion evaluators, judging other teams' miners</Meta></div>
+        <div style={{ position: "absolute", left: 160, top: 230 }}><Meta mode="dark">two evaluators, champions from 29 Nov to 2 Dec, judging other teams' miners</Meta></div>
         {[["312", "SMART_CONTRACT_AUDIT", ev["312"].score], ["316", "CORPORATE_REGISTRY_LOOKUP", ev["316"].score]].map(([id, it, sc], i) => (
           <div key={id as string}>
             <div style={{ position: "absolute", left: 160, top: 360 + i * 230, opacity: ease(f, s3 + 10 + i * 10) }}>
-              <Meta mode="dark">id {id} · champion</Meta>
+              <Meta mode="dark">id {id} · champion 29 Nov to 2 Dec</Meta>
               <div style={{ fontSize: 30, marginTop: 6 }}>{it}</div>
             </div>
             <Flap value={`${((sc as number) * 100).toFixed(2)}%`.replace("%", "")} at={s3 + 14 + i * 10} mode="dark" size={60} x={160} y={440 + i * 230} stagger={2} spinFrames={14} />
