@@ -106,7 +106,9 @@ added there without an HTTP transport; the API plugin is the supported path.
   tools, descriptions cut to ADP's 200-character limit), and a public
   [procurement agent](https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK) built on it (Multi-Agent mode, five tools) screened
   Siemens AG (PROCEED) and Rosoboronexport (DECLINE) and fact-checked the
-  Munich claim inside ADP. ADP ends a tool call between about 26 s and 45 s, so
+  Munich claim inside ADP. A second public agent, [security triage](https://adp.tencentcloud.com/webim_exp/#/chat/sWwWES) (three
+  tools), set P1 on an xz-backdoor alert (CVE-2024-3094, CVSS 10.0) and listed the
+  file hash no miner could rate as a gap, for $0.05 of Telegraph answers. ADP ends a tool call between about 26 s and 45 s, so
   its key gives a miner at most 25 s; slow miners come back as "no answer" and
   the agent lists them under Gaps.
 - **Earlier runs:** Hunyuan was reached through OpenRouter, not a Tencent Cloud
