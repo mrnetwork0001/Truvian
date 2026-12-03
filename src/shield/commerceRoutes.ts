@@ -9,7 +9,7 @@
  *   POST /api/verify-work    independent verification of an agent's deliverable
  *                            (ACCEPTED / REJECTED / INCOMPLETE / REVIEW)
  *   GET  /api/work/:id       a stored, signed work memo
- *   GET  /api/works          the latest work memos (?kind=due-diligence|investigation|work-verification)
+ *   GET  /api/works          the latest work memos (?kind=due-diligence|investigation|work-verification|case-investigation)
  *   GET  /api/business       the intelligence business's books: jobs, revenue, Telegraph cost, margin
  *
  * Each POST draws on the same free allowance (or x402 payment) as a desk run,

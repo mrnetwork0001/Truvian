@@ -190,7 +190,7 @@ export function createLedger(file: string | null, max = 5000): Ledger {
         llmTokens: tokens,
         byChannel,
         byProduct,
-        note: 'Revenue settles in USDC (x402 on Base Sepolia, or ACP on Base). Telegraph cost is what the escrow was billed for the answers, test USDC on Ethereum Sepolia during Season II. Model tokens are counted, not priced: the margin excludes them.',
+        note: 'Revenue settles in USDC (x402 on Base Sepolia, x402 on Monad testnet, or ACP on Base); Solana gateway sales are booked at /solana/v1/ledger. Telegraph cost is what the escrow was billed for the answers, test USDC on Ethereum Sepolia during Season II. Model tokens are counted, not priced: the margin excludes them.',
       };
     },
   };

@@ -126,6 +126,18 @@ Setup and facilitator checks (devnet):
 | 0.001 tUSD settled through PayAI's facilitator | [`4XjTf9rv…dqfjKWSY`](https://explorer.solana.com/tx/4XjTf9rvofrMEjtnBreHL4zXTUvozkuzSNopsacZsJzvwHWyxsiSPi4tJYXucjkxigpt9hRFRVLFcYjodqfjKWSY?cluster=devnet) |
 | 0.001 tUSD settled through the x402.org facilitator | [`2XsP688b…xcm6qbWb`](https://explorer.solana.com/tx/2XsP688b8qDugMkTpwDt1CbpJnJiayUg4rqzvnaaBRRZt8bYXqF72LzVdGmTTQeJp4BRkE1cwAgkx9XAxcm6qbWb?cluster=devnet) |
 
+## Live gateway, 2 Dec 2026
+
+The same agent against the live gateway at `https://truvian.xyz/solana/v1`, paying in tUSD from `A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz`. These three are on the live books at [`/solana/v1/ledger`](https://truvian.xyz/solana/v1/ledger); the five above ran on a local gateway and are not.
+
+| Sale | Paid | Solana devnet transaction | Slot | Telegraph answers (signal) |
+|---|---|---|---|---|
+| 08:17 UTC, Telegraph answer: a crypto price | $0.02 | [`o3BaHzfq…UQzVTHPS`](https://explorer.solana.com/tx/o3BaHzfqgoCwaabv6YGn7pLCXbDxGmrqmHGAb5Y3cfAiuctvEWBQxUEj1z17fdib7Rhz6bZyHqY8KTeUQzVTHPS?cluster=devnet) | 528602043 | `CRYPTO_PRICE_USD` by miner 2864 ([`0x4a644241…`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x4a644241307b5a97b6aa2b09a5943c1bd164052f0b077ce24382fb6b56e8e9a2)) |
+| 08:23 UTC, Telegraph answer: a crypto price | $0.02 | [`5VVeJq8p…JsL5z9Dk`](https://explorer.solana.com/tx/5VVeJq8pA3zw1d5FCmJ7EvyxAHypXEnJTM6frhX24jZVKkzL1gRqyoG1KbLr52khDozHJLK7yYNoLxBuJsL5z9Dk?cluster=devnet) | 528603549 | `CRYPTO_PRICE_USD` by miner 2864 ([`0xb1399e6b…`](https://devnode.telegraphprotocol.com/engine/v1/signal/0xb1399e6be7b88c1cc2aff180e81547f00458f3371dd3d8cb0045c292d7bebeb2)) |
+| 08:24 UTC, Pre-trade check on pool `Czfq3xZZ…u44zE` | $0.05 | [`5SK8K7H7…1TEPAZ1V`](https://explorer.solana.com/tx/5SK8K7H79puRTu8VhN8NYZJAFdcTqe1jJR7gTW31xYaF64g8g24ZFnP58MxKbVz8p3fqS3ZF3F5RqqqM1TEPAZ1V?cluster=devnet) | 528603622 | `LIQUIDITY_DEPTH_VERIFY_GENERAL` by miner 6203 ([`0x1aae70a9…`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x1aae70a95372f9e88ff891fc115a9cc051a797e0a23bc17e6d82e4d09712b897)), `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL` by miner 6194 ([`0x3fc91d8f…`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x3fc91d8fabeb564fc75373d5fb5ea68917b6f92ce7000ec423df1bd550c04059)) |
+
+Totals: 3 sales, $0.09 received in tUSD, $0.04 of Telegraph answers bought, $0.05 margin. With the five local sales, the gateway has sold 8 times, every sale to Truvian's own agents.
+
 ## x402 on Solana: what was checked
 
 - **Spec**: the `exact` scheme for SVM, [coinbase/x402 `specs/schemes/exact/scheme_exact_svm.md`](https://github.com/coinbase/x402/blob/main/specs/schemes/exact/scheme_exact_svm.md) (read 1 Dec 2026): the client signs a versioned transaction of compute-unit limit, compute-unit price, one `TransferChecked` to the payee's associated token account, and a memo; the facilitator is the fee payer, verifies, co-signs and sends it. It warns that a signed payment expires with its blockhash and that a facilitator may report success twice for one transaction; the gateway handles both (deadline and held answers; one use per payment).
@@ -142,7 +154,7 @@ Setup and facilitator checks (devnet):
 - **Our own buyer**: every sale above was bought by Truvian's own devnet wallet and agents, to prove the path. None is a customer. The treasury is a second key derived from the same devnet key ([`treasury.ts`](../src/solana-pay/treasury.ts)), so buyer and seller are both Truvian.
 - **Not sent**: the agent's swap. It prints the plan; no mainnet transaction is made.
 - **An estimate**: the price impact is a constant-product estimate from the pool's total USD liquidity.
-- The live runs used a local gateway (`127.0.0.1:8795`) with the same mount as the Shield server; `https://truvian.xyz/solana/v1` is live once it is deployed with `SOLANA_PAY_PAYTO` set.
+- The 1 Dec runs used a local gateway (`127.0.0.1:8795`) with the same mount as the Shield server. Since 2 Dec the gateway is live at `https://truvian.xyz/solana/v1`; its three sales are listed under "Live gateway, 2 Dec 2026".
 
 ## Running it
 

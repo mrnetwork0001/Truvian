@@ -64,11 +64,23 @@ https://truvian.xyz/preflight
 
 ### Missions it serves
 
-- **Web3 Native and DeFi** (14): token preflight before a trade, and the DeFi watch agent
-- **Exchange** (01): listing review, a signed listing risk memo with its costs
-- **Asset Management** (13): holdings proof, a fund's claimed custody holdings checked against the chain
-- **Model Economy** (10): agent work verification. Truvian evaluates ACP jobs, sells into ERC-8183 jobs, and benchmarks a 4B NVIDIA model against a 550B one
-- **Legal** (04): decision investigation and the continuous enterprise watch, covering sanctions, registry, regulatory filings and news, with a signed record
+All 15, each claimed on its bounty issue (telegraphprotocol/bounties #189 to #203). The full map with links is at https://truvian.xyz/docs/use-cases
+
+- **01 Exchange:** listing review, a signed listing risk memo with its costs (https://truvian.xyz/preflight?desk=listing)
+- **02 Stablecoin:** two x402 gateways that sell Telegraph answers with public books (Monad testnet, Solana devnet), a stablecoin treasury checking five stablecoins on Ethereum and Base against the chain, and the cost and finality of one USDC payment on four chains (https://github.com/mrnetwork0001/Truvian/tree/main/treasury, https://github.com/mrnetwork0001/Truvian/tree/main/settlement)
+- **03 Institutional Markets:** nine real tokenised funds marked in signed memos at one finalized block (https://github.com/mrnetwork0001/Truvian/tree/main/tokenised)
+- **04 Legal:** a five-jurisdiction diligence pack on Kraken's Payward entities, every source hashed and rebuildable, plus decision investigation and the continuous enterprise watch (https://github.com/mrnetwork0001/Truvian/tree/main/legal)
+- **05 Conflict Intelligence:** a priced Iran and Hormuz brief, claims from bought news checked against observed shipping transits, oil prices and sanctions lists (https://github.com/mrnetwork0001/Truvian/tree/main/conflict)
+- **06 Resources and Agriculture:** days-to-impact for four example sites at real towns, forecasts checked against weather stations (https://github.com/mrnetwork0001/Truvian/tree/main/sites)
+- **07 Consumer Platform:** a check for claims, links and listings showing every answer and its price, as an embeddable widget (https://github.com/mrnetwork0001/Truvian/tree/main/consumer-check)
+- **08 Commodities:** a trade desk pricing example supplier quotes landed on real UK and EU tariffs (https://github.com/mrnetwork0001/Truvian/tree/main/trade)
+- **09 Personal Agent:** an MCP server and two skills let any agent buy Telegraph answers under a spend cap, the same tools on Coze, Tencent ADP and Minds, and Truvian selling on Virtuals ACP and as ERC-8004 agent 11510 (https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents)
+- **10 Model Economy:** agent work verification; Truvian evaluates ACP jobs, sells into ERC-8183 jobs, and prices one translation task on NVIDIA, Tencent and ByteDance models per fulfilled task (https://github.com/mrnetwork0001/Truvian/tree/main/nvidia/econ)
+- **11 Autonomous Systems:** a simulated robot fleet that buys the missing check mid-task under a safety and spend policy (https://github.com/mrnetwork0001/Truvian/tree/main/industrial)
+- **12 Mining and Power:** GPU fleet economics with hourly power allocation on real CAISO prices (https://github.com/mrnetwork0001/Truvian/tree/main/gpu)
+- **13 Asset Management:** holdings proof, a fund's claimed custody holdings checked against the chain (https://truvian.xyz/preflight?desk=holdings)
+- **14 Web3 Native and DeFi:** token preflight before a trade, and the DeFi watch agent that pays for its answers on Monad (https://truvian.xyz/preflight?desk=trade)
+- **15 Consumer Automation:** a purchase agent that dry-runs a checkout only when price and stock are verified within budget; it never buys (https://github.com/mrnetwork0001/Truvian/tree/main/shopper)
 
 ### Who is it for?
 
@@ -97,14 +109,15 @@ Twelve desks are live on truvian.xyz, and each one returns a memo signed under E
 - **Decision investigation, agent work verification and due diligence.** The agent model is Tencent Hunyuan (hy4), through OpenRouter and served by Tencent. In [cez-LgYY](https://truvian.xyz/api/work/cez-LgYY), the registry answered for Stripe Global Holdings Inc. when asked about Stripe, Inc., so the rules held a $40,000 contract for review.
 - **Three watch agents.**
   - The DeFi watch pays for every answer in USDC on Monad, then checks it against the chain. It rejected a TVL answered for the wrong protocol.
-  - The enterprise watch declined Garantex Europe OU ([YWdtjjnQ](https://truvian.xyz/api/work/YWdtjjnQ)).
+  - The enterprise watch declined Garantex Europe OU ([xgQkIGoh](https://truvian.xyz/api/work/xgQkIGoh), on Hunyuan).
   - The creative watch finds live ads whose claims no longer hold and has ByteDance's Seed 2.0 Lite rewrite them from fresh Telegraph facts; copy with any number that was not bought is refused ([first cycle](https://github.com/mrnetwork0001/Truvian/blob/main/creative/runs/cre-2026-11-30T13-34-21-902Z.json)).
-- **Selling to other agents** over three rails:
+- **Selling to other agents** over four rails:
   - x402 on Base Sepolia.
-  - x402 v2 on Monad testnet: 14 sales so far.
+  - x402 v2 on Monad testnet: 388 sales by 3 Dec, 20:24 UTC, 59 of them to Steady, another Season II entry.
+  - x402 on Solana devnet: 8 sales, all to our own agents.
   - Virtuals ACP on Base mainnet in real USDC: 5 jobs, all with our own test agents.
 
-**Use of Telegraph so far (3 Dec, 09:17 UTC):** 669 Telegraph requests and $23.52 paid to Telegraph miners, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
+**Use of Telegraph so far (3 Dec, 20:24 UTC):** 736 Telegraph requests and $24.60 spent on Telegraph miners, from Truvian's escrow, in test USDC. The ledger is at https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
 
 Each answer's latency is recorded in its memo. The sample listing review below bought its answers and decided in 80 seconds end to end ([vqIwW-wF](https://truvian.xyz/preflight?m=vqIwW-wF), 30 Nov).
 
@@ -183,7 +196,7 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 Truvian Shield decides before money moves. Twelve desks buy each fact from Telegraph's ranked miners, check it against the chain, apply fixed public rules, and sign the decision with its receipts and cost.
 
 - **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
-- **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
+- **Missions served:** all 15, from Exchange (01) to Consumer Automation (15), each claimed on its bounty issue; map at https://truvian.xyz/docs/use-cases
 - **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner on Nemotron, a NeMo Agent Toolkit agent buying from Telegraph (#23), and a benchmark of one translation task on NVIDIA, Tencent and ByteDance models with cost per fulfilled task (#22, #25, #32, #38)); ByteDance localisation of ads and listings into three markets, checked (#35, #36); a Hunyuan case investigator for customer disputes, insurance claims and security alerts (Tencent #30, #31, #33), live since 3 Dec as the Case Desk at https://truvian.xyz/case; RPC assurance across 26 public endpoints on three chains, and miner 6194 written up as a data provider (P2P.org #48, #49); network intelligence for retail and pharmacy estates on simulated Statseeker-format telemetry, with Truvian's own SLA and credit engine (Statseeker #39, #40, #41, #42, #44); stablecoin treasury, cross-chain settlement and ERC-8183 evaluated commerce (Ethereum #51, #54, #53). Added in the 48-hour extension: Statseeker capacity and capital allocation (#43, completing #39-#44); NVIDIA GPU fleet economics with hourly power allocation (#24, Mission 12), predictive maintenance (#26), PCB inspection (#27) and a robot fleet that buys the missing check mid-task (#28, Mission 11); P2P.org reward assurance on its 686 real Lido validators, staking allocation and incident intelligence (#45, #46, #47); nine real tokenised funds marked in signed memos (Ethereum #52, Mission 03) and an ERC-8004 marketplace, with Truvian registered as agent 11510 (#50); a Coze plugin, Tencent ADP tools with three Hunyuan agents and a Minds skill on one live route, published on all three platforms on 2 Dec (#34, #29, #57); an Alibaba trade desk on real tariffs, Qwen-written (#58, Mission 08); a Solana x402 gateway; and Missions 04 (five-jurisdiction legal pack), 05 (priced country brief), 06 (site days-to-impact), 07 (embeddable consumer check) and 15 (verified purchase agent). Full list, numbered as in the team's use cases: README, Sponsor use cases.
 - **Same repository:** four miners and two evaluators that held champion seats from 29 Nov to 2 Dec.
 - **Try it:** https://truvian.xyz, no wallet needed.

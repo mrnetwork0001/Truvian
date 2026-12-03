@@ -11,8 +11,8 @@ Telegraph's commercial use cases for Tencent, Virtuals, Monad and NVIDIA run on 
 | Monad: Telegraph x402 Settlement Integration | Any Telegraph intent sold over x402 version 2, settled in USDC on Monad testnet through Monad's facilitator. The buyer is charged only if an answer came back. A reusable buyer client with a spending cap is in `src/monad/client.ts`. | `POST /monad/v1/ask`, `GET /monad/v1` |
 | Monad: Autonomous Financial Intelligence | A DeFi watch agent buys yields, TVL, a price, pool depth and stablecoin supply through the gateway every two hours and checks each answer against the chain before using it. | `src/scripts/monad-defi-watch.ts`, reports in `monad/runs/` |
 | Monad: Machine-Operated Intelligence Businesses | The due diligence desk sold with settlement on Monad, each sale booked with its Telegraph cost and margin. | `POST /monad/v1/diligence`, `GET /monad/v1/ledger` |
-| NVIDIA: Specialist Miners | A second Telegraph miner (registration 6234) translating on two NVIDIA-hosted models: Nemotron 3.5 Bolt names the language, Riva Translate 4B translates. | `https://miner.truvian.xyz/nvidia/translate`, `src/nvidia/` |
-| NVIDIA: Commercialisation of Specialist Models | Riva Translate 4B against Nemotron 3 Ultra 550B on 160 WMT23 sentences: the 550B model is better on every pair; the specialist reaches about 94% of its chrF with 6 times fewer tokens. | [`nvidia/README.md`](../nvidia/README.md) |
+| NVIDIA: Specialist Miners | A second Telegraph miner (registration 6234) translating on two NVIDIA-hosted models: Nemotron 3.5 Bolt names the language and, since 1 Dec, Nemotron 3.5 Super 120B translates (Riva Translate 4B until then). Registrations 6266 and 6267 run the same code on Tencent Hunyuan and ByteDance Seed. | `https://miner.truvian.xyz/nvidia/translate`, `src/nvidia/` |
+| NVIDIA: Commercialisation of Specialist Models | Riva Translate 4B (the miner's model until 1 Dec) against Nemotron 3 Ultra 550B on 160 WMT23 sentences: the 550B model is better on every pair; the specialist reaches about 94% of its chrF with 6 times fewer tokens. | [`nvidia/README.md`](../nvidia/README.md) |
 
 ## What is real, and what is not yet
 
