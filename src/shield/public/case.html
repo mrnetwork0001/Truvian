@@ -37,6 +37,9 @@
   #facts-table { table-layout: fixed; width: 100%; }
   #facts-table th:nth-child(1) { width: 30%; } #facts-table th:nth-child(2) { width: 48%; } #facts-table th:nth-child(3) { width: 22%; }
   #facts-table td { overflow-wrap: anywhere; vertical-align: top; }
+  #checks-table { table-layout: fixed; width: 100%; }
+  #checks-table th:nth-child(1) { width: 9rem; }
+  #checks-table td { overflow-wrap: anywhere; vertical-align: top; }
   .kv { font: 400 .74rem/1.55 var(--mono); color: var(--bone-dim); }
   .kv b { color: var(--bone); font-weight: 500; }
   .why { margin-top: .4rem; font-size: .78rem; line-height: 1.45; color: var(--bone-faint); }
@@ -110,7 +113,7 @@
       <table class="grid" id="facts-table"><thead><tr><th>question</th><th>answer</th><th>miner · cost · signal</th></tr></thead><tbody id="facts"><tr><td colspan="3" class="pending">planning and buying the facts…</td></tr></tbody></table>
 
       <h3 class="section-label">Checks</h3>
-      <table class="grid"><thead><tr><th>result</th><th>what the case asserts, against the bought fact</th></tr></thead><tbody id="checks"></tbody></table>
+      <table class="grid" id="checks-table"><thead><tr><th>result</th><th>what the case asserts, against the bought fact</th></tr></thead><tbody id="checks"></tbody></table>
 
       <div id="sig" class="sigbox hidden"></div>
     </section>
