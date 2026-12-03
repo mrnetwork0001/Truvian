@@ -52,13 +52,14 @@ async function watchOne(w: WatchedCompany): Promise<{ snap: Snapshot; answers: T
   return { snap, answers: [sanctions, registry, filings, news] };
 }
 
+// The subject is always the watched company as named on the watchlist: a registry answer can name another entity (2 Dec)
 async function investigate(brief: string, s: Snapshot) {
   if (!internalKey) return { memoId: null, recommendation: null, url: null, error: 'SHIELD_INTERNAL_KEY is not set, so no investigation was opened' };
   try {
     const res = await fetch(`${shield}/api/investigate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${internalKey}` },
-      body: JSON.stringify({ brief, subject: { entity: s.legalName ?? s.company, jurisdiction: s.jurisdiction, purpose: 'continuous enterprise monitoring' } }),
+      body: JSON.stringify({ brief, subject: { entity: s.company, jurisdiction: s.jurisdiction, purpose: 'continuous enterprise monitoring' } }),
       signal: AbortSignal.timeout(280_000),
     });
     const body = (await res.json()) as { id?: string; url?: string; memo?: { recommendation?: string }; message?: string };

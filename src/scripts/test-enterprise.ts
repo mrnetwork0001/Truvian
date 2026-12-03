@@ -4,7 +4,7 @@
  * Garantex and Coinbase fields are the answers bought live on 2026-11-30.
  */
 import { strict as assert } from 'node:assert';
-import { briefFor, events, nameTokens, snapshotFrom, type Snapshot, type WatchedCompany } from '../shield/commerce/enterpriseWatch.js';
+import { briefFor, events, nameTokens, sameEntity, snapshotFrom, type Snapshot, type WatchedCompany } from '../shield/commerce/enterpriseWatch.js';
 
 let passed = 0;
 const t = (name: string, fn: () => void) => { fn(); passed++; console.log(`ok  ${name}`); };
@@ -78,6 +78,21 @@ t('a sanctions match on another name is a near match, not a sanction', () => {
   assert.equal(k.sanctionOtherName, 'KRAKERN LIMITED');
   const e = events([k], null);
   assert.deepEqual(e.map((x) => `${x.kind}:${x.severity}:${x.investigate}`), ['sanction-near-match:watch:false']);
+});
+
+t('a registry record for another entity is not the company (KRAKEN OIL & GAS V LLC for Kraken, 2 Dec)', () => {
+  const kraken = { company: 'Kraken (Payward, Inc.)', jurisdiction: 'United States', role: 'counterparty' as const };
+  assert.equal(sameEntity(kraken.company, 'KRAKEN OIL & GAS V LLC'), false);
+  assert.equal(sameEntity(kraken.company, 'Payward, Inc.'), true);
+  assert.equal(sameEntity('Coinbase Global, Inc.', 'COINBASE GLOBAL, INC.'), true);
+  assert.equal(sameEntity('Circle Internet Financial, LLC', 'Circle Internet Financial, LLC'), true);
+  const k = snapshotFrom(kraken, { sanctions: null, registry: { active: false, legal_name: 'KRAKEN OIL & GAS V LLC' }, filings: null, news: null }, {});
+  assert.equal(k.registryActive, null);
+  assert.equal(k.legalName, null);
+  assert.equal(k.registryOtherName, 'KRAKEN OIL & GAS V LLC');
+  const e = events([k], null);
+  assert.deepEqual(e.map((x) => `${x.kind}:${x.severity}:${x.investigate}`), ['registry-other-name:watch:false']);
+  assert.deepEqual(events([k], [k]), []);
 });
 
 console.log(`\n${passed} passed`);

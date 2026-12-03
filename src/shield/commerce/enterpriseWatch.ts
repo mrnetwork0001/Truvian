@@ -44,6 +44,8 @@ export interface Snapshot {
   sanctionOtherName?: string | null;
   registryActive: boolean | null;
   legalName: string | null;
+  /** Set when the registry answered for another entity ("KRAKEN OIL & GAS V LLC" for Kraken, 2 Dec); its status is then not the company's */
+  registryOtherName?: string | null;
   filingCount: number | null;
   filings: string[];
   newsMentions: string | null;
@@ -54,7 +56,7 @@ export interface Snapshot {
 export interface WatchEvent {
   company: string;
   severity: 'act' | 'watch';
-  kind: 'sanctioned' | 'sanction-near-match' | 'sanction-cleared' | 'registry-inactive' | 'registry-restored' | 'new-filings' | 'news';
+  kind: 'sanctioned' | 'sanction-near-match' | 'sanction-cleared' | 'registry-inactive' | 'registry-restored' | 'registry-other-name' | 'new-filings' | 'news';
   text: string;
   /** Whether it goes to the investigation desk */
   investigate: boolean;
@@ -71,6 +73,18 @@ const asNum = (v: unknown): number | null => {
 export function nameTokens(company: string): string[] {
   const stop = new Set(['inc', 'llc', 'ltd', 'ou', 'plc', 'gmbh', 'corp', 'corporation', 'company', 'co', 'global', 'group', 'holdings', 'the', 'sa', 'ag', 'bv', 'europe', 'financial', 'internet']);
   return company.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !stop.has(w));
+}
+
+/**
+ * Whether a registry's legal name is the watched company: it must share an
+ * identifying word with the company's name and add none of its own, so
+ * "Payward, Inc." and "COINBASE GLOBAL, INC." are the company and
+ * "KRAKEN OIL & GAS V LLC" (another entity, returned for Kraken on 2 Dec) is not.
+ */
+export function sameEntity(company: string, legalName: string): boolean {
+  const ours = new Set(nameTokens(company));
+  const theirs = nameTokens(legalName);
+  return theirs.length > 0 && theirs.every((t) => ours.has(t));
 }
 
 /** Build a snapshot from the four answers' fields (null when an answer is missing). Pure. */
@@ -91,6 +105,9 @@ export function snapshotFrom(w: WatchedCompany, f: {
   const said = f.sanctions ? asBool(f.sanctions.matched) : null;
   const named = matches.filter((m) => { const words = new Set(nameTokens(m)); return tokens.some((t) => words.has(t)); });
   const otherName = said === true && matches.length > 0 && named.length === 0;
+  const legal = typeof f.registry?.legal_name === 'string' && f.registry.legal_name.trim() ? f.registry.legal_name.trim() : null;
+  // A registry record for another entity says nothing about this company: keep its name for a person, drop its status
+  const otherEntity = legal !== null && !sameEntity(w.company, legal);
   return {
     company: w.company,
     jurisdiction: w.jurisdiction,
@@ -98,8 +115,9 @@ export function snapshotFrom(w: WatchedCompany, f: {
     sanctioned: otherName ? null : said,
     sanctionMatches: otherName ? [] : matches,
     sanctionOtherName: otherName ? matches[0]!.slice(0, 160) : null,
-    registryActive: f.registry ? asBool(f.registry.active) : null,
-    legalName: typeof f.registry?.legal_name === 'string' ? f.registry.legal_name : null,
+    registryActive: f.registry && !otherEntity ? asBool(f.registry.active) : null,
+    legalName: otherEntity ? null : legal,
+    registryOtherName: otherEntity ? legal!.slice(0, 160) : null,
     filingCount: f.filings ? asNum(f.filings.filing_count) : null,
     filings: asList(f.filings?.filings).slice(0, 10),
     newsMentions: mentions,
@@ -135,6 +153,10 @@ export function events(now: Snapshot[], before: Snapshot[] | null): WatchEvent[]
     }
     if (p?.registryActive === false && s.registryActive === true) {
       out.push({ company: s.company, severity: 'watch', kind: 'registry-restored', investigate: false, text: `${who} is active in its registry again.` });
+    }
+    if (s.registryOtherName && p?.registryOtherName !== s.registryOtherName) {
+      out.push({ company: s.company, severity: 'watch', kind: 'registry-other-name', investigate: false,
+        text: `${who}: the registry answered for another entity, "${s.registryOtherName}", so its status is not counted; a person should look the company up.` });
     }
     if (p && s.filingCount !== null && p.filingCount !== null && s.filingCount > p.filingCount) {
       const fresh = s.filings.filter((x) => !p.filings.includes(x));
