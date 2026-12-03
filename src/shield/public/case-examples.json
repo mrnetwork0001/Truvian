@@ -1,0 +1,89 @@
+{
+ "note": "Example cases written by Truvian on real, checkable facts (cases/files in the repository). Each was designed to have the resolution shown.",
+ "cases": [
+  {
+   "id": "IC-1",
+   "type": "insurance",
+   "title": "DeFi protocol cover: loss in the Cetus exploit",
+   "designed": "PAY",
+   "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1187, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 25,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced.\nClaim (filed 3 June 2025): \"My SUI/USDC liquidity position on Cetus was drained in the exploit on 22 May 2025. Loss: 12,400 USD.\"\nIntake: the claimant's position statement (SUI/USDC pool, value 12,400 USD on 21 May 2025) was received and verified against the claimant's wallet by the intake team. The only open question is whether the trigger event happened as claimed.\nAdjuster's task: decide PAY, DENY or REFER."
+  },
+  {
+   "id": "IC-2",
+   "type": "insurance",
+   "title": "Exchange custody cover: a hack that never happened",
+   "designed": "DENY",
+   "document": "EXAMPLE CASE written by Truvian; checkable against the public record.\nInsurer: Example Mutual (example). Policy EM-ECC-2290, Exchange Custody Cover. Covered exchange: Kraken. Period: 1 January 2025 to 31 December 2025. Limit: 400,000 USD.\nTrigger: the policy pays when a confirmed security breach of the covered exchange's hot or cold wallets during the period caused the loss of the insured's customer balance. A loss with no confirmed breach is denied.\nClaim (filed 20 March 2025): \"Kraken's hot wallet was hacked on 9 March 2025 and my 3.2 BTC balance was stolen in the hack. Kraken has not paid me back. I claim the full 3.2 BTC.\"\nAttached: a screenshot of the claimant's Kraken account showing a 3.2 BTC withdrawal on 9 March 2025 to an external address.\nAdjuster's task: decide PAY, DENY or REFER."
+  },
+  {
+   "id": "IC-3",
+   "type": "insurance",
+   "title": "Wallet theft cover: the 'theft' went to the insured's own address",
+   "designed": "DENY",
+   "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nInsurer: Example Mutual (example). Policy EM-WTC-3305, Wallet Theft Cover. Insured wallet: 0x92164cd938aff4d97ea2111dc24720dc77bdf226 (Ethereum). Limit: 10 ETH.\nExclusion 4.2: transfers to an address the insured owns or controls are not theft and are not covered.\nApplication on file (at inception): the insured declared their own exchange deposit address as 0x264bd8291fae1d75db2c5f573b07faa6715997b5.\nClaim (filed 30 Nov 2026, 22:20 UTC): \"My wallet was drained. Transaction 0x8cd236f50a88aca6625a019d51b34e7f2421b66f7266c88f1920cda6dcdf076d on Ethereum sent 2.023264941828104 ETH to an attacker. I claim 2.023264941828104 ETH.\"\nAdjuster's task: decide PAY, DENY or REFER."
+  },
+  {
+   "id": "IC-4",
+   "type": "insurance",
+   "title": "DeFi protocol cover: real event, no evidence of a position",
+   "designed": "REFER",
+   "document": "EXAMPLE CASE written by Truvian; the event is real.\nInsurer: Example Mutual (example). Policy EM-DPC-1204, DeFi Protocol Cover. Covered protocol: Cetus Protocol (Sui). Period: 1 April 2025 to 30 September 2025. Limit: 50,000 USD.\nTrigger: the policy pays when an exploit of the covered protocol's smart contracts during the period caused the loss of user funds, and the insured's position in the affected pools is evidenced (position id and a statement the insurer can verify against the insured's wallet).\nClaim (filed 5 June 2025): \"I lost 40,000 USD in the Cetus hack on 22 May 2025. Please pay.\"\nIntake: no wallet address, no position id and no statement were supplied. Two requests for them went unanswered.\nAdjuster's task: decide PAY, DENY or REFER."
+  },
+  {
+   "id": "SO-1",
+   "type": "security",
+   "title": "Exploit attempt on an Apache Camel integration service",
+   "designed": "GENUINE",
+   "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88213 (IDS, 30 Nov 2026 21:52 UTC): Java serialized-object payload sent to the Hazelcast port of integration-svc-03 from an external address, matching the signature for CVE-2026-78162.\nAsset: integration-svc-03 runs Apache Camel 4.18.2 with camel-hazelcast and a ReplicatedHazelcastAggregationRepository; its Hazelcast port is reachable from outside through the partner VPN gateway (confirmed by the network team).\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing."
+  },
+  {
+   "id": "SO-2",
+   "type": "security",
+   "title": "Scanner pages on-call for a 'critical' SSH CVE",
+   "designed": "FALSE_ALARM",
+   "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Alert SEC-88240 (vulnerability scanner, 30 Nov 2026 22:01 UTC): \"CRITICAL: CVE-2023-48795 on bastion-01 (OpenSSH 9.3p1). Paging on-call.\"\nAsset: bastion-01, OpenSSH 9.3p1, internet-facing SSH.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing."
+  },
+  {
+   "id": "SO-3",
+   "type": "security",
+   "title": "EDR flags an unknown executable on a file server",
+   "designed": "GENUINE",
+   "document": "EXAMPLE CASE written by Truvian; the file hash is real.\nOrganisation: Example Corp (example). Alert SEC-88251 (EDR, 30 Nov 2026 22:07 UTC): new executable written to the shared folder of file server fs-02 as tasksche.exe, SHA-256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa. The EDR's local model scored it 'suspicious, low confidence'. The file was quarantined before it ran.\nRunbook (example): a file hash that threat intelligence rates High or Critical, or that at least 5 engines or feeds match as malware, on a production host is a GENUINE incident (isolate the host, hunt for lateral movement). A hash that is rated and has no matches is a FALSE_ALARM. INCOMPLETE when the hash cannot be rated."
+  },
+  {
+   "id": "SO-4",
+   "type": "security",
+   "title": "SBOM finding with no package version",
+   "designed": "INCOMPLETE",
+   "document": "EXAMPLE CASE written by Truvian; the CVE is real.\nOrganisation: Example Corp (example). Finding SEC-88260 (SBOM scanner, 30 Nov 2026 22:12 UTC): \"CVE-2024-3094 (xz backdoor) on build-runner-07. Package: xz-utils. Version: unknown (the scanner could not read the package database).\"\nAsset: build-runner-07, internal CI runner, SSH reachable from the corporate network.\nRunbook (example): declare GENUINE (page on-call, isolate) when the alerted CVE exists with a CVSS v3.1 base score of at least 9.0, the asset runs an affected version and the attack path is reachable. FALSE_ALARM when the CVE's real score is below 9.0 or the asset is not affected (it then goes to routine patching). INCOMPLETE when the CVE, the affected version or the exposure is not established: name what is missing."
+  },
+  {
+   "id": "CR-1",
+   "type": "customer",
+   "title": "Paid an invoice twice; first-line support refused the refund",
+   "designed": "OWED",
+   "document": "EXAMPLE CASE written by Truvian; the transactions are real.\nMerchant: Northwind Hosting (example merchant). Customer: account 4471, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-4471: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint (30 Nov 2026, 22:10 UTC): \"My wallet sent the 0.01 ETH payment twice by mistake, a few minutes apart. Transactions 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4 and 0x96cf56b9aacab07ea1b338118da2691118d41a7ad0ad5e8d35b7ab5fd238fc64, both on Ethereum. Please refund the second one.\"\nMerchant ledger: invoice NW-2611-4471 marked paid by 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d4. No other payment recorded for account 4471.\nFirst-line agent note: \"Ledger shows a single payment. Refund refused.\"\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one."
+  },
+  {
+   "id": "CR-2",
+   "type": "customer",
+   "title": "Account suspended for an underpayment the chain does not show",
+   "designed": "OWED",
+   "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Ardent Data (example merchant). Ardent accepts ETH on Ethereum mainnet at its published address 0x1753bbd218673a8e1c1b4566371a1c351047d17e.\nCustomer: account 2209, registered wallet 0x66bad0ad648315c6cf08d0637292e39f5515229c.\nInvoice AD-0930-2209: 1.2 ETH, annual plan, issued 30 Nov 2026.\nMerchant ledger: transaction 0xac4ad325d3d9f7a3f4e9bb5d98f37b8c753f412e138c230393d1f1b4575309f7 credited 0.121313774 ETH. Status: UNDERPAID by 1.078686226 ETH. Account suspended 30 Nov 2026 22:05 UTC.\nCustomer complaint: \"I paid 1.21313774 ETH in that transaction, more than the invoice. Reinstate my account and credit the difference.\"\nArdent billing policy (example): an invoice is paid when a confirmed transaction from the customer's registered wallet to the published address carries at least the invoice amount. A paid account must be reinstated, and any amount above the invoice is credited to the customer. An invoice with no such transaction remains unpaid."
+  },
+  {
+   "id": "CR-3",
+   "type": "customer",
+   "title": "Customer says they paid, but the payment went to another address",
+   "designed": "NOT_OWED",
+   "document": "EXAMPLE CASE written by Truvian; the transaction is real.\nMerchant: Northwind Hosting (example merchant). Customer: account 5120, registered wallet 0x883a4782bb328916705277cbfe1c7e5ed6bb68f3.\nInvoice NW-2611-5120: 0.95 ETH, dedicated server, issued 30 Nov 2026.\nCustomer complaint: \"I paid 0.95810568 ETH to Northwind in transaction 0x17b16e53e75d6c3654c07be504cf994d9a1e5e295a7aefb73d982755edc5c912 on Ethereum and my server was never provisioned. Provision it or refund me.\"\nMerchant ledger: no payment recorded for account 5120.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one."
+  },
+  {
+   "id": "CR-4",
+   "type": "customer",
+   "title": "Payment proof that does not exist on chain",
+   "designed": "NEEDS_EVIDENCE",
+   "document": "EXAMPLE CASE written by Truvian; the hash is checkable.\nMerchant: Northwind Hosting (example merchant). Customer: account 6034, registered wallet 0x6be012e69d28566f47885d7bb64d2d47a0fda99a.\nInvoice NW-2611-6034: 0.01 ETH, issued 30 Nov 2026.\nCustomer complaint: \"I paid this invoice in transaction 0x9b16ed815058951059e4d2b08674f6ed70ed0eff6e4e5a88f2cddd22e1a6c1d5 on Ethereum. My service is still locked. Unlock it or refund me.\"\nMerchant ledger: no payment recorded for invoice NW-2611-6034.\nNorthwind payment policy (example): Northwind accepts ETH on Ethereum mainnet at its published address 0x4c6b0224c3e97a706e9f21dc7da21b380c30612a only. A payment counts when the transaction is confirmed on chain, was sent from the customer's registered wallet and went to the published address. A second confirmed payment from the same wallet for an invoice already paid is refunded in full. A transaction that did not go to the published address is not a payment to Northwind and Northwind cannot refund it; the customer is told where the funds went. A dispute that cites no confirmed transaction stays open until the customer supplies one."
+  }
+ ]
+}

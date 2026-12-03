@@ -4,6 +4,8 @@
  *   POST /api/diligence      counterparty due diligence report (PROCEED / REVIEW / DECLINE)
  *   POST /api/investigate    enterprise decision assurance: the agent reads a decision brief,
  *                            investigates, and writes the case; rules decide
+ *   POST /api/case           the Case Desk: an insurance claim, a security alert or a customer dispute,
+ *                            investigated with facts bought from Telegraph; Hunyuan resolves (Tencent #30, #31, #33)
  *   POST /api/verify-work    independent verification of an agent's deliverable
  *                            (ACCEPTED / REJECTED / INCOMPLETE / REVIEW)
  *   GET  /api/work/:id       a stored, signed work memo
@@ -21,6 +23,7 @@ import { llmInfo, LlmUnavailableError } from './commerce/llm.js';
 import { FREE, type CommerceService, type Sale } from './commerce/service.js';
 import type { StoredWork } from './commerce/store.js';
 import { normalizeVerifyRequest, VerifyInputError } from './commerce/verifyWork.js';
+import { CaseInputError, normalizeCaseDeskRequest } from './commerce/caseDesk.js';
 
 export interface CommerceRouteDeps<A extends { admitted: boolean; paid?: unknown }> {
   admit(req: FastifyRequest, reply: FastifyReply): Promise<A>;
@@ -101,6 +104,17 @@ export function registerCommerceRoutes<A extends { admitted: boolean; paid?: unk
     return sell(req, reply, () => service.investigate(parsed));
   });
 
+  app.post('/api/case', async (req, reply) => {
+    let parsed;
+    try {
+      parsed = normalizeCaseDeskRequest(req.body ?? {});
+    } catch (err) {
+      if (err instanceof CaseInputError) return reply.status(400).send({ error: 'INVALID_INPUT', message: err.message });
+      throw err;
+    }
+    return sell(req, reply, () => service.caseDesk(parsed));
+  });
+
   app.post('/api/verify-work', async (req, reply) => {
     let parsed;
     try {
@@ -122,7 +136,7 @@ export function registerCommerceRoutes<A extends { admitted: boolean; paid?: unk
   app.get('/api/works', async (req) => {
     const q = (req.query ?? {}) as Record<string, unknown>;
     const limit = Number(q.limit);
-    const kinds = ['due-diligence', 'investigation', 'work-verification'] as const;
+    const kinds = ['due-diligence', 'investigation', 'work-verification', 'case-investigation'] as const;
     const kind = kinds.find((k) => k === q.kind);
     return { works: service.store.recent(Number.isFinite(limit) && limit > 0 ? Math.min(50, Math.floor(limit)) : 12, kind) };
   });

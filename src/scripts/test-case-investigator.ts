@@ -7,6 +7,7 @@ import { strict as assert } from 'node:assert';
 import { BLOCKED_INTENTS, BLOCKED_MINER_IDS } from '../shield/telegraph.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { normalizeCaseDeskRequest } from '../shield/commerce/caseDesk.js';
 import {
   CaseInputError, INTENT_MENU, caseBrief, excludedMiner, MAX_ASKS_PER_CASE, MAX_FOLLOW_UPS, followUpSystem, inconclusive, questionKey, RESOLUTIONS, evidenceText, llmUsd, normalizeCase, planSystem, readPlan, readResolution, resultsTable, runCheck, same, summarize,
   type ArmResult, type BoughtFact, type CaseResult,
@@ -146,6 +147,16 @@ t('cost and scoring: hy4 list price, cost per resolved case, fixed and broken ca
   assert.equal(s.costPerResolvedCase.alone, 0.0015);
   assert.equal(s.costPerResolvedCase.withTelegraph, 0.033);
   assert.match(resultsTable([r('A', false, true)]), /\| A \| customer \| OWED \| none wrong \| none right \|/);
+});
+
+t('the Case Desk takes an insurance, security or customer case of 60 to 6000 characters, and titles it from the first line when no title is given', () => {
+  const doc = 'Claim: our wallet lost 10 ETH in transaction 0xabc. Policy: theft to an address the insured controls is not covered.';
+  const c = normalizeCaseDeskRequest({ type: 'insurance', document: doc });
+  assert.equal(c.type, 'insurance');
+  assert.equal(c.title, doc.slice(0, 80));
+  assert.throws(() => normalizeCaseDeskRequest({ type: 'legal', document: doc }), /insurance, security or customer/);
+  assert.throws(() => normalizeCaseDeskRequest({ type: 'security', document: 'too short' }), /at least 60 characters/);
+  assert.throws(() => normalizeCaseDeskRequest({ type: 'security', document: 'x'.repeat(6001) }), /at most 6000/);
 });
 
 console.log(`\n${passed} passed`);

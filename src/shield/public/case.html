@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Truvian Case Desk · Insurance claims and security alerts, decided on evidence</title>
+<meta name="description" content="Paste an insurance claim, a security alert or a customer dispute. Tencent Hunyuan plans the facts it needs, Telegraph's specialist miners supply them, fixed rules check the claim, and you get a signed decision with receipts.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Truvian Case Desk · Claims and alerts decided on evidence">
+<meta property="og:description" content="Hunyuan plans, Telegraph miners answer, fixed rules check: PAY, DENY or REFER for a claim; GENUINE, FALSE ALARM or INCOMPLETE for an alert. Signed, with receipts.">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./desk.css">
+<link rel="stylesheet" href="./footer.css">
+<style>
+  .decision.ok { --c: var(--ok); }
+  .decision.bad { --c: var(--reject); }
+  .decision.mid { --c: var(--review); }
+  .decision.ok .word, .decision.bad .word, .decision.mid .word { animation: press-sm .5s cubic-bezier(.2,.8,.2,1) both; }
+  .sev.holds { --c: var(--ok); }
+  .sev.contradicted { --c: var(--reject); }
+  .sev.unverified { --c: var(--bone-faint); }
+  textarea#document { width: 100%; min-height: 15rem; resize: vertical; background: var(--ink-2); color: var(--bone); border: 1px solid var(--rule); padding: .9rem 1rem; font: 400 .8rem/1.55 var(--mono); }
+  .typepick { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .typepick label { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid var(--rule); padding: .45rem .8rem; font: 500 .74rem/1 var(--mono); color: var(--bone-dim); cursor: pointer; text-transform: uppercase; letter-spacing: .06em; }
+  .typepick input { accent-color: var(--gold); }
+  .reasons li { margin: .35rem 0; color: var(--bone-dim); font-size: .9rem; line-height: 1.5; }
+  .recent li { font: 400 .74rem/1.6 var(--mono); color: var(--bone-dim); margin: .35rem 0; }
+  .recent a { color: var(--bone); text-decoration-color: var(--gold); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <div class="header-left">
+      <h1 class="brand"><a href="/"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian Shield" width="588" height="176"></a></h1>
+    </div>
+    <div class="header-right">
+      <div class="badge-row">
+        <span class="badge">Telegraph Season II · Apps &amp; Agents</span>
+        <a href="https://github.com/mrnetwork0001/Truvian/blob/main/cases/README.md" target="_blank" rel="noopener">how it was measured</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/preflight">the other desks</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/caseDesk.ts" target="_blank" rel="noopener">the code</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="check-section" aria-labelledby="cd-heading">
+      <h2 id="cd-heading" class="section-label"><span class="n">06</span> · Case Desk · Tencent #31 insurance claims · #33 security operations · #30 disputes</h2>
+      <p class="desk-title">Decide the claim on <span class="accent">evidence,</span> not on the story.</p>
+      <p class="section-note">Paste an insurance claim, a security alert or a customer dispute, with the policy or runbook it is decided under. <b>Tencent Hunyuan</b> plans which facts the decision turns on, Truvian buys each one from Telegraph's ranked specialist miners (transaction lookups, CVE scores, malware and threat intelligence, fact-checks, news), fixed rules check what the case asserts against them, and Hunyuan writes the resolution. Every fact comes with its miner, cost and a public signal; the memo is signed.</p>
+
+      <div class="presets" aria-label="Example cases">
+        <span class="presets-label">Try one</span>
+        <span id="fixtures"></span>
+      </div>
+
+      <form id="cd-form" novalidate>
+        <div class="field wide">
+          <label>case type</label>
+          <div class="typepick" role="radiogroup">
+            <label><input type="radio" name="type" value="insurance" checked> insurance claim · PAY / DENY / REFER</label>
+            <label><input type="radio" name="type" value="security"> security alert · GENUINE / FALSE ALARM / INCOMPLETE</label>
+            <label><input type="radio" name="type" value="customer"> customer dispute · OWED / NOT OWED / NEEDS EVIDENCE</label>
+          </div>
+        </div>
+        <div class="field wide">
+          <label for="title">title <span class="label-hint">(optional)</span></label>
+          <input id="title" name="title" type="text" maxlength="120" autocomplete="off">
+        </div>
+        <div class="field wide">
+          <label for="document">the case <span class="label-hint">- what is claimed or alerted, the identifiers to check (transaction hash, CVE, file hash, domain), and the policy or runbook</span></label>
+          <textarea id="document" name="document" maxlength="6000" spellcheck="false"></textarea>
+        </div>
+        <div class="field submit-field">
+          <button id="submit-btn" type="submit">Investigate</button>
+        </div>
+        <p id="form-error" class="form-error wide" role="alert" hidden></p>
+      </form>
+      <p class="note-testnet">A case takes 20 to 90 seconds. Telegraph Season II settles on testnet: each answer is about $0.01 in test USDC from Shield's escrow on Ethereum Sepolia, at most $0.10 per case. Same free allowance as the other desks (5 runs a day), then $0.05 per run over x402 on Base Sepolia. The examples are cases written by Truvian on real, checkable facts.</p>
+    </section>
+
+    <section id="out" class="report hidden" aria-live="polite">
+      <h2 class="section-label">Decision</h2>
+      <div id="decision" class="decision"><div class="word pending">working…</div></div>
+      <div id="costline" class="costline"></div>
+      <ul id="reasons" class="reasons"></ul>
+
+      <h3 class="section-label">Facts bought from Telegraph</h3>
+      <table class="grid"><thead><tr><th>question</th><th>answer</th><th>miner · cost · signal</th></tr></thead><tbody id="facts"><tr><td colspan="3" class="pending">planning and buying the facts…</td></tr></tbody></table>
+
+      <h3 class="section-label">Checks</h3>
+      <table class="grid"><thead><tr><th>result</th><th>what the case asserts, against the bought fact</th></tr></thead><tbody id="checks"></tbody></table>
+
+      <div id="sig" class="sigbox hidden"></div>
+    </section>
+
+    <section class="how-section">
+      <h2 class="section-label">Recent cases</h2>
+      <ul id="recent" class="recent"><li class="pending">loading…</li></ul>
+      <p class="how-footnote">For agents: <span class="mono">POST /api/case</span> with <span class="mono">{"type":"insurance","document":"…"}</span> (type insurance, security or customer). The reply is the signed memo; <span class="mono">GET /api/work/&lt;id&gt;</span> returns it again and <span class="mono">POST /api/memo/verify</span> checks it. Measured on 12 example cases: 9 right with Telegraph's facts, 4 for Hunyuan alone (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/cases/README.md" target="_blank" rel="noopener">cases/README.md</a>).</p>
+    </section>
+  </main>
+
+  <p class="mini-foot"><span>Telegraph Season II · devnode · test USDC</span><a href="/docs">Docs</a><a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">Source</a><a href="/">Home</a></p>
+
+</div>
+<footer class="site-foot">
+  <div class="foot-wrap foot-grid">
+    <div class="foot-brand-col">
+      <a class="foot-brand" href="/"><img class="foot-logo" src="/brand/truvian-header.png" alt="Truvian Shield" width="588" height="176"></a>
+      <p class="foot-desc">Truvian decides before money moves. It buys evidence from Telegraph's ranked specialist miners, checks every answer against the chain, and returns a signed memo with the cost and a receipt for each answer. Twelve desks serve trading agents, exchanges, funds, custodians, prediction markets, businesses, advertisers and other AI agents, on EVM chains and Solana, paid over x402 on Base and Monad or through Virtuals ACP.</p>
+      <div class="foot-social">
+        <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener" aria-label="Truvian on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+        <a href="https://x.com/Telegraphprotoc" target="_blank" rel="noopener" aria-label="Telegraph Protocol on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot-col" aria-label="Shield">
+      <h4>Shield</h4>
+      <ul>
+        <li><a href="/preflight?desk=trade">Token preflight</a></li>
+        <li><a href="/preflight?desk=listing">Listing review</a></li>
+        <li><a href="/preflight?desk=holdings">Holdings proof</a></li>
+        <li><a href="/preflight?desk=settlement">Settlement on Solana</a></li>
+        <li><a href="/resolve">Market resolution</a></li>
+        <li><a href="/case">Case Desk: claims and alerts</a></li>
+        <li><a href="/app">Season I pre-sign check</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Telegraph">
+      <h4>Telegraph</h4>
+      <ul>
+        <li><a href="https://anjoman.ai" target="_blank" rel="noopener">Anjoman</a></li>
+        <li><a href="https://anjoman.ai/docs" target="_blank" rel="noopener">Telegraph docs</a></li>
+        <li><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">Our miner on the node</a></li>
+        <li><a href="https://x.com/Telegraphprotoc" target="_blank" rel="noopener">@Telegraphprotoc</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Resources">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/docs/roadmap">Roadmap</a></li>
+        <li><a href="/media-kit/">Media kit</a></li>
+        <li><a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://miner.truvian.xyz" target="_blank" rel="noopener">Truvian miner</a></li>
+        <li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/evaluator" target="_blank" rel="noopener">Evaluator adapters</a></li>
+        <li><a href="/api/stats">Live stats</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<!-- phones and tablets (900px and below): the desks are a bottom bar -->
+<nav class="deskbar" id="deskbar" aria-label="Desks">
+  <a class="db-item" href="/preflight?desk=trade" data-mode="trade"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trade</span></a>
+  <a class="db-item" href="/preflight?desk=listing" data-mode="listing"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="3" width="15" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Listing</span></a>
+  <a class="db-item" href="/preflight?desk=holdings" data-mode="holdings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg><span>Holdings</span></a>
+  <a class="db-item" href="/preflight?desk=settlement" data-mode="settlement"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><span>Settle</span></a>
+  <a class="db-item" href="/resolve"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M7.5 20h9M5 7.5h14"/><path d="M5 7.5l-2.6 6.2a2.6 2.6 0 0 0 5.2 0z"/><path d="M19 7.5l-2.6 6.2a2.6 2.6 0 0 0 5.2 0z"/></svg><span>Resolve</span></a>
+</nav>
+<script src="./theme.js"></script>
+<script src="./wallet.js"></script>
+<script src="./pay.js"></script>
+<script src="./case.js"></script>
+</body>
+</html>

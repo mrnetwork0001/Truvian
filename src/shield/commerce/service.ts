@@ -7,6 +7,7 @@ import { signAnyMemo } from '../memo.js';
 import { runDiligence, type DiligenceEvents, type DiligenceRequest } from './diligence.js';
 import { runInvestigation, type InvestigateRequest } from './investigate.js';
 import { runVerifyWork, type VerifyEvents, type VerifyWorkRequest } from './verifyWork.js';
+import { runCaseDesk, type CaseDeskRequest } from './caseDesk.js';
 import type { AnyWorkMemo, Channel, Ledger, LedgerEntry, StoredWork, WorkStore } from './store.js';
 
 /** How the job was sold. The price is booked only once the payment settled. */
@@ -23,6 +24,7 @@ export interface CommerceService {
   diligence(req: DiligenceRequest, events?: DiligenceEvents): Promise<StoredWork>;
   verify(req: VerifyWorkRequest, events?: VerifyEvents): Promise<StoredWork>;
   investigate(req: InvestigateRequest): Promise<StoredWork>;
+  caseDesk(req: CaseDeskRequest): Promise<StoredWork>;
   /** Book a stored job once its sale is known (after the payment settled, or as free) */
   book(stored: StoredWork, sale: Sale): LedgerEntry;
   store: WorkStore;
@@ -41,6 +43,7 @@ function telegraphOf(m: AnyWorkMemo): { usd: number; requests: number } {
 }
 
 function llmOf(m: AnyWorkMemo): { tokens: number | null; model: string | null } {
+  if (m.kind === 'case-investigation') return { tokens: m.llm.totalTokens ?? null, model: `${m.llm.provider}/${m.llm.model}` };
   if (m.kind === 'investigation') return { tokens: m.llm?.totalTokens ?? null, model: m.llm ? `${m.llm.provider}/${m.llm.model}` : null };
   if (m.kind === 'work-verification') return { tokens: m.extraction?.totalTokens ?? null, model: m.extraction ? `${m.extraction.provider}/${m.extraction.model}` : null };
   return { tokens: null, model: null };
@@ -58,6 +61,7 @@ export function createCommerceService(deps: CommerceDeps): CommerceService {
     diligence: async (req, events) => seal(await runDiligence(req, events)),
     verify: async (req, events) => seal(await runVerifyWork(req, events)),
     investigate: async (req) => seal(await runInvestigation(req)),
+    caseDesk: async (req) => seal(await runCaseDesk(req)),
     book(stored, sale) {
       const t = telegraphOf(stored.memo);
       const l = llmOf(stored.memo);

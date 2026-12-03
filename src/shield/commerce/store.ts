@@ -16,8 +16,9 @@ import type { Hex } from 'viem';
 import type { DiligenceMemo } from './diligence.js';
 import type { InvestigationMemo } from './investigate.js';
 import type { WorkMemo } from './verifyWork.js';
+import type { CaseMemo } from './caseDesk.js';
 
-export type AnyWorkMemo = DiligenceMemo | InvestigationMemo | WorkMemo;
+export type AnyWorkMemo = DiligenceMemo | InvestigationMemo | WorkMemo | CaseMemo;
 
 export interface StoredWork {
   id: string;
