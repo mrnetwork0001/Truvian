@@ -1,0 +1,52 @@
+/* Truvian: the docs menu under every header's "Docs" link (docs-menu.js). */
+.dm { position: relative; display: inline-flex; align-items: center; }
+.dm .dm-trigger { display: inline-flex; align-items: center; gap: .4em; }
+.dm .dm-trigger::before {
+  content: ""; order: 2; width: .38em; height: .38em; margin-top: -.18em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .7; transition: transform .2s ease;
+}
+.dm.dm-open .dm-trigger::before { transform: rotate(225deg); margin-top: .18em; }
+
+.dm-panel {
+  position: absolute; top: calc(100% + 14px); left: -1rem; z-index: 60;
+  width: min(820px, calc(100vw - 2rem)); padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--ink); border: 1px solid var(--rule); box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  text-transform: none; letter-spacing: normal;
+}
+.dm-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 15px; } /* keeps hover across the gap */
+.dm.dm-right .dm-panel { left: auto; right: -1rem; }
+.dm.dm-open .dm-panel { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease; }
+
+.dm-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: .8rem; margin-bottom: .9rem; border-bottom: 1px solid var(--rule-soft); }
+.dm-k { font: 500 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.dm-panel a.dm-all { font: 500 .62rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); text-decoration: none; border: 0; padding: 0; }
+.dm-panel a.dm-all::after { display: none; }
+.dm-panel a.dm-all:hover { color: var(--gold); }
+
+.dm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.dm-label { margin: 0 0 .35rem; font: 500 .58rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--bone-faint); }
+.dm-group { display: flex; flex-direction: column; border-left: 1px solid var(--rule-soft); padding-left: .7rem; }
+.dm-panel a.dm-item {
+  display: block; margin-left: calc(-.7rem - 1px); padding: .42rem .6rem .42rem .7rem;
+  border: 0; border-left: 1px solid transparent; text-decoration: none; color: var(--bone);
+  font: 400 .86rem/1.25 var(--sans); letter-spacing: -.005em; text-transform: none;
+}
+.dm-panel a.dm-item::after { display: none; }
+.dm-panel a.dm-item:hover, .dm-panel a.dm-item:focus-visible { border-left-color: var(--gold); background: var(--tint-faint); color: var(--bone); outline: none; }
+.dm-panel a.dm-item[aria-current="page"] { border-left-color: var(--gold); color: var(--gold-soft); }
+.dm-t { display: block; }
+.dm-b { display: block; margin-top: .18rem; font: 400 .72rem/1.35 var(--sans); color: var(--bone-faint); }
+
+@media (max-width: 1100px) { .dm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: the header links hide or move to the drawer, so no panel */
+@media (max-width: 900px) { .dm-panel { display: none; } .dm .dm-trigger::before { display: none; } }
+
+/* landing phone drawer: Docs opens to the full list */
+.mdocs > summary { list-style: none; cursor: pointer; justify-content: space-between; }
+.mdocs > summary::-webkit-details-marker { display: none; }
+.mdocs > summary::after { content: "+"; font: 300 1.2rem/1 var(--mono); color: var(--bone-faint); }
+.mdocs[open] > summary::after { content: "\2212"; }
+.mdocs .mdocs-label { margin-top: .9rem; }

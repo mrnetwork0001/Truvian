@@ -99,6 +99,7 @@ export function renderDocsPage(groups: DocGroup[], slug: string, article: string
     <nav class="dlinks" aria-label="Site">
       <a href="/preflight">Desks</a>
       <a href="/resolve">Resolve</a>
+      <a href="/case">Case</a>
       <a href="/api/stats">Stats</a>
       <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
     </nav>
