@@ -96,7 +96,9 @@ registered in [`src/shield/server.ts`](../../../src/shield/server.ts) only when
   suppliers are real companies screened for the example.
 - **Published 2 Dec:** the plugin was imported into Coze, all seven tools passed
   Coze's test runs with live paid asks, and the Truvian Fact Desk agent built
-  on it was submitted to the Coze Agent Store (in review on 2 Dec). Coze needed two changes to
+  on it was submitted to the Coze Agent Store on 2 Dec 17:50 UTC (bot id
+  7714722954739597317). Still "Under review" in Coze on 3 Dec; the store page,
+  https://www.coze.com/store/agent/7714722954739597317, opens once Coze approves it. Coze needed two changes to
   the file: no OpenAPI security block (it sets `X-Api-Key` at plugin level) and a
   description within 50 characters. Tool calls end at about a minute in Coze, so
   a miner gets at most 45 s and a recovery starts only in the first 15 s.

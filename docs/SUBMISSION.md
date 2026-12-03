@@ -200,6 +200,7 @@ https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1Zo
 https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md
 https://github.com/mrnetwork0001/Truvian/blob/main/docs/FRONTIER-COMPARISON.md
 https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK
+https://www.coze.com/store/agent/7714722954739597317 (Coze Agent Store; submitted 2 Dec, live once Coze's review passes)
 https://adp.tencentcloud.com/webim_exp/#/chat/sWwWES
 https://truvian.xyz/case
 https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11
