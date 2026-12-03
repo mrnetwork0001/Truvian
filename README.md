@@ -671,7 +671,7 @@ The Season I runbook is kept at the bottom of [`telegraph/REGISTRATION.md`](tele
 
 ## License
 
-`package.json` declares the ISC (Internet Systems Consortium) license; the repository has no LICENSE file yet. The Truvian name and logo belong to the author.
+[ISC](LICENSE) (Internet Systems Consortium), as `package.json` declares. The Truvian name and logo are not covered by it; they belong to the author.
 
 ---
 
