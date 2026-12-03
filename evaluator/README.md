@@ -32,8 +32,8 @@ champions again.
 
 | Folder | Intent | Registration | Result |
 |---|---|---|---|
-| [`adapter/`](adapter/) | `SMART_CONTRACT_AUDIT` | id **312**, Nov 29 ([explorer](https://anjoman.ai/dashboard/explore/wasm/312)) | **Champion**: first Canonical adapter on the MiniCheck foundation, 79.31% of 29 hidden pairs (floor 70%). Before the foundation change, id 187 was champion at 83.33% of 30 (Nov 22 to 27) |
-| [`adapter-crl/`](adapter-crl/) | `CORPORATE_REGISTRY_LOOKUP` | id **316**, Nov 29 ([explorer](https://anjoman.ai/dashboard/explore/wasm/316)) | **Champion**: first Canonical adapter on the MiniCheck foundation, 76.67% of 30 hidden pairs. Before the change, id 242 was champion at 76.67% of 30 (Nov 25 to 27) |
+| [`adapter/`](adapter/) | `SMART_CONTRACT_AUDIT` | id **312**, Nov 29 ([explorer](https://anjoman.ai/dashboard/explore/wasm/312)) | **Champion from 29 Nov to 2 Dec**, then replaced by another team's 668 at 100%: first Canonical adapter on the MiniCheck foundation, 79.31% of 29 hidden pairs (floor 70%). Before the foundation change, id 187 was champion at 83.33% of 30 (Nov 22 to 27) |
+| [`adapter-crl/`](adapter-crl/) | `CORPORATE_REGISTRY_LOOKUP` | id **316**, Nov 29 ([explorer](https://anjoman.ai/dashboard/explore/wasm/316)) | **Champion from 29 Nov to 2 Dec**, then replaced by another team's 665 at 83.33%: first Canonical adapter on the MiniCheck foundation, 76.67% of 30 hidden pairs. Before the change, id 242 was champion at 76.67% of 30 (Nov 25 to 27) |
 | [`adapter-oer/`](adapter-oer/) | `OPTIMAL_EXECUTION_ROUTE` | id 209, Nov 23 ([`/api/wasm/209`](https://devnode.telegraphprotocol.com/api/wasm/209)) | Pending (`awaiting_compatible_material` at 12:44 UTC); 96.67% of our 240 held-out pairs. No adapter had held this intent: three earlier ones had unreachable executors and one ordered 10 of the node's 15 public pairs |
 
 Our miner does not serve `OPTIMAL_EXECUTION_ROUTE`, so that adapter never
