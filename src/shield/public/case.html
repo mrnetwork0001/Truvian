@@ -34,6 +34,9 @@
   .reasons li { margin: .35rem 0; color: var(--bone-dim); font-size: .9rem; line-height: 1.5; }
   .recent li { font: 400 .74rem/1.6 var(--mono); color: var(--bone-dim); margin: .35rem 0; }
   .recent a { color: var(--bone); text-decoration-color: var(--gold); }
+  #facts-table td:first-child { width: 34%; }
+  #facts-table td:nth-child(2) { width: 44%; word-break: break-word; }
+  .typepick { margin-bottom: .6rem; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -100,7 +103,7 @@
       <ul id="reasons" class="reasons"></ul>
 
       <h3 class="section-label">Facts bought from Telegraph</h3>
-      <table class="grid"><thead><tr><th>question</th><th>answer</th><th>miner · cost · signal</th></tr></thead><tbody id="facts"><tr><td colspan="3" class="pending">planning and buying the facts…</td></tr></tbody></table>
+      <table class="grid" id="facts-table"><thead><tr><th>question</th><th>answer</th><th>miner · cost · signal</th></tr></thead><tbody id="facts"><tr><td colspan="3" class="pending">planning and buying the facts…</td></tr></tbody></table>
 
       <h3 class="section-label">Checks</h3>
       <table class="grid"><thead><tr><th>result</th><th>what the case asserts, against the bought fact</th></tr></thead><tbody id="checks"></tbody></table>
