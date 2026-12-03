@@ -4,7 +4,7 @@
 import { launch, sleep } from "./cdp.mjs";
 
 const BASE = process.env.BASE || "https://truvian.xyz";
-const PAGES = ["/", "/preflight", "/preflight?m=Py5ehwTL", "/preflight?desk=settlement", "/preflight?desk=holdings", "/preflight?desk=listing", "/resolve", "/resolve?r=UnLKfa5v", "/app", "/investors", "/docs", "/docs/api", "/docs/roadmap", "/docs/limits", "/docs/results", "/docs/miner", "/docs/evaluators", "/docs/investors"];
+const PAGES = ["/", "/case", "/case?c=dTLRmqXq", "/preflight", "/preflight?m=Py5ehwTL", "/preflight?desk=settlement", "/preflight?desk=holdings", "/preflight?desk=listing", "/resolve", "/resolve?r=UnLKfa5v", "/app", "/investors", "/docs", "/docs/api", "/docs/roadmap", "/docs/limits", "/docs/results", "/docs/miner", "/docs/evaluators", "/docs/investors"];
 let bad = 0;
 for (const [w, h] of [[1440, 900], [390, 844]]) {
   const b = await launch({ width: w, height: h });

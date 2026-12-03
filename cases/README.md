@@ -1,5 +1,7 @@
 # Case investigator: Hunyuan + Telegraph (Tencent use cases #30, #31, #33)
 
+**Live since 3 Dec 2026 as the Case Desk:** https://truvian.xyz/case (page) and `POST /api/case` with `{type, document}` run the same planning, buying, checking and resolving ([`src/shield/commerce/caseDesk.ts`](../src/shield/commerce/caseDesk.ts)) for anyone, with at most $0.10 of Telegraph answers per case, and return a signed memo stored like the other desks' work (`GET /api/work/<id>`). The 12 example cases below are one click away on the page. First live run: [`dTLRmqXq`](https://truvian.xyz/case?c=dTLRmqXq), IC-2, DENY in 69 s for $0.04. `npx tsx src/scripts/case-desk-try.ts IC-3 SO-3` runs cases through the same code path from the command line.
+
 A case investigator that reads a customer dispute, an insurance claim or a
 security alert, decides which facts the resolution turns on, buys those facts
 from Telegraph's ranked miners, checks what the case asserts against them, and
