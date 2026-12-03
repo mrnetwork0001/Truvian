@@ -6,6 +6,8 @@ Its evaluation pool then held 378 eligible rows from 4 contributors, above
 the node's minimum of 3, so with no incumbent an adapter needs to rank at
 least 70% of 30 hidden pairs correctly to take the seat.
 
+**Latest, 2026-12-03:** after the 27 Nov foundation change, v5 (registration 312) was the first champion on the MiniCheck foundation from 29 Nov (79.31% of 29 hidden pairs) until 2 Dec 16:16 UTC, when registration 668 from another team took the seat at 100% (`/api/wasm/312`: `superseded`). The status lines below are the history.
+
 **Status, 2026-11-22 12:55 UTC: v3 was registered as id 187** (tx
 `0x98544a4f…3dce4b`, package URL pinned to commit `ba67924`), after it
 ordered 13 of the 15 public pairs the node sent v2, the best possible on

@@ -16,6 +16,8 @@ any pair was scored: their executors refused the node's batch request
 pool holds 41 eligible rows from one submitter. With no incumbent, an
 adapter needs 11 of 15 public pairs and at least 70% on the hidden sample.
 
+**Latest, 2026-12-03:** after the 27 Nov foundation change, v5 (registration 316) was the first champion on the MiniCheck foundation from 29 Nov (76.67% of 30 hidden pairs) until 2 Dec 19:14 UTC, when registration 665 from another team took the seat at 83.33% against 316's 80.00% in that round (`/api/wasm/316`: `superseded`). The status lines below are the history.
+
 **Status, 2026-11-25 09:24 UTC: v3 (registration 242) is the champion, 76.67% on 30 hidden pairs.** Earlier: **v1 registered as id 227** on 2026-11-24 06:45 UTC (tx
 `0xbc9ca0592f72fb292ebf2883f53aff21d4592f48793a53513024cc0687c5bf21`,
 package URL pinned to commit `0e4dc56`, runnable URL

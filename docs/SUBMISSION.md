@@ -33,8 +33,8 @@ Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engin
 
 | Module | What it judges | Code |
 | --- | --- | --- |
-| **312** | `SMART_CONTRACT_AUDIT`: LoRA adapter on the MiniCheck foundation, champion (79.31% of the node's 29 hidden pairs) | `evaluator/adapter/` |
-| **316** | `CORPORATE_REGISTRY_LOOKUP`: LoRA adapter on the MiniCheck foundation, champion (76.67% of 30) | `evaluator/adapter-crl/` |
+| **312** | `SMART_CONTRACT_AUDIT`: LoRA adapter on the MiniCheck foundation, first champion on the MiniCheck foundation, 29 Nov to 2 Dec (79.31% of the node's 29 hidden pairs; replaced on 2 Dec by 668 at 100%) | `evaluator/adapter/` |
+| **316** | `CORPORATE_REGISTRY_LOOKUP`: LoRA adapter on the MiniCheck foundation, first champion on the MiniCheck foundation, 29 Nov to 2 Dec (76.67% of 30; replaced on 2 Dec by 665 at 83.33%) | `evaluator/adapter-crl/` |
 
 ---
 
@@ -175,7 +175,7 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 - Sales with both receipts: https://truvian.xyz/monad/v1/ledger, https://truvian.xyz/api/business
 - Acceptor job 10, every transaction: https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
 - Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234, https://devnode.telegraphprotocol.com/api/miners/6266, https://devnode.telegraphprotocol.com/api/miners/6267
-- Champion evaluators: https://anjoman.ai/dashboard/explore/wasm/312, https://anjoman.ai/dashboard/explore/wasm/316
+- Evaluators (champions 29 Nov to 2 Dec): https://anjoman.ai/dashboard/explore/wasm/312, https://anjoman.ai/dashboard/explore/wasm/316
 - Judges' table, with a run, check, break and reproduce step for each part: https://github.com/mrnetwork0001/Truvian#readme
 
 ### Short public summary
@@ -185,7 +185,7 @@ Truvian Shield decides before money moves. Twelve desks buy each fact from Teleg
 - **The desks:** token preflight, listing review, holdings proof, settlement, market resolution, decision investigation, agent work verification, due diligence, and three watch agents.
 - **Missions served:** Web3 Native and DeFi, Exchange, Asset Management, Model Economy and Legal.
 - **Partner use cases:** Tencent Hunyuan is the agent model; ByteDance's Seed and Seedream make checked ad campaigns and rewrite outdated ads; Virtuals ACP sells any Telegraph answer to other agents; OpenClaw and Hermes agents install Telegraph through an MCP server and skills; Monad (x402 sales and a paying watch agent); NVIDIA (a translation miner on Nemotron, a NeMo Agent Toolkit agent buying from Telegraph (#23), and a benchmark of one translation task on NVIDIA, Tencent and ByteDance models with cost per fulfilled task (#22, #25, #32, #38)); ByteDance localisation of ads and listings into three markets, checked (#35, #36); a Hunyuan case investigator for customer disputes, insurance claims and security alerts (Tencent #30, #31, #33); RPC assurance across 26 public endpoints on three chains, and miner 6194 written up as a data provider (P2P.org #48, #49); network intelligence for retail and pharmacy estates on simulated Statseeker-format telemetry, with Truvian's own SLA and credit engine (Statseeker #39, #40, #41, #42, #44); stablecoin treasury, cross-chain settlement and ERC-8183 evaluated commerce (Ethereum #51, #54, #53). Added in the 48-hour extension: Statseeker capacity and capital allocation (#43, completing #39-#44); NVIDIA GPU fleet economics with hourly power allocation (#24, Mission 12), predictive maintenance (#26), PCB inspection (#27) and a robot fleet that buys the missing check mid-task (#28, Mission 11); P2P.org reward assurance on its 686 real Lido validators, staking allocation and incident intelligence (#45, #46, #47); nine real tokenised funds marked in signed memos (Ethereum #52, Mission 03) and an ERC-8004 marketplace, with Truvian registered as agent 11510 (#50); a Coze plugin, Tencent ADP tools with three Hunyuan agents and a Minds skill on one live route, published on all three platforms on 2 Dec (#34, #29, #57); an Alibaba trade desk on real tariffs, Qwen-written (#58, Mission 08); a Solana x402 gateway; and Missions 04 (five-jurisdiction legal pack), 05 (priced country brief), 06 (site days-to-impact), 07 (embeddable consumer check) and 15 (verified purchase agent). Full list, numbered as in the team's use cases: README, Sponsor use cases.
-- **Same repository:** four miners and two champion evaluators.
+- **Same repository:** four miners and two evaluators that held champion seats from 29 Nov to 2 Dec.
 - **Try it:** https://truvian.xyz, no wallet needed.
 - **Contribute:** https://github.com/mrnetwork0001/Truvian
 
