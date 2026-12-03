@@ -84,7 +84,7 @@
   <div><dt>Open a case on the page</dt><dd><code>/case?c=&lt;id&gt;</code> (the page switches to it after a run)</dd></div>
   <div><dt>The stored memo</dt><dd><code>GET /api/work/&lt;id&gt;</code></dd></div>
   <div><dt>Latest cases</dt><dd><a href="/api/works?kind=case-investigation&amp;limit=20">/api/works?kind=case-investigation</a> (up to 50)</dd></div>
-  <div><dt>Check a signature</dt><dd><code>POST /api/memo/verify</code> with <code>{memo, signature}</code>; the page's <b>Verify signature</b> button does this</dd></div>
+  <div><dt>Check a signature</dt><dd><code>POST /api/memo/verify</code> with <code>{memo, signature}</code>; the page's <b>Verify signature</b> button first checks it in your browser (<code>/verify-memo.js</code>), then asks this route for a second opinion</dd></div>
 </dl>
 
 <h2 id="built">How it is built</h2>

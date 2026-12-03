@@ -29,7 +29,8 @@
     "test:creative": "tsx src/scripts/test-creative.ts",
     "creative-watch": "tsx src/scripts/creative-watch.ts",
     "test:ad-campaign": "tsx src/scripts/test-ad-campaign.ts",
-    "ad-campaign": "tsx src/scripts/ad-campaign.ts"
+    "ad-campaign": "tsx src/scripts/ad-campaign.ts",
+    "build:verify": "esbuild src/shield/browser/verify-memo.ts --bundle --format=iife --platform=browser --target=es2020 --minify --legal-comments=none --outfile=src/shield/public/verify-memo.js"
   },
   "keywords": [],
   "author": "",

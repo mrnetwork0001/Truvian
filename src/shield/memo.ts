@@ -19,27 +19,17 @@ import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { recoverMessageAddress, type Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import type { PreflightMemo } from './preflight.js';
+import { canonicalJson, MEMO_MESSAGE_PREFIX } from './canonical.js';
 
-/** JSON with object keys sorted at every level and undefined dropped: one text per value. */
-export function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== 'object') {
-    if (typeof value === 'number' && !Number.isFinite(value)) return 'null';
-    return JSON.stringify(value) ?? 'null';
-  }
-  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? 'null' : canonicalJson(v))).join(',')}]`;
-  const entries = Object.entries(value as Record<string, unknown>)
-    .filter(([, v]) => v !== undefined)
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonicalJson(v)}`).join(',')}}`;
-}
+export { canonicalJson };
+import type { PreflightMemo } from './preflight.js';
 
 export function memoDigest(memo: unknown): string {
   return createHash('sha256').update(canonicalJson(memo)).digest('hex');
 }
 
 export function memoMessage(digest: string): string {
-  return `Truvian Shield memo sha256:${digest}`;
+  return `${MEMO_MESSAGE_PREFIX}${digest}`;
 }
 
 function memoAccount() {

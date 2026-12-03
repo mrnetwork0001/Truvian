@@ -95,7 +95,7 @@ r.payment.explorer   // the Monad settlement</code></pre>
 <p>Truvian is agent 11510 in the ERC-8004 identity registry on Ethereum Sepolia (<code>0x8004A818BFB912233c491871b3d84c89A494BD9e</code>), registered on 1 Dec 2026. Its registration file, with the services above, is at <a href="/agent-registration.json">/agent-registration.json</a>.</p>
 
 <h2 id="verify">Verifying a memo</h2>
-<p>A memo's digest is SHA-256 over its canonical JSON (keys sorted, no spaces; <code>canonicalJson</code> in <code>src/shield/memo.ts</code>). The signed message is <code>Truvian Shield memo sha256:&lt;digest&gt;</code> under EIP-191. <code>POST /api/memo/verify</code> answers <code>{sha256, message, recoveredSigner, signedByThisShield, shieldSigner}</code>; any EIP-191 library recovers the same signer offline. Change one field and it fails.</p>
+<p>A memo's digest is SHA-256 over its canonical JSON (keys sorted, no spaces; <code>canonicalJson</code> in <code>src/shield/canonical.ts</code>). The signed message is <code>Truvian Shield memo sha256:&lt;digest&gt;</code> under EIP-191. <code>POST /api/memo/verify</code> answers <code>{sha256, message, recoveredSigner, signedByThisShield, shieldSigner}</code>; any EIP-191 library recovers the same signer offline. The desk pages' <b>Verify signature</b> does it in the browser first, with <a href="/verify-memo.js">/verify-memo.js</a> (built from <code>src/shield/browser/verify-memo.ts</code> by <code>npm run build:verify</code>), and shows whether this route agrees. Change one field and it fails.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>

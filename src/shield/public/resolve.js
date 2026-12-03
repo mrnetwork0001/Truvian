@@ -125,9 +125,7 @@
     verifyBtn.addEventListener('click', async () => {
       result.textContent = 'checking…';
       try {
-        const r = await fetch('/api/memo/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ memo: stored.memo, signature: stored.signature }) });
-        const v = await r.json();
-        result.textContent = v.signedByThisShield ? `valid: signed by ${v.recoveredSigner}, sha256 ${short(v.sha256)}` : `not this Shield's signature (${v.error || v.recoveredSigner})`;
+        result.textContent = await window.TruvianVerify.describe(stored.memo, stored.signature);
       } catch (e) { result.textContent = String(e); }
     });
     const dl = el('a', { class: 'btnlike', href: `data:application/json,${encodeURIComponent(JSON.stringify(stored, null, 2))}`, download: `resolution-${stored.id}.json`, text: 'Download memo (JSON)' });

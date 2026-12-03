@@ -260,11 +260,7 @@
     verifyBtn.addEventListener('click', async () => {
       verifyOut.textContent = 'verifying…';
       try {
-        const res = await fetch('/api/memo/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ memo: m, signature: stored.signature }) });
-        const v = await res.json();
-        verifyOut.textContent = v.signedByThisShield
-          ? `valid: sha256 ${v.sha256.slice(0, 16)}… recomputed, signed by ${v.recoveredSigner} (this Shield's memo key)`
-          : `NOT this Shield's signature${v.error ? `: ${v.error}` : v.recoveredSigner ? ` (recovered ${v.recoveredSigner})` : ''}`;
+        verifyOut.textContent = await window.TruvianVerify.describe(m, stored.signature);
       } catch (e) { verifyOut.textContent = `could not verify: ${e.message}`; }
     });
     const dl = el('button', { type: 'button', text: 'Download memo (JSON)' });
