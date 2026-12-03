@@ -13,7 +13,7 @@ export const Tracks: React.FC = () => {
   const f = useCurrentFrame();
   const s2 = rel("We", 1) - 6, s3 = rel("We", 2) - 6;
   const miners = [
-    { at: rel("on-chain"), logo: "logos/ethereum.svg", id: "6194", t: "On-chain truth", m: "six intents · 14 EVM chains and Solana" },
+    { at: rel("on-chain"), logo: "logos/ethereum.svg", id: "6194", t: "Onchain truth", m: "six intents · 14 EVM chains and Solana" },
     { at: rel("NVIDIA,"), logo: "logos/nvidia.svg", id: "6234", t: "Translation on NVIDIA", m: "Nemotron 3.5 Super 120B" },
     { at: rel("Tencent"), logo: "logos/hunyuan.svg", id: "6266", t: "Translation on Tencent", m: "Hunyuan HY-MT2 7B" },
     { at: rel("ByteDance."), logo: "logos/bytedance.svg", id: "6267", t: "Translation on ByteDance", m: "Seed 2.0 Lite" },

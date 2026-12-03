@@ -13,7 +13,7 @@
     <tr><td><code>/liquidity</code></td><td><code>LIQUIDITY_DEPTH_VERIFY_GENERAL</code></td><td><code>liquidity_usd</code></td></tr>
   </tbody>
 </table></div>
-<p>It reads 14 EVM chains (Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, Avalanche, Scroll, Linea, Gnosis, zkSync Era, X Layer, Sepolia and Base Sepolia; <code>src/config/chains.ts</code>). Since 25 Nov 2026 it also answers Solana mainnet and devnet: wallet balances summed over every token account (Token and Token-2022), mint supply, and transfers by signature, read at finalized from two providers that must agree (<code>src/miner/solana.ts</code>). Pool liquidity comes from the pool's on-chain reserves, checked against GeckoTerminal.</p>
+<p>It reads 14 EVM chains (Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, Avalanche, Scroll, Linea, Gnosis, zkSync Era, X Layer, Sepolia and Base Sepolia; <code>src/config/chains.ts</code>). Since 25 Nov 2026 it also answers Solana mainnet and devnet: wallet balances summed over every token account (Token and Token-2022), mint supply, and transfers by signature, read at finalized from two providers that must agree (<code>src/miner/solana.ts</code>). Pool liquidity comes from the pool's onchain reserves, checked against GeckoTerminal.</p>
 <p>Try it directly, free: <a href="https://miner.truvian.xyz/gas?chain=base">/gas?chain=base</a>, <a href="https://miner.truvian.xyz/balance?address=vitalik.eth&amp;chain=ethereum">/balance?address=vitalik.eth&amp;chain=ethereum</a>. These are diagnostic requests, not the node's scored questions.</p>
 
 <h2 id="scores">How it scores</h2>

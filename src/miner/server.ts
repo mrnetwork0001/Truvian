@@ -75,7 +75,7 @@ a{color:#7db4ff;text-decoration:none}a:hover{text-decoration:underline}
 <li><code>GET /balance?address=0x…&amp;chain=base&amp;token=USDC</code> - native or ERC-20 balance of an address or ENS name, decimals applied</li>
 <li><code>GET /total-supply?token=USDC%20on%20Ethereum</code> - an ERC-20's total supply, decimals applied</li>
 <li><code>GET /transfer?tx_hash=0x…&amp;chain=base</code> - whether a transfer settled: status, block and confirmations, sender and recipient, the fee with its burned base fee and L1 data fee, and the token amounts moved</li>
-<li><code>GET /liquidity?pool=0x…&amp;chain=ethereum</code> - a DEX pool's liquidity in USD from its on-chain reserves at one block, priced by DefiLlama and checked against GeckoTerminal; a pool may also be given by name, as in <code>WETH / USDC 0.05%</code></li>
+<li><code>GET /liquidity?pool=0x…&amp;chain=ethereum</code> - a DEX pool's liquidity in USD from its onchain reserves at one block, priced by DefiLlama and checked against GeckoTerminal; a pool may also be given by name, as in <code>WETH / USDC 0.05%</code></li>
 <li><code>GET /health</code> - liveness</li>
 </ul>
 <p><a href="https://github.com/mrnetwork0001/Truvian">source &amp; methodology</a> · <a href="https://explorer.telegraphprotocol.com/">telegraph explorer</a> · Truvian Shield: 2nd place, Applications track, Telegraph Season I</p>

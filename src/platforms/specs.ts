@@ -40,7 +40,7 @@ const ADP_BRIEF: Record<string, string> = {
   verify_claim: 'Fact-check one statement through Telegraph miners: SUPPORTED, CONTRADICTED, DISPUTED or UNVERIFIED, with the reasoning, sources and a receipt.',
   counterparty_check: 'Screen a company before paying it: sanctions and corporate registry answers from Telegraph, judged by fixed rules into PROCEED, REVIEW or DECLINE.',
   payment_check: 'Was an agreed USDC payment delivered? Reads the transaction on Ethereum, Base, OP or Arbitrum plus a Telegraph lookup: delivered, not_delivered or needs_investigation.',
-  token_intel: "One token's profile: on-chain supply and owner, Telegraph holders, price and liquidity, and a CLEAR / WATCH / RISK rating; optional claims judged TRUE / FALSE / UNVERIFIED.",
+  token_intel: "One token's profile: onchain supply and owner, Telegraph holders, price and liquidity, and a CLEAR / WATCH / RISK rating; optional claims judged TRUE / FALSE / UNVERIFIED.",
 };
 const ADP_PARAM_BRIEF: Record<string, string> = {
   params_json: 'The intent\'s params as JSON text, e.g. {"symbol":"ETH"}',

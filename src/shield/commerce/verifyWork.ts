@@ -4,7 +4,7 @@
  *
  * An agent's deliverable is reduced to claims (claims.ts). For each claim,
  * Truvian buys its own evidence: the fact from Telegraph's ranked miners,
- * with a receipt, and for on-chain claims a direct read of the chain. It never
+ * with a receipt, and for onchain claims a direct read of the chain. It never
  * reuses an answer bought for the work being checked (buy(..., {noReuse})).
  * Fixed rules then say ACCEPTED, REJECTED (a claim is contradicted),
  * INCOMPLETE (a required item is not covered, or a claim is malformed) or
@@ -306,7 +306,7 @@ export async function runVerifyWork(req: VerifyWorkRequest, events: VerifyEvents
     network: {
       telegraphNode: process.env.TELEGRAPH_NODE_URL ?? 'https://devnode.telegraphprotocol.com',
       settlement: 'Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.',
-      independence: 'Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and on-chain claims are decided by Truvian\'s own chain reads, with Telegraph as a cross-check.',
+      independence: 'Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian\'s own chain reads, with Telegraph as a cross-check.',
     },
     cost: { ...memoCost(purchases), budgetUsd: budget, escrowBeforeUsd: escrow, llmTokens: extraction?.totalTokens ?? null },
     latencyMs: Date.now() - started,

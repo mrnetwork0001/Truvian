@@ -40,7 +40,7 @@
       { label: 'Sanctioned counterparty (Garantex) · expect REJECT', cls: 'preset-block', v: { network: 'solana-devnet', mint: 'TUSD', amount: '1', recipient: 'Afb8MYs9G63oHAPkZiK6cb5JKzuWy9is3pHc6Zj5voYZ', counterparty: 'Garantex Europe OU', jurisdiction: 'Estonia' } },
       { label: 'Issuer can claw back (rUSD) · expect REVIEW', cls: 'preset-block', v: { network: 'solana-devnet', mint: 'RUSD', amount: '1', recipient: 'Afb8MYs9G63oHAPkZiK6cb5JKzuWy9is3pHc6Zj5voYZ', counterparty: 'Coinbase Global, Inc.', jurisdiction: 'US-DE' } },
     ],
-    // Read on-chain 2026-11-23 (block 26476779): the ENS DAO timelock held 2,435,008 USDC and
+    // Read onchain 2026-11-23 (block 26476779): the ENS DAO timelock held 2,435,008 USDC and
     // 8,632,326 ENS; the Uniswap timelock held 262,247,996 UNI. Balances move, so the labels say "expect".
     holdings: [
       { label: 'ENS DAO treasury (USDC, ENS + pool) · expect VERIFIED', cls: 'preset-safe', v: { chain: 'ethereum', wallet: '0xFe89cc7aBB2C4183683ab71653C4cdc9B02D44b7', holdings: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, 2400000\n0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72, 8600000, 0x92560C178cE069CC014138eD3C2F5221Ba71f58a' } },

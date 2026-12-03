@@ -74,7 +74,7 @@ export const MARKETS: Market[] = [
   },
 ];
 
-/** Telegraph's on-chain request slot for `text` is 256 bytes (GET /engine/v1/intents/LANGUAGE_TRANSLATION, read 30 Nov). */
+/** Telegraph's onchain request slot for `text` is 256 bytes (GET /engine/v1/intents/LANGUAGE_TRANSLATION, read 30 Nov). */
 export const MAX_SOURCE_BYTES = 256;
 
 export function byteLength(s: string): number {

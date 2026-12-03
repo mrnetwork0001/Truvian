@@ -117,7 +117,7 @@ async function geckoPool(chain: SupportedChain, address: `0x${string}`): Promise
     const name = String(a.name);
     return { address, name, symbols: symbolsOf(name), fee: name.match(FEE)?.[1] ?? null, reserveUsd: a.reserve_in_usd == null ? null : Number(a.reserve_in_usd), dex: j.data.relationships?.dex?.data?.id ?? null, index: 'GeckoTerminal' };
   } catch {
-    return null; // the cross-check is optional; the on-chain figure stands alone
+    return null; // the cross-check is optional; the onchain figure stands alone
   }
 }
 
@@ -290,7 +290,7 @@ export async function handleLiquidity(input: LiquidityInput) {
   const sideText = sides.map((s) => `${s.amount} ${s.symbol} at $${s.priceUsd} ($${Number(s.valueUsd).toFixed(2)})`).join(' and ');
 
   return {
-    answer: `${chosenBy ? `${chosenBy} ` : ''}The pool ${name} (${address}) on ${meta.label} holds $${usd} of liquidity at block ${block}: ${sideText}. Reserves are the pool's balanceOf() of each token read on-chain; prices are DefiLlama's. ${check}`,
+    answer: `${chosenBy ? `${chosenBy} ` : ''}The pool ${name} (${address}) on ${meta.label} holds $${usd} of liquidity at block ${block}: ${sideText}. Reserves are the pool's balanceOf() of each token read onchain; prices are DefiLlama's. ${check}`,
     liquidity_usd: usdNumber,
     pool_address: address,
     pool_name: name,

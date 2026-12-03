@@ -97,7 +97,7 @@ export const TOKENISED_ASSETS: TokenisedAsset[] = [
     onChainName: 'BlackRock USD Institutional Digital Liquidity Fund',
     address: '0x7712c34205737192402172409a8F7ccef8aA2AEc',
     decimals: 6,
-    addressSource: { url: 'https://etherscan.io/address/0x7712c34205737192402172409a8F7ccef8aA2AEc', issuer: false, note: 'no Securitize or BlackRock page read lists the Ethereum address; it is identified by its on-chain name() and symbol() only' },
+    addressSource: { url: 'https://etherscan.io/address/0x7712c34205737192402172409a8F7ccef8aA2AEc', issuer: false, note: 'no Securitize or BlackRock page read lists the Ethereum address; it is identified by its onchain name() and symbol() only' },
     issuer: { entity: 'BlackRock USD Institutional Digital Liquidity Fund Ltd.', jurisdiction: 'British Virgin Islands', role: 'fund (issuer); Securitize Markets, LLC is the placement agent named in the Form D', source: 'https://www.sec.gov/Archives/edgar/data/2013810/000201381026000002/0002013810-26-000002.txt' },
     registryAsk: { company: 'BlackRock USD Institutional Digital Liquidity Fund Ltd.', jurisdiction: 'British Virgin Islands', askKey: 'blackrock-buidl-ltd', basis: 'Form D/A of 27 Jul 2026' },
     watchAsk: { intent: 'REGULATORY_FILING_MONITOR_GENERAL', params: { entity: 'BlackRock USD Institutional Digital Liquidity Fund', period: 'last 12 months' } },
@@ -318,7 +318,7 @@ export const TOKENISED_ASSETS: TokenisedAsset[] = [
       { topic: 'eligibility', quote: 'You will only be able to purchase from us Backed tokenized financial assets if you qualify as a "Qualified Investor"', url: 'https://assets.backed.fi/products/bib01', asOf: null, marker: 'Qualified Investor', readBy: 'raw' },
     ],
     offChain: [
-      'Price: the ETF trades off chain; no on-chain NAV, so no mark is struck',
+      'Price: the ETF trades off chain; no onchain NAV, so no mark is struck',
       'Termination: every bToken ends on 31 December 2026; holders must redeem with the issuer (no fee, per the notice) or sell before then',
       'Eligibility: qualified investors, not US persons; the chain enforces only a sanctions oracle',
     ],
@@ -348,7 +348,7 @@ export const TOKENISED_ASSETS: TokenisedAsset[] = [
       { topic: 'assets', quote: 'Underlying: iShares Core S&P 500 UCITS ETF, ISIN IE00B5BMR087', url: 'https://assets.backed.fi/products/bcspx', asOf: null, marker: 'IE00B5BMR087', readBy: 'raw' },
     ],
     offChain: [
-      'Price: the ETF trades off chain; no on-chain NAV, so no mark is struck',
+      'Price: the ETF trades off chain; no onchain NAV, so no mark is struck',
       'Termination: ends on 31 December 2026 (same notice as bIB01)',
     ],
   },
@@ -376,7 +376,7 @@ export const TOKENISED_ASSETS: TokenisedAsset[] = [
       { topic: 'address', quote: 'USYC 0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b; Oracle 0x74f2199AEb743f68f05943e5715A33EaF2b61f53', url: 'https://developers.circle.com/tokenized/usyc/smart-contracts', asOf: null, marker: '0x74f2199AEb743f68f05943e5715A33EaF2b61f53', readBy: 'raw' },
     ],
     offChain: [
-      'Eligibility: non-US entities only (Regulation S), enforced at onboarding and by on-chain entitlements',
+      'Eligibility: non-US entities only (Regulation S), enforced at onboarding and by onchain entitlements',
       'Minimums and fees: not stated on the Circle pages read',
     ],
   },

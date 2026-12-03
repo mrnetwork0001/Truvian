@@ -104,7 +104,7 @@ let catalogCache: { at: number; miners: CatalogMiner[] } | null = null;
 const STATIC_MINERS: CatalogMiner[] = [
   {
     id: '8453',
-    name: 'Truvian Exact On-Chain Truth Engine',
+    name: 'Truvian Exact Onchain Truth Engine',
     base_url: 'https://miner.truvian.xyz',
     activation_status: 'active',
     supported_intents: ['ONCHAIN_TX_LOOKUP', 'GAS_PRICE'],
@@ -1447,7 +1447,7 @@ export async function askPinnedIntent(minerId: string, intent: string, params: R
   try {
     return typedAnswerFrom(intent, params, await askEngineApiKey(intent, params, key, id));
   } catch (err) {
-    // Since 2 Dec 2026 a miner is addressed by its on-chain registration id. A YAML id (8453, 7420317)
+    // Since 2 Dec 2026 a miner is addressed by its onchain registration id. A YAML id (8453, 7420317)
     // is answered 400 {"error":"retired_miner_id","registration_id":"6194"}: ask once more by that id.
     const now = retiredIdFrom(err);
     if (now && now !== id) {
