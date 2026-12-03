@@ -1,0 +1,199 @@
+<h1>Commerce <span class="accent">desks.</span></h1>
+<p class="lead"><strong>Three API-only desks investigate a counterparty before a business commits, check another agent's work claim by claim, and sell a due diligence report. Each one returns a signed memo, and fixed rules make the decision.</strong> They answer Tencent's Enterprise Decision Assurance and Independent Enterprise Agent Verification use cases and Virtuals' Autonomous Intelligence Businesses use case. Three background watch agents run on the same engine: an enterprise watch, a creative watch and a DeFi watch.</p>
+
+<h2 id="desks">The desks</h2>
+<div class="tw"><table>
+  <thead><tr><th>Route</th><th>The question</th><th>Decision</th><th>Bought from Telegraph</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /api/investigate</code></td><td>may we pay, sign with or onboard this company? Asked in plain words</td><td><span class="v ok">PROCEED</span> <span class="v rv">REVIEW</span> <span class="v rj">DECLINE</span></td><td>sanctions screen, registry record, one balance per wallet, and up to three follow-up asks</td></tr>
+    <tr><td><code>POST /api/verify-work</code></td><td>does this agent's deliverable hold up?</td><td><span class="v ok">ACCEPTED</span> <span class="v rj">REJECTED</span> <span class="v rv">INCOMPLETE</span> <span class="v rv">REVIEW</span></td><td>one fresh answer per claim, at most 8 claims</td></tr>
+    <tr><td><code>POST /api/diligence</code></td><td>a report on one counterparty and up to three wallets</td><td><span class="v ok">PROCEED</span> <span class="v rv">REVIEW</span> <span class="v rj">DECLINE</span></td><td>sanctions screen, registry record, one balance per wallet</td></tr>
+  </tbody>
+</table></div>
+<p>There is no page for these desks: call them over HTTP, from Truvian's agent on Virtuals' Agent Commerce Protocol (ACP) (<a href="/docs/agent-platforms">Agent platforms</a>), or for due diligence, over x402 on Monad (<a href="/docs/payments">Payments</a>). The Case Desk (<code>POST /api/case</code>) is registered by the same file and uses the same store, but it has its own page: <a href="/docs/case-desk">Case Desk</a>.</p>
+
+<h2 id="paying">Paying, limits and caps</h2>
+<dl class="kv">
+  <div><dt>Free allowance</dt><dd>the same as the desks: 5 runs a day per IP address, at most 3 a minute (SHIELD_FREE_CHECKS_PER_IP, SHIELD_BURST_PER_MIN)</dd></div>
+  <div><dt>After that</dt><dd>$0.05 in test USDC over x402 on Base Sepolia (SHIELD_PRICE_USD); the run is booked at what was paid</dd></div>
+  <div><dt>Due diligence on Monad</dt><dd>POST /monad/v1/diligence, $0.10 in USDC on Monad testnet (MONAD_DILIGENCE_PRICE_USD)</dd></div>
+  <div><dt>One Telegraph answer</dt><dd>$0.01 billed per routed ask; Telegraph holds $0.26 of escrow per ask while it runs</dd></div>
+  <div><dt>Budget per report or investigation</dt><dd>$0.10 for the main checks (SHIELD_PREFLIGHT_BUDGET_USD); follow-ups have their own $0.03</dd></div>
+  <div><dt>Budget per verification</dt><dd>$0.20 (SHIELD_VERIFY_BUDGET_USD)</dd></div>
+  <div><dt>Escrow too low</dt><dd>below $0.26, nothing is bought and the finding budget.escrow_low sends the decision to REVIEW</dd></div>
+  <div><dt>Answers in parallel</dt><dd>at most 3, fewer when the escrow holds less</dd></div>
+</dl>
+<p>Errors: <code>400 INVALID_INPUT</code> (the body is not usable), <code>422 BRIEF_UNREADABLE</code> (the agent model could not read the brief), <code>503 AGENT_MODEL_UNAVAILABLE</code> (no model configured or the call failed; nothing was bought). Run counts and spend caps across the whole service are on <a href="/docs/limits">Limits</a>.</p>
+
+<h2 id="investigate">Decision investigation</h2>
+<p>A business writes the decision in its own words. The agent model reads the brief into a subject, Shield buys the evidence, the model follows up when the registry record is missing or about someone else, fixed rules decide, and the model then writes the case for the person deciding. The model never decides: it cannot change the recommendation, and the memo records what it wrote and which model wrote it.</p>
+<div class="tw"><table>
+  <thead><tr><th>Field</th><th>What it is</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>brief</code></td><td>the decision, in plain words</td><td>20 to 4,000 characters; must say where the counterparty is registered</td></tr>
+    <tr><td><code>subject</code></td><td><code>{entity, jurisdiction, wallets?, purpose?}</code>, as for due diligence</td><td>optional; given, it skips reading the brief, and the desk works without a model</td></tr>
+  </tbody>
+</table></div>
+<div class="stages">
+  <div class="stage"><b>Read</b><span>The model pulls out the decision, the action, the amount, the counterparty, its jurisdiction and any wallet with its chain and token. It is told to use only the brief.</span></div>
+  <div class="stage"><b>Investigate</b><span>A due diligence run: sanctions and registry bought from Telegraph's ranked miners, wallet balances read from the chain.</span></div>
+  <div class="stage"><b>Follow up</b><span>When the registry has no usable record, a record from another country, or another name, the model proposes up to two other names or jurisdictions for the same company. A record found that way also gets its full legal name screened.</span></div>
+  <div class="stage"><b>Decide and write</b><span>Any block finding gives DECLINE, any review finding gives REVIEW, otherwise PROCEED. The model writes at most 180 words, citing each fact by rule id.</span></div>
+</div>
+<p><b>An identity the agent inferred is never cleared.</b> A record found under a name the model proposed adds the finding <code>identity.inferred</code> (review): a person must confirm it is the counterparty in the brief.</p>
+<div class="tw"><table>
+  <thead><tr><th>Rule</th><th>Severity</th></tr></thead>
+  <tbody>
+    <tr><td><code>sanctions.match</code>, <code>registry.inactive</code></td><td><span class="v rj">block</span></td></tr>
+    <tr><td><code>sanctions.near_match</code>, <code>sanctions.uncertain</code>, <code>sanctions.other_name</code>, <code>registry.missing</code>, <code>registry.other_entity</code>, <code>registry.name_differs</code>, <code>registry.jurisdiction_conflict</code>, <code>registry.status_unknown</code>, <code>identity.inferred</code>, <code>balance.conflict</code>, <code>wallet.unreadable</code>, <code>budget.over</code>, <code>budget.escrow_low</code></td><td><span class="v rv">review</span></td></tr>
+    <tr><td><code>sanctions.clear</code>, <code>registry.active</code>, <code>balance.agrees</code></td><td><span class="v ok">pass</span></td></tr>
+  </tbody>
+</table></div>
+<p><b>The model.</b> Tencent Hunyuan when <code>HUNYUAN_API_KEY</code>, <code>HUNYUAN_BASE_URL</code> and <code>HUNYUAN_MODEL</code> are all set; through OpenRouter every request is pinned to the Tencent provider. Otherwise the OpenAI-compatible fallback (<code>LLM_API_KEY</code>, <code>LLM_BASE_URL</code>, <code>AGENT_LLM_MODEL</code>). On 3 Dec 2026 <code>GET /api/business</code> reports <code>tencent/hy4</code> through OpenRouter, served by Tencent. Calls time out after 90 seconds (<code>AGENT_LLM_TIMEOUT_MS</code>).</p>
+<pre><code>curl -s https://truvian.xyz/api/investigate -H 'content-type: application/json' -d '{
+  "brief": "We are about to renew a custody agreement with Payward, Inc. (Kraken), registered in Delaware, United States. Should we proceed?"
+}' | jq '{decision: .memo.recommendation, rule: .memo.recommendationRule, case: .memo.case.text, url}'</code></pre>
+
+<h2 id="verify-work">Work verification</h2>
+<p>Another agent's deliverable is reduced to claims, and Truvian buys its own evidence for each one. It never reuses an answer bought for the work under review, and onchain claims are decided by Truvian's own chain read, with Telegraph's answer as a cross-check.</p>
+<div class="tw"><table>
+  <thead><tr><th>Field</th><th>What it is</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>task</code></td><td>what the agent was asked to do</td><td>3 to 2,000 characters</td></tr>
+    <tr><td><code>requirements</code></td><td>what the work had to cover: <code>{kind, entity?, chain?, wallet?, token?}</code></td><td>at most 8; every field given must match a claim</td></tr>
+    <tr><td><code>deliverable</code></td><td><code>{claims: [...]}</code> or <code>{text: "..."}</code></td><td>up to 64 claims accepted, 8 checked, the rest count as skipped; text up to 20,000 characters, read into claims by the agent model</td></tr>
+    <tr><td><code>worker</code></td><td>who did the work: an agent id, a job id</td><td>optional, up to 120 characters</td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th>Claim kind</th><th>Fields</th><th>Decided by</th></tr></thead>
+  <tbody>
+    <tr><td><code>sanctions</code></td><td><code>entity</code>, <code>listed</code></td><td><code>SANCTIONS_SCREENING_MATCH_GENERAL</code>, with a second opinion from the next-ranked miner when the first is no evidence</td></tr>
+    <tr><td><code>registry</code></td><td><code>entity</code>, <code>jurisdiction</code>, and at least one of <code>active</code>, <code>registrationId</code>, <code>legalName</code></td><td><code>CORPORATE_REGISTRY_LOOKUP_GENERAL</code>, with the same second opinion</td></tr>
+    <tr><td><code>token_balance</code></td><td><code>chain</code>, <code>wallet</code>, <code>token</code>, <code>balance</code> in whole tokens</td><td>the chain, within 50 basis points; <code>WALLET_BALANCE_CHECK_GENERAL</code> as cross-check</td></tr>
+    <tr><td><code>token_supply</code></td><td><code>chain</code>, <code>token</code>, <code>totalSupply</code></td><td>the chain, within 10 basis points; <code>TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL</code> as cross-check</td></tr>
+  </tbody>
+</table></div>
+<p>Chains are the 14 EVM chains in <code>src/config/chains.ts</code> plus <code>solana</code> and <code>solana-devnet</code>. A Telegraph cross-check that disagrees with the chain is recorded against the miner, not the claim.</p>
+<p><b>The verdict</b>, in this order: <span class="v rj">REJECTED</span> if any claim is contradicted; <span class="v rv">INCOMPLETE</span> if a required item is not covered, a claim is malformed or skipped, or there is no checkable claim; <span class="v rv">REVIEW</span> if any claim could not be verified or nothing could be bought; <span class="v ok">ACCEPTED</span> only when every requirement is covered and every claim is confirmed.</p>
+<pre><code>curl -s https://truvian.xyz/api/verify-work -H 'content-type: application/json' -d '{
+  "task": "Due diligence on Garantex Europe OU",
+  "requirements": [{"kind": "sanctions", "entity": "Garantex Europe OU"}],
+  "deliverable": {"claims": [{"kind": "sanctions", "entity": "Garantex Europe OU", "listed": false}]}
+}' | jq '{verdict: .memo.verdict, rule: .memo.verdictRule, url}'</code></pre>
+
+<h2 id="diligence">Due diligence</h2>
+<p>The report Truvian sells. Its facts are stated as claims in the verifier's format, so a buyer can have the report checked by <code>POST /api/verify-work</code>, or by an ACP evaluator, before paying. A fact the evidence does not settle is left out, not guessed: a near sanctions match, or a registry record for another entity, produces no claim.</p>
+<div class="tw"><table>
+  <thead><tr><th>Field</th><th>What it is</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>entity</code></td><td>the counterparty's legal name</td><td>2 to 160 characters; <code>counterparty</code> also accepted</td></tr>
+    <tr><td><code>jurisdiction</code></td><td>the country or state it is registered in</td><td>2 to 60 characters</td></tr>
+    <tr><td><code>wallets</code></td><td><code>[{chain, address, token}]</code></td><td>at most 3; each read from the chain and asked of Telegraph</td></tr>
+    <tr><td><code>purpose</code></td><td>the decision the report serves</td><td>optional, up to 500 characters</td></tr>
+  </tbody>
+</table></div>
+<p>The same rules as the investigation decide PROCEED, REVIEW or DECLINE. A report costs Truvian $0.02 to $0.05 in Telegraph answers: two, plus one per wallet.</p>
+<pre><code>curl -s https://truvian.xyz/api/diligence -H 'content-type: application/json' \
+  -d '{"entity":"Garantex Europe OU","jurisdiction":"Estonia"}' | jq '{decision: .memo.recommendation, claims: .memo.report.claims, url}'</code></pre>
+
+<h2 id="memos">Memos: kinds, storage, signing</h2>
+<div class="tw narrow"><table>
+  <thead><tr><th>Kind</th><th>From</th><th>Decision field</th></tr></thead>
+  <tbody>
+    <tr><td><code>investigation</code></td><td><code>/api/investigate</code></td><td><code>recommendation</code></td></tr>
+    <tr><td><code>work-verification</code></td><td><code>/api/verify-work</code></td><td><code>verdict</code></td></tr>
+    <tr><td><code>due-diligence</code></td><td><code>/api/diligence</code>, <code>/monad/v1/diligence</code></td><td><code>recommendation</code></td></tr>
+    <tr><td><code>case-investigation</code></td><td><code>/api/case</code> (<a href="/docs/case-desk">Case Desk</a>)</td><td>the case's resolution</td></tr>
+  </tbody>
+</table></div>
+<p>Every memo carries <code>version: "truvian-work-memo/1"</code>, each Telegraph purchase with its miner, escrow receipt and signal hash, every finding, the cost and the latency. The memo is hashed as canonical JSON (keys sorted, no whitespace) and the message <code>Truvian Shield memo sha256:&lt;digest&gt;</code> is signed with Shield's memo key (EIP-191). That key, <code>SHIELD_MEMO_KEY</code>, signs nothing else and holds no funds; the signer of every memo checked for this page is <code>0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245</code>.</p>
+<dl class="kv">
+  <div><dt>GET /api/work/:id</dt><dd>the stored memo with its sha256, message, signature and signer; ids are 8 characters</dd></div>
+  <div><dt>GET /api/works?kind=&amp;limit=</dt><dd>the latest memos, newest first: 12 by default, at most 50; kind is investigation, work-verification, due-diligence or case-investigation</dd></div>
+  <div><dt>POST /api/memo/verify</dt><dd>{memo, signature}: recomputes the digest and recovers the signer; free, no Telegraph request</dd></div>
+  <div><dt>Where they are kept</dt><dd>.shield-work-memos.json on the server (SHIELD_WORK_MEMOS_FILE), the latest 200</dd></div>
+</dl>
+<pre><code>curl -s https://truvian.xyz/api/work/4SpzhW8i | jq '{memo, signature}' \
+  | curl -s https://truvian.xyz/api/memo/verify -H 'content-type: application/json' -d @- \
+  | jq '{sha256, recoveredSigner, signedByThisShield}'</code></pre>
+<p>Any EIP-191 library can do the same without Truvian's server: recompute sha256 over the canonical JSON and recover the address from the message and signature.</p>
+
+<h2 id="books">The books</h2>
+<p><code>GET /api/business</code> returns one line per job: the price paid, where it settled, the ACP job id, the Telegraph cost from the memo's receipts, the model's tokens and the margin, summed by channel (<code>free</code>, <code>x402</code>, <code>acp</code>, <code>x402-monad</code>) and by product. Free runs are booked at a price of 0, so the books show what they cost. Runs made with Truvian's internal key (the ACP agent, the enterprise watch) are not booked by the desk; the ACP agent books a settled sale through the internal <code>POST /api/business/book</code>, once per memo. Model tokens are counted but not priced, so the margin leaves them out.</p>
+<p>On 3 Dec 2026 the books held 15 jobs: 10 free, 4 on ACP, 1 on Monad. 2 of them were paid, for $0.11 of revenue against $0.31 of Telegraph answers across all 15 jobs (a margin of -$0.20; 54.55% on the paid jobs alone). No job had yet been paid over x402 on Base Sepolia.</p>
+
+<h2 id="watches">The watch agents</h2>
+<p>Three long-running pm2 apps in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/deploy/ecosystem.extras.config.cjs">deploy/ecosystem.extras.config.cjs</a>. Each one buys its facts from Telegraph's ranked miners, compares them with its last cycle, and writes one JSON report per cycle on the server. Its first reports are in the repository.</p>
+
+<h3 id="enterprise-watch">Enterprise watch (Tencent use case 02)</h3>
+<dl class="kv">
+  <div><dt>What it does</dt><dd>for each watched company, buys a sanctions screen, the registry record, regulatory filings for the last 30 days and a news search; turns changes into events; a company newly sanctioned or no longer active goes to POST /api/investigate</dd></div>
+  <div><dt>Schedule</dt><dd>every 6 hours (pm2 app truvian-enterprise-watch, ENTERPRISE_WATCH_MINUTES=360)</dd></div>
+  <div><dt>Watchlist</dt><dd>Coinbase Global, Inc.; Circle Internet Financial, LLC; Kraken (Payward, Inc.); Garantex Europe OU (ENTERPRISE_WATCHLIST to change)</dd></div>
+  <div><dt>Reports</dt><dd>enterprise/runs/ent-*.json (ENTERPRISE_WATCH_DIR); investigations as signed work memos</dd></div>
+  <div><dt>Cost</dt><dd>four answers per company, about $0.01 each; one company at a time</dd></div>
+  <div><dt>Files</dt><dd>src/shield/commerce/enterpriseWatch.ts (rules), src/scripts/enterprise-watch.ts (the loop)</dd></div>
+</dl>
+<p>The first cycle counts as a baseline: a company seen for the first time raises an event only when it already needs action. Filings, news, a cleared sanction and a near match raise <code>watch</code> events and open no investigation. Its first cycle, 30 Nov 2026 (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/enterprise/runs/ent-2026-11-30T09-31-13-598Z.json">report</a>): 14 of 16 answers for $0.16. Coinbase, Circle and Kraken were not sanctioned and were active; Garantex Europe OU was sanctioned and inactive, and its investigation <a href="/api/work/YWdtjjnQ">YWdtjjnQ</a> returned DECLINE.</p>
+
+<h3 id="creative-watch">Creative watch (ByteDance use case 06)</h3>
+<dl class="kv">
+  <div><dt>What it does</dt><dd>buys the facts behind each ad's claims (Aave v3 and Compound v3 USDC supply rates, the ETH price, Base gas); checks the ETH price against the Uniswap v3 USDC/WETH pool and gas against Base's RPC; finds the ads whose claims no longer hold; ByteDance's Seed writes new copy from the fresh facts only</dd></div>
+  <div><dt>The copy check</dt><dd>every number must be one of the bought facts, and no forbidden promise ("guaranteed", "risk-free", "can't lose", "always"); one retry with the problems named</dd></div>
+  <div><dt>Schedule</dt><dd>every 6 hours (pm2 app truvian-creative-watch, CREATIVE_WATCH_MINUTES=360)</dd></div>
+  <div><dt>Model</dt><dd>seed-2-0-lite-260428 on BytePlus ModelArk (ARK_API_KEY, ARK_MODEL)</dd></div>
+  <div><dt>Reports</dt><dd>creative/runs/cre-*.json (CREATIVE_WATCH_DIR), signed like a memo: check one with POST /api/memo/verify using its report and signature</dd></div>
+  <div><dt>Files</dt><dd>src/shield/commerce/creativeWatch.ts (rules), src/scripts/creative-watch.ts (the loop)</dd></div>
+</dl>
+<p>First cycle, 30 Nov 2026 (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/creative/runs/cre-2026-11-30T13-34-21-902Z.json">report</a>): 4 answers for $0.04 and two Seed calls (911 tokens). An "Earn 4.5% on your USDC" ad was outdated (Aave paid 3.04%) and was rewritten as "Earn 3.04% APY on your USDC via Aave v3 on Ethereum". "Compound pays more on USDC than Aave" was outdated (2.97% against 3.04%). "ETH under $2,000" and "under a tenth of a cent" on Base still held.</p>
+
+<h3 id="defi-watch">DeFi watch (Monad)</h3>
+<dl class="kv">
+  <div><dt>What it does</dt><dd>buys USDC yields on Aave v3, Compound v3 and Spark, Aave and Lido TVL, the ETH price, the Uniswap v3 USDC/WETH pool's depth and USDC's supply on Ethereum through the Monad gateway; before using an answer it checks the price, the pool depth and the supply against the chain, and that a TVL answer names the protocol asked about</dd></div>
+  <div><dt>Schedule</dt><dd>every 2 hours (pm2 app truvian-defi-watch, MONAD_WATCH_MINUTES=120)</dd></div>
+  <div><dt>Payment</dt><dd>each answer bought for $0.02 in test USDC on Monad testnet (MONAD_TESTNET_KEY), at most $0.10 per call</dd></div>
+  <div><dt>Reports</dt><dd>monad/runs/defi-*.json (MONAD_WATCH_DIR); every ask in GET /monad/v1/ledger</dd></div>
+  <div><dt>Files</dt><dd>src/monad/defiWatch.ts, src/monad/chainCheck.ts, src/scripts/monad-defi-watch.ts</dd></div>
+</dl>
+<p>First cycle, 30 Nov 2026 (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json">report</a>): 8 asks, 5 answers used, 2 rejected by the chain checks, $0.10 paid for $0.05 of Telegraph answers. Finding: Spark paid 4.35% on USDC, 141 basis points more than Compound v3's 2.94%. By 3 Dec 2026 the gateway's ledger counted 327 asks by the DeFi watch. More on the gateway: <a href="/docs/payments">Payments</a>.</p>
+
+<h2 id="built">How it is built</h2>
+<ul>
+  <li><code>src/shield/commerceRoutes.ts</code> - <code>registerCommerceRoutes</code>: one <code>sell</code> path for every POST (admit, run, settle, book) and the read routes</li>
+  <li><code>src/shield/commerce/service.ts</code> - <code>createCommerceService</code>: runs a job, signs it with <code>signAnyMemo</code>, stores it, books it</li>
+  <li><code>src/shield/commerce/investigate.ts</code> - <code>runInvestigation</code>, <code>readBrief</code>, <code>followUps</code></li>
+  <li><code>src/shield/commerce/verifyWork.ts</code> - <code>runVerifyWork</code>, <code>readClaimAmount</code> (EVM <code>balanceOf</code> and <code>totalSupply</code>, Solana mint and token accounts)</li>
+  <li><code>src/shield/commerce/claims.ts</code> - claim shapes, <code>judgeSanctions</code>, <code>judgeRegistry</code>, <code>judgeBalance</code>, <code>judgeSupply</code>, <code>workVerdict</code>, <code>VERIFY_POLICY</code>; pure, no network</li>
+  <li><code>src/shield/commerce/diligence.ts</code> - <code>runDiligence</code>, <code>recommend</code>, <code>reportClaims</code></li>
+  <li><code>src/shield/commerce/llm.ts</code> - <code>llmConfig</code>, <code>chat</code>, <code>extractClaims</code></li>
+  <li><code>src/shield/commerce/store.ts</code> - <code>createWorkStore</code> and <code>createLedger</code></li>
+  <li><code>src/shield/memo.ts</code> - <code>canonicalJson</code>, <code>signAnyMemo</code>, <code>verifyMemo</code></li>
+</ul>
+<p>The sanctions and registry judges are the settlement desk's (<code>sanctionsJudge</code>, <code>registryJudge</code> in <code>src/shield/settlement.ts</code>). The same folder also holds the Case Desk (<code>caseDesk.ts</code>, <code>caseInvestigator.ts</code>) and two command-line ByteDance agents with no HTTP route: the ad campaign agent (<code>adCampaign.ts</code>, <code>src/scripts/ad-campaign.ts</code>) and media localisation (<code>localise.ts</code>, <code>src/scripts/localise.ts</code>).</p>
+<pre><code>npm run test:commerce        # claim rules, verdicts, report claims, the ledger (no network)
+COMMERCE_LIVE=1 npm run test:commerce   # a real report, then honest, flipped and partial deliveries
+npm run test:enterprise      # watch snapshots, events and briefs (no network)
+npm run test:creative        # yield units, ad claims, the copy check (no network)
+npx tsx src/scripts/commerce-run.ts investigate "&lt;decision brief&gt;"</code></pre>
+<p>The write-up with every case is <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/COMMERCE.md">docs/COMMERCE.md</a>.</p>
+
+<h2 id="runs">Real memos</h2>
+<p>On 3 Dec 2026 <a href="/api/works?limit=50">/api/works</a> listed 35 stored memos: 15 investigations, 9 due diligence reports, 8 work verifications and 3 Case Desk cases. Some of them:</p>
+<div class="tw"><table>
+  <thead><tr><th>Memo</th><th>Date</th><th>What</th><th>Decision</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/api/work/wBBu-3JD">wBBu-3JD</a></td><td>26 Nov</td><td>Investigation: a USD 250,000 prepayment to Garantex Europe OU, which the brief called "fully licensed". On the US OFAC list, inactive in the Estonian registry. $0.02</td><td><span class="v rj">DECLINE</span></td></tr>
+    <tr><td><a href="/api/work/QtaNDFfX">QtaNDFfX</a></td><td>26 Nov</td><td>Investigation: "Circle" in the United States. The registry's record was French; the follow-up found Circle Internet Financial, LLC active in Delaware and left the identity to a person. $0.04</td><td><span class="v rv">REVIEW</span></td></tr>
+    <tr><td><a href="/api/work/LGCSxI4O">LGCSxI4O</a></td><td>2 Dec</td><td>Investigation on Hunyuan: Payward, Inc. (Kraken). Follow-up found PAYWARD, INC. active and not sanctioned; identity left to a person. $0.04, 1,351 tokens</td><td><span class="v rv">REVIEW</span></td></tr>
+    <tr><td><a href="/api/work/4SpzhW8i">4SpzhW8i</a></td><td>26 Nov</td><td>Verification: a USDC supply of 33,246,830,704 from a frontier model; the chain read 44,817,776,470.35. $0.01</td><td><span class="v rj">REJECTED</span></td></tr>
+    <tr><td><a href="/api/work/q6yjaOmw">q6yjaOmw</a></td><td>26 Nov</td><td>Verification of prose, claims extracted by the model: "not sanctioned, active". Both contradicted. $0.02</td><td><span class="v rj">REJECTED</span></td></tr>
+    <tr><td><a href="/api/work/VZMB3YqE">VZMB3YqE</a></td><td>26 Nov</td><td>Verification: the ENS DAO timelock's USDC balance, confirmed at the run's block. $0.01</td><td><span class="v ok">ACCEPTED</span></td></tr>
+    <tr><td><a href="/api/work/jxbqkb4Q">jxbqkb4Q</a></td><td>26 Nov</td><td>Verification: a sanctions claim only, the required registry claim left out. $0.01</td><td><span class="v rv">INCOMPLETE</span></td></tr>
+    <tr><td><a href="/api/work/yFfiYka5">yFfiYka5</a></td><td>26 Nov</td><td>Due diligence sold on ACP job 83055 (Base mainnet): Coinbase, Inc. (US-DE). $0.02</td><td><span class="v ok">PROCEED</span></td></tr>
+    <tr><td><a href="/api/work/rxbIw6al">rxbIw6al</a></td><td>30 Nov</td><td>Due diligence sold for $0.10 on Monad testnet: Coinbase Global, Inc. $0.03</td><td><span class="v ok">PROCEED</span></td></tr>
+  </tbody>
+</table></div>
+<p>The rules behind the four verifications, and the ACP jobs that used the verifier as evaluator (83057 to 83059), are written up in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/COMMERCE.md">docs/COMMERCE.md</a>; the run record is <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/commerce/verification-cases-2026-11-26.json">docs/commerce/verification-cases-2026-11-26.json</a>.</p>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>Every Telegraph answer is real and paid from the escrow, but in test USDC on Ethereum Sepolia; x402 payments settle on Base Sepolia, Monad sales on Monad testnet, and only the ACP jobs used real USDC on Base. The deliverables in the verification cases and the decision briefs were written for the runs, and the creative watch's four campaigns are examples, not a real advertiser's ads, so no copy is placed anywhere. Investigations before 12:34 UTC on 30 Nov ran on a fallback model, not Hunyuan; each memo names the model that ran. On 2 Dec the enterprise watch read a sanctions "match" on KRAKERN LIMITED as Kraken being sanctioned. The watch sent the registry's legal name for Kraken, KRAKEN OIL &amp; GAS V LLC, to the investigation desk, which cleared that other company (<a href="/api/work/uJjENi3H">uJjENi3H</a>, PROCEED). A match on a name that shares no identifying word is now a near match for a person (commit <code>b1348e4</code>), but the watch still investigates the registry's legal name when one comes back. News search answers often timed out or named other sources, so news only counts when it names the company.</div>

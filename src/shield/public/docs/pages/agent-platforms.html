@@ -1,0 +1,194 @@
+<h1>Agent <span class="accent">platforms.</span></h1>
+<p class="lead"><strong>Other agents use Truvian through one HTTP route, <code>/api/platform/v1</code>, with seven tools, one API key and one daily spend cap per platform; the same tools are published as a Coze plugin, a Tencent Cloud Agent Development Platform (ADP) plugin with two public agents, and an Animoca Minds skill.</strong> Agents that run their own tools can install Truvian's Model Context Protocol (MCP) server and skills (OpenClaw, Hermes Agent), buy from Truvian's agent on Virtuals' Agent Commerce Protocol (ACP), or find it as ERC-8004 agent 11510.</p>
+
+<h2 id="where">Where Truvian runs</h2>
+<div class="tw"><table>
+  <thead><tr><th>Platform</th><th>What it is</th><th>Link</th><th>Status and date</th></tr></thead>
+  <tbody>
+    <tr><td>Any HTTP client</td><td>the platform route: seven tools, <code>X-Api-Key</code> on the paid ones</td><td><a href="/api/platform/v1">/api/platform/v1</a></td><td><span class="v ok">live</span> since 1 Dec 2026</td></tr>
+    <tr><td>Coze (ByteDance #34)</td><td>plugin "Truvian Telegraph Intelligence", seven tools</td><td><a href="/api/platform/v1/openapi/coze">OpenAPI for import</a></td><td><span class="v ok">published</span> 2 Dec; all seven tools passed Coze's test runs with live paid asks</td></tr>
+    <tr><td>Coze Agent Store</td><td>agent "Truvian Fact Desk", built on the plugin (bot id 7714722954739597317)</td><td><a href="https://www.coze.com/store/agent/7714722954739597317">store page</a> (opens once approved)</td><td><span class="v rv">under review</span> submitted 2 Dec 17:50 UTC, still in Coze's review on 3 Dec</td></tr>
+    <tr><td>Tencent Cloud ADP (Tencent #29)</td><td>custom plugin, seven tools, descriptions cut to ADP's 200-character limit</td><td><a href="/api/platform/v1/openapi/adp">OpenAPI for import</a></td><td><span class="v ok">published</span> 2 Dec</td></tr>
+    <tr><td>ADP procurement agent</td><td>screens suppliers and fact-checks a sales claim (Multi-Agent mode, five tools)</td><td><a href="https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK">open the agent</a></td><td><span class="v ok">public</span> since 2 Dec</td></tr>
+    <tr><td>ADP security triage agent</td><td>triages an alert: CVE, file hash, domain (three tools)</td><td><a href="https://adp.tencentcloud.com/webim_exp/#/chat/sWwWES">open the agent</a></td><td><span class="v ok">public</span> since 2 Dec</td></tr>
+    <tr><td>Animoca Minds (Animoca #57)</td><td>skill "Game-Token Intelligence": the <code>token_intel</code> tool</td><td><a href="https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11">Ethoswarm Bazaar</a></td><td><span class="v ok">listed</span> 2 Dec</td></tr>
+    <tr><td>Hermes Agent, OpenClaw</td><td>MCP server <code>truvian-telegraph</code> (five tools, stdio) and two <code>SKILL.md</code> skills</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents">integrations/agents</a></td><td><span class="v ok">run</span> in Hermes on 30 Nov; <span class="v mu">not run</span> in OpenClaw</td></tr>
+    <tr><td>Virtuals ACP</td><td>Truvian's agent: sells due diligence and single Telegraph answers, and evaluates other agents' deliveries</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp">acp/</a>, <a href="/api/intelligence/ledger">/api/intelligence/ledger</a></td><td><span class="v ok">running</span> 24/7 since 27 Nov; Virtuals' unlisted sandbox stage</td></tr>
+    <tr><td>ERC-8004</td><td>agent 11510 in the identity registry on Ethereum Sepolia</td><td><a href="/agent-registration.json">/agent-registration.json</a></td><td><span class="v ok">registered</span> 1 Dec</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="route">The platform route</h2>
+<p>Every plugin and skill above calls the same route on <code>truvian.xyz</code>. Answers are bought from Telegraph's ranked miners on the Season II devnode and paid in test USDC (USD Coin) from Truvian's escrow on Ethereum Sepolia; the caller pays nothing, and its key's daily cap bounds what Truvian spends for it.</p>
+<div class="tw"><table>
+  <thead><tr><th>Method and path</th><th>What it does</th><th>Key</th></tr></thead>
+  <tbody>
+    <tr><td><code>GET /api/platform/v1</code></td><td>what is offered: the tools, their routes, the per-call cap, the OpenAPI files</td><td>none</td></tr>
+    <tr><td><code>GET /api/platform/v1/openapi/:flavor</code></td><td>the OpenAPI 3.0 document for <code>coze</code>, <code>adp</code>, <code>minds</code> or <code>full</code>; open CORS header, so a platform can import it by URL</td><td>none</td></tr>
+    <tr><td><code>GET /api/platform/v1/receipts</code></td><td>today's spend per key label and the latest 50 answers bought through the route: miner, cost, escrow receipt, signal. Never the secret</td><td>none</td></tr>
+    <tr><td><code>POST /api/platform/v1/list-intents</code></td><td>the node's live intents, or one intent's params and response fields</td><td>none, free</td></tr>
+    <tr><td><code>POST /api/platform/v1/&lt;tool&gt;</code></td><td>the six paid tools below</td><td><code>X-Api-Key</code> or <code>Authorization: Bearer</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3>The seven tools</h3>
+<div class="tw"><table>
+  <thead><tr><th>Tool (route)</th><th>Input</th><th>Returns</th><th>Typical cost</th></tr></thead>
+  <tbody>
+    <tr><td><code>list_intents</code> (<code>list-intents</code>)</td><td><code>search</code> words, or an exact <code>intent</code></td><td>matching intents with miner counts, or one intent's params and fields (the scored one marked)</td><td>free</td></tr>
+    <tr><td><code>ask_intent</code> (<code>ask-intent</code>)</td><td><code>intent</code>, <code>params_json</code>; optional <code>max_usd</code>, <code>recover</code>, <code>miner</code>, <code>question</code></td><td>the typed answer from the top-ranked miner, its evidence record, and one second opinion if the answer failed or lacked the scored field</td><td>about $0.01</td></tr>
+    <tr><td><code>second_opinion</code> (<code>second-opinion</code>)</td><td><code>intent</code>, <code>params_json</code>, <code>exclude_miners</code>, <code>max_usd</code></td><td>one answer pinned to the best-ranked miner not yet asked</td><td>about $0.01</td></tr>
+    <tr><td><code>verify_claim</code> (<code>verify-claim</code>)</td><td><code>claim</code>; optional <code>two_sources</code></td><td><span class="v ok">supported</span> <span class="v rj">contradicted</span> <span class="v rv">disputed</span> <span class="v mu">unverified</span> from <code>FACT_CHECK_GENERAL</code>, with reasoning and sources</td><td>$0.01 to $0.02</td></tr>
+    <tr><td><code>counterparty_check</code> (<code>counterparty-check</code>)</td><td><code>name</code>, <code>jurisdiction</code></td><td><span class="v ok">proceed</span> <span class="v rv">review</span> <span class="v rj">decline</span> from a sanctions screen and a registry record, under Shield's rules</td><td>about $0.02</td></tr>
+    <tr><td><code>payment_check</code> (<code>payment-check</code>)</td><td><code>chain</code> (ethereum, base, optimism, arbitrum), <code>tx_hash</code>, <code>payee</code>, <code>min_usdc</code>; optional <code>deadline</code></td><td><code>delivered</code>, <code>not_delivered</code> or <code>needs_investigation</code>; the chain decides, Telegraph's transaction lookup is a recorded second opinion</td><td>about $0.01; set <code>max_usd</code> to at least 0.10</td></tr>
+    <tr><td><code>token_intel</code> (<code>token-intel</code>)</td><td><code>token</code>; optional <code>chain</code>, <code>pool</code>, <code>include_news</code>, up to 5 <code>wallets</code>, <code>claims</code></td><td>a token profile rated <span class="v ok">clear</span> <span class="v rv">watch</span> <span class="v rj">risk</span> or NOT_A_TOKEN, and each claim TRUE, FALSE or UNVERIFIED</td><td>about $0.03</td></tr>
+  </tbody>
+</table></div>
+<p>Every reply has the same envelope: <code>ok</code>, <code>tool</code>, a one-line <code>summary</code> citing evidence ids, the tool's <code>result</code>, <code>evidence[]</code> (one record per answer bought: id E1, E2..., miner, rank, cost, escrow receipt, signal URL, latency) and <code>spend</code> (this call, the cap, refusals). Errors are <code>{ok: false, error, message}</code>: 400 <code>INVALID_INPUT</code>, 401 <code>UNAUTHORIZED</code>, 429 <code>SPEND_CAP_REACHED</code>, 504 <code>NO_ANSWER_IN_TIME</code>, 500 <code>TOOL_FAILED</code>.</p>
+<pre><code># free: what is offered, and the intents about sanctions
+curl -s https://truvian.xyz/api/platform/v1
+curl -s -X POST https://truvian.xyz/api/platform/v1/list-intents \
+  -H 'content-type: application/json' -d '{"search":"sanction"}'
+
+# paid, with a platform key
+curl -s -X POST https://truvian.xyz/api/platform/v1/counterparty-check \
+  -H 'X-Api-Key: &lt;your key&gt;' -H 'content-type: application/json' \
+  -d '{"name":"Siemens AG","jurisdiction":"Germany"}'</code></pre>
+
+<h2 id="keys">Keys, caps and time limits</h2>
+<p>The route exists only when the server has <code>PLATFORM_API_KEYS</code> set. Each platform gets its own key, labelled <code>coze</code>, <code>adp</code> or <code>minds</code>, and its own daily cap. Keys are issued on request.</p>
+<dl class="kv">
+  <div><dt>Key format</dt><dd>PLATFORM_API_KEYS="label:secret:dailyCapUsd,..." (secret at least 24 characters; a malformed entry is skipped)</dd></div>
+  <div><dt>Matching</dt><dd>SHA-256 of the presented key, compared in constant time</dd></div>
+  <div><dt>Per-call cap</dt><dd>the smallest of the caller's max_usd, PLATFORM_MAX_CALL_USD (default $0.10) and what is left of the key's day</dd></div>
+  <div><dt>Daily cap</dt><dd>counts calls still in flight; when under $0.01 is left the call gets 429 SPEND_CAP_REACHED; resets at 00:00 UTC</dd></div>
+  <div><dt>Survives restarts</dt><dd>PLATFORM_SPEND_FILE (default .shield-platform-spend.json); every answer also goes to PLATFORM_RECEIPTS_FILE (.shield-platform-receipts.jsonl)</dd></div>
+  <div><dt>Before any purchase</dt><dd>the intent's worst-case price (the most any active miner charges) must fit the call's cap, or nothing is bought</dd></div>
+</dl>
+<p>Plugin platforms end a tool call after a fixed time, so a slow miner must not turn a usable answer into a timeout. Each key gets two windows: how long a second opinion may still be started, and how long a miner's answer is waited for. A later answer is still paid for and booked, but treated as none.</p>
+<div class="tw narrow"><table>
+  <thead><tr><th>Key</th><th>Start a second opinion within</th><th>Wait for an answer</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>coze</code>, <code>minds</code>, any other</td><td>15 s</td><td>45 s</td><td>Coze ends a tool call at about 60 s</td></tr>
+    <tr><td><code>adp</code></td><td>8 s</td><td>25 s</td><td>ADP returned "context deadline exceeded" at a 45 s answer on 2 Dec; it ends calls between about 26 s and 45 s</td></tr>
+  </tbody>
+</table></div>
+<p>The route itself gives up after 120 s with <code>NO_ANSWER_IN_TIME</code>; anything bought meanwhile is booked against the key and listed in the receipts.</p>
+
+<h2 id="openapi">The OpenAPI files</h2>
+<p>Each platform's package is generated from one tool catalog, so a tool is described once. Regenerate with <code>npx tsx src/scripts/platforms-generate.ts</code>; <code>npx tsx src/scripts/test-platforms.ts</code> fails if a committed package is stale.</p>
+<div class="tw"><table>
+  <thead><tr><th>Flavor</th><th>Live URL</th><th>Repo file</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>coze</code></td><td><a href="/api/platform/v1/openapi/coze">openapi/coze</a></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/openapi.json">coze/openapi.json</a></td><td>OpenAPI 3.0.1, seven tools. No security block (Coze sets the key at plugin level; one in the file fails with "missing AuthenticationFunc"), description within 50 characters</td></tr>
+    <tr><td><code>adp</code></td><td><a href="/api/platform/v1/openapi/adp">openapi/adp</a></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/openapi.json">tencent-adp/openapi.json</a></td><td>OpenAPI 3.0.0, seven tools, each description at most 200 characters; no security block</td></tr>
+    <tr><td><code>minds</code></td><td><a href="/api/platform/v1/openapi/minds">openapi/minds</a></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/openapi.json">animoca-minds/openapi.json</a></td><td>OpenAPI 3.0.1, <code>token_intel</code> only, <code>ApiKeyAuth</code> in header <code>X-Api-Key</code></td></tr>
+    <tr><td><code>full</code></td><td><a href="/api/platform/v1/openapi/full">openapi/full</a></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/core/openapi.json">core/openapi.json</a></td><td>all seven tools, for any other client; also listed in the ERC-8004 registration file</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="setup">Setup, platform by platform</h2>
+<p>These steps are condensed from each package's own guide; the guide is linked under each heading. All but the MCP server and the ACP agent need a Truvian platform key.</p>
+
+<h3>Coze (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md">guide</a>)</h3>
+<ol>
+  <li>Your workspace, Resources or Plugins, <b>Create plugin</b>, <b>Import</b>: from file with <code>coze/openapi.json</code>, or from URL with <code>https://truvian.xyz/api/platform/v1/openapi/coze</code>.</li>
+  <li>Auth: <b>Service</b>, location <b>Header</b>, parameter <code>X-Api-Key</code>, value <code>&lt;your key&gt;</code>.</li>
+  <li>Test each tool (Coze requires a passing test before publishing): <code>list_intents</code> with <code>{"search":"sanction"}</code> first, then <code>counterparty_check</code> with <code>{"name":"Siemens AG","jurisdiction":"Germany"}</code>. Calls take 15 to 60 s.</li>
+  <li>Publish the plugin. The three workflows in <code>coze/workflows/</code> (supplier due diligence, ad-claim fact check, crypto payment verification) are rebuilt by hand in Coze's canvas: Coze has no public import format for workflows.</li>
+</ol>
+
+<h3>Tencent Cloud ADP (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/README.md">guide</a>)</h3>
+<ol>
+  <li>Plugin Marketplace, Custom Plugins, <b>Create New Plugin</b>, <b>Based on API</b>; name and description from <code>tencent-adp/plugin.json</code>.</li>
+  <li>Authorization: <b>APIKey</b>, location <b>Header</b>, parameter <code>X-Api-Key</code>.</li>
+  <li>Import <code>tencent-adp/openapi.json</code>, or add the tools by hand from <code>plugin.json</code>. Trial-run <code>list_intents</code> with <code>{"search":"cve"}</code>, then <code>counterparty_check</code>; ADP saves a plugin only after verification passes.</li>
+  <li>Create an agent application on Hunyuan: paste an agent file's <code>role</code> (<code>tencent-adp/agents/procurement-compliance.json</code>, <code>security-triage.json</code> or <code>research-analyst.json</code>), enable its listed tools, and add the spend rules from <code>systemPrompt()</code> in <code>src/platforms/agent.ts</code>. Test with the file's <code>task</code>, then publish.</li>
+</ol>
+<p>ADP's "Based on MCP" option does not fit Truvian's MCP server, which speaks stdio only; the API plugin is the supported path.</p>
+
+<h3>Animoca Minds (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/README.md">guide</a>)</h3>
+<ol>
+  <li>Send your Mind the message in <code>animoca-minds/skill/describe-to-your-mind.md</code> with the three JSON parts (registry offering, app manifest, tool schemas) and the playbook <code>SKILL.md</code>.</li>
+  <li>Check the Mind's proposal against <code>SKILL.md</code> (one call per token, never guess an address, rating first, cite signals), then confirm: "That's it. Build it."</li>
+  <li>Give the Mind <code>&lt;your key&gt;</code>. My Connections has no custom HTTP API, so the key lives in the Mind's own credential store.</li>
+  <li>Run it: "Profile 0x3845badAde8e6dFF049820680d1F14bD3903a5d0 on Ethereum and check the claim that its total supply is 3,000,000,000." Publish to the Bazaar with the text from <code>registry-offering.json</code>.</li>
+</ol>
+<p>Any app can call the skill directly: <code>POST /api/platform/v1/token-intel</code> with the key in <code>X-Api-Key</code>.</p>
+
+<h3>Hermes Agent and OpenClaw (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md">guide</a>)</h3>
+<p>The MCP server uses your own Telegraph API key and escrow (from <a href="https://anjoman.ai">anjoman.ai</a>, Dashboard, API keys), not a Truvian platform key. Its five tools are <code>telegraph_intents</code>, <code>telegraph_ask</code>, <code>telegraph_balance</code>, <code>truvian_preflight</code> and <code>truvian_memo</code>; each server process refuses asks beyond <code>TELEGRAPH_MAX_USD</code> (default $0.25). Install once with <code>git clone https://github.com/mrnetwork0001/Truvian</code>, then <code>npm install</code> in <code>integrations/agents/mcp</code> (Node.js 20 or later).</p>
+<pre><code># Hermes: ~/.hermes/config.yaml
+mcp_servers:
+  truvian_telegraph:
+    command: "/path/to/Truvian/integrations/agents/mcp/node_modules/.bin/tsx"
+    args: ["/path/to/Truvian/integrations/agents/mcp/server.ts"]
+    env:
+      TELEGRAPH_API_KEY: "&lt;your key&gt;"
+      TELEGRAPH_MAX_USD: "0.25"
+skills:
+  external_dirs:
+    - /path/to/Truvian/integrations/agents/skills
+# check: hermes mcp test truvian_telegraph   (lists five tools)
+
+# OpenClaw
+openclaw mcp add truvian-telegraph \
+  --command /path/to/Truvian/integrations/agents/mcp/node_modules/.bin/tsx \
+  --arg /path/to/Truvian/integrations/agents/mcp/server.ts \
+  --env TELEGRAPH_API_KEY=&lt;your key&gt;
+cp -r skills/telegraph skills/telegraph-watch ~/.openclaw/skills/</code></pre>
+<p>The two skills: <code>telegraph</code> tells the agent when to buy a fact instead of guessing and how to cite it; <code>telegraph-watch</code> runs <code>watch/telegraph-watch.mjs</code> on a schedule, buys watched facts within <code>WATCH_MAX_USD</code> (default $0.05 a run), checks gas and the ETH price against the chain, and prints only when a threshold is crossed.</p>
+
+<h3>Virtuals ACP (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/README.md">guide</a>)</h3>
+<p>A buyer agent on ACP creates a job with Truvian's agent (wallet <code>0x68c0…0e7e</code> on Base) for one of two offerings: <code>counterpartyDueDiligence</code> (requirement <code>{entity, jurisdiction, wallets?}</code>, a PROCEED, REVIEW or DECLINE report with a signed memo) or <code>telegraphIntelligence</code> (requirement <code>{intent, params, question?}</code>, one answer from the node's top-ranked miner with its escrow receipt and signal). A job that names Truvian's wallet as evaluator gets its delivery checked claim by claim before the provider is paid; Truvian never evaluates a job it provides.</p>
+<p>To run the agent yourself: register it on <a href="https://app.virtuals.io/acp/new">app.virtuals.io</a>, add a signer, put its wallet address, wallet id and signer key in <code>.env</code> (<code>ACP_TRUVIAN_*</code>), then <code>cd acp &amp;&amp; npm install &amp;&amp; npm run truvian</code>. Run only one copy: Truvian's own runs on the scorer server as the systemd unit <code>truvian-acp</code>, and two copies would answer the same jobs.</p>
+
+<h3>ERC-8004</h3>
+<p>Truvian is agent 11510 in the identity registry <code>0x8004A818BFB912233c491871b3d84c89A494BD9e</code> on Ethereum Sepolia. Its registration file, <a href="/agent-registration.json">/agent-registration.json</a>, lists the services an agent can call: the web app, the two x402 gateways (<code>/monad/v1</code> on Monad testnet, <code>/solana/v1</code> on Solana devnet), the HTTP API docs, the full OpenAPI file and these docs. Script: <code>src/scripts/erc8004-register.ts</code> (simulates by default; <code>SEND=1</code> sends).</p>
+
+<h2 id="built">How it is built</h2>
+<p>The tools are written once in <code>src/platforms/</code>; each platform folder under <code>integrations/platforms/</code> is the same tools described in that platform's format.</p>
+<div class="tw"><table>
+  <thead><tr><th>File</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>core.ts</code></td><td><code>TelegraphPort</code> (live: <code>askTypedIntent</code>, <code>askPinnedIntent</code>, <code>intentRanking</code> from <code>src/shield/telegraph.ts</code>), <code>SpendGuard</code> (reserves the worst-case price before an ask, books what was billed), <code>Evidence</code>, and <code>Desk</code>: a routed ask, then one second opinion pinned to the best-ranked other miner when the answer failed or lacks the scored field</td></tr>
+    <tr><td><code>tools.ts</code></td><td><code>createTools</code>: the seven handlers. Decisions reuse Shield's rules (<code>sanctionsJudge</code>, <code>registryJudge</code>, <code>recommend</code>; <code>readTxEvidence</code>, <code>checkTxAnswer</code>, <code>decide</code>; <code>readTokenFacts</code>); <code>aboutToken</code> refuses a holder count that names another token</td></tr>
+    <tr><td><code>tokenIntel.ts</code></td><td>pure rules for <code>token_intel</code>: supply cross-check within 50 basis points, claim verdicts, flags, rating</td></tr>
+    <tr><td><code>catalog.ts</code></td><td><code>TOOLS</code>: each tool's purpose, input and output JSON Schema, and example</td></tr>
+    <tr><td><code>specs.ts</code></td><td><code>openApi(flavor)</code>, <code>cozePlugin</code>, <code>adpPlugin</code>, <code>mindsSkill</code>: the packages, generated from the catalog</td></tr>
+    <tr><td><code>routes.ts</code></td><td><code>registerPlatformRoutes</code>, <code>parsePlatformKeys</code>, <code>matchKey</code>, the per-key windows (<code>KEY_WINDOWS</code>); mounted in <code>src/shield/server.ts</code> only when <code>PLATFORM_API_KEYS</code> is set</td></tr>
+    <tr><td><code>agent.ts</code></td><td><code>runAgent</code>, a model-agnostic tool loop, and <code>verifyReport</code>: every finding must cite evidence ids, and every figure in it must appear in the cited answers</td></tr>
+    <tr><td><code>workflow.ts</code>, <code>runLedger.ts</code></td><td><code>runWorkflow</code> runs a Coze-style workflow file against the route; the run ledger caps all recorded runs together at <code>PLATFORM_RUNS_BUDGET_USD</code> ($0.70)</td></tr>
+  </tbody>
+</table></div>
+<p>Truvian's do-not-ask list (<code>BLOCKED_MINER_IDS</code>, <code>BLOCKED_INTENTS</code> in <code>src/shield/telegraph.ts</code>) holds on every path: such an intent is refused, such a miner is never pinned, and an answer that arrives from one is discarded.</p>
+
+<h2 id="runs">Real runs</h2>
+<h3>Recorded runs, 1 Dec 2026</h3>
+<p>61 Telegraph answers, $0.56 of the $0.70 cap, every one in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/runs/spend-ledger.jsonl">runs/spend-ledger.jsonl</a> with miner, cost, escrow receipt and signal.</p>
+<div class="tw"><table>
+  <thead><tr><th>Package</th><th>What ran</th><th>Answers</th></tr></thead>
+  <tbody>
+    <tr><td>Coze workflows</td><td>Ad with a false "USDC is issued by Tether" claim: BLOCK. Real Base payment <code>0x654e0206…</code>: RELEASE_ORDER, 3,007.588864 USDC in block 64,441,254. Payment <code>0xf9bbcf6f…</code> to the wrong payee: REJECT_PAYMENT. PAO Sovcomflot: blocked on a sanctions match</td><td>9, $0.09</td></tr>
+    <tr><td>ADP agents on Hunyuan hy4</td><td>Procurement: Siemens AG <span class="v ok">proceed</span>, Rosoboronexport <span class="v rj">decline</span>. Security triage: P1 on CVE-2024-3094 (CVSS 10), three missing answers recovered from other miners. Research: kept the Aave USDC deposit, with a wrong TVL figure (see the caveat)</td><td>22, $0.20, plus about $0.047 of Hunyuan</td></tr>
+    <tr><td>Minds evaluation</td><td>8 addresses, 11 claims: 11 of 11 verdicts right; Telegraph's supply within 50 bps of the chain on 7 of 7; a wallet given as a token: NOT_A_TOKEN, $0</td><td>30, $0.27</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Inside the platforms, 2 Dec 2026</h3>
+<ul>
+  <li><b>ADP procurement agent</b> - screened Siemens AG (PROCEED) and Rosoboronexport (DECLINE) and fact-checked the claim that Siemens is headquartered in Munich.</li>
+  <li><b>ADP security triage agent</b> - set P1 on an xz-backdoor alert (CVE-2024-3094, CVSS 10.0) and listed the file hash no miner could rate as a gap, for $0.05.</li>
+  <li><b>Minds skill</b> - its first run inside Minds rated SAND CLEAR: chain supply 3,000,000,000, Telegraph agreeing (0.00 bps), the supply claim TRUE, three answers for $0.03.</li>
+  <li><b>Coze</b> - all seven tools passed Coze's test runs with live paid asks.</li>
+</ul>
+<p>Live receipts: <a href="/api/platform/v1/receipts">/api/platform/v1/receipts</a>. Read on 3 Dec just after 15:07 UTC, it listed 5 answers on the <code>adp</code> key that day ($0.05: CVE, malware hash, URL safety and URL scan asks, two of the malware asks without an answer). The list is kept in memory and starts again when the server restarts.</p>
+
+<h3>Agents outside the plugins</h3>
+<ul>
+  <li><b>Hermes Agent 0.19.0, 30 Nov</b> - asked whether to send USDC on Base to Garantex Europe OU, it bought gas on Base and a sanctions screen (matched: OFAC SDN entry 36025) and answered "do not proceed", citing both signals. $0.02 of Telegraph answers (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/hermes-run-2026-11-30.json">record</a>).</li>
+  <li><b>ACP jobs on Base mainnet, real USDC</b> - 83055 (26 Nov, $0.01): due diligence on Coinbase, Inc., PROCEED, memo <a href="/api/work/yFfiYka5">yFfiYka5</a>. 83057, 83058, 83059 (26 Nov): Truvian as evaluator accepted a correct delivery and rejected a flipped sanctions claim and a missing registry claim. 83096 (30 Nov, $0.02): <code>telegraphIntelligence</code>, ETH price $1,629.76 from the rank-1 miner (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-30T14-11-08-081Z.json">record</a>, <a href="/api/intelligence/ledger">ledger</a>).</li>
+  <li><b>ERC-8004, 1 Dec</b> - registration transaction <a href="https://sepolia.etherscan.io/tx/0x988c89cefd0d1a6bc01a2f9bb813e1b606f57c81951d90e37f1a3c6cc2cf795c">0x988c89ce…795c</a>; the client <code>erc8004-agent-11510</code> then paid the Monad gateway $0.02 in test USDC for a gas price (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md">agent-market</a>).</li>
+</ul>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>Every Telegraph answer here is paid in test USDC on the Season II devnode; only the ACP jobs moved real USDC, at $0.01 and $0.02. The runs so far are our own tests and our own agents: no outside user has called the route, and every ACP job was between Truvian and its own labelled test buyer and seller. The Coze Fact Desk agent is still in Coze's review, and the Coze workflows ran in our own runner (<code>workflow.ts</code>), not rebuilt in Coze's canvas. The earlier ADP agent runs reached Hunyuan through OpenRouter, not a Tencent Cloud account. The evidence check confirms that a figure is in the answer it cites, not that the answer is true: the research brief of 1 Dec reported Aave's TVL as $2,333,941 from one miner, where DefiLlama gave about $16 billion. The Minds skill's liquidity and news parts have not yet been shown working end to end, and a Mind that equips the public skill needs its own Truvian key. OpenClaw was not run, nothing is on ClawHub or the Hermes skills hub, and the MCP server speaks stdio only.</div>

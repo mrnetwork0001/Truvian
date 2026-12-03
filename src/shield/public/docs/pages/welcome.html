@@ -4,8 +4,8 @@
 <p>An agent, an exchange, a fund or a custodian that is about to act on a token, a payment or a market outcome usually trusts one source. A model can say a rug pull is "Secure"; a single oracle can be wrong; an issuer can overstate what it holds. Truvian asks the specialists, reads the chain itself, applies fixed public rules, and refuses to clear anything on an answer nobody checked. Every decision is a memo anyone can re-verify.</p>
 
 <ul>
-  <li><b>Shield desks</b> - twelve decision desks for trading agents, listing desks, funds, custodians, prediction markets, businesses, advertisers and other agents, including a DeFi watch that pays for its answers on Monad and a creative watch that keeps live ads true with ByteDance's Seed.</li>
-  <li><b>Miners</b> - Telegraph registration 6194, answering six onchain intents on 14 EVM chains and Solana, and registration 6234, translating on NVIDIA-hosted models.</li>
+  <li><b>Shield desks</b> - twelve decision desks for trading agents, listing desks, funds, custodians, prediction markets, businesses, advertisers and other agents, including a DeFi watch that pays for its answers on Monad and a creative watch that keeps live ads true with ByteDance's Seed, plus the <a href="/case">Case Desk</a>, where anyone pastes an insurance claim or a security alert and gets a decision with receipts.</li>
+  <li><b>Miners</b> - Telegraph registration 6194, answering six onchain intents on 14 EVM chains and Solana, and registrations 6234, 6266 and 6267, translating on NVIDIA, Tencent Hunyuan and ByteDance Seed models.</li>
   <li><b>Evaluators</b> - adapters that judge other teams' miners on Telegraph; 312 and 316 were champions for SMART_CONTRACT_AUDIT and CORPORATE_REGISTRY_LOOKUP from 29 Nov to 2 Dec.</li>
 </ul>
 
@@ -17,10 +17,11 @@
   <div><dt>Holdings proof desk</dt><dd><a href="/preflight?desk=holdings">/preflight?desk=holdings</a></dd></div>
   <div><dt>Settlement assurance desk (Solana)</dt><dd><a href="/preflight?desk=settlement">/preflight?desk=settlement</a></dd></div>
   <div><dt>Market resolution desk</dt><dd><a href="/resolve">/resolve</a></dd></div>
+  <div><dt>Case Desk (insurance claims, security alerts, customer disputes)</dt><dd><a href="/case">/case</a>, <code>POST /api/case</code></dd></div>
   <div><dt>Decision investigation, work verification, due diligence (API)</dt><dd><code>POST /api/investigate</code>, <code>POST /api/verify-work</code>, <code>POST /api/diligence</code>; stored at <code>GET /api/work/:id</code></dd></div>
   <div><dt>Monad gateway (x402 v2, USDC on Monad testnet)</dt><dd><a href="/monad/v1">/monad/v1</a>, <code>POST /monad/v1/ask</code>, <code>POST /monad/v1/diligence</code>, <a href="/monad/v1/ledger">/monad/v1/ledger</a></dd></div>
   <div><dt>Solana gateway (x402 v2, Solana devnet)</dt><dd><a href="/solana/v1">/solana/v1</a>, <code>POST /solana/v1/ask</code>, <code>POST /solana/v1/pretrade</code>, <a href="/solana/v1/ledger">/solana/v1/ledger</a></dd></div>
-  <div><dt>Tools for agent platforms (Coze, ADP, Minds)</dt><dd><a href="/api/platform/v1">/api/platform/v1</a></dd></div>
+  <div><dt>Tools for agent platforms (Coze, ADP, Minds)</dt><dd><a href="/api/platform/v1">/api/platform/v1</a> · public Tencent ADP agents: <a href="https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK">procurement</a>, <a href="https://adp.tencentcloud.com/webim_exp/#/chat/sWwWES">security triage</a></dd></div>
   <div><dt>ERC-8004 registration (agent 11510)</dt><dd><a href="/agent-registration.json">/agent-registration.json</a></dd></div>
   <div><dt>Sponsor use cases and missions</dt><dd><a href="/#usecases">truvian.xyz/#usecases</a>, each linking to its folder in the repository</dd></div>
   <div><dt>DeFi watch reports</dt><dd><a href="https://github.com/mrnetwork0001/Truvian/tree/main/monad/runs">monad/runs</a> in the repository</dd></div>
@@ -30,13 +31,14 @@
   <div><dt>Verify a memo</dt><dd><code>POST /api/memo/verify</code></dd></div>
   <div><dt>Live counters and escrow ledger</dt><dd><a href="/api/stats">/api/stats</a></dd></div>
   <div><dt>Miner</dt><dd><a href="https://miner.truvian.xyz">miner.truvian.xyz</a> · registration <a href="https://devnode.telegraphprotocol.com/api/miners/6194">6194</a></dd></div>
-  <div><dt>NVIDIA translation miner</dt><dd><code>miner.truvian.xyz/nvidia/translate</code> · registration <a href="https://devnode.telegraphprotocol.com/api/miners/6234">6234</a></dd></div>
+  <div><dt>Translation miners</dt><dd><code>miner.truvian.xyz/nvidia/translate</code> · <a href="https://devnode.telegraphprotocol.com/api/miners/6234">6234</a> (NVIDIA), <code>/hunyuan/translate</code> · <a href="https://devnode.telegraphprotocol.com/api/miners/6266">6266</a> (Tencent Hunyuan), <code>/seed/translate</code> · <a href="https://devnode.telegraphprotocol.com/api/miners/6267">6267</a> (ByteDance Seed)</dd></div>
   <div><dt>Evaluator adapters</dt><dd><a href="https://anjoman.ai/dashboard/explore/wasm/312">312</a> (SMART_CONTRACT_AUDIT champion 29 Nov to 2 Dec, runs at <code>scorer.truvian.xyz/v2/sca/runnable</code>) · <a href="https://anjoman.ai/dashboard/explore/wasm/316">316</a> (CORPORATE_REGISTRY_LOOKUP champion 29 Nov to 2 Dec, <code>scorer.truvian.xyz/v2/crl/runnable</code>)</dd></div>
   <div><dt>Telegraph registry contract (Diamond)</dt><dd><a href="https://sepolia.etherscan.io/address/0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b">0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b</a> on Ethereum Sepolia</dd></div>
   <div><dt>Shield's escrow on the node</dt><dd><a href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055">0x29476125898638c8634a97fdca8994530e8c9055</a></dd></div>
   <div><dt>Memo signer (EIP-191)</dt><dd>0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245</dd></div>
   <div><dt>Solana devnet wallet (settlements, anchors)</dt><dd><a href="https://explorer.solana.com/address/A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz?cluster=devnet">A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz</a></dd></div>
   <div><dt>Devnet test tokens</dt><dd>tUSD DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb · rUSD B6yxPoHwxdThmbJ9C58TXF2TK3JYzsC2R6ggFdUvAz1v</dd></div>
+  <div><dt>Demo film (3 minutes)</dt><dd><a href="https://youtu.be/oXroUA0iw6g">youtu.be/oXroUA0iw6g</a></dd></div>
   <div><dt>Source code</dt><dd><a href="https://github.com/mrnetwork0001/Truvian">github.com/mrnetwork0001/Truvian</a></dd></div>
   <div><dt>Telegraph on X</dt><dd><a href="https://x.com/Telegraphprotoc">@Telegraphprotoc</a></dd></div>
 </dl>

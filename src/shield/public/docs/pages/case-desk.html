@@ -1,0 +1,122 @@
+<h1>The Case <span class="accent">Desk.</span></h1>
+<p class="lead"><strong>The Case Desk decides an insurance claim, a security alert or a customer dispute on evidence: Tencent Hunyuan plans which facts the case turns on, Truvian buys each one from Telegraph's ranked miners, fixed rules check what the case asserts, and Hunyuan writes the resolution into a signed memo.</strong> It answers Tencent's use cases #31 (insurance claims and investigation), #33 (enterprise security operations) and #30 (enterprise customer resolution), and has been live at <a href="/case">/case</a> since 3 Dec 2026.</p>
+
+<h2 id="use">How to use it</h2>
+<p>Open <a href="/case">/case</a>, press one of the twelve <b>Try one</b> examples (or paste your own case), and press <b>Investigate</b>. A case takes 20 to 90 seconds. Agents call <code>POST /api/case</code> with a JSON body; the reply is the signed memo.</p>
+<div class="tw"><table>
+  <thead><tr><th>Field</th><th>What it is</th><th>Limits</th></tr></thead>
+  <tbody>
+    <tr><td><code>type</code></td><td><code>insurance</code>, <code>security</code> or <code>customer</code></td><td>required; anything else is a 400</td></tr>
+    <tr><td><code>document</code></td><td>the case as submitted: what is claimed or alerted, the identifiers to check (transaction hash, CVE id, file hash, domain), and the policy or runbook it is decided under</td><td>60 to 6,000 characters after trimming</td></tr>
+    <tr><td><code>title</code></td><td>a short name for the case</td><td>optional, cut to 120 characters; when missing, the first line of <code>document</code>, cut to 80</td></tr>
+  </tbody>
+</table></div>
+<pre><code>curl -s https://truvian.xyz/api/case \
+  -H 'content-type: application/json' \
+  -d '{"type":"security","title":"Scanner pages on-call","document":"&lt;the alert, the identifiers, and the runbook&gt;"}'</code></pre>
+<div class="tw"><table>
+  <thead><tr><th>Status</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><code>200</code></td><td>the stored memo, with <code>id</code>, <code>sha256</code>, <code>signature</code>, <code>signer</code>, <code>url</code> (<code>/api/work/&lt;id&gt;</code>) and <code>booked</code> (the ledger entry); a paid run also carries <code>payment</code></td></tr>
+    <tr><td><code>400 INVALID_INPUT</code></td><td>wrong type, or a document under 60 or over 6,000 characters</td></tr>
+    <tr><td><code>402</code></td><td>the free allowance is used: the body quotes the price and how to pay (see below)</td></tr>
+    <tr><td><code>429 RATE_LIMITED</code></td><td>over a free cap while payments are off, with <code>retryAfterSec</code></td></tr>
+    <tr><td><code>503 AGENT_MODEL_UNAVAILABLE</code></td><td>no agent model is configured, or it failed while planning; nothing was bought</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="resolutions">What it can decide</h2>
+<p>Each case type has three resolutions. The model must pick one of them; any other answer is recorded as <code>NO_RESOLUTION</code>. The meanings below are given to the model with every case (<code>RESOLUTION_MEANING</code>) and stored in the memo's <code>meaning</code>.</p>
+<div class="tw"><table>
+  <thead><tr><th>Type</th><th>Resolution</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3">insurance<br>Tencent #31</td><td><span class="v ok">PAY</span></td><td>the trigger is met and evidenced and no exclusion applies</td></tr>
+    <tr><td><span class="v rj">DENY</span></td><td>the policy terms or the established facts rule the claim out (an exclusion applies, the trigger event did not happen, or the policy says such a loss is denied)</td></tr>
+    <tr><td><span class="v rv">REFER</span></td><td>a fact the policy needs is missing and could still be supplied, so the claim can be neither paid nor denied yet</td></tr>
+    <tr><td rowspan="3">security<br>Tencent #33</td><td><span class="v rj">GENUINE</span></td><td>every runbook condition for an incident holds</td></tr>
+    <tr><td><span class="v ok">FALSE_ALARM</span></td><td>the runbook says it is not an incident (score below threshold, asset not affected, indicator clean)</td></tr>
+    <tr><td><span class="v rv">INCOMPLETE</span></td><td>a condition the runbook needs is not established</td></tr>
+    <tr><td rowspan="3">customer<br>Tencent #30</td><td><span class="v ok">OWED</span></td><td>the policy entitles the customer to a refund, credit or reinstatement</td></tr>
+    <tr><td><span class="v rj">NOT_OWED</span></td><td>the established facts show the policy gives the customer nothing</td></tr>
+    <tr><td><span class="v rv">NEEDS_EVIDENCE</span></td><td>the dispute cannot be decided until a missing fact is supplied</td></tr>
+  </tbody>
+</table></div>
+<p>The resolving rules tell the model to apply the policy or runbook strictly: a fact the policy needs that is not established means evidence is missing, not that it is true. What the case records as the organisation's own verified records (its ledger, asset inventory, the insured's application) counts as established; outside facts (transactions, CVE records, public events, threat ratings) count only when bought.</p>
+
+<h2 id="steps">How a case runs</h2>
+<ol>
+  <li><b>Plan (Hunyuan).</b> The model reads the case and picks at most 3 questions from a fixed menu of Telegraph intents, each with the checks: what the case asserts about a field of the answer (<code>eq</code>, <code>neq</code>, <code>gte</code> or <code>lte</code>). Questions off the menu, with malformed parameters, or repeated are dropped and listed in <code>plan.dropped</code>; if every question was dropped, the model is asked once more.</li>
+  <li><b>Buy (Telegraph).</b> Each question is one paid ask, routed by the node to its ranked miner and paid from Shield's escrow. Two asks run at a time. Every fact records the miner, its rank, the cost, the latency, the payment receipt and a public signal link. An answer from a miner on Truvian's do-not-ask list is discarded.</li>
+  <li><b>Check (fixed rules).</b> <code>runCheck</code> compares each assertion with the bought field: numbers as numbers, booleans as booleans, text and addresses without regard to case. The result is <code>holds</code>, <code>contradicted</code> or <code>unverified</code>; a failed ask or an answer such as <code>Unverified</code> or <code>Mixed</code> confirms nothing.</li>
+  <li><b>Follow up (Hunyuan and Telegraph).</b> When a fact failed, came back inconclusive or carried none of the intent's comparable fields, the model may ask at most 2 more questions another way. It never repeats one already asked.</li>
+  <li><b>Resolve (Hunyuan).</b> The model writes the resolution, its reasons, the discrepancies and the evidence still needed, from the case, the bought facts (failures named as failures) and the check results.</li>
+</ol>
+<p>The menu, with parameters and fields as the node publishes them (<code>GET /engine/v1/intents/&lt;FAMILY&gt;</code>, read 30 Nov 2026):</p>
+<div class="tw"><table>
+  <thead><tr><th>Intent</th><th>Asks about</th><th>Fields a check may compare</th></tr></thead>
+  <tbody>
+    <tr><td><code>ONCHAIN_TX_LOOKUP_GENERAL</code></td><td>one transaction by hash, on <code>ethereum</code> or <code>base</code></td><td><code>status</code>, <code>from</code>, <code>to</code>, <code>block_number</code>, <code>value_eth</code></td></tr>
+    <tr><td><code>CVE_LOOKUP_CVSS</code></td><td>a CVE (Common Vulnerabilities and Exposures) record and its CVSS (Common Vulnerability Scoring System) score</td><td><code>cvss_score</code>, <code>severity</code>, <code>published</code></td></tr>
+    <tr><td><code>MALWARE_DETECTION_HASH</code></td><td>threat feeds and engines on a file hash, domain or IP address</td><td><code>threat_level</code>, <code>match_count</code></td></tr>
+    <tr><td><code>THREAT_INTELLIGENCE_INDICATOR</code></td><td>an IP address, domain, hash, CVE or actor</td><td><code>malicious</code>, <code>pulse_count</code></td></tr>
+    <tr><td><code>FACT_CHECK_GENERAL</code></td><td>one factual claim about a public event</td><td><code>verdict</code></td></tr>
+    <tr><td><code>NEWS_SEARCH_GENERAL</code></td><td>news on a topic, entity or event</td><td>none: read as evidence, never compared</td></tr>
+    <tr><td><code>SANCTIONS_SCREENING_MATCH_GENERAL</code></td><td>a person or entity name against sanctions lists</td><td><code>matched</code></td></tr>
+    <tr><td><code>SSL_VERIFICATION_CERT</code></td><td>the TLS certificate a host serves</td><td><code>valid</code>, <code>category</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="cost">Cost, limits and payment</h2>
+<dl class="kv">
+  <div><dt>Questions per case</dt><dd>3 in the plan (MAX_ASKS_PER_CASE), at most 2 follow-ups (MAX_FOLLOW_UPS)</dd></div>
+  <div><dt>Telegraph budget per case</dt><dd>$0.10 (CASE_DESK_BUDGET_USD); once spent, further questions are recorded as not asked</dd></div>
+  <div><dt>Price of one Telegraph answer</dt><dd>about $0.01 in test USDC from Shield's escrow on Ethereum Sepolia</dd></div>
+  <div><dt>Agent model</dt><dd>tencent/hy4 through OpenRouter, every request pinned to the Tencent provider with no fallback, reasoning off; 90 s timeout per call (AGENT_LLM_TIMEOUT_MS)</dd></div>
+  <div><dt>Model cost in the memo</dt><dd>OpenRouter's list price for tencent/hy4, read 30 Nov 2026: $0.417 per million prompt tokens, $1.2505 per million completion tokens</dd></div>
+  <div><dt>Free runs</dt><dd>5 a day per IP address, at most 3 a minute, shared with every other desk (SHIELD_FREE_CHECKS_PER_IP, SHIELD_BURST_PER_MIN); site-wide caps of 300 runs and $5 of Telegraph spend a day</dd></div>
+  <div><dt>Past the free runs</dt><dd>$0.05 a run (SHIELD_PRICE_USD) in USDC on Base Sepolia over x402 (the HTTP 402 payment protocol)</dd></div>
+</dl>
+<p><b>Paying.</b> Past the free allowance, <code>POST /api/case</code> answers 402 with the payment requirements. On the page, <code>pay.js</code> shows a payment sheet; the visitor's browser wallet signs a gasless USDC authorization (EIP-3009) and the same request is sent again with an <code>X-PAYMENT</code> header. Shield checks the payment first and settles it only after the case has run; the settlement comes back in the <code>X-PAYMENT-RESPONSE</code> header and the memo's <code>payment</code> field, and the remaining free runs in <code>X-Shield-Checks-Left</code>. Every run is booked in the ledger at what was paid for it: <a href="/api/business">/api/business</a>.</p>
+
+<h2 id="memo">The memo and its permalink</h2>
+<p>The memo is <code>truvian-work-memo/1</code> of kind <code>case-investigation</code>. It carries the case text, the resolution and its meaning, the reasons, the discrepancies, the evidence still needed, the plan and the follow-up plan with anything dropped, every bought fact with its checks, the check counts, the model that served it with its tokens, the Telegraph and model cost, and the time taken. It is hashed (sha256) and signed (EIP-191) by <code>0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245</code>.</p>
+<dl class="kv">
+  <div><dt>Open a case on the page</dt><dd><code>/case?c=&lt;id&gt;</code> (the page switches to it after a run)</dd></div>
+  <div><dt>The stored memo</dt><dd><code>GET /api/work/&lt;id&gt;</code></dd></div>
+  <div><dt>Latest cases</dt><dd><a href="/api/works?kind=case-investigation&amp;limit=20">/api/works?kind=case-investigation</a> (up to 50)</dd></div>
+  <div><dt>Check a signature</dt><dd><code>POST /api/memo/verify</code> with <code>{memo, signature}</code>; the page's <b>Verify signature</b> button does this</dd></div>
+</dl>
+
+<h2 id="built">How it is built</h2>
+<p><code>runCaseDesk</code> in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/caseDesk.ts">src/shield/commerce/caseDesk.ts</a> runs the five steps; <code>normalizeCaseDeskRequest</code> reads the input. The menu, the prompts, <code>readPlan</code>, <code>runCheck</code>, <code>inconclusive</code>, <code>readResolution</code> and the cost are in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/caseInvestigator.ts">caseInvestigator.ts</a>, the same rules that were measured on the example cases. The model call is <code>chat</code> in <code>src/shield/commerce/llm.ts</code>, configured by <code>HUNYUAN_API_KEY</code>, <code>HUNYUAN_BASE_URL</code> and <code>HUNYUAN_MODEL</code>. The route is in <code>src/shield/commerceRoutes.ts</code>; the memo is signed and stored by <code>createCommerceService</code> (<code>src/shield/commerce/service.ts</code>). The page is <code>src/shield/public/case.html</code> and <code>case.js</code>, with its examples in <code>case-examples.json</code>.</p>
+<dl class="kv">
+  <div><dt>Offline tests (13)</dt><dd><code>npx tsx src/scripts/test-case-investigator.ts</code></dd></div>
+  <div><dt>Run example cases through the desk's code</dt><dd><code>npx tsx src/scripts/case-desk-try.ts IC-3 SO-3</code> (buys real answers; needs the model and Telegraph keys in <code>.env</code>)</dd></div>
+  <div><dt>The measured investigator</dt><dd><a href="https://github.com/mrnetwork0001/Truvian/blob/main/cases/README.md">cases/README.md</a>, <code>src/scripts/case-investigator.ts</code></dd></div>
+</dl>
+
+<h2 id="examples">The example cases</h2>
+<p>Twelve cases, four per type, each designed to end in a different resolution. The insurer, merchants, policies and runbooks are invented and each document says so in its first line; the facts they turn on are real and checkable without Telegraph: Ethereum transactions of 30 Nov 2026, the Cetus exploit of 22 May 2025, NVD (National Vulnerability Database) records and the WannaCry hash.</p>
+<div class="tw"><table>
+  <thead><tr><th>Type</th><th>Cases and designed resolution</th></tr></thead>
+  <tbody>
+    <tr><td>insurance</td><td>IC-1 Cetus exploit loss, PAY · IC-2 a Kraken hack that never happened, DENY · IC-3 the "theft" went to the insured's own address, DENY · IC-4 real event, no position evidence, REFER</td></tr>
+    <tr><td>security</td><td>SO-1 exploit attempt on Apache Camel, GENUINE · SO-2 a "critical" SSH CVE that is 5.9, FALSE_ALARM · SO-3 WannaCry flagged by endpoint detection and response (EDR), GENUINE · SO-4 software bill of materials (SBOM) finding with no package version, INCOMPLETE</td></tr>
+    <tr><td>customer</td><td>CR-1 invoice paid twice, OWED · CR-2 suspension for an underpayment the chain does not show, OWED · CR-3 payment sent to another address, NOT_OWED · CR-4 payment proof that does not exist onchain, NEEDS_EVIDENCE</td></tr>
+  </tbody>
+</table></div>
+<p>Measured on 30 Nov 2026 (run 3, before the desk went live): <b>9 of 12 right with Telegraph's facts, 4 of 12 for Hunyuan alone</b>, $0.0285 per correctly resolved case and about 74 s per case. Telegraph turned five wrong resolutions right and none right ones wrong. Details and receipts: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/cases/README.md">cases/README.md</a>.</p>
+
+<h2 id="runs">Real cases, 3 Dec 2026</h2>
+<p>Every stored case, from <a href="/api/works?kind=case-investigation&amp;limit=20">/api/works?kind=case-investigation</a>, read 3 Dec 2026. All three ran on the free allowance, all on tencent/hy4 served by Tencent.</p>
+<div class="tw"><table>
+  <thead><tr><th>Memo</th><th>Case</th><th>Resolution</th><th>Facts</th><th>Telegraph / model</th><th>Time</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/case?c=dTLRmqXq">dTLRmqXq</a><br>14:03 UTC</td><td>Exchange custody cover: a hack that never happened (IC-2)</td><td><span class="v rj">DENY</span></td><td>4: a fact-check came back Unverified, so two follow-ups were bought; no confirmed breach, and the policy denies a loss with no confirmed breach</td><td>$0.04 / $0.0023</td><td>69 s</td></tr>
+    <tr><td><a href="/case?c=5pDrtMqP">5pDrtMqP</a><br>14:09 UTC</td><td>Wallet theft cover: the "theft" went to the insured's own address (IC-3)</td><td><span class="v rj">DENY</span></td><td>1 transaction lookup, answered by miner 6255; 4 checks hold, and the recipient is the deposit address the insured declared, so exclusion 4.2 applies</td><td>$0.01 / $0.0015</td><td>21 s</td></tr>
+    <tr><td><a href="/case?c=sw-8ZVWC">sw-8ZVWC</a><br>14:12 UTC</td><td>Scanner pages on-call for a "critical" SSH CVE (SO-2)</td><td><span class="v ok">FALSE_ALARM</span></td><td>1 CVE lookup, answered by miner 6204: CVE-2023-48795 is 5.9 MEDIUM; 2 checks contradicted, below the runbook's 9.0 threshold. The first plan was dropped as off the menu and the retry asked once</td><td>$0.01 / $0.0020</td><td>64 s</td></tr>
+  </tbody>
+</table></div>
+<p>Each fact links its signal on the node, for example the CVE answer in sw-8ZVWC: <a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x8944c1720632d533ea3c9dda21d044acd3b25ab221b467c034b4df3db09e33a6">signal 0x8944c172…33a6</a>, receipt <code>0xe15e30ec…ab42</code>.</p>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>Unlike Shield's other desks, where fixed rules make the decision, here the model writes the resolution; the rules only check the facts it is given, and the memo says so. The example cases were written by Truvian, and the three live cases above were Truvian's own runs, all free; no case had been paid for by 3 Dec. On the measured run the desk got 3 of 12 wrong: a fact-check miner answered Unverified for a real exploit (IC-1), and two security cases stayed INCOMPLETE because the answers lacked the fields the runbook needs (SO-1, SO-3). The $0.10 budget is checked before each ask while two run at once, so the last ask in flight can carry a case slightly past it. If the Hunyuan keys are not set, the desk runs on the fallback model (<code>LLM_*</code>) and the memo names it. The store keeps the latest 200 work memos of every kind, so an old permalink can stop resolving. Everything settles on testnets: test USDC on Ethereum Sepolia for Telegraph, Base Sepolia for x402.</div>

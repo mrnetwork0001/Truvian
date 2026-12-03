@@ -1,0 +1,134 @@
+<h1>Sponsor use cases <span class="accent">and missions.</span></h1>
+<p class="lead"><strong>For each use case Telegraph's sponsors set for Season II, and for each of the 15 commercial missions, this page shows what Truvian built and where to check it.</strong> Numbers follow the team's own use case list. An item is listed only if it has run and its folder or live route exists. Examples, simulations and our own test runs are labelled as such.</p>
+
+<h2 id="read">How to read this page</h2>
+<p>Each row gives the use case number (<code>#NN</code>), one line on what runs, and where to see it: a live route on truvian.xyz, or a folder in the <a href="https://github.com/mrnetwork0001/Truvian">repository</a> whose README has the method, the run files and the full figures. Telegraph answers bought in these runs were paid in test USDC from Truvian's escrow on the Season II devnode. The same list is on the landing page at <a href="/#usecases">/#usecases</a> and in the <a href="https://github.com/mrnetwork0001/Truvian/blob/main/README.md#sponsor-use-cases">README</a>.</p>
+
+<h2 id="nvidia">NVIDIA</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#23</td><td>A NeMo Agent Toolkit workflow (Nemotron 3 Ultra on NVIDIA-hosted NIM) buys from Telegraph through the toolkit's own MCP (Model Context Protocol) client and our MCP server: four tasks for $0.08, each fact with a receipt.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/nemo">integrations/nemo</a></td></tr>
+    <tr><td>#22, #25, #32, #38 (shared with Tencent and ByteDance)</td><td>One translation task on three AI clouds: 160 FLORES-200 sentences scored by chrF, completeness, latency and cost per fulfilled task; the translation miner runs on any of the three (<code>TRANSLATE_BACKEND</code>).</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md">nvidia/econ</a>, <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/REGISTER-NIM-PROVIDER.md">NIM provider guide</a>, <a href="/docs/miner">the miner</a></td></tr>
+    <tr><td>#24, Mission 12</td><td>GPU fleet watch on a simulated 48-GPU fleet with known incidents (Nemotron 3.5 Super 120B found 10 of 10, rules 8 of 10), plus hourly power allocation on real CAISO NP15 day-ahead prices.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/gpu">gpu/</a></td></tr>
+    <tr><td>#26</td><td>Predictive maintenance on the public AI4I 2020 dataset, 2,000 held-out runs: a learned risk model caught 62 of 85 failures against 36 for a tool-life rule.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial">industrial/</a></td></tr>
+    <tr><td>#27</td><td>Circuit-board inspection of 162 DeepPCB tiles with two NVIDIA vision models, at $0.0006 per tile; Telegraph has no defect-inspection intent.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial">industrial/</a></td></tr>
+    <tr><td>#28, Mission 11</td><td>A simulated robot fleet (14 missions, 11 real cities) that buys storm windows and route times mid-task under a safety and spend policy: 13 of 14 decisions right, 0 unsafe moves.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial">industrial/</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="tencent">Tencent</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#30, #31, #33</td><td>Case investigator: Hunyuan (hy4) plans the facts a dispute, insurance claim or security alert needs, buys them from Telegraph, fixed rules flag discrepancies, Hunyuan resolves. Live since 3 Dec as the Case Desk.</td><td><a href="/case">/case</a>, <code>POST /api/case</code>, first live memo <a href="/case?c=dTLRmqXq">dTLRmqXq</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/cases">cases/</a></td></tr>
+    <tr><td>#01, #02</td><td>Hunyuan (hy4, through OpenRouter pinned to Tencent) is the model in decision investigation and the enterprise watch.</td><td>memos <a href="/api/work/YWdtjjnQ">YWdtjjnQ</a> and <a href="/api/work/cez-LgYY">cez-LgYY</a></td></tr>
+    <tr><td>#29</td><td>A plugin for Tencent Cloud ADP (Agent Development Platform) with seven tools, and three Hunyuan agents (research, procurement, security triage); published in ADP on 2 Dec.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/tencent-adp">integrations/platforms/tencent-adp</a>, <a href="/api/platform/v1">/api/platform/v1</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="bytedance">ByteDance</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#04</td><td>Ad campaign agent: researches a real product through Telegraph, plans ads with Seed 2.0 Lite, renders visuals with Seedream, and refuses any number that was not a researched fact. The campaign is an example Aave did not commission.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/campaigns">campaigns/</a>, <code>npm run ad-campaign</code></td></tr>
+    <tr><td>#06</td><td>Creative watch: every six hours re-buys the facts behind live ads, finds claims that no longer hold, and has Seed rewrite them from the fresh facts only (example campaigns).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/creative/runs">creative/runs</a>, <code>npm run creative-watch</code></td></tr>
+    <tr><td>#35, #36, #37</td><td>Localisation of the checked ads and a listing into es-ES, ja-JP and pt-BR through Telegraph translation; numbers, names and the disclosure must survive. #37 is a write-up only.</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/campaigns/localised/README.md">campaigns/localised</a>, <a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/commerce/advertising-optimisation.md">#37 write-up</a></td></tr>
+    <tr><td>#34</td><td>A Coze plugin (OpenAPI 3.0.1, seven spend-capped tools) and three workflows; the plugin and the Truvian Fact Desk agent were published in Coze on 2 Dec.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/coze">integrations/platforms/coze</a>, <a href="/api/platform/v1">/api/platform/v1</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="ethereum">Ethereum</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#52, Mission 03</td><td>Nine real tokenised funds read at finalized block 26,537,545, one signed, rebuildable memo each with mark, decision, inputs and cost.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/tokenised">tokenised/</a></td></tr>
+    <tr><td>#50</td><td>An agent intelligence marketplace on the ERC-8004 registries; Truvian registered as ERC-8004 agent 11510 on Ethereum Sepolia and closed the loop with one live $0.02 purchase on Monad.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/agent-market">agent-market/</a>, <a href="/agent-registration.json">/agent-registration.json</a></td></tr>
+    <tr><td>#51</td><td>Stablecoin treasury intelligence for USDC, USDT, DAI, USDS and PYUSD on Ethereum and Base, with Telegraph answers checked against the chain (three example portfolios).</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/treasury/README.md">treasury/</a></td></tr>
+    <tr><td>#54</td><td>Cross-chain settlement: the cost and time to final of one USDC transfer on four chains, and seven real transfers judged against example agreements.</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md">settlement/</a></td></tr>
+    <tr><td>#53</td><td>Evaluated agentic commerce on ERC-8183: Truvian as a seller (Acceptor job 10) and as evaluator of three Virtuals ACP jobs on Base mainnet (one accepted, two rejected with refunds; our own demo agents on both sides).</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md">agentic-commerce/</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="p2p">P2P.org</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#45</td><td>Reward and performance assurance for P2P.org's 686 real Lido validators over 225 epochs, every balance reconciled to the gwei.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/staking">staking/</a></td></tr>
+    <tr><td>#46</td><td>Staking allocation across ETH, SOL, ATOM and POL with every input cited (real yield, exit days, concentration, measured performance).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/staking">staking/</a></td></tr>
+    <tr><td>#47</td><td>Seven real validator incidents rebuilt from beacon chain data, diagnosed by Hunyuan and by rules.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/staking">staking/</a></td></tr>
+    <tr><td>#48, #49</td><td>RPC (remote procedure call) assurance across 26 keyless endpoints on Ethereum, Base and Arbitrum in signed cycles, and miner 6194 written up as an institutional data provider.</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/RESULTS.md">rpc-assurance/</a>, <a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/PROVIDER.md">PROVIDER.md</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="statseeker">Statseeker</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#39, #40, #41, #42, #44</td><td>Network intelligence on a simulated retail and pharmacy estate in Statseeker's API shapes: root cause, impact, failure prediction and carrier service-credit claims scored against known answers.</td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md">statseeker/</a></td></tr>
+    <tr><td>#43</td><td>Capacity and capital allocation on the same simulated estate: backtested forecasts and a capex budget optimiser.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker/capacity">statseeker/capacity</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="others">Virtuals, OpenClaw and Hermes, Animoca, Alibaba</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>Sponsor</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>#07</td><td>Virtuals</td><td><code>telegraphIntelligence</code> on ACP (Agent Commerce Protocol): any agent buys one Telegraph answer. One sale so far, job 83096 on Base mainnet, $0.02, bought by our own test agent on 30 Nov.</td><td><a href="/api/intelligence/ledger">/api/intelligence/ledger</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp/runs">acp/runs</a></td></tr>
+    <tr><td>#21</td><td>OpenClaw, Hermes</td><td>An MCP server, <code>truvian-telegraph</code>, and two SKILL.md skills; one real Hermes Agent run on 30 Nov. The OpenClaw setup was not run.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents">integrations/agents</a></td></tr>
+    <tr><td>#57</td><td>Animoca</td><td>A Minds Skill, "Game-Token Intelligence", with a labelled test set; published on the Ethoswarm Bazaar on 2 Dec.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/animoca-minds">integrations/platforms/animoca-minds</a></td></tr>
+    <tr><td>#58, Mission 08</td><td>Alibaba</td><td>A trade desk that prices example supplier quotes landed against real UK and EU tariffs, rules of origin and FX; Qwen writes the brief.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/trade">trade/</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rails">Monad and Solana: selling answers to agents</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:7rem">#</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td>Monad #13 to #15</td><td>An x402 (HTTP 402 payment) gateway selling Telegraph answers and due diligence for USDC on Monad testnet; our DeFi watch pays it for every answer it uses.</td><td><a href="/monad/v1">/monad/v1</a>, <a href="/monad/v1/ledger">/monad/v1/ledger</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/monad/runs">monad/runs</a></td></tr>
+    <tr><td>Solana</td><td>An x402 gateway on Solana devnet: $0.02 per Telegraph answer or $0.05 per pre-trade check, settled only after the answer is read back on chain.</td><td><a href="/solana/v1">/solana/v1</a>, <a href="/solana/v1/ledger">/solana/v1/ledger</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/solana-pay">solana-pay/</a></td></tr>
+  </tbody>
+</table></div>
+<p>Read from the live ledgers on 3 Dec 2026 at 20:08 UTC:</p>
+<dl class="kv">
+  <div><dt>Monad gateway</dt><dd>388 paid asks: 327 by our DeFi watch, 59 by Steady (another Season II entry), 1 by our command-line client, 1 by our ERC-8004 agent</dd></div>
+  <div><dt>Solana gateway</dt><dd>3 sales, all by our own treasury agent, paid in tUSD, Truvian's devnet test dollar</dd></div>
+  <div><dt>Virtuals ACP</dt><dd>1 sale, job 83096</dd></div>
+</dl>
+
+<h2 id="missions">The 15 missions</h2>
+<p>Telegraph's 15 commercial missions are bounty issues <a href="https://github.com/telegraphprotocol/bounties/issues/189">#189</a> to <a href="https://github.com/telegraphprotocol/bounties/issues/203">#203</a> in <code>telegraphprotocol/bounties</code>. Missions 01, 13 and 14 are served by the Shield desks; the rest by the projects above or their own folders.</p>
+<div class="tw"><table>
+  <thead><tr><th>Mission</th><th>What we built</th><th>Where to see it</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/189">01 Exchange</a></td><td>Listing review desk: a signed listing risk memo with its costs.</td><td><a href="/preflight?desk=listing">/preflight?desk=listing</a>, <a href="/docs/listing-review">docs</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/190">02 Stablecoin</a></td><td>An auditable machine-payment and treasury workflow: two x402 gateways that sell Telegraph answers with public books (Monad testnet, Solana devnet), a stablecoin treasury (#51) checking five stablecoins on Ethereum and Base against the chain, and the cost and finality of one USDC payment on four chains. Claimed on 2 Dec.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/treasury">treasury/</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/settlement">settlement/</a>, <a href="/monad/v1/ledger">/monad/v1/ledger</a>, <a href="/solana/v1/ledger">/solana/v1/ledger</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/191">03 Institutional Markets</a></td><td>Nine real tokenised funds marked in signed memos at one block (#52).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/tokenised">tokenised/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/192">04 Legal</a></td><td>A five-jurisdiction diligence pack on Payward (Kraken) entities, every source hashed and rebuildable; also decision investigation and the enterprise watch.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/legal">legal/</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/enterprise/runs">enterprise/runs</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/193">05 Conflict Intelligence</a></td><td>A priced Iran and Hormuz brief: claims from bought news checked against observed shipping transits, oil prices and sanctions lists.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/conflict">conflict/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/194">06 Resources and Agriculture</a></td><td>Days-to-impact for four example sites at real towns, forecasts checked against weather stations.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/sites">sites/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/195">07 Consumer Platform</a></td><td>A check for claims, links and listings with every answer and its price, as an embeddable widget.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/consumer-check">consumer-check/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/196">08 Commodities</a></td><td>The trade desk: example supplier quotes priced landed on real tariffs (#58).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/trade">trade/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/197">09 Personal Agent</a></td><td>Agents that buy fresh answers and sell a capability, with receipts: an MCP server and two skills let an agent ask any Telegraph intent under a spend cap (one real Hermes Agent run); the same tools on Coze, Tencent ADP and Minds; Truvian sells on Virtuals ACP and over x402; and it is ERC-8004 agent 11510. Claimed on 2 Dec.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents">integrations/agents</a>, <a href="/docs/agent-platforms">Agent platforms</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/agent-market">agent-market/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/198">10 Model Economy</a></td><td>Agent work verification, evaluation of ACP jobs and sales into ERC-8183 jobs, and the translation cost benchmark.</td><td><code>POST /api/verify-work</code>, <a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md">agentic-commerce/</a>, <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md">nvidia/econ</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/199">11 Autonomous Systems</a></td><td>The simulated robot fleet that buys the missing check mid-task (#28).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial">industrial/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/200">12 Mining and Power</a></td><td>Hourly power allocation on real CAISO prices, hash-chained, alongside the GPU fleet watch (#24).</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/gpu">gpu/</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/201">13 Asset Management</a></td><td>Holdings proof desk: a fund's claimed custody holdings checked against the chain.</td><td><a href="/preflight?desk=holdings">/preflight?desk=holdings</a>, <a href="/docs/holdings-proof">docs</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/202">14 Web3 Native and DeFi</a></td><td>Token preflight desk before a trade, and the DeFi watch agent that pays for its answers on Monad.</td><td><a href="/preflight?desk=trade">/preflight?desk=trade</a>, <a href="/docs/token-preflight">docs</a>, <a href="https://github.com/mrnetwork0001/Truvian/tree/main/monad/runs">monad/runs</a></td></tr>
+    <tr><td><a href="https://github.com/telegraphprotocol/bounties/issues/203">15 Consumer Automation</a></td><td>A purchase agent that dry-runs a checkout only when price and stock are verified within budget; it never buys.</td><td><a href="https://github.com/mrnetwork0001/Truvian/tree/main/shopper">shopper/</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="built">How it is built</h2>
+<p>Most of these share one set of rails rather than separate apps:</p>
+<ul>
+  <li><b>Case Desk</b> - <code>runCaseDesk</code> in <code>src/shield/commerce/caseDesk.ts</code>, served at <code>/case</code> and <code>POST /api/case</code> (<code>src/shield/commerceRoutes.ts</code>, which also holds <code>/api/investigate</code>, <code>/api/diligence</code> and <code>/api/verify-work</code>).</li>
+  <li><b>Platform tools for Coze, ADP and Minds</b> - <code>src/platforms/routes.ts</code>: <a href="/api/platform/v1">/api/platform/v1</a> lists seven tools (one free, six paid, $0.10 cap per call, API key in <code>X-Api-Key</code>), with OpenAPI files at <code>/api/platform/v1/openapi/coze</code>, <code>adp</code>, <code>minds</code> and <code>full</code>, and recent receipts at <a href="/api/platform/v1/receipts">/api/platform/v1/receipts</a>.</li>
+  <li><b>Monad gateway</b> - <code>src/monad/routes.ts</code> and the DeFi watch in <code>src/monad/defiWatch.ts</code>.</li>
+  <li><b>Solana gateway</b> - <code>src/solana-pay/routes.ts</code>, pre-trade check in <code>src/solana-pay/pretrade.ts</code>.</li>
+  <li><b>ACP seller</b> - <code>src/shield/intelligenceRoutes.ts</code>, ledger at <code>/api/intelligence/ledger</code>.</li>
+  <li><b>ByteDance ad work</b> - <code>adCampaign.ts</code>, <code>creativeWatch.ts</code> and <code>localise.ts</code> in <code>src/shield/commerce/</code>.</li>
+</ul>
+<p>The research projects (industrial, GPU, staking, RPC assurance, Statseeker, tokenised, treasury, settlement, trade, the mission folders) are scripts that write run files into their folders; each README says how to rerun it and which inputs are real.</p>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>Much of this is research on real or public data, run by us, not production use by the sponsors. Statseeker's estate, the GPU fleet and the robot fleet are simulated; the ad campaigns, supplier quotes and sites are examples; most sales on the Monad, Solana and ACP rails are by our own agents (Steady's 59 Monad asks are the exception). In several projects the Telegraph answers changed no decision, and the READMEs say so. The consumer check widget runs from disk or a local server and is not deployed on truvian.xyz. All Telegraph payments are test USDC on the Season II devnode.</div>

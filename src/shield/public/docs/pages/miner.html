@@ -1,5 +1,5 @@
-<h1>The <span class="accent">miner.</span></h1>
-<p class="lead"><strong>Truvian's miner is Telegraph registration 6194 (6180 until 25 Nov): an HTTP API that answers six onchain intents from direct chain reads, with exact figures and no guesses.</strong> It runs at <a href="https://miner.truvian.xyz">miner.truvian.xyz</a>; the node sends it questions and scores its answers against a reference each epoch.</p>
+<h1>The <span class="accent">miners.</span></h1>
+<p class="lead"><strong>Truvian runs four Telegraph miner registrations: 6194 (6180 until 25 Nov) answers six onchain intents from direct chain reads, with exact figures and no guesses, and 6234, 6266 and 6267 translate on NVIDIA, Tencent Hunyuan and ByteDance Seed models.</strong> 6194 runs at <a href="https://miner.truvian.xyz">miner.truvian.xyz</a>; the node sends it questions and scores its answers against a reference each epoch.</p>
 
 <h2 id="intents">What it answers</h2>
 <div class="tw"><table>
@@ -38,4 +38,18 @@
 <h2 id="nvidia">The second miner: NVIDIA translation (6234)</h2>
 <p>Registered on 30 Nov 2026 from its own wallet, so 6194 kept its registration and its grace period: registration <a href="https://devnode.telegraphprotocol.com/api/miners/6234">6234</a> (ask it by that id; the YAML id 7676 was retired by the node on 2 Dec), intent <code>LANGUAGE_TRANSLATION_GENERAL</code>, served at <code>https://miner.truvian.xyz/nvidia/translate</code> and described by <a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-nvidia-miner.yaml">telegraph/truvian-nvidia-miner.yaml</a>. Two NVIDIA-hosted models each do one narrow job: Nemotron 3.5 Bolt names the source language when the question does not, and a translation model translates. Until 1 Dec that was Riva Translate 4B, through English when neither side is English; when Riva stopped answering our server on 30 Nov the miner moved to Nemotron 3.5 Super 120B, asked once with thinking off, which scored higher in our seven-model benchmark (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md">nvidia/econ</a>).</p>
 <p>The first paid call through the node, pinned to it, came back with all four fields read (translation, target and source language, brief) for $0.01 with an escrow receipt. Against a 550B general model on 160 WMT23 sentences it reaches about 94% of the chrF with 6 times fewer tokens; the large model translates better on every pair (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md">results and method</a>). Those figures are for Riva; on the 120B an answer takes about a second.</p>
+
+<h2 id="translation">Two more translation registrations: Hunyuan (6266) and Seed (6267)</h2>
+<p>Registered on 30 Nov 2026 (23:55 UTC) from the same wallet as 6234 and active since 1 Dec, they run the same code (<code>src/nvidia/translateMiner.ts</code>) on another cloud, chosen by <code>TRANSLATE_BACKEND</code> in <code>src/nvidia/backends.ts</code>. Each answers <code>LANGUAGE_TRANSLATION_GENERAL</code>, at temperature 0.</p>
+<div class="tw"><table>
+  <thead><tr><th>Registration</th><th>Model</th><th>Served at</th><th>Descriptor</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://devnode.telegraphprotocol.com/api/miners/6234">6234</a></td><td>NVIDIA Nemotron 3.5 Super 120B, on NVIDIA's hosted API (<code>TRANSLATE_BACKEND=nim</code>, the default)</td><td><code>miner.truvian.xyz/nvidia/translate</code></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-nvidia-miner.yaml">truvian-nvidia-miner.yaml</a></td></tr>
+    <tr><td><a href="https://devnode.telegraphprotocol.com/api/miners/6266">6266</a></td><td>Tencent Hunyuan <code>tencent/hy-mt2-7b</code>, through OpenRouter pinned to the Tencent provider (<code>hunyuan</code>)</td><td><code>miner.truvian.xyz/hunyuan/translate</code></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-hunyuan-miner.yaml">truvian-hunyuan-miner.yaml</a></td></tr>
+    <tr><td><a href="https://devnode.telegraphprotocol.com/api/miners/6267">6267</a></td><td>ByteDance Seed <code>seed-2-0-lite-260428</code> on BytePlus ModelArk, thinking disabled (<code>seed</code>)</td><td><code>miner.truvian.xyz/seed/translate</code></td><td><a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-seed-miner.yaml">truvian-seed-miner.yaml</a></td></tr>
+  </tbody>
+</table></div>
+<p>They run as the pm2 apps <code>truvian-nvidia-miner</code>, <code>truvian-hunyuan-miner</code> and <code>truvian-seed-miner</code> (<code>deploy/ecosystem.extras.config.cjs</code>). The three share a wallet, separate from 6194's, so updating a translation miner never restarts 6194's grace period. One translation task priced on all three clouds, with cost per fulfilled task, is in <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md">nvidia/econ</a>.</p>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>A new registration spends 7 days in the grace period before it is ranked, so 6234, 6266 and 6267 had no rank yet on 3 Dec, and routed asks may still go to other miners first. Ask one directly by its registration id to reach it.</div>
 

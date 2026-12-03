@@ -1,0 +1,141 @@
+<h1>Payment <span class="accent">rails.</span></h1>
+<p class="lead"><strong>Money moves through Truvian in six ways: Truvian pays Telegraph for answers from an escrow, visitors and agents pay Truvian over x402 on Base Sepolia, Monad and Solana, Shield pays counterparties on Solana devnet, and agents pay Truvian's agent on Virtuals ACP.</strong> Every rail is test money on a testnet except Virtuals ACP (Agent Commerce Protocol), which settles in real USD Coin (USDC) on Base mainnet. Every rail that sells charges last: the buyer pays only once the answer exists.</p>
+
+<h2 id="overview">The six rails at a glance</h2>
+<div class="tw"><table>
+  <thead><tr><th>Rail</th><th>Who pays whom</th><th>Asset and network</th><th>Price</th><th>When it settles</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#escrow">Telegraph escrow</a></td><td>Truvian pays Telegraph's miners</td><td>test USDC, escrow on Ethereum Sepolia</td><td>$0.01 an answer, billed by the node</td><td>the node holds $0.26 while an ask runs, bills the answer, and the receipt settles at the epoch</td></tr>
+    <tr><td><a href="#shield">Shield over x402</a></td><td>a visitor or agent pays Shield</td><td>test USDC on Base Sepolia</td><td>$0.05 a desk run after 5 free runs a day</td><td>verified before the run, settled after it succeeds</td></tr>
+    <tr><td><a href="#monad">Monad gateway</a></td><td>an agent pays Truvian's Monad payee</td><td>test USDC on Monad testnet</td><td>$0.02 an answer, $0.10 a due diligence report</td><td>verified first, settled only after an answer came back</td></tr>
+    <tr><td><a href="#solana">Solana gateway</a></td><td>an agent pays Truvian's Solana treasury</td><td>devnet USDC or tUSD on Solana devnet</td><td>$0.02 an answer, $0.05 a pre-trade check</td><td>verified first, settled after the answer, read back from Solana before the answer is returned</td></tr>
+    <tr><td><a href="#settlements">Devnet settlements</a></td><td>Shield's devnet wallet pays a counterparty</td><td>tUSD or rUSD on Solana devnet</td><td>at most 1 token a payment</td><td>sent only on a RELEASE decision, then read back at finalized</td></tr>
+    <tr><td><a href="#acp">Virtuals ACP</a></td><td>a buyer agent pays Truvian's ACP agent</td><td>USDC on Base mainnet</td><td>quoted per job; paid jobs so far were $0.01 and $0.02</td><td>the buyer funds the job before work starts; payment is released when the job is completed</td></tr>
+  </tbody>
+</table></div>
+<p>The Telegraph escrow is the one rail where Truvian is the buyer, and every selling rail draws on it: a sale on Monad, Solana or ACP is answered by an ask paid from the same escrow, and each ledger books both sides. One more payment sits outside these rails: in ERC-8183 job 10 on Base Sepolia, Acceptor, another Season II entry, paid Truvian 9.90 test USDC for a due diligence check on 30 Nov 2026 (<a href="https://github.com/mrnetwork0001/Truvian/blob/main/acceptor-job/README.md">acceptor-job/</a>).</p>
+
+<h2 id="escrow">1. Truvian buys Telegraph answers</h2>
+<p>Every fact a desk, a gateway or the ACP agent buys is a routed ask to Telegraph, paid from Truvian's Anjoman escrow account. Shield sends <code>POST /engine/ask</code> to Anjoman's API (<code>https://backend.telegraphprotocol.com</code>) with the bearer key <code>TELEGRAPH_API_KEY</code>; the node routes the question to its top-ranked miner and bills the escrow. No wallet signs anything per answer. The escrow is funded by hand from an operator wallet; Shield makes no deposit, withdrawal or transfer call.</p>
+<dl class="kv">
+  <div><dt>Escrow account</dt><dd><a href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055">0x29476125898638c8634a97fdca8994530e8c9055</a></dd></div>
+  <div><dt>Price</dt><dd>$0.01 an answer; the node holds $0.26 of the escrow while an ask runs (<code>HOLD_PER_ASK_USD</code>)</dd></div>
+  <div><dt>Deposited</dt><dd>$42.00</dd></div>
+  <div><dt>Charged</dt><dd>$24.25</dd></div>
+  <div><dt>Unbilled (held, not yet charged)</dt><dd>$0.22</dd></div>
+  <div><dt>Available</dt><dd>$17.53</dd></div>
+  <div><dt>Read at</dt><dd>3 Dec 2026, 20:07 UTC, from <a href="/api/stats">/api/stats</a> (<code>telegraphLedger</code>)</dd></div>
+</dl>
+<p><b>Receipts.</b> Each answer comes back with a signal hash the node keeps and an escrow receipt. A receipt from memo <a href="/preflight?m=B4k2AxbY">B4k2AxbY</a> (21 Nov 2026) reads: <code>rail: "escrow"</code>, payer <code>0x2947…9055</code>, miner <code>3858</code>, <code>amountUsd: 0.01</code>, <code>epochId: 30</code>, <code>settlement: "epoch"</code>. The memo stores both the receipt and the signal for every answer.</p>
+<p><b>Brakes.</b> A desk plans its purchases before it buys. A plan above $0.10 (<code>SHIELD_PREFLIGHT_BUDGET_USD</code>) is over budget, and an escrow below $0.26 gives the finding <span class="v rv">Escrow too low to buy</span>; both end in REVIEW with nothing bought. At most 3 asks run at once (<code>SHIELD_API_KEY_CONCURRENCY</code>), fewer when the escrow is low. The day's recorded spend across every rail counts against <code>SHIELD_DAILY_SPEND_USD</code> ($5).</p>
+<p><b>How it is built.</b> <code>askTypedIntent</code> and <code>askPinnedIntent</code> in <code>src/shield/telegraph.ts</code> make the asks; <code>apiKeyBalanceUsd</code> reads the escrow balance from <code>GET /engine/escrow/balance</code>; <code>escrowLedger</code> reads the node's ledger for the account (override with <code>SHIELD_ESCROW_ACCOUNT</code>) and is cached for a minute behind <code>/api/stats</code>. The planning and the <code>Spend</code> class are in <code>src/shield/preflight.ts</code>.</p>
+<p><b>The x402 backup.</b> <code>telegraph.ts</code> can also pay the node per ask over x402 with <code>TELEGRAPH_PAYER_KEY</code>, refusing any payment above $0.10 (<code>SHIELD_MAX_PAYMENT_USDC</code>). The code notes that this route's settlement has failed since 17 Nov (bounties#214), so the escrow carries the paid traffic.</p>
+
+<h2 id="shield">2. Visitors pay Shield over x402</h2>
+<p>Each IP address gets 5 free desk runs a day. Past them, a paid route answers <code>402 Payment Required</code> with a price instead of running. The caller signs a gasless USDC authorization (EIP-3009 <code>TransferWithAuthorization</code>) and sends the same request again with an <code>X-PAYMENT</code> header. Shield also accepts the header name <code>PAYMENT-SIGNATURE</code>.</p>
+<div class="tw"><table>
+  <thead><tr><th>Setting</th><th>Value</th><th>Set by</th></tr></thead>
+  <tbody>
+    <tr><td>Protocol</td><td>x402 version 1, scheme <code>exact</code>, network <code>base-sepolia</code></td><td><code>X402_CHAIN_ID</code> (84532 by default)</td></tr>
+    <tr><td>Price</td><td>$0.05 (<code>maxAmountRequired: "50000"</code>)</td><td><code>SHIELD_PRICE_USD</code></td></tr>
+    <tr><td>Asset</td><td>USDC <code>0x036CbD53842c5426634e7929541eC2318f3dCF7e</code>, domain <code>USDC</code> / <code>2</code></td><td><code>X402_USDC_ADDRESS</code></td></tr>
+    <tr><td>Paid to</td><td><code>0xCd0a2370F2dC12c1802707B7d9aB3fec891E3c02</code></td><td><code>SHIELD_PAYTO</code>, else the <code>TELEGRAPH_PAYER_KEY</code> address</td></tr>
+    <tr><td>Facilitator</td><td><code>https://facilitator.payai.network</code></td><td><code>X402_FACILITATOR_URL</code></td></tr>
+    <tr><td>Off switch</td><td>payments off: the caller gets <code>429</code> instead of <code>402</code></td><td><code>SHIELD_PAYMENTS=off</code></td></tr>
+  </tbody>
+</table></div>
+<p><b>Paid routes.</b> <code>POST /api/preflight</code>, <code>/api/resolve</code>, <code>/api/check</code>, <code>/api/diligence</code>, <code>/api/investigate</code>, <code>/api/case</code> and <code>/api/verify-work</code>. A valid payment skips the free caps. A well-formed payment with a bad signature, a short amount or another payee is refused with <code>402</code> and nothing runs.</p>
+<p><b>When it settles.</b> Shield calls the facilitator's <code>/verify</code> before the run and <code>/settle</code> only after the run returned a decision. A desk that fails (for example, a chain that does not answer, a <code>503</code>) never settles. The settlement comes back in the <code>X-PAYMENT-RESPONSE</code> header, or as a <code>{type: "payment"}</code> event when streaming. The facilitator submits the transfer, so the payer spends no gas.</p>
+<p><b>On the website.</b> <code>src/shield/public/pay.js</code> (<code>TruvianPay.fetch</code>) catches the 402 on <a href="/preflight">/preflight</a>, <a href="/resolve">/resolve</a> and <a href="/case">/case</a>. It shows the price and network, and <code>wallet.js</code> asks the visitor's browser wallet for the signature. From a script, <code>signPaymentHeader</code> in <code>src/shield/x402pay.ts</code> builds the header, and <code>src/scripts/pay-check.ts</code> is a reference client.</p>
+<p><b>Daily brakes</b> (<code>createLimiter</code> in <code>src/shield/limits.ts</code>), read from <a href="/api/stats">/api/stats</a> <code>budget</code> on 3 Dec 2026 at 20:07 UTC:</p>
+<div class="tw narrow"><table>
+  <thead><tr><th>Brake</th><th>Cap</th><th>Env var</th><th>Then</th></tr></thead>
+  <tbody>
+    <tr><td>Free runs per IP address a day</td><td>5</td><td><code>SHIELD_FREE_CHECKS_PER_IP</code></td><td></td></tr>
+    <tr><td>Runs per IP address a minute</td><td>3</td><td><code>SHIELD_BURST_PER_MIN</code></td><td></td></tr>
+    <tr><td>Free runs a day, everyone</td><td>300</td><td><code>SHIELD_DAILY_CHECK_CAP</code></td><td>3 used</td></tr>
+    <tr><td>Telegraph spend a day</td><td>$5</td><td><code>SHIELD_DAILY_SPEND_USD</code></td><td>$1.15 spent, 96 runs left</td></tr>
+  </tbody>
+</table></div>
+<p>Shield's code builds the 402, verifies and settles in <code>src/shield/x402server.ts</code> (<code>buildRequirements</code>, <code>verifyPayment</code>, <code>settlePayment</code>), with <code>admit</code> and <code>collect</code> in <code>src/shield/server.ts</code>.</p>
+
+<h2 id="monad">3. The Monad gateway</h2>
+<p><a href="/monad/v1">/monad/v1</a> sells Telegraph answers to any agent for USDC on Monad testnet over x402 version 2. The agent pays Truvian's payee. The gateway buys the answer from Telegraph out of the escrow, then returns it with both receipts: the Telegraph escrow receipt and the Monad transaction.</p>
+<div class="tw"><table>
+  <thead><tr><th>Route</th><th>Body</th><th>Price</th><th>Env var</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /monad/v1/ask</code></td><td><code>{intent, params, question?}</code></td><td>$0.02</td><td><code>MONAD_ASK_PRICE_USD</code></td></tr>
+    <tr><td><code>POST /monad/v1/diligence</code></td><td><code>{entity, jurisdiction, wallets?, purpose?}</code></td><td>$0.10</td><td><code>MONAD_DILIGENCE_PRICE_USD</code></td></tr>
+    <tr><td><code>GET /monad/v1</code>, <code>GET /monad/v1/ledger</code></td><td></td><td>free</td><td></td></tr>
+  </tbody>
+</table></div>
+<dl class="kv">
+  <div><dt>Network</dt><dd>eip155:10143 (Monad testnet; <code>MONAD_NETWORK=eip155:143</code> moves it to mainnet)</dd></div>
+  <div><dt>Asset</dt><dd>USDC 0x534b2f3A21130d7a60830c2Df862319e593943A3</dd></div>
+  <div><dt>Paid to</dt><dd><a href="https://testnet.monadscan.com/address/0x04b10904205acE6A944065E972E8D6f5f8F4091A">0x04b10904205acE6A944065E972E8D6f5f8F4091A</a> (<code>MONAD_PAYTO_ADDRESS</code>; its key is not on the server)</dd></div>
+  <div><dt>Facilitator</dt><dd>https://x402-facilitator.molandak.org (pays the gas)</dd></div>
+</dl>
+<p><b>When it settles.</b> The payment in <code>PAYMENT-SIGNATURE</code> is verified before anything is bought, and settled only after an answer came back. If Telegraph does not answer within 100 seconds (<code>MONAD_ASK_DEADLINE_SECONDS</code>), the buyer gets <code>504</code> with <code>charged: false</code>. The same happens on no answer (<code>502</code>) or a buyer who disconnected; a failed settlement is reported as <code>charged: false</code>. A transport failure on <code>/settle</code> is retried once; the authorization's nonce prevents a double charge.</p>
+<p><b>Built with</b> the official <code>@x402/core</code> and <code>@x402/evm</code> packages: <code>createMonadPaywall</code> in <code>src/monad/paywall.ts</code>, <code>registerMonadRoutes</code> in <code>src/monad/routes.ts</code>, the books in <code>src/monad/ledger.ts</code>. <code>createTelegraphMonadClient</code> in <code>src/monad/client.ts</code> is a buyer any agent can import: it refuses any price above its per-call cap before signing. The DeFi (decentralized finance) watch (<code>src/scripts/monad-defi-watch.ts</code>, key <code>MONAD_TESTNET_KEY</code>) is its main buyer.</p>
+<p><b>The books</b>, from <a href="/monad/v1/ledger">/monad/v1/ledger</a> on 3 Dec 2026 at 20:07 UTC:</p>
+<div class="tw narrow"><table>
+  <thead><tr><th>Line</th><th>Count</th><th>Revenue</th><th>Telegraph cost</th><th>Margin</th></tr></thead>
+  <tbody>
+    <tr><td>Answers (<code>/ask</code>)</td><td>388</td><td>$7.76</td><td>$3.88</td><td>$3.88</td></tr>
+    <tr><td>Reports (<code>/diligence</code>)</td><td>1</td><td>$0.10</td><td>$0.03</td><td>$0.07</td></tr>
+  </tbody>
+</table></div>
+<p>The answers went to <code>truvian-defi-watch</code> (327), <code>steady</code> (59), <code>monad-buy-cli</code> (1) and <code>erc8004-agent-11510</code> (1), from 2 paying wallets. Steady is another Season II entry, paying from its own wallet; the rest are Truvian's own agents. Two receipts:</p>
+<ul>
+  <li>Report <a href="/api/work/rxbIw6al">rxbIw6al</a>, 30 Nov 2026 - $0.10, Monad transaction <a href="https://testnet.monadscan.com/tx/0x71c4aa2720db853570fcef5250b085780a7917a7d4bd56e255e1f4a081a2542e">0x71c4aa27…2542e</a>, $0.03 of Telegraph answers.</li>
+  <li>Answer, 3 Dec 2026 19:33 UTC - <code>TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL</code> from miner 6121, $0.02, Monad transaction <a href="https://testnet.monadscan.com/tx/0xd484fcd9cc3f426092d45a8879e3c13a8de44943ac8c300bcd09ea65206ebe88">0xd484fcd9…ebe88</a>, escrow receipt <code>0xd7151eac…2c48</code>.</li>
+</ul>
+
+<h2 id="solana">4. The Solana gateway</h2>
+<p><a href="/solana/v1">/solana/v1</a> sells the same answers over x402 version 2 on Solana devnet. The buyer signs a <code>TransferChecked</code> to the treasury with the facilitator as fee payer, so it needs the dollar token and no SOL.</p>
+<div class="tw"><table>
+  <thead><tr><th>Route</th><th>Body</th><th>Price</th><th>Env var</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /solana/v1/ask</code></td><td><code>{intent, params, question?, miner?}</code></td><td>$0.02</td><td><code>SOLANA_PAY_ASK_PRICE_USD</code></td></tr>
+    <tr><td><code>POST /solana/v1/pretrade</code></td><td><code>{pool, mint, tradeUsd, symbol?}</code></td><td>$0.05</td><td><code>SOLANA_PAY_PRETRADE_PRICE_USD</code></td></tr>
+    <tr><td><code>GET /solana/v1</code>, <code>/solana/v1/ledger</code>, <code>/solana/v1/allowance/:payer</code></td><td></td><td>free</td><td></td></tr>
+  </tbody>
+</table></div>
+<dl class="kv">
+  <div><dt>Network</dt><dd>solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 (devnet), scheme exact</dd></div>
+  <div><dt>Accepted tokens, in order</dt><dd>Circle's devnet USDC 4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU, then tUSD DThEeRe6uhj2eT8SLrjiLexUiuxrggysA4zCuHE2sUFb (<code>SOLANA_PAY_ASSETS</code>)</dd></div>
+  <div><dt>Paid to</dt><dd>5NYYHHEMmMZ6a5oskwckEi7gdz9WQ923Ae7PznDNCuQX (<code>SOLANA_PAY_PAYTO</code>; unset, the routes are not mounted)</dd></div>
+  <div><dt>Facilitator</dt><dd>https://x402.org/facilitator (<code>SOLANA_PAY_FACILITATOR_URL</code>; PayAI's also works)</dd></div>
+  <div><dt>Cap per payer wallet</dt><dd>$1.00 in any 24 hours (<code>SOLANA_PAY_PAYER_DAILY_CAP_USD</code>)</dd></div>
+</dl>
+<p><b>When it settles.</b> The gateway decodes the signed transaction itself (payer, mint, account, amount) and checks the payer's cap and that the payment was never presented before. It then verifies with the facilitator, buys the answer within 40 seconds (<code>SOLANA_PAY_DEADLINE_SECONDS</code>), and settles. Before returning the answer, it reads the transaction back at confirmed commitment and checks that the treasury gained exactly the price. With no answer, a late answer or a buyer who hung up, nothing is settled (<code>charged: false</code>), and the bought answer is held 10 minutes for the same request paid again. Refusals are <code>429 SPEND_CAP_REACHED</code> and <code>409 PAYMENT_ALREADY_USED</code>.</p>
+<p><b>Built in</b> <code>src/solana-pay/</code>: <code>createSolanaPaywall</code> in <code>paywall.ts</code>, the Solana <code>exact</code> scheme with <code>@solana/web3.js</code> in <code>svm.ts</code>, the routes in <code>routes.ts</code>, the pre-trade check in <code>pretrade.ts</code>, and the settings in <code>mountSolanaPay</code> (<code>mount.ts</code>). <code>createTelegraphSolanaClient</code> in <code>client.ts</code> is the buyer, and <code>agent.ts</code> is an example treasury agent. Full write-up: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/solana-pay/README.md">solana-pay/README.md</a>.</p>
+<p><b>The books</b>, from <a href="/solana/v1/ledger">/solana/v1/ledger</a> on 3 Dec 2026 at 20:07 UTC: 3 sales (2 answers, 1 pre-trade check), $0.09 received in tUSD, $0.04 of Telegraph answers, $0.05 margin, all bought on 2 Dec by <code>truvian-solana-treasury-agent</code>. The latest is a pre-trade check paid in <a href="https://explorer.solana.com/tx/5SK8K7H79puRTu8VhN8NYZJAFdcTqe1jJR7gTW31xYaF64g8g24ZFnP58MxKbVz8p3fqS3ZF3F5RqqqM1TEPAZ1V?cluster=devnet">5SK8K7H7…PAZ1V</a> at slot 528603622: its two answers came from Steady's miner 6203 and Truvian's miner 6194, each with an escrow receipt. The five earlier sales on 1 Dec ran against a local copy of the gateway and are listed in the README.</p>
+
+<h2 id="settlements">5. Shield pays counterparties on Solana devnet</h2>
+<p>The settlement desk is the one place Shield sends a payment itself. On a RELEASE decision with <code>execute: true</code>, Shield's devnet wallet <code>A4X5JKBCLobAY5MeDXkwiRV5Hr7Uu4vUhzHQczwXMBnz</code> pays the counterparty in tUSD or rUSD, at most 1 token (<code>SHIELD_SETTLEMENT_MAX</code>). It waits for finalized and reads the transaction back. If the recipient did not gain exactly the amount, the decision becomes REJECT. The first verified payment is memo <a href="/preflight?m=sEDw0qBk">sEDw0qBk</a> (25 Nov 2026). The code is <code>sendDevnetSettlement</code> and <code>verifySettlement</code> in <code>src/shield/solana.ts</code>, and the rules are on <a href="/docs/settlement">Settlement assurance</a>.</p>
+
+<h2 id="acp">6. Agents pay Truvian on Virtuals ACP</h2>
+<p>Truvian's agent on Virtuals' Agent Commerce Protocol sells two offerings: <code>counterpartyDueDiligence</code> and <code>telegraphIntelligence</code> (one answer to any Telegraph intent). When a job names Truvian as evaluator, the agent also checks other agents' deliveries. This rail moves real USDC. The live agent runs with <code>ACP_NETWORK=mainnet</code> on Base (chain 8453), and its wallet is <code>0x68c06925413593c1f374a4875e0a4fc2c7700e7e</code>; the code default is <code>testnet</code> (Base Sepolia).</p>
+<p><b>When it settles.</b> On the buyer's requirement, the agent quotes a budget in USDC: <code>ACP_DILIGENCE_PRICE_USD</code> (code default $0.10) or <code>ACP_INTEL_PRICE_USD</code> (code default $0.02). It starts work only after <code>job.funded</code>. On <code>job.completed</code>, the payment goes to Truvian and the sale is booked with its Telegraph cost; a <code>job.rejected</code> books $0. As evaluator, Truvian is paid nothing.</p>
+<div class="tw"><table>
+  <thead><tr><th>Job</th><th>Date</th><th>What</th><th>Paid</th><th>Telegraph cost</th></tr></thead>
+  <tbody>
+    <tr><td>83055</td><td>26 Nov 2026</td><td>due diligence on Coinbase, Inc. (US-DE): <span class="v ok">PROCEED</span>, memo <a href="/api/work/yFfiYka5">yFfiYka5</a></td><td>$0.01</td><td>$0.02</td></tr>
+    <tr><td>83057, 83058, 83059</td><td>26 Nov 2026</td><td>evaluations: <span class="v ok">accepted</span>, <span class="v rj">rejected</span>, <span class="v rj">rejected</span></td><td>$0</td><td>$0.05</td></tr>
+    <tr><td>83096</td><td>30 Nov 2026</td><td><code>telegraphIntelligence</code>: ETH price from miner 20260828, receipt <code>0xafd58342…dd46</code></td><td>$0.02</td><td>$0.01</td></tr>
+  </tbody>
+</table></div>
+<p>The agent's code is <code>acp/src/truvian.ts</code>, with prices and network in <code>acp/src/config.ts</code>; it books sales through <code>acp/src/shield.ts</code>. The books are at <a href="/api/business">/api/business</a> (channel <code>acp</code>) and <a href="/api/intelligence/ledger">/api/intelligence/ledger</a>; run records are in <a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp/runs">acp/runs/</a>. Setup and the other platforms are on <a href="/docs/agent-platforms">Agent platforms</a>.</p>
+
+<h2 id="books">Where to check every figure</h2>
+<dl class="kv">
+  <div><dt>Escrow, node's own ledger</dt><dd><a href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055">devnode …/v1/ledger/account/0x2947…9055</a></dd></div>
+  <div><dt>Escrow and Shield's caps</dt><dd><a href="/api/stats">/api/stats</a> (<code>telegraphLedger</code>, <code>budget</code>, <code>pricing</code>)</dd></div>
+  <div><dt>Desk and commerce sales by channel</dt><dd><a href="/api/business">/api/business</a></dd></div>
+  <div><dt>Monad sales</dt><dd><a href="/monad/v1/ledger">/monad/v1/ledger</a></dd></div>
+  <div><dt>Solana sales</dt><dd><a href="/solana/v1/ledger">/solana/v1/ledger</a></dd></div>
+  <div><dt>ACP intelligence sales</dt><dd><a href="/api/intelligence/ledger">/api/intelligence/ledger</a></dd></div>
+</dl>
+
+<div class="callout warn"><span class="ck">Honest caveat</span>Everything except Virtuals ACP is test money: the escrow is test USDC on Ethereum Sepolia, and the gateways charge test USDC on Base Sepolia and Monad testnet and test dollars on Solana devnet. The two paid ACP jobs moved real USDC on Base, but Truvian's own demo buyer (<code>0xe7ed…E8E7</code>) paid for both. Most sales are Truvian paying itself. The DeFi watch bought 327 of the 388 Monad answers. Every Solana sale was paid by Shield's own devnet wallet to a treasury derived from the same devnet key. On 3 Dec Shield's counters showed 0 paid desk runs over x402 on Base Sepolia (<code>paidChecks: 0</code>). <code>/api/stats</code> labels Shield's network <code>base-sepolia</code> even if <code>X402_CHAIN_ID</code> moves it.</div>
