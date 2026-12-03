@@ -2,7 +2,7 @@
 
 **Truvian decides before money moves: Telegraph's specialist miners supply the evidence, the chain checks it, and a signed memo records the decision.**
 
-**▶ [Watch the 3-minute demo film on YouTube](https://youtu.be/oXroUA0iw6g)** · **[Try it live at truvian.xyz](https://truvian.xyz)**
+**▶ [Watch the 3-minute demo film on YouTube](https://youtu.be/oXroUA0iw6g)** · **[Try it live at truvian.xyz](https://truvian.xyz)** · [Submission post on X](https://x.com/encrypt_wizard/status/2128531995902783991)
 
 Truvian enters all three tracks of Telegraph Protocol's Season II hackathon from one codebase. **Truvian Shield** is twelve decision desks that buy each fact from Telegraph's ranked miners, check it against the chain where the fact lives on a chain, apply fixed public rules and sign the result. Two **miners** answer the network's questions (six onchain intents, and translation on NVIDIA models), and two **evaluator adapters**, champions from 29 Nov to 2 Dec, judge other teams' miners. Everything is measured by one rule: **nothing is cleared on an answer nobody checked**.
 

@@ -194,6 +194,7 @@ Truvian Shield decides before money moves. Twelve desks buy each fact from Teleg
 ```
 https://truvian.xyz/docs
 https://youtu.be/oXroUA0iw6g
+https://x.com/encrypt_wizard/status/2128531995902783991 (final submission post, 3 Dec, with the demo film)
 https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
 https://github.com/Sireadell/acceptor/tree/main/proof/truvian
 https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3
