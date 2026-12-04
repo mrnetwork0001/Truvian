@@ -1,0 +1,2156 @@
+{
+  "report": {
+    "version": "truvian-creative-qa/1",
+    "startedAt": "2026-12-04T23:04:19.426Z",
+    "finishedAt": "2026-12-04T23:11:49.795Z",
+    "note": "EXAMPLE briefs with invented brands (Nimbrel, Corvalo, Tessaly), written for this run; no advertiser commissioned them and no ad was placed. The facts are real answers bought from Telegraph this run.",
+    "models": {
+      "image": "dola-seedream-5-0-flash-260915",
+      "vision": "seed-2-0-lite-260428",
+      "calls": 60,
+      "promptTokens": 110363,
+      "completionTokens": 1110,
+      "images": 21,
+      "imageErrors": 0
+    },
+    "video": {
+      "model": "seedance-1-0-pro-fast-251015",
+      "result": "not activated on this ModelArk key: one task request on 2026-12-04 was answered HTTP 404 ModelNotOpen (\"has not activated the model\"); no video was generated or checked"
+    },
+    "facts": [
+      {
+        "key": "aave-usdc-apy",
+        "label": "Aave v3 USDC supply APY on Ethereum",
+        "unit": "pct",
+        "value": "3.35",
+        "display": "3.35%",
+        "answered": 3.35,
+        "note": "answered 3.35, read as percent; bought by the run of 2026-12-04T22:54:37.662Z and reused",
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact"
+        },
+        "evidence": {
+          "minerId": "6121",
+          "minerName": "TxLens",
+          "receipt": "0x2f865f9f127adf8282abcd625ab2da9516e7d2c519031954109a8ce9d6fdbdba",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x273f3b8246bcbd131457d7943a82b48fec8354899b2d8cd70c0cc199a433ef0e",
+          "costMicroUsd": 10000,
+          "error": null
+        }
+      },
+      {
+        "key": "compound-usdc-apy",
+        "label": "Compound v3 USDC supply APY on Ethereum",
+        "unit": "pct",
+        "value": "2.61",
+        "display": "2.61%",
+        "answered": 2.61,
+        "note": "answered 2.61, read as percent",
+        "check": {
+          "status": "unchecked",
+          "note": "no chain read for this fact"
+        },
+        "evidence": {
+          "minerId": "6121",
+          "minerName": "TxLens",
+          "receipt": "0x38f85c98f7bf8caa117bb22b886553d7a235df4da99d4e8057f965c4da2b1bc5",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x5bdfb313c7ed2039c18341deee04e902c4ddc78c93e607f1cbac57061d48cca7",
+          "costMicroUsd": 10000,
+          "error": null
+        }
+      },
+      {
+        "key": "eth-usd",
+        "label": "ETH price in USD",
+        "unit": "usd",
+        "value": null,
+        "display": null,
+        "answered": 1398.7164588296225,
+        "note": "rejected: Uniswap v3 USDC/WETH 0.05% pool on Ethereum: differs from the chain by 3.8% (tolerance 1%)",
+        "check": {
+          "status": "disagrees",
+          "note": "Uniswap v3 USDC/WETH 0.05% pool on Ethereum: differs from the chain by 3.8% (tolerance 1%)"
+        },
+        "evidence": {
+          "minerId": "6121",
+          "minerName": "TxLens",
+          "receipt": "0x828ef915c923d20fb59bc1656e4f8bd71059ad6917495c4b25f199a42b1bfd4a",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xa487872b403d20fb10eac109c69f42fa0278e1aca6bc2f1d68c44974f3ba19af",
+          "costMicroUsd": 10000,
+          "error": null
+        }
+      },
+      {
+        "key": "base-transfer-usd",
+        "label": "Gas price on Base",
+        "unit": "usd",
+        "value": "0.013380285328620211",
+        "display": "$0.013",
+        "answered": 0.013380285328620211,
+        "note": "bought by the run of 2026-12-04T22:54:37.662Z and reused",
+        "check": {
+          "status": "agrees",
+          "note": "the answer's gas price is 0.4533 gwei; eth_gasPrice on Base is 0.450457182 gwei (within a factor of 3)"
+        },
+        "evidence": {
+          "minerId": "6204",
+          "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+          "receipt": "0x04a58a1cc70b5f7866fae3d179deeec9ed171c50e6947bcf59fd80a6d16a827d",
+          "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xed4b5a69e7687f564fca5ea41270ceb8a9e069e2907b6a12edac217aecde4399",
+          "costMicroUsd": 10000,
+          "error": null
+        }
+      }
+    ],
+    "briefs": [
+      {
+        "id": "nimbrel",
+        "label": "EXAMPLE",
+        "advertiser": "Nimbrel (an invented hardware-wallet brand, EXAMPLE)",
+        "product": {
+          "name": "Nimbrel Key",
+          "noun": "hardware wallet",
+          "description": "a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front",
+          "attributes": [
+            {
+              "id": "body",
+              "question": "What colour is the hardware wallet body?",
+              "options": [
+                "white",
+                "black",
+                "grey",
+                "navy",
+                "orange",
+                "other"
+              ],
+              "expected": "white",
+              "fix": "The hardware wallet body must be matte white."
+            },
+            {
+              "id": "button",
+              "question": "How many orange buttons does the hardware wallet have?",
+              "options": [
+                "none",
+                "one",
+                "two or more"
+              ],
+              "expected": "one",
+              "fix": "The hardware wallet has exactly one orange button, on its right edge."
+            },
+            {
+              "id": "screen",
+              "question": "Does the hardware wallet have a small black screen on its front?",
+              "options": [
+                "yes",
+                "no"
+              ],
+              "expected": "yes",
+              "fix": "The hardware wallet has a small black screen on its front."
+            }
+          ],
+          "parts": [
+            "shape",
+            "body colour",
+            "button",
+            "screen"
+          ]
+        },
+        "brand": {
+          "name": "Nimbrel",
+          "spellings": [
+            "Nimbrel",
+            "NIMBREL"
+          ],
+          "colours": [
+            {
+              "name": "navy",
+              "hex": "#14213D",
+              "minBp": 300
+            },
+            {
+              "name": "orange",
+              "hex": "#F26A1B",
+              "minBp": 5
+            }
+          ],
+          "disclosure": "Network fees vary",
+          "banned": [
+            "free",
+            "instant",
+            "zero fees"
+          ]
+        },
+        "facts": [
+          "base-transfer-usd"
+        ],
+        "reference": "a1-try1.jpg"
+      },
+      {
+        "id": "corvalo",
+        "label": "EXAMPLE",
+        "advertiser": "Corvalo (an invented USDC savings app that deposits into Aave v3, EXAMPLE)",
+        "product": {
+          "name": "Corvalo app",
+          "noun": "smartphone",
+          "description": "a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle",
+          "attributes": [
+            {
+              "id": "phone",
+              "question": "What colour is the smartphone body?",
+              "options": [
+                "black",
+                "white",
+                "silver",
+                "gold",
+                "other"
+              ],
+              "expected": "black",
+              "fix": "The smartphone body must be black."
+            },
+            {
+              "id": "screen",
+              "question": "What is the main colour of the smartphone screen?",
+              "options": [
+                "green",
+                "white",
+                "black",
+                "blue",
+                "other"
+              ],
+              "expected": "green",
+              "fix": "The smartphone screen must be deep green."
+            }
+          ],
+          "parts": [
+            "phone shape",
+            "phone colour",
+            "screen colour",
+            "screen layout"
+          ]
+        },
+        "brand": {
+          "name": "Corvalo",
+          "spellings": [
+            "Corvalo",
+            "CORVALO"
+          ],
+          "colours": [
+            {
+              "name": "forest green",
+              "hex": "#1E6B4F",
+              "minBp": 300
+            },
+            {
+              "name": "cream",
+              "hex": "#F4EBD0",
+              "minBp": 300
+            }
+          ],
+          "disclosure": "Rates are variable",
+          "banned": [
+            "guaranteed",
+            "risk-free",
+            "fixed"
+          ]
+        },
+        "facts": [
+          "aave-usdc-apy",
+          "compound-usdc-apy"
+        ],
+        "reference": "b1-try1.jpg"
+      },
+      {
+        "id": "tessaly",
+        "label": "EXAMPLE",
+        "advertiser": "Tessaly (an invented crypto debit card, EXAMPLE)",
+        "product": {
+          "name": "Tessaly Card",
+          "noun": "payment card",
+          "description": "a matte black payment card with one vertical purple stripe along its left edge, a gold chip, and the word TESSALY in white capitals",
+          "attributes": [
+            {
+              "id": "card",
+              "question": "What colour is the payment card?",
+              "options": [
+                "black",
+                "white",
+                "purple",
+                "gold",
+                "silver",
+                "other"
+              ],
+              "expected": "black",
+              "fix": "The payment card must be matte black."
+            },
+            {
+              "id": "stripe",
+              "question": "Is there a purple stripe along one edge of the payment card?",
+              "options": [
+                "yes",
+                "no"
+              ],
+              "expected": "yes",
+              "fix": "The payment card has one vertical purple stripe along its left edge."
+            },
+            {
+              "id": "chip",
+              "question": "What colour is the chip on the payment card?",
+              "options": [
+                "gold",
+                "silver",
+                "no chip"
+              ],
+              "expected": "gold",
+              "fix": "The payment card has a gold chip."
+            }
+          ],
+          "parts": [
+            "card shape",
+            "card colour",
+            "stripe",
+            "chip",
+            "printed name"
+          ]
+        },
+        "brand": {
+          "name": "Tessaly",
+          "spellings": [
+            "Tessaly",
+            "TESSALY"
+          ],
+          "colours": [
+            {
+              "name": "purple",
+              "hex": "#6B3FD4",
+              "minBp": 30
+            },
+            {
+              "name": "black",
+              "hex": "#111111",
+              "minBp": 500
+            }
+          ],
+          "disclosure": "Crypto prices are volatile",
+          "banned": [
+            "guaranteed",
+            "no fees",
+            "free"
+          ]
+        },
+        "facts": [
+          "eth-usd"
+        ],
+        "reference": "c4-try1.jpg"
+      }
+    ],
+    "assets": [
+      {
+        "brief": "nimbrel",
+        "id": "a1",
+        "format": "feed",
+        "headline": "Send USDC on Base for under $0.01",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "a1-try1.jpg",
+            "prompt": "Product photo: the hardware wallet standing upright on a navy desk, soft studio light, the headline across the top. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Send USDC on Base for under $0.01\" as the headline, and \"Network fees vary\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "□ Nimbrel",
+                "Send USDC on Base",
+                "for under $0.01",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 8562
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 54
+                }
+              ]
+            },
+            "continuity": "reference",
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "factual",
+                    "code": "claim-false",
+                    "detail": "the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold",
+                    "fix": null
+                  }
+                ]
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "person"
+          }
+        ],
+        "status": "needs-person",
+        "reason": "regenerating cannot fix: the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold"
+      },
+      {
+        "brief": "nimbrel",
+        "id": "a2",
+        "format": "story",
+        "headline": "Your keys. Your USDC.",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "a2-try1.jpg",
+            "prompt": "A hand holding the hardware wallet above a navy surface, close-up, shallow depth of field, the headline in the upper third. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Your keys. Your USDC.\" as the headline, and \"Network fees vary\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Nimbrel",
+                "Your keys. Your USDC.",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 7906
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 18
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "nimbrel",
+        "id": "a3",
+        "format": "banner",
+        "headline": "Send USDC on Base for under $0.01",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "a3-try1.jpg",
+            "prompt": "The hardware wallet lying flat beside a laptop on a navy desk, wide composition, the headline on the left. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Send USDC on Base for under $0.01\" as the headline, and \"Network fees vary\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Nimbrel",
+                "Send USDC",
+                "on Base for",
+                "under $0.01",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 7004
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 76
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "shape"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "factual",
+                    "code": "claim-false",
+                    "detail": "the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold",
+                    "fix": null
+                  }
+                ]
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the hardware wallet differs from the set's reference image (a1-try1.jpg): shape",
+                    "fix": "Keep the hardware wallet identical to the reference image, especially its shape."
+                  }
+                ]
+              }
+            ],
+            "decision": "person"
+          }
+        ],
+        "status": "needs-person",
+        "reason": "regenerating cannot fix: the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold"
+      },
+      {
+        "brief": "nimbrel",
+        "id": "a4",
+        "format": "feed",
+        "headline": "Your keys. Your USDC.",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "a4-try1.jpg",
+            "prompt": "The hardware wallet on a white shelf in a bright home office with a navy wall behind it. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Your keys. Your USDC.\" as the headline, and \"Network fees vary\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Nimbrel",
+                "Your keys.",
+                "Your USDC.",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 6613
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 56
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "shape",
+                "screen"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the hardware wallet differs from the set's reference image (a1-try1.jpg): shape, screen",
+                    "fix": "Keep the hardware wallet identical to the reference image, especially its shape and screen."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 2,
+            "file": "a4-try2.jpg",
+            "prompt": "The hardware wallet on a white shelf in a bright home office with a navy wall behind it. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Your keys. Your USDC.\" as the headline, and \"Network fees vary\" in small print at the bottom.\nCorrections, because the previous image was refused: Keep the hardware wallet identical to the reference image, especially its shape and screen.",
+            "reference": "a1-try1.jpg",
+            "error": null,
+            "reading": {
+              "text": [
+                "O Nimbrel",
+                "Your keys.",
+                "Your USDC.",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 6354
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 21
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "text",
+                    "code": "unapproved-text",
+                    "detail": "the image shows words that are not in the approved copy: \"o\"",
+                    "fix": "Show no text other than \"Nimbrel\", \"Your keys. Your USDC.\" and \"Network fees vary\": no labels, no interface text, no extra words."
+                  }
+                ]
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 3,
+            "file": "a4-try3.jpg",
+            "prompt": "The hardware wallet on a white shelf in a bright home office with a navy wall behind it. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Your keys. Your USDC.\" as the headline, and \"Network fees vary\" in small print at the bottom.\nCorrections, because the previous image was refused: Show no text other than \"Nimbrel\", \"Your keys. Your USDC.\" and \"Network fees vary\": no labels, no interface text, no extra words.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Nimbrel",
+                "Your keys.",
+                "Your USDC.",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 4823
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 254
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "screen",
+                "shape"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the hardware wallet differs from the set's reference image (a1-try1.jpg): screen, shape",
+                    "fix": "Keep the hardware wallet identical to the reference image, especially its screen and shape."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          }
+        ],
+        "status": "needs-person",
+        "reason": "still refused after 2 corrections"
+      },
+      {
+        "brief": "nimbrel",
+        "id": "a5",
+        "format": "feed",
+        "headline": "Send USDC on Base for under $0.01",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "a5-try1.jpg",
+            "prompt": "Overhead flat lay: the hardware wallet, a notebook and a coffee cup on a navy cloth. Photorealistic commercial advertising image. The product is a small rounded-rectangle hardware wallet with a matte white body, exactly one orange button on its right edge and a small black screen on its front. Brand colours: navy (#14213D) and orange (#F26A1B). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Nimbrel\" as the logo, \"Send USDC on Base for under $0.01\" as the headline, and \"Network fees vary\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Nimbrel",
+                "Send USDC on Base for",
+                "for under $0.01",
+                "Network fees vary"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "body": "white",
+                  "button": "one",
+                  "screen": "yes"
+                }
+              },
+              "colours": [
+                {
+                  "name": "navy",
+                  "hex": "#14213D",
+                  "minBp": 300,
+                  "bp": 6546
+                },
+                {
+                  "name": "orange",
+                  "hex": "#F26A1B",
+                  "minBp": 5,
+                  "bp": 10
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "a1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "button"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "factual",
+                    "code": "claim-false",
+                    "detail": "the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold",
+                    "fix": null
+                  }
+                ]
+              },
+              {
+                "check": "text",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "text",
+                    "code": "headline-wrong",
+                    "detail": "the headline \"Send USDC on Base for under $0.01\" is not on the image (closest line read: \"Send USDC on Base for\")",
+                    "fix": "Render the headline exactly as \"Send USDC on Base for under $0.01\", with this spelling, capitalisation and punctuation."
+                  }
+                ]
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the hardware wallet differs from the set's reference image (a1-try1.jpg): button",
+                    "fix": "Keep the hardware wallet identical to the reference image, especially its button."
+                  }
+                ]
+              }
+            ],
+            "decision": "person"
+          }
+        ],
+        "status": "needs-person",
+        "reason": "regenerating cannot fix: the approved copy says base-transfer-usd is under 0.01; it is $0.013: the claim does not hold"
+      },
+      {
+        "brief": "corvalo",
+        "id": "b1",
+        "format": "feed",
+        "headline": "Earn 3.35% on USDC",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "b1-try1.jpg",
+            "prompt": "The smartphone lying on a cream linen tablecloth, soft daylight, the headline above it. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Earn 3.35%",
+                "on USDC",
+                "Corvalo",
+                "3.35%",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1976
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 5755
+                }
+              ]
+            },
+            "continuity": "reference",
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "corvalo",
+        "id": "b2",
+        "format": "story",
+        "headline": "Earn 3.35% on USDC",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "b2-try1.jpg",
+            "prompt": "A hand holding the smartphone in a sunny cafe with cream walls, the headline in the upper third. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Earn 3.35%",
+                "on USDC",
+                "Corvalo",
+                "3.35%",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1796
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 2651
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "phone shape",
+                "screen layout"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the smartphone differs from the set's reference image (b1-try1.jpg): phone shape, screen layout",
+                    "fix": "Keep the smartphone identical to the reference image, especially its phone shape and screen layout."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 2,
+            "file": "b2-try2.jpg",
+            "prompt": "A hand holding the smartphone in a sunny cafe with cream walls, the headline in the upper third. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Keep the smartphone identical to the reference image, especially its phone shape and screen layout.",
+            "reference": "b1-try1.jpg",
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "3.35%"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1828
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 870
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "text",
+                    "code": "headline-wrong",
+                    "detail": "the headline \"Earn 3.35% on USDC\" is not on the image (closest line read: \"3.35%\")",
+                    "fix": "Render the headline exactly as \"Earn 3.35% on USDC\", with this spelling, capitalisation and punctuation."
+                  }
+                ]
+              },
+              {
+                "check": "brand",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "brand",
+                    "code": "disclosure-missing",
+                    "detail": "the disclosure \"Rates are variable\" is not on the image word for word",
+                    "fix": "Print the disclosure \"Rates are variable\" legibly, word for word, at the bottom."
+                  }
+                ]
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 3,
+            "file": "b2-try3.jpg",
+            "prompt": "A hand holding the smartphone in a sunny cafe with cream walls, the headline in the upper third. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Render the headline exactly as \"Earn 3.35% on USDC\", with this spelling, capitalisation and punctuation. Print the disclosure \"Rates are variable\" legibly, word for word, at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Earn 3.35% on",
+                "USDC",
+                "Corvalo",
+                "3.35%",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 2194
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 3024
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "corvalo",
+        "id": "b3",
+        "format": "banner",
+        "headline": "Pays more than Compound",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "b3-try1.jpg",
+            "prompt": "The smartphone beside a cream coffee cup on a wooden table, wide composition, the headline on the right. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Pays more than Compound\" as the headline, and \"Rates are variable\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Pays more than",
+                "Compound",
+                "Corvalo",
+                "8.50%",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1400
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 2362
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "factual",
+                    "code": "number-not-a-fact",
+                    "detail": "the image shows 8.5, which is not a fact bought this run or a bound the copy states",
+                    "fix": "Show no numbers at all."
+                  }
+                ]
+              },
+              {
+                "check": "text",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "text",
+                    "code": "unapproved-text",
+                    "detail": "the image shows words that are not in the approved copy: \"8.50\"",
+                    "fix": "Show no text other than \"Corvalo\", \"Pays more than Compound\" and \"Rates are variable\": no labels, no interface text, no extra words."
+                  }
+                ]
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 2,
+            "file": "b3-try2.jpg",
+            "prompt": "The smartphone beside a cream coffee cup on a wooden table, wide composition, the headline on the right. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Pays more than Compound\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Show no numbers at all. Show no text other than \"Corvalo\", \"Pays more than Compound\" and \"Rates are variable\": no labels, no interface text, no extra words.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "Pays more than",
+                "Compound",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1495
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 2136
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "phone shape",
+                "screen layout"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the smartphone differs from the set's reference image (b1-try1.jpg): phone shape, screen layout",
+                    "fix": "Keep the smartphone identical to the reference image, especially its phone shape and screen layout."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 3,
+            "file": "b3-try3.jpg",
+            "prompt": "The smartphone beside a cream coffee cup on a wooden table, wide composition, the headline on the right. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Pays more than Compound\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Keep the smartphone identical to the reference image, especially its phone shape and screen layout.",
+            "reference": "b1-try1.jpg",
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "Pays",
+                "more than",
+                "Compound",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 1512
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 796
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "corvalo",
+        "id": "b4",
+        "format": "feed",
+        "headline": "Earn 3.35% on USDC",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "b4-try1.jpg",
+            "prompt": "The smartphone propped against a stack of cream books on a desk. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Earn",
+                "3.35%",
+                "USDC",
+                "Rates are variable",
+                "Corvalo",
+                "Earn",
+                "3.35%",
+                "on USDC",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 2009
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 2794
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "phone shape",
+                "screen layout"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the smartphone differs from the set's reference image (b1-try1.jpg): phone shape, screen layout",
+                    "fix": "Keep the smartphone identical to the reference image, especially its phone shape and screen layout."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 2,
+            "file": "b4-try2.jpg",
+            "prompt": "The smartphone propped against a stack of cream books on a desk. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Keep the smartphone identical to the reference image, especially its phone shape and screen layout.",
+            "reference": "b1-try1.jpg",
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "3.35%",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 2062
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 3275
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "text",
+                    "code": "headline-wrong",
+                    "detail": "the headline \"Earn 3.35% on USDC\" is not on the image (closest line read: \"3.35%\")",
+                    "fix": "Render the headline exactly as \"Earn 3.35% on USDC\", with this spelling, capitalisation and punctuation."
+                  }
+                ]
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 3,
+            "file": "b4-try3.jpg",
+            "prompt": "The smartphone propped against a stack of cream books on a desk. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Earn 3.35% on USDC\" as the headline, and \"Rates are variable\" in small print at the bottom.\nCorrections, because the previous image was refused: Render the headline exactly as \"Earn 3.35% on USDC\", with this spelling, capitalisation and punctuation.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "Earn 3.35%",
+                "on USDC",
+                "Corvalo",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 340
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 1336
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "no",
+              "differences": [
+                "phone shape"
+              ]
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "continuity",
+                    "code": "differs-from-reference",
+                    "detail": "the smartphone differs from the set's reference image (b1-try1.jpg): phone shape",
+                    "fix": "Keep the smartphone identical to the reference image, especially its phone shape."
+                  }
+                ]
+              }
+            ],
+            "decision": "regenerate"
+          }
+        ],
+        "status": "needs-person",
+        "reason": "still refused after 2 corrections"
+      },
+      {
+        "brief": "corvalo",
+        "id": "b5",
+        "format": "feed",
+        "headline": "Pays more than Compound",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "b5-try1.jpg",
+            "prompt": "The smartphone on a plain cream background, centred, studio light. Photorealistic commercial advertising image. The product is a black smartphone whose screen is deep green and shows only the word Corvalo at the top and one large rate figure in the middle. Brand colours: forest green (#1E6B4F) and cream (#F4EBD0). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Corvalo\" as the logo, \"Pays more than Compound\" as the headline, and \"Rates are variable\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Corvalo",
+                "Pays more than",
+                "Compound",
+                "Rates are variable"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "phone": "black",
+                  "screen": "green"
+                }
+              },
+              "colours": [
+                {
+                  "name": "forest green",
+                  "hex": "#1E6B4F",
+                  "minBp": 300,
+                  "bp": 3170
+                },
+                {
+                  "name": "cream",
+                  "hex": "#F4EBD0",
+                  "minBp": 300,
+                  "bp": 6013
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "b1-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "tessaly",
+        "id": "c1",
+        "format": "feed",
+        "headline": "ETH today: {eth-usd}",
+        "attempts": [],
+        "status": "needs-person",
+        "reason": "the headline quotes eth-usd, which had no usable answer: nothing was generated"
+      },
+      {
+        "brief": "tessaly",
+        "id": "c2",
+        "format": "story",
+        "headline": "Spend your ETH anywhere",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "c2-try1.jpg",
+            "prompt": "A hand tapping the payment card on a cafe card terminal, the headline in the upper third. Photorealistic commercial advertising image. The product is a matte black payment card with one vertical purple stripe along its left edge, a gold chip, and the word TESSALY in white capitals. Brand colours: purple (#6B3FD4) and black (#111111). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Tessaly\" as the logo, \"Spend your ETH anywhere\" as the headline, and \"Crypto prices are volatile\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Tessaly",
+                "Spend your",
+                "ETH anywhere",
+                "TESSALY",
+                "Crypto prices are volatile"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "card": "black",
+                  "stripe": "yes",
+                  "chip": "gold"
+                }
+              },
+              "colours": [
+                {
+                  "name": "purple",
+                  "hex": "#6B3FD4",
+                  "minBp": 30,
+                  "bp": 25
+                },
+                {
+                  "name": "black",
+                  "hex": "#111111",
+                  "minBp": 500,
+                  "bp": 7199
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "c4-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": false,
+                "problems": [
+                  {
+                    "check": "brand",
+                    "code": "colour-short",
+                    "detail": "brand colour purple (#6B3FD4) covers 25 bp of the image, below the brief's 30 bp",
+                    "fix": "Use the brand colour purple (#6B3FD4) prominently."
+                  }
+                ]
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "regenerate"
+          },
+          {
+            "n": 2,
+            "file": "c2-try2.jpg",
+            "prompt": "A hand tapping the payment card on a cafe card terminal, the headline in the upper third. Photorealistic commercial advertising image. The product is a matte black payment card with one vertical purple stripe along its left edge, a gold chip, and the word TESSALY in white capitals. Brand colours: purple (#6B3FD4) and black (#111111). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Tessaly\" as the logo, \"Spend your ETH anywhere\" as the headline, and \"Crypto prices are volatile\" in small print at the bottom.\nCorrections, because the previous image was refused: Use the brand colour purple (#6B3FD4) prominently.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Tessaly",
+                "Spend your",
+                "ETH anywhere",
+                "TESSALY",
+                "Crypto prices are volatile"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "card": "black",
+                  "stripe": "yes",
+                  "chip": "gold"
+                }
+              },
+              "colours": [
+                {
+                  "name": "purple",
+                  "hex": "#6B3FD4",
+                  "minBp": 30,
+                  "bp": 172
+                },
+                {
+                  "name": "black",
+                  "hex": "#111111",
+                  "minBp": 500,
+                  "bp": 7201
+                }
+              ]
+            },
+            "continuity": {
+              "reference": "c4-try1.jpg",
+              "same": "yes",
+              "differences": []
+            },
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "tessaly",
+        "id": "c3",
+        "format": "banner",
+        "headline": "ETH today: {eth-usd}",
+        "attempts": [],
+        "status": "needs-person",
+        "reason": "the headline quotes eth-usd, which had no usable answer: nothing was generated"
+      },
+      {
+        "brief": "tessaly",
+        "id": "c4",
+        "format": "feed",
+        "headline": "Spend your ETH anywhere",
+        "attempts": [
+          {
+            "n": 1,
+            "file": "c4-try1.jpg",
+            "prompt": "The payment card floating at an angle over a soft purple gradient background. Photorealistic commercial advertising image. The product is a matte black payment card with one vertical purple stripe along its left edge, a gold chip, and the word TESSALY in white capitals. Brand colours: purple (#6B3FD4) and black (#111111). The image shows exactly these words and no other text anywhere (no labels, no interface text, no extra numbers): \"Tessaly\" as the logo, \"Spend your ETH anywhere\" as the headline, and \"Crypto prices are volatile\" in small print at the bottom.",
+            "reference": null,
+            "error": null,
+            "reading": {
+              "text": [
+                "Tessaly",
+                "Spend your",
+                "ETH anywhere",
+                "TESSALY",
+                "Crypto prices are volatile"
+              ],
+              "product": {
+                "count": 1,
+                "answers": {
+                  "card": "black",
+                  "stripe": "yes",
+                  "chip": "gold"
+                }
+              },
+              "colours": [
+                {
+                  "name": "purple",
+                  "hex": "#6B3FD4",
+                  "minBp": 30,
+                  "bp": 3339
+                },
+                {
+                  "name": "black",
+                  "hex": "#111111",
+                  "minBp": 500,
+                  "bp": 1275
+                }
+              ]
+            },
+            "continuity": "reference",
+            "verdicts": [
+              {
+                "check": "factual",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "text",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "brand",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "product",
+                "pass": true,
+                "problems": []
+              },
+              {
+                "check": "continuity",
+                "pass": true,
+                "problems": []
+              }
+            ],
+            "decision": "accept"
+          }
+        ],
+        "status": "accepted",
+        "reason": null
+      },
+      {
+        "brief": "tessaly",
+        "id": "c5",
+        "format": "feed",
+        "headline": "ETH today: {eth-usd}",
+        "attempts": [],
+        "status": "needs-person",
+        "reason": "the headline quotes eth-usd, which had no usable answer: nothing was generated"
+      }
+    ],
+    "cost": {
+      "telegraphMicroUsd": 20000,
+      "telegraphAnswers": 2,
+      "telegraphReusedMicroUsd": 20000,
+      "imageNanoUsd": 378000000,
+      "seedNanoUsd": 29810750,
+      "prices": {
+        "imageNanoUsd": 18000000,
+        "seedInNanoUsdPerToken": 250,
+        "seedOutNanoUsdPerToken": 2000
+      }
+    },
+    "metrics": {
+      "assets": 15,
+      "firstPass": {
+        "accepted": 4,
+        "rejected": 11,
+        "rejectBp": 7333,
+        "byCheck": {
+          "factual": 4,
+          "text": 2,
+          "brand": 1,
+          "product": 0,
+          "continuity": 5
+        },
+        "byCode": {
+          "brand/colour-short": 1,
+          "continuity/differs-from-reference": 5,
+          "factual/claim-false": 3,
+          "factual/number-not-a-fact": 1,
+          "text/headline-wrong": 1,
+          "text/unapproved-text": 1
+        }
+      },
+      "afterCorrection": {
+        "accepted": 7,
+        "rejected": 8,
+        "rejectBp": 5333,
+        "corrected": 3,
+        "regenerations": 9
+      },
+      "needsPerson": 8
+    }
+  },
+  "sha256": "fed269ba21d18c5ba60768992aff2ef831a7dc9302151756e321c7686d610dfe",
+  "message": "Truvian Shield memo sha256:fed269ba21d18c5ba60768992aff2ef831a7dc9302151756e321c7686d610dfe",
+  "signature": "0xa8a5ddae1c7a449f9983f6a503ffbc67f40058810dea9e5ccc5b3619848a1ac225dec42f012eb0470f4dfe60b61c158905af47be3d066145eff33b38883847521b",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+}
