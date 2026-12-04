@@ -1,6 +1,6 @@
 # Season II submission: field by field
 
-The answers for the Telegraph Season II submission form (development closed Thu 3 Dec 2026, 23:59 UTC; the form opens on the Anjoman dashboard Fri 4 Dec, 08:00 UTC, and closes Tue 8 Dec, 08:00 UTC), one block per field, ready to paste. Figures were checked on 30 Nov 2026 and each one links to where it can be checked.
+The answers for the Telegraph Season II submission form (the form is at https://anjoman.ai/dashboard/submit; the form itself says it closes Mon 7 Dec 2026, 08:00 UTC, while Telegraph's announcement of 4 Dec says Tue 8 Dec, 08:00 UTC, so submit before 7 Dec 08:00 UTC; development stays open until then), one block per field, ready to paste. Figures were checked on 30 Nov 2026 and each one links to where it can be checked.
 
 ---
 
