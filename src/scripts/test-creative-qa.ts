@@ -4,7 +4,7 @@
  */
 import { strict as assert } from 'node:assert';
 import {
-  checkBrand, checkContinuity, checkFactual, checkProduct, checkText, colourCoverage, correctedPrompt, decide, displayFact, EXAMPLE_BRIEFS, fillHeadline, formatDecimal, judge,
+  canBeReference, checkBrand, checkContinuity, checkFactual, checkProduct, checkText, colourCoverage, correctedPrompt, decide, displayFact, EXAMPLE_BRIEFS, fillHeadline, formatDecimal, judge,
   labelledMetrics, levenshtein, numbersIn, parseComparison, parseDecimal, parseProduct, parseTranscription, pct, runMetrics, usd, wantsReference, yieldPercent,
   type QaAsset, type QaFact, type Reading,
 } from '../shield/commerce/creativeQa.js';
@@ -109,6 +109,13 @@ t('decision: all pass accepts, fixable problems regenerate, an unread answer or 
   assert.equal(levenshtein('Nimbral', 'Nimbrel'), 1);
 });
 
+t('a reference must pass the text, brand and product checks, not only the product', () => {
+  const b = brief('tessaly');
+  const misspelt: Reading = { text: ['Tessaly', 'Spend your ETH anywhere', 'TESSALY', 'TESSAL', 'Crypto prices are volatile'], product: { count: 1, answers: { card: 'black', stripe: 'yes', chip: 'gold' } }, colours: [{ name: 'purple', hex: '#6B3FD4', minBp: 30, bp: 60 }, { name: 'black', hex: '#111111', minBp: 500, bp: 7000 }] };
+  assert.equal(canBeReference(judge(b, asset('tessaly', 'c2'), facts, misspelt, 'reference')), false);
+  assert.equal(canBeReference(judge(b, asset('tessaly', 'c2'), facts, { ...misspelt, text: misspelt.text!.filter((l) => l !== 'TESSAL') }, 'reference')), true);
+});
+
 t('measurements: first-pass rejects, corrections, agreement and cost per usable asset', () => {
   const att = (file: string, decision: 'accept' | 'regenerate' | 'person', failing: Array<'text' | 'brand'> = []) => ({
     n: 1, file, prompt: '', reference: null, error: null, reading: null, continuity: null, decision,
@@ -125,7 +132,7 @@ t('measurements: first-pass rejects, corrections, agreement and cost per usable 
     { file: 'a-try1.jpg', usable: true, failing: [], note: '' }, { file: 'b-try1.jpg', usable: false, failing: ['text' as const], note: '' }, { file: 'b-try2.jpg', usable: true, failing: [], note: '' },
     { file: 'c-try1.jpg', usable: true, failing: [], note: '' }, { file: 'c-try2.jpg', usable: false, failing: ['brand' as const], note: '' }, { file: 'c-try3.jpg', usable: false, failing: ['brand' as const], note: '' },
   ];
-  const lm = labelledMetrics({ assets, cost: { telegraphMicroUsd: 40_000, telegraphAnswers: 4, imageNanoUsd: 6 * 18_000_000, seedNanoUsd: 2_000_000, prices: { imageNanoUsd: 18_000_000, seedInNanoUsdPerToken: 250, seedOutNanoUsdPerToken: 2_000 } } }, labels);
+  const lm = labelledMetrics({ assets, cost: { telegraphMicroUsd: 30_000, telegraphAnswers: 3, telegraphReusedMicroUsd: 10_000, imageNanoUsd: 6 * 18_000_000, seedNanoUsd: 2_000_000, prices: { imageNanoUsd: 18_000_000, seedInNanoUsdPerToken: 250, seedOutNanoUsdPerToken: 2_000 } } }, labels);
   assert.deepEqual(lm.agreement, { agree: 5, bp: 8333, trueAccept: 2, falseAccept: 0, trueReject: 3, falseReject: 1 });
   assert.deepEqual([lm.withoutQa.usable, lm.withoutQa.perUsableNanoUsd, lm.withQa.usableDelivered, lm.withQa.costNanoUsd, lm.withQa.perUsableNanoUsd, lm.withQa.reviews], [2, 27_000_000, 2, 150_000_000, 75_000_000, 1]);
   assert.equal(usd(27_000_000), '$0.0270');

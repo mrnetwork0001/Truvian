@@ -308,6 +308,7 @@ export function comparePrompt(brief: QaBrief): string {
   return [
     `Image 1 is the reference picture of a ${brief.product.noun}. Image 2 is a new advertising image.`,
     `Compare only the ${brief.product.noun} itself, not the background, the angle, the lighting or the text around it.`,
+    `Ignore orientation (portrait or landscape), rotation, perspective and scale: the same design seen from another angle or turned sideways is the same.`,
     `"same": "yes" if image 2 shows the same ${brief.product.noun} design as image 1, else "no".`,
     `"differences": the parts that differ, chosen only from: ${brief.product.parts.map((p) => `"${p}"`).join(', ')}. An empty list if none differ.`,
     'Answer with JSON only: {"same": "yes" | "no", "differences": [...]}',
@@ -544,6 +545,16 @@ export function judge(brief: QaBrief, asset: AssetSpec, facts: Map<string, QaFac
   ];
 }
 
+/**
+ * Whether an image may be a set's reference for continuity: its product, text
+ * and brand checks pass. A reference that only matches the product brief can
+ * carry a defect (a misspelt name on the product) that every later image is
+ * then compared with, and copied from when it is given as input. Pure.
+ */
+export function canBeReference(verdicts: Verdict[]): boolean {
+  return (['text', 'brand', 'product'] as CheckName[]).every((c) => verdicts.find((v) => v.check === c)?.pass === true);
+}
+
 /** An image is usable when every check passes; it goes to a person when any problem cannot be fixed by regenerating. Pure. */
 export function decide(verdicts: Verdict[]): 'accept' | 'regenerate' | 'person' {
   if (verdicts.every((v) => v.pass)) return 'accept';
@@ -596,7 +607,7 @@ export interface QaReport {
   facts: QaFact[];
   briefs: Array<Pick<QaBrief, 'id' | 'label' | 'advertiser' | 'product' | 'brand' | 'facts'> & { reference: string | null }>;
   assets: QaAsset[];
-  cost: { telegraphMicroUsd: number; telegraphAnswers: number; imageNanoUsd: number; seedNanoUsd: number; prices: typeof PRICES };
+  cost: { telegraphMicroUsd: number; telegraphAnswers: number; /** Facts reused from an earlier run, at what they cost there */ telegraphReusedMicroUsd: number; imageNanoUsd: number; seedNanoUsd: number; prices: typeof PRICES };
   metrics: RunMetrics;
 }
 
@@ -676,7 +687,7 @@ export function labelledMetrics(report: Pick<QaReport, 'assets' | 'cost'>, label
   const withoutCost = firstFiles.length * PRICES.imageNanoUsd;
   const delivered = report.assets.filter((a) => a.status === 'accepted').map((a) => a.attempts[a.attempts.length - 1]!.file!);
   const usableDelivered = delivered.filter((f) => byFile.get(f)?.usable).length;
-  const withCost = report.cost.imageNanoUsd + report.cost.seedNanoUsd + report.cost.telegraphMicroUsd * 1000;
+  const withCost = report.cost.imageNanoUsd + report.cost.seedNanoUsd + (report.cost.telegraphMicroUsd + (report.cost.telegraphReusedMicroUsd ?? 0)) * 1000;
   return {
     labelled,
     agreement,
