@@ -18,6 +18,7 @@
  *   TELEGRAPH_API_URL            default https://backend.telegraphprotocol.com
  *   TELEGRAPH_NODE_URL           default https://devnode.telegraphprotocol.com
  *   TRUVIAN_URL                  default https://truvian.xyz
+ *   TELEGRAPH_CALL_LOG           optional file: every tool call and its result, one JSON line each
  *
  * Endpoints used (read from Truvian's own client, src/shield/telegraph.ts):
  *   GET  {NODE}/engine/v1/intents, GET {NODE}/engine/v1/intents/<name>
@@ -29,6 +30,7 @@
  * Season II note: Telegraph's devnode settles in TEST USDC (Ethereum Sepolia
  * escrow). Answers are real miner answers; the money is not.
  */
+import { appendFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -54,13 +56,34 @@ async function getJson(url: string, init: RequestInit = {}, timeoutMs = 20_000):
   return { status: res.status, body };
 }
 
+/**
+ * With TELEGRAPH_CALL_LOG set, every tool call is appended to that file as one
+ * JSON line (time, tool, input, error or not, the result the agent saw): a
+ * record of what was bought and what came back, receipts included, that does
+ * not depend on which agent made the call. The API key is never in it.
+ */
+const CALL_LOG = process.env.TELEGRAPH_CALL_LOG?.trim() || null;
+type ToolResult = { content: Array<{ type: 'text'; text: string }>; isError?: boolean };
+function logged<A extends unknown[]>(tool: string, handler: (...args: A) => Promise<ToolResult>): (...args: A) => Promise<ToolResult> {
+  return async (...args: A) => {
+    const started = Date.now();
+    const out = await handler(...args);
+    if (CALL_LOG) {
+      let result: unknown = out.content[0]?.text ?? null;
+      try { result = JSON.parse(String(result)); } catch { /* keep the text */ }
+      appendFileSync(CALL_LOG, `${JSON.stringify({ at: new Date(started).toISOString(), ms: Date.now() - started, tool, input: args[0] ?? null, error: out.isError === true, result })}\n`);
+    }
+    return out;
+  };
+}
+
 const server = new McpServer({ name: 'truvian-telegraph', version: '0.1.0' });
 
 server.registerTool('telegraph_intents', {
   title: 'Telegraph intents',
   description: 'List the intents Telegraph miners answer (optionally filtered by a search word), or, with `intent`, that intent\'s required input params and response fields. Call this before telegraph_ask to get the exact intent name and params.',
   inputSchema: { search: z.string().optional().describe('word to filter intent names/descriptions, e.g. "gas", "sanction", "price"'), intent: z.string().optional().describe('exact intent name, e.g. GAS_PRICE_GENERAL') },
-}, async ({ search, intent }) => {
+}, logged('telegraph_intents', async ({ search, intent }) => {
   try {
     if (intent) {
       const { status, body } = await getJson(`${NODE}/engine/v1/intents/${encodeURIComponent(intent)}`);
@@ -82,7 +105,7 @@ server.registerTool('telegraph_intents', {
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-});
+}));
 
 server.registerTool('telegraph_ask', {
   title: 'Ask Telegraph',
@@ -92,7 +115,7 @@ server.registerTool('telegraph_ask', {
     params: z.record(z.unknown()).describe('the intent\'s typed params, e.g. {"chain":"base"}'),
     miner: z.string().optional().describe('optional node miner id to pin the ask to one miner (no routing, no fallback)'),
   },
-}, async ({ intent, params, miner }) => {
+}, logged('telegraph_ask', async ({ intent, params, miner }) => {
   const key = process.env.TELEGRAPH_API_KEY?.trim();
   if (!key) return fail('TELEGRAPH_API_KEY is not set. Create one at https://anjoman.ai (Dashboard -> API keys) and fund its escrow.');
   if ((miner && BLOCKED_MINERS.has(miner)) || BLOCKED_INTENTS.has(intent)) return fail(`${miner && BLOCKED_MINERS.has(miner) ? `miner ${miner}` : intent} is on Truvian's do-not-ask list (TELEGRAPH_BLOCKED_MINERS adds miner ids)`);
@@ -128,13 +151,13 @@ server.registerTool('telegraph_ask', {
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-});
+}));
 
 server.registerTool('telegraph_balance', {
   title: 'Telegraph escrow balance',
   description: 'Your Telegraph escrow balance (USD) and what this server process has spent.',
   inputSchema: {},
-}, async () => {
+}, logged('telegraph_balance', async () => {
   const key = process.env.TELEGRAPH_API_KEY?.trim();
   if (!key) return fail('TELEGRAPH_API_KEY is not set');
   try {
@@ -144,7 +167,7 @@ server.registerTool('telegraph_balance', {
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-});
+}));
 
 server.registerTool('truvian_preflight', {
   title: 'Truvian decision (signed memo)',
@@ -158,7 +181,7 @@ server.registerTool('truvian_preflight', {
     issuer: z.string().optional().describe('issuer legal name to screen (listing)'),
     treasury: z.string().optional().describe('issuer treasury wallet (listing)'),
   },
-}, async (input) => {
+}, logged('truvian_preflight', async (input) => {
   try {
     const { status, body } = await getJson(`${TRUVIAN}/api/preflight`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) }, 290_000);
     if (status !== 200) return fail(`Truvian answered HTTP ${status}: ${JSON.stringify(body).slice(0, 300)}`);
@@ -173,13 +196,13 @@ server.registerTool('truvian_preflight', {
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-});
+}));
 
 server.registerTool('truvian_memo', {
   title: 'Fetch and verify a Truvian memo',
   description: 'Fetch a signed Truvian memo by its 8-character id (decision memos and work memos) and verify its EIP-191 signature: the digest is recomputed from the memo and the signer recovered. Use it to check a memo someone hands you before relying on it.',
   inputSchema: { id: z.string().describe('memo id, e.g. vqIwW-wF') },
-}, async ({ id }) => {
+}, logged('truvian_memo', async ({ id }) => {
   try {
     let got = await getJson(`${TRUVIAN}/api/memo/${encodeURIComponent(id)}`);
     if (got.status === 404) got = await getJson(`${TRUVIAN}/api/work/${encodeURIComponent(id)}`);
@@ -190,6 +213,6 @@ server.registerTool('truvian_memo', {
   } catch (err) {
     return fail(err instanceof Error ? err.message : String(err));
   }
-});
+}));
 
 await server.connect(new StdioServerTransport());
