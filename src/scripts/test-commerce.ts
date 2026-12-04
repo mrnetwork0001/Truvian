@@ -30,7 +30,8 @@ import {
 } from '../shield/commerce/claims.js';
 import { recommend, reportClaims, type DiligenceRequest } from '../shield/commerce/diligence.js';
 import { firstJson } from '../shield/commerce/llm.js';
-import { createLedger } from '../shield/commerce/store.js';
+import { createAcpBook, createLedger } from '../shield/commerce/store.js';
+import { AcpLineError, normalizeAcpLine } from '../shield/acpBooksRoutes.js';
 import { normalizeVerifyRequest, runVerifyWork } from '../shield/commerce/verifyWork.js';
 import { runDiligence } from '../shield/commerce/diligence.js';
 import type { Purchase } from '../shield/preflight.js';
@@ -200,6 +201,24 @@ async function unit() {
     assert.equal(s.paidMarginPct, 66.67); // (0.15 - 0.05) / 0.15
     assert.equal(s.byChannel.free.marginUsd, -0.03);
     assert.equal(s.llmTokens, 900);
+  });
+
+  await test('ACP books (#55, #56): a line per job, booked once, reliability and margin per offering', () => {
+    const b = createAcpBook(null);
+    const line = (o: Record<string, unknown>) => normalizeAcpLine({ useCase: '#56', offering: 'counterpartyMonitoring', jobId: '1', outcome: 'completed', priceUsd: 0.02, receivedUsd: 0.019, acpFeeUsd: 0.001, telegraphUsd: 0.01, telegraphAnswers: 1, marginUsd: 0.009, deliveryMs: 60_000, txs: [{ tx: `0x${'a'.repeat(64)}` }, 'junk'], ...o });
+    assert.ok(b.record(line({})));
+    assert.equal(b.record(line({})), null, 'the same job is booked once');
+    b.record(line({ jobId: '2', outcome: 'rejected', marginUsd: -0.01, deliveryMs: 120_000 }));
+    b.record(line({ useCase: '#55', offering: 'counterpartyInvestigation', jobId: '3', priceUsd: 0.05, receivedUsd: 0.045, passThroughUsd: 0.11, returnedUsd: 0, subcontractUsd: 0.11, telegraphUsd: 0.03, marginUsd: 0.015 }));
+    const s = b.summary();
+    assert.equal(s.byOffering.counterpartyMonitoring!.reliabilityPct, 50);
+    assert.equal(s.byOffering.counterpartyMonitoring!.meanDeliveryMs, 90_000);
+    assert.equal(s.byOffering.counterpartyInvestigation!.customerSpendUsd, 0.16);
+    assert.equal(s.all.marginUsd, 0.014);
+    assert.equal(b.entries(5).find((e) => e.acpJobId === '1')!.txs.length, 1);
+    assert.throws(() => normalizeAcpLine({ useCase: '#9', offering: 'x', jobId: '1', outcome: 'completed', priceUsd: 0 }), AcpLineError);
+    assert.throws(() => normalizeAcpLine({ useCase: '#56', offering: 'x', jobId: 'abc', outcome: 'completed', priceUsd: 0 }), AcpLineError);
+    assert.throws(() => normalizeAcpLine({ useCase: '#56', offering: 'x', jobId: '1', outcome: 'completed' }), AcpLineError);
   });
 }
 
