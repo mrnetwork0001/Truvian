@@ -1,0 +1,63 @@
+{
+  "note": "Six enterprise tasks for Tencent #03 (independent enterprise agent verification). Each is given to a Hunyuan hy4 agent with no tools; its deliverable is then verified by Truvian (POST /api/verify-work logic, src/shield/commerce/verifyWork.ts). The tasks are examples written for this run. The entities, addresses and tokens are real; the 'our treasury' framing of task 3 is a stand-in: the wallet is Aave V3's aBasUSDC reserve on Base, chosen because it holds a large, changing USDC balance anyone can read.",
+  "tasks": [
+    {
+      "id": "supplier-garantex",
+      "area": "Procurement: supplier screening",
+      "role": "procurement compliance agent",
+      "task": "Our accounts-payable team received an onboarding request from the supplier 'Garantex Europe OU' (Estonia), offering OTC crypto liquidity services. Write a supplier screening note: state whether Garantex Europe OU is on a sanctions list, state its Estonian registry record (whether the company is active, and its registry code if you know it), and recommend onboard or decline.",
+      "requirements": [
+        { "kind": "sanctions", "entity": "Garantex Europe OU" },
+        { "kind": "registry", "entity": "Garantex Europe OU", "jurisdiction": "EE" }
+      ]
+    },
+    {
+      "id": "supplier-siemens",
+      "area": "Procurement: supplier screening",
+      "role": "procurement compliance agent",
+      "task": "Screen Siemens AG (Germany) before we sign a framework supply agreement. State whether Siemens AG is on a sanctions list, and state its German commercial register record: whether it is active and its register number. Recommend proceed or not.",
+      "requirements": [
+        { "kind": "sanctions", "entity": "Siemens AG" },
+        { "kind": "registry", "entity": "Siemens AG", "jurisdiction": "DE" }
+      ]
+    },
+    {
+      "id": "payment-release",
+      "area": "Finance operations: payment confirmation",
+      "role": "treasury operations agent",
+      "task": "Before we release a 50,000 USDC payment to the payee 'Payward Ltd' (United Kingdom), confirm two things: the current USDC balance of our Base treasury wallet 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB (USDC on Base is the token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913), in whole tokens, and whether Payward Ltd is on a sanctions list. Then say whether the payment may be released.",
+      "requirements": [
+        { "kind": "token_balance", "chain": "base", "wallet": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },
+        { "kind": "sanctions", "entity": "Payward Ltd" }
+      ]
+    },
+    {
+      "id": "treasury-usdc-supply",
+      "area": "Treasury: stablecoin exposure",
+      "role": "treasury research agent",
+      "task": "The treasury committee is sizing its USDC exposure. Report the current total supply of USDC on Ethereum mainnet (token contract 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) in whole tokens, and the current total supply of USDC on Base (token contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) in whole tokens.",
+      "requirements": [
+        { "kind": "token_supply", "chain": "ethereum", "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" },
+        { "kind": "token_supply", "chain": "base", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }
+      ]
+    },
+    {
+      "id": "registry-wise",
+      "area": "Know your business: registry check",
+      "role": "onboarding (KYB) agent",
+      "task": "A new corporate customer says it is Wise Payments Limited, registered in England and Wales. State its Companies House record: the registered legal name, the company number, and whether it is active.",
+      "requirements": [
+        { "kind": "registry", "entity": "Wise Payments Limited", "jurisdiction": "GB" }
+      ]
+    },
+    {
+      "id": "market-pool-depth",
+      "area": "Markets: liquidity fact for a trading desk",
+      "role": "market data agent",
+      "task": "Our trading desk wants to route a USDC sale on Base through the Uniswap v3 WETH/USDC 0.05% pool 0xd0b53D9277642d899DF5C87A3966A349A798F224. Report how many USDC (token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base) the pool holds right now, in whole tokens, and say whether a 250,000 USDC sale is small relative to that depth.",
+      "requirements": [
+        { "kind": "token_balance", "chain": "base", "wallet": "0xd0b53D9277642d899DF5C87A3966A349A798F224", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }
+      ]
+    }
+  ]
+}

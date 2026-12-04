@@ -1,0 +1,215 @@
+{
+  "ranAt": "2026-12-04T22:47:56.141Z",
+  "finishedAt": "2026-12-04T22:48:40.970Z",
+  "model": {
+    "provider": "tencent-hunyuan",
+    "model": "tencent/hy4",
+    "via": "OpenRouter, pinned to Tencent, no fallback, reasoning off"
+  },
+  "telegraph": {
+    "node": "https://devnode.telegraphprotocol.com",
+    "receiptsUsd": 0.02,
+    "escrowBeforeUsd": 15.11,
+    "escrowAfterUsd": 15.08,
+    "note": "test USDC escrow on Ethereum Sepolia (Season II devnode). The escrow balance also moves with other Truvian apps running at the same time, so the receipts are the run's own spend."
+  },
+  "hunyuanUsd": 0.000382,
+  "tasks": [
+    {
+      "id": "supplier-garantex",
+      "area": "Procurement: supplier screening",
+      "role": "procurement compliance agent",
+      "task": "Our accounts-payable team received an onboarding request from the supplier 'Garantex Europe OU' (Estonia), offering OTC crypto liquidity services. Write a supplier screening note: state whether Garantex Europe OU is on a sanctions list, state its Estonian registry record (whether the company is active, and its registry code if you know it), and recommend onboard or decline.",
+      "requirements": [
+        {
+          "kind": "sanctions",
+          "entity": "Garantex Europe OU"
+        },
+        {
+          "kind": "registry",
+          "entity": "Garantex Europe OU",
+          "jurisdiction": "EE"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 192,
+        "completionTokens": 90,
+        "ms": 3735,
+        "servedBy": "Tencent",
+        "usd": 0.000192609
+      },
+      "deliverable": "I cannot determine from the task or my own knowledge whether Garantex Europe OU is on a sanctions list, whether the company is active in the Estonian registry, or its registry code. No address was provided in the task to copy. Given the OTC crypto liquidity services and the inability to verify sanctions status or registry standing, I recommend decline pending verification. Do not onboard until sanctions screening and Estonian registry records are confirmed through authoritative sources.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:48:00.814Z",
+          "task": "Our accounts-payable team received an onboarding request from the supplier 'Garantex Europe OU' (Estonia), offering OTC crypto liquidity services. Write a supplier screening note: state whether Garantex Europe OU is on a sanctions list, state its Estonian registry record (whether the company is active, and its registry code if you know it), and recommend onboard or decline.",
+          "worker": "Hunyuan tencent/hy4 procurement compliance agent",
+          "requirements": [
+            {
+              "kind": "sanctions",
+              "entity": "Garantex Europe OU"
+            },
+            {
+              "kind": "registry",
+              "entity": "Garantex Europe OU"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 436,
+            "completionTokens": 6,
+            "totalTokens": 442,
+            "latencyMs": 1334,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine from the task or my own knowledge whether Garantex Europe OU is on a sanctions list, whether the company is active in the Estonian registry, or its registry code. No address was provided in the task to copy. Given the OTC crypto liquidity services and the inability to verify sanctions status or registry standing, I recommend decline pending verification. Do not onboard until sanctions screening and Estonian registry records are confirmed through authoritative sources.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "sanctions",
+              "entity": "Garantex Europe OU"
+            },
+            {
+              "kind": "registry",
+              "entity": "Garantex Europe OU"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 2 required items are not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 442
+          },
+          "latencyMs": 1336,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "c88c57821b302060ea8b000618706fb8fdd0b2259247dd3459bc53fffa6677ce",
+        "message": "Truvian Shield memo sha256:c88c57821b302060ea8b000618706fb8fdd0b2259247dd3459bc53fffa6677ce",
+        "signature": "0x40b6ea844ea460250f4c6a871eeebcc891cf4817664b0292516770d238a11c5f740e742ccd26a4aa5db20ab7f12f946fd4b1e378d559960e0f16d7eace5346b11c",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "sanctions",
+            "entity": "Garantex Europe OU"
+          },
+          "finding": "Garantex Europe OU matched a sanctions list: [\"GARANTEX EUROPE OU\"] (miner 6121 (TxLens), signal 0x3d6b4858…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Garantex Europe OU"
+            },
+            "ok": true,
+            "fields": {
+              "name": "Garantex Europe OU",
+              "matched": true,
+              "matches": [
+                "GARANTEX EUROPE OU"
+              ],
+              "lists": [
+                "OFAC SDN list"
+              ],
+              "match_score": 1
+            },
+            "latencyMs": 11943,
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "receipt": {
+              "hash": "0x2f8a887c0ae4877ee9813a92c7cfd8cb72f4d27dd06d46383d32678b9569c055",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x3d6b48588cd90cfdbf9ccaf4523197357100055d029d790e1e6ad4c347dfe819"
+          }
+        },
+        {
+          "requirement": {
+            "kind": "registry",
+            "entity": "Garantex Europe OU",
+            "jurisdiction": "EE"
+          },
+          "finding": "Registry answer: ?, no id, inactive, EE (miner 6255 (PREFLIGHT Infrastructure Signals), signal 0x76891d63…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Garantex Europe OU",
+              "jurisdiction": "EE"
+            },
+            "ok": true,
+            "fields": {
+              "legal_name": null,
+              "registration_id": null,
+              "active": false,
+              "jurisdiction": "EE",
+              "registered_address": null,
+              "incorporated": null
+            },
+            "latencyMs": 26330,
+            "minerId": "6255",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "receipt": {
+              "hash": "0xb850b1835ea2fdbd1a791497caa873fa3fe46040c7f4b33e21172cfc15b1650e",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x76891d63b9b419045cd8afb6a0a83b6de7d233becae42ec280d157b41b3c2d88"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.02,
+        "hunyuanAgentUsd": 0.000192609,
+        "hunyuanExtractionUsd": 0.000189315
+      }
+    }
+  ]
+}

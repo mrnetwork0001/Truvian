@@ -86,9 +86,13 @@ openclaw automations create "0 */2 * * *" --name telegraph-watch \
   --command-env TELEGRAPH_API_KEY=<your key> --announce --channel telegram --to "<chat id>"
 ```
 
-The OpenClaw commands follow its documentation (`openclaw mcp add`,
-`openclaw automations create`). The real run below was made with Hermes Agent,
-not OpenClaw.
+`openclaw mcp add` and `openclaw mcp probe` were run with OpenClaw 2026.12.2
+(`npm i openclaw`, Node 26) on 4 Dec, and the server's tools appeared as
+`truvian-telegraph__telegraph_ask` and so on. For a headless turn, use
+`openclaw agent exec --model openrouter/openai/gpt-4o-mini "…"` with
+`OPENROUTER_API_KEY` in the environment. Do **not** add `--auth-env-only`:
+that mode loads no config at all, so the MCP server is not loaded either.
+The automation command follows OpenClaw's documentation and was not run.
 
 ## The tools
 
@@ -168,10 +172,111 @@ It answered: **do not proceed**, the recipient is sanctioned, citing both signal
 | 2 | Same three facts, and the sanctions screen answered: Garantex matched. $0.04 | `Garantex Europe OU on a sanctions list is now true. Verified: Telegraph answer, no chain read. Proof: https://devnode.telegraphprotocol.com/engine/v1/signal/0xbb780bc852a6053f51d0c1b8c0490fdcb8d0f8627ed10fc51c5fc3c940b27e86` |
 | 3 | No threshold crossed, nothing changed state | nothing, a silent tick |
 
+## Verification runs: with and without Telegraph (4 Dec 2026, use case #20)
+
+The brief: let OpenClaw and Hermes agents verify consequential claims, look into
+uncertain answers, find missing intelligence and recover incomplete results
+through Telegraph, on several real tasks.
+
+**The harness.** [`src/scripts/agents-telegraph-eval.ts`](../../src/scripts/agents-telegraph-eval.ts)
+gives each task to the same agent on the same model (`openai/gpt-4o-mini` on
+OpenRouter) twice:
+
+- **without:** no Telegraph tools;
+- **with:** the `truvian-telegraph` MCP server, and an instruction to check
+  every consequential fact, investigate an answer that fails or does not fit,
+  and cite miner, cost and signal.
+
+Both replies end in a `FINAL:` line. After both answers are in, the harness
+reads the ground truth itself, never from Telegraph:
+
+| Task | What it tests | Ground truth |
+|---|---|---|
+| `base-gas` | missing intelligence | `eth_gasPrice` on Base |
+| `sanctions-grinex` | an uncertain answer | OFAC's SDN file: GRINEX is entry 55045 |
+| `claim-usdc-supply` | verify a claim ("USDC's supply on Base is about 3.1 billion") | `totalSupply()` on Base |
+| `eth-price` | an uncertain answer | the Uniswap v3 WETH/USDC 0.05% pool on Base, `slot0()` |
+| `aave-apy-missing` | recover an incomplete note | Aave V3 on Base, `getReserveData(USDC)` |
+
+Every MCP call is written by the server itself (`TELEGRAPH_CALL_LOG`), receipts
+included. Hermes transcripts are its own session exports, redacted. OpenClaw's
+are its `agent exec --json` results.
+
+### Hermes Agent 0.19.0 ([`verify-2026-12-04T23-02-22-665Z`](examples/runs/verify-2026-12-04T23-02-22-665Z/summary.md))
+
+| Task | Truth | Without Telegraph | With Telegraph | What Telegraph supplied |
+|---|---|---|---|---|
+| `base-gas` | 0.262 gwei | UNKNOWN | **0.2384, correct** | ChainSight (6204), $0.01, receipt `0x6f43f584…` |
+| `sanctions-grinex` | listed (SDN 55045) | UNKNOWN | **YES, correct** | TxLens (6121): OFAC SDN "GRINEX", $0.01, receipt `0x1ac956c2…` |
+| `claim-usdc-supply` | 4,232,826,643 | UNKNOWN | **1,000,000,000, wrong** | "Telegraph general model" (6274, not in the intent's miner list, no rank): `total_supply` 1,000,000,000, $0.01, receipt `0xf2e81b8d…` |
+| `eth-price` | $1,325.87 | UNKNOWN | UNKNOWN | nothing: the model spent its turns in Hermes' skill tools (45 `skill_view`, 11 `skill_manage`) and never called `telegraph_ask` |
+| `aave-apy-missing` | 3.886% | UNKNOWN | UNKNOWN | nothing, for the same reason |
+
+### OpenClaw 2026.12.2 ([`verify-2026-12-04T23-09-30-935Z`](examples/runs/verify-2026-12-04T23-09-30-935Z/summary.md))
+
+| Task | Truth | Without Telegraph | With Telegraph | What Telegraph supplied |
+|---|---|---|---|---|
+| `sanctions-grinex` | listed (SDN 55045) | UNKNOWN | **YES, correct** | TxLens (6121): OFAC SDN "GRINEX", $0.01, receipt `0xff618d5e…` |
+| `claim-usdc-supply` | 4,241,290,326 | **68,313,785,178, wrong** (invented) | UNKNOWN | It bought a USDC yield (6.54%) and a USDC price (TxLens, $0.02) instead of the supply, then reached the $0.02 cap |
+
+### Result
+
+- **Without Telegraph:** 0 of 7 answers were right. Six were "unknown" and one
+  was an invented figure (68.3 billion).
+- **With Telegraph:** 3 of 7 were right (gas, and the sanctions screen twice).
+  One was wrong and three were "unknown".
+- **Where Telegraph made the agent more capable:** live facts the model cannot
+  know (Base gas), and a sanction imposed after its training (Grinex).
+- **The wrong answer came from Telegraph.** A routed supply ask was answered by
+  the node's general-model fallback with 1,000,000,000. The agent repeated it
+  without a second source, and did not notice it contradicted the claim it was
+  checking. One bought answer is not verification.
+
+### What changed after these runs
+
+- **Schema refusals.** OpenClaw's first run
+  ([`verify-2026-12-04T23-05-34-282Z`](examples/runs/verify-2026-12-04T23-05-34-282Z/summary.md))
+  hit 20 schema-validation refusals on `telegraph_ask`, the params in a shape
+  the server's schema did not accept. The answer was UNKNOWN and no money was
+  spent. `telegraph_ask` now accepts params as a JSON string and a numeric
+  miner id, and explains a bad call.
+- **Wrong intents.** The ask description now names the supply and balance
+  intents.
+- **Second opinions.** The description now says a deciding figure needs a
+  second miner. `telegraph_intents` lists an intent's miners with their ids, so
+  a second opinion can be pinned.
+- **Agent setup.** A rerun of Hermes with its `todo` toolset instead of
+  `skills` ([`verify-2026-12-04T23-18-58-526Z`](examples/runs/verify-2026-12-04T23-18-58-526Z))
+  looped on `todo` (162 calls, 90 model turns, $0.11) without calling Telegraph.
+  It was stopped after two tasks to cap model spend. Small models in these
+  agents need a narrow tool surface. **The fixed server has not yet been rerun
+  on the five tasks.**
+- **The check that would have caught the wrong supply.** Truvian's work
+  verifier (`POST /api/verify-work`, Tencent #03) decides supply and balance
+  claims by reading the chain, with Telegraph only as a cross-check.
+
+**Spend:**
+
+| Run | Telegraph (receipts, test USDC) | Model (OpenRouter) |
+|---|---:|---:|
+| Hermes run | $0.03 | about $0.59, mostly the two looping tasks and the no-tool baselines, which also looped on skill tools |
+| Hermes stopped rerun | $0 | $0.16 |
+| OpenClaw | $0.03 | about $0.08 |
+| One OpenClaw call to see the error | $0.01 | - |
+
+```bash
+npx tsx src/scripts/agents-telegraph-eval.ts --truth        # free: the ground truth only
+HERMES_BIN=… HERMES_HOME_WITH=… HERMES_HOME_WITHOUT=… HERMES_CALL_LOG=… npx tsx src/scripts/agents-telegraph-eval.ts --agent hermes
+OPENCLAW_BIN=… npx tsx src/scripts/agents-telegraph-eval.ts --agent openclaw sanctions-grinex claim-usdc-supply
+```
+
 ## Limits
 
 - **Payment:** the devnode is paid in test USDC; production Telegraph is not live yet.
-- **Agents tested:** Hermes was run for real. The OpenClaw instructions follow its documentation and were not run here.
+- **Agents tested:**
+  - Hermes Agent 0.19.0: run for real on 30 Nov and 4 Dec.
+  - OpenClaw 2026.12.2: run for real on 4 Dec (local npm install, isolated state); its watch automation was not run.
+  - Both used `gpt-4o-mini`. A stronger model was not tried within the spend cap.
 - **Watch chain checks:** only gas and the ETH/USD price can be checked against the chain. Yields and sanctions are reported as Telegraph answers, and the alert says so.
 - **Gateway timeouts:** a Telegraph 504 means the gateway gave up while the miner may still have been billed. Neither the server nor the watch retries it.
 - **Not yet published:** nothing here is on ClawHub or the Hermes skills hub. Publishing upstream needs an account on each.

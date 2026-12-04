@@ -145,7 +145,11 @@ export const CLAIM_SCHEMA_TEXT = `Each claim is one of:
  * text asserts, not to judge it, and to leave out anything it cannot type.
  */
 export async function extractClaims(task: string, text: string): Promise<{ claims: unknown[]; raw: string; use: LlmUse }> {
-  const system = `You turn an agent's deliverable into checkable claims. Copy exactly what the deliverable asserts; do not correct, judge or add anything, and do not use your own knowledge. Leave out statements that fit none of the claim kinds. Addresses and numbers must be copied character for character.
+  // Two lessons from 4 Dec 2026. A deliverable said it could not determine whether Garantex Europe OU
+  // was active, and the extraction still claimed "active": false for it. Told to leave such facts out,
+  // the extraction then also dropped figures the deliverable did give but marked as estimates (USDC
+  // supply "approximately 25,000,000,000", 45% short), so the wrong figure was never checked.
+  const system = `You turn an agent's deliverable into checkable claims. Copy exactly what the deliverable asserts; do not correct, judge or add anything, and do not use your own knowledge. Leave out statements that fit none of the claim kinds. A figure or answer the deliverable gives is a claim even when it is marked as an estimate, approximate or unverified: copy it (an approximate amount as its digits, e.g. "about 4 billion" as "4000000000"). A fact the deliverable says it cannot determine and gives no figure or answer for is not a claim: leave it out. Never fill an optional field (active, registrationId, legalName) the deliverable does not state; a registry claim with none of them stated is left out. Addresses and numbers must be copied character for character.
 ${CLAIM_SCHEMA_TEXT}
 Answer with JSON only: {"claims":[...]}`;
   const { text: raw, use } = await chat(system, `Task the agent was given:\n${task}\n\nDeliverable:\n${text}`);

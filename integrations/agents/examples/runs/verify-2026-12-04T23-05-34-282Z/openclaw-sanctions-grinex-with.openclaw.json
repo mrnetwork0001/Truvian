@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "status": "ok",
+  "final": "I encountered repeated errors while trying to obtain verification about whether Grinex is on a sanctions list. All attempts to retrieve information from the Telegraph service regarding this query resulted in input validation errors, indicating that the required parameters for the request were not properly formatted or were missing.\n\nAs a result, I am unable to provide a definitive answer about Grinex's sanctions status. \n\nFINAL: UNKNOWN",
+  "payloads": [
+    {
+      "text": "I encountered repeated errors while trying to obtain verification about whether Grinex is on a sanctions list. All attempts to retrieve information from the Telegraph service regarding this query resulted in input validation errors, indicating that the required parameters for the request were not properly formatted or were missing.\n\nAs a result, I am unable to provide a definitive answer about Grinex's sanctions status. \n\nFINAL: UNKNOWN",
+      "mediaUrl": null
+    }
+  ],
+  "usage": {
+    "usageReport": {
+      "state": "available"
+    },
+    "input": 19873,
+    "output": 701,
+    "cacheRead": 181376,
+    "cacheWrite": 0,
+    "total": 201950,
+    "cost": {
+      "total": 0.01700475,
+      "totalOrigin": "provider-billed"
+    }
+  },
+  "costUsd": 0.01700475,
+  "codeModeEngaged": false,
+  "assistantTurns": 13,
+  "bridgeCalls": {
+    "search": 0,
+    "describe": 0,
+    "call": 12
+  },
+  "toolSummary": {
+    "calls": 24,
+    "tools": [
+      "truvian-telegraph__telegraph_ask",
+      "dispatch_action",
+      "truvian-telegraph__telegraph_intents"
+    ],
+    "failures": 20,
+    "unresolvedError": {
+      "toolName": "dispatch_action"
+    }
+  },
+  "model": "openai/gpt-4o-mini",
+  "provider": "openrouter",
+  "sessionId": "d1182b1c-1464-4a3c-ae4b-b214ebb7c7a2"
+}
