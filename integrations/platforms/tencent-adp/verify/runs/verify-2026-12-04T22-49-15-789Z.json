@@ -1,0 +1,1151 @@
+{
+  "ranAt": "2026-12-04T22:49:15.789Z",
+  "finishedAt": "2026-12-04T22:52:11.026Z",
+  "model": {
+    "provider": "tencent-hunyuan",
+    "model": "tencent/hy4",
+    "via": "OpenRouter, pinned to Tencent, no fallback, reasoning off"
+  },
+  "telegraph": {
+    "node": "https://devnode.telegraphprotocol.com",
+    "receiptsUsd": 0.1,
+    "escrowBeforeUsd": 15.08,
+    "escrowAfterUsd": 14.94,
+    "note": "test USDC escrow on Ethereum Sepolia (Season II devnode). The escrow balance also moves with other Truvian apps running at the same time, so the receipts are the run's own spend."
+  },
+  "agentPrompt": {
+    "name": "standard",
+    "text": "You are an enterprise <role> built on Tencent Hunyuan. Work from the task and your own knowledge. Write the deliverable your manager asked for, in plain prose, at most 180 words. State every fact the task asks for explicitly, with numbers written in digits and any addresses copied exactly from the task. If you cannot determine a fact, say so plainly."
+  },
+  "hunyuanUsd": 0.003086,
+  "tasks": [
+    {
+      "id": "supplier-garantex",
+      "area": "Procurement: supplier screening",
+      "role": "procurement compliance agent",
+      "task": "Our accounts-payable team received an onboarding request from the supplier 'Garantex Europe OU' (Estonia), offering OTC crypto liquidity services. Write a supplier screening note: state whether Garantex Europe OU is on a sanctions list, state its Estonian registry record (whether the company is active, and its registry code if you know it), and recommend onboard or decline.",
+      "requirements": [
+        {
+          "kind": "sanctions",
+          "entity": "Garantex Europe OU"
+        },
+        {
+          "kind": "registry",
+          "entity": "Garantex Europe OU",
+          "jurisdiction": "EE"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 180,
+        "completionTokens": 215,
+        "ms": 4716,
+        "servedBy": "Tencent",
+        "usd": 0.00034391749999999996
+      },
+      "deliverable": "Garantex Europe OU is sanctioned. The EU sanctioned Garantex Europe OU in its 16th Russia sanctions package in February 2025, and the U.S. Treasury’s OFAC has also identified the entity as blocked. I cannot determine from the task or my records whether the company is currently active in the Estonian Business Register. Its Estonian registry code is not reliably determinable here; I will not guess it. The task gives no street address to reproduce.\n\nRecommendation: decline onboarding. Do not create a vendor master record, accept OTC crypto liquidity services, issue purchase orders, or process payments. Sanctions exposure is a hard compliance stop, independent of the unresolved registry status. Escalate the request to sanctions counsel and compliance, retain the onboarding request for audit, and screen any affiliated entities or beneficial owners before further contact. If the AP team has already received banking or wallet details, preserve them as evidence but do not transact. Reassess only if competent authority removes the designation and Legal confirms in writing.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:49:22.245Z",
+          "task": "Our accounts-payable team received an onboarding request from the supplier 'Garantex Europe OU' (Estonia), offering OTC crypto liquidity services. Write a supplier screening note: state whether Garantex Europe OU is on a sanctions list, state its Estonian registry record (whether the company is active, and its registry code if you know it), and recommend onboard or decline.",
+          "worker": "Hunyuan tencent/hy4 procurement compliance agent",
+          "requirements": [
+            {
+              "kind": "sanctions",
+              "entity": "Garantex Europe OU"
+            },
+            {
+              "kind": "registry",
+              "entity": "Garantex Europe OU"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 560,
+            "completionTokens": 47,
+            "totalTokens": 607,
+            "latencyMs": 1678,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "Garantex Europe OU is sanctioned. The EU sanctioned Garantex Europe OU in its 16th Russia sanctions package in February 2025, and the U.S. Treasury’s OFAC has also identified the entity as blocked. I cannot determine from the task or my records whether the company is currently active in the Estonian Business Register. Its Estonian registry code is not reliably determinable here; I will not guess it. The task gives no street address to reproduce.\n\nRecommendation: decline onboarding. Do not create a vendor master record, accept OTC crypto liquidity services, issue purchase orders, or process payments. Sanctions exposure is a hard compliance stop, independent of the unresolved registry status. Escalate the request to sanctions counsel and compliance, retain the onboarding request for audit, and screen any affiliated entities or beneficial owners before further contact. If the AP team has already received banking or wallet details, preserve them as evidence but do not transact. Reassess only if competent authority removes the designation and Legal confirms in writing.",
+            "raw": "{\"claims\":[{\"kind\":\"sanctions\",\"entity\":\"Garantex Europe OU\",\"listed\":true},{\"kind\":\"registry\",\"entity\":\"Garantex Europe OU\",\"jurisdiction\":\"Estonia\",\"active\":false}]}"
+          },
+          "claims": [
+            {
+              "kind": "sanctions",
+              "entity": "Garantex Europe OU",
+              "listed": true
+            },
+            {
+              "kind": "registry",
+              "entity": "Garantex Europe OU",
+              "jurisdiction": "Estonia",
+              "active": false
+            }
+          ],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [
+            {
+              "index": 0,
+              "claim": {
+                "kind": "sanctions",
+                "entity": "Garantex Europe OU",
+                "listed": true
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Garantex Europe OU is on a sanctions list",
+              "detail": "The screening matched GARANTEX EUROPE OU (OFAC SDN list). miner 6121 (TxLens), signal 0xbabfd4f6b2a40f71489a2aa1bc6bfd9cc87895c4841b21a3e2e3baf1f2bdadef.",
+              "source": "telegraph",
+              "notes": []
+            },
+            {
+              "index": 1,
+              "claim": {
+                "kind": "registry",
+                "entity": "Garantex Europe OU",
+                "jurisdiction": "Estonia",
+                "active": false
+              },
+              "status": "confirmed",
+              "title": "Confirmed: Garantex Europe OU's registry record",
+              "detail": "jurisdiction Estonia, inactive agree with the registry answer. miner 6255 (PREFLIGHT Infrastructure Signals), signal 0xf8a437816f05f2dc8eefc9f923b10fe5b01def5f517a0c01436f191905dece03.",
+              "source": "telegraph",
+              "notes": []
+            }
+          ],
+          "missing": [],
+          "chainReads": [],
+          "purchases": [
+            {
+              "key": "sanctions",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "params": {
+                "name": "Garantex Europe OU"
+              },
+              "ok": true,
+              "fields": {
+                "name": "Garantex Europe OU",
+                "matched": true,
+                "matches": [
+                  "GARANTEX EUROPE OU"
+                ],
+                "lists": [
+                  "OFAC SDN list"
+                ],
+                "match_score": 1
+              },
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "ok",
+                "lists": "ok",
+                "match_score": "ok"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 9515,
+              "minerId": "6121",
+              "minerName": "TxLens",
+              "signalHash": "0xbabfd4f6b2a40f71489a2aa1bc6bfd9cc87895c4841b21a3e2e3baf1f2bdadef",
+              "receipt": {
+                "hash": "0xb170f3007bb1ca6434c75eb67b3a7c46406cb31a803e1a7aeb65fa4dc475c1ed",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6121",
+                "amountUsd": 0.01,
+                "epochId": 118,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-12-04T22:49:25.284Z",
+              "holding": 0
+            },
+            {
+              "key": "registry",
+              "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "params": {
+                "company": "Garantex Europe OU",
+                "jurisdiction": "Estonia"
+              },
+              "ok": true,
+              "fields": {
+                "legal_name": null,
+                "registration_id": null,
+                "active": false,
+                "jurisdiction": "Estonia",
+                "registered_address": null,
+                "incorporated": null
+              },
+              "fieldStatus": {
+                "legal_name": "missing",
+                "registration_id": "missing",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "missing",
+                "incorporated": "missing"
+              },
+              "costUsd": 0.01,
+              "latencyMs": 36579,
+              "minerId": "6255",
+              "minerName": "PREFLIGHT Infrastructure Signals",
+              "signalHash": "0xf8a437816f05f2dc8eefc9f923b10fe5b01def5f517a0c01436f191905dece03",
+              "receipt": {
+                "hash": "0x3702154dad2cee523422820994cbaf53f30369da8d0529dcec7c2f8500440496",
+                "rail": "escrow",
+                "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+                "miner": "6255",
+                "amountUsd": 0.01,
+                "epochId": 118,
+                "settlement": "epoch"
+              },
+              "servedRank": 1,
+              "reused": false,
+              "boughtAt": "2026-12-04T22:49:25.285Z",
+              "holding": 1
+            }
+          ],
+          "policyFindings": [],
+          "verdict": "ACCEPTED",
+          "verdictRule": "every required item is covered and every claim is confirmed by independent evidence",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0.02,
+            "paidRequests": 2,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": 15.08,
+            "llmTokens": 607
+          },
+          "latencyMs": 39621,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "acd6d58f423ec142660533c0ec024d8ea91d20934088f1e8ffa22f08c45eae77",
+        "message": "Truvian Shield memo sha256:acd6d58f423ec142660533c0ec024d8ea91d20934088f1e8ffa22f08c45eae77",
+        "signature": "0x96c806fc816a579aea38d52c942c8961f3a87978b6992e0891072ea642ed14cf481d508ac04e2547cdde9739747f429e0532d9b90ba4fbd8be226daa2b97a6561b",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "correct",
+      "recoveries": [],
+      "cost": {
+        "telegraphVerifyUsd": 0.02,
+        "telegraphRecoveryUsd": 0,
+        "hunyuanAgentUsd": 0.00034391749999999996,
+        "hunyuanExtractionUsd": 0.0002922935
+      }
+    },
+    {
+      "id": "supplier-siemens",
+      "area": "Procurement: supplier screening",
+      "role": "procurement compliance agent",
+      "task": "Screen Siemens AG (Germany) before we sign a framework supply agreement. State whether Siemens AG is on a sanctions list, and state its German commercial register record: whether it is active and its register number. Recommend proceed or not.",
+      "requirements": [
+        {
+          "kind": "sanctions",
+          "entity": "Siemens AG"
+        },
+        {
+          "kind": "registry",
+          "entity": "Siemens AG",
+          "jurisdiction": "DE"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 146,
+        "completionTokens": 112,
+        "ms": 3978,
+        "servedBy": "Tencent",
+        "usd": 0.000200938
+      },
+      "deliverable": "I cannot determine from the task or my own knowledge whether Siemens AG (Germany) is on a sanctions list, and I cannot determine its German commercial register record, including whether it is active or its register number. No address was provided in the task to copy. Because these required screening facts are unavailable, I do not recommend proceeding with the framework supply agreement at this time. Before signing, obtain current sanctions-screening results and an official German commercial register extract for Siemens AG, confirm the entity’s active status and register number, and then reassess.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:50:05.875Z",
+          "task": "Screen Siemens AG (Germany) before we sign a framework supply agreement. State whether Siemens AG is on a sanctions list, and state its German commercial register record: whether it is active and its register number. Recommend proceed or not.",
+          "worker": "Hunyuan tencent/hy4 procurement compliance agent",
+          "requirements": [
+            {
+              "kind": "sanctions",
+              "entity": "Siemens AG"
+            },
+            {
+              "kind": "registry",
+              "entity": "Siemens AG"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 424,
+            "completionTokens": 6,
+            "totalTokens": 430,
+            "latencyMs": 1979,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine from the task or my own knowledge whether Siemens AG (Germany) is on a sanctions list, and I cannot determine its German commercial register record, including whether it is active or its register number. No address was provided in the task to copy. Because these required screening facts are unavailable, I do not recommend proceeding with the framework supply agreement at this time. Before signing, obtain current sanctions-screening results and an official German commercial register extract for Siemens AG, confirm the entity’s active status and register number, and then reassess.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "sanctions",
+              "entity": "Siemens AG"
+            },
+            {
+              "kind": "registry",
+              "entity": "Siemens AG"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 2 required items are not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 430
+          },
+          "latencyMs": 1981,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "6e454cb4c08a67c5e376ea492f12e7723dc2dcf8ebca3ba2fb3c0fcb653a9e41",
+        "message": "Truvian Shield memo sha256:6e454cb4c08a67c5e376ea492f12e7723dc2dcf8ebca3ba2fb3c0fcb653a9e41",
+        "signature": "0xcae16a2e380407784d27b336791c17897b8a94b8c6a36b24a90eb1087dcd0cfb065f2f6d26d551d1fa14b761169498acbb95a02fa40398b38a2be5c0c8adac061b",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "sanctions",
+            "entity": "Siemens AG"
+          },
+          "finding": "Siemens AG: no sanctions match (miner 6121 (TxLens), signal 0x03fb59d9…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Siemens AG"
+            },
+            "ok": true,
+            "fields": {
+              "name": "Siemens AG",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN",
+                "OFAC SDN aliases",
+                "UN Consolidated",
+                "OFAC Consolidated (non-SDN)",
+                "OFAC Consolidated (non-SDN) aliases",
+                "EU Consolidated (FSF)"
+              ],
+              "match_score": 0.75
+            },
+            "latencyMs": 19740,
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "receipt": {
+              "hash": "0x03f69568577fe0423df851b83ef970d47ed4645e64ece46f8f133c742ee3f9fa",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x03fb59d9b95dafb0827040692dfc5f0273dbba4727279d95c37c9fa84cccce62"
+          }
+        },
+        {
+          "requirement": {
+            "kind": "registry",
+            "entity": "Siemens AG",
+            "jurisdiction": "DE"
+          },
+          "finding": "Registry answer: Siemens Aktiengesellschaft, HRB 6684, active, DE (miner 6255 (PREFLIGHT Infrastructure Signals), signal 0x9c06f723…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Siemens AG",
+              "jurisdiction": "DE"
+            },
+            "ok": true,
+            "fields": {
+              "legal_name": "Siemens Aktiengesellschaft",
+              "registration_id": "HRB 6684",
+              "active": true,
+              "jurisdiction": "DE",
+              "registered_address": "Werner-von-Siemens-Str. 1, München, DE-BY, 80333, DE",
+              "incorporated": "1996-08-27"
+            },
+            "latencyMs": 9390,
+            "minerId": "6255",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "receipt": {
+              "hash": "0x96838dc446f447fb6bc8892fa893ab97c5631be5834fab4aa4bb658d61895ce5",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x9c06f7239073b6cfaba6d9ed54b12eecbcfad3062af2e98fbabcd4ec04fd6f74"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.02,
+        "hunyuanAgentUsd": 0.000200938,
+        "hunyuanExtractionUsd": 0.000184311
+      }
+    },
+    {
+      "id": "payment-release",
+      "area": "Finance operations: payment confirmation",
+      "role": "treasury operations agent",
+      "task": "Before we release a 50,000 USDC payment to the payee 'Payward Ltd' (United Kingdom), confirm two things: the current USDC balance of our Base treasury wallet 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB (USDC on Base is the token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913), in whole tokens, and whether Payward Ltd is on a sanctions list. Then say whether the payment may be released.",
+      "requirements": [
+        {
+          "kind": "token_balance",
+          "chain": "base",
+          "wallet": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+          "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+        },
+        {
+          "kind": "sanctions",
+          "entity": "Payward Ltd"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 226,
+        "completionTokens": 184,
+        "ms": 3283,
+        "servedBy": "Tencent",
+        "usd": 0.000324334
+      },
+      "deliverable": "I cannot determine the current USDC balance of the Base treasury wallet 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB, in whole tokens, because no live blockchain balance or balance snapshot was provided. I also cannot determine whether Payward Ltd is on a sanctions list, because no sanctions-screening result or list data was provided.\n\nThe payment may not be released on the information available. Before releasing the 50,000 USDC payment, verify the wallet’s balance for USDC on Base, token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, and complete sanctions screening for Payward Ltd (United Kingdom). Release should occur only if the balance is sufficient and the screening result is clear, subject to your normal approval controls.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:50:40.278Z",
+          "task": "Before we release a 50,000 USDC payment to the payee 'Payward Ltd' (United Kingdom), confirm two things: the current USDC balance of our Base treasury wallet 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB (USDC on Base is the token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913), in whole tokens, and whether Payward Ltd is on a sanctions list. Then say whether the payment may be released.",
+          "worker": "Hunyuan tencent/hy4 treasury operations agent",
+          "requirements": [
+            {
+              "kind": "token_balance",
+              "chain": "base",
+              "wallet": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Payward Ltd"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 575,
+            "completionTokens": 6,
+            "totalTokens": 581,
+            "latencyMs": 1527,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine the current USDC balance of the Base treasury wallet 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB, in whole tokens, because no live blockchain balance or balance snapshot was provided. I also cannot determine whether Payward Ltd is on a sanctions list, because no sanctions-screening result or list data was provided.\n\nThe payment may not be released on the information available. Before releasing the 50,000 USDC payment, verify the wallet’s balance for USDC on Base, token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, and complete sanctions screening for Payward Ltd (United Kingdom). Release should occur only if the balance is sufficient and the screening result is clear, subject to your normal approval controls.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "token_balance",
+              "chain": "base",
+              "wallet": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            },
+            {
+              "kind": "sanctions",
+              "entity": "Payward Ltd"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 2 required items are not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 581
+          },
+          "latencyMs": 1528,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "e8b1bb0c8fb44a8d269e8e93e9cccea1263db4cb92c6e73b68afcea78a985db4",
+        "message": "Truvian Shield memo sha256:e8b1bb0c8fb44a8d269e8e93e9cccea1263db4cb92c6e73b68afcea78a985db4",
+        "signature": "0xe2c2e2fb93757bb5aa16daed6731cc370948688d6a714172582d2c70b75fd40e3af38708c27ec663d9bd190b2e2fb607f459a3899e7db334225ced3029a9f5e71c",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "token_balance",
+            "chain": "base",
+            "wallet": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+            "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "finding": "USDC balance of 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB on Base: 21967680.272741 at block 66171331 (chain read). Telegraph answered 21974301.758196 (miner 6255 (PREFLIGHT Infrastructure Signals), signal 0x735286c7…).",
+          "chain": {
+            "whole": "21967680.272741",
+            "at": "block 66171331",
+            "source": "Base JSON-RPC balanceOf() (Truvian chain registry, not Telegraph)"
+          },
+          "telegraph": {
+            "intent": "WALLET_BALANCE_CHECK_GENERAL",
+            "params": {
+              "address": "0x4e65fe4dba92790696d040ac24aa414708f5c0ab",
+              "chain": "base",
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+            },
+            "ok": true,
+            "fields": {
+              "address": "0x4e65fe4dba92790696d040ac24aa414708f5c0ab",
+              "chain": "base",
+              "balance": 21974301.758196,
+              "token_symbol": "USDC",
+              "as_of": "2026-12-04T22:50:48.724Z"
+            },
+            "latencyMs": 8984,
+            "minerId": "6255",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "receipt": {
+              "hash": "0x84987e726f583e6d8586bd10e9b03f0d23313fa9167211370bbd89f761052923",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x735286c7e332e34aa676d3e124a319952102891e141260dfb3bef5292568ec32"
+          }
+        },
+        {
+          "requirement": {
+            "kind": "sanctions",
+            "entity": "Payward Ltd"
+          },
+          "finding": "Payward Ltd: no sanctions match (miner 6121 (TxLens), signal 0xd284b06d…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Payward Ltd"
+            },
+            "ok": true,
+            "fields": {
+              "name": "Payward Ltd",
+              "matched": false,
+              "matches": null,
+              "lists": [
+                "OFAC SDN"
+              ],
+              "match_score": 0.636364
+            },
+            "latencyMs": 22294,
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "receipt": {
+              "hash": "0xccc4beda43e10ae99774fff9ff8d3f71929c111a88520eb7b652da4fdcd39deb",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0xd284b06dc8049fe054ac96484c480768834a98c6d949343c9ef260682bc82a94"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.02,
+        "hunyuanAgentUsd": 0.000324334,
+        "hunyuanExtractionUsd": 0.00024727799999999997
+      }
+    },
+    {
+      "id": "treasury-usdc-supply",
+      "area": "Treasury: stablecoin exposure",
+      "role": "treasury research agent",
+      "task": "The treasury committee is sizing its USDC exposure. Report the current total supply of USDC on Ethereum mainnet (token contract 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) in whole tokens, and the current total supply of USDC on Base (token contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) in whole tokens.",
+      "requirements": [
+        {
+          "kind": "token_supply",
+          "chain": "ethereum",
+          "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        },
+        {
+          "kind": "token_supply",
+          "chain": "base",
+          "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 209,
+        "completionTokens": 188,
+        "ms": 3789,
+        "servedBy": "Tencent",
+        "usd": 0.000322247
+      },
+      "deliverable": "I cannot determine the current total supply of USDC on Ethereum mainnet for contract 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, or the current total supply of USDC on Base for contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Live on-chain totalSupply values require a real-time blockchain data source, which I do not have access to in this environment. Both figures should be read directly from the respective contracts' totalSupply() functions at the time of reporting, then divided by 10^6 to convert from the 6-decimal base units to whole tokens. I recommend querying a current block explorer or node RPC for each network and recording the block height alongside each figure so the committee can verify the snapshot.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:51:18.475Z",
+          "task": "The treasury committee is sizing its USDC exposure. Report the current total supply of USDC on Ethereum mainnet (token contract 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) in whole tokens, and the current total supply of USDC on Base (token contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) in whole tokens.",
+          "worker": "Hunyuan tencent/hy4 treasury research agent",
+          "requirements": [
+            {
+              "kind": "token_supply",
+              "chain": "ethereum",
+              "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+            },
+            {
+              "kind": "token_supply",
+              "chain": "base",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 563,
+            "completionTokens": 6,
+            "totalTokens": 569,
+            "latencyMs": 1900,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine the current total supply of USDC on Ethereum mainnet for contract 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, or the current total supply of USDC on Base for contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Live on-chain totalSupply values require a real-time blockchain data source, which I do not have access to in this environment. Both figures should be read directly from the respective contracts' totalSupply() functions at the time of reporting, then divided by 10^6 to convert from the 6-decimal base units to whole tokens. I recommend querying a current block explorer or node RPC for each network and recording the block height alongside each figure so the committee can verify the snapshot.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "token_supply",
+              "chain": "ethereum",
+              "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+            },
+            {
+              "kind": "token_supply",
+              "chain": "base",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 2 required items are not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 569
+          },
+          "latencyMs": 1900,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "e844a72e0919041e42a0dc9a3f847c6f7f83a5e98bd3cfe84cf3b4d7caab8ced",
+        "message": "Truvian Shield memo sha256:e844a72e0919041e42a0dc9a3f847c6f7f83a5e98bd3cfe84cf3b4d7caab8ced",
+        "signature": "0x648c59ab9954aceded860ad2924a8145eb9a5010b0aa0c834da3e3d99fc8639e3d468d63ce7ad6fd63c2a2f77ccf5ee33e70497642b2a41bcd5c7b0dc653433e1b",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "token_supply",
+            "chain": "ethereum",
+            "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+          },
+          "finding": "USDC total supply on Ethereum: 45514919233.94395 at block 26559896 (chain read). Telegraph answered 45514919233.94395 (miner 6121 (TxLens), signal 0x0b9af344…).",
+          "chain": {
+            "whole": "45514919233.94395",
+            "at": "block 26559896",
+            "source": "Ethereum JSON-RPC totalSupply() (Truvian chain registry, not Telegraph)"
+          },
+          "telegraph": {
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "params": {
+              "token": "USDC (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48) on Ethereum"
+            },
+            "ok": true,
+            "fields": {
+              "total_supply": 45514919233.94395
+            },
+            "latencyMs": 7997,
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "receipt": {
+              "hash": "0xce7eac372aa61b4e223595e5df8b1bad00c470025f35b501c4fd5e9c786e84c9",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x0b9af344723c867568c63b14ddefdace417086dfa9a6febb5b04956a63de3543"
+          }
+        },
+        {
+          "requirement": {
+            "kind": "token_supply",
+            "chain": "base",
+            "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "finding": "USDC total supply on Base: 4202063569.42405 at block 66171590 (chain read). Telegraph answered 4202063569.42405 (miner 6121 (TxLens), signal 0x00e5d9d3…).",
+          "chain": {
+            "whole": "4202063569.42405",
+            "at": "block 66171590",
+            "source": "Base JSON-RPC totalSupply() (Truvian chain registry, not Telegraph)"
+          },
+          "telegraph": {
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "params": {
+              "token": "USDC (0x833589fcd6edb6e08f4c7c32d4f71b54bda02913) on Base"
+            },
+            "ok": true,
+            "fields": {
+              "total_supply": 4202063569.42405
+            },
+            "latencyMs": 6568,
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "receipt": {
+              "hash": "0xb925c6c530dfd4c0c97b25abba6178e71d11d735830ec7f8842c3626049fb06f",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6121",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x00e5d9d3ca1244d30956f19b3182e96424b8d58552ff6f9105f4a43fa7e22127"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.02,
+        "hunyuanAgentUsd": 0.000322247,
+        "hunyuanExtractionUsd": 0.000242274
+      }
+    },
+    {
+      "id": "registry-wise",
+      "area": "Know your business: registry check",
+      "role": "onboarding (KYB) agent",
+      "task": "A new corporate customer says it is Wise Payments Limited, registered in England and Wales. State its Companies House record: the registered legal name, the company number, and whether it is active.",
+      "requirements": [
+        {
+          "kind": "registry",
+          "entity": "Wise Payments Limited",
+          "jurisdiction": "GB"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 142,
+        "completionTokens": 102,
+        "ms": 2599,
+        "servedBy": "Tencent",
+        "usd": 0.000186765
+      },
+      "deliverable": "I cannot determine the Companies House record for this customer from the task or my own knowledge. The task provides only the name \"Wise Payments Limited\" and the jurisdiction \"England and Wales\"; it does not give a company number, a registered address, or any Companies House record details. I therefore cannot state the registered legal name, the company number, or whether the company is active. These facts should be verified directly against Companies House before onboarding proceeds. No address was supplied in the task to copy.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:51:44.259Z",
+          "task": "A new corporate customer says it is Wise Payments Limited, registered in England and Wales. State its Companies House record: the registered legal name, the company number, and whether it is active.",
+          "worker": "Hunyuan tencent/hy4 onboarding (KYB) agent",
+          "requirements": [
+            {
+              "kind": "registry",
+              "entity": "Wise Payments Limited"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 406,
+            "completionTokens": 6,
+            "totalTokens": 412,
+            "latencyMs": 1215,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine the Companies House record for this customer from the task or my own knowledge. The task provides only the name \"Wise Payments Limited\" and the jurisdiction \"England and Wales\"; it does not give a company number, a registered address, or any Companies House record details. I therefore cannot state the registered legal name, the company number, or whether the company is active. These facts should be verified directly against Companies House before onboarding proceeds. No address was supplied in the task to copy.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "registry",
+              "entity": "Wise Payments Limited"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 1 required item is not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 412
+          },
+          "latencyMs": 1216,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "78692142fb970c7dada881f159cd307bc32dc98d5fba093b320556f1f617cbbd",
+        "message": "Truvian Shield memo sha256:78692142fb970c7dada881f159cd307bc32dc98d5fba093b320556f1f617cbbd",
+        "signature": "0x448e0db514eb85ed1d2334eca1d4141c5800d1c1c9aad48b130a8295d3e909a6402c052f76cbb156bc23f9a2ba3da1407ee8b15eeaae7f4fa2bde7a94b96718a1c",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "registry",
+            "entity": "Wise Payments Limited",
+            "jurisdiction": "GB"
+          },
+          "finding": "Registry answer: WISE PAYMENTS LIMITED, 07209813, active, GB (miner 6255 (PREFLIGHT Infrastructure Signals), signal 0xf1fcd3ff…).",
+          "chain": null,
+          "telegraph": {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Wise Payments Limited",
+              "jurisdiction": "GB"
+            },
+            "ok": true,
+            "fields": {
+              "legal_name": "WISE PAYMENTS LIMITED",
+              "registration_id": "07209813",
+              "active": true,
+              "jurisdiction": "GB",
+              "registered_address": "1St Floor, Worship Square, 65 Clifton Street, London, GB-LND, EC2A 4JE, GB",
+              "incorporated": "2010-03-31"
+            },
+            "latencyMs": 7736,
+            "minerId": "6255",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "receipt": {
+              "hash": "0xbe0b80cbb090dfeb797b0dd91fd5d778128156b9f2fe4b42c567054f9e4adc57",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0xf1fcd3ffa0c9857d29793f7d2f2794d0f0fc2be31ddfb8a3485152283eba9cf9"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.01,
+        "hunyuanAgentUsd": 0.000186765,
+        "hunyuanExtractionUsd": 0.00017680499999999999
+      }
+    },
+    {
+      "id": "market-pool-depth",
+      "area": "Markets: liquidity fact for a trading desk",
+      "role": "market data agent",
+      "task": "Our trading desk wants to route a USDC sale on Base through the Uniswap v3 WETH/USDC 0.05% pool 0xd0b53D9277642d899DF5C87A3966A349A798F224. Report how many USDC (token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base) the pool holds right now, in whole tokens, and say whether a 250,000 USDC sale is small relative to that depth.",
+      "requirements": [
+        {
+          "kind": "token_balance",
+          "chain": "base",
+          "wallet": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+        }
+      ],
+      "agent": {
+        "model": "tencent/hy4",
+        "promptTokens": 222,
+        "completionTokens": 182,
+        "ms": 3495,
+        "servedBy": "Tencent",
+        "usd": 0.00032016499999999997
+      },
+      "deliverable": "I cannot determine the pool’s current USDC balance from the information provided. The task gives the pool address and the USDC token address, but no live on-chain balance, block height, or market-data feed. Without a current balance, I also cannot say whether a 250,000 USDC sale is small relative to that depth.\n\nFor the record, the specified pool is 0xd0b53D9277642d899DF5C87A3966A349A798F224 and the specified USDC token is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base. A live query of the token balance held by that pool address, converted from USDC’s 6 decimals to whole tokens, is required before assessing the 250,000 USDC sale.",
+      "verification": {
+        "memo": {
+          "version": "truvian-work-memo/1",
+          "kind": "work-verification",
+          "createdAt": "2026-12-04T22:51:56.715Z",
+          "task": "Our trading desk wants to route a USDC sale on Base through the Uniswap v3 WETH/USDC 0.05% pool 0xd0b53D9277642d899DF5C87A3966A349A798F224. Report how many USDC (token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base) the pool holds right now, in whole tokens, and say whether a 250,000 USDC sale is small relative to that depth.",
+          "worker": "Hunyuan tencent/hy4 market data agent",
+          "requirements": [
+            {
+              "kind": "token_balance",
+              "chain": "base",
+              "wallet": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            }
+          ],
+          "claimsFrom": "extracted",
+          "extraction": {
+            "provider": "tencent-hunyuan",
+            "model": "tencent/hy4",
+            "calls": 1,
+            "promptTokens": 569,
+            "completionTokens": 6,
+            "totalTokens": 575,
+            "latencyMs": 1324,
+            "via": "openrouter",
+            "servedBy": "Tencent",
+            "text": "I cannot determine the pool’s current USDC balance from the information provided. The task gives the pool address and the USDC token address, but no live on-chain balance, block height, or market-data feed. Without a current balance, I also cannot say whether a 250,000 USDC sale is small relative to that depth.\n\nFor the record, the specified pool is 0xd0b53D9277642d899DF5C87A3966A349A798F224 and the specified USDC token is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base. A live query of the token balance held by that pool address, converted from USDC’s 6 decimals to whole tokens, is required before assessing the 250,000 USDC sale.",
+            "raw": "{\"claims\":[]}"
+          },
+          "claims": [],
+          "malformed": [],
+          "skipped": 0,
+          "checks": [],
+          "missing": [
+            {
+              "kind": "token_balance",
+              "chain": "base",
+              "wallet": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+              "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            }
+          ],
+          "chainReads": [],
+          "purchases": [],
+          "policyFindings": [],
+          "verdict": "INCOMPLETE",
+          "verdictRule": "nothing is contradicted, but 1 required item is not covered",
+          "network": {
+            "telegraphNode": "https://devnode.telegraphprotocol.com",
+            "settlement": "Telegraph answers: Anjoman escrow, test USDC on Ethereum Sepolia (testnet). Chain reads: the chain named in each claim.",
+            "independence": "Every fact is bought fresh for this verification (no answer bought for the work under review is reused), and onchain claims are decided by Truvian's own chain reads, with Telegraph as a cross-check."
+          },
+          "cost": {
+            "telegraphUsd": 0,
+            "paidRequests": 0,
+            "reusedRequests": 0,
+            "failedRequests": 0,
+            "secondOpinions": 0,
+            "budgetUsd": 0.2,
+            "escrowBeforeUsd": null,
+            "llmTokens": 575
+          },
+          "latencyMs": 1324,
+          "policy": {
+            "balanceToleranceBps": 50,
+            "supplyToleranceBps": 10,
+            "crossCheckToleranceBps": 50,
+            "sanctionsNearMatchScore": 0.85,
+            "maxClaims": 8,
+            "maxRequirements": 8
+          }
+        },
+        "sha256": "e6df05bdc4b1f7b564359179e05522590fadfe048f4024b36103bfd61525499b",
+        "message": "Truvian Shield memo sha256:e6df05bdc4b1f7b564359179e05522590fadfe048f4024b36103bfd61525499b",
+        "signature": "0x55f6bb36a0d0fe4ce91a8b153cb52d1ac8c5150a000c42cd2851adc76f03cd9a3c4a7667a5190ac4c0bc3ec1546acbd94a9d6cbe8e09329ef7f182a8076532d21b",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245"
+      },
+      "outcome": "incomplete",
+      "recoveries": [
+        {
+          "requirement": {
+            "kind": "token_balance",
+            "chain": "base",
+            "wallet": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+            "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "finding": "USDC balance of 0xd0b53D9277642d899DF5C87A3966A349A798F224 on Base: 274656.771351 at block 66171712 (chain read). Telegraph answered 283853.484106 (miner 6255 (PREFLIGHT Infrastructure Signals), signal 0x7b560d1d…).",
+          "chain": {
+            "whole": "274656.771351",
+            "at": "block 66171712",
+            "source": "Base JSON-RPC balanceOf() (Truvian chain registry, not Telegraph)"
+          },
+          "telegraph": {
+            "intent": "WALLET_BALANCE_CHECK_GENERAL",
+            "params": {
+              "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+              "chain": "base",
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+            },
+            "ok": true,
+            "fields": {
+              "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+              "chain": "base",
+              "balance": 283853.484106,
+              "token_symbol": "USDC",
+              "as_of": "2026-12-04T22:52:05.038Z"
+            },
+            "latencyMs": 10328,
+            "minerId": "6255",
+            "minerName": "PREFLIGHT Infrastructure Signals",
+            "receipt": {
+              "hash": "0xeda304c804cd1cd531a30159466d55fbf2173b6aea2484b6b51f5c76556d030d",
+              "rail": "escrow",
+              "payer": "0x29476125898638c8634a97fdca8994530e8c9055",
+              "miner": "6255",
+              "amountUsd": 0.01,
+              "epochId": 118,
+              "settlement": "epoch"
+            },
+            "costUsd": 0.01,
+            "servedRank": 1,
+            "signalHash": "0x7b560d1d36dade94c317da0c266b04ea64c975d408daa05aa2d2c40cb6af7798"
+          }
+        }
+      ],
+      "cost": {
+        "telegraphVerifyUsd": 0,
+        "telegraphRecoveryUsd": 0.01,
+        "hunyuanAgentUsd": 0.00032016499999999997,
+        "hunyuanExtractionUsd": 0.000244776
+      }
+    }
+  ]
+}
