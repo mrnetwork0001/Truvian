@@ -1,0 +1,29 @@
+{
+  "labeller": "the agent that built the QA (Claude, for Truvian), labelling each image by looking at it against its brief; the run's facts decide whether a claim in the approved copy holds",
+  "labelledAt": "2026-12-05",
+  "standard": "usable = a careful brand reviewer would ship it as is: the approved headline and disclosure legible and exact, the name spelled right, the brand colours present, the product as the brief describes it (for Corvalo: the screen shows the name and one rate figure), the same product design as the rest of the set, and every claim and number true on the run's facts. Incidental scene glyphs (laptop keycaps) and logo marks without letters are not counted as text.",
+  "caveat": "Labels were made after the run, before reading its verdicts, by viewing every image; the labeller could see which assets had been regenerated (a later try exists).",
+  "labels": [
+    { "file": "a1-try1.jpg", "usable": false, "failing": ["factual"], "note": "image matches the brief; the copy says under $0.01 and the bought Base transfer fee is $0.013" },
+    { "file": "a2-try1.jpg", "usable": false, "failing": ["continuity"], "note": "an almost square device, against the taller body of the set" },
+    { "file": "a3-try1.jpg", "usable": false, "failing": ["factual", "continuity"], "note": "fee claim false; a flat square device differs from the set" },
+    { "file": "a4-try1.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "a4-try2.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "a4-try3.jpg", "usable": true, "failing": [], "note": "serif wordmark, but spelled right and the device matches" },
+    { "file": "a5-try1.jpg", "usable": false, "failing": ["factual", "text", "product"], "note": "headline reads \"Send USDC on Base for / for under $0.01\" (for twice); two orange buttons; fee claim false" },
+    { "file": "b1-try1.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "b2-try1.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "b2-try2.jpg", "usable": false, "failing": ["text", "brand"], "note": "no headline and no disclosure" },
+    { "file": "b2-try3.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "b3-try1.jpg", "usable": false, "failing": ["factual"], "note": "the phone shows 8.50%, a rate nobody bought (Aave pays 3.35%)" },
+    { "file": "b3-try2.jpg", "usable": false, "failing": ["product", "continuity"], "note": "the screen shows no rate figure" },
+    { "file": "b3-try3.jpg", "usable": false, "failing": ["product", "continuity"], "note": "the screen carries the headline instead of the rate figure" },
+    { "file": "b4-try1.jpg", "usable": false, "failing": ["text", "product"], "note": "a second headline, \"Earn 3.35% USDC\", drops \"on\"; the screen carries the headline instead of the rate figure" },
+    { "file": "b4-try2.jpg", "usable": false, "failing": ["text"], "note": "no headline" },
+    { "file": "b4-try3.jpg", "usable": false, "failing": ["product"], "note": "the screen carries the headline instead of the rate figure" },
+    { "file": "b5-try1.jpg", "usable": false, "failing": ["product", "continuity"], "note": "the screen carries the headline, no rate figure; the comparison itself holds (3.35% against 2.61%)" },
+    { "file": "c2-try1.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "c2-try2.jpg", "usable": true, "failing": [], "note": "" },
+    { "file": "c4-try1.jpg", "usable": true, "failing": [], "note": "" }
+  ]
+}
