@@ -110,10 +110,46 @@ export class Customer {
         log(this.opts.role, `job ${jobId}: ${result.reason}`);
         resolve(result);
       }, o.quoteTimeoutMs);
+      // The event stream can drop (5 Dec 2026: a specialist quoted job 83166 in 37 s and the
+      // stream never delivered it), so while waiting for a quote, read the job itself every 15 s
+      const poll = setInterval(async () => {
+        if (result.t.budgetSet !== null || order.abandoned) { clearInterval(poll); return; }
+        const session = this.agent.getSession(chain().id, jobId);
+        const job = session ? await session.fetchJob().catch(() => null) : null;
+        if (session && job && job.budget.amount > 0 && result.t.budgetSet === null) {
+          clearInterval(poll);
+          log(this.opts.role, `job ${jobId}: quote of $${job.budget.amount} read from the job (the event stream did not deliver it)`);
+          await this.fundIfWithin(session, order, null).catch((err) => log(this.opts.role, `job ${jobId}: ${err instanceof Error ? err.message : String(err)}`));
+        }
+      }, 15_000);
       // Entries that arrived before the job id was known are replayed
       const s = this.agent.getSession(chain().id, jobId);
       if (s) for (const e of s.entries) void this.handle(s, e);
     });
+  }
+
+  /** A quote arrived (by event, or read from the job): fund it if it is within the caps. */
+  private async fundIfWithin(session: JobSession, o: Order, pass: { usd: number; to: string } | null): Promise<void> {
+    const r = o.result;
+    if (r.t.budgetSet !== null) return;
+    r.t.budgetSet = Date.now();
+    if (o.abandoned) return;
+    const job = await session.fetchJob();
+    r.budgetUsd = job.budget.amount;
+    r.fundRequest = pass;
+    const total = Number((r.budgetUsd + (pass?.usd ?? 0)).toFixed(6));
+    if (total > o.maxUsd || total > this.headroom()) {
+      r.outcome = 'not-funded';
+      r.reason = `quote $${total} is over ${total > o.maxUsd ? `the job's $${o.maxUsd} cap` : `the wallet's remaining $${this.headroom()}`}`;
+      log(this.opts.role, `job ${session.jobId}: not funding: ${r.reason}`);
+      await session.sendMessage(`Not funded: ${r.reason}.`).catch(() => {});
+      o.resolve(r);
+      return;
+    }
+    await session.fund();
+    r.t.funded = Date.now();
+    const after = addSpend(this.opts.spendFile, this.opts.wallet, total);
+    log(this.opts.role, `job ${session.jobId}: funded $${r.budgetUsd}${pass ? ` + $${pass.usd} forwarded to ${pass.to.slice(0, 10)}…` : ''} (wallet total $${after})`);
   }
 
   /** The entry handler: acts only on jobs this customer opened. */
@@ -123,25 +159,7 @@ export class Customer {
     const r = o.result;
     const ev = entry.event;
     if (ev.type === 'budget.set' && r.t.budgetSet === null) {
-      r.t.budgetSet = Date.now();
-      if (o.abandoned) return;
-      const job = await session.fetchJob();
-      r.budgetUsd = job.budget.amount;
-      const pass = ev.fundRequest ? { usd: ev.fundRequest.amount, to: ev.fundRequest.recipient } : null;
-      r.fundRequest = pass;
-      const total = Number((r.budgetUsd + (pass?.usd ?? 0)).toFixed(6));
-      if (total > o.maxUsd || total > this.headroom()) {
-        r.outcome = 'not-funded';
-        r.reason = `quote $${total} is over ${total > o.maxUsd ? `the job's $${o.maxUsd} cap` : `the wallet's remaining $${this.headroom()}`}`;
-        log(this.opts.role, `job ${session.jobId}: not funding: ${r.reason}`);
-        await session.sendMessage(`Not funded: ${r.reason}.`).catch(() => {});
-        o.resolve(r);
-        return;
-      }
-      await session.fund();
-      r.t.funded = Date.now();
-      const after = addSpend(this.opts.spendFile, this.opts.wallet, total);
-      log(this.opts.role, `job ${session.jobId}: funded $${r.budgetUsd}${pass ? ` + $${pass.usd} forwarded to ${pass.to.slice(0, 10)}…` : ''} (wallet total $${after})`);
+      await this.fundIfWithin(session, o, ev.fundRequest ? { usd: ev.fundRequest.amount, to: ev.fundRequest.recipient } : null);
     } else if (ev.type === 'job.submitted' && r.t.submitted === null) {
       r.t.submitted = Date.now();
       try { r.deliverable = JSON.parse(ev.deliverable); } catch { r.deliverable = ev.deliverable; }

@@ -33,6 +33,8 @@
  * Truvian fronts them from its wallet and charges them in the job's budget.
  */
 import { AssetToken, FUND_TRANSFER_HOOK_ADDRESSES, type AcpAgent, type JobRoomEntry, type JobSession } from '@virtuals-protocol/acp-node-v2';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { createPublicClient, formatEther, http } from 'viem';
 import { base, mainnet } from 'viem/chains';
 import { log } from './agent.js';
@@ -40,7 +42,7 @@ import { chain } from './config.js';
 import { usdcBalance } from './balances.js';
 import { addCost, modelCost, zeroCost, type CostLine } from './books.js';
 import { Customer, type Judgement, type OrderResult } from './customer.js';
-import { discover, type Candidate } from './discover.js';
+import { discover, roster, type Candidate } from './discover.js';
 import { requirementOf } from './requirement.js';
 import { diligence, intelligence, memoUrl, verifyWork, type DiligenceMemo, type StoredWork, type VerifiedWork } from './shield.js';
 
@@ -129,23 +131,85 @@ export const FIT: Record<Skill, { keywords: string[]; offerings: Record<string, 
     },
   },
   'address-risk': {
-    keywords: ['address risk', 'wallet risk', 'wallet verification', 'security scan'],
+    keywords: ['address risk', 'wallet risk', 'wallet verification', 'wallet recon', 'wallet security'],
     offerings: {
       address_risk_check: (i) => ({ chain: i.chain, address: i.address }),
       wallet_verification: (i) => ({ wallet_address: i.address }),
+      wallet_recon: (i) => ({ address: i.address, chainId: i.chain === 'ethereum' ? 1 : 8453 }),
+      ...(process.env.ACP_ALLOW_BASE_ONLY === '1' ? { wallet_security_healthcheck: (i: Record<string, string>) => ({ wallet_address: i.address }) } : {}),
     },
   },
 };
 
+/**
+ * Specialists that took a job and never quoted are skipped for a day: a
+ * reliable supply chain does not keep waiting on the same silent agent
+ * (5 Dec 2026: an OFAC screening agent left job 83163 unanswered for 4 min).
+ */
+export function silentAgents(file: string, now = Date.now()): Set<string> {
+  try {
+    const j = JSON.parse(readFileSync(file, 'utf8')) as Record<string, number>;
+    return new Set(Object.entries(j).filter(([, t]) => now - t < 86_400_000).map(([a]) => a));
+  } catch {
+    return new Set();
+  }
+}
+
+export function markSilent(file: string, wallet: string): void {
+  let j: Record<string, number> = {};
+  try { j = JSON.parse(readFileSync(file, 'utf8')) as Record<string, number>; } catch { /* first */ }
+  j[wallet.toLowerCase()] = Date.now();
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify(j, null, 1));
+}
+
 const successOf = (c: Candidate) => (typeof c.stats.successRate === 'number' ? c.stats.successRate : 0);
 
-/** Rank the candidates for a sub-task: fit, within the cap, a record of completed jobs first, then the cheaper. Pure. */
+/**
+ * The requirement for one offering, filled from its own published schema:
+ * two agents can sell an offering of the same name with different fields
+ * (a "web_search" asking for "q" where another asks for "query", 5 Dec 2026).
+ * Null when a required field cannot be filled. Pure.
+ */
+export function buildRequirement(skill: Skill, schemaRaw: unknown, input: Record<string, string>): Record<string, unknown> | null {
+  let schema: { properties?: Record<string, { enum?: unknown[]; type?: string }>; required?: string[] } | null = null;
+  try { schema = typeof schemaRaw === 'string' ? JSON.parse(schemaRaw) : (schemaRaw as typeof schema); } catch { schema = null; }
+  const props = schema?.properties;
+  if (!props || !Object.keys(props).length) return FIT[skill].offerings[Object.keys(FIT[skill].offerings)[0]!]!(input);
+  const query = skill === 'corporate-footprint' ? `"${input.entity}" ${input.domain}`.slice(0, 200) : input.address ?? '';
+  const out: Record<string, unknown> = {};
+  for (const [k, p] of Object.entries(props)) {
+    const key = k.toLowerCase();
+    let v: unknown;
+    if (['q', 'query', 'search', 'keywords', 'question', 'prompt', 'topic'].includes(key)) v = query;
+    else if (['domain', 'website', 'company_domain'].includes(key)) v = input.domain;
+    else if (['url', 'site', 'target_url'].includes(key)) v = input.domain ? `https://${input.domain}` : undefined;
+    else if (['address', 'wallet_address', 'wallet', 'walletaddress', 'target', 'account'].includes(key)) v = input.address;
+    else if (['chain', 'network', 'blockchain'].includes(key)) v = input.chain;
+    else if (['chainid', 'chain_id'].includes(key)) v = input.chain === 'ethereum' ? 1 : input.chain === 'base' ? 8453 : undefined;
+    else if (['company', 'company_name', 'entity', 'name'].includes(key)) v = input.entity;
+    if (v === undefined || v === '') continue;
+    if (Array.isArray(p.enum) && !p.enum.includes(v)) continue;
+    out[k] = v;
+  }
+  for (const r of schema?.required ?? []) if (!(r in out)) return null;
+  return Object.keys(out).length ? out : null;
+}
+
+/** Rank the candidates for a sub-task: fit, within the cap; connected now first, then a record of completed jobs, then the cheaper. Pure. */
 export function rankFor(skill: Skill, cands: Candidate[], capUsd: number): Candidate[] {
   const fit = FIT[skill].offerings;
   return cands
     .filter((c) => c.offering.name in fit && c.offering.priceUsd > 0 && c.offering.priceUsd <= capUsd && c.eligible)
-    .sort((a, b) => successOf(b) - successOf(a) || a.offering.priceUsd - b.offering.priceUsd);
+    .sort((a, b) => Number(isOnline(b)) - Number(isOnline(a)) || successOf(b) - successOf(a) || a.offering.priceUsd - b.offering.priceUsd);
 }
+
+/**
+ * Whether the agent is connected to ACP now: the registry reports a connected
+ * agent's last activity as 2999-12-31. On 5 Dec 2026 three specialists that
+ * were not connected (last active in July, or two days before) never quoted.
+ */
+export const isOnline = (c: Candidate) => (c.agent.lastActiveAt ?? '').startsWith('2999');
 
 export interface Hire { subtasks: Subtask[]; candidate: Candidate; alternates: Candidate[]; requirement: Record<string, unknown> }
 
@@ -164,7 +228,7 @@ export function chooseHires(subtasks: Subtask[], cands: Candidate[], capUsd: num
     // The specialist already hired for another sub-task covers this one at no extra cost
     const same = hires.find((h) => h.candidate.agent.walletAddress === best.agent.walletAddress && h.candidate.offering.name === best.offering.name);
     if (same) { same.subtasks.push(t); continue; }
-    hires.push({ subtasks: [t], candidate: best, alternates: ranked.filter((c) => c.offering.priceUsd <= left + 1e-9).slice(1, 3), requirement: FIT[t.skill].offerings[best.offering.name]!(t.input) });
+    hires.push({ subtasks: [t], candidate: best, alternates: ranked.filter((c) => c.offering.priceUsd <= left + 1e-9).slice(1, 3), requirement: buildRequirement(t.skill, best.raw?.requirements, t.input) ?? {} });
     left -= best.offering.priceUsd;
   }
   return hires;
@@ -285,7 +349,7 @@ export interface InvestigationDeliverable {
   note: string;
 }
 
-interface Planned { req: InvestigationRequest; hires: Hire[]; budgetUsd: number; passThrough: boolean; candidates: number }
+interface Planned { req: InvestigationRequest; subtasks: Subtask[]; hires: Hire[]; budgetUsd: number; passThrough: boolean; candidates: number }
 
 export interface OrchestratorHooks {
   onPlanned?(jobId: string, p: { hires: Array<{ agent: string; offering: string; priceUsd: number; skills: string[] }>; feeUsd: number; specialistBudgetUsd: number; passThrough: boolean; candidates: number }): void;
@@ -296,7 +360,7 @@ export interface OrchestratorHooks {
  * Handle investigation jobs for an orchestrator agent. `hirer` is a Customer
  * on the same agent: it opens, funds and judges the specialists' jobs.
  */
-export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: string; hirer: Customer; hooks?: OrchestratorHooks; ownAgents?: Set<string> }) {
+export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: string; hirer: Customer; hooks?: OrchestratorHooks; ownAgents?: Set<string>; silentFile?: string }) {
   const plans = new Map<string, Planned>();
   const done = new Set<string>();
   const once = (k: string) => (done.has(k) ? false : (done.add(k), true));
@@ -307,19 +371,30 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
     const subtasks = planSubtasks(req);
     const keywords: Record<string, string[]> = {};
     for (const t of subtasks) keywords[t.skill] = FIT[t.skill].keywords;
-    const cands = subtasks.length ? await discover(agent, { capUsd: SUPPLY_POLICY.perJobCapUsd, skills: keywords, topK: 8 }) : [];
+    const silent = opts.silentFile ? silentAgents(opts.silentFile) : new Set<string>();
+    const live = subtasks.length ? await discover(agent, { capUsd: SUPPLY_POLICY.perJobCapUsd, skills: keywords, topK: 8 }) : [];
+    const wanted = new Set(subtasks.flatMap((t) => Object.keys(FIT[t.skill].offerings)));
+    const known = subtasks.length ? await roster(agent, { capUsd: SUPPLY_POLICY.perJobCapUsd, wanted, skill: (o) => subtasks.find((t) => o in FIT[t.skill].offerings)?.skill ?? null }) : [];
+    const seen = new Set<string>();
+    const cands = [...live, ...known].filter((c) => {
+      const k = `${c.agent.walletAddress.toLowerCase()}:${c.offering.name}`;
+      if (seen.has(k) || silent.has(c.agent.walletAddress.toLowerCase())) return false;
+      seen.add(k);
+      return true;
+    });
     let room = Math.min(SUPPLY_POLICY.totalCapUsd, opts.hirer.headroom());
     if (!passThrough) room = Math.min(room, await usdcBalance(opts.wallet as `0x${string}`));
     const hires = chooseHires(subtasks, cands, SUPPLY_POLICY.perJobCapUsd, room);
     log(opts.role, `${cands.length} registry offering(s) considered; hiring ${hires.map((h) => `${h.candidate.agent.name}/${h.candidate.offering.name} $${h.candidate.offering.priceUsd}`).join(', ') || 'no one'} (room $${Number(room.toFixed(6))})`);
-    return { req, hires, budgetUsd: Number(hires.reduce((t, h) => t + h.candidate.offering.priceUsd, 0).toFixed(6)), passThrough, candidates: cands.length };
+    return { req, subtasks, hires, budgetUsd: Number(hires.reduce((t, h) => t + h.candidate.offering.priceUsd, 0).toFixed(6)), passThrough, candidates: cands.length };
   }
 
   async function hireOne(h: Hire): Promise<{ r: OrderResult | null; c: Candidate; tried: string[] }> {
     const tried: string[] = [];
     for (const c of [h.candidate, ...h.alternates]) {
       if (own.has(c.agent.walletAddress.toLowerCase())) continue;
-      const requirement = FIT[h.subtasks[0]!.skill].offerings[c.offering.name]!(h.subtasks[0]!.input);
+      const requirement = buildRequirement(h.subtasks[0]!.skill, c.raw?.requirements, h.subtasks[0]!.input);
+      if (!requirement) { tried.push(`${c.agent.name}/${c.offering.name} (schema not fillable)`); continue; }
       tried.push(`${c.agent.name}/${c.offering.name}`);
       let r: OrderResult;
       try {
@@ -331,7 +406,10 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
         log(opts.role, `hire ${c.agent.name}: ${err instanceof Error ? err.message : String(err)}`);
         continue;
       }
-      if (r.outcome === 'timeout' && r.t.funded === null) continue; // never quoted: try the next
+      if (r.outcome === 'timeout' && r.t.funded === null) { // never quoted: remember it, try the next
+        if (opts.silentFile) markSilent(opts.silentFile, c.agent.walletAddress);
+        continue;
+      }
       return { r, c, tried };
     }
     return { r: null, c: h.candidate, tried };
@@ -357,6 +435,25 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
     const specialists: SpecialistResult[] = [];
     const orders: OrderResult[] = [];
     const gaps: InvestigationDeliverable['gapsFilled'] = [];
+    const fillGaps = async (skills: string[]) => {
+      for (const sk of skills) {
+        if ((sk === 'sanctions-address' || sk === 'address-risk') && w) {
+          if (sk === 'sanctions-address') {
+            const a = await intelligence({ intent: 'SANCTIONS_SCREENING_MATCH_GENERAL', params: { name: w.address }, question: `Is the address ${w.address} on a sanctions list?` }).catch(() => null);
+            if (a) cost = addCost(cost, { telegraphUsd: a.telegraph.costUsd ?? 0, telegraphAnswers: 1 });
+            gaps.push({ gap: 'sanctions screen of the wallet', how: 'Telegraph SANCTIONS_SCREENING_MATCH_GENERAL on the address', result: a?.ok ? `matched: ${String(a.answer?.matched)}` : `no answer (${a?.error ?? 'error'})`, source: a?.telegraph.signal ?? 'none' });
+          } else if (chainRead) {
+            gaps.push({ gap: 'address risk', how: `chain read on ${w.chain} at block ${chainRead.block}`, result: `${chainRead.isContract ? 'contract' : 'wallet (no code)'}, ${chainRead.nonce} transactions sent, ${chainRead.nativeBalance} ETH`, source: chainRead.source });
+          }
+        }
+        if (sk === 'corporate-footprint' && req.domain) {
+          const a = await intelligence({ intent: 'NEWS_SEARCH_GENERAL', params: { query: `${req.entity} ${req.domain}` }, question: `Recent news about ${req.entity}` }).catch(() => null);
+          if (a) cost = addCost(cost, { telegraphUsd: a.telegraph.costUsd ?? 0, telegraphAnswers: 1 });
+          gaps.push({ gap: 'corporate footprint', how: 'Telegraph NEWS_SEARCH_GENERAL', result: a?.ok ? JSON.stringify(a.answer).slice(0, 300) : `no answer (${a?.error ?? 'error'})`, source: a?.telegraph.signal ?? 'none' });
+        }
+      }
+    };
+    const hiredSkills = new Set(p.hires.flatMap((h) => h.subtasks.map((t) => t.skill)));
     for (let i = 0; i < p.hires.length; i++) {
       const h = p.hires[i]!;
       const { r, c, tried } = hired[i]!;
@@ -400,26 +497,12 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
         log(opts.role, `${label}: ${c.agent.name} job ${r.jobId} ${j.accept ? 'accepted and paid' : 'rejected'}: ${j.reason.slice(0, 140)}`);
       }
       // A gap: fill it from Telegraph and the chain
-      if (!result.paid) {
-        for (const sk of skills) {
-          if ((sk === 'sanctions-address' || sk === 'address-risk') && w) {
-            if (sk === 'sanctions-address') {
-              const a = await intelligence({ intent: 'SANCTIONS_SCREENING_MATCH_GENERAL', params: { name: w.address }, question: `Is the address ${w.address} on a sanctions list?` }).catch(() => null);
-              if (a) cost = addCost(cost, { telegraphUsd: a.telegraph.costUsd ?? 0, telegraphAnswers: 1 });
-              gaps.push({ gap: 'sanctions screen of the wallet', how: 'Telegraph SANCTIONS_SCREENING_MATCH_GENERAL on the address', result: a?.ok ? `matched: ${String(a.answer?.matched)}` : `no answer (${a?.error ?? 'error'})`, source: a?.telegraph.signal ?? 'none' });
-            } else if (chainRead) {
-              gaps.push({ gap: 'address risk', how: `chain read on ${w.chain} at block ${chainRead.block}`, result: `${chainRead.isContract ? 'contract' : 'wallet (no code)'}, ${chainRead.nonce} transactions sent, ${chainRead.nativeBalance} ETH`, source: chainRead.source });
-            }
-          }
-          if (sk === 'corporate-footprint' && req.domain) {
-            const a = await intelligence({ intent: 'NEWS_SEARCH_GENERAL', params: { query: `${req.entity} ${req.domain}` }, question: `Recent news about ${req.entity}` }).catch(() => null);
-            if (a) cost = addCost(cost, { telegraphUsd: a.telegraph.costUsd ?? 0, telegraphAnswers: 1 });
-            gaps.push({ gap: 'corporate footprint', how: 'Telegraph NEWS_SEARCH_GENERAL', result: a?.ok ? JSON.stringify(a.answer).slice(0, 300) : `no answer (${a?.error ?? 'error'})`, source: a?.telegraph.signal ?? 'none' });
-          }
-        }
-      }
+      if (!result.paid) await fillGaps(skills);
       specialists.push(result);
     }
+
+    // Sub-tasks no affordable specialist could take: Telegraph and the chain
+    await fillGaps(p.subtasks.map((t) => t.skill).filter((sk) => !hiredSkills.has(sk)));
 
     // The recommendation, under fixed rules
     const ddRec = dd?.memo.recommendation ?? 'REVIEW';

@@ -104,7 +104,7 @@ async function main() {
   let planned: unknown = null;
   let delivered: { d: InvestigationDeliverable; hires: OrderResult[]; fundedAt: number; submittedAt: number } | null = null;
   const desk = orchestrator(orch, {
-    role: 'orchestrator', wallet: orchW.walletAddress, hirer, ownAgents: own,
+    role: 'orchestrator', wallet: orchW.walletAddress, hirer, ownAgents: own, silentFile: SPEND_FILE.replace(/spend.json$/, 'silent-agents.json'),
     hooks: { onPlanned: (_j, p) => { planned = p; }, onDelivered: (_j, d, hires, t) => { delivered = { d, hires, ...t }; } },
   });
   dispatch(orch, [desk, hirer.handle], 'orchestrator');
@@ -117,6 +117,10 @@ async function main() {
     const req = investigationRequestOf(SUBJECT);
     if (typeof req === 'string') throw new Error(req);
     const p = await desk.plan(req, false);
+    if (process.argv.includes('--plan-only')) { // nothing is bought: the plan only
+      console.log(JSON.stringify(p.hires.map((h) => ({ agent: h.candidate.agent.name, offering: h.candidate.offering.name, priceUsd: h.candidate.offering.priceUsd, online: h.candidate.agent.lastActiveAt, skills: h.subtasks.map((t) => t.skill), requirement: h.requirement })), null, 1));
+      process.exit(0);
+    }
     const { d, orders } = await desk.run(p, `direct run ${startedAt}`);
     await new Promise((res) => setTimeout(res, 15_000));
     const subs: Array<{ hire: OrderResult; settlement: Settlement }> = [];

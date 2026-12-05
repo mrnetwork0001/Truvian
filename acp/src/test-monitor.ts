@@ -9,7 +9,7 @@ import { marginOf, modelCost, summarize, type BookLine } from './books.js';
 import { assess } from './discover.js';
 import { fulfil, loadState, monitorRequestOf, plan, saveState, type Buyer } from './monitor.js';
 import type { IntelligenceAnswer } from './shield.js';
-import { checkOfacScreen, checkAddressRisk, planSubtasks } from './supplyChain.js';
+import { buildRequirement, checkOfacScreen, checkAddressRisk, planSubtasks } from './supplyChain.js';
 
 let pass = 0;
 const test = async (name: string, f: () => unknown | Promise<unknown>) => {
@@ -157,6 +157,15 @@ await test('orchestrator: an address risk claim is checked against the chain', (
   assert.equal(checkAddressRisk({ verdict: 'low', reasons: ['an EOA'] }, { isContract: false }).status, 'consistent');
   assert.equal(checkAddressRisk({ verdict: 'low', isContract: true }, { isContract: false }).status, 'contradicted');
   assert.equal(checkAddressRisk({}, { isContract: true }).status, 'unverifiable');
+});
+
+await test('orchestrator: a requirement is filled from each offering\'s own schema', () => {
+  const i = { entity: 'Coinbase, Inc.', domain: 'coinbase.com' };
+  assert.deepEqual(buildRequirement('corporate-footprint', { required: ['q'], properties: { q: { type: 'string' } } }, i), { q: '"Coinbase, Inc." coinbase.com' });
+  assert.deepEqual(buildRequirement('corporate-footprint', '{"required":["domain"],"properties":{"domain":{}}}', i), { domain: 'coinbase.com' });
+  assert.deepEqual(buildRequirement('address-risk', { required: ['chain', 'address'], properties: { chain: { enum: ['base', 'ethereum'] }, address: {} } }, { chain: 'ethereum', address: '0xabc' }), { chain: 'ethereum', address: '0xabc' });
+  assert.equal(buildRequirement('address-risk', { required: ['chain', 'address'], properties: { chain: { enum: ['solana'] }, address: {} } }, { chain: 'ethereum', address: '0xabc' }), null);
+  assert.equal(buildRequirement('sanctions-address', { required: ['ticker'], properties: { ticker: {} } }, { address: '0xabc' }), null);
 });
 
 rmSync(STATE, { force: true });

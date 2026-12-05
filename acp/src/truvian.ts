@@ -285,7 +285,7 @@ async function main() {
   // #55: the investigation orchestrator hires specialists from other builders, paying from this wallet
   const hirer = new Customer(agent, { role: `${ROLE}-buying`, wallet: me, capUsd: Number(process.env.ACP_SUBCONTRACT_TOTAL_CAP_USD ?? '1.00'), spendFile: `${stateDir}/spend.json` });
   const own = new Set(['TRUVIAN', 'BUYER', 'DEMO_PROVIDER'].map((r) => process.env[`ACP_${r}_WALLET_ADDRESS`]?.trim().toLowerCase()).filter((a): a is string => !!a));
-  const investigations = orchestrator(agent, { role: ROLE, wallet: me, hirer, ownAgents: own });
+  const investigations = orchestrator(agent, { role: ROLE, wallet: me, hirer, ownAgents: own, silentFile: `${stateDir}/silent-agents.json` });
   agent.on('entry', async (session, entry) => {
     try {
       if (session.roles.includes('client')) { await hirer.handle(session, entry); return; } // its own purchases: judged by the orchestrator, never by asEvaluator

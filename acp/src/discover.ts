@@ -10,7 +10,7 @@
  *   npx tsx src/discover.ts                       search every skill, print candidates
  *   npx tsx src/discover.ts "sanctions screening" one keyword
  */
-import { AgentSort, type AcpAgent, type AcpAgentDetail, type AcpAgentOffering } from '@virtuals-protocol/acp-node-v2';
+import { AgentSort, OnlineStatus, type AcpAgent, type AcpAgentDetail, type AcpAgentOffering } from '@virtuals-protocol/acp-node-v2';
 
 /** The skills a full counterparty investigation needs, and the words to search the registry for each. */
 export const SKILLS: Record<string, string[]> = {
@@ -58,18 +58,56 @@ export function assess(o: AcpAgentOffering, capUsd: number): { eligible: boolean
   return { eligible: true, why: `$${o.priceValue} fixed, within the $${capUsd} cap` };
 }
 
+/**
+ * The roster: agents a past registry search found (runs/discovery-*.json),
+ * looked up again by wallet so their offerings, prices and connection are
+ * current. Registry search is fuzzy (on 5 Dec a connected $0.01 web search
+ * agent did not come back for "web search"), so a business keeps the
+ * suppliers it has already found. `wanted` limits it to offering names.
+ */
+export async function roster(agent: AcpAgent, opts: { capUsd: number; wanted: Set<string>; skill: (offering: string) => string | null }): Promise<Candidate[]> {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = new URL('../runs/', import.meta.url);
+  const wallets = new Set<string>();
+  for (const f of readdirSync(dir).filter((x) => /^discovery-.*\.json$/.test(x))) {
+    const rec = JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as { candidates?: Array<{ wallet?: string; offering?: string }> };
+    for (const c of rec.candidates ?? []) if (c.wallet && c.offering && opts.wanted.has(c.offering)) wallets.add(c.wallet.toLowerCase());
+  }
+  const skip = excludedWallets();
+  const out: Candidate[] = [];
+  for (const w of wallets) {
+    if (skip.has(w)) continue;
+    const a = await agent.getAgentByWalletAddress(w).catch(() => null);
+    if (!a) continue;
+    for (const o of a.offerings ?? []) {
+      const skill = opts.wanted.has(o.name) ? opts.skill(o.name) : null;
+      if (!skill) continue;
+      const { eligible, why } = assess(o, opts.capUsd);
+      out.push({
+        skill, keyword: 'roster',
+        agent: { name: a.name, walletAddress: a.walletAddress, id: String(a.id), lastActiveAt: a.lastActiveAt ?? null, rating: a.rating ?? null, isHidden: a.isHidden },
+        offering: { name: o.name, description: (o.description ?? '').slice(0, 300), priceUsd: o.priceValue, priceType: o.priceType, slaMinutes: o.slaMinutes, requiredFunds: o.requiredFunds, requirements: o.requirements },
+        eligible, why, stats: statsOf(a), raw: o,
+      });
+    }
+  }
+  return out;
+}
+
 export async function discover(agent: AcpAgent, opts: { capUsd: number; skills?: Record<string, string[]>; topK?: number }): Promise<Candidate[]> {
   const skip = excludedWallets();
   const seen = new Set<string>();
   const out: Candidate[] = [];
   for (const [skill, words] of Object.entries(opts.skills ?? SKILLS)) {
     for (const keyword of words) {
+      // Twice: the best record overall, and the agents connected now (a disconnected agent never quotes)
       let found: AcpAgentDetail[] = [];
-      try {
-        found = await agent.browseAgents(keyword, { sortBy: [AgentSort.SUCCESSFUL_JOB_COUNT, AgentSort.SUCCESS_RATE], topK: opts.topK ?? 8 });
-      } catch (err) {
-        console.error(`browse "${keyword}": ${err instanceof Error ? err.message : String(err)}`);
-        continue;
+      for (const isOnline of [undefined, OnlineStatus.ONLINE]) {
+        try {
+          found = found.concat(await agent.browseAgents(keyword, { sortBy: [AgentSort.SUCCESSFUL_JOB_COUNT, AgentSort.SUCCESS_RATE], topK: opts.topK ?? 8, ...(isOnline ? { isOnline } : {}) }) ?? []);
+        } catch (err) {
+          console.error(`browse "${keyword}": ${err instanceof Error ? err.message : String(err)}`);
+        }
       }
       for (const a of found ?? []) {
         if (skip.has(a.walletAddress.toLowerCase())) continue;

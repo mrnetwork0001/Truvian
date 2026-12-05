@@ -14,7 +14,7 @@ const agent = await createAgent(role);
 if (other) {
   const d = await agent.getAgentByWalletAddress(other);
   console.log(JSON.stringify(d ? {
-    name: d.name, walletAddress: d.walletAddress, subscriptions: d.subscriptions,
+    name: d.name, walletAddress: d.walletAddress, role: d.role, cluster: d.cluster, tag: d.tag, lastActiveAt: d.lastActiveAt, chains: d.chains, rating: d.rating, isNew: d.isNew, subscriptions: d.subscriptions,
     offerings: d.offerings.map((o) => ({ name: o.name, priceUsd: o.priceValue, priceType: o.priceType, slaMinutes: o.slaMinutes, requiredFunds: o.requiredFunds, requirements: o.requirements, subscriptions: o.subscriptions ?? [] })),
   } : { found: false }, null, 1));
   process.exit(0);
