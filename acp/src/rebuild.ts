@@ -13,7 +13,7 @@ import { createPublicClient, decodeEventLog, http } from 'viem';
 import { createAgent } from './agent.js';
 import { marginOf, summarize, type BookLine, type Outcome } from './books.js';
 import { chain, network, settlementNetwork } from './config.js';
-import type { MonitorDeliverable } from './monitor.js';
+import { MONITOR_OFFERING, type MonitorDeliverable } from './monitor.js';
 import { settle, type TxStep } from './onchain.js';
 import { deliverableOf } from './requirement.js';
 import { LABELS } from './recurring.js';
@@ -62,7 +62,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const outcome: Outcome = job.jobStatus === 'COMPLETED' ? 'completed' : job.jobStatus === 'REJECTED' ? 'rejected' : job.jobStatus === 'EXPIRED' ? 'expired' : 'timeout';
     const cost = d?.cost ?? { telegraphUsd: 0, telegraphAnswers: 0, modelTokens: 0, modelUsd: 0, model: null, subcontractUsd: 0 };
     const base = {
-      useCase: '#56' as const, offering: job.description ?? '', jobId: id, customer: job.clientAddress, provider: job.providerAddress,
+      useCase: '#56' as const, offering: job.description || MONITOR_OFFERING, jobId: id, customer: job.clientAddress, provider: job.providerAddress,
       labels: { customer: LABELS.BUYER, provider: LABELS.DEMO_PROVIDER }, priceUsd: Number(job.budget ?? 0) > 1000 ? Number(job.budget) / 1e6 : Number(job.budget ?? 0),
       fundedUsd: s.fundedUsd, receivedUsd: s.releasedUsd, acpFeeUsd: s.feeUsd, passThroughUsd: 0, returnedUsd: 0, outcome,
       deliveryMs: null, settleMs: null, ...cost,
