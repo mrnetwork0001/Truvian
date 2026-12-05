@@ -79,9 +79,13 @@ out after 20 s.
 - The report pages (`/data/report/crNNNNNN`) answer scripts with a browser
   check; the machine-readable record is at `api_url` (CKAN `package_show`).
 - Questions outside Queensland geology and mining (crypto mining, other states
-  and countries, unrelated subjects) get HTTP 200 with an empty result
-  (`in_scope: false`, no sources). The node's general research questions on
-  this intent will mostly get that answer: this is a specialist.
+  and countries, unrelated subjects), or naming no working, get a short direct
+  answer from NVIDIA Nemotron 3.5 Super (`src/qldgeo/general.ts`, temperature
+  0, thinking off), marked `in_scope: false` and `answered_by`, with no
+  sources, and the answer says it is the model's own knowledge. If the model
+  does not answer, the plain out-of-scope reply is returned instead. Why: on
+  5 Dec the node validated registration 6349 with five general research
+  questions; the empty replies scored 0 of 5 and it was rejected.
 
 `npm run test:qld-geo` runs the offline checks and then live questions about
 Mountain Maid, Mount Morgan, Gympie, Croydon, Palmer River and Charters

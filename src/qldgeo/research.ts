@@ -9,6 +9,7 @@
  * depends on the clock.
  */
 import { parseQuestion, titled, type ParsedQuestion } from './question.js';
+import { generalAnswer } from './general.js';
 import {
   bySite, byTitle, details, goldRank, localityTown, NEAR_UDEG, PORTAL, reportApi, reportPage, resolveSite,
   type Hit, type ReportDetail, type Site, type SiteMatch,
@@ -45,6 +46,8 @@ export interface ResearchAnswer {
   source_count: number;
   question: string;
   in_scope: boolean;
+  /** Set when the answer is the model's own knowledge (general.ts), not GSQ records. */
+  answered_by?: string;
   site_no?: number;
   company_reports_found: number;
   company_reports_naming_working: number;
@@ -267,8 +270,10 @@ function noTarget(question: string): ResearchAnswer {
 
 export async function research(question: string): Promise<ResearchAnswer> {
   const q = parseQuestion(question);
-  if (!q.inScope) return outOfScope(question, q.reason ?? 'not about Queensland geology or mining');
-  if (!q.name && q.siteNo === null) return noTarget(question);
+  // Outside Queensland mining, or naming no working: a general answer, labelled
+  // as the model's own knowledge; the plain reply only if the model fails.
+  if (!q.inScope) return (await generalAnswer(question)) ?? outOfScope(question, q.reason ?? 'not about Queensland geology or mining');
+  if (!q.name && q.siteNo === null) return (await generalAnswer(question)) ?? noTarget(question);
 
   const match = await resolveSite(q.name, q.siteNo, q.near);
   const site = match.site;

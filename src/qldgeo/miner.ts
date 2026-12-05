@@ -17,6 +17,7 @@
  *
  *   npx tsx src/qldgeo/miner.ts   (port QLD_GEO_MINER_PORT, default 8805)
  */
+import 'dotenv/config';
 import Fastify from 'fastify';
 import { clearGsqCaches, UpstreamError } from './gsq.js';
 import { research, type ResearchAnswer } from './research.js';

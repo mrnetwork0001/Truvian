@@ -192,16 +192,19 @@ await t('live: a working that does not exist is said plainly, not guessed', asyn
   assert.equal(body.brief, 'No GSQ company report found for Zzyzxqworp');
 });
 
-await t('live: out of scope comes back empty and polite', async () => {
+await t('live: outside Queensland mining, a general answer labelled as model knowledge (or the plain reply without a key)', async () => {
   for (const q of ['What is the price of bitcoin today?', 'Who won the 2022 football world cup?']) {
     const { status, body } = await ask(q);
     assert.equal(status, 200);
     assert.equal(body.in_scope, false);
-    assert.deepEqual(body.sources, []);
+    assert.deepEqual(body.sources, [], 'no sources are claimed');
     assert.equal(body.source_count, 0);
     assert.deepEqual(body.exploration, []);
-    assert.match(body.answer, /outside that scope/);
+    if (body.answered_by) assert.match(body.answer, /own knowledge, without sources/);
+    else assert.match(body.answer, /outside that scope/);
+    assert.ok(body.brief.length <= 80);
   }
+  if (process.env.NVIDIA_API_KEY) assert.match((await ask('Who won the 2022 football world cup?')).body.answer, /Argentina/);
 });
 
 await t('input errors are 400 with a reason', async () => {
