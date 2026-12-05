@@ -2,12 +2,20 @@
 // pages, records and live runs, with one caption line per shot (black and
 // off-white, sentence case). Output: out/<name>.mp4 (1920x1080, H.264).
 //   node record.mjs boards/<name>.json
+// Narration: a shot's "vo" is spoken with its caption, and an action's "vo" with
+// the caption that action sets (ElevenLabs, voice.mjs). A new caption waits for
+// the line before it to finish, so the picture never runs ahead of the voice.
+// Effects: each shot fades in from black once its page has settled; {"mark":"text"}
+// draws a thin box round the figure being spoken about and pushes in slowly; a
+// click moves a visible cursor first. Score: one quiet bed under the voice
+// (NO_SCORE=1 to leave it out).
 import { chromium } from 'playwright-core';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, existsSync, renameSync, rmSync } from 'node:fs';
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { line as voLine, score as voScore, loudnorm } from './voice.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
@@ -62,11 +70,29 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const LOCAL = `http://127.0.0.1:${server.address().port}`;
 
+// Narration first, so recording never waits on the network for a line.
+const vo = new Map();
+for (const s of board.shots) for (const t of [s.vo, ...(s.actions ?? []).map((a) => a.vo)]) {
+  if (!t || vo.has(t)) continue;
+  const r = await voLine(t); vo.set(t, r);
+  console.log(`[${name}] vo ${r.cached ? 'cached' : 'new'} ${r.dur.toFixed(1)}s  ${t.slice(0, 70)}`);
+}
+const scoreFile = vo.size && !process.env.NO_SCORE ? await voScore() : null;
+
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const tmp = resolve(HERE, `out/.tmp-${name}`);
 rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: tmp, size: { width: W, height: H } }, colorScheme: 'light' });
+// A black veil over every new document until it has settled, then it fades.
+await ctx.addInitScript(({ BG }) => {
+  const v = document.createElement('div'); v.id = '__veil';
+  v.style.cssText = `position:fixed;inset:0;background:${BG};z-index:2147483646;opacity:1;transition:opacity .45s ease;pointer-events:none`;
+  document.documentElement.appendChild(v);
+}, { BG });
 const page = await ctx.newPage();
+const T0 = Date.now();
+const spoken = []; // { t (ms from video start), file }
+let voEnd = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function caption(text, zoom) {
@@ -76,7 +102,7 @@ async function caption(text, zoom) {
     if (!text) return;
     const d = document.createElement('div'); d.id = '__cap';
     d.style.cssText = `position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:${BG};color:${FG};font:400 31px/1.3 ${font};padding:24px 56px 28px;letter-spacing:-.005em;zoom:${zoom ? 1 / zoom : 1}`;
-    d.textContent = text; document.body.appendChild(d);
+    d.textContent = text; document.documentElement.appendChild(d);
   }, { text, zoom, BG, FG, font }).catch(() => {});
 }
 async function prettyJson() {
@@ -93,25 +119,103 @@ async function smoothScroll(toY, ms) {
   }, { toY, ms }).catch(() => {});
 }
 
+async function waitVo() { const left = voEnd - Date.now(); if (left > 0) await sleep(left + 250); }
+function speak(text) {
+  if (!text) return;
+  const r = vo.get(text); spoken.push({ t: Date.now() - T0, file: r.file });
+  voEnd = Date.now() + r.dur * 1000;
+}
+async function reveal() {
+  await page.evaluate(() => { const v = document.getElementById('__veil'); if (v) { v.style.opacity = '0'; setTimeout(() => v.remove(), 600); } }).catch(() => {});
+  await sleep(450);
+}
+async function cover() {
+  await page.evaluate(({ BG }) => {
+    let v = document.getElementById('__veil');
+    if (!v) { v = document.createElement('div'); v.id = '__veil'; v.style.cssText = `position:fixed;inset:0;background:${BG};z-index:2147483646;opacity:0;transition:opacity .3s ease;pointer-events:none`; document.documentElement.appendChild(v); v.getBoundingClientRect(); }
+    v.style.opacity = '1';
+  }, { BG }).catch(() => {});
+  await sleep(320);
+}
+// A thin box round the smallest element showing `text`, scrolled clear of the
+// caption, and a slow push-in towards it. Dark box on light pages, light on dark.
+async function mark(text, push = 1.035, ms = 6000) {
+  const box = await page.evaluate(({ text }) => {
+    document.querySelectorAll('[data-mark]').forEach((e) => { e.style.outline = ''; e.removeAttribute('data-mark'); });
+    document.body.style.transition = 'transform .5s ease'; document.body.style.transform = '';
+    let best = null;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.nodeValue.includes(text)) continue;
+      const el = n.parentElement; if (el && el.offsetParent !== null) { best = el; break; }
+    }
+    if (!best) for (const el of document.body.querySelectorAll('td,th,p,li,strong,b,code,span,div')) {
+      if (el.offsetParent === null || !el.textContent.includes(text)) continue;
+      if (!best || el.textContent.length <= best.textContent.length) best = el;
+    }
+    if (!best) return null;
+    best.setAttribute('data-mark', '1');
+    const r = best.getBoundingClientRect();
+    return { top: r.top + document.scrollingElement.scrollTop, h: r.height };
+  }, { text }).catch(() => null);
+  if (!box) { console.log(`  mark: "${text}" not found`); return; }
+  const vh = await page.evaluate(() => innerHeight);
+  await smoothScroll(Math.max(0, box.top - vh * 0.38 + box.h / 2), 1100);
+  await page.evaluate(({ push, ms }) => {
+    const el = document.querySelector('[data-mark]'); if (!el) return;
+    const lum = (c) => { const m = c.match(/\d+(\.\d+)?/g); if (!m || (m[3] !== undefined && +m[3] === 0)) return null; return 0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]; };
+    let n = el, l = null; while (n && l === null) { l = lum(getComputedStyle(n).backgroundColor); n = n.parentElement; }
+    const col = (l ?? 255) > 128 ? '#0b0b0b' : '#f1efe9';
+    el.style.transition = 'outline-color .35s ease'; el.style.outline = `2px solid transparent`; el.style.outlineOffset = '6px';
+    el.getBoundingClientRect(); el.style.outline = `2px solid ${col}`;
+    const r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect();
+    document.body.style.transformOrigin = `${r.left + r.width / 2 - b.left}px ${r.top + r.height / 2 - b.top}px`;
+    document.body.style.transition = `transform ${ms}ms cubic-bezier(.25,.1,.25,1)`;
+    requestAnimationFrame(() => { document.body.style.transform = `scale(${push})`; });
+  }, { push, ms }).catch(() => {});
+}
+// A visible cursor glides to the target, then clicks.
+async function cursorClick(sel) {
+  const bb = await page.locator(sel).first().boundingBox().catch(() => null);
+  if (bb) {
+    const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
+    await page.evaluate(({ x, y }) => {
+      const z = parseFloat(document.documentElement.style.zoom || '1') || 1;
+      let c = document.getElementById('__cur');
+      if (!c) { c = document.createElement('div'); c.id = '__cur'; c.style.cssText = `position:fixed;left:${innerWidth * z * 0.6}px;top:${innerHeight * z * 0.7}px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(241,239,233,.92);box-shadow:0 0 0 2px #0b0b0b;z-index:2147483647;pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),transform .15s;zoom:${1 / z}`; document.documentElement.appendChild(c); c.getBoundingClientRect(); }
+      c.style.left = `${x}px`; c.style.top = `${y}px`;
+    }, { x, y }).catch(() => {});
+    await sleep(800);
+    await page.evaluate(() => { const c = document.getElementById('__cur'); if (c) { c.style.transform = 'scale(.75)'; setTimeout(() => (c.style.transform = ''), 160); setTimeout(() => { c.style.transition = 'opacity .5s'; c.style.opacity = '0'; setTimeout(() => c.remove(), 600); }, 1400); } }).catch(() => {});
+  }
+  await page.click(sel, { timeout: 10000 }).catch((e) => console.log('  click', e.message.split('\n')[0]));
+}
+
 let i = 0;
 for (const s of board.shots) {
   i++;
   const t0 = Date.now();
   process.stdout.write(`[${name}] shot ${i}/${board.shots.length} ${s.kind} ${s.url ?? s.text ?? s.cmd ?? ''}`.slice(0, 160) + '\n');
   if (s.kind === 'card') {
+    await waitVo(); if (i > 1) await cover();
     await page.goto(`${LOCAL}/card?t=${encodeURIComponent(s.text)}&s=${encodeURIComponent(s.sub ?? '')}&logo=${s.logo ? 1 : 0}`);
-    await sleep((s.secs ?? 3) * 1000);
+    await sleep(250); await reveal(); speak(s.vo);
+    const left = (s.secs ?? 3) * 1000 - (Date.now() - t0); if (left > 0) await sleep(left);
+    await waitVo();
     continue;
   }
   if (s.kind === 'term') {
     const id = String(i); terms.set(id, s);
+    await waitVo(); if (i > 1) await cover();
     await page.goto(`${LOCAL}/term/${id}`);
-    await caption(s.caption);
+    await caption(s.caption); await reveal(); speak(s.vo);
     await page.waitForFunction(() => document.title === 'done', null, { timeout: ((s.maxSecs ?? 90) + 15) * 1000 }).catch(() => {});
     await sleep((s.hold ?? 3) * 1000);
+    await waitVo();
     continue;
   }
   // page
+  await waitVo(); if (i > 1) await cover();
   try {
     await page.goto(s.url, { waitUntil: s.waitUntil ?? 'domcontentloaded', timeout: (s.timeout ?? 45) * 1000 });
   } catch (e) { console.log(`  goto: ${e.message.split('\n')[0]}`); }
@@ -119,26 +223,53 @@ for (const s of board.shots) {
   await sleep(s.settle ?? 900);
   await prettyJson();
   await caption(s.caption, s.zoom ?? 1.25);
+  await reveal(); speak(s.vo);
   for (const a of s.actions ?? []) {
     if (a.fill) await page.fill(a.fill[0], a.fill[1]).catch((e) => console.log('  fill', e.message.split('\n')[0]));
     if (a.select) await page.selectOption(a.select[0], a.select[1]).catch(() => {});
-    if (a.click) await page.click(a.click, { timeout: 10000 }).catch((e) => console.log('  click', e.message.split('\n')[0]));
+    if (a.click) { await cursorClick(a.click); await reveal(); }
     if (a.waitFor) await page.waitForSelector(a.waitFor, { timeout: (a.secs ?? 30) * 1000 }).catch(() => console.log(`  waitFor ${a.waitFor} timed out`));
     if (a.waitText) await page.waitForFunction((t) => document.body.innerText.includes(t), a.waitText, { timeout: (a.secs ?? 60) * 1000 }).catch(() => console.log(`  waitText ${a.waitText} timed out`));
     if (a.scrollTo) { const y = await page.evaluate((sel) => { const el = document.querySelector(sel); return el ? el.getBoundingClientRect().top + document.scrollingElement.scrollTop - 120 : null; }, a.scrollTo); if (y !== null) await smoothScroll(y, a.ms ?? 1400); }
     if (a.scrollBy) { const y = await page.evaluate(() => document.scrollingElement.scrollTop); await smoothScroll(y + a.scrollBy, a.ms ?? 1600); }
-    if (a.caption !== undefined) await caption(a.caption, s.zoom ?? 1.25);
+    if (a.caption !== undefined) {
+      await waitVo();
+      await page.evaluate(() => document.querySelectorAll('[data-mark]').forEach((e) => { e.style.outline = ''; e.removeAttribute('data-mark'); })).catch(() => {});
+      await caption(a.caption, s.zoom ?? 1.25); speak(a.vo);
+    }
+    if (a.mark) await mark(a.mark, a.push ?? 1.035, a.ms ?? 6000);
     if (a.wait) await sleep(a.wait);
   }
   const left = (s.secs ?? 5) * 1000 - (Date.now() - t0);
   if (left > 0) await sleep(left);
+  await waitVo();
 }
+await sleep(600);
 const vid = page.video();
 await ctx.close(); await browser.close(); server.close();
 const webm = await vid.path();
 mkdirSync(resolve(HERE, 'out'), { recursive: true });
 const mp4 = resolve(HERE, `out/${name}.mp4`);
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
+const silent = spoken.length ? resolve(tmp, 'silent.mp4') : mp4;
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent]);
+if (spoken.length) {
+  // Voice lines at the moments they were spoken; the score under them, ducked
+  // whenever the narrator speaks; the mix brought to -14 LUFS.
+  const vdur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', silent]).toString());
+  const args = ['-y', '-loglevel', 'error'];
+  spoken.forEach((v) => args.push('-i', v.file));
+  const parts = spoken.map((v, k) => `[${k}:a]adelay=${v.t}|${v.t},apad[v${k}]`);
+  let f = parts.join(';') + `;${spoken.map((_, k) => `[v${k}]`).join('')}amix=inputs=${spoken.length}:normalize=0:duration=longest,atrim=0:${vdur.toFixed(2)}[vo]`;
+  if (scoreFile) {
+    args.push('-stream_loop', '-1', '-i', scoreFile);
+    const m = spoken.length;
+    f += `;[vo]asplit=2[vo1][key];[${m}:a]atrim=0:${vdur.toFixed(2)},volume=0.22,afade=t=in:d=2,afade=t=out:st=${Math.max(0, vdur - 3).toFixed(2)}:d=3[bed];[bed][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[duck];[vo1][duck]amix=inputs=2:normalize=0:duration=first[mix]`;
+  } else f += ';[vo]anull[mix]';
+  const wav = resolve(tmp, 'mix.wav'), norm = resolve(tmp, 'mix.m4a');
+  execFileSync('ffmpeg', [...args, '-filter_complex', f, '-map', '[mix]', '-ar', '48000', wav]);
+  loudnorm(wav, norm, -14, ['-ar', '48000', '-c:a', 'aac', '-b:a', '256k']);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', norm, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', mp4]);
+}
 rmSync(tmp, { recursive: true, force: true });
 const dur = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4]).toString().trim();
 console.log(`[${name}] wrote ${mp4} (${Number(dur).toFixed(1)} s)`);
