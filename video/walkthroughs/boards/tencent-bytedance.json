@@ -5,20 +5,15 @@
    "logo": true,
    "text": "Truvian x Tencent and ByteDance",
    "sub": "Hunyuan, Tencent Cloud ADP, Seed, Seedream and Coze, each working from facts bought from Telegraph miners",
-   "secs": 4
-  },
-  {
-   "kind": "card",
-   "text": "The ask: actual integrations, comparative results, and how Telegraph improves the outcome.",
-   "sub": "Everything shown is live on truvian.xyz or recorded in the repository.",
-   "secs": 4
+   "secs": 4,
+   "vo": "Troovian with Tencent and ByteDance: real integrations, comparative results, and what Telegraph changed."
   },
   {
    "kind": "page",
    "url": "https://truvian.xyz/#usecases",
    "zoom": 1.2,
-   "secs": 7,
-   "settle": 1500,
+   "secs": 6,
+   "settle": 900,
    "caption": "Each Tencent and ByteDance use case on truvian.xyz links to its record.",
    "actions": [
     {
@@ -32,33 +27,28 @@
      "click": ".uc-chip[data-k=\"tencent\"]"
     },
     {
-     "wait": 3200
+     "wait": 2200
     },
     {
      "click": ".uc-chip[data-k=\"bytedance\"]"
     },
     {
-     "wait": 2800
+     "wait": 2000
     }
-   ]
-  },
-  {
-   "kind": "card",
-   "text": "Tencent",
-   "sub": "Hunyuan (hy4) through OpenRouter, served by Tencent",
-   "secs": 3
+   ],
+   "vo": "Each Tencent and ByteDance use case on troovian dot x y z links to its record. First, Tencent's Hunyuan."
   },
   {
    "kind": "page",
    "url": "https://truvian.xyz/case",
    "zoom": 1.2,
-   "secs": 20,
+   "secs": 6,
    "settle": 2000,
    "waitFor": ".preset-btn",
    "caption": "The Case Desk: Hunyuan plans which facts a dispute, claim or alert turns on, and Telegraph miners supply them.",
    "actions": [
     {
-     "wait": 3500
+     "wait": 1500
     },
     {
      "click": "button.preset-btn:has-text(\"Account suspended\")"
@@ -68,10 +58,11 @@
      "ms": 1200
     },
     {
-     "caption": "A live run on a built-in example: a customer suspended for an underpayment the chain does not show."
+     "caption": "A live run on a built-in example: a customer suspended for an underpayment the chain does not show.",
+     "vo": "A live run on a built-in example: a customer suspended for an underpayment the chain doesn't show."
     },
     {
-     "wait": 4000
+     "wait": 1500
     },
     {
      "click": "#submit-btn"
@@ -81,13 +72,15 @@
      "ms": 1000
     },
     {
-     "caption": "Each question is one paid Telegraph ask from our escrow, about $0.01 an answer."
+     "caption": "Each question is one paid Telegraph ask from our escrow, about $0.01 an answer.",
+     "vo": "Each question is one paid Telegraph ask, about one cent an answer."
     },
     {
-     "wait": 8000
+     "wait": 1500
     },
     {
-     "caption": "Hunyuan chooses the questions; a miner takes about 15 to 60 seconds to answer."
+     "caption": "Hunyuan chooses the questions; a miner takes about 15 to 60 seconds to answer.",
+     "vo": "Hunyuan picks the questions; a miner takes about fifteen to sixty seconds to answer."
     },
     {
      "waitFor": "#sig:not(.hidden)",
@@ -98,36 +91,40 @@
      "ms": 800
     },
     {
-     "caption": "The decision, with what the facts cost, the model cost and the time."
+     "caption": "The decision, with what the facts cost, the model cost and the time.",
+     "vo": "The decision, with what the facts cost, the model cost, and the time."
     },
     {
-     "wait": 5500
+     "wait": 1500
     },
     {
-     "caption": "In the measured run Hunyuan alone called this case NOT OWED; the bought transaction carries 1.21313774 ETH."
+     "caption": "In the measured run Hunyuan alone called this case NOT OWED; the bought transaction carries 1.21313774 ETH.",
+     "vo": "In the measured run, an earlier one, Hunyuan alone called this case not owed. The bought transaction carries about one point two one ether."
     },
     {
-     "wait": 5500
+     "wait": 1500
     },
     {
      "scrollTo": "#facts-table",
      "ms": 1400
     },
     {
-     "caption": "Each fact names the miner that answered, its cost and its public signal on the node."
+     "caption": "Each fact names the miner that answered, its cost and its public signal on the node.",
+     "vo": "Each fact names the miner that answered, its cost, and its public signal."
     },
     {
-     "wait": 6000
+     "wait": 1500
     },
     {
      "scrollTo": "#checks-table",
      "ms": 1200
     },
     {
-     "caption": "Fixed rules check what the case asserts against the bought fact."
+     "caption": "Fixed rules check what the case asserts against the bought fact.",
+     "vo": "Fixed rules check what the case asserts against the bought fact."
     },
     {
-     "wait": 5000
+     "wait": 1500
     },
     {
      "scrollTo": "#sig",
@@ -137,23 +134,25 @@
      "click": "#sig button"
     },
     {
-     "caption": "The memo is signed; Verify signature recomputes it in the browser and asks the server to agree."
+     "caption": "The memo is signed; Verify signature recomputes it in the browser and asks the server to agree.",
+     "vo": "The memo is signed; Verify recomputes it in the browser and asks the server to agree."
     },
     {
      "waitText": "valid, checked",
      "secs": 20
     },
     {
-     "wait": 4500
+     "wait": 1500
     }
-   ]
+   ],
+   "vo": "The Case Desk: Hunyuan plans which facts a case turns on, and Telegraph miners supply them."
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/cases/README.md",
    "zoom": 1.25,
-   "secs": 14,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "On 12 example cases: 9 right with Telegraph’s facts, 4 for Hunyuan alone, at $0.0285 per resolved case.",
    "actions": [
     {
@@ -161,34 +160,32 @@
      "ms": 1500
     },
     {
-     "wait": 6500
+     "mark": "9/12"
+    },
+    {
+     "wait": 2500
     },
     {
      "scrollBy": 640,
      "ms": 1500
     },
     {
-     "caption": "Telegraph turned five wrong resolutions right and none wrong; three stayed wrong where a miner answered too little."
+     "caption": "Telegraph turned five wrong resolutions right and none wrong; three stayed wrong where a miner answered too little.",
+     "vo": "Five wrong resolutions turned right and none turned wrong; three stayed wrong where a miner answered too little."
     },
     {
-     "wait": 5000
+     "wait": 2500
     }
-   ]
-  },
-  {
-   "kind": "term",
-   "cmd": "for id in xgQkIGoh cez-LgYY; do curl -s https://truvian.xyz/api/work/$id | jq '{memo: .id, subject: .memo.subject.entity, decision: .memo.recommendation, rule: .memo.recommendationRule, model: .memo.llm.model, via: .memo.llm.via, servedBy: .memo.llm.servedBy, telegraphUsd: .memo.cost.telegraphUsd}'; done",
-   "show": "curl truvian.xyz/api/work/xgQkIGoh and /cez-LgYY",
-   "caption": "Hunyuan writes the case in the enterprise watch and decision investigation; the rules decide (#01, #02).",
-   "maxSecs": 30,
-   "hold": 7
+   ],
+   "vo": "On twelve example cases: nine right with Telegraph's facts, four for Hunyuan alone, under three cents per resolved case.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md",
    "zoom": 1.15,
-   "secs": 12,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "Hunyuan agents did six enterprise tasks; Truvian checked every claim against fresh Telegraph answers and the chain (#03).",
    "actions": [
     {
@@ -196,22 +193,25 @@
      "ms": 1500
     },
     {
-     "wait": 5000
+     "wait": 2500
     },
     {
-     "caption": "It accepted Siemens and Wise, and rejected a zero balance on a wallet holding 21.9M USDC and a USDC supply 45% short."
+     "caption": "It accepted Siemens and Wise, and rejected a zero balance on a wallet holding 21.9M USDC and a USDC supply 45% short.",
+     "vo": "It accepted Siemens and Wise, and rejected a zero balance on a wallet holding nearly twenty-two million U S D C."
     },
     {
-     "wait": 6500
+     "wait": 2500
     }
-   ]
+   ],
+   "vo": "Use case three: Troovian checked six Hunyuan agent tasks against Telegraph and the chain.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/README.md",
    "zoom": 1.15,
-   "secs": 11,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "Three Hunyuan agents use the Telegraph tools as a Tencent Cloud ADP plugin, with spend caps and receipts (#29).",
    "actions": [
     {
@@ -219,22 +219,25 @@
      "ms": 1500
     },
     {
-     "wait": 5500
+     "wait": 2500
     },
     {
-     "caption": "Procurement declined Rosoboronexport on a sanctions match; security set P1 and recovered three missing answers."
+     "caption": "Procurement declined Rosoboronexport on a sanctions match; security set P1 and recovered three missing answers.",
+     "vo": "Procurement declined Rosoboronexport on a sanctions match; security set priority one and recovered three missing answers."
     },
     {
-     "wait": 5500
+     "wait": 2500
     }
-   ]
+   ],
+   "vo": "Use case twenty-nine: three Hunyuan agents use these tools as a Tencent Cloud A D P plugin.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "page",
    "url": "https://adp.tencentcloud.com/webim_exp/#/chat/QTjOCK",
    "zoom": 1,
-   "secs": 7,
-   "settle": 4000,
+   "secs": 6,
+   "settle": 2500,
    "caption": "Published in Tencent Cloud ADP on 2 Dec: the public procurement agent. Asking it needs an ADP sign-in.",
    "actions": [
     {
@@ -249,81 +252,70 @@
     {
      "caption": "Published in Tencent Cloud ADP on 2 Dec: the public procurement agent. Asking it needs an ADP sign-in."
     }
-   ]
-  },
-  {
-   "kind": "page",
-   "url": "https://truvian.xyz/api/platform/v1",
-   "zoom": 1,
-   "secs": 5,
-   "caption": "The ADP and Coze plugins call one live route, truvian.xyz/api/platform/v1, with a cap per call and per platform."
-  },
-  {
-   "kind": "card",
-   "text": "ByteDance",
-   "sub": "Seed 2.0 Lite and Seedream on BytePlus ModelArk",
-   "secs": 3
+   ],
+   "vo": "Published in A D P on December second. Asking the public agent needs an A D P sign-in."
   },
   {
    "kind": "page",
    "url": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%230b0b0b%3Bcolor%3A%23f1efe9%3Bfont%3A400%2022px%2F1.3%20-apple-system%2C'Helvetica%20Neue'%2CArial%2Csans-serif%3Bheight%3A100vh%3Bdisplay%3Aflex%3Balign-items%3Aflex-start%3Bjustify-content%3Acenter%3Bgap%3A36px%3Bpadding-top%3A40px%3Bbox-sizing%3Aborder-box%22%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2F2026-11-30T13-57-49-938Z%2Fad-1.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Erefused%3A%20shows%20200%2C%20not%20a%20researched%20fact%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2F2026-11-30T13-57-49-938Z%2Fad-2.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Eaccepted%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2F2026-11-30T13-57-49-938Z%2Fad-3.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Eaccepted%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3C%2Fbody%3E%3C%2Fhtml%3E",
    "zoom": 1,
-   "secs": 11,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1800,
    "caption": "The ad campaign agent researched Aave’s USDC rate through Telegraph; Seedream drew the ads, Seed read them back (#04).",
    "actions": [
     {
-     "wait": 6000
+     "wait": 2500
     },
     {
-     "caption": "The image showing an invented 200.0 USDC balance was refused; the copy may not claim the best rate, as Spark paid 4.52%."
+     "caption": "The image showing an invented 200.0 USDC balance was refused; the copy may not claim the best rate, as Spark paid 4.52%.",
+     "vo": "An image with an invented balance was refused, and the copy can't claim the best rate: Spark paid more."
     }
-   ]
+   ],
+   "vo": "Now ByteDance. Use case four: an ad agent bought Aave's rate from Telegraph; Seedream drew the ads and Seed read them back."
   },
   {
    "kind": "page",
    "url": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%230b0b0b%3Bcolor%3A%23f1efe9%3Bfont%3A400%2022px%2F1.3%20-apple-system%2C'Helvetica%20Neue'%2CArial%2Csans-serif%3Bheight%3A100vh%3Bdisplay%3Aflex%3Balign-items%3Aflex-start%3Bjustify-content%3Acenter%3Bgap%3A40px%3Bpadding-top%3A34px%3Bbox-sizing%3Aborder-box%22%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcreative%2Fqa%2F2026-12-04T23-04-19-426Z%2Fa1-try1.jpg%22%20style%3D%22height%3A780px%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%22%3Erefused%3A%20%22under%20%240.01%22%2C%20the%20bought%20fee%20was%20%240.013%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cdiv%20style%3D%22display%3Aflex%3Bflex-direction%3Acolumn%3Bgap%3A18px%22%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A10px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcreative%2Fqa%2F2026-12-04T23-04-19-426Z%2Fb3-try1.jpg%22%20style%3D%22height%3A340px%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%22%3Efirst%20pass%2C%20refused%3A%208.50%25%20is%20not%20a%20bought%20fact%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A10px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcreative%2Fqa%2F2026-12-04T23-04-19-426Z%2Fb3-try3.jpg%22%20style%3D%22height%3A340px%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%22%3Eafter%20correction%2C%20accepted%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3C%2Fdiv%3E%3C%2Fbody%3E%3C%2Fhtml%3E",
    "zoom": 1,
-   "secs": 12,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1800,
    "caption": "Creative QA checks every Seedream image against its brief and the facts bought from Telegraph; example brands (#05).",
    "actions": [
     {
-     "wait": 6500
+     "wait": 2500
     },
     {
-     "caption": "Refused: a fee claim the bought fee disproves, and an 8.50% rate Seedream invented where Aave paid 3.35%."
+     "caption": "Refused: a fee claim the bought fee disproves, and an 8.50% rate Seedream invented where Aave paid 3.35%.",
+     "vo": "Refused: a fee claim the bought fee disproves, and an eight and a half percent rate Seedream invented."
     }
-   ]
+   ],
+   "vo": "Use case five: creative Q A checks each Seedream image against its brief and the bought facts, for example brands."
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/creative/qa/README.md",
    "zoom": 1.2,
-   "secs": 9,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "11 of 15 refused on first pass; review cut from 12 images to 8, but cost per usable asset rose from $0.043 to $0.112.",
    "actions": [
     {
      "scrollTo": "#user-content-results-run-of-4-dec-2026-2304-utc",
      "ms": 1500
+    },
+    {
+     "mark": "$0.1120"
     }
-   ]
-  },
-  {
-   "kind": "term",
-   "cmd": "jq -r '.report.campaigns[] | \"\\(.advertiser): \\(.verdict)\\n  ad:    \\(.before.headline)\\n  check: \\(.claims[0].text)\\n  Seed:  \\(.after.headline // \"unchanged\")\\n\"' creative/runs/cre-2026-11-30T13-34-21-902Z.json",
-   "show": "jq creative/runs/cre-2026-11-30T13-34-21-902Z.json",
-   "caption": "The creative watch caught a \"4.5%\" ad when Aave paid 3.04%, and Seed rewrote it; example campaigns (#06).",
-   "maxSecs": 10,
-   "hold": 8
+   ],
+   "vo": "Eleven of fifteen were refused first time. Review fell from twelve images to eight, but cost per usable asset rose, about four cents to eleven.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md",
    "zoom": 1.15,
-   "secs": 11,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "The Coze plugin: an ad saying Tether issues USDC was blocked, a wrong-payee payment rejected; 9 answers, $0.09 (#34).",
    "actions": [
     {
@@ -331,28 +323,15 @@
      "ms": 1500
     },
     {
-     "wait": 6000
+     "wait": 2500
     },
     {
-     "caption": "Published in Coze on 2 Dec; the Fact Desk agent’s store listing was still in Coze’s review on 3 Dec."
+     "caption": "Published in Coze on 2 Dec; the Fact Desk agent’s store listing was still in Coze’s review on 3 Dec.",
+     "vo": "Published December second; its store listing was still in Coze's review on the third."
     }
-   ]
-  },
-  {
-   "kind": "page",
-   "url": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%230b0b0b%3Bcolor%3A%23f1efe9%3Bfont%3A400%2022px%2F1.3%20-apple-system%2C'Helvetica%20Neue'%2CArial%2Csans-serif%3Bheight%3A100vh%3Bdisplay%3Aflex%3Balign-items%3Aflex-start%3Bjustify-content%3Acenter%3Bgap%3A36px%3Bpadding-top%3A40px%3Bbox-sizing%3Aborder-box%22%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2Flocalised%2F2026-11-30T23-16-45-664Z%2Fad-2-ja-JP.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Eja-JP%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2Flocalised%2F2026-11-30T23-16-45-664Z%2Fad-3-es-ES.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Ees-ES%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3Cfigure%20style%3D%22margin%3A0%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bgap%3A14px%22%3E%3Cimg%20src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2Fmrnetwork0001%2FTruvian%2Fmain%2Fcampaigns%2Flocalised%2F2026-11-30T23-16-45-664Z%2Flisting-pt-BR.jpg%22%20style%3D%22height%3A560px%3Bdisplay%3Ablock%22%3E%3Cfigcaption%20style%3D%22color%3A%23b9b6ae%3Bmax-width%3A1008px%3Btext-align%3Acenter%22%3Ept-BR%20listing%3C%2Ffigcaption%3E%3C%2Ffigure%3E%3C%2Fbody%3E%3C%2Fhtml%3E",
-   "zoom": 1,
-   "secs": 10,
-   "settle": 2500,
-   "caption": "Localised through Telegraph’s translation intent: 8 of 9 assets accepted, about $0.037 each (#35, #36).",
-   "actions": [
-    {
-     "wait": 6000
-    },
-    {
-     "caption": "An example campaign Aave did not commission, placed nowhere; #37 is a write-up."
-    }
-   ]
+   ],
+   "vo": "Use case thirty-four: the Coze plugin blocked an ad saying Tether issues U S D C, and a payment to the wrong payee.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "term",
@@ -360,28 +339,35 @@
    "show": "curl miner.truvian.xyz/hunyuan/translate and /seed/translate",
    "caption": "Hunyuan HY-MT2 7B and Seed 2.0 Lite also answer Telegraph’s translation intent, as our miners 6266 and 6267.",
    "maxSecs": 40,
-   "hold": 5
+   "hold": 2.5,
+   "vo": "Hunyuan's translation model and Seed also serve Telegraph's translation intent, as our miners sixty-two sixty-six and sixty-seven."
   },
   {
    "kind": "page",
    "url": "https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md",
    "zoom": 1.25,
-   "secs": 9,
-   "settle": 2500,
+   "secs": 6,
+   "settle": 1500,
    "caption": "Benchmark on 160 translations (#32, #38): Seed 52.08 chrF; Hunyuan HY-MT2 7B 50.41 at $0.016 per 1,000.",
    "actions": [
     {
      "scrollTo": "#user-content-results-run-2026-11-30-2300-utc",
      "ms": 1500
+    },
+    {
+     "mark": "52.08"
     }
-   ]
+   ],
+   "vo": "On a hundred and sixty translations, Seed scored about fifty-two, and Hunyuan's seven B model about fifty, under two cents per thousand.",
+   "waitFor": "article.markdown-body"
   },
   {
    "kind": "card",
    "logo": true,
    "text": "truvian.xyz/case",
    "sub": "github.com/mrnetwork0001/Truvian: cases, integrations/platforms, campaigns, creative",
-   "secs": 5
+   "secs": 5,
+   "vo": "It's all live at troovian dot x y z slash case, with the records on GitHub."
   }
  ]
 }
