@@ -29,6 +29,8 @@ Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engin
 | **6266** | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
 | **6267** | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
 
+**Ranks:** On the node's leaderboard on 5 Dec (epochs 119 to 123), Seed 6267 ranked first or second of 9 miners on `LANGUAGE_TRANSLATION_GENERAL` every epoch (first in epochs 120 and 123, score 0.997) and Hunyuan 6266 third every epoch; 6234 is not ranked yet. In the same epochs 6194 ranked first to third on transaction lookup (first in epoch 119, of 10). Ranks move each hourly epoch: https://devnode.telegraphprotocol.com/leaderboard/miners
+
 **Who calls the miners besides the node's own scoring:**
 - **Steady**, another Season II entry, confirms its Solana loan rescues with 6194's transfer verification. For its first live rescue on Solana mainnet (30 Nov, tx `2Nkmhw9H…3yhH3`), the node's dispatcher called our `/transfer?chain=solana` at 08:25 and 08:27 UTC; our nginx log shows both calls.
 - **Acceptor**, another Season II entry, calls 6194's `GET /transfer` directly as one of its four Truvian checks. The other three are Shield's preflight, holdings and due diligence desks.
