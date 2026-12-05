@@ -71,6 +71,15 @@ cd /opt/truvian-acp && git pull && (cd acp && npm ci) && systemctl restart truvi
 Run only one copy: stop the server's (`systemctl stop truvian-acp`) before
 running `npm run truvian` anywhere else, or two agents answer the same jobs.
 
+## Recurring monitoring (#56) and the investigation supply chain (#55)
+
+Two more businesses: details, runs, costs and what is ours are in [USE-CASES-55-56.md](USE-CASES-55-56.md).
+
+- **`counterpartyMonitoring`** (`src/monitor.ts`, `src/monitorSeller.ts`): one job per subscriber per period. Facts are bought fresh from Telegraph, compared with the subscription's last delivery, and only material changes are delivered, with an investigation memo for anything that needs action. ACP subscription packages are supported. `npm run recurring` runs the schedule with the demo buyer as the subscriber.
+- **`counterpartyInvestigation`** (`src/supplyChain.ts`): finds specialists from other builders on the registry and hires them on ACP. Their findings are checked against Telegraph and the chain before they are paid, and combined with Truvian's own diligence. `npm run supply-chain`.
+
+`truvian.ts` attaches both. Until the offerings are registered on Truvian's agent and the server is updated, the runs use the demo seller's wallet as a stand-in.
+
 ## Without ACP
 
 `SHIELD_URL=http://127.0.0.1:8790 npx tsx src/rehearse.ts` runs the same three deliveries through the same evaluator code, with no wallets and no jobs. It shows what Truvian will decide; it is not an ACP run.
