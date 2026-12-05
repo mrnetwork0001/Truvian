@@ -86,6 +86,18 @@ out after 20 s.
   does not answer, the plain out-of-scope reply is returned instead. Why: on
   5 Dec the node validated registration 6349 with five general research
   questions; the empty replies scored 0 of 5 and it was rejected.
+- A general question that quotes a paper or release by title is answered from
+  that work's Crossref record (authors, year, venue, abstract where deposited)
+  when a record's title matches exactly; the DOI is the one source and the
+  answer says so. Synthesis, evaluation and comparison questions get a fuller
+  answer (220 to 380 words). Why: the second validation (5 Dec) scored 1 of 5;
+  Nemotron had guessed two authors for a paper Crossref lists with five, and
+  answered "comprehensive synthesis" questions in 120 words.
+- A site answer opens with the MINOCC record itself: status, gold size band,
+  extent of workings and date of entry. Asked when a working was last worked,
+  closed, or what gold was worth then, it says the public record gives no such
+  year and gives no price. The full MINOCC database with years worked
+  (`ds000004`) refuses scripted downloads, so it is not used.
 
 `npm run test:qld-geo` runs the offline checks and then live questions about
 Mountain Maid, Mount Morgan, Gympie, Croydon, Palmer River and Charters

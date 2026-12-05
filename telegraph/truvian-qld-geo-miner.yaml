@@ -16,8 +16,13 @@ description: >-
   the most local). Gold Rush and other apps can show the structured rows
   (exploration[], record_type company_report) beside the answer. Catalogue
   records only: production, owners and closure are not read from the
-  reports. A working with no report is said plainly. Other research
-  questions get a short direct answer from NVIDIA Nemotron's own knowledge,
+  reports. Each answer about a site opens with what the GSQ mineral
+  occurrence record holds (status, gold size band, extent of workings, date
+  of entry) and, when asked when it was worked or closed, says the record
+  gives no such year rather than guessing one. A working with no report is
+  said plainly. A question quoting a paper or release by title is answered
+  from its Crossref record with the DOI as the source; other research
+  questions get a direct answer from NVIDIA Nemotron's own knowledge,
   labelled as such, with no sources claimed.
 
 docs:
@@ -55,9 +60,11 @@ endpoints:
       company reports for the Palmer River goldfield". Returns a one-paragraph
       answer naming the working and the number of GSQ company exploration
       reports found, the most relevant reports with their GSQ links, a brief,
-      the sources and their count, and structured rows. Any other research
-      question gets a short direct answer from NVIDIA Nemotron, labelled as the
-      model's own knowledge, with no sources. HTTP 400 for a missing or
+      the sources and their count, and structured rows. A question quoting a
+      paper or release by title is answered from its Crossref record (DOI as
+      the source); any other research question gets a direct answer from
+      NVIDIA Nemotron, labelled as the model's own knowledge, with no sources.
+      HTTP 400 for a missing or
       too-long question, 502 when the GSQ services do not answer.
     params:
       query:
@@ -102,7 +109,7 @@ output_schema:
       minimum: 0
     in_scope:
       type: boolean
-      description: False when the question is not about Queensland geology or mining; the answer is then the model's own knowledge.
+      description: False when the question is not about Queensland geology or mining; the answer then comes from a quoted work's Crossref record or the model's own knowledge, and says which.
     answered_by:
       type: string
       description: The model that wrote a general answer, when one did.
