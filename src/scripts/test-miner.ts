@@ -598,6 +598,8 @@ async function main() {
     ['USDC on Arbitrum', 'arbitrum', null, 'USDC', true, null],
     ['Bitcoin on Ethereum', 'ethereum', null, 'Bitcoin', true, null],
     ['Kelp DAO Restaked ETH on Ethereum', 'ethereum', null, null, false, 'Kelp DAO Restaked ETH'],
+    // Takar asked this way on 3 Dec and the address, after the chain, was dropped
+    ['PYUSD on Ethereum (0x6c3ea9036406852006290770BEdFcAbA0e23A0e8)', 'ethereum', '0x6c3ea9036406852006290770BEdFcAbA0e23A0e8', 'PYUSD', true, null],
   ];
   const refMisses = refCases.filter(([token, chain, address, symbol, bare, name]) => {
     const got = validateSupplyInput({ token });
@@ -605,6 +607,10 @@ async function main() {
   });
   check('a token reference splits into address, or symbol and name, and the chain after its last " on "',
     refMisses.length === 0, refMisses.map(([t]) => t).join(' | '));
+  const across = ['USDC total supply across all chains', 'USDT supply on all chains', 'PYUSD multichain supply'].map((token) => {
+    try { validateSupplyInput({ token }); return `${token}: accepted`; } catch (e: any) { return /total across chains/.test(e.message) ? null : `${token}: ${e.message}`; }
+  }).filter(Boolean);
+  check('a total across chains is refused for that reason, not as a missing symbol', across.length === 0, across.join(' | '));
 
   // A word given alone is answered only from the verified table, since it may
   // be a name as well as a symbol: "Bitcoin on Ethereum" was answered for the
