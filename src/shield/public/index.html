@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./tokens.css">
-<link rel="stylesheet" href="./landing.css?v=uc-1">
+<link rel="stylesheet" href="./landing.css?v=film-1">
 <link rel="stylesheet" href="./landing-motion.css">
 <link rel="stylesheet" href="./roadmap.css?v=tabs-1">
 <link rel="stylesheet" href="./footer.css">
@@ -36,6 +36,7 @@
       <img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian Shield" width="588" height="176">
     </a>
     <nav class="topnav" aria-label="Page sections">
+      <a href="/products">Products</a>
       <a href="#desks">Desks</a>
       <a href="#evidence">Evidence</a>
       <a href="#usecases">Use cases</a>
@@ -56,6 +57,8 @@
     <div class="mhead-r"><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button><button class="mclose" id="mclose" type="button" aria-label="Close menu"><span></span><span></span></button></div>
   </div>
   <p class="mlabel">Menu</p>
+  <a class="mlink" href="/products">Products</a>
+  <a class="mlink" href="#film">Film</a>
   <a class="mlink" href="#desks">Desks</a>
   <a class="mlink" href="#evidence">Evidence</a>
   <a class="mlink" href="#usecases">Use cases</a>
@@ -78,9 +81,8 @@
         <p class="lede">Telegraph's specialist miners supply the evidence. The chain checks it. A signed memo records the decision, its receipts and its cost, before a token is bought, a company is paid, a market settles or an agent's work is accepted.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="/preflight">Open the desks</a>
-          <a class="btn" href="#agents">API for agents</a>
-          <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">Source</a>
-          <a class="btn btn-quiet" href="https://youtu.be/oXroUA0iw6g" target="_blank" rel="noopener">Watch the demo (3 min)</a>
+          <a class="btn" href="/products">Products</a>
+          <a class="btn btn-quiet" href="#agents">API for agents</a>
         </div>
         <div class="runs-on" aria-label="Runs on">
           <span class="runs-on-label">Runs on</span>
@@ -157,6 +159,24 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ============ FILM ============ -->
+  <section class="sec film" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-no"><span>Film</span> · 3 min</p>
+        <h2 id="film-title">Truvian in three <span class="accent">minutes.</span></h2>
+        <p class="sub">The Season II demo: evidence bought from Telegraph's miners, checked against the chain, and a signed decision with its receipts and cost. Every product then has <a href="/products">its own page</a>.</p>
+      </header>
+      <div class="film-frame">
+        <button class="film-play" type="button" data-yt="oXroUA0iw6g" aria-label="Play the Season II demo (3 minutes)">
+          <img src="https://i.ytimg.com/vi/oXroUA0iw6g/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="film-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="film-cap"><span>Truvian: decide before you act · Telegraph Season II demo</span><a href="https://youtu.be/oXroUA0iw6g" target="_blank" rel="noopener">Open on YouTube</a></p>
     </div>
   </section>
 
@@ -569,8 +589,7 @@ curl -s https://truvian.xyz/api/preflight \
       <h2 id="final-title">Run a decision against live miners <span class="accent">now.</span></h2>
       <div class="cta-row">
         <a class="btn btn-gold" href="/preflight">Open the desks</a>
-        <a class="btn" href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">Source</a>
-        <a class="btn btn-quiet" href="https://youtu.be/oXroUA0iw6g" target="_blank" rel="noopener">Watch the demo (3 min)</a>
+        <a class="btn" href="/products">Products</a>
       </div>
     </div>
   </section>
@@ -626,7 +645,7 @@ curl -s https://truvian.xyz/api/preflight \
 
 <script src="./theme.js"></script>
 <script src="./field.js"></script>
-<script src="./landing.js?v=ali-1"></script>
+<script src="./landing.js?v=film-1"></script>
 <script src="./desk-switch.js?v=2"></script>
 <script src="/docs-menu.js"></script>
 </body>

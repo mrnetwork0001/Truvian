@@ -532,3 +532,24 @@
   next.addEventListener('click', function () { show(page + 1, true); });
   show(0, false);
 })();
+
+/* Film: swap the still for YouTube's privacy-enhanced player on press. */
+(function () {
+  'use strict';
+  var btn = document.querySelector('.film-play');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Truvian: decide before you act (Telegraph Season II demo)';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+  // rise in with the other sections (the observer in the scroll-effects block does not watch it)
+  var frame = document.querySelector('.film-frame');
+  if (frame && document.documentElement.classList.contains('js-reveal') && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.12 });
+    io.observe(frame);
+  }
+})();
