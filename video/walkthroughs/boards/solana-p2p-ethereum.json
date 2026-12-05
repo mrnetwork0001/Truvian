@@ -1,0 +1,453 @@
+{
+  "title": "Truvian x Solana, P2P.org and Ethereum",
+  "shots": [
+    {
+      "kind": "card",
+      "logo": true,
+      "text": "Truvian x Solana, P2P.org and Ethereum",
+      "sub": "Telegraph Season II: wrong intelligence caught before money moves, with receipts",
+      "secs": 4
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/preflight",
+      "waitFor": "button.preset-btn",
+      "secs": 30,
+      "caption": "Live: a trading agent asks whether it may buy $1,000 of SQUID, a 2021 rug pull on BNB Chain.",
+      "actions": [
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button.preset-btn:has-text(\"SQUID\")"
+        },
+        {
+          "wait": 2200
+        },
+        {
+          "click": "#submit-btn"
+        },
+        {
+          "caption": "Shield reads the contract itself, then buys four Telegraph answers at $0.01 each."
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "scrollTo": "#out",
+          "ms": 1400
+        },
+        {
+          "wait": 8000
+        },
+        {
+          "caption": "Answers stream in as they land, each with its miner, rank, cost and receipt."
+        },
+        {
+          "waitFor": "#decision .word:not(.pending)",
+          "secs": 150
+        },
+        {
+          "caption": "The decision, with what it cost; the simulated buy is placed only if it clears."
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "scrollTo": "#findings",
+          "ms": 1400
+        },
+        {
+          "caption": "Each finding names its source: a Telegraph miner, or Shield's own chain read."
+        },
+        {
+          "wait": 5000
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/preflight?m=FKLfi2qT",
+      "waitFor": "#sig .row",
+      "secs": 15,
+      "caption": "The same check on 20 Nov: a miner rated SQUID secure, and the chain caught a supply answer 514 bps off.",
+      "actions": [
+        {
+          "scrollTo": "#findings",
+          "ms": 1200
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "scrollTo": "#sig",
+          "ms": 1200
+        },
+        {
+          "caption": "Every memo is signed; Verify signature recomputes its hash in the browser and checks the key."
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#sig button:has-text(\"Verify signature\")"
+        },
+        {
+          "waitText": "valid, checked",
+          "secs": 20
+        },
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/preflight?m=Py5ehwTL",
+      "waitFor": "#sig .row",
+      "secs": 9,
+      "caption": "Settlement on Solana: a payment to Garantex is refused on a sanctions match and a dead registry record; nothing is sent.",
+      "actions": [
+        {
+          "scrollTo": "#out",
+          "ms": 1200
+        },
+        {
+          "wait": 6500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/treasury/runs/2026-11-30T23-50-16-681Z/report.md",
+      "secs": 11,
+      "caption": "Ethereum #51, stablecoin treasury: one miner gave about 69.29B as the supply of four different coins.",
+      "actions": [
+        {
+          "click": "button[data-testid=\"collapse-file-tree-button\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "#user-content-facts-per-stablecoin",
+          "ms": 1200
+        },
+        {
+          "wait": 4800
+        },
+        {
+          "scrollTo": "article.markdown-body > ul:nth-of-type(2) > li:nth-of-type(20)",
+          "ms": 2200
+        },
+        {
+          "caption": "All 8 of its answers were rejected, and the chain's own totalSupply was used."
+        },
+        {
+          "wait": 3800
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md",
+      "secs": 11,
+      "caption": "Ethereum #52 and Mission 03: nine real tokenised funds read at one finalized block, a signed memo each.",
+      "actions": [
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(2)",
+          "ms": 1600
+        },
+        {
+          "wait": 4800
+        },
+        {
+          "scrollTo": "article.markdown-body > p:nth-of-type(11)",
+          "ms": 2000
+        },
+        {
+          "caption": "The same miner answered about 68.9B for three funds alike; all three answers were rejected."
+        },
+        {
+          "wait": 3800
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md",
+      "secs": 11,
+      "caption": "Ethereum #54: real USDC transfers against example agreements: short-paid, reverted, wrong payee, wrong chain.",
+      "actions": [
+        {
+          "scrollTo": "#user-content-existing-public-settlement-records",
+          "ms": 1400
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(2) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(7)",
+          "ms": 1400
+        },
+        {
+          "caption": "A cross-chain miner called the CCTP transfer not consistent; Circle's attestation and the used nonce overruled it."
+        },
+        {
+          "wait": 4000
+        }
+      ]
+    },
+    {
+      "kind": "term",
+      "cwd": ".",
+      "maxSecs": 40,
+      "hold": 4,
+      "cmd": "H=0x0342f31eded92b404ab7cd2d6e5bd5de01e28b64b37ec911c695191aaec3285a; for c in arbitrum base; do curl -s \"https://miner.truvian.xyz/tx?chain=$c&tx_hash=$H\" | jq '{chain, status, block_number, answer}'; done",
+      "show": "curl https://miner.truvian.xyz/tx?chain=arbitrum|base&tx_hash=0x0342f31e…3285a",
+      "caption": "Live: Truvian's miner 6194 reads that hash: not on Arbitrum, where payment was agreed, but on Base."
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md",
+      "secs": 8,
+      "caption": "Ethereum #53, ERC-8183: Truvian as evaluator rejected a flipped sanctions claim, and the buyer was refunded on Base.",
+      "actions": [
+        {
+          "scrollTo": "#user-content-what-is-already-on-chain",
+          "ms": 1400
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "caption": "Jobs 83057 to 83059 ran between our own demo agents; job 10's buyer and judge are another team's."
+        },
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "text": "P2P.org",
+      "sub": "Staking assurance, allocation, incidents and RPC assurance",
+      "secs": 2.5
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md",
+      "secs": 14,
+      "caption": "P2P.org #45: 686 Lido validators over 225 epochs: 0 missed of 154,350 attestations, 99.847% of ideal.",
+      "actions": [
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(3)",
+          "ms": 1600
+        },
+        {
+          "wait": 4800
+        },
+        {
+          "scrollTo": "article.markdown-body > p:nth-of-type(8)",
+          "ms": 1200
+        },
+        {
+          "caption": "685 of 685 balances reconcile to the gwei; Lido's 12,233 exited matches the beacon chain."
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(4) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(4)",
+          "ms": 1200
+        },
+        {
+          "caption": "Telegraph checks: 5 of 6 exact; one miner answered 32, in ETH, where the field asks for gwei."
+        },
+        {
+          "wait": 3800
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md",
+      "secs": 10,
+      "caption": "#47: five real validator incidents and two quiet control windows, reproduced from beacon data.",
+      "actions": [
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(5)",
+          "ms": 1600
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "scrollTo": "article.markdown-body > p:nth-of-type(13)",
+          "ms": 1400
+        },
+        {
+          "caption": "Diagnosis: Hunyuan 14 of 17, rules 13, Hunyuan with Telegraph news 12; no false alarms."
+        },
+        {
+          "wait": 3800
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md",
+      "secs": 8,
+      "caption": "#46: a news answer of 12.7% Cosmos inflation was contradicted by the chain's 10.0% and not used.",
+      "actions": [
+        {
+          "scrollTo": "article.markdown-body > p:nth-of-type(20)",
+          "ms": 2000
+        },
+        {
+          "wait": 4500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/README.md",
+      "secs": 11,
+      "caption": "#49: 26 keyless RPC endpoints on three chains, 7 signed cycles: no provider returned a wrong value.",
+      "actions": [
+        {
+          "scrollTo": "#user-content-findings-7-cycles-30-nov-2026-2309-to-2352-utc",
+          "ms": 1400
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "scrollTo": "article.markdown-body > ul:nth-of-type(1) > li:nth-of-type(7)",
+          "ms": 1400
+        },
+        {
+          "caption": "Telegraph's supply miner answered the all-chain USDC total for single chains; the chains read 45.08B, 4.23B and 2.54B."
+        },
+        {
+          "wait": 4000
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/PROVIDER.md",
+      "secs": 7,
+      "caption": "#48: miner 6194 as a data provider, 6 of 15 on transaction lookup on 30 Nov, 0.973 of the leader.",
+      "actions": [
+        {
+          "scrollTo": "#user-content-how-the-node-ranks-it",
+          "ms": 1400
+        },
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/agent-registration.json",
+      "secs": 6,
+      "zoom": 1,
+      "caption": "Ethereum #50: Truvian is ERC-8004 agent 11510 on Sepolia; this is its live registration file."
+    },
+    {
+      "kind": "card",
+      "text": "Solana",
+      "sub": "x402 on devnet, settlement and resolution anchors",
+      "secs": 2.5
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/solana/v1/ledger",
+      "secs": 8,
+      "zoom": 1,
+      "caption": "The Solana devnet gateway's live books: each sale with its Telegraph receipt, margin and Solana signature.",
+      "actions": [
+        {
+          "wait": 2500
+        },
+        {
+          "scrollBy": 1150,
+          "ms": 1600
+        },
+        {
+          "caption": "Every buyer so far is our own agent, paying in tUSD, a devnet test dollar."
+        },
+        {
+          "wait": 3200
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/solana-pay/README.md",
+      "secs": 11,
+      "caption": "A 50,000 SOL pre-trade check came back BLOCK at 28.53% estimated impact; no swap was sent.",
+      "actions": [
+        {
+          "scrollTo": "article.markdown-body > markdown-accessiblity-table:nth-of-type(2) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(3)",
+          "ms": 1800
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "scrollTo": "article.markdown-body > p:nth-of-type(14)",
+          "ms": 1200
+        },
+        {
+          "caption": "A payment one unit short, a replayed payment and a capped wallet were all refused."
+        },
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/resolve?r=f0rHop0u",
+      "waitFor": "#sig .row",
+      "secs": 14,
+      "caption": "Resolve: Polymarket settled YES, but a sourced miner answered NO, so the memo says DISPUTED.",
+      "actions": [
+        {
+          "scrollTo": "#out",
+          "ms": 1400
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "scrollBy": 420,
+          "ms": 1400
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "scrollTo": "#sig",
+          "ms": 1600
+        },
+        {
+          "caption": "Each resolution memo is signed and its digest written to Solana devnet."
+        },
+        {
+          "wait": 4000
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "logo": true,
+      "text": "truvian.xyz",
+      "sub": "github.com/mrnetwork0001/Truvian: staking, rpc-assurance, treasury, tokenised, settlement, agentic-commerce, agent-market, solana-pay",
+      "secs": 4
+    }
+  ]
+}
