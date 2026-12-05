@@ -1,0 +1,227 @@
+import { GH, TREE, type Product } from '../types.js';
+
+export const products: Product[] = [
+  {
+    slug: 'validator-assurance',
+    company: 'p2p',
+    name: 'Validator reward assurance',
+    tagline: "P2P.org's 686 active Lido validators checked over 225 epochs: duties, rewards against the ideal, and every balance reconciled to the gwei.",
+    useCases: ['#45'],
+    status: { kind: 'run', text: 'Run in staking/runs, 1 Dec' },
+    kpis: [
+      { v: '0', k: 'missed attestations in 154,350 duties, against 1.068% missed by a random network sample of 600', src: `${GH}/staking/README.md` },
+      { v: '99.847%', k: 'of the ideal attestation reward earned, against 98.234% for the network sample', src: `${GH}/staking/README.md` },
+      { v: '685 of 685', k: 'balances outside the sync committee reconciled to the gwei: end - start + withdrawals = rewards', src: `${GH}/staking/runs/assure-2026-12-01T20-34-32-480Z.json` },
+      { v: '5 of 6', k: 'Telegraph validator answers exact; one miner answered in ETH where the field asks for gwei ($0.06)', src: `${GH}/staking/README.md` },
+    ],
+    summary: [
+      "Lido's NodeOperatorsRegistry names operator 2 \"P2P.org\" and holds the key of every validator it submitted; on 1 Dec 2026, 686 were active. For one day of finalized epochs (492823-493047) the run reads, per validator and epoch, the ideal and actual attestation reward from an archive beacon node, the proposer duties and their rewards, and every withdrawal in the window's 7,167 execution blocks, then reconciles each balance change to the rewards the beacon chain reports. Lido's reported counts (deposited, exited, stuck) are checked against each key's beacon record.",
+      'Telegraph is the independent second reading: `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` asked for an active P2P.org validator, an exited one and a compounding network validator, each answer judged against the finalized effective balance, with its miner, receipt and signal in the signed run file.',
+    ],
+    video: null,
+    results: {
+      intro: 'Window: epochs 492823-493047, 30 Nov 19:47 to 1 Dec 19:47 UTC. Baseline: 600 validators drawn at random, seeded by the first epoch so the draw is reproducible.',
+      head: ['Check', 'P2P.org (686 validators)', 'Network sample (600)'],
+      rows: [
+        ['Attestation duties', '154,350', '135,000'],
+        ['Missed attestations', '**0** (0.000%)', '1,442 (1.068%)'],
+        ['Effectiveness (actual / ideal)', '**99.847%**', '98.234%'],
+        ['Proposals', '0 (3.56 expected; P(0) = 0.028)', '1, produced'],
+        ['Balance reconciliation to the gwei', '**685 of 685** outside the sync committee', 'not read'],
+        ['Lido registry: 12,919 deposited, 12,233 exited', 'match, against the beacon chain', ''],
+      ],
+      source: `${GH}/staking/README.md`,
+    },
+    receipts: [
+      { label: 'Signed run file, #45', href: `${GH}/staking/runs/assure-2026-12-01T20-34-32-480Z.json`, note: 'every Telegraph purchase with miner, receipt and signal' },
+      { label: "Lido NodeOperatorsRegistry", href: 'https://etherscan.io/address/0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5', note: 'operator 2 is P2P.org' },
+    ],
+    commercial: {
+      buyers: 'Institutions staking through P2P.org or through Lido, and the operators themselves when they report to clients.',
+      price: 'Proposal, not a live price: a signed reconciliation per validator set per period; this run cost $0.06 of Telegraph answers, and the chain reads are free.',
+      text: 'A client can see that its operator missed nothing and that every gwei of balance change is explained by protocol rewards, from public data, without trusting the operator\'s own report.',
+    },
+    code: [
+      { label: 'staking/ (README and runs)', href: `${TREE}/staking` },
+      { label: 'staking/README.md', href: `${GH}/staking/README.md` },
+      { label: 'src/staking/ (beacon, execution, Lido, assure)', href: `${TREE}/src/staking` },
+      { label: 'src/scripts/staking-assure.ts', href: `${GH}/src/scripts/staking-assure.ts` },
+      { label: 'src/scripts/test-staking.ts (no network)', href: `${GH}/src/scripts/test-staking.ts` },
+    ],
+    worksWith: [
+      { slug: 'p2p/staking-allocation', how: "The allocation run reads this run file and uses P2P.org's effectiveness against the sample (1.016x) as its Ethereum performance score." },
+      { slug: 'p2p/incident-replay', how: "The incident replay reuses this run's per-epoch aggregation and its seeded 600-validator sampling." },
+    ],
+    caveats: [
+      'These are only the validators P2P.org runs for Lido; its other clients\' validators are not attributable from public data and are not claimed.',
+      'One day holds too few proposals to judge execution rewards; P2P.org had none in the window.',
+      'Lido\'s registry and API and Telegraph miners stand in for "provider-reported figures": P2P.org\'s own client reports are not public.',
+    ],
+  },
+  {
+    slug: 'staking-allocation',
+    company: 'p2p',
+    name: 'Staking allocation',
+    tagline: 'Seven ways to stake across Ethereum, Solana, Cosmos Hub and Polygon, scored on real yield, exit time, concentration and measured performance.',
+    useCases: ['#46'],
+    status: { kind: 'run', text: 'Runs in staking/runs, 1 Dec' },
+    kpis: [
+      { v: '7', k: 'options on four networks, every input in the run file with the URL or contract call it came from', src: `${GH}/staking/runs/allocate-2026-12-01T20-49-21-246Z.json` },
+      { v: '70.6', k: 'top score of 100: native SOL with P2P.org, 1.38% real yield after issuance, 1.08 days to exit', src: `${GH}/staking/README.md` },
+      { v: '3 of 3', k: 'routed Telegraph yield answers agreed with the protocol\'s own rate (stETH, rETH, mSOL)', src: `${GH}/staking/README.md` },
+      { v: '$0.25', k: 'of Telegraph answers across both runs (30 asks)', src: `${GH}/staking/README.md` },
+    ],
+    summary: [
+      "Each option is scored 0-100: real yield (reward net of the asset's own issuance) 35%, exit time 25%, decentralization 15%, operator performance 15%, protocol risk 10%; a policy (exit within 30 days, at most 40% in one network) turns scores into weights. P2P.org's validators on each network are found from what the chain publishes: Lido's registry on Ethereum, on-chain validator-info on Solana, the moniker on Cosmos Hub, the staking API on Polygon. Performance is measured, not taken from a brochure: vote credits per SOL and skipped slots, signed blocks in Cosmos's slashing window, Polygon uptime, and the #45 run for Ethereum.",
+      'Telegraph specialists compete on `CRYPTO_YIELD_RATE_GENERAL` for stETH, rETH and mSOL and are judged against the protocol\'s published rate. `NEWS_SEARCH_GENERAL` answers are read by Hunyuan hy4 into structured changes; only live or scheduled changes move a score, and a claim the chain contradicts is not used.',
+    ],
+    video: null,
+    results: {
+      intro: 'Run of 1 Dec 2026, 20:49 UTC. Rewards for SOL, ATOM, POL and native ETH are estimates, labelled in the run file.',
+      head: ['Option', 'Real yield', 'Exit', 'Score', 'Weight'],
+      rows: [
+        ['SOL, native with P2P.org', '1.38%', '1.08 days', '**70.6**', '18.3%'],
+        ['POL, delegated to P2P.org', '0.80%', '0.84 days', '68.9', '17.5%'],
+        ['SOL via Marinade mSOL', '1.57%', '1.08 days', '64.3', '15.2%'],
+        ['ETH, native, P2P.org-run', '2.55%', '10.9 days', '63.3', '14.7%'],
+        ['ETH via Lido stETH', '2.30%', '4.65 days', '58.8', '12.7%'],
+        ['ATOM, native with P2P.org', '3.75%', '21 days', '56.6', '11.8%'],
+        ['ETH via Rocket Pool rETH', '1.84%', '10.9 days', '51.7', '9.8%'],
+      ],
+      source: `${GH}/staking/README.md`,
+    },
+    receipts: [
+      { label: 'Signed run file, 20:49 UTC (current)', href: `${GH}/staking/runs/allocate-2026-12-01T20-49-21-246Z.json`, note: 'facts list with sources; Telegraph receipts' },
+      { label: 'Earlier run, 20:40 UTC', href: `${GH}/staking/runs/allocate-2026-12-01T20-40-58-941Z.json`, note: 'kept; its Solana credit ratio was wrong' },
+    ],
+    commercial: {
+      buyers: 'Institutions and funds deciding where to stake across networks, and staking providers advising them.',
+      price: 'Proposal, not a live price: a signed allocation per policy per run; the two runs cost $0.25 of Telegraph answers.',
+      text: 'Every number behind a weight has its source, so an investment committee can see why SOL outranks ETH here (real yield and exit time) and challenge any input instead of trusting a headline APY.',
+    },
+    code: [
+      { label: 'staking/README.md', href: `${GH}/staking/README.md` },
+      { label: 'src/staking/allocate.ts (scoring and policy)', href: `${GH}/src/staking/allocate.ts` },
+      { label: 'src/scripts/staking-allocate.ts', href: `${GH}/src/scripts/staking-allocate.ts` },
+      { label: 'src/scripts/test-staking.ts (no network)', href: `${GH}/src/scripts/test-staking.ts` },
+    ],
+    worksWith: [
+      { slug: 'p2p/validator-assurance', how: "Reads the latest #45 run file for P2P.org's Ethereum performance (effectiveness against the network sample)." },
+    ],
+    caveats: [
+      'The weights and policy are judgement, not data, and Solana, Cosmos and Polygon rewards are computed estimates (no MEV).',
+      "Sourced intelligence changed no score in this run. The protocol-named yield miners gave answers the node could not read (billed) or were refused by the node (not billed), and one news answer's Cosmos inflation figure (12.7%) was contradicted by the chain (10.0%).",
+    ],
+  },
+  {
+    slug: 'incident-replay',
+    company: 'p2p',
+    name: 'Validator incident replay',
+    tagline: 'Seven real validator incidents rebuilt from beacon data, measured against their write-ups and diagnosed by Hunyuan and by rules.',
+    useCases: ['#47'],
+    status: { kind: 'run', text: 'Run in staking/runs, 1 Dec' },
+    kpis: [
+      { v: '7', k: 'windows: one network-wide incident, four Lido operators\' incidents, two controls with nothing reported', src: `${GH}/staking/README.md` },
+      { v: '14 / 17', k: 'diagnosis points for Hunyuan hy4 on beacon features, against 13 / 17 for fixed rules', src: `${GH}/staking/README.md` },
+      { v: '96%', k: "of the Develp fleet's reported loss measured from the chain (1.274 ETH vs 1.323)", src: `${GH}/staking/README.md` },
+      { v: '0 of 14', k: 'Telegraph news answers found an article on any incident ($0.14)', src: `${GH}/staking/README.md` },
+    ],
+    summary: [
+      'For each incident window the run reads attestation rewards for the operator\'s validators (P2P.org\'s for the network incident) and for a 600-validator random sample, every slot\'s block, the finality distance per epoch, proposer duties and slashed keys. It measures the loss against the ideal, plus the consensus reward of each missed proposal, and compares it with what the operator\'s post-mortem reported. The catalogue of write-ups, with URLs, dates and quoted figures, is in `src/staking/incidents.ts`.',
+      'Diagnosis is scored against the write-ups (scope, kind, and the root-cause client where named). Hunyuan hy4 and fixed rules work from the same beacon features; a third pass added Telegraph `NEWS_SEARCH_GENERAL` answers to Hunyuan\'s prompt. All three got scope right everywhere and raised no false alarm on the controls.',
+    ],
+    video: null,
+    results: {
+      intro: 'Measured loss is a floor: the execution value of a missed block is not estimated.',
+      head: ['Incident', 'What the beacon chain shows', 'Measured vs reported'],
+      rows: [
+        ['Loss of finality, 12 May 2023', '152 of 320 slots without a block; up to 12 epochs since finality', 'P2P.org exposure 0.826 ETH; no loss reported'],
+        ['Launchnodes slashing, 11 Oct 2023', '20 slashed at epoch 234936; cohort of 2,582 stopped attesting for 12 epochs', '0.53 ETH in the window vs 28.463 reported (report adds penalties and weeks of downtime)'],
+        ['Develp fleet, 14 Feb 2025', '100% of 7,905 validators missed, 9 epochs', '**1.274 vs 1.323 ETH** (96%)'],
+        ['Staking Facilities, 8 Jun 2025', '3,276 of 7,422 for 8 epochs; 3 of 4 proposals missed', '**0.660 vs 0.7171 ETH** (92%)'],
+        ['Launchnodes DC outage, 14 Feb 2026', 'up to 5,267 of 7,014 for 20 epochs', '1.367 vs 3.836 ETH (36%)'],
+        ['Two controls', 'nothing found', '0.004 ETH each'],
+      ],
+      source: `${GH}/staking/README.md`,
+    },
+    receipts: [
+      { label: 'Signed run file, #47', href: `${GH}/staking/runs/incidents-2026-12-01T20-23-56-904Z.json`, note: 'every Hunyuan answer and Telegraph receipt' },
+      { label: 'Develp post-mortem (Lido forum)', href: 'https://research.lido.fi/t/post-mortem-develp-fleet-downtime-2025-02-14/9657', note: 'reported 1.323 ETH' },
+      { label: 'Incident catalogue', href: `${GH}/src/staking/incidents.ts`, note: 'write-up URLs, dates, quoted figures' },
+    ],
+    commercial: {
+      buyers: 'Staking clients and protocols that curate operators (such as Lido) and need to check a post-mortem, and the operators that publish them.',
+      price: 'Proposal, not a live price: per incident report; this run cost $0.14 of Telegraph answers plus 14 Hunyuan calls.',
+      text: 'An operator\'s reported loss can be checked against public chain data, and a first diagnosis of scope and kind comes from beacon data alone, before any write-up exists.',
+    },
+    code: [
+      { label: 'staking/README.md', href: `${GH}/staking/README.md` },
+      { label: 'src/staking/incidents.ts (catalogue, rules, scoring)', href: `${GH}/src/staking/incidents.ts` },
+      { label: 'src/scripts/validator-incidents.ts', href: `${GH}/src/scripts/validator-incidents.ts` },
+      { label: 'src/scripts/test-staking.ts (no network)', href: `${GH}/src/scripts/test-staking.ts` },
+    ],
+    worksWith: [
+      { slug: 'p2p/validator-assurance', how: 'Uses the same per-epoch aggregation and seeded network sampling code as the #45 run.' },
+    ],
+    caveats: [
+      'Telegraph news did not help: the news miners do not index Lido\'s forum, and with their answers in the prompt Hunyuan scored lower (12 / 17).',
+      'The May 2023 window fell in an inactivity leak and was read as 100% missed for everyone; the fix is in the code and tested, but the run file was not regenerated. The Fusaka/Prysm window of 4 Dec 2025 is catalogued but was not run.',
+    ],
+  },
+  {
+    slug: 'rpc-assurance',
+    company: 'p2p',
+    name: 'RPC assurance and data provider profile',
+    tagline: '26 keyless RPC endpoints on Ethereum, Base and Arbitrum, measured in signed cycles for freshness, correctness, completeness and uptime.',
+    useCases: ['#48', '#49'],
+    status: { kind: 'run', text: '7 signed cycles in rpc-assurance/runs, 30 Nov' },
+    kpis: [
+      { v: '26', k: 'keyless public endpoints measured on Ethereum (10), Base (8) and Arbitrum One (8); 16 more failed discovery', src: `${GH}/rpc-assurance/README.md` },
+      { v: '0', k: 'wrong reads: no provider dissented from the majority on any judged block, receipt, log or state read', src: `${GH}/rpc-assurance/RESULTS.md` },
+      { v: '12 of 12', k: 'answered Telegraph checks on a transaction block or a balance confirmed the provider majority; 21 checks in all, $0.18', src: `${GH}/rpc-assurance/README.md` },
+      { v: '6 of 15', k: "miner 6194's rank on transaction lookup at epoch 90, 0.973 of the leader's score", src: `${GH}/rpc-assurance/PROVIDER.md` },
+    ],
+    summary: [
+      'Each cycle measures every endpoint on block freshness (corrected for reply time), which block it calls finalized, correctness of block, receipt and state reads judged against the majority and against two archive endpoints of different operators, log completeness and `eth_getLogs` range limits, availability by error class, and latency under a small burst. Scores are pure functions, tested without the network. On a spot audit or a disagreement it asks the best-ranked Telegraph miner that is not Truvian\'s for the transaction\'s block or a wallet balance.',
+      "PROVIDER.md (#48) writes up Truvian's own on-chain miner, registration 6194, as an institutional data provider: what its six intents sell at $0.01 an answer, how the node ranks it, the ground-truth cases these runs contribute for `ONCHAIN_TX_LOOKUP_GENERAL`, and what can and cannot be shown about who buys from it.",
+    ],
+    video: null,
+    results: {
+      points: [
+        '**Failures were availability and completeness, not correctness.** 1RPC answered nothing after its usage limit in cycle 1; OnFinality (Base) answered 13.7% of calls, MeowRPC (Arbitrum) 21.8%, drpc (Ethereum) 44.5%.',
+        '**`eth_getLogs` limits differ by three orders of magnitude**: 10 blocks (Blast API, BlockRazor) to 10,000 or more (Arbitrum Foundation, MEV Blocker).',
+        '**Finality is not one number on Base**: in 2 of 7 cycles no finalized block had a majority, and two providers reported one 1,994 blocks (66 min) older than the majority\'s.',
+        "**On Arbitrum, state a minute old was refused** by PublicNode and drpc: an institution reporting at a finalized block could not use them.",
+        'The rank-1 `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL` miner answered about 69.29 billion for USDC on Ethereum, Base and Arbitrum alike, where the chains read 45.08, 4.23 and 2.54 billion.',
+        'Miner 6194, epoch 90: rank 6 of 15 on transaction lookup (0.973 of best), 7 of 12 on total supply, 12 of 15 on gas price; 181 requests served since 25 Nov (read 30 Nov).',
+      ],
+      source: `${GH}/rpc-assurance/README.md`,
+    },
+    receipts: [
+      { label: 'RESULTS.md (generated from the signed runs)', href: `${GH}/rpc-assurance/RESULTS.md`, note: 'every Telegraph check with its receipt' },
+      { label: 'Seven signed cycle files', href: `${TREE}/rpc-assurance/runs` },
+      { label: 'provider-6194.json (signed)', href: `${GH}/rpc-assurance/provider-6194.json`, note: 'node epochs 80 to 90' },
+      { label: 'Registration 6194 on the node', href: 'https://devnode.telegraphprotocol.com/api/miners/6194', note: 'active, six intents' },
+    ],
+    commercial: {
+      buyers: 'Custodians, staking providers, funds and exchanges that report balances or settle transfers from RPC data, and RPC providers proving their service.',
+      price: 'Proposal for the assurance feed, not a live price. The miner written up in PROVIDER.md sells at $0.01 an answer on Telegraph.',
+      text: 'Choosing an RPC provider on a status page misses what this measured: endpoints that rate-limit silently, refuse state at the finalized block, or disagree on finality. A signed, repeatable score lets an institution choose, and catch a provider before it serves a wrong figure.',
+    },
+    code: [
+      { label: 'rpc-assurance/ (README, results, runs)', href: `${TREE}/rpc-assurance` },
+      { label: 'rpc-assurance/PROVIDER.md (#48)', href: `${GH}/rpc-assurance/PROVIDER.md` },
+      { label: 'src/rpcAssurance/ (probe, providers, score, Telegraph check)', href: `${TREE}/src/rpcAssurance` },
+      { label: 'src/scripts/rpc-assurance.ts', href: `${GH}/src/scripts/rpc-assurance.ts` },
+      { label: 'src/scripts/provider-profile.ts', href: `${GH}/src/scripts/provider-profile.ts` },
+      { label: 'src/scripts/test-rpc-assurance.ts (no network)', href: `${GH}/src/scripts/test-rpc-assurance.ts` },
+    ],
+    worksWith: [
+      { slug: 'telegraph/onchain-miner', how: 'PROVIDER.md profiles this miner (registration 6194), and the runs\' agreed transaction blocks are ground-truth cases for its tx-lookup intent; the probe itself never asks Truvian\'s own miner.' },
+    ],
+    caveats: [
+      'Seven cycles over 43 minutes: a short series, stopped to meet the hand-off. All reads came from one client IP shared with other Truvian agents, so per-IP rate limits may be stricter than for a dedicated client.',
+      'Who buys from miner 6194 cannot be determined from the node\'s public APIs, so no outside consumption is claimed. The evaluation material has not been uploaded to the node\'s pool.',
+    ],
+  },
+];
