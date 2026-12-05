@@ -116,6 +116,7 @@ await t('ranking is deterministic and puts the named, covering, local report fir
 await t('the record sentence says what MINOCC holds, in plain words', () => {
   const site: Site = { site_no: 482259, name: 'UNNAMED 826867', sheet: 'TOWNSVILLE', locality: '16.6 KM N OF TOWNSVILLE.', latitude: '-19.110765', longitude: '146.836240', lat_udeg: -19110765, lon_udeg: 146836240, commodities: 'Au(vs)', status: 'ABANDONED MINE', size: '<0.5 TONNES', extent: '50 LONG, 4 WIDE AND 2 DEEP', recorded: '1995-08-31' };
   assert.equal(placeText('63.7KM S OF BOWEN'), '63.7 km south of Bowen');
+  assert.equal(placeText('3.0 KM ENE OF THORNBOROUGH'), '3.0 km east-north-east of Thornborough');
   assert.equal(recordLine(site), "GSQ site 482259 (Unnamed 826867, 16.6 km north of Townsville, Townsville sheet): the Geological Survey of Queensland's mineral occurrence record lists it as an abandoned mine; gold size band under 0.5 tonnes; workings 50 long, 4 wide and 2 deep (as recorded), in an entry made on 31 August 1995.");
   assert.ok(WHEN_RE.test('When was GSQ site 482259 last worked?'));
   assert.ok(WHEN_RE.test('At the time site 578739 stopped working, what was gold worth per ounce?'));
