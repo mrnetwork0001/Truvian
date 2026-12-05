@@ -83,4 +83,24 @@ export function bookIntelligence(sale: { acpJobId: string; intent: string; price
   return call('POST', '/api/intelligence/book', sale);
 }
 
+export interface LlmUse { provider: string; model: string; calls: number; promptTokens: number | null; completionTokens: number | null; totalTokens: number | null }
+
+export interface InvestigationMemo {
+  kind: 'investigation';
+  recommendation: 'PROCEED' | 'REVIEW' | 'DECLINE';
+  recommendationRule: string;
+  findings: Array<{ rule: string; severity: string; title: string; detail: string }>;
+  case: { text: string } | { error: string } | null;
+  llm: LlmUse | null;
+  cost: { telegraphUsd: number; paidRequests: number; failedRequests: number; llmTokens: number | null };
+}
+
+/** Decision investigation (Tencent #01): the agent model reads the brief, Telegraph supplies the facts, rules decide. */
+export function investigate(req: { brief: string; subject?: { entity: string; jurisdiction: string; purpose?: string } }): Promise<StoredWork<InvestigationMemo>> {
+  return call('POST', '/api/investigate', req);
+}
+
+/** The verifier's memo, with the model's extraction when the delivery was prose. */
+export type VerifiedWork = StoredWork<WorkMemo & { extraction: (LlmUse & { text: string }) | null; cost: { telegraphUsd: number; paidRequests: number; llmTokens: number | null } }>;
+
 export const memoUrl = (id: string) => `${shieldUrl()}/api/work/${id}`;

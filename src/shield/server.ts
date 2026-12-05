@@ -49,7 +49,8 @@ import { TokenFactsError } from './tokenFacts.js';
 import { registerResolveRoutes } from './resolveRoutes.js';
 import { registerCommerceRoutes } from './commerceRoutes.js';
 import { createCommerceService } from './commerce/service.js';
-import { createLedger, createWorkStore } from './commerce/store.js';
+import { createAcpBook, createLedger, createWorkStore } from './commerce/store.js';
+import { registerAcpBooksRoutes } from './acpBooksRoutes.js';
 import { registerDocsRoutes } from './docs.js';
 import { livePort } from '../platforms/core.js';
 import { parsePlatformKeys, registerPlatformRoutes } from '../platforms/routes.js';
@@ -808,6 +809,12 @@ export function buildShieldServer() {
       limiter.recordSpend(usd);
     },
     deadlineMs: 150_000,
+    save,
+  });
+
+  // The books of the recurring monitoring (#56) and investigation supply chain (#55) on ACP (./acpBooksRoutes.ts).
+  registerAcpBooksRoutes(app, {
+    book: createAcpBook(process.env.SHIELD_ACP_BOOKS_FILE ?? resolve(process.cwd(), '.shield-acp-books.json')),
     save,
   });
 

@@ -195,3 +195,104 @@ export function createLedger(file: string | null, max = 5000): Ledger {
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// The books of the recurring and supply-chain businesses on ACP (#56, #55)
+// ---------------------------------------------------------------------------
+
+/**
+ * One ACP job of Truvian's monitoring or investigation business, as the
+ * agent booked it (acp/src/books.ts): the price, what the chain says the
+ * provider received and ACP kept, a pass-through forwarded for specialists and
+ * what came back, what fulfilling it cost (Telegraph answers, the agent model,
+ * specialists hired on ACP), the outcome and how long it took.
+ */
+export interface AcpJobLine {
+  at: string;
+  useCase: '#55' | '#56';
+  offering: string;
+  acpJobId: string;
+  customer: string;
+  provider: string;
+  priceUsd: number;
+  receivedUsd: number | null;
+  acpFeeUsd: number | null;
+  passThroughUsd: number;
+  returnedUsd: number;
+  telegraphUsd: number;
+  telegraphAnswers: number;
+  modelTokens: number;
+  modelUsd: number | null;
+  subcontractUsd: number;
+  marginUsd: number;
+  outcome: 'completed' | 'rejected' | 'expired' | 'failed' | 'timeout';
+  deliveryMs: number | null;
+  txs: string[];
+  note: string;
+}
+
+export interface AcpBooksSummary {
+  jobs: number;
+  completed: number;
+  reliabilityPct: number | null;
+  customerSpendUsd: number;
+  revenueUsd: number;
+  acpFeesUsd: number;
+  telegraphUsd: number;
+  modelUsd: number;
+  subcontractUsd: number;
+  marginUsd: number;
+  marginPct: number | null;
+  meanDeliveryMs: number | null;
+}
+
+export interface AcpBook {
+  record(l: Omit<AcpJobLine, 'at'> & { at?: string }): AcpJobLine | null;
+  entries(limit?: number): AcpJobLine[];
+  summary(): { all: AcpBooksSummary; byOffering: Record<string, AcpBooksSummary> };
+}
+
+export function summarizeAcpLines(lines: AcpJobLine[]): AcpBooksSummary {
+  const done = lines.filter((l) => l.outcome === 'completed');
+  const revenue = done.reduce((t, l) => t + (l.receivedUsd ?? l.priceUsd), 0);
+  const margin = lines.reduce((t, l) => t + l.marginUsd, 0);
+  const lat = lines.map((l) => l.deliveryMs).filter((x): x is number => x !== null);
+  return {
+    jobs: lines.length,
+    completed: done.length,
+    reliabilityPct: lines.length ? Number(((done.length / lines.length) * 100).toFixed(1)) : null,
+    customerSpendUsd: r6(lines.reduce((t, l) => t + (l.outcome === 'completed' ? l.priceUsd : 0) + l.passThroughUsd - l.returnedUsd, 0)),
+    revenueUsd: r6(revenue),
+    acpFeesUsd: r6(done.reduce((t, l) => t + (l.acpFeeUsd ?? 0), 0)),
+    telegraphUsd: r6(lines.reduce((t, l) => t + l.telegraphUsd, 0)),
+    modelUsd: r6(lines.reduce((t, l) => t + (l.modelUsd ?? 0), 0)),
+    subcontractUsd: r6(lines.reduce((t, l) => t + l.subcontractUsd, 0)),
+    marginUsd: r6(margin),
+    marginPct: revenue > 0 ? Number(((margin / revenue) * 100).toFixed(1)) : null,
+    meanDeliveryMs: lat.length ? Math.round(lat.reduce((a, b) => a + b, 0) / lat.length) : null,
+  };
+}
+
+/** Booked once per ACP job id; a second booking of the same job returns null. */
+export function createAcpBook(file: string | null, max = 5000): AcpBook {
+  let items = load<AcpJobLine>(file, (e) => typeof e?.acpJobId === 'string').slice(-max);
+  const persist = persister(file);
+  return {
+    record(l) {
+      if (items.some((e) => e.acpJobId === l.acpJobId)) return null;
+      const line: AcpJobLine = { ...l, at: l.at ?? new Date().toISOString() };
+      items.push(line);
+      if (items.length > max) items = items.slice(-max);
+      persist(items);
+      return line;
+    },
+    entries(limit = 50) {
+      return items.slice(-limit).reverse();
+    },
+    summary() {
+      const byOffering: Record<string, AcpBooksSummary> = {};
+      for (const o of new Set(items.map((e) => e.offering))) byOffering[o] = summarizeAcpLines(items.filter((e) => e.offering === o));
+      return { all: summarizeAcpLines(items), byOffering };
+    },
+  };
+}

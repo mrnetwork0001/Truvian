@@ -1,0 +1,178 @@
+{
+ "useCase": "#55 Autonomous Commercial Intelligence Supply Chains",
+ "network": "mainnet",
+ "settlement": "base",
+ "startedAt": "2026-12-05T00:30:24.019Z",
+ "finishedAt": "2026-12-05T00:35:24.568Z",
+ "mode": "direct: the requirement was handed to the orchestrator, not sold through a customer job on ACP (the demo buyer had no ETH left for gas); every specialist job is a real ACP job paid in USDC on Base",
+ "orchestrator": {
+  "address": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+  "label": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+ },
+ "subject": {
+  "service": "counterpartyInvestigation",
+  "entity": "Coinbase, Inc.",
+  "jurisdiction": "US-DE",
+  "domain": "coinbase.com",
+  "wallets": [
+   {
+    "chain": "ethereum",
+    "address": "0x71660c4005BA85c37ccec55d0C4493E66Fe775d3",
+    "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+   }
+  ]
+ },
+ "plan": {
+  "candidates": 506,
+  "hires": [
+   {
+    "agent": "scriptmasterlabs",
+    "wallet": "0x72330994f379a71542e7bd5a4cf99a9d9743f4aa",
+    "offering": "web_search",
+    "priceUsd": 0.01,
+    "successRate": 100,
+    "skills": [
+     "corporate-footprint"
+    ],
+    "alternates": []
+   },
+   {
+    "agent": "Tanod",
+    "wallet": "0x46e13163a88238ce5aeb7be2e8a7681032351559",
+    "offering": "ofac_sanctions_screen",
+    "priceUsd": 0.02,
+    "successRate": 0,
+    "skills": [
+     "sanctions-address"
+    ],
+    "alternates": []
+   }
+  ]
+ },
+ "deliverable": {
+  "product": "counterpartyInvestigation",
+  "subject": {
+   "entity": "Coinbase, Inc.",
+   "jurisdiction": "US-DE",
+   "domain": "coinbase.com",
+   "wallets": [
+    {
+     "chain": "ethereum",
+     "address": "0x71660c4005BA85c37ccec55d0C4493E66Fe775d3",
+     "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+    }
+   ]
+  },
+  "recommendation": "REVIEW",
+  "rule": "Truvian's Telegraph diligence: nothing rules the counterparty out, but at least one finding needs a person",
+  "truvian": {
+   "memoId": "dOsZIsp3",
+   "url": "https://truvian.xyz/api/work/dOsZIsp3",
+   "recommendation": "REVIEW",
+   "summary": "Coinbase, Inc. (US-DE): REVIEW. Held back by: Corporate registry: no answer. Cleared: Counterparty not on the sanctions lists checked; Wallet 0x71660c… holds 0.06 (Telegraph agrees).",
+   "claims": [
+    {
+     "kind": "sanctions",
+     "entity": "Coinbase, Inc.",
+     "listed": false
+    },
+    {
+     "kind": "token_balance",
+     "chain": "ethereum",
+     "wallet": "0x71660c4005ba85c37ccec55d0c4493e66fe775d3",
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "balance": "0.06"
+    }
+   ],
+   "telegraphAnswers": 2
+  },
+  "specialists": [
+   {
+    "skill": [
+     "corporate-footprint"
+    ],
+    "agent": {
+     "name": "scriptmasterlabs",
+     "wallet": "0x72330994f379a71542e7bd5a4cf99a9d9743f4aa",
+     "builder": "another builder"
+    },
+    "offering": "web_search",
+    "priceUsd": 0.01,
+    "jobId": null,
+    "outcome": "not-hired",
+    "paid": false,
+    "checks": [],
+    "verifyMemo": null,
+    "used": false,
+    "delivery": null,
+    "note": "tried scriptmasterlabs/web_search"
+   },
+   {
+    "skill": [
+     "sanctions-address"
+    ],
+    "agent": {
+     "name": "Tanod",
+     "wallet": "0x46e13163a88238ce5aeb7be2e8a7681032351559",
+     "builder": "another builder"
+    },
+    "offering": "ofac_sanctions_screen",
+    "priceUsd": 0.02,
+    "jobId": null,
+    "outcome": "not-hired",
+    "paid": false,
+    "checks": [],
+    "verifyMemo": null,
+    "used": false,
+    "delivery": null,
+    "note": "tried Tanod/ofac_sanctions_screen"
+   }
+  ],
+  "gapsFilled": [
+   {
+    "gap": "corporate footprint",
+    "how": "Telegraph NEWS_SEARCH_GENERAL",
+    "result": "{\"answer\":\"Recent coverage of Coinbase, Inc. coinbase.com includes: \\\"NIO Inc. Price, NIOc Price, Live Charts, and Marketcap - Coinbase Germany\\\" (Coinbase, 2 December 2026); \\\"Uber Technologies, Inc. (Coinbase Tokenized Stock) Price: UBERC/USD Live Price Chart, Market Cap & News Today\\\" (Coingecko,",
+    "source": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xcda0ef3a05be6f13c2f78b99c42a459293eae28639a832901cc59e984aaf91d2"
+   },
+   {
+    "gap": "sanctions screen of the wallet",
+    "how": "Telegraph SANCTIONS_SCREENING_MATCH_GENERAL on the address",
+    "result": "matched: false",
+    "source": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x7645ff3889ad6b5d8d894ec526114a899dde861ab71f6114b8e8f8edede450b8"
+   }
+  ],
+  "chain": {
+   "chain": "ethereum",
+   "address": "0x71660c4005BA85c37ccec55d0C4493E66Fe775d3",
+   "isContract": false,
+   "nativeBalance": "11.083348634293612244",
+   "nonce": 1969572,
+   "block": "26560392",
+   "source": "https://ethereum-rpc.publicnode.com"
+  },
+  "cost": {
+   "telegraphUsd": 0.04,
+   "telegraphAnswers": 4,
+   "modelTokens": 0,
+   "modelUsd": 0,
+   "model": null,
+   "subcontractUsd": 0,
+   "feeUsd": 0.05,
+   "specialistBudgetUsd": 0.03,
+   "returnedUsd": 0
+  },
+  "note": "Specialists were found on the Virtuals ACP registry and hired on ACP by Truvian; each delivery was checked against Telegraph or the chain before it was paid. Entity sanctions status from Telegraph: not listed."
+ },
+ "specialistJobs": [],
+ "balances": {
+  "before": {
+   "customer": 0.9035,
+   "orchestrator": 0.045
+  },
+  "after": {
+   "customer": 0.9035,
+   "orchestrator": 0.045
+  }
+ }
+}

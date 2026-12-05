@@ -17,6 +17,13 @@
  * escrow receipt and the node signal, so the buyer never integrates Telegraph
  * or any provider. The sale is booked at GET /api/intelligence/ledger.
  *
+ * SELLER of "Counterparty monitoring" (use case #56, monitorSeller.ts): one
+ * job per subscriber per period; only material changes are delivered.
+ *
+ * ORCHESTRATOR of "Counterparty investigation" (use case #55, supplyChain.ts):
+ * hires specialists from other builders on ACP, checks their work against
+ * Telegraph and the chain before paying, and delivers one investigation.
+ *
  * EVALUATOR of other agents' work (Virtuals "Independent Agent Commerce
  * Evaluation"). When a job names Truvian as its evaluator, Truvian checks the
  * delivery on Shield's verifier: each claim is bought fresh from Telegraph or
@@ -31,22 +38,18 @@ import { AssetToken, type JobRoomEntry, type JobSession } from '@virtuals-protoc
 import { createAgent, log } from './agent.js';
 import { diligencePriceUsd, DILIGENCE_OFFERING, INTEL_OFFERING, intelPriceUsd, network, settlementNetwork } from './config.js';
 import { book, bookIntelligence, diligence, intelligence, memoUrl, ShieldError, verifyWork } from './shield.js';
+import { requirementOf } from './requirement.js';
+import { wallet } from './config.js';
+import { Customer } from './customer.js';
+import { monitorSeller } from './monitorSeller.js';
+import { investigate } from './shield.js';
+import { orchestrator } from './supplyChain.js';
 
 const ROLE = 'truvian';
 const done = new Set<string>();
 const once = (key: string) => (done.has(key) ? false : (done.add(key), true));
 
-/** The buyer's requirement: the first requirement message in the job room. */
-export function requirementOf(session: JobSession): Record<string, unknown> | null {
-  const m = session.entries.find((e) => e.kind === 'message' && e.contentType === 'requirement');
-  if (!m || m.kind !== 'message') return null;
-  try {
-    const v = JSON.parse(m.content) as unknown;
-    return typeof v === 'object' && v !== null ? (v as Record<string, unknown>) : { text: String(v) };
-  } catch {
-    return { text: m.content };
-  }
-}
+export { requirementOf };
 
 /** The report's memo id, from what Truvian delivered. */
 function deliveredMemo(session: JobSession): string | null {
@@ -272,9 +275,25 @@ async function asEvaluator(session: JobSession, entry: JobRoomEntry): Promise<vo
 
 async function main() {
   const agent = await createAgent('TRUVIAN');
+  const me = wallet('TRUVIAN').walletAddress;
+  const stateDir = process.env.ACP_STATE_DIR ?? new URL('../state', import.meta.url).pathname;
+  // #56: counterparty monitoring, sold per period (offering counterpartyMonitoring)
+  const monitoring = monitorSeller(agent, {
+    role: ROLE, stateFile: `${stateDir}/monitor-TRUVIAN.json`,
+    buyer: { ask: (intent, params, question) => intelligence({ intent, params, question }), investigate: (brief, subject) => investigate({ brief, subject }), memoUrl },
+  });
+  // #55: the investigation orchestrator hires specialists from other builders, paying from this wallet
+  const hirer = new Customer(agent, { role: `${ROLE}-buying`, wallet: me, capUsd: Number(process.env.ACP_SUBCONTRACT_TOTAL_CAP_USD ?? '1.00'), spendFile: `${stateDir}/spend.json` });
+  const own = new Set(['TRUVIAN', 'BUYER', 'DEMO_PROVIDER'].map((r) => process.env[`ACP_${r}_WALLET_ADDRESS`]?.trim().toLowerCase()).filter((a): a is string => !!a));
+  const investigations = orchestrator(agent, { role: ROLE, wallet: me, hirer, ownAgents: own, silentFile: `${stateDir}/silent-agents.json` });
   agent.on('entry', async (session, entry) => {
     try {
-      if (session.roles.includes('provider')) await asSeller(session, entry);
+      if (session.roles.includes('client')) { await hirer.handle(session, entry); return; } // its own purchases: judged by the orchestrator, never by asEvaluator
+      if (session.roles.includes('provider')) {
+        if (await monitoring(session, entry)) return;
+        if (await investigations(session, entry)) return;
+        await asSeller(session, entry);
+      }
       if (session.roles.includes('evaluator')) await asEvaluator(session, entry);
     } catch (err) {
       log(ROLE, `job ${session.jobId}: ${err instanceof Error ? err.stack ?? err.message : String(err)}`);
