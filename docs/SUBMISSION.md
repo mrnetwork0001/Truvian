@@ -29,6 +29,11 @@ Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engin
 | **6266** | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
 | **6267** | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
 
+**Who calls the miners besides the node's own scoring:**
+- **Steady**, another Season II entry, confirms its Solana loan rescues with 6194's transfer verification. For its first live rescue on Solana mainnet (30 Nov, tx `2Nkmhw9H…3yhH3`), the node's dispatcher called our `/transfer?chain=solana` at 08:25 and 08:27 UTC; our nginx log shows both calls.
+- **Acceptor**, another Season II entry, calls 6194's `GET /transfer` directly as one of its four Truvian checks. The other three are Shield's preflight, holdings and due diligence desks.
+- **Truvian Shield** (related party): every desk buys its onchain facts from Telegraph, and our own miner is one of the miners answering.
+
 ## Track 2: WASM
 
 | Module | What it judges | Code |
