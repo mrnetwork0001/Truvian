@@ -5,13 +5,14 @@
       "logo": true,
       "secs": 5,
       "text": "Truvian: Alibaba trade desk and the Telegraph missions",
-      "sub": "Landed cost, supplier verification and a check on Qwen's written output · use case #58 (Mission 08) and Missions 01, 04 to 07, 13 to 15"
+      "sub": "Landed cost, supplier verification and a check on Qwen's written output · use case #58 (Mission 08) and Missions 01, 04 to 07, 13 to 15",
+      "vo": "Troovian: the Alibaba trade desk and the Telegraph missions. Landed cost, supplier checks, and a check on what Kwen writes."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md",
       "zoom": 1.25,
-      "secs": 15,
+      "secs": 4,
       "caption": "Before a purchase order is signed, the desk prices each supplier quote landed: duty, origin rules, freight and FX.",
       "actions": [
         {
@@ -24,7 +25,7 @@
           "click": ".markdown-body h1"
         },
         {
-          "wait": 5000
+          "wait": 2500
         },
         {
           "scrollTo": "#user-content-method",
@@ -34,15 +35,17 @@
           "wait": 600
         },
         {
-          "caption": "Real UK and EU tariffs, rules of origin, ECB rates and the Drewry index; the importers and quotes are examples."
+          "caption": "Real UK and EU tariffs, rules of origin, ECB rates and the Drewry index; the importers and quotes are examples.",
+          "vo": "The tariffs, rates and freight index are real; the importers and quotes are examples."
         }
-      ]
+      ],
+      "vo": "Before an order is signed, the desk prices each supplier quote landed: duty, origin rules, freight and exchange rate."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md",
       "zoom": 1.25,
-      "secs": 11,
+      "secs": 4,
       "caption": "T-shirts: Vietnam's quote claims 0% duty, but the fabric is knitted in China, so the UK tariff charges 12%.",
       "actions": [
         {
@@ -53,18 +56,26 @@
           "ms": 1600
         },
         {
-          "wait": 4500
+          "wait": 2500
         },
         {
-          "caption": "The quote-only pick would have cost £3,185 more than the desk's pick, Bangladesh."
+          "caption": "The quote-only pick would have cost £3,185 more than the desk's pick, Bangladesh.",
+          "vo": "Picking on the quote alone would have cost three thousand, one hundred eighty-five pounds more than the desk's pick, Bangladesh."
+        },
+        {
+          "mark": "£3,185.19"
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "vo": "T-shirts: Vietnam quotes zero duty, but its fabric is knitted in China, so the U K tariff charges twelve percent."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Bicycles: Cambodia's 0% hides a 48.5% anti-dumping duty; the quote-only pick would have cost £19,616 more.",
       "actions": [
         {
@@ -73,14 +84,21 @@
         {
           "scrollTo": "#user-content-case-2-uk-retailer-400-hybrid-bicycles-8712003090-8712003020-consigned-from-cambodia",
           "ms": 1600
+        },
+        {
+          "mark": "£19,616.09"
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "vo": "Bicycles: Cambodia's zero percent hides a forty-eight point five percent anti-dumping duty. The quote-only pick would cost about nineteen thousand six hundred pounds more."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "E-bikes into Germany: China's quote carries 85.3% in EU duties; the quote-only pick would have cost €44,446 more.",
       "actions": [
         {
@@ -89,14 +107,21 @@
         {
           "scrollTo": "#user-content-case-3-german-importer-150-pedal-assist-e-bikes-eu-tariff-8711601000",
           "ms": 1600
+        },
+        {
+          "mark": "€44,445.68"
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "vo": "E-bikes into Germany: China's quote carries eighty-five point three percent in E U duties. Picking it would cost about forty-four thousand euros more."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/runs/2026-12-01T20-23-13-303Z/report.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Qwen, served by Alibaba, writes the buyer brief from the computed facts; it decides nothing.",
       "actions": [
         {
@@ -106,22 +131,24 @@
           "scrollTo": "#user-content-buyer-brief-written-by-qwenqwen37-plus-served-by-alibaba-via-openrouter",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Kwen, served by Alibaba, writes the buyer brief from the computed facts. It decides nothing."
     },
     {
       "kind": "term",
       "cwd": ".",
       "maxSecs": 40,
-      "hold": 5,
+      "hold": 2.5,
       "cmd": "npx tsx src/scripts/test-trade.ts 2>&1 | grep -E 'brief check|passed'; echo; jq -r '.report.cases[] | \"\\(.id): \\(.brief.writer.model) by \\(.brief.writer.provider), numbers not in the facts: \\(.brief.numbersNotInFacts | length)\"' trade/runs/2026-12-01T20-23-13-303Z/report.json",
       "show": "npx tsx src/scripts/test-trade.ts | grep -E 'brief check|passed'; jq '.report.cases[].brief.numbersNotInFacts' trade/runs/2026-12-01T20-23-13-303Z/report.json",
-      "caption": "Every number in Qwen's three briefs was found in the facts; the test shows an added number is caught."
+      "caption": "Every number in Qwen's three briefs was found in the facts; the test shows an added number is caught.",
+      "vo": "Every number in Kwen's briefs was found in the facts, and the test shows an added number is caught."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "27 Telegraph answers cost $0.27 and changed no pick; port waits set the timing and shelf prices came back null.",
       "actions": [
         {
@@ -130,14 +157,21 @@
         {
           "scrollTo": "#user-content-what-the-telegraph-answers-did-and-did-not-do",
           "ms": 1600
+        },
+        {
+          "mark": "They changed no pick in this run."
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "vo": "Twenty-seven Telegraph answers cost twenty-seven cents and changed no pick. Port waits set the timing, and shelf prices came back null."
     },
     {
       "kind": "page",
       "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xf533e6761e6151036ddb797c53edaebbb58bf2080ea938390e8642371276ad10",
       "zoom": 1.0,
-      "secs": 9,
+      "secs": 4,
       "caption": "Supplier check: the Cambodian exporter the tariff names, screened on OFAC and UN lists through Telegraph, no match.",
       "actions": [
         {
@@ -147,118 +181,73 @@
           "scrollBy": 380,
           "ms": 1400
         }
-      ]
+      ],
+      "vo": "Supplier check: the Cambodian exporter the tariff names, screened on O-FAC and U N lists through Telegraph. No match."
     },
     {
       "kind": "card",
-      "secs": 4,
+      "secs": 3,
       "text": "The Telegraph missions",
-      "sub": "Each one a product with signed records, every answer with its miner, cost and signal"
+      "sub": "Each one a product with signed records, every answer with its miner, cost and signal",
+      "vo": "The Telegraph missions. Each one is a product with signed records, and every answer has its miner, cost and signal."
     },
     {
       "kind": "page",
-      "url": "https://truvian.xyz/preflight?desk=trade",
+      "url": "https://truvian.xyz/preflight?m=XD34L63u",
       "zoom": 1.15,
-      "secs": 30,
-      "waitFor": "#submit-btn",
-      "caption": "Mission 14, live now: a token preflight on UNI, a real token, before a simulated $1,000 trade.",
+      "secs": 4,
+      "waitFor": "#sig:not(.hidden)",
+      "caption": "Mission 14, an earlier run on 5 Dec: a token preflight on UNI, a real token, before a simulated $1,000 trade.",
+      "vo": "Mission fourteen, in an earlier run on five December: a token preflight on U N I, before a simulated thousand-dollar trade.",
       "actions": [
+        {
+          "wait": 700
+        },
+        {
+          "scrollTo": "#decision",
+          "ms": 1400
+        },
         {
           "wait": 2500
         },
         {
-          "select": [
-            "#chain",
-            "ethereum"
-          ]
+          "caption": "REVIEW for $0.05: the security answer never examined the contract, so the simulated buy was not placed.",
+          "vo": "Review, for five cents. The security answer never examined the contract, so the simulated buy was not placed."
         },
         {
-          "fill": [
-            "#token",
-            "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
-          ]
-        },
-        {
-          "fill": [
-            "#pool",
-            "0x1d42064Fc4Beb5F8aAF85F4617AE8b3b5B8Bd801"
-          ]
-        },
-        {
-          "fill": [
-            "#tradeUsd",
-            "1000"
-          ]
-        },
-        {
-          "wait": 1500
-        },
-        {
-          "scrollTo": "#submit-btn",
-          "ms": 1200
-        },
-        {
-          "wait": 800
-        },
-        {
-          "caption": "Run preflight: Truvian buys the facts from Telegraph's ranked miners out of our escrow, and reads the chain itself."
-        },
-        {
-          "click": "#submit-btn"
-        },
-        {
-          "wait": 1500
-        },
-        {
-          "scrollTo": "#out",
-          "ms": 1400
-        },
-        {
-          "waitFor": "#sig:not(.hidden)",
-          "secs": 150
-        },
-        {
-          "wait": 800
-        },
-        {
-          "scrollTo": "#decision",
-          "ms": 1200
-        },
-        {
-          "caption": "The decision, with what the answers cost and how long the run took."
-        },
-        {
-          "wait": 5500
+          "wait": 3000
         },
         {
           "scrollTo": "#purchases",
           "ms": 1600
         },
         {
-          "caption": "Every answer with its miner, its cost and the node signal that proves it was bought."
+          "caption": "Every answer with its miner, its cost and the node signal that proves it was bought.",
+          "vo": "Every answer, with its miner, its cost, and the node signal that proves it was bought."
         },
         {
-          "wait": 6500
+          "wait": 3500
         },
         {
           "scrollTo": "#sig",
           "ms": 1400
         },
         {
-          "caption": "The memo is signed; Verify signature recomputes the hash and recovers the signer in this browser."
+          "caption": "The memo is signed; Verify signature recomputes the hash and recovers the signer in this browser.",
+          "vo": "The memo is signed, and Verify signature checks it in this browser."
         },
         {
-          "wait": 2500
+          "wait": 800
         },
         {
-          "click": "#sig .actions button"
+          "click": "#sig button:has-text(\"Verify signature\")"
         },
         {
-          "waitText": "checked in your browser",
+          "waitText": "valid, checked",
           "secs": 20
         },
         {
-          "wait": 5000
+          "wait": 2000
         }
       ]
     },
@@ -266,77 +255,81 @@
       "kind": "page",
       "url": "https://truvian.xyz/preflight?m=WOYbyG3x",
       "zoom": 1.15,
-      "secs": 10,
+      "secs": 4,
       "waitFor": "#sig:not(.hidden)",
       "caption": "Mission 01, listing review: the issuer matched a sanctions list, so the listing was rejected.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#decision",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission one, a listing review: the issuer matched a sanctions list, so the listing was rejected."
     },
     {
       "kind": "page",
       "url": "https://truvian.xyz/preflight?m=XmkmHrin",
       "zoom": 1.15,
-      "secs": 10,
+      "secs": 4,
       "waitFor": "#sig:not(.hidden)",
       "caption": "Mission 13, holdings proof: a claim of 300M UNI in custody was 37.75M short on chain, so it was rejected.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#decision",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission thirteen, a holdings proof: a custody claim came up thirty-seven point seven five million U N I short on chain."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/legal/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Mission 04, legal: a five-jurisdiction pack on Kraken's entities found a lapsed UAE LEI and five US filings the miners missed.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#user-content-worked-result-pack-v2-1-dec-2026-runslegal-pack-2026-12-01t20-21-27-960zjson",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission four, legal: Kraken's entities in five jurisdictions. A lapsed U A E L E I, and five U S filings the miners missed."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/conflict/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Mission 05, conflict: bought news claims checked against observed Hormuz transits, 1.71 a day against 68, for $0.053 a brief.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#user-content-worked-result-1-dec-2026-runsconflict-brief-2026-12-01t20-21-31-797zjson",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission five: bought news claims, checked against observed Hormuz transits. One point seven one a day, against sixty-eight, for about five cents a brief."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Mission 06, sites: days to impact at four example sites; Longreach gets an ACT, five days before 40 °C heat.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#user-content-run-of-1-dec-2026",
@@ -349,52 +342,57 @@
           "scrollBy": 260,
           "ms": 900
         }
-      ]
+      ],
+      "vo": "Mission six: days to impact at four example sites. Longreach gets an act decision, five days before forty degree heat."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Mission 07, consumer check: a live phishing link came out Dangerous although one miner called it safe, $0.02 a check.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#user-content-runs-of-1-dec-2026",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission seven: a live phishing link came out dangerous, although one miner called it safe. Two cents a check."
     },
     {
       "kind": "page",
       "url": "https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md",
       "zoom": 1.25,
-      "secs": 10,
+      "secs": 4,
       "caption": "Mission 15, purchase agent: a wrong stock answer held a purchase the retailer's own feed showed was available.",
       "actions": [
         {
-          "wait": 1500
+          "wait": 700
         },
         {
           "scrollTo": "#user-content-runs-of-1-dec-2026",
           "ms": 1600
         }
-      ]
+      ],
+      "vo": "Mission fifteen: a wrong stock answer held a purchase the retailer's own feed showed was available."
     },
     {
       "kind": "card",
-      "secs": 5,
+      "secs": 3.5,
       "text": "Missions 11 and 12 are in the NVIDIA walkthrough",
-      "sub": "The simulated robot fleet that buys checks mid-task, and hourly GPU power allocation on real CAISO prices"
+      "sub": "The simulated robot fleet that buys checks mid-task, and hourly GPU power allocation on real CAISO prices",
+      "vo": "Missions eleven and twelve, the simulated robot fleet and hourly G P U power allocation, are in the NVIDIA walkthrough."
     },
     {
       "kind": "card",
       "logo": true,
-      "secs": 6,
+      "secs": 4,
       "text": "truvian.xyz/preflight · github.com/mrnetwork0001/Truvian",
-      "sub": "trade/ · legal/ · conflict/ · sites/ · consumer-check/ · shopper/"
+      "sub": "trade/ · legal/ · conflict/ · sites/ · consumer-check/ · shopper/",
+      "vo": "It's all on troovian dot x y z slash preflight, with code and run records on GitHub."
     }
   ]
 }
