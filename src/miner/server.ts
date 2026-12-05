@@ -12,6 +12,7 @@ import { handleTxLookup, validateTxLookupInput } from './txLookup.js';
 import { handleTransferVerify, validateTransferInput } from './transfer.js';
 import { handleLiquidity, validateLiquidityInput } from './liquidity.js';
 import { handleBalance, handleSupply, validateBalanceInput, validateSupplyInput } from './holdings.js';
+import { handleSupplyByChain, supplyByChainRequest } from './supplyByChain.js';
 import { preloadTokenList } from './tokenList.js';
 import {
   handleSolanaBalance, handleSolanaSupply, handleSolanaTransfer, solanaBalanceCluster, solanaSupplyCluster, solanaTransferRequest,
@@ -96,6 +97,9 @@ a{color:#7db4ff;text-decoration:none}a:hover{text-decoration:underline}
   });
   app.get('/total-supply', async (req) => {
     const q = (req.query ?? {}) as Record<string, unknown>;
+    // "USDC across all chains", or breakdown=true: every chain with a verified contract, chain by chain
+    const byChain = supplyByChainRequest(q);
+    if (byChain) return handleSupplyByChain(byChain);
     const cluster = solanaSupplyCluster(q);
     return cluster ? handleSolanaSupply(validateSolanaSupplyInput(q, cluster)) : handleSupply(validateSupplyInput(q));
   });

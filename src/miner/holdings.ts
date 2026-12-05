@@ -503,7 +503,6 @@ export interface SupplyInput {
  * the token: its {key} is the token reference.
  */
 const SUPPLY_QUESTION = /^what is the current total supply of (.+?),? in whole tokens\??$/i;
-const ACROSS_CHAINS = /\b(?:across|on|over|for) (?:all|every|each) (?:the )?(?:chains?|networks?)\b|\ball[- ]chains?\b|\bmulti-?chain\b|\bcross-?chain\b/i;
 
 /**
  * The intent sends one `token` string naming the token and its chain:
@@ -514,9 +513,9 @@ const ACROSS_CHAINS = /\b(?:across|on|over|for) (?:all|every|each) (?:the )?(?:c
  * instead of read on Ethereum. An explicit `chain` parameter wins. With no
  * " on " in the text, a chain word anywhere in it counts; Ethereum otherwise.
  * A contract address written after the chain ("PYUSD on Ethereum (0x6c3e…)")
- * stays with the token. A total across chains is refused with that reason:
- * one contract is read on one chain, and a sum would add bridged supply that
- * cannot be checked here.
+ * stays with the token. A question across chains ("USDC across all chains")
+ * never reaches here: the route answers it with a chain-by-chain breakdown
+ * (src/miner/supplyByChain.ts).
  */
 export function validateSupplyInput(raw: unknown): SupplyInput {
   if (typeof raw !== 'object' || raw === null) throw new IntentError('INVALID_INPUT', 'input must be an object');
@@ -524,9 +523,6 @@ export function validateSupplyInput(raw: unknown): SupplyInput {
   const token = String(body.token ?? body.query ?? '').replace(/\s+/g, ' ').trim();
   if (!token) throw new IntentError('INVALID_INPUT', 'token is required (symbol or contract address, and its chain)');
   const asked = token.match(SUPPLY_QUESTION)?.[1] ?? token;
-  if (ACROSS_CHAINS.test(asked)) {
-    throw new IntentError('INVALID_INPUT', `"${token}" asks for a total across chains; this miner reads one token contract on one chain at a finalized block, and a sum across chains would add bridged supply it cannot check. Ask for one chain, as in "USDC on Ethereum", or give the contract address and its chain`);
-  }
   // greedy: the last " on " separates the token from its chain
   const onChain = asked.match(/^(.*\S) on (\S.*)$/i);
   let tokenText = onChain ? onChain[1]! : asked;

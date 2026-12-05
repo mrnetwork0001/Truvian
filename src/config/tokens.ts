@@ -39,6 +39,8 @@ export const KNOWN_TOKENS: Partial<Record<SupportedChain, Record<string, KnownTo
     STORJ: { address: '0xB64ef51C888972c908CFacf59B47C1AfBC0Ab8aC', decimals: 8 },
     STETH: { address: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84', decimals: 18 },
     CBETH: { address: '0xBe9895146f7AF43049ca1c1AE358B0541Ea49704', decimals: 18 },
+    // Paxos's PayPal USD, checked on-chain on 2026-12-05 (symbol PYUSD, name "PayPal USD", 6 decimals)
+    PYUSD: { address: '0x6c3ea9036406852006290770BEdFcAbA0e23A0e8', decimals: 6 },
   },
   base: {
     USDC: { address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6 },
@@ -99,4 +101,5 @@ export const KNOWN_TOKEN_NAMES: Record<string, readonly string[]> = {
   CBETH: ['Coinbase Wrapped Staked ETH'],
   ARB: ['Arbitrum'],
   OP: ['Optimism'],
+  PYUSD: ['PayPal USD'],
 };

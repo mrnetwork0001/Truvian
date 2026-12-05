@@ -10,6 +10,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { PUBLIC_RPC_TERMS, SUPPORTED_CHAINS, chainMeta, getClient, getRpcClients, type SupportedChain } from '../config/chains.js';
 import { buildServer } from '../miner/server.js';
+import { chainsWith, handleSupplyByChain, supplyByChainRequest } from '../miner/supplyByChain.js';
 import {
   contractAnswered, handleBalance, handleSupply, parseTokenRef, readText, validateBalanceInput, validateSupplyInput,
 } from '../miner/holdings.js';
@@ -607,10 +608,29 @@ async function main() {
   });
   check('a token reference splits into address, or symbol and name, and the chain after its last " on "',
     refMisses.length === 0, refMisses.map(([t]) => t).join(' | '));
-  const across = ['USDC total supply across all chains', 'USDT supply on all chains', 'PYUSD multichain supply'].map((token) => {
-    try { validateSupplyInput({ token }); return `${token}: accepted`; } catch (e: any) { return /total across chains/.test(e.message) ? null : `${token}: ${e.message}`; }
-  }).filter(Boolean);
-  check('a total across chains is refused for that reason, not as a missing symbol', across.length === 0, across.join(' | '));
+  // Across chains (Takar asked for chain -> supply on 5 Dec): a breakdown over the verified contracts, never a public-list guess
+  const across: Array<[Record<string, unknown>, string | null]> = [
+    [{ token: 'USDC total supply across all chains' }, 'USDC'],
+    [{ token: 'USDT supply on all chains' }, 'USDT'],
+    [{ token: 'PYUSD multichain supply' }, 'PYUSD'],
+    [{ token: 'What is the current total supply of PYUSD per chain, in whole tokens?' }, 'PYUSD'],
+    [{ token: 'DAI', breakdown: 'true' }, 'DAI'],
+    [{ token: 'USDC on Ethereum' }, null],
+    [{ token: 'USDC across all chains', chain: 'base' }, null],
+  ];
+  const acrossMisses = across.filter(([q, sym]) => (supplyByChainRequest(q)?.symbol ?? null) !== sym).map(([q]) => JSON.stringify(q));
+  check('an across-chains supply question becomes a chain-by-chain breakdown; one chain, or an explicit chain, stays one read',
+    acrossMisses.length === 0, acrossMisses.join(' | '));
+  const addrAcross = (() => { try { supplyByChainRequest({ token: '0x6c3ea9036406852006290770BEdFcAbA0e23A0e8 across all chains' }); return null; } catch (e) { return e; } })();
+  check('a contract address asked across chains is refused: it names one contract on one chain',
+    addrAcross instanceof IntentError && addrAcross.message.includes('one contract on one chain'), String((addrAcross as Error | null)?.message));
+  check('a breakdown reads only verified contracts: PYUSD on Ethereum and Solana, USDC on seven chains',
+    JSON.stringify(chainsWith('PYUSD')) === '["ethereum","solana"]' && chainsWith('USDC').length === 7, JSON.stringify([chainsWith('PYUSD'), chainsWith('USDC')]));
+  const pyusdByChain = await handleSupplyByChain({ token: 'PYUSD across all chains', symbol: 'PYUSD' });
+  const pyusdSum = (BigInt(pyusdByChain.breakdown[0]!.total_supply_raw) + BigInt(pyusdByChain.breakdown[1]!.total_supply_raw)).toString();
+  check('PYUSD across chains: Ethereum and Solana each read, by_chain keyed by chain, and the sum is exact',
+    Object.keys(pyusdByChain.by_chain).join() === 'ethereum,solana' && pyusdByChain.total_supply_exact === formatUnits(BigInt(pyusdSum), 6)
+      && pyusdByChain.answer.includes('counted again'), pyusdByChain.answer);
 
   // A word given alone is answered only from the verified table, since it may
   // be a name as well as a symbol: "Bitcoin on Ethereum" was answered for the
