@@ -240,6 +240,40 @@ function siteNote(m: SiteMatch, q: ParsedQuestion): string {
   return ` ${m.sameName} GSQ records carry this name; this answer uses site ${s.site_no}${nearText}${pick}.`;
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "1995-08-31" -> "31 August 1995". */
+export function longDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso;
+}
+
+const COMPASS: Record<string, string> = { N: 'north', S: 'south', E: 'east', W: 'west', NE: 'north-east', NW: 'north-west', SE: 'south-east', SW: 'south-west' };
+
+/** "16.6 KM N OF TOWNSVILLE." -> "16.6 km north of Townsville". */
+export function placeText(locality: string): string {
+  return locality.replace(/\.$/, '').replace(/(\d)(KM|M)\b/g, '$1 $2').split(/\s+/).filter(Boolean).map((w) => {
+    if (/^(KM|M)$/.test(w)) return w.toLowerCase();
+    if (COMPASS[w]) return COMPASS[w];
+    if (/^(OF|AND|THE|FROM|NEAR|ON|AT)$/.test(w)) return w.toLowerCase();
+    return /[A-Z]/.test(w) ? titled(w) : w;
+  }).join(' ');
+}
+
+/** What the GSQ record itself says about the working, in one sentence. */
+export function recordLine(s: Site): string {
+  const bits: string[] = [];
+  if (s.status) bits.push(`${/^[AEIOU]/.test(s.status) ? 'an' : 'a'} ${s.status.toLowerCase()}`);
+  if (s.size) bits.push(`gold size band ${s.size.toLowerCase().replace(/^</, 'under ').replace(/^>/, 'over ')}`);
+  if (s.extent) bits.push(`workings ${s.extent.toLowerCase().replace(/(\d)\s*m\b/g, '$1 m')} (as recorded)`);
+  const where = s.locality ? `, ${placeText(s.locality)},` : '';
+  return `GSQ site ${s.site_no} (${titled(s.name)}${where} ${titled(s.sheet)} sheet): the Geological Survey of Queensland's mineral occurrence record lists it${bits.length ? ` as ${bits.join('; ')}` : ''}${s.recorded ? `, in an entry made on ${longDate(s.recorded)}` : ''}.`;
+}
+
+/** Questions about when a working ran or closed, or the gold price then. */
+export const WHEN_RE = /\b(last worked|stopped working|stopped|clos(?:ed|ure|ing)|shut|abandoned|when was .* worked|years? worked|operat(?:ed|ing)|gold (?:price|worth)|worth per ounce|price of gold)\b/i;
+const PRICE_RE = /\b(gold (?:price|worth)|worth per ounce|price of gold|per ounce)\b/i;
+
 export function outOfScope(question: string, reason: string): ResearchAnswer {
   return {
     answer: `This miner answers questions about Queensland gold workings and mining geology from the Geological Survey of Queensland's open company exploration reports. This question is outside that scope (${reason}), so no report is returned.`,
@@ -297,6 +331,11 @@ export async function research(question: string): Promise<ResearchAnswer> {
   const covering = ranked.filter((r) => r.covers).length;
 
   const parts: string[] = [];
+  if (site) parts.push(recordLine(site));
+  if (site && WHEN_RE.test(question)) {
+    const newest = ranked.map((r) => r.hit.year).filter((y): y is number => y !== null).sort((a, b) => b - a)[0];
+    parts.push(`That record gives no year the working was last worked or closed${PRICE_RE.test(question) ? ', so the gold price at that time cannot be given from it without guessing a year' : ''}${site.status ? `; it says only that it is ${/^[AEIOU]/.test(site.status) ? 'an' : 'a'} ${site.status.toLowerCase()}` : ''}.${newest ? ` The newest open exploration report covering its location is from ${newest}.` : ''}`);
+  }
   if (match.missingSiteNo !== null) parts.push(`GSQ site ${match.missingSiteNo} is not in the mineral occurrence record, so the search is by name.`);
   const where = site ? `the ${disp} working (GSQ site ${site.site_no}, ${titled(site.sheet)} sheet)` : disp;
   if (total === 0) {

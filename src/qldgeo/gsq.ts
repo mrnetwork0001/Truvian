@@ -93,6 +93,12 @@ export interface Site {
   lat_udeg: number;
   lon_udeg: number;
   commodities: string;
+  /** MINOCC's own words, as recorded (empty when the record leaves them blank). */
+  status: string;
+  size: string;
+  extent: string;
+  /** The date the record was entered, YYYY-MM-DD from MINOCC's date_recorded (UTC). */
+  recorded: string;
 }
 
 const siteCache = new TtlCache<Site[]>(SITE_TTL_MS);
@@ -117,7 +123,7 @@ function decimal(u: number): string {
 export function minoccUrl(where: string): string {
   const q = new URLSearchParams({
     where,
-    outFields: 'site_no,occur_name,sheet_100_name,site_locality,latitude,longitude,all_commodities',
+    outFields: 'site_no,occur_name,sheet_100_name,site_locality,latitude,longitude,all_commodities,mine_status,main_occur_size_def,work_extent,date_recorded',
     returnGeometry: 'false',
     orderByFields: 'site_no',
     f: 'json',
@@ -147,6 +153,10 @@ async function minocc(where: string): Promise<Site[]> {
       lat_udeg: lat,
       lon_udeg: lon,
       commodities: String(a.all_commodities ?? ''),
+      status: String(a.mine_status ?? '').trim(),
+      size: String(a.main_occur_size_def ?? '').trim(),
+      extent: String(a.work_extent ?? '').trim(),
+      recorded: Number.isFinite(a.date_recorded) ? new Date(a.date_recorded as number).toISOString().slice(0, 10) : '',
     });
   }
   siteCache.set(url, sites);

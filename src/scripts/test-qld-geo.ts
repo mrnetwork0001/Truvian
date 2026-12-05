@@ -14,7 +14,7 @@
 import { strict as assert } from 'node:assert';
 import { parseQuestion } from '../qldgeo/question.js';
 import { goldRank, localityTown, polygonContains, udeg, type Hit, type Site } from '../qldgeo/gsq.js';
-import { names, rank } from '../qldgeo/research.js';
+import { names, placeText, rank, recordLine, WHEN_RE } from '../qldgeo/research.js';
 import { buildQldGeoMiner, clearCaches } from '../qldgeo/miner.js';
 
 let passed = 0;
@@ -96,7 +96,7 @@ await t('polygon containment, holes included', () => {
 });
 
 await t('ranking is deterministic and puts the named, covering, local report first', () => {
-  const site: Site = { site_no: 1, name: 'MOUNTAIN MAID', sheet: 'MUNGANA', locality: '5 KM W OF MUNGANA', latitude: '-17.100000', longitude: '144.100000', lat_udeg: -17100000, lon_udeg: 144100000, commodities: 'Au(m)' };
+  const site: Site = { site_no: 1, name: 'MOUNTAIN MAID', sheet: 'MUNGANA', locality: '5 KM W OF MUNGANA', latitude: '-17.100000', longitude: '144.100000', lat_udeg: -17100000, lon_udeg: 144100000, commodities: 'Au(m)', status: '', size: '', extent: '', recorded: '' };
   const box = (d: number) => ({ minx: 144100000 - d, miny: -17100000 - d, maxx: 144100000 + d, maxy: -17100000 + d });
   const hits: Hit[] = [
     { name: 'cr000003', title: 'EPM 3, BIG AREA', year: 1990, box: box(500000), commodities: ['gold'], permits: [] },
@@ -111,6 +111,15 @@ await t('ranking is deterministic and puts the named, covering, local report fir
   assert.deepEqual(order([...hits].reverse()), expected);
   assert.equal(names('MT MORGAN PROJECT', 'MOUNT MORGAN'), true);
   assert.equal(names('MOUNTAIN MAIDEN', 'MOUNTAIN MAID'), false);
+});
+
+await t('the record sentence says what MINOCC holds, in plain words', () => {
+  const site: Site = { site_no: 482259, name: 'UNNAMED 826867', sheet: 'TOWNSVILLE', locality: '16.6 KM N OF TOWNSVILLE.', latitude: '-19.110765', longitude: '146.836240', lat_udeg: -19110765, lon_udeg: 146836240, commodities: 'Au(vs)', status: 'ABANDONED MINE', size: '<0.5 TONNES', extent: '50 LONG, 4 WIDE AND 2 DEEP', recorded: '1995-08-31' };
+  assert.equal(placeText('63.7KM S OF BOWEN'), '63.7 km south of Bowen');
+  assert.equal(recordLine(site), "GSQ site 482259 (Unnamed 826867, 16.6 km north of Townsville, Townsville sheet): the Geological Survey of Queensland's mineral occurrence record lists it as an abandoned mine; gold size band under 0.5 tonnes; workings 50 long, 4 wide and 2 deep (as recorded), in an entry made on 31 August 1995.");
+  assert.ok(WHEN_RE.test('When was GSQ site 482259 last worked?'));
+  assert.ok(WHEN_RE.test('At the time site 578739 stopped working, what was gold worth per ounce?'));
+  assert.ok(!WHEN_RE.test('What GSQ company reports cover the Charters Towers goldfield?'));
 });
 
 // ------------------------------------------------------------------ live
@@ -200,11 +209,28 @@ await t('live: outside Queensland mining, a general answer labelled as model kno
     assert.deepEqual(body.sources, [], 'no sources are claimed');
     assert.equal(body.source_count, 0);
     assert.deepEqual(body.exploration, []);
-    if (body.answered_by) assert.match(body.answer, /own knowledge, without sources/);
+    if (body.answered_by) assert.match(body.answer, /own knowledge; no sources/);
     else assert.match(body.answer, /outside that scope/);
     assert.ok(body.brief.length <= 80);
   }
   if (process.env.NVIDIA_API_KEY) assert.match((await ask('Who won the 2022 football world cup?')).body.answer, /Argentina/);
+});
+
+await t('live: a site question about when it was worked says the record holds no such year, and guesses no price', async () => {
+  const { status, body } = await ask('At the time site 578739 stopped working, what was gold worth per ounce?');
+  assert.equal(status, 200);
+  assert.equal(body.site_no, 578739);
+  assert.match(body.answer, /^GSQ site 578739 \(Welcome Dick, 63\.7 km south of Bowen, Urannah sheet\)/);
+  assert.match(body.answer, /gives no year the working was last worked or closed, so the gold price at that time cannot be given/);
+  assert.ok(!/US\$|\$\d/.test(body.answer), 'no price is stated');
+});
+
+if (process.env.NVIDIA_API_KEY) await t('live: a quoted paper is answered from its Crossref record, with the DOI as the source', async () => {
+  const { body } = await ask('What does the released source establish about "Recovery Of Cellulase By HPMC-salt Precipitation: Analysis By Statistical Experimental Design."? Specifically, how many semicolon-separated author entries does that release list?');
+  assert.deepEqual(body.sources, ['https://doi.org/10.1385/abab:79:1-3:807']);
+  assert.equal(body.source_count, 1);
+  assert.match(body.answer, /\b(five|5)\b/);
+  assert.match(body.answer, /From the Crossref record for doi:10\.1385\/abab:79:1-3:807/);
 });
 
 await t('input errors are 400 with a reason', async () => {
