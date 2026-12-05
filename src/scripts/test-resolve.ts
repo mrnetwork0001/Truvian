@@ -138,7 +138,10 @@ const kSel = selectPinned(ranking, catalog, 'kalshi', ev);
 check('selection: the Kalshi-reading miner is excluded for a Kalshi market', kSel.excluded.some((e) => e.slug === 'event-kalshi-result'));
 check('selection: a miner of the routed top miner\'s operator is excluded', kSel.excluded.some((e) => e.slug === 'txlens-twin'));
 check('selection: a raw events pass-through is excluded', kSel.excluded.some((e) => e.slug === 'event-openligadb-bl1'));
-check('selection: explicit event input first, then open input', kSel.candidates.map((c) => c.slug).join(',') === 'tradewire-event-outcome-resolution,takar-outcome', kSel.candidates.map((c) => c.slug).join(','));
+check('selection: the agreed partner (pinFirst, takar-outcome) first, then explicit event input, then open input', kSel.candidates.map((c) => c.slug).join(',') === 'takar-outcome,tradewire-event-outcome-resolution', kSel.candidates.map((c) => c.slug).join(','));
+const sameOp = selectPinned(ranking, catalog.map((c) => (c.id === '20261117' ? { ...c, wallet_address: '0xAAA' } : c)), 'kalshi', ev);
+check('selection: pinFirst never overrides independence: a partner run by the routed top miner\'s operator is still excluded',
+  sameOp.excluded.some((e) => e.slug === 'takar-outcome') && !sameOp.candidates.some((c) => c.slug === 'takar-outcome'));
 check('selection: Polymarket-reading miners are excluded for a Polymarket market', selectPinned(ranking, catalog, 'polymarket', ev).excluded.some((e) => e.slug === 'event-poly-search'));
 
 // ---------- replay ----------

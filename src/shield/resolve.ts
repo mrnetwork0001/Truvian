@@ -55,6 +55,14 @@ export const RESOLVE_POLICY = {
   maxAttemptsPerOperator: 3,
   /** The node's limit on the event string */
   maxEventBytes: 256,
+  /**
+   * Miners tried first among the pinned candidates, by slug, when they pass
+   * every rule above (independent operator, not the venue's echo, price):
+   * agreed partners whose answers we want on every decision. takar-outcome is
+   * Takar Outcome (registration 6114, another Season II team's miner), agreed
+   * with its builder on 5 Dec 2026.
+   */
+  pinFirst: ['takar-outcome'] as readonly string[],
 } as const;
 
 export type MarketSource = 'kalshi' | 'polymarket' | 'manual';
@@ -385,9 +393,10 @@ export interface Selection {
  * miner run by the same operator (catalog wallet) as the node's top-ranked
  * miner, which the routed ask reaches, is not a second opinion, and miners
  * that read the market's own venue only echo it; both are left out. Then
- * miners whose input names `event`, then the most relevant to the event by
- * their own description, then score, then rank. runResolve takes at most one
- * answer per operator.
+ * the agreed partners in RESOLVE_POLICY.pinFirst, then miners whose input
+ * names `event`, then the most relevant to the event by their own
+ * description, then score, then rank. runResolve takes at most one answer
+ * per operator.
  */
 export function selectPinned(ranking: IntentRanking, catalog: CatalogEntry[], source: MarketSource, event: string): Selection {
   const sel: Selection = { epoch: ranking.epoch, routedTop: null, candidates: [], excluded: [], note: null };
@@ -414,7 +423,8 @@ export function selectPinned(ranking: IntentRanking, catalog: CatalogEntry[], so
     if (m.priceUsd > RESOLVE_POLICY.maxPinnedPriceUsd) continue;
     sel.candidates.push({ minerId: m.minerId, slug: m.slug, name: m.name, operator, rank: m.rank, score: m.score, priceUsd: m.priceUsd, input, relevance: relevance(event, s(entry?.description)) });
   }
-  sel.candidates.sort((a, b) => (a.input === b.input ? 0 : a.input === 'explicit' ? -1 : 1) || b.relevance - a.relevance || b.score - a.score || a.rank - b.rank);
+  const first = (c: Candidate) => (RESOLVE_POLICY.pinFirst.includes(c.slug) ? 0 : 1);
+  sel.candidates.sort((a, b) => first(a) - first(b) || (a.input === b.input ? 0 : a.input === 'explicit' ? -1 : 1) || b.relevance - a.relevance || b.score - a.score || a.rank - b.rank);
   return sel;
 }
 
