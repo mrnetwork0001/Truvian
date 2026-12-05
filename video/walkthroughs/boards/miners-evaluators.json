@@ -5,7 +5,8 @@
    "text": "Truvian's miners and evaluators",
    "sub": "Four miner registrations and two champion evaluators on Telegraph Season II",
    "logo": true,
-   "secs": 5
+   "secs": 5,
+   "vo": "Troovian's miners and evaluators: four miner registrations and two champion evaluators on Telegraph Season Two."
   },
   {
    "kind": "page",
@@ -26,12 +27,17 @@
      "wait": 1000
     },
     {
-     "caption": "Each route returns the exact field the node scores, such as block_number or gas_price_gwei."
+     "caption": "Each route returns the exact field the node scores, such as block_number or gas_price_gwei.",
+     "vo": "Each route returns the exact field the node scores, such as the block number, or the gas price in gwei."
+    },
+    {
+     "mark": "gas_price_gwei"
     },
     {
      "wait": 4500
     }
-   ]
+   ],
+   "vo": "Miner sixty-one ninety-four answers six on-chain intents, from fourteen E V M chains and Solana, read live over public R P C."
   },
   {
    "kind": "term",
@@ -40,7 +46,8 @@
    "maxSecs": 40,
    "hold": 10,
    "show": "curl miner.truvian.xyz/gas?chain=base; curl .../tx?chain=base&tx_hash=0x319320c1...; curl .../total-supply?chain=solana&token=EPjF...Dt1v",
-   "caption": "Live: gas on Base, a transaction lookup, and USDC's supply on Solana, each tied to the block or slot it was read at."
+   "caption": "Live: gas on Base, a transaction lookup, and USDC's supply on Solana, each tied to the block or slot it was read at.",
+   "vo": "Live: gas on Base, a transaction lookup, and U S D C's supply on Solana. Each answer is tied to the block or slot it was read at."
   },
   {
    "kind": "page",
@@ -54,15 +61,20 @@
      "secs": 40
     },
     {
+     "mark": "0.883"
+    },
+    {
      "wait": 5500
     }
-   ]
+   ],
+   "vo": "On Telegraph's explorer, sixty-one ninety-four is active, with an average score of point eight eight three, and a best rank of two."
   },
   {
    "kind": "card",
    "text": "Translation on three AI clouds",
    "sub": "6234 NVIDIA, 6266 Tencent Hunyuan, 6267 ByteDance Seed",
-   "secs": 3
+   "secs": 3,
+   "vo": "Translation, on three AI clouds: NVIDIA, Tencent Hunyuan, and ByteDance Seed."
   },
   {
    "kind": "page",
@@ -80,12 +92,14 @@
      "wait": 4000
     },
     {
-     "caption": "All three are active and translate at temperature 0, each on its own cloud."
+     "caption": "All three are active and translate at temperature 0, each on its own cloud.",
+     "vo": "All three are active, and translate at temperature zero, each on its own cloud."
     },
     {
      "wait": 4500
     }
-   ]
+   ],
+   "vo": "Sixty-two thirty-four, sixty-two sixty-six and sixty-two sixty-seven run the same translation code on NVIDIA, Hunyuan and Seed models."
   },
   {
    "kind": "term",
@@ -94,7 +108,8 @@
    "maxSecs": 60,
    "hold": 8,
    "show": "curl https://miner.truvian.xyz/{nvidia,hunyuan,seed}/translate?text=...&target_language=Spanish",
-   "caption": "Live: one sentence into Spanish through each of the three miners, with the model that answered."
+   "caption": "Live: one sentence into Spanish through each of the three miners, with the model that answered.",
+   "vo": "Live: one sentence into Spanish through each of the three miners, with the model that answered."
   },
   {
    "kind": "term",
@@ -103,7 +118,8 @@
    "maxSecs": 20,
    "hold": 11,
    "show": "columns from nvidia/econ/README.md, results of 30 Nov",
-   "caption": "Seed scored best. Nemotron 3.5 Super reached 98% of it at about a quarter of the cost per 1,000 tasks."
+   "caption": "Seed scored best. Nemotron 3.5 Super reached 98% of it at about a quarter of the cost per 1,000 tasks.",
+   "vo": "From our run of the thirtieth of November: Seed scored best. Nemotron Super reached ninety-eight percent of it, at about a quarter of the cost per thousand tasks."
   },
   {
    "kind": "term",
@@ -112,12 +128,13 @@
    "maxSecs": 30,
    "hold": 9,
    "show": "curl https://devnode.telegraphprotocol.com/leaderboard/miners | (Truvian's rows)",
-   "caption": "Live from the node's leaderboard: each ranked Truvian miner this epoch, with the rank-1 score beside it."
+   "caption": "Live from the node's leaderboard: each ranked Truvian miner this epoch, with the rank-1 score beside it.",
+   "vo": "Read live from the node's leaderboard: each ranked Troovian miner this epoch, with the rank-one score beside it."
   },
   {
    "kind": "page",
    "url": "https://anjoman.ai/dashboard/explore/miners/6267",
-   "secs": 8,
+   "secs": 12,
    "settle": 300,
    "caption": "On the explorer, Seed 6267 is active with an average score of 0.997 and a best rank of 1.",
    "actions": [
@@ -126,15 +143,27 @@
      "secs": 40
     },
     {
-     "wait": 5500
+     "mark": "0.997"
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "On 5 Dec, epochs 119 to 123, Seed 6267 ranked first or second of 9 on translation, and Hunyuan 6266 third.",
+     "vo": "On the fifth of December, across epochs one nineteen to one twenty-three, Seed ranked first or second of nine on translation, and Hunyuan third."
+    },
+    {
+     "wait": 4500
     }
-   ]
+   ],
+   "vo": "On the explorer, Seed sixty-two sixty-seven is active, with an average score of point nine nine seven, and a best rank of one."
   },
   {
    "kind": "card",
    "text": "Evaluators: which miner's answer is better",
    "sub": "312 SMART_CONTRACT_AUDIT, 316 CORPORATE_REGISTRY_LOOKUP",
-   "secs": 3
+   "secs": 3,
+   "vo": "Evaluators decide which miner's answer is better. Ours covered smart contract audits and corporate registry lookups."
   },
   {
    "kind": "page",
@@ -152,18 +181,24 @@
      "ms": 1800
     },
     {
-     "caption": "LoRA adapters on Telegraph's MiniCheck model: 79.31% of 29 hidden pairs, and 76.67% of 30."
+     "caption": "LoRA adapters on Telegraph's MiniCheck model: 79.31% of 29 hidden pairs, and 76.67% of 30.",
+     "vo": "They are LoRA adapters on Telegraph's MiniCheck model: seventy-nine percent of twenty-nine hidden pairs, and nearly seventy-seven percent of thirty."
+    },
+    {
+     "mark": "79.31%"
     },
     {
      "wait": 5000
     },
     {
-     "caption": "On 2 Dec both seats went to another team's challengers. An evaluator never scores our own miner."
+     "caption": "On 2 Dec both seats went to another team's challengers. An evaluator never scores our own miner.",
+     "vo": "On the second of December, both seats went to another team's challengers. An evaluator never scores our own miner."
     },
     {
      "wait": 5000
     }
-   ]
+   ],
+   "vo": "Three twelve and three sixteen were Telegraph's champion evaluators from the twenty-ninth of November to the second of December."
   },
   {
    "kind": "page",
@@ -179,12 +214,14 @@
      "ms": 1500
     },
     {
-     "caption": "Promoted as the first champion for SMART_CONTRACT_AUDIT on the new foundation, at 79.31% on 29 pairs."
+     "caption": "Promoted as the first champion for SMART_CONTRACT_AUDIT on the new foundation, at 79.31% on 29 pairs.",
+     "vo": "Promoted as the first champion for smart contract audits on the new foundation, at seventy-nine percent on twenty-nine pairs."
     },
     {
      "wait": 5000
     }
-   ]
+   ],
+   "vo": "The node's own record for three twelve."
   },
   {
    "kind": "page",
@@ -201,12 +238,14 @@
      "wait": 4500
     },
     {
-     "caption": "Each is checked against archive RPC reads before upload. 42 preference pairs went to SLA_COMPLIANCE_GENERAL."
+     "caption": "Each is checked against archive RPC reads before upload. 42 preference pairs went to SLA_COMPLIANCE_GENERAL.",
+     "vo": "Each is checked against archive R P C reads before upload. Forty-two preference pairs went to the S L A compliance intent."
     },
     {
      "wait": 5000
     }
-   ]
+   ],
+   "vo": "Evaluation material: six truth-source descriptors, free keyless A P Is the node can use as ground truth."
   },
   {
    "kind": "page",
@@ -218,19 +257,22 @@
      "wait": 5000
     },
     {
-     "caption": "Honest limit: by 25 Nov no request from the node had reached it. Eligible is not the same as used."
+     "caption": "Honest limit: by 25 Nov no request from the node had reached it. Eligible is not the same as used.",
+     "vo": "The honest limit: by the twenty-fifth of November, no request from the node had reached it. Eligible is not the same as used."
     },
     {
      "wait": 5000
     }
-   ]
+   ],
+   "vo": "Live: Troovian's truth API gives U S D C's supply on Base only when two R P C providers agree."
   },
   {
    "kind": "card",
    "text": "truvian.xyz/docs/miner  ·  truvian.xyz/docs/evaluators",
    "sub": "github.com/mrnetwork0001/Truvian: telegraph/, evaluator/, nvidia/econ/",
    "logo": true,
-   "secs": 5
+   "secs": 5,
+   "vo": "The miners and evaluators are documented on troovian dot x y z, with the code on GitHub."
   }
  ]
 }
