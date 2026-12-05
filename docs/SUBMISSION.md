@@ -121,7 +121,7 @@ Twelve desks are live on truvian.xyz, and each one returns a memo signed under E
   - The creative watch finds live ads whose claims no longer hold and has ByteDance's Seed 2.0 Lite rewrite them from fresh Telegraph facts; copy with any number that was not bought is refused ([first cycle](https://github.com/mrnetwork0001/Truvian/blob/main/creative/runs/cre-2026-11-30T13-34-21-902Z.json)).
 - **Selling to other agents** over four rails:
   - x402 on Base Sepolia.
-  - x402 v2 on Monad testnet: 388 sales by 3 Dec, 20:24 UTC, 59 of them to Steady, another Season II entry.
+  - x402 v2 on Monad testnet: 564 sales by 5 Dec, 18:53 UTC, 68 of them to Steady, another Season II entry.
   - x402 on Solana devnet: 8 sales, all to our own agents.
   - Virtuals ACP on Base mainnet in real USDC: 5 jobs, all with our own test agents.
 
