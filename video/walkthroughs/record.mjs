@@ -1,6 +1,9 @@
 // Records one walkthrough from a storyboard: a real browser driven through live
 // pages, records and live runs, with one caption line per shot (black and
-// off-white, sentence case). Output: out/<name>.mp4 (1920x1080, H.264).
+// off-white, sentence case). Output: out/<name>.mp4, 3840x2160 H.264 (UHD=0 for
+// 1920x1080). The page is laid out at 1920x1080 and drawn at twice the pixel
+// density, so 4K is real detail, not an upscale: frames come straight from
+// Chromium's screencast (JPEG q95), not Playwright's 1 Mbps VP8 recorder.
 //   node record.mjs boards/<name>.json
 // Narration: a shot's "vo" is spoken with its caption, and an action's "vo" with
 // the caption that action sets (ElevenLabs, voice.mjs). A new caption waits for
@@ -22,6 +25,7 @@ const ROOT = resolve(HERE, '../..');
 const board = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const name = basename(process.argv[2], '.json');
 const W = 1920, H = 1080;
+const SCALE = process.env.UHD === '0' ? 1 : 2, VW = W * SCALE, VH = H * SCALE, FPS = 30;
 const CHROME = process.env.CHROME_PATH ?? `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 
 // Secret values from .env never reach the screen
@@ -82,15 +86,41 @@ const scoreFile = vo.size && !process.env.NO_SCORE ? await voScore() : null;
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const tmp = resolve(HERE, `out/.tmp-${name}`);
 rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
-const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: tmp, size: { width: W, height: H } }, colorScheme: 'light' });
+const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, colorScheme: 'light' });
 // A black veil over every new document until it has settled, then it fades.
 await ctx.addInitScript(({ BG }) => {
-  const v = document.createElement('div'); v.id = '__veil';
-  v.style.cssText = `position:fixed;inset:0;background:${BG};z-index:2147483646;opacity:1;transition:opacity .45s ease;pointer-events:none`;
-  document.documentElement.appendChild(v);
+  // The init script can run before <html> exists (GitHub pages showed unveiled
+  // for a second or two): wait for it rather than fail silently.
+  const add = () => {
+    if (!document.documentElement) return void setTimeout(add, 0);
+    if (document.getElementById('__veil')) return;
+    const v = document.createElement('div'); v.id = '__veil';
+    v.style.cssText = `position:fixed;inset:0;background:${BG};z-index:2147483646;opacity:1;transition:opacity .45s ease;pointer-events:none`;
+    document.documentElement.appendChild(v);
+  };
+  add();
 }, { BG });
 const page = await ctx.newPage();
+
+// Capture: every screencast frame at full device resolution, laid on a constant
+// 30 fps timeline (a frame is repeated until the next one arrives), encoded on
+// the fly by the hardware encoder at high quality; the final encode is x264.
+const capFile = resolve(tmp, 'capture.mp4');
+const cap = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', 'pipe:0',
+  '-vf', `scale=${VW}:${VH}:flags=lanczos,format=yuv420p`, '-c:v', 'h264_videotoolbox', '-q:v', '80', '-allow_sw', '1', capFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+const capDone = new Promise((r) => cap.on('close', r));
+let lastFrame = execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', `color=c=${BG.replace('#', '0x')}:s=${VW}x${VH}`, '-frames:v', '1', '-f', 'image2', '-c:v', 'mjpeg', '-q:v', '2', 'pipe:1']);
+let framesOut = 0;
+const cdp = await ctx.newCDPSession(page);
 const T0 = Date.now();
+const fillTo = (tms) => { const n = Math.floor(((tms - T0) * FPS) / 1000); while (framesOut < n) { cap.stdin.write(lastFrame); framesOut++; } };
+cdp.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
+  cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+  const ts = metadata?.timestamp ? metadata.timestamp * 1000 : Date.now();
+  fillTo(Math.abs(ts - Date.now()) < 2000 ? ts : Date.now());
+  lastFrame = Buffer.from(data, 'base64');
+});
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: VW, maxHeight: VH, everyNthFrame: 1 });
 const spoken = []; // { t (ms from video start), file }
 let voEnd = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -245,13 +275,14 @@ for (const s of board.shots) {
   await waitVo();
 }
 await sleep(600);
-const vid = page.video();
+await cdp.send('Page.stopScreencast').catch(() => {});
+fillTo(Date.now()); cap.stdin.end(); await capDone;
 await ctx.close(); await browser.close(); server.close();
-const webm = await vid.path();
+console.log(`[${name}] captured ${framesOut} frames at ${VW}x${VH}`);
 mkdirSync(resolve(HERE, 'out'), { recursive: true });
 const mp4 = resolve(HERE, `out/${name}.mp4`);
 const silent = spoken.length ? resolve(tmp, 'silent.mp4') : mp4;
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent]);
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', capFile, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', SCALE > 1 ? '18' : '20', '-profile:v', 'high', '-level', SCALE > 1 ? '5.1' : '4.1', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent]);
 if (spoken.length) {
   // Voice lines at the moments they were spoken; the score under them, ducked
   // whenever the narrator speaks; the mix brought to -14 LUFS.
