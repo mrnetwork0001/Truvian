@@ -28,6 +28,7 @@ Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engin
 | **6234** | `LANGUAGE_TRANSLATION_GENERAL` on two NVIDIA models: Nemotron 3.5 Bolt names the source language, Nemotron 3.5 Super 120B translates (Riva Translate 4B until 1 Dec) | `src/nvidia/`, descriptor `telegraph/truvian-nvidia-miner.yaml`, benchmark `nvidia/README.md` |
 | **6266** | `LANGUAGE_TRANSLATION_GENERAL` on Tencent Hunyuan HY-MT2 7B, registered 1 Dec | same code, `TRANSLATE_BACKEND=hunyuan`, descriptor `telegraph/truvian-hunyuan-miner.yaml` |
 | **6267** | `LANGUAGE_TRANSLATION_GENERAL` on ByteDance Seed 2.0 Lite, registered 1 Dec | same code, `TRANSLATE_BACKEND=seed`, descriptor `telegraph/truvian-seed-miner.yaml` |
+| **6349** | `RESEARCH_QUERY_GENERAL` for Queensland gold workings: the GSQ site record and its open company exploration reports; quoted papers from Crossref; other questions from NVIDIA Nemotron, labelled. Active since 5 Dec (third validation, 4 of 5 graded answers passed); listed by Gold Rush (another team's app) as a specialist | `src/qldgeo/`, descriptor `telegraph/truvian-qld-geo-miner.yaml` |
 
 **Ranks:** On the node's leaderboard on 5 Dec (epochs 119 to 123), Seed 6267 ranked first or second of 9 miners on `LANGUAGE_TRANSLATION_GENERAL` every epoch (first in epochs 120 and 123, score 0.997) and Hunyuan 6266 third every epoch; 6234 is not ranked yet. In the same epochs 6194 ranked first to third on transaction lookup (first in epoch 119, of 10). Ranks move each hourly epoch: https://devnode.telegraphprotocol.com/leaderboard/miners
 
@@ -194,7 +195,7 @@ curl -X POST https://truvian.xyz/api/preflight -H 'content-type: application/jso
 - Telegraph payer ledger: https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055
 - Sales with both receipts: https://truvian.xyz/monad/v1/ledger, https://truvian.xyz/api/business
 - Acceptor job 10, every transaction: https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job
-- Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234, https://devnode.telegraphprotocol.com/api/miners/6266, https://devnode.telegraphprotocol.com/api/miners/6267
+- Miners on the node: https://devnode.telegraphprotocol.com/api/miners/6194, https://devnode.telegraphprotocol.com/api/miners/6234, https://devnode.telegraphprotocol.com/api/miners/6266, https://devnode.telegraphprotocol.com/api/miners/6267, https://devnode.telegraphprotocol.com/api/miners/6349
 - Evaluators (champions 29 Nov to 2 Dec): https://anjoman.ai/dashboard/explore/wasm/312, https://anjoman.ai/dashboard/explore/wasm/316
 - Judges' table, with a run, check, break and reproduce step for each part: https://github.com/mrnetwork0001/Truvian#readme
 

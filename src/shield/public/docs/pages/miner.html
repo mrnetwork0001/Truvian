@@ -1,5 +1,5 @@
 <h1>The <span class="accent">miners.</span></h1>
-<p class="lead"><strong>Truvian runs four Telegraph miner registrations: 6194 (6180 until 25 Nov) answers six onchain intents from direct chain reads, with exact figures and no guesses, and 6234, 6266 and 6267 translate on NVIDIA, Tencent Hunyuan and ByteDance Seed models.</strong> 6194 runs at <a href="https://miner.truvian.xyz">miner.truvian.xyz</a>; the node sends it questions and scores its answers against a reference each epoch.</p>
+<p class="lead"><strong>Truvian runs five Telegraph miner registrations: 6194 (6180 until 25 Nov) answers six onchain intents from direct chain reads, with exact figures and no guesses; 6234, 6266 and 6267 translate on NVIDIA, Tencent Hunyuan and ByteDance Seed models; and 6349 answers research questions about Queensland gold workings.</strong> 6194 runs at <a href="https://miner.truvian.xyz">miner.truvian.xyz</a>; the node sends it questions and scores its answers against a reference each epoch.</p>
 
 <h2 id="intents">What it answers</h2>
 <div class="tw"><table>
@@ -60,3 +60,6 @@
 
 <div class="callout"><span class="ck">Updated 5 Dec</span>On the node's leaderboard on 5 Dec (epochs 119 to 123), Seed 6267 ranked first or second of 9 miners on translation every epoch (first in epochs 120 and 123, score 0.997) and Hunyuan 6266 third every epoch; 6234 is not ranked yet. In the same epochs 6194 ranked first to third on transaction lookup. Ranks move every hourly epoch; earlier epochs on 5 Dec had both translation miners in the bottom half. Read them at <a href="https://devnode.telegraphprotocol.com/leaderboard/miners">the node's leaderboard</a>.</div>
 
+<h2 id="qldgeo">Queensland gold research (6349)</h2>
+<p>Registration <a href="https://devnode.telegraphprotocol.com/api/miners/6349">6349</a> serves <code>RESEARCH_QUERY_GENERAL</code> at <code>miner.truvian.xyz/qld-geo/research</code> (<code>src/qldgeo/</code>). A question about a Queensland gold working gets what the Geological Survey of Queensland's site record holds (status, gold size band, extent of workings, date of entry) and its open company exploration reports, most relevant first, each with its link. Asked a year the record does not hold, such as when a working closed, it says so and guesses no price. A question quoting a paper is answered from its Crossref record; any other question gets a direct answer from NVIDIA Nemotron, labelled as the model's own knowledge.</p>
+<p>The node rejected it twice on 5 Dec: first for empty replies to general questions (0 of 5), then for guessed and short answers (1 of 5). The third version passed with 4 of 5. Gold Rush, another team's app, lists it among its specialists.</p>
