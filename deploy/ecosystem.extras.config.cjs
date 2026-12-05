@@ -41,6 +41,19 @@ module.exports = {
       autorestart: true,
     },
     {
+      // Queensland gold and mining geology reports for RESEARCH_QUERY_GENERAL
+      // (src/qldgeo): GSQ open company exploration reports, keyless. Built for
+      // Gold Rush and any app. Served at https://miner.truvian.xyz/qld-geo/
+      // (deploy/nginx-miner.conf; telegraph/truvian-qld-geo-miner.yaml).
+      name: 'truvian-qld-geo-miner',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/qldgeo/miner.ts',
+      env: { QLD_GEO_MINER_PORT: 8805, QLD_GEO_MINER_HOST: '127.0.0.1' },
+      instances: 1,
+      autorestart: true,
+    },
+    {
       // The DeFi watch agent: one cycle every two hours, each answer bought
       // through the Monad gateway and checked against the chain. Reports go
       // to monad/runs/.

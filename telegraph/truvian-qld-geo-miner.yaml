@@ -1,0 +1,150 @@
+version: "1"
+kind: miner
+slug: truvian-qld-geo-reports
+protocol: generic
+name: Truvian Queensland Gold and Mining Geology Reports
+base_url: https://miner.truvian.xyz/qld-geo
+description: >-
+  Queensland gold mines and mining geology: for a historical gold working,
+  goldfield or town named as the Geological Survey of Queensland records it
+  (or its GSQ site number), lists the GSQ's open company exploration reports
+  (CR series, CC BY 4.0) whose title names the working or whose mapped area
+  covers its location in the GSQ mines and mineral occurrence record, read
+  live at request time. Each report comes with its CR number, title,
+  exploration permit, reporting holder, year, minerals and a link to its GSQ
+  Open Data Portal page, most relevant first (named and over the site, then
+  the most local). Gold Rush and other apps can show the structured rows
+  (exploration[], record_type company_report) beside the answer. Catalogue
+  records only: production, owners and closure are not read from the
+  reports. A working with no report is said plainly; questions outside
+  Queensland geology and mining get an empty result.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The question may be at most 256 bytes.
+    param: question
+    property: length
+    value_num: 256
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /research
+    external_path: /research
+    method: GET
+    intents: [RESEARCH_QUERY_GENERAL]
+    description: >-
+      RESEARCH_QUERY_GENERAL for Queensland gold workings and mining geology.
+      Pass the question as ?question=, for example "Tell me about the
+      Mountain Maid gold mine (site 42091) near Mungana, Queensland" or "GSQ
+      company reports for the Palmer River goldfield". Returns a one-paragraph
+      answer naming the working and the number of GSQ company exploration
+      reports found, the most relevant reports with their GSQ links, a brief,
+      the sources and their count, and structured rows. HTTP 400 for a missing
+      or too-long question, 502 when the GSQ services do not answer.
+    params:
+      query:
+        required:
+          - name: question
+            type: string
+            intents: [RESEARCH_QUERY_GENERAL]
+            description: >-
+              The research question, verbatim, 1 to 256 bytes, naming a
+              Queensland gold working, goldfield or town, or a GSQ site number.
+
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      minLength: 1
+      maxLength: 256
+      description: >-
+        A question naming a Queensland gold working, goldfield or town, or a
+        GSQ site number, e.g. "Tell me about the Mount Morgan gold mine (site
+        494270)" or "Exploration reports for Croydon gold workings".
+  required: [question]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: One paragraph naming the working, the number of GSQ company reports found and the most relevant reports with their links; says plainly when none is found.
+    brief:
+      type: string
+      maxLength: 80
+      description: The number of reports found for the working, in one line.
+    sources:
+      type: array
+      items:
+        type: string
+      description: GSQ Open Data Portal pages of the listed reports, then the GSQ mineral occurrence query that located the working.
+    source_count:
+      type: integer
+      minimum: 0
+    in_scope:
+      type: boolean
+      description: False when the question is not about Queensland geology or mining.
+    site_no:
+      type: integer
+      description: The GSQ mineral occurrence site number of the working, when one was matched.
+    company_reports_found:
+      type: integer
+      minimum: 0
+    company_reports_naming_working:
+      type: integer
+      minimum: 0
+    exploration:
+      type: array
+      description: The most relevant reports, at most 10.
+      items:
+        type: object
+        properties:
+          record_type: { type: string, enum: [company_report] }
+          record_id: { type: string, description: "GSQ report identifier, e.g. CR020747" }
+          cr_number: { type: integer }
+          title: { type: string }
+          year: { type: [integer, "null"] }
+          holder: { type: [string, "null"], description: The reporting holder as the portal records it. }
+          tenure: { type: [string, "null"], description: "Exploration permits, e.g. EPM 3997" }
+          report_type: { type: [string, "null"] }
+          commodities: { type: array, items: { type: string } }
+          relation: { type: string, description: "contains_site_point, or how the report matched in words" }
+          source_url: { type: string }
+          api_url: { type: string }
+  required: [answer, brief, sources, source_count]
+
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /research
+    input:
+      question:
+        from: question
+        how: The research question, verbatim.
+    output:
+      answer: { path: answer }
+      source_count: { path: source_count }
+      sources: { path: sources }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - RESEARCH_QUERY_GENERAL
