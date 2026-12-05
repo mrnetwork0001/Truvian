@@ -1,0 +1,851 @@
+{
+ "useCase": "#56 Recurring Intelligence Businesses on ACP",
+ "network": "mainnet",
+ "settlement": "base",
+ "startedAt": "2026-12-05T08:37:39.804Z",
+ "finishedAt": "2026-12-05T08:52:45.078Z",
+ "cadence": {
+  "cycles": 2,
+  "fromPeriod": 2,
+  "minutesBetween": 10,
+  "shareMinutes": 30
+ },
+ "customer": {
+  "address": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+  "label": "Truvian Demo Buyer (our own test customer)"
+ },
+ "desk": {
+  "address": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+  "label": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+ },
+ "offering": {
+  "name": "counterpartyMonitoring",
+  "listedOnRegistry": false,
+  "priceUsd": 0.02
+ },
+ "subscriptions": [
+  {
+   "subscriptionId": "demo-buyer:exchange-risk",
+   "watch": [
+    {
+     "entity": "Garantex Europe OU",
+     "jurisdiction": "Estonia",
+     "role": "counterparty"
+    }
+   ]
+  },
+  {
+   "subscriptionId": "demo-buyer:venue-kraken",
+   "watch": [
+    {
+     "entity": "Payward, Inc.",
+     "jurisdiction": "United States",
+     "role": "counterparty"
+    }
+   ]
+  },
+  {
+   "subscriptionId": "demo-buyer:treasury-partners",
+   "watch": [
+    {
+     "entity": "Circle Internet Financial, LLC",
+     "jurisdiction": "United States",
+     "role": "supplier"
+    },
+    {
+     "entity": "Garantex Europe OU",
+     "jurisdiction": "Estonia",
+     "role": "counterparty"
+    }
+   ]
+  }
+ ],
+ "balances": {
+  "before": {
+   "buyer": 0.9235,
+   "seller": 0.345
+  },
+  "after": {
+   "buyer": 0.8095,
+   "seller": 0.453
+  }
+ },
+ "deliveries": {
+  "83168": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:exchange-risk",
+   "period": 2,
+   "baseline": true,
+   "comparedWithPeriod": null,
+   "materialChanges": [
+    {
+     "company": "Garantex Europe OU",
+     "severity": "act",
+     "kind": "sanctioned",
+     "investigate": true,
+     "text": "Garantex Europe OU (counterparty, Estonia) is on a sanctions list: GARANTEX EUROPE OU | OFAC SDN entry 36025 | programme CYBER4, RUSSIA-EO14024 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36025. Stop payments and new business until a person reviews it.",
+     "investigation": {
+      "memoId": "PBOtDDff",
+      "url": "https://truvian.xyz/api/work/PBOtDDff",
+      "recommendation": "REVIEW",
+      "reused": false
+     }
+    }
+   ],
+   "noChange": [],
+   "status": [
+    {
+     "company": "Garantex Europe OU",
+     "sanctioned": true,
+     "registryActive": null,
+     "legalName": null,
+     "sanctionsCheckedAt": "2026-12-05T08:38:42.308Z",
+     "registryCheckedAt": "2026-12-05T08:38:44.887Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Garantex Europe OU",
+     "fact": "sanctions",
+     "boughtByThisJob": true,
+     "minerId": "6347",
+     "receipt": "0xd10445847c8d4332e2e5b63956f3d51cb8e1668cb18cfdaaf0513c274cce14fd",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9091edffc05b451ab114983f1948308a6ae0222b014dd485eefba9ac215d6d8f",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "registry",
+     "boughtByThisJob": true,
+     "minerId": null,
+     "receipt": null,
+     "signal": null,
+     "costUsd": null,
+     "error": "http 400: {\"message\":\"Payment was rejected: insufficient escrow for delivery: unbilled=28800000 μUSDC + price=15000000 μUSDC > balance=42000000 μUSDC\",\"error\":\"Bad Request\",\"statusCode\":400}"
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0.01,
+    "telegraphAnswers": 2,
+    "modelTokens": 1097,
+    "modelUsd": 0.00072,
+    "model": "tencent/hy4",
+    "subcontractUsd": 0
+   },
+   "note": "First period of this subscription: the state found is the baseline, so only what already needs action is listed. Later periods list only what changed."
+  },
+  "83169": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:venue-kraken",
+   "period": 2,
+   "baseline": true,
+   "comparedWithPeriod": null,
+   "materialChanges": [],
+   "noChange": [
+    "Payward, Inc."
+   ],
+   "status": [
+    {
+     "company": "Payward, Inc.",
+     "sanctioned": false,
+     "registryActive": true,
+     "legalName": "PAYWARD, INC.",
+     "sanctionsCheckedAt": "2026-12-05T08:39:41.860Z",
+     "registryCheckedAt": "2026-12-05T08:39:50.730Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Payward, Inc.",
+     "fact": "sanctions",
+     "boughtByThisJob": true,
+     "minerId": "6347",
+     "receipt": "0x6cfdad7c42a2852e68dbdf6ec3f91a53e0130e130787f7df67e531d20043aaf5",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1452801a31d5d2ba131fca5deba0c0d048cbb1d186405ae645192dd893b0ef30",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Payward, Inc.",
+     "fact": "registry",
+     "boughtByThisJob": true,
+     "minerId": "6255",
+     "receipt": "0xc0a55f3e7cb41e84ebafdfb9987c0eea155a2113c00af2e5c0eda12b9cd3bb01",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x92c778418ceba6bf062c16a03e9af16a3b82607a4d4ab3ad0aea674afd62fd53",
+     "costUsd": 0.01,
+     "error": null
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0.02,
+    "telegraphAnswers": 2,
+    "modelTokens": 0,
+    "modelUsd": 0,
+    "model": null,
+    "subcontractUsd": 0
+   },
+   "note": "First period of this subscription: the state found is the baseline, so only what already needs action is listed. Later periods list only what changed."
+  },
+  "83170": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:treasury-partners",
+   "period": 2,
+   "baseline": true,
+   "comparedWithPeriod": null,
+   "materialChanges": [
+    {
+     "company": "Garantex Europe OU",
+     "severity": "act",
+     "kind": "sanctioned",
+     "investigate": true,
+     "text": "Garantex Europe OU (counterparty, Estonia) is on a sanctions list: GARANTEX EUROPE OU | OFAC SDN entry 36025 | programme CYBER4, RUSSIA-EO14024 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36025. Stop payments and new business until a person reviews it.",
+     "investigation": {
+      "memoId": "jvikcv1Y",
+      "url": "https://truvian.xyz/api/work/jvikcv1Y",
+      "recommendation": "DECLINE",
+      "reused": false
+     }
+    },
+    {
+     "company": "Garantex Europe OU",
+     "severity": "act",
+     "kind": "registry-inactive",
+     "investigate": true,
+     "text": "Garantex Europe OU (counterparty, Estonia) is not active in its corporate registry. A contract or payment may go to an entity that cannot perform.",
+     "investigation": {
+      "memoId": "jvikcv1Y",
+      "url": "https://truvian.xyz/api/work/jvikcv1Y",
+      "recommendation": "DECLINE",
+      "reused": false
+     }
+    }
+   ],
+   "noChange": [
+    "Circle Internet Financial, LLC"
+   ],
+   "status": [
+    {
+     "company": "Circle Internet Financial, LLC",
+     "sanctioned": false,
+     "registryActive": true,
+     "legalName": "CIRCLE INTERNET FINANCIAL, LLC",
+     "sanctionsCheckedAt": "2026-12-05T08:40:38.915Z",
+     "registryCheckedAt": "2026-12-05T08:40:48.911Z"
+    },
+    {
+     "company": "Garantex Europe OU",
+     "sanctioned": true,
+     "registryActive": false,
+     "legalName": null,
+     "sanctionsCheckedAt": "2026-12-05T08:38:42.308Z",
+     "registryCheckedAt": "2026-12-05T08:41:21.622Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Circle Internet Financial, LLC",
+     "fact": "sanctions",
+     "boughtByThisJob": true,
+     "minerId": "6347",
+     "receipt": "0xbf40ed49fe48186668e1072fac6bfca2408f92ad22dc98cbd11861e6ce271eb9",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0780b7cb85b3ca8f2630e23deb40e993a99146873be8934c7c9cba47a36e7525",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Circle Internet Financial, LLC",
+     "fact": "registry",
+     "boughtByThisJob": true,
+     "minerId": "6255",
+     "receipt": "0xbffd1fd11a51aeb445fa9a6c40f377b320b786bd1f7f2a4c19c9f3ecb17651da",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x822ac4f62a7fc45201ac68ea45c6c124ce08f61301d3e894fd2d170efc5525f1",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "sanctions",
+     "boughtByThisJob": false,
+     "minerId": "6347",
+     "receipt": "0xd10445847c8d4332e2e5b63956f3d51cb8e1668cb18cfdaaf0513c274cce14fd",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9091edffc05b451ab114983f1948308a6ae0222b014dd485eefba9ac215d6d8f",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "registry",
+     "boughtByThisJob": true,
+     "minerId": "6255",
+     "receipt": "0x34b9ed9cd2ef32ffb9c75223f11d1824ba43894a3e507deeb3d8293c5f8e507e",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x31bc25b8ffb2b42fc5a05a9904a6b42b5af3dc9b31d04c69e9f241d572b70eb6",
+     "costUsd": 0.01,
+     "error": null
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0.04,
+    "telegraphAnswers": 4,
+    "modelTokens": 715,
+    "modelUsd": 0.000487,
+    "model": "tencent/hy4",
+    "subcontractUsd": 0
+   },
+   "note": "First period of this subscription: the state found is the baseline, so only what already needs action is listed. Later periods list only what changed."
+  },
+  "83171": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:exchange-risk",
+   "period": 3,
+   "baseline": false,
+   "comparedWithPeriod": 2,
+   "materialChanges": [
+    {
+     "company": "Garantex Europe OU",
+     "severity": "act",
+     "kind": "registry-inactive",
+     "investigate": true,
+     "text": "Garantex Europe OU (counterparty, Estonia) is no longer active in its corporate registry. A contract or payment may go to an entity that cannot perform.",
+     "investigation": {
+      "memoId": "jvikcv1Y",
+      "url": "https://truvian.xyz/api/work/jvikcv1Y",
+      "recommendation": "DECLINE",
+      "reused": true
+     }
+    }
+   ],
+   "noChange": [],
+   "status": [
+    {
+     "company": "Garantex Europe OU",
+     "sanctioned": true,
+     "registryActive": false,
+     "legalName": null,
+     "sanctionsCheckedAt": "2026-12-05T08:38:42.308Z",
+     "registryCheckedAt": "2026-12-05T08:41:21.622Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Garantex Europe OU",
+     "fact": "sanctions",
+     "boughtByThisJob": false,
+     "minerId": "6347",
+     "receipt": "0xd10445847c8d4332e2e5b63956f3d51cb8e1668cb18cfdaaf0513c274cce14fd",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9091edffc05b451ab114983f1948308a6ae0222b014dd485eefba9ac215d6d8f",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "registry",
+     "boughtByThisJob": false,
+     "minerId": "6255",
+     "receipt": "0x34b9ed9cd2ef32ffb9c75223f11d1824ba43894a3e507deeb3d8293c5f8e507e",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x31bc25b8ffb2b42fc5a05a9904a6b42b5af3dc9b31d04c69e9f241d572b70eb6",
+     "costUsd": 0.01,
+     "error": null
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0,
+    "telegraphAnswers": 0,
+    "modelTokens": 0,
+    "modelUsd": 0,
+    "model": null,
+    "subcontractUsd": 0
+   },
+   "note": "Compared with what this subscription was told in period 2; only material changes are listed. Facts come from Telegraph's ranked miners, each with its escrow receipt and node signal."
+  },
+  "83172": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:venue-kraken",
+   "period": 3,
+   "baseline": false,
+   "comparedWithPeriod": 2,
+   "materialChanges": [],
+   "noChange": [
+    "Payward, Inc."
+   ],
+   "status": [
+    {
+     "company": "Payward, Inc.",
+     "sanctioned": false,
+     "registryActive": true,
+     "legalName": "PAYWARD, INC.",
+     "sanctionsCheckedAt": "2026-12-05T08:39:41.860Z",
+     "registryCheckedAt": "2026-12-05T08:39:50.730Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Payward, Inc.",
+     "fact": "sanctions",
+     "boughtByThisJob": false,
+     "minerId": "6347",
+     "receipt": "0x6cfdad7c42a2852e68dbdf6ec3f91a53e0130e130787f7df67e531d20043aaf5",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x1452801a31d5d2ba131fca5deba0c0d048cbb1d186405ae645192dd893b0ef30",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Payward, Inc.",
+     "fact": "registry",
+     "boughtByThisJob": false,
+     "minerId": "6255",
+     "receipt": "0xc0a55f3e7cb41e84ebafdfb9987c0eea155a2113c00af2e5c0eda12b9cd3bb01",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x92c778418ceba6bf062c16a03e9af16a3b82607a4d4ab3ad0aea674afd62fd53",
+     "costUsd": 0.01,
+     "error": null
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0,
+    "telegraphAnswers": 0,
+    "modelTokens": 0,
+    "modelUsd": 0,
+    "model": null,
+    "subcontractUsd": 0
+   },
+   "note": "Compared with what this subscription was told in period 2; only material changes are listed. Facts come from Telegraph's ranked miners, each with its escrow receipt and node signal."
+  },
+  "83173": {
+   "product": "counterpartyMonitoring",
+   "subscriptionId": "demo-buyer:treasury-partners",
+   "period": 3,
+   "baseline": false,
+   "comparedWithPeriod": 2,
+   "materialChanges": [],
+   "noChange": [
+    "Circle Internet Financial, LLC",
+    "Garantex Europe OU"
+   ],
+   "status": [
+    {
+     "company": "Circle Internet Financial, LLC",
+     "sanctioned": false,
+     "registryActive": true,
+     "legalName": "CIRCLE INTERNET FINANCIAL, LLC",
+     "sanctionsCheckedAt": "2026-12-05T08:40:38.915Z",
+     "registryCheckedAt": "2026-12-05T08:40:48.911Z"
+    },
+    {
+     "company": "Garantex Europe OU",
+     "sanctioned": true,
+     "registryActive": false,
+     "legalName": null,
+     "sanctionsCheckedAt": "2026-12-05T08:38:42.308Z",
+     "registryCheckedAt": "2026-12-05T08:41:21.622Z"
+    }
+   ],
+   "evidence": [
+    {
+     "company": "Circle Internet Financial, LLC",
+     "fact": "sanctions",
+     "boughtByThisJob": false,
+     "minerId": "6347",
+     "receipt": "0xbf40ed49fe48186668e1072fac6bfca2408f92ad22dc98cbd11861e6ce271eb9",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x0780b7cb85b3ca8f2630e23deb40e993a99146873be8934c7c9cba47a36e7525",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Circle Internet Financial, LLC",
+     "fact": "registry",
+     "boughtByThisJob": false,
+     "minerId": "6255",
+     "receipt": "0xbffd1fd11a51aeb445fa9a6c40f377b320b786bd1f7f2a4c19c9f3ecb17651da",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x822ac4f62a7fc45201ac68ea45c6c124ce08f61301d3e894fd2d170efc5525f1",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "sanctions",
+     "boughtByThisJob": false,
+     "minerId": "6347",
+     "receipt": "0xd10445847c8d4332e2e5b63956f3d51cb8e1668cb18cfdaaf0513c274cce14fd",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x9091edffc05b451ab114983f1948308a6ae0222b014dd485eefba9ac215d6d8f",
+     "costUsd": 0.01,
+     "error": null
+    },
+    {
+     "company": "Garantex Europe OU",
+     "fact": "registry",
+     "boughtByThisJob": false,
+     "minerId": "6255",
+     "receipt": "0x34b9ed9cd2ef32ffb9c75223f11d1824ba43894a3e507deeb3d8293c5f8e507e",
+     "signal": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x31bc25b8ffb2b42fc5a05a9904a6b42b5af3dc9b31d04c69e9f241d572b70eb6",
+     "costUsd": 0.01,
+     "error": null
+    }
+   ],
+   "cost": {
+    "telegraphUsd": 0,
+    "telegraphAnswers": 0,
+    "modelTokens": 0,
+    "modelUsd": 0,
+    "model": null,
+    "subcontractUsd": 0
+   },
+   "note": "Compared with what this subscription was told in period 2; only material changes are listed. Facts come from Telegraph's ranked miners, each with its escrow receipt and node signal."
+  }
+ },
+ "lines": [
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83168",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 82070,
+   "settleMs": 86711,
+   "telegraphUsd": 0.01,
+   "telegraphAnswers": 2,
+   "modelTokens": 1097,
+   "modelUsd": 0.00072,
+   "model": "tencent/hy4",
+   "subcontractUsd": 0,
+   "marginUsd": 0.00728,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0x12215dd724d956cd6d1a97576a81be7bf75f01420e61e3a5971da04df5d3c966",
+     "url": "https://basescan.org/tx/0x12215dd724d956cd6d1a97576a81be7bf75f01420e61e3a5971da04df5d3c966"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0x8b9ac19065928672c5f3d28646220920e67a5d2de5e6d504efc3bea96139abcf",
+     "url": "https://basescan.org/tx/0x8b9ac19065928672c5f3d28646220920e67a5d2de5e6d504efc3bea96139abcf"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x872384fbf59b4db6f60b869e3ecabe3a61b043423e8c026833dcd1fa9d3a7787",
+     "url": "https://basescan.org/tx/0x872384fbf59b4db6f60b869e3ecabe3a61b043423e8c026833dcd1fa9d3a7787"
+    },
+    {
+     "step": "Submit",
+     "tx": "0x17ef66c78ba736c86aabbab0d47fedac6e05b27537bad206a8e5494e99418e6f",
+     "url": "https://basescan.org/tx/0x17ef66c78ba736c86aabbab0d47fedac6e05b27537bad206a8e5494e99418e6f"
+    },
+    {
+     "step": "Complete",
+     "tx": "0x91a194706238fc84c5db1a504080842f4d97aae285f819f25aefd5612426e0c8",
+     "url": "https://basescan.org/tx/0x91a194706238fc84c5db1a504080842f4d97aae285f819f25aefd5612426e0c8"
+    }
+   ],
+   "note": "demo-buyer:exchange-risk period 2: 1 material change(s), baseline; subscriber: Period 2: 1 material change(s); 1 answer(s) bought this period, each with a node signal; 1/2 facts answered; investigation memo signature checked.",
+   "at": "2026-12-05T08:37:39.940Z"
+  },
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83169",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 47119,
+   "settleMs": 51678,
+   "telegraphUsd": 0.02,
+   "telegraphAnswers": 2,
+   "modelTokens": 0,
+   "modelUsd": 0,
+   "model": null,
+   "subcontractUsd": 0,
+   "marginUsd": -0.002,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0xa1d1e832dba58e10ddd1de60515ae394897f589cb308a1deed05e6e2fa8201fb",
+     "url": "https://basescan.org/tx/0xa1d1e832dba58e10ddd1de60515ae394897f589cb308a1deed05e6e2fa8201fb"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0x7fdf125d349295ad14199464b844347adbbe259a3625c89e1d8795686d0e6a32",
+     "url": "https://basescan.org/tx/0x7fdf125d349295ad14199464b844347adbbe259a3625c89e1d8795686d0e6a32"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x9c8ca2a20b252ef4305aeb78869e91d9fae65ff04be2cdf5617f55523927f10f",
+     "url": "https://basescan.org/tx/0x9c8ca2a20b252ef4305aeb78869e91d9fae65ff04be2cdf5617f55523927f10f"
+    },
+    {
+     "step": "Submit",
+     "tx": "0x197619ef003334abeec34c74edfd4335fb45c58b842d966173f7097304e55bc2",
+     "url": "https://basescan.org/tx/0x197619ef003334abeec34c74edfd4335fb45c58b842d966173f7097304e55bc2"
+    },
+    {
+     "step": "Complete",
+     "tx": "0xf4294a375b822d269964689469e8dee9e9b76520e35d4e11762362abd7f4bb9d",
+     "url": "https://basescan.org/tx/0xf4294a375b822d269964689469e8dee9e9b76520e35d4e11762362abd7f4bb9d"
+    }
+   ],
+   "note": "demo-buyer:venue-kraken period 2: 0 material change(s), baseline; subscriber: Period 2: 0 material change(s); 2 answer(s) bought this period, each with a node signal; 2/2 facts answered.",
+   "at": "2026-12-05T08:39:06.875Z"
+  },
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83170",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 114832,
+   "settleMs": 121091,
+   "telegraphUsd": 0.04,
+   "telegraphAnswers": 4,
+   "modelTokens": 715,
+   "modelUsd": 0.000487,
+   "model": "tencent/hy4",
+   "subcontractUsd": 0,
+   "marginUsd": -0.022487,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0xfa806e5c67b2456ab74f6e83b6c397f9a177b8277079e89c0fb9eaa435b4379d",
+     "url": "https://basescan.org/tx/0xfa806e5c67b2456ab74f6e83b6c397f9a177b8277079e89c0fb9eaa435b4379d"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0x309e87b07fb92011dfd3b4f472d0fea8385ab10e19937afc2097a4fd72e4aa26",
+     "url": "https://basescan.org/tx/0x309e87b07fb92011dfd3b4f472d0fea8385ab10e19937afc2097a4fd72e4aa26"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x8fe1ab0b2a527aa18a1b1291e92a10da76b7d463eea2938a571d4ce2ef963c9c",
+     "url": "https://basescan.org/tx/0x8fe1ab0b2a527aa18a1b1291e92a10da76b7d463eea2938a571d4ce2ef963c9c"
+    },
+    {
+     "step": "Submit",
+     "tx": "0xc6811ecf6e0936e934616c9ab86af8314f56d990b52f46be2aa247847f13a6b4",
+     "url": "https://basescan.org/tx/0xc6811ecf6e0936e934616c9ab86af8314f56d990b52f46be2aa247847f13a6b4"
+    },
+    {
+     "step": "Complete",
+     "tx": "0x5eeaf29d7de37fffca0bc24898346b57069d022f206664d96bfcd9db197df78c",
+     "url": "https://basescan.org/tx/0x5eeaf29d7de37fffca0bc24898346b57069d022f206664d96bfcd9db197df78c"
+    }
+   ],
+   "note": "demo-buyer:treasury-partners period 2: 2 material change(s), baseline; subscriber: Period 2: 2 material change(s); 3 answer(s) bought this period, each with a node signal; 4/4 facts answered; investigation memo signature checked.",
+   "at": "2026-12-05T08:39:58.696Z"
+  },
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83171",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 13173,
+   "settleMs": 15883,
+   "telegraphUsd": 0,
+   "telegraphAnswers": 0,
+   "modelTokens": 0,
+   "modelUsd": 0,
+   "model": null,
+   "subcontractUsd": 0,
+   "marginUsd": 0.018,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0xa907d36a129f90f69f592b7964de2d3d425b56bd7354be8759baf406e30daa34",
+     "url": "https://basescan.org/tx/0xa907d36a129f90f69f592b7964de2d3d425b56bd7354be8759baf406e30daa34"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0xea2fcd0db075a82ec14729d1daad83611a1a7b556b9d67b5296cca732a878bb5",
+     "url": "https://basescan.org/tx/0xea2fcd0db075a82ec14729d1daad83611a1a7b556b9d67b5296cca732a878bb5"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x49a98d3423e61a936dda8b96fb4804bc5caa0a3209b174e4469cf6924f669378",
+     "url": "https://basescan.org/tx/0x49a98d3423e61a936dda8b96fb4804bc5caa0a3209b174e4469cf6924f669378"
+    },
+    {
+     "step": "Submit",
+     "tx": "0x5a675644974009d8905f013ccca42fbeebf0bafb16c27c01246e2fbd3b567a7e",
+     "url": "https://basescan.org/tx/0x5a675644974009d8905f013ccca42fbeebf0bafb16c27c01246e2fbd3b567a7e"
+    },
+    {
+     "step": "Complete",
+     "tx": "0xe59c6e473291d320007919c26a4fb3423f9f5df2dad50f742d4fd87355ec532c",
+     "url": "https://basescan.org/tx/0xe59c6e473291d320007919c26a4fb3423f9f5df2dad50f742d4fd87355ec532c"
+    }
+   ],
+   "note": "demo-buyer:exchange-risk period 3: 1 material change(s); subscriber: Period 3: 1 material change(s); 0 answer(s) bought this period, each with a node signal; 2/2 facts answered; investigation memo signature checked.",
+   "at": "2026-12-05T08:51:59.950Z"
+  },
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83172",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 10351,
+   "settleMs": 12787,
+   "telegraphUsd": 0,
+   "telegraphAnswers": 0,
+   "modelTokens": 0,
+   "modelUsd": 0,
+   "model": null,
+   "subcontractUsd": 0,
+   "marginUsd": 0.018,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0x70ac6579a057e093463c9660464c0cec7fdcd7ce28f70382fd0b89a5e21c79de",
+     "url": "https://basescan.org/tx/0x70ac6579a057e093463c9660464c0cec7fdcd7ce28f70382fd0b89a5e21c79de"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0x62ff8b0a3eef75a27ca27115afaea4e1157e65e84528230c7ea79065ee7f28a1",
+     "url": "https://basescan.org/tx/0x62ff8b0a3eef75a27ca27115afaea4e1157e65e84528230c7ea79065ee7f28a1"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x2fab4f6b2333c61c068d75d568bced8818e3ae42ba8e8bc7b6660dfaad8133d4",
+     "url": "https://basescan.org/tx/0x2fab4f6b2333c61c068d75d568bced8818e3ae42ba8e8bc7b6660dfaad8133d4"
+    },
+    {
+     "step": "Submit",
+     "tx": "0x7a8ae8b49e3d5af9646fa0653f7fcdb23d0bd11d2fa44cca15b757c45925aa74",
+     "url": "https://basescan.org/tx/0x7a8ae8b49e3d5af9646fa0653f7fcdb23d0bd11d2fa44cca15b757c45925aa74"
+    },
+    {
+     "step": "Complete",
+     "tx": "0x1b75636f81ee99dd39a2a8ddcf8f5d3cb93bb0d47a2bbaecf76d808c78753d67",
+     "url": "https://basescan.org/tx/0x1b75636f81ee99dd39a2a8ddcf8f5d3cb93bb0d47a2bbaecf76d808c78753d67"
+    }
+   ],
+   "note": "demo-buyer:venue-kraken period 3: 0 material change(s); subscriber: Period 3: 0 material change(s); 0 answer(s) bought this period, each with a node signal; 2/2 facts answered.",
+   "at": "2026-12-05T08:52:15.959Z"
+  },
+  {
+   "useCase": "#56",
+   "offering": "counterpartyMonitoring",
+   "jobId": "83173",
+   "customer": "0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7",
+   "provider": "0x6ccdc1ac7aedf136248268860b96bf6b043c0dab",
+   "labels": {
+    "customer": "Truvian Demo Buyer (our own test customer)",
+    "provider": "Truvian Demo Seller (our own test wallet, standing in for Truvian)"
+   },
+   "priceUsd": 0.02,
+   "fundedUsd": 0.02,
+   "receivedUsd": 0.018,
+   "acpFeeUsd": 0.001,
+   "passThroughUsd": 0,
+   "returnedUsd": 0,
+   "outcome": "completed",
+   "deliveryMs": 10175,
+   "settleMs": 12086,
+   "telegraphUsd": 0,
+   "telegraphAnswers": 0,
+   "modelTokens": 0,
+   "modelUsd": 0,
+   "model": null,
+   "subcontractUsd": 0,
+   "marginUsd": 0.018,
+   "txs": [
+    {
+     "step": "CreateJob",
+     "tx": "0xabf2d38d00d64023f7f1a54a5787dca0d764b8360eb76dc73b2801b81b08465d",
+     "url": "https://basescan.org/tx/0xabf2d38d00d64023f7f1a54a5787dca0d764b8360eb76dc73b2801b81b08465d"
+    },
+    {
+     "step": "SetBudget",
+     "tx": "0x8c3eecd8b7d77875a0ddf06c5bb8d40a1dd1304bf862deccc3e3ac28aca6dfc9",
+     "url": "https://basescan.org/tx/0x8c3eecd8b7d77875a0ddf06c5bb8d40a1dd1304bf862deccc3e3ac28aca6dfc9"
+    },
+    {
+     "step": "Fund",
+     "tx": "0x3e1e63293443f0a898678cacb7a9e6ed7deeb947eb3a0c26f8851a6ea03e7be6",
+     "url": "https://basescan.org/tx/0x3e1e63293443f0a898678cacb7a9e6ed7deeb947eb3a0c26f8851a6ea03e7be6"
+    },
+    {
+     "step": "Submit",
+     "tx": "0xcfdd40614b378e94eec8b207b8cc21ea15bb2430674fe5ca30ee4286647da8b0",
+     "url": "https://basescan.org/tx/0xcfdd40614b378e94eec8b207b8cc21ea15bb2430674fe5ca30ee4286647da8b0"
+    },
+    {
+     "step": "Complete",
+     "tx": "0x826e8666b3137156a71acacfa468444b9e06a9f662306ff46a0dcf76404fecd4",
+     "url": "https://basescan.org/tx/0x826e8666b3137156a71acacfa468444b9e06a9f662306ff46a0dcf76404fecd4"
+    }
+   ],
+   "note": "demo-buyer:treasury-partners period 3: 0 material change(s); subscriber: Period 3: 0 material change(s); 0 answer(s) bought this period, each with a node signal; 4/4 facts answered.",
+   "at": "2026-12-05T08:52:28.892Z"
+  }
+ ],
+ "summary": {
+  "jobs": 6,
+  "completed": 6,
+  "failed": 0,
+  "reliabilityPct": 100,
+  "customerSpendUsd": 0.12,
+  "revenueUsd": 0.108,
+  "acpFeesUsd": 0.006,
+  "telegraphUsd": 0.07,
+  "telegraphAnswers": 8,
+  "modelUsd": 0.001207,
+  "modelTokens": 1812,
+  "subcontractUsd": 0,
+  "marginUsd": 0.036793,
+  "marginPct": 34.1,
+  "meanDeliveryMs": 46287,
+  "maxDeliveryMs": 114832
+ }
+}

@@ -114,6 +114,30 @@ The subject was Coinbase, Inc. (US-DE), coinbase.com, and the Ethereum wallet `0
 
 The orchestrator, its checks and its books are tested offline (`npm test`, 12 tests). The ACP lifecycle they rely on (quote, fund, submit, complete, read back from the chain) worked in the #56 jobs above.
 
+## Second runs, 5 Dec 2026 (after the demo wallets were refunded with gas)
+
+**#56, periods 2 and 3** (`runs/recurring-2026-12-05T08-37-39-804Z.json`), customer Demo Buyer, desk Demo Seller, $0.02 a job, 10 minutes between periods:
+
+| Job | Subscription, period | Telegraph | Margin |
+|---|---|---|---|
+| 83168 | exchange-risk, 2 | $0.01 | +$0.0073 |
+| 83169 | venue-kraken, 2 | $0.02 | -$0.002 |
+| 83170 | treasury-partners, 2 | $0.04 | -$0.0225 |
+| 83171 | exchange-risk, 3 | $0 | +$0.018 |
+| 83172 | venue-kraken, 3 | $0 | +$0.018 |
+| 83173 | treasury-partners, 3 | $0 | +$0.018 |
+
+All 6 completed and passed the subscriber's checks (100%), mean delivery 46 s. Customer spend $0.12, revenue $0.108, Telegraph $0.07, model $0.0012: margin +$0.037 (34%). The desk's state from the 4 Dec period 1 was not carried into this run, so period 2 was a baseline again. Period 3 bought nothing because every fact was under 30 minutes old and was reused (`ACP_MONITOR_SHARE_MINUTES`); at a daily cadence each period buys one sanctions screen per company ($0.01), so a one-company job keeps about $0.008 of its $0.018 (44%). All nine #56 jobs together: 8 of 9 completed, margin +$0.002.
+
+**#55, one funded investigation with an outside specialist** (`runs/supply-chain-2026-12-05T09-06-26-180Z.json`). The first attempt in pass-through mode (job 83174) failed at funding: the customer's USDC approval was reverted by Base, and the job expired unfunded. The second, with the orchestrator fronting the specialist fees:
+
+- Customer job **83175** (Coinbase, Inc., US-DE): funded $0.16 ($0.05 fee + $0.11 specialist budget), delivered PROCEED in 8 min 54 s, completed ([tx](https://basescan.org/tx/0x5911b67ea06a53ac71b652ccac01a2f45d4cd38fa5bfd001eb793d409ce6d04e)). Diligence memo [zID_nwws](https://truvian.xyz/api/work/zID_nwws).
+- Specialist job **83176**: CyberWareX Token Check, another builder's agent (`0x812f…55dd`), `web_search` for $0.01. Delivered in 35 s; Truvian checked that it named the company and its domain, then completed it and paid $0.009 after ACP's fee ([create](https://basescan.org/tx/0x742f10ce009ea2a58fae35ba8861ef51737e8a624487e5a6c1fe3f8fa27c8204), [fund](https://basescan.org/tx/0x6987fd84df9797b04bf6f9ae311b86fa4462db219c61746ca73b22dcd818e1ca), [complete](https://basescan.org/tx/0xf9e8f7df1644697d8dbf42fda7066465c489ff4bd03f8ad95bd9ad27a48e43d5)). **The first payment by Truvian's supply chain to an independently operated agent.**
+- Cybercentry `wallet_verification` ($0.10) and Tanod `ofac_sanctions_screen` were tried for the wallet and not hired; Truvian filled both gaps itself: a Telegraph sanctions screen of the address (no match) and a chain read on Ethereum.
+- Revenue $0.144, Telegraph $0.04, specialist $0.01: margin +$0.094 (65%). **Most of that margin is the $0.10 budgeted for the wallet specialist who was not hired, which this mode keeps instead of returning.** A fair price would have returned it (pass-through mode does, once its funding works) or quoted after hiring.
+
+Both runs are booked at [`/api/acp/books`](https://truvian.xyz/api/acp/books). Customer and desk are still our own labelled test agents; since 5 Dec 08:44 UTC Truvian's live agent lists and serves both offerings for any buyer.
+
 ## Spend in this task
 
 - **Demo buyer (Base USDC):**
