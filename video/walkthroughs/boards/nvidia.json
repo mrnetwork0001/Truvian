@@ -1,0 +1,470 @@
+{
+  "shots": [
+    {
+      "kind": "card",
+      "text": "Truvian x NVIDIA",
+      "sub": "Use cases #16 to #18 and #22 to #28 on Telegraph: comparative results, cost per completed task, and what Telegraph changed",
+      "logo": true,
+      "secs": 5
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/#usecases",
+      "caption": "Every NVIDIA use case on truvian.xyz links to its run record.",
+      "zoom": 1.1,
+      "secs": 12,
+      "waitFor": ".uc-chips",
+      "actions": [
+        {
+          "scrollTo": "#usecases",
+          "ms": 800
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": ".uc-chips button[data-k=\"nvidia\"]"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "scrollBy": 420,
+          "ms": 2000
+        },
+        {
+          "caption": "Seven NVIDIA cards: NeMo, the translation benchmark and market, GPU fleets and industrial AI."
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "scrollBy": 380,
+          "ms": 1600
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://truvian.xyz/docs/miner",
+      "caption": "#16: miner 6234 serves Telegraph's translation intent on NVIDIA-hosted Nemotron models.",
+      "zoom": 1.25,
+      "secs": 9,
+      "actions": [
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "#nvidia",
+          "ms": 1600
+        },
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "url": "https://devnode.telegraphprotocol.com/api/miners/6234",
+      "caption": "On Telegraph's node, 6234 is active and routable after passing 5 of 5 graded asks.",
+      "zoom": 1.1,
+      "secs": 8,
+      "settle": 150,
+      "waitUntil": "load"
+    },
+    {
+      "kind": "term",
+      "cmd": "curl -s -X POST https://miner.truvian.xyz/nvidia/translate -H 'content-type: application/json' -d '{\"text\":\"Payment is due within 30 days of the invoice date.\",\"target_language\":\"Japanese\"}' | python3 -m json.tool --no-ensure-ascii",
+      "show": "curl -X POST https://miner.truvian.xyz/nvidia/translate -d '{\"text\":\"Payment is due within 30 days of the invoice date.\",\"target_language\":\"Japanese\"}'",
+      "caption": "A live request: Nemotron 3.5 Bolt names the language and Nemotron 3.5 Super translates.",
+      "maxSecs": 60,
+      "hold": 6
+    },
+    {
+      "kind": "term",
+      "cmd": "curl -s -X POST https://miner.truvian.xyz/nvidia/translate -H 'content-type: application/json' -d '{\"text\":\"Good morning\",\"target_language\":\"Klingon\"}' -w '\\nHTTP %{http_code}\\n' ",
+      "show": "curl -X POST https://miner.truvian.xyz/nvidia/translate -d '{\"text\":\"Good morning\",\"target_language\":\"Klingon\"}'",
+      "caption": "A language it does not translate is refused with the reason, never guessed.",
+      "maxSecs": 30,
+      "hold": 4
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md",
+      "caption": "#18: specialist against general model, 160 WMT23 sentences, both on NVIDIA's hosted API.",
+      "zoom": 1.3,
+      "secs": 11,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "click": "button[data-testid=\"collapse-file-tree-button\"]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "article.markdown-body table",
+          "ms": 1600
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "caption": "Riva Translate 4B reached about 94% of the 550B model's chrF with about 6 times fewer tokens."
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "card",
+      "text": "One translation task, seven models, three clouds",
+      "sub": "#22 and #25: correctness, completeness, latency and cost per fulfilled task",
+      "secs": 3
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md",
+      "caption": "160 FLORES-200 translations per model, scored by chrF against professional references.",
+      "zoom": 1.3,
+      "secs": 16,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "[id=\"user-content-results-run-2026-11-30-2300-utc\"]",
+          "ms": 1600
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "caption": "A task counts as fulfilled only when it passes every completeness check."
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "scrollTo": "[id=\"user-content-what-the-numbers-say\"]",
+          "ms": 1600
+        },
+        {
+          "caption": "Nemotron 3.5 Super 120B reached 99.4% of the 550B's chrF at about a quarter of its cost per fulfilled task."
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "term",
+      "cmd": "python3 -c \"import json; d=json.load(open('nvidia/econ/results/summary.json')); print('run', d['ranAt'], '|', d['workload']); print(); print('%-15s %9s %8s %10s %15s  %s' % ('system','mean chrF','vs best','fulfilled','per 1,000 done','price basis')); [print('%-15s %9.2f %7.0f%% %10s %15s  %s' % (s['system'], s['chrfMean'], s['relativeToBest']*100, '%d/%d'%(s['fulfilled'],s['tasks']), ('\\$%.4f'%(s['costPerFulfilledUsd']*1000)) if s['costPerFulfilledUsd'] else 'unknown', 'no published price' if not d['prices'][s['system']] else ('billed' if d['prices'][s['system']]['billed'] else 'list price'))) for s in d['systems']]\"",
+      "show": "python3 -c '<print the cost table>' nvidia/econ/results/summary.json   # the run's own record",
+      "caption": "Cost per 1,000 fulfilled translations, from the run's record; NVIDIA's are list prices, our calls were free.",
+      "maxSecs": 20,
+      "hold": 9
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md",
+      "caption": "The same tasks bought through Telegraph: routed answers sat inside the direct models' range at $0.01 each.",
+      "zoom": 1.3,
+      "secs": 10,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "[id=\"user-content-through-telegraph\"]",
+          "ms": 1200
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "Four tasks are a sample, not a ranking; the run is in nvidia/econ/results."
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "card",
+      "text": "Buying NVIDIA intelligence by measured performance",
+      "sub": "#17: six Telegraph providers, the same eight tasks, every answer paid and scored",
+      "secs": 3
+    },
+    {
+      "kind": "term",
+      "cmd": "curl -s 'https://devnode.telegraphprotocol.com/api/miners?intent=LANGUAGE_TRANSLATION_GENERAL' | python3 -c \"import json,sys,datetime; c=json.load(sys.stdin); p=sorted(set(m['min_price_usdc'] for m in c)); print(len(c), 'providers listed for LANGUAGE_TRANSLATION_GENERAL, read', datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')); print('price per call (USDC):', ', '.join('\\$%.2f' % (x/1e6) for x in p)); print(); r=[(m['id']+'  '+m['name'])[:58] for m in c]; h=(len(r)+1)//2; [print(r[i].ljust(62)+(r[i+h] if i+h<len(r) else '')) for i in range(h)]\"",
+      "show": "curl -s 'https://devnode.telegraphprotocol.com/api/miners?intent=LANGUAGE_TRANSLATION_GENERAL'   # every provider and its price",
+      "caption": "Read live from Telegraph: every provider listed for the translation intent, at one price.",
+      "maxSecs": 30,
+      "hold": 7,
+      "stderr": false
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md",
+      "caption": "The buyer asked six providers the same eight FLORES-200 sentences by pinned, paid ask.",
+      "zoom": 1.3,
+      "secs": 30,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "[id=\"user-content-results-4-dec-2026-2258-2307-utc\"]",
+          "ms": 1600
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "caption": "NVIDIA Nemotron on our miner 6234 measured best, chrF 62.65, though the node had not ranked it."
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "scrollBy": 950,
+          "ms": 2000
+        },
+        {
+          "caption": "The node's #1 provider billed eight answers and returned no translation; #2 failed every ask."
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "caption": "The buyer's rule picked 6234 by measurement and bought two held-out translations from it."
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "Three of the four providers that answered are ours, and eight tasks is a small sample."
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "caption": "42 paid answers cost $0.42 in test USDC; every receipt and signal hash is in the result file."
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "page",
+      "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe19e10600d7420cb576c4cd0b4e013b42867e9cb0cbb9994dbfaab6e456178c3",
+      "caption": "Its public signal on the node: \"No attributed direct translation of the complete exact text exists.\"",
+      "zoom": 1.1,
+      "secs": 9,
+      "actions": [
+        {
+          "wait": 1200
+        },
+        {
+          "scrollBy": 260,
+          "ms": 1600
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "settle": 150,
+      "waitUntil": "load"
+    },
+    {
+      "kind": "card",
+      "text": "NVIDIA agents and industrial AI, with Telegraph in the loop",
+      "sub": "#23 NeMo Agent Toolkit · #24 GPU fleets · #26 to #28 industrial",
+      "secs": 3
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md",
+      "caption": "#23: a NeMo Agent Toolkit agent on Nemotron buys facts from Telegraph through the toolkit's own MCP client.",
+      "zoom": 1.3,
+      "secs": 15,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 2000
+        },
+        {
+          "scrollTo": "[id=\"user-content-with-and-without-telegraph\"]",
+          "ms": 1800
+        },
+        {
+          "wait": 700
+        },
+        {
+          "scrollTo": "[id=\"user-content-with-and-without-telegraph\"]",
+          "ms": 500
+        },
+        {
+          "caption": "Without Telegraph the same model guessed ETH at about $3,500; the bought price was $1,659.35."
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "caption": "Four business tasks for $0.08 of test USDC, every fact with a receipt and a signal."
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md",
+      "caption": "#24: on simulated DCGM telemetry for 48 GPUs, Nemotron 3.5 Super found 10 of 10 incidents; classic alerts found 8.",
+      "zoom": 1.3,
+      "secs": 15,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 600
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-run-gpu\"]",
+          "ms": 1600
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "It lost 51 fewer GPU-hours, but its extra false alarms made it $382 dearer overall."
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "Telegraph's research answers changed no diagnosis: 12 asks, $0.12."
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "settle": 2500
+    },
+    {
+      "kind": "page",
+      "url": "https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md",
+      "caption": "#26: on 2,000 held-out AI4I runs, a learned risk model caught 62 of 85 failures; a tool-life rule caught 36.",
+      "zoom": 1.3,
+      "settle": 2500,
+      "secs": 36,
+      "waitFor": "article.markdown-body",
+      "actions": [
+        {
+          "wait": 400
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-2026-12-01-maintenance\"]",
+          "ms": 1400
+        },
+        {
+          "wait": 500
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-2026-12-01-maintenance\"]",
+          "ms": 300
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "scrollBy": 480,
+          "ms": 1500
+        },
+        {
+          "caption": "Nemotron's triage added nothing here, and four Telegraph briefs ($0.04) were off-topic."
+        },
+        {
+          "wait": 3800
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-2026-12-01-inspection\"]",
+          "ms": 1800
+        },
+        {
+          "wait": 400
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-2026-12-01-inspection\"]",
+          "ms": 300
+        },
+        {
+          "caption": "#27: on 162 DeepPCB tiles, Nemotron 3.5 Super VL alone missed 5 of 84 defects."
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "Requiring two models to agree cut wrong rejects from 26 to 20 and held 23 tiles for a person."
+        },
+        {
+          "wait": 3800
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-run-2\"]",
+          "ms": 1800
+        },
+        {
+          "wait": 400
+        },
+        {
+          "scrollTo": "[id^=\"user-content-results-run-2\"]",
+          "ms": 300
+        },
+        {
+          "caption": "#28, Mission 11: a simulated fleet buys storm windows and route times from Telegraph mid-task."
+        },
+        {
+          "wait": 3800
+        },
+        {
+          "caption": "0 unsafe moves against 2 without purchases, 13 of 14 decisions right against 12."
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "caption": "Telegraph cost $0.0163 per completed job and $0.0127 per operating hour."
+        },
+        {
+          "wait": 3200
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "text": "truvian.xyz",
+      "sub": "github.com/mrnetwork0001/Truvian: nvidia/, nvidia/econ, nvidia/market, integrations/nemo, gpu/, industrial/",
+      "logo": true,
+      "secs": 5
+    }
+  ]
+}

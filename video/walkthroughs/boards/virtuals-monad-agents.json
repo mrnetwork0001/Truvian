@@ -1,0 +1,311 @@
+{
+ "shots": [
+  {
+   "kind": "card",
+   "text": "Truvian x Virtuals, Monad, Animoca and agent platforms",
+   "sub": "Paid agent jobs, independent checks, refunds, recurring sales and margins, on chain",
+   "logo": true,
+   "secs": 5
+  },
+  {
+   "kind": "card",
+   "text": "Virtuals ACP: jobs on Base mainnet, paid in real USDC",
+   "sub": "The buyers and the demo seller are Truvian's own labelled test agents, unless named",
+   "secs": 4
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/api/intelligence/ledger",
+   "settle": 200,
+   "secs": 10,
+   "caption": "#07: any agent on Virtuals ACP can buy one Telegraph answer. Job 83096 sold an ETH price for $0.02.",
+   "actions": [
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "The buyer was our own test agent. The answer cost $0.01 from our Telegraph escrow."
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://base.blockscout.com/tx/0x2d34a514f27055d7af18805d8f3d5f138929eb1c2f5553e84eb14272a7b45435?tab=logs",
+   "secs": 17,
+   "settle": 150,
+   "caption": "#08: Truvian was the evaluator of ACP job 83058. The delivery said Garantex is not sanctioned.",
+   "actions": [
+    {
+     "scrollBy": 330,
+     "ms": 250
+    },
+    {
+     "waitText": "Refunded(",
+     "secs": 40
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "scrollBy": 2023,
+     "ms": 1800
+    },
+    {
+     "caption": "Truvian rejected the work, and the ACP contract refunded the buyer's 0.01 USDC."
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "scrollBy": 753,
+     "ms": 1400
+    },
+    {
+     "caption": "The rejector is Truvian's evaluator wallet. Buyer and seller were our own demo agents."
+    },
+    {
+     "wait": 4000
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/api/work/pqnUapI_",
+   "settle": 200,
+   "secs": 10,
+   "caption": "The signed memo gives the reason.",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scrollBy": 1662,
+     "ms": 1600
+    },
+    {
+     "caption": "A fresh Telegraph sanctions screen matched Garantex on OFAC's SDN list, so the claim was contradicted."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "term",
+   "cmd": "node --input-type=module -e \"\nimport { createPublicClient, http, parseAbi, decodeEventLog, formatUnits } from 'viem';\nimport { base } from 'viem/chains';\nconst c = createPublicClient({ chain: base, transport: http('https://mainnet.base.org') });\nconst abi = parseAbi(['event PaymentReleased(uint256 indexed jobId, address indexed provider, uint256 amount)', 'event JobCompleted(uint256 indexed jobId, address indexed evaluator, bytes32 reason)', 'event JobRejected(uint256 indexed jobId, address indexed rejector, bytes32 reason)', 'event Refunded(uint256 indexed jobId, address indexed client, uint256 amount)']);\nconst names = { '0x68c06925413593c1f374a4875e0a4fc2c7700e7e': 'Truvian evaluator', '0x6ccdc1ac7aedf136248268860b96bf6b043c0dab': 'demo provider (ours)', '0xe7ed0a9354fcbecf4787097c8fd4fa5ff546e8e7': 'demo buyer (ours)' };\nconst n = (a) => names[a.toLowerCase()] ?? a;\nconst jobs = [['83057, correct delivery', '0x24e351854814fc1d0b9c9a7d078b07e31af8d8d14874fa3bdab4660bc1e16d69'], ['83059, registry record left out', '0x9da99bf242ac5b0d4b3479569ab163f95bdeaf4e2c79d908c23ea887d4137773']];\nfor (const [label, hash] of jobs) {\n  const r = await c.getTransactionReceipt({ hash });\n  console.log('ACP job ' + label + '   (block ' + r.blockNumber + ', ' + r.status + ')');\n  console.log(hash);\n  for (const l of r.logs) { try { const d = decodeEventLog({ abi, data: l.data, topics: l.topics }); const a = d.args;\n    if (d.eventName === 'JobCompleted') console.log('  JobCompleted     by ' + n(a.evaluator));\n    if (d.eventName === 'PaymentReleased') console.log('  PaymentReleased  ' + formatUnits(a.amount, 6) + ' USDC to ' + n(a.provider));\n    if (d.eventName === 'JobRejected') console.log('  JobRejected      by ' + n(a.rejector));\n    if (d.eventName === 'Refunded') console.log('  Refunded         ' + formatUnits(a.amount, 6) + ' USDC to ' + n(a.client));\n  } catch {} }\n  console.log();\n}\n\" ",
+   "cwd": ".",
+   "maxSecs": 40,
+   "hold": 7,
+   "show": "node decode-receipts  # ACP jobs 83057 and 83059, read live from mainnet.base.org",
+   "caption": "Live from Base: 83057 was correct and paid; 83059 left out the registry record and was refunded."
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/api/work/yFfiYka5",
+   "settle": 200,
+   "secs": 11,
+   "caption": "#09: Truvian sells counterparty due diligence on ACP. Job 83055 bought this signed memo for $0.01.",
+   "actions": [
+    {
+     "wait": 2500
+    },
+    {
+     "scrollBy": 4517,
+     "ms": 2600
+    },
+    {
+     "caption": "Coinbase, Inc.: PROCEED, from a sanctions screen and a registry record bought on Telegraph."
+    },
+    {
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/api/acp/books",
+   "settle": 200,
+   "secs": 36,
+   "caption": "#56 and #55: the live books read every ACP job back from its Base transactions.",
+   "actions": [
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "10 jobs, 9 completed. Our test buyer paid $0.32; after fees and costs the margin was $0.096."
+    },
+    {
+     "wait": 5000
+    },
+    {
+     "scrollBy": 730,
+     "ms": 1600
+    },
+    {
+     "caption": "#56, recurring monitoring: 9 jobs over three periods, 8 completed, one refunded."
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "The refund came when our test buyer ran out of gas. Periods 2 and 3 alone ran at a 34% margin."
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "scrollBy": 1180,
+     "ms": 1600
+    },
+    {
+     "caption": "#55: investigation job 83175 paid $0.16. Truvian hired an outside specialist for $0.01."
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "It kept $0.094, mostly a $0.10 specialist budget that was kept, not returned."
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "scrollBy": 1409,
+     "ms": 1800
+    },
+    {
+     "caption": "A period-3 monitoring job reused facts under 30 minutes old: no Telegraph cost, $0.018 kept."
+    },
+    {
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "kind": "term",
+   "cmd": "node --input-type=module -e \"\nimport { createPublicClient, http, parseAbi, decodeEventLog, formatUnits } from 'viem';\nimport { base } from 'viem/chains';\nconst c = createPublicClient({ chain: base, transport: http('https://mainnet.base.org') });\nconst abi = parseAbi(['event PaymentReleased(uint256 indexed jobId, address indexed provider, uint256 amount)', 'event JobCompleted(uint256 indexed jobId, address indexed evaluator, bytes32 reason)', 'event Transfer(address indexed from, address indexed to, uint256 value)']);\nconst names = { '0x812f93b5f07f22fc4ec829c42fb13a199aa555dd': 'CyberWareX Token Check (another builder)', '0x6ccdc1ac7aedf136248268860b96bf6b043c0dab': 'Truvian Demo Seller (ours, the evaluator)', '0x238e541bfefd82238730d00a2208e5497f1832e0': 'ACP v2 escrow' };\nconst n = (a) => names[a.toLowerCase()] ?? a;\nconst hash = '0xf9e8f7df1644697d8dbf42fda7066465c489ff4bd03f8ad95bd9ad27a48e43d5';\nconst r = await c.getTransactionReceipt({ hash });\nconsole.log('ACP job 83176: complete transaction, Base mainnet');\nconsole.log(hash);\nconsole.log('block ' + r.blockNumber + ', status ' + r.status + '\\n');\nfor (const l of r.logs) { try { const d = decodeEventLog({ abi, data: l.data, topics: l.topics }); const a = d.args;\n  if (d.eventName === 'Transfer') console.log('Transfer         ' + formatUnits(a.value, 6) + ' USDC  ' + n(a.from) + ' -> ' + n(a.to));\n  if (d.eventName === 'JobCompleted') console.log('JobCompleted     job ' + a.jobId + ', evaluator ' + n(a.evaluator));\n  if (d.eventName === 'PaymentReleased') console.log('PaymentReleased  job ' + a.jobId + ', ' + formatUnits(a.amount, 6) + ' USDC to ' + n(a.provider));\n} catch {} }\n\" ",
+   "cwd": ".",
+   "maxSecs": 40,
+   "hold": 7,
+   "show": "node decode-receipt  # ACP job 83176, read live from mainnet.base.org",
+   "caption": "Live from Base: job 83176 paid CyberWareX Token Check, another builder's agent, after Truvian checked its work."
+  },
+  {
+   "kind": "card",
+   "text": "Monad: Telegraph answers sold over x402",
+   "sub": "Monad testnet, paid in test USDC",
+   "secs": 3
+  },
+  {
+   "kind": "term",
+   "cmd": "r=$(curl -s -i -X POST https://truvian.xyz/monad/v1/ask -H 'content-type: application/json' -d '{\"intent\":\"GAS_PRICE_GENERAL\",\"params\":{\"chain\":\"base\"}}'); printf '%s\\n' \"$r\" | sed -n '1p;/^payment-required/Ip' | sed -E 's/(payment-required: .{60}).*/\\1.../I'; echo; printf '%s' \"$r\" | tail -1 | python3 -m json.tool",
+   "cwd": ".",
+   "maxSecs": 30,
+   "hold": 6,
+   "show": "curl -i -X POST https://truvian.xyz/monad/v1/ask -d '{\"intent\":\"GAS_PRICE_GENERAL\",\"params\":{\"chain\":\"base\"}}'",
+   "caption": "Live: an unpaid ask gets HTTP 402 and a quote of 0.02 USDC on Monad testnet. Nothing is charged."
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/monad/v1/ledger",
+   "settle": 200,
+   "secs": 13,
+   "caption": "The gateway's ledger: over 530 paid asks at $0.02, each answer costing $0.01 from Telegraph.",
+   "actions": [
+    {
+     "wait": 5500
+    },
+    {
+     "caption": "Most came from our own DeFi watch. Over 60 came from Steady, another Season II team."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "term",
+   "cmd": "node --input-type=module -e \"\nimport { createPublicClient, http, parseAbiItem, decodeEventLog, formatUnits } from 'viem';\nconst led = await (await fetch('https://truvian.xyz/monad/v1/ledger')).json();\nconst s = led.asks.latest.find((x) => x.client === 'truvian-defi-watch');\nconsole.log('Newest sale to our DeFi watch: ' + s.intent + ' at ' + s.at);\nconsole.log('answered by Telegraph miner ' + s.minerId + ', escrow receipt ' + s.telegraphReceipt.slice(0, 18) + '...\\n');\nconst c = createPublicClient({ transport: http('https://testnet-rpc.monad.xyz') });\nconst r = await c.getTransactionReceipt({ hash: s.transaction });\nconsole.log('Monad testnet transaction ' + s.transaction);\nconsole.log('block ' + r.blockNumber + ', status ' + r.status + '\\n');\nconst ev = parseAbiItem('event Transfer(address indexed from, address indexed to, uint256 value)');\nfor (const l of r.logs) { try { const d = decodeEventLog({ abi: [ev], data: l.data, topics: l.topics }); console.log('Transfer ' + formatUnits(d.args.value, 6) + ' USDC');\n  console.log('  from ' + d.args.from + '  (our DeFi watch)'); console.log('  to   ' + d.args.to + '  (the gateway)'); } catch {} }\n\" ",
+   "cwd": ".",
+   "maxSecs": 40,
+   "hold": 7,
+   "show": "node read-settlement  # newest sale in the ledger, read from testnet-rpc.monad.xyz",
+   "caption": "Each sale settles on chain. The newest, read back from Monad testnet: 0.02 USDC to the gateway."
+  },
+  {
+   "kind": "card",
+   "text": "Visa #10 to #12 were not built",
+   "sub": "Visa CLI accepts only US-issued cards, and Truvian's operator is outside the US",
+   "secs": 4
+  },
+  {
+   "kind": "card",
+   "text": "Agent platforms: Animoca Minds, OpenClaw and Hermes",
+   "secs": 3
+  },
+  {
+   "kind": "page",
+   "url": "https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11",
+   "secs": 9,
+   "zoom": 1.1,
+   "caption": "#57: Truvian's Game-Token Intelligence skill, published on the Ethoswarm Bazaar for Minds on 2 Dec."
+  },
+  {
+   "kind": "page",
+   "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md",
+   "secs": 11,
+   "settle": 2500,
+   "caption": "On a labelled set of 8 addresses: 11 of 11 claim verdicts right, $0.03 per token profile.",
+   "actions": [
+    {
+     "scrollBy": 470,
+     "ms": 1500
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "caption": "Telegraph's supply answers were within 50 bps of the chain on 7 of 7 tokens."
+    },
+    {
+     "wait": 4000
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md",
+   "secs": 17,
+   "settle": 2500,
+   "caption": "#19 to #21: OpenClaw and Hermes with Truvian's Telegraph tools, against the same agent without them.",
+   "actions": [
+    {
+     "scrollBy": 7560,
+     "ms": 2600
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "caption": "Graded against the chain and OFAC's list: 0 of 7 right without Telegraph, 3 of 7 with it."
+    },
+    {
+     "wait": 5000
+    },
+    {
+     "caption": "One wrong supply figure came from a single Telegraph answer the agent repeated unchecked."
+    },
+    {
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "text": "truvian.xyz",
+   "sub": "github.com/mrnetwork0001/Truvian: acp/, monad/, integrations/",
+   "logo": true,
+   "secs": 5
+  }
+ ]
+}

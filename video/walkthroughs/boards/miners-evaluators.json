@@ -1,0 +1,236 @@
+{
+ "shots": [
+  {
+   "kind": "card",
+   "text": "Truvian's miners and evaluators",
+   "sub": "Four miner registrations and two champion evaluators on Telegraph Season II",
+   "logo": true,
+   "secs": 5
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/docs/miner",
+   "secs": 15,
+   "settle": 1500,
+   "zoom": 1.4,
+   "caption": "Miner 6194 answers six on-chain intents from 14 EVM chains and Solana, read live over public RPC.",
+   "actions": [
+    {
+     "wait": 3500
+    },
+    {
+     "scrollBy": 483,
+     "ms": 1500
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "caption": "Each route returns the exact field the node scores, such as block_number or gas_price_gwei."
+    },
+    {
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "kind": "term",
+   "cmd": "curl -s 'https://miner.truvian.xyz/gas?chain=base' | python3 -c \"\nimport json, sys; d = json.load(sys.stdin)\nprint('GAS_PRICE_GENERAL, Base'); print(d['answer']); print()\nprint('gas_price_gwei', d['gas_price_gwei'], '| block', d['blockNumber'], '| source', d['source']); print()\"\ncurl -s 'https://miner.truvian.xyz/tx?chain=base&tx_hash=0x319320c1d0b557ddca348b325a53d126a5a051247059d7bb31506805689180ff' | python3 -c \"\nimport json, sys; d = json.load(sys.stdin)\nprint('ONCHAIN_TX_LOOKUP_GENERAL, Base'); print(d['answer']); print()\nprint('status', d['status'], '| block_number', d['block_number'], '| total fee', d['receipt']['total_fee_wei'], 'wei | read from', ', '.join(d['provenance']['hosts'])); print()\"\ncurl -s 'https://miner.truvian.xyz/total-supply?chain=solana&token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' | python3 -c \"\nimport json, sys; d = json.load(sys.stdin)\nprint('TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL, Solana'); print(d['answer']); print(); print('source:', d['source'])\"\n",
+   "cwd": ".",
+   "maxSecs": 40,
+   "hold": 10,
+   "show": "curl miner.truvian.xyz/gas?chain=base; curl .../tx?chain=base&tx_hash=0x319320c1...; curl .../total-supply?chain=solana&token=EPjF...Dt1v",
+   "caption": "Live: gas on Base, a transaction lookup, and USDC's supply on Solana, each tied to the block or slot it was read at."
+  },
+  {
+   "kind": "page",
+   "url": "https://anjoman.ai/dashboard/explore/miners/6194",
+   "secs": 8,
+   "settle": 300,
+   "caption": "On Telegraph's explorer 6194 is active, with an average score of 0.883 and a best rank of 2.",
+   "actions": [
+    {
+     "waitText": "Truvian Exact On-Chain Truth Engine",
+     "secs": 40
+    },
+    {
+     "wait": 5500
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "text": "Translation on three AI clouds",
+   "sub": "6234 NVIDIA, 6266 Tencent Hunyuan, 6267 ByteDance Seed",
+   "secs": 3
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/docs/miner",
+   "secs": 14,
+   "settle": 1500,
+   "zoom": 1.4,
+   "caption": "6234, 6266 and 6267 run the same translation code on NVIDIA, Hunyuan and Seed models.",
+   "actions": [
+    {
+     "scrollBy": 4341,
+     "ms": 2400
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "caption": "All three are active and translate at temperature 0, each on its own cloud."
+    },
+    {
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "kind": "term",
+   "cmd": "for m in nvidia hunyuan seed; do curl -s -G \"https://miner.truvian.xyz/$m/translate\" --data-urlencode \"text=The payment settles only after the answer is checked.\" --data-urlencode \"target_language=Spanish\" | python3 -c \"\nimport json, sys; d = json.load(sys.stdin); m = sys.argv[1]\nreg = {'nvidia': '6234', 'hunyuan': '6266', 'seed': '6267'}[m]\nprint(f\\\"{reg}  /{m}/translate   model {d['models']['translate']}   {d['latency_ms']} ms\\\"); print('      ' + d['translation']); print()\" $m; done\n",
+   "cwd": ".",
+   "maxSecs": 60,
+   "hold": 8,
+   "show": "curl https://miner.truvian.xyz/{nvidia,hunyuan,seed}/translate?text=...&target_language=Spanish",
+   "caption": "Live: one sentence into Spanish through each of the three miners, with the model that answered."
+  },
+  {
+   "kind": "term",
+   "cmd": "python3 -c \"\nimport re\nL = open('nvidia/econ/README.md').read().split('## Results')[1].split('\\n')\nrows = []\nfor l in L[1:]:\n    if l.startswith('|'): rows.append(l)\n    elif rows: break\nprint('One translation task on three AI clouds: 160 FLORES-200 sentences, en to de, es, zh, ja (run of 30 Nov)'); print()\nprint(f\\\"{'system':30} {'cloud':10} {'mean chrF':>9} {'vs best':>8} {'fulfilled':>10}   cost per 1,000 fulfilled\\\")\nfor r in rows[2:]:\n    c = [x.strip().replace('**', '').replace('\\x60', '') for x in r.strip('|').split('|')]\n    name = 'Riva Translate 4B' if c[0].startswith('Riva') else re.sub(r'\\s*\\(.*?\\)', '', c[0])\n    print(f'{name:30} {c[1]:10} {c[7]:>9} {c[8]:>8} {c[9]:>10}   {c[13]}')\n\"\n",
+   "cwd": ".",
+   "maxSecs": 20,
+   "hold": 11,
+   "show": "columns from nvidia/econ/README.md, results of 30 Nov",
+   "caption": "Seed scored best. Nemotron 3.5 Super reached 98% of it at about a quarter of the cost per 1,000 tasks."
+  },
+  {
+   "kind": "term",
+   "cmd": "curl -s https://devnode.telegraphprotocol.com/leaderboard/miners | python3 -c \"\nimport json, sys; d = json.load(sys.stdin)\nprint('Telegraph node leaderboard, epoch', d['epoch']); print()\nfor intent, rows in sorted(d['intents'].items()):\n    for r in rows:\n        if r['miner_slug'].startswith('truvian'):\n            print(f\\\"{intent:34} {r['miner_slug']:26} rank {r['rank']:>2} of {len(rows):<3} score {r['score']:.4f}   (rank 1: {rows[0]['score']:.4f})\\\")\n\"\n",
+   "cwd": ".",
+   "maxSecs": 30,
+   "hold": 9,
+   "show": "curl https://devnode.telegraphprotocol.com/leaderboard/miners | (Truvian's rows)",
+   "caption": "Live from the node's leaderboard: each ranked Truvian miner this epoch, with the rank-1 score beside it."
+  },
+  {
+   "kind": "page",
+   "url": "https://anjoman.ai/dashboard/explore/miners/6267",
+   "secs": 8,
+   "settle": 300,
+   "caption": "On the explorer, Seed 6267 is active with an average score of 0.997 and a best rank of 1.",
+   "actions": [
+    {
+     "waitText": "Truvian ByteDance Seed Translation",
+     "secs": 40
+    },
+    {
+     "wait": 5500
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "text": "Evaluators: which miner's answer is better",
+   "sub": "312 SMART_CONTRACT_AUDIT, 316 CORPORATE_REGISTRY_LOOKUP",
+   "secs": 3
+  },
+  {
+   "kind": "page",
+   "url": "https://truvian.xyz/docs/evaluators",
+   "secs": 19,
+   "settle": 1500,
+   "zoom": 1.4,
+   "caption": "312 and 316 were Telegraph's champion evaluators from 29 Nov to 2 Dec.",
+   "actions": [
+    {
+     "wait": 4500
+    },
+    {
+     "scrollBy": 873,
+     "ms": 1800
+    },
+    {
+     "caption": "LoRA adapters on Telegraph's MiniCheck model: 79.31% of 29 hidden pairs, and 76.67% of 30."
+    },
+    {
+     "wait": 5000
+    },
+    {
+     "caption": "On 2 Dec both seats went to another team's challengers. An evaluator never scores our own miner."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://devnode.telegraphprotocol.com/api/wasm/312",
+   "secs": 9,
+   "caption": "The node's own record for 312.",
+   "actions": [
+    {
+     "wait": 1500
+    },
+    {
+     "scrollBy": 482,
+     "ms": 1500
+    },
+    {
+     "caption": "Promoted as the first champion for SMART_CONTRACT_AUDIT on the new foundation, at 79.31% on 29 pairs."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://github.com/mrnetwork0001/Truvian/blob/main/evaluator/README.md",
+   "secs": 14,
+   "settle": 2500,
+   "caption": "Evaluation material: six truth-source descriptors, free keyless APIs the node can use as ground truth.",
+   "actions": [
+    {
+     "scrollBy": 393,
+     "ms": 1500
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "caption": "Each is checked against archive RPC reads before upload. 42 preference pairs went to SLA_COMPLIANCE_GENERAL."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "url": "https://truth.truvian.xyz/total-supply?token=USDC%20on%20base",
+   "secs": 11,
+   "caption": "Live: Truvian's truth API gives USDC's supply on Base only when two RPC providers agree.",
+   "actions": [
+    {
+     "wait": 5000
+    },
+    {
+     "caption": "Honest limit: by 25 Nov no request from the node had reached it. Eligible is not the same as used."
+    },
+    {
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "text": "truvian.xyz/docs/miner  ·  truvian.xyz/docs/evaluators",
+   "sub": "github.com/mrnetwork0001/Truvian: telegraph/, evaluator/, nvidia/econ/",
+   "logo": true,
+   "secs": 5
+  }
+ ]
+}
