@@ -36,6 +36,7 @@ import { AssetToken, FUND_TRANSFER_HOOK_ADDRESSES, type AcpAgent, type JobRoomEn
 import { createPublicClient, formatEther, http } from 'viem';
 import { base, mainnet } from 'viem/chains';
 import { log } from './agent.js';
+import { chain } from './config.js';
 import { usdcBalance } from './balances.js';
 import { addCost, modelCost, zeroCost, type CostLine } from './books.js';
 import { Customer, type Judgement, type OrderResult } from './customer.js';
@@ -153,15 +154,18 @@ export interface Hire { subtasks: Subtask[]; candidate: Candidate; alternates: C
  * sub-tasks is the same offering (a wallet verification covers both the
  * sanctions screen and the risk check). Pure.
  */
-export function chooseHires(subtasks: Subtask[], cands: Candidate[], capUsd: number): Hire[] {
+export function chooseHires(subtasks: Subtask[], cands: Candidate[], capUsd: number, budgetUsd = Number.POSITIVE_INFINITY): Hire[] {
   const hires: Hire[] = [];
+  let left = budgetUsd;
   for (const t of subtasks) {
-    const ranked = rankFor(t.skill, cands, capUsd);
-    if (!ranked.length) continue;
-    const best = ranked[0]!;
+    const ranked = rankFor(t.skill, cands, capUsd).filter((c) => c.offering.priceUsd <= left + 1e-9 || hires.some((h) => h.candidate === c));
+    const best = ranked[0];
+    if (!best) continue;
+    // The specialist already hired for another sub-task covers this one at no extra cost
     const same = hires.find((h) => h.candidate.agent.walletAddress === best.agent.walletAddress && h.candidate.offering.name === best.offering.name);
     if (same) { same.subtasks.push(t); continue; }
-    hires.push({ subtasks: [t], candidate: best, alternates: ranked.slice(1, 3), requirement: FIT[t.skill].offerings[best.offering.name]!(t.input) });
+    hires.push({ subtasks: [t], candidate: best, alternates: ranked.filter((c) => c.offering.priceUsd <= left + 1e-9).slice(1, 3), requirement: FIT[t.skill].offerings[best.offering.name]!(t.input) });
+    left -= best.offering.priceUsd;
   }
   return hires;
 }
@@ -298,27 +302,16 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
   const once = (k: string) => (done.has(k) ? false : (done.add(k), true));
   const own = opts.ownAgents ?? new Set<string>();
 
-  async function planFor(session: JobSession, req: InvestigationRequest): Promise<Planned> {
+  /** Plan a requirement: sub-tasks, specialists found on the registry, what they cost. Fronting the fees, only as far as the wallet holds. */
+  async function planFor(req: InvestigationRequest, passThrough: boolean): Promise<Planned> {
     const subtasks = planSubtasks(req);
     const keywords: Record<string, string[]> = {};
     for (const t of subtasks) keywords[t.skill] = FIT[t.skill].keywords;
     const cands = subtasks.length ? await discover(agent, { capUsd: SUPPLY_POLICY.perJobCapUsd, skills: keywords, topK: 8 }) : [];
-    const room = Math.min(SUPPLY_POLICY.totalCapUsd, opts.hirer.headroom());
-    const hires: Hire[] = [];
-    let total = 0;
-    for (const h of chooseHires(subtasks, cands, SUPPLY_POLICY.perJobCapUsd)) {
-      if (total + h.candidate.offering.priceUsd > room) continue;
-      hires.push(h);
-      total += h.candidate.offering.priceUsd;
-    }
-    const hook = (FUND_TRANSFER_HOOK_ADDRESSES[session.chainId] ?? '').toLowerCase();
-    const job = session.job ?? (await session.fetchJob());
-    const passThrough = !!hook && job.hookAddress?.toLowerCase() === hook;
-    if (!passThrough) {
-      // Fronting the specialists: only as far as the wallet holds
-      const have = await usdcBalance(opts.wallet as `0x${string}`);
-      while (hires.length && hires.reduce((t, h) => t + h.candidate.offering.priceUsd, 0) > have) hires.pop();
-    }
+    let room = Math.min(SUPPLY_POLICY.totalCapUsd, opts.hirer.headroom());
+    if (!passThrough) room = Math.min(room, await usdcBalance(opts.wallet as `0x${string}`));
+    const hires = chooseHires(subtasks, cands, SUPPLY_POLICY.perJobCapUsd, room);
+    log(opts.role, `${cands.length} registry offering(s) considered; hiring ${hires.map((h) => `${h.candidate.agent.name}/${h.candidate.offering.name} $${h.candidate.offering.priceUsd}`).join(', ') || 'no one'} (room $${Number(room.toFixed(6))})`);
     return { req, hires, budgetUsd: Number(hires.reduce((t, h) => t + h.candidate.offering.priceUsd, 0).toFixed(6)), passThrough, candidates: cands.length };
   }
 
@@ -344,34 +337,15 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
     return { r: null, c: h.candidate, tried };
   }
 
-  return async function handle(session: JobSession, entry: JobRoomEntry): Promise<boolean> {
-    if (!session.roles.includes('provider')) return false;
-    const job = session.job ?? (await session.fetchJob().catch(() => null));
-    if (job?.description !== INVESTIGATION_OFFERING) return false;
-    const parsed = investigationRequestOf(requirementOf(session));
-    if (entry.kind === 'message' && entry.contentType === 'requirement' && session.status === 'open' && once(`${session.jobId}:budget`)) {
-      if (typeof parsed === 'string') { await session.sendMessage(`Truvian cannot take this job: ${parsed}.`); return true; }
-      const p = await planFor(session, parsed);
-      plans.set(session.jobId, p);
-      const fee = SUPPLY_POLICY.feeUsd;
-      opts.hooks?.onPlanned?.(session.jobId, { hires: p.hires.map((h) => ({ agent: h.candidate.agent.name, offering: h.candidate.offering.name, priceUsd: h.candidate.offering.priceUsd, skills: h.subtasks.map((t) => t.skill) })), feeUsd: fee, specialistBudgetUsd: p.budgetUsd, passThrough: p.passThrough, candidates: p.candidates });
-      log(opts.role, `job ${session.jobId}: ${p.candidates} registry offering(s) considered; hiring ${p.hires.map((h) => `${h.candidate.agent.name}/${h.candidate.offering.name} $${h.candidate.offering.priceUsd}`).join(', ') || 'no one'}; quoting $${fee} fee + $${p.budgetUsd} for specialists${p.passThrough ? ' (forwarded at funding)' : ''}`);
-      if (p.passThrough && p.budgetUsd > 0) await session.setBudgetWithFundRequest(AssetToken.usdc(fee, session.chainId), AssetToken.usdc(p.budgetUsd, session.chainId), opts.wallet);
-      else await session.setBudget(AssetToken.usdc(Number((fee + p.budgetUsd).toFixed(6)), session.chainId));
-      return true;
-    }
-    if (entry.kind !== 'system' || entry.event.type !== 'job.funded' || session.status !== 'funded' || !once(`${session.jobId}:work`)) return true;
-    const p = plans.get(session.jobId);
-    if (!p || typeof parsed === 'string') return true;
-    const fundedAt = Date.now();
+  /** Do the investigation: Truvian's diligence and the hires at once, check every delivery before paying, fill the gaps, decide. */
+  async function run(p: Planned, label: string): Promise<{ d: InvestigationDeliverable; orders: OrderResult[] }> {
     const req = p.req;
-    log(opts.role, `job ${session.jobId}: funded; Truvian's diligence and ${p.hires.length} specialist hire(s) start`);
     let cost = zeroCost();
 
     // Truvian's own facts, and the specialists, at the same time
     const w = req.wallets?.[0];
     const [dd, hired, chainRead] = await Promise.all([
-      diligence({ entity: req.entity, jurisdiction: req.jurisdiction, ...(w?.token ? { wallets: [{ chain: w.chain, address: w.address, token: w.token }] } : {}), purpose: `ACP investigation job ${session.jobId}` }).catch((err) => { log(opts.role, `diligence failed: ${err instanceof Error ? err.message : String(err)}`); return null; }),
+      diligence({ entity: req.entity, jurisdiction: req.jurisdiction, ...(w?.token ? { wallets: [{ chain: w.chain, address: w.address, token: w.token }] } : {}), purpose: `investigation, ${label}` }).catch((err) => { log(opts.role, `diligence failed: ${err instanceof Error ? err.message : String(err)}`); return null; }),
       Promise.all(p.hires.map((h) => hireOne(h))),
       w ? readAddress(w.chain, w.address).catch(() => null) : Promise.resolve(null),
     ]);
@@ -413,7 +387,7 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
         const j: Judgement = contradicted.length
           ? { accept: false, reason: `Rejected by Truvian: ${contradicted.map((k) => `${k.what}: ${k.detail}`).join('; ')}`.slice(0, 600) }
           : { accept: true, reason: `Accepted by Truvian: ${result.checks.map((k) => `${k.what} ${k.status}`).join('; ') || 'delivered'}.`.slice(0, 600) };
-        const s = agent.getSession(session.chainId, r.jobId);
+        const s = agent.getSession(chain().id, r.jobId);
         if (s && s.status === 'submitted') {
           if (j.accept) await s.complete(j.reason); else await s.reject(j.reason);
           r.judgement = j;
@@ -423,7 +397,7 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
         result.paid = j.accept;
         result.used = j.accept && result.checks.some((k) => k.status === 'consistent');
         if (result.paid) cost = addCost(cost, { subcontractUsd: r.budgetUsd ?? c.offering.priceUsd });
-        log(opts.role, `job ${session.jobId}: ${c.agent.name} job ${r.jobId} ${j.accept ? 'accepted and paid' : 'rejected'}: ${j.reason.slice(0, 140)}`);
+        log(opts.role, `${label}: ${c.agent.name} job ${r.jobId} ${j.accept ? 'accepted and paid' : 'rejected'}: ${j.reason.slice(0, 140)}`);
       }
       // A gap: fill it from Telegraph and the chain
       if (!result.paid) {
@@ -467,6 +441,35 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
       cost: { ...cost, feeUsd: SUPPLY_POLICY.feeUsd, specialistBudgetUsd: p.budgetUsd, returnedUsd: returned },
       note: `Specialists were found on the Virtuals ACP registry and hired on ACP by Truvian; each delivery was checked against Telegraph or the chain before it was paid. Entity sanctions status from Telegraph: ${entityListed ? (entityListed.listed ? 'listed' : 'not listed') : 'not answered'}.`,
     };
+    return { d, orders };
+  }
+
+  const handle = async function handle(session: JobSession, entry: JobRoomEntry): Promise<boolean> {
+    if (!session.roles.includes('provider')) return false;
+    // The job room can arrive before the job's description is indexed: look again, and accept a requirement that names the service
+    let job = session.job ?? (await session.fetchJob().catch(() => null));
+    if (job && job.description !== INVESTIGATION_OFFERING && !job.description) job = await session.fetchJob().catch(() => job);
+    if (job?.description !== INVESTIGATION_OFFERING && requirementOf(session)?.service !== INVESTIGATION_OFFERING) return false;
+    const parsed = investigationRequestOf(requirementOf(session));
+    if (entry.kind === 'message' && entry.contentType === 'requirement' && session.status === 'open' && once(`${session.jobId}:budget`)) {
+      if (typeof parsed === 'string') { await session.sendMessage(`Truvian cannot take this job: ${parsed}.`); return true; }
+      const hook = (FUND_TRANSFER_HOOK_ADDRESSES[session.chainId] ?? '').toLowerCase();
+      const p = await planFor(parsed, !!hook && (job?.hookAddress ?? '').toLowerCase() === hook);
+      plans.set(session.jobId, p);
+      const fee = SUPPLY_POLICY.feeUsd;
+      opts.hooks?.onPlanned?.(session.jobId, { hires: p.hires.map((h) => ({ agent: h.candidate.agent.name, offering: h.candidate.offering.name, priceUsd: h.candidate.offering.priceUsd, skills: h.subtasks.map((t) => t.skill) })), feeUsd: fee, specialistBudgetUsd: p.budgetUsd, passThrough: p.passThrough, candidates: p.candidates });
+      log(opts.role, `job ${session.jobId}: ${p.candidates} registry offering(s) considered; hiring ${p.hires.map((h) => `${h.candidate.agent.name}/${h.candidate.offering.name} $${h.candidate.offering.priceUsd}`).join(', ') || 'no one'}; quoting $${fee} fee + $${p.budgetUsd} for specialists${p.passThrough ? ' (forwarded at funding)' : ''}`);
+      if (p.passThrough && p.budgetUsd > 0) await session.setBudgetWithFundRequest(AssetToken.usdc(fee, session.chainId), AssetToken.usdc(p.budgetUsd, session.chainId), opts.wallet);
+      else await session.setBudget(AssetToken.usdc(Number((fee + p.budgetUsd).toFixed(6)), session.chainId));
+      return true;
+    }
+    if (entry.kind !== 'system' || entry.event.type !== 'job.funded' || session.status !== 'funded' || !once(`${session.jobId}:work`)) return true;
+    const p = plans.get(session.jobId);
+    if (!p || typeof parsed === 'string') return true;
+    const fundedAt = Date.now();
+    log(opts.role, `job ${session.jobId}: funded; Truvian's diligence and ${p.hires.length} specialist hire(s) start`);
+    const { d, orders } = await run(p, `ACP job ${session.jobId}`);
+    const cost = d.cost, returned = d.cost.returnedUsd, recommendation = d.recommendation;
     const raw = JSON.stringify(d);
     if (returned > 0) await session.submit(raw, AssetToken.usdc(returned, session.chainId));
     else await session.submit(raw);
@@ -474,6 +477,7 @@ export function orchestrator(agent: AcpAgent, opts: { role: string; wallet: stri
     opts.hooks?.onDelivered?.(session.jobId, d, orders, { fundedAt, submittedAt: Date.now() });
     return true;
   };
+  return Object.assign(handle, { plan: planFor, run });
 }
 
 export { modelCost };

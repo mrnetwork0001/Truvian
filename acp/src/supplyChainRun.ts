@@ -39,7 +39,7 @@ import { Customer, dispatch, type Judgement, type OrderResult } from './customer
 import { instrument, settle, type Settlement, type TxBook } from './onchain.js';
 import { LABELS, SPEND_FILE } from './recurring.js';
 import { memoUrl } from './shield.js';
-import { INVESTIGATION_OFFERING, orchestrator, SUPPLY_POLICY, type InvestigationDeliverable } from './supplyChain.js';
+import { INVESTIGATION_OFFERING, investigationRequestOf, orchestrator, SUPPLY_POLICY, type InvestigationDeliverable } from './supplyChain.js';
 
 export const INVESTIGATION_OFFERING_DEF: AcpAgentOffering = {
   name: INVESTIGATION_OFFERING,
@@ -48,6 +48,7 @@ export const INVESTIGATION_OFFERING_DEF: AcpAgentOffering = {
   requirements: {
     type: 'object', required: ['entity', 'jurisdiction'],
     properties: {
+      service: { type: 'string', description: 'counterpartyInvestigation' },
       entity: { type: 'string', description: 'the counterparty\'s legal name' },
       jurisdiction: { type: 'string', description: 'where it is registered: country or ISO code' },
       domain: { type: 'string', description: 'its web domain, e.g. example.com' },
@@ -64,6 +65,7 @@ export const INVESTIGATION_OFFERING_DEF: AcpAgentOffering = {
 
 /** The subject: a real exchange, with the hot wallet the customer says it will pay from (an EOA with ~2M transactions, read 4 Dec 2026). */
 export const SUBJECT = {
+  service: INVESTIGATION_OFFERING,
   entity: 'Coinbase, Inc.', jurisdiction: 'US-DE', domain: 'coinbase.com',
   wallets: [{ chain: 'ethereum', address: '0x71660c4005BA85c37ccec55d0C4493E66Fe775d3', token: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' }],
 };
@@ -107,6 +109,36 @@ async function main() {
   });
   dispatch(orch, [desk, hirer.handle], 'orchestrator');
   await orch.start(() => log('orchestrator', `listening as ${LABELS[orchRole]}`));
+
+  if (process.argv.includes('--direct')) {
+    // The requirement is handed to the orchestrator directly, not through a customer job on ACP; the
+    // specialists are still found on the registry, hired, checked and paid on ACP with real USDC.
+    const startedAt = new Date().toISOString();
+    const req = investigationRequestOf(SUBJECT);
+    if (typeof req === 'string') throw new Error(req);
+    const p = await desk.plan(req, false);
+    const { d, orders } = await desk.run(p, `direct run ${startedAt}`);
+    await new Promise((res) => setTimeout(res, 15_000));
+    const subs: Array<{ hire: OrderResult; settlement: Settlement }> = [];
+    for (const h of orders) subs.push({ hire: h, settlement: await settle(h.jobId, txs.get(h.jobId) ?? [], { client: orchW.walletAddress, provider: h.provider }) });
+    const after = { customer: await usdcBalance(buyerW.walletAddress), orchestrator: await usdcBalance(orchW.walletAddress) };
+    await orch.stop();
+    const record = {
+      useCase: '#55 Autonomous Commercial Intelligence Supply Chains', network: network(), settlement: settlementNetwork(), startedAt, finishedAt: new Date().toISOString(),
+      mode: 'direct: the requirement was handed to the orchestrator, not sold through a customer job on ACP (the demo buyer had no ETH left for gas); every specialist job is a real ACP job paid in USDC on Base',
+      orchestrator: { address: orchW.walletAddress, label: LABELS[orchRole] }, subject: SUBJECT,
+      plan: { candidates: p.candidates, hires: p.hires.map((h) => ({ agent: h.candidate.agent.name, wallet: h.candidate.agent.walletAddress, offering: h.candidate.offering.name, priceUsd: h.candidate.offering.priceUsd, successRate: h.candidate.stats.successRate ?? null, skills: h.subtasks.map((t) => t.skill), alternates: h.alternates.map((a) => `${a.agent.name}/${a.offering.name} $${a.offering.priceUsd}`) })) },
+      deliverable: d,
+      specialistJobs: subs.map((s) => ({ jobId: s.hire.jobId, provider: s.hire.provider, offering: s.hire.offering, outcome: s.hire.outcome, budgetUsd: s.hire.budgetUsd, judgement: s.hire.judgement, reason: s.hire.reason, deliveryMs: s.hire.t.submitted ? s.hire.t.submitted - s.hire.t.created : null, settlement: s.settlement, delivery: s.hire.deliverable })),
+      balances: { before, after },
+    };
+    mkdirSync(new URL('../runs/', import.meta.url), { recursive: true });
+    const file = new URL(`../runs/supply-chain-direct-${startedAt.replace(/[:.]/g, '-')}.json`, import.meta.url).pathname;
+    writeFileSync(file, JSON.stringify(record, null, 1));
+    console.log(JSON.stringify({ recommendation: d.recommendation, cost: d.cost, specialists: record.specialistJobs.map((s) => ({ job: s.jobId, offering: s.offering, outcome: s.outcome, funded: s.settlement.fundedUsd, paid: s.settlement.releasedUsd })) }, null, 1));
+    console.log(`record: ${file}`);
+    process.exit(0);
+  }
 
   const buyer = await createAgent('BUYER');
   instrument(buyer, txs);
