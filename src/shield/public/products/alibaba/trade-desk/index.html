@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Global trade desk · Truvian for Alibaba</title>
+<meta name="description" content="Prices supplier quotes landed against real UK and EU tariffs, origin rules and FX before an importer signs; Qwen writes the brief.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Global trade desk · Truvian for Alibaba">
+<meta property="og:description" content="Prices supplier quotes landed against real UK and EU tariffs, origin rules and FX before an importer signs; Qwen writes the brief.">
+<meta property="og:url" content="https://truvian.xyz/products/alibaba/trade-desk">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/alibaba">Alibaba</a><span class="sep">/</span><span aria-current="page">Global trade desk</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/alibaba">Alibaba</a><span class="pr-uc">Use cases #58 Mission 08</span></p>
+      <h1>Global trade desk</h1>
+      <p class="lede">Prices supplier quotes landed against real UK and EU tariffs, origin rules and FX before an importer signs; Qwen writes the brief.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in trade/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/trade" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">£19,616</a></dt><dd>avoided on 400 bicycles: the quote-only pick missed a 48.5% anti-dumping duty</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">€44,446</a></dt><dd>avoided on 150 e-bikes: the cheapest quote's 6% was really 85.3% with trade remedies</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">$0.27</a></dt><dd>for 27 Telegraph answers across the decision and monitor runs; they changed no pick</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">0</a></dt><dd>numbers in Qwen's buyer briefs that were not in the computed facts</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>For each supplier quotation (USD, FOB its port) the desk works out the duty, including the lowest tariff preference whose rule of origin is actually met and any trade remedy on an exporter the tariff does not name; freight with the carriers' surcharge; FX at the ECB rate; landed cost; arrival against the need-by date; margin; and the product rules the goods must meet. It picks the cheapest landed option that arrives in time, says &quot;order&quot; or &quot;renegotiate&quot;, lists every unmet requirement as a condition, and prices what the quote-only view would have cost. A monitor re-checks placed orders for anything that moves under them.</p><p>Telegraph supplies what the public sources do not: port waiting times at origin and destination, live shelf prices of comparables, a sanctions screen of the named exporter, lane news and an FX cross-check, each with its receipt and signal. Alibaba's Qwen (<code>qwen/qwen3.7-plus</code>, served by Alibaba through OpenRouter) writes the buyer brief from the computed facts only, and every number in it is checked against them.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Decision run of 1 Dec 2026. Importers, quotes, freight quotes, need-by dates and retail plans are examples we wrote; the tariffs, origin rules, rates, index and regulations are real and read on the run.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Case</th><th>Quote-only pick</th><th>Landed pick</th><th>Avoided</th></tr></thead><tbody><tr><td>UK, 20,000 cotton T-shirts</td><td class="num">Vietnam: claims 0%, but the origin rule fails, so 12% applies (£2.12 landed, not £1.84)</td><td class="num"><b>Bangladesh</b>, £1.96 landed, margin 70.66%, add a fibre-composition label</td><td class="num">£3,185.19</td></tr><tr><td>UK, 400 hybrid bicycles</td><td class="num">Cambodia: claims 0%, but 48.5% anti-dumping applies (£181.18 landed)</td><td class="num"><b>Vietnam</b>, 2.8% under CPTPP, £132.14 landed incl. brake re-cabling</td><td class="num">£19,616.09</td></tr><tr><td>Germany, 150 e-bikes</td><td class="num">China: claims 6%, but 85.3% applies with trade remedies (€1,071.96 landed)</td><td class="num"><b>Vietnam</b>, €775.65 landed, reissue the declaration of conformity</td><td class="num">€44,445.68</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">trade/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/runs/2026-12-01T20-23-13-303Z/report.md" target="_blank" rel="noopener">Decision report (signed report.json alongside)</a><span>1 Dec, 20 answers</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/runs/2026-12-01T20-23-53-318Z-monitor/report.md" target="_blank" rel="noopener">Monitor report: the CPTPP rate ends before the bikes arrive</a><span>1 Dec, 7 answers</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/runs/2026-12-01T18-16-20-997Z/report.md" target="_blank" rel="noopener">First live run</a><span>18 routed asks</span></li><li><a href="https://github.com/telegraphprotocol/bounties/issues/196" target="_blank" rel="noopener">Mission 08 bounty issue</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Importers sourcing from several overseas suppliers the way Alibaba.com and Accio buyers do, and the sourcing agents working for them.</dd></div><div><dt>Price</dt><dd>Proposal: a fee per purchase order checked. The decision run cost $0.20 of Telegraph answers for three cases, plus the model; the losses it flagged were £3,185 to €44,446 per order.</dd></div></dl><p>A pro-forma that claims a preference the goods do not qualify for, or omits an anti-dumping duty, is the importer's loss at the border. The desk reads the real tariff and origin rules for each option before the order is signed.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/trade" target="_blank" rel="noopener">trade/ (runs and write-up)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/trade/README.md" target="_blank" rel="noopener">trade/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/trade" target="_blank" rel="noopener">src/trade/ (the desk)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/trade/tariff.ts" target="_blank" rel="noopener">src/trade/tariff.ts (duty and origin rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/trade-intel.ts" target="_blank" rel="noopener">src/scripts/trade-intel.ts (decide and monitor)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-trade.ts" target="_blank" rel="noopener">src/scripts/test-trade.ts (18 tests, no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/ethereum/stablecoin-treasury">Stablecoin treasury desk</a> <span>Reuses the treasury's Telegraph buyer and page re-check (<code>src/treasury/buyer.ts</code>, <code>src/treasury/read.ts</code>).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The importers, supplier quotes, freight quotes and plans are examples we wrote; no real order was placed.</li><li>The Telegraph answers changed no pick: the value came from free public sources. Port waits were weak evidence and shelf prices came back null.</li><li>The US is not covered, and trade remedies are costed at the residual rate because the example suppliers are not exporters the tariff names.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

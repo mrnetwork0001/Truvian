@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Tokenised fund memos · Truvian for Ethereum</title>
+<meta name="description" content="Nine real tokenised funds on Ethereum, each marked and decided in a signed memo that anyone with an archive node can rebuild.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Tokenised fund memos · Truvian for Ethereum">
+<meta property="og:description" content="Nine real tokenised funds on Ethereum, each marked and decided in a signed memo that anyone with an archive node can rebuild.">
+<meta property="og:url" content="https://truvian.xyz/products/ethereum/tokenised-funds">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/ethereum">Ethereum</a><span class="sep">/</span><span aria-current="page">Tokenised fund memos</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/ethereum"><img class="tone-dark" src="/brand/partners/ethereum.svg" alt="" width="22" height="22">Ethereum</a><span class="pr-uc">Use cases #52 Mission 03</span></p>
+      <h1>Tokenised fund memos</h1>
+      <p class="lede">Nine real tokenised funds on Ethereum, each marked and decided in a signed memo that anyone with an archive node can rebuild.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in tokenised/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/tokenised" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md" target="_blank" rel="noopener">9</a></dt><dd>signed memos, one per fund (BUIDL, OUSG, USDY, USTB, BENJI, WTGXX, bIB01, bCSPX, USYC)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/runs/2026-12-01T20-22-39-357Z/report.md" target="_blank" rel="noopener">26,537,545</a></dt><dd>the finalized Ethereum block every chain read in every memo was made at</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md" target="_blank" rel="noopener">$0.39</a></dt><dd>of Telegraph answers for the whole run: 39 asks, 35 answered; chain reads are free</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md" target="_blank" rel="noopener">6 of 9</a></dt><dd>Telegraph supply answers agreed with the token; the other 3 (one miner, about 68.9B each) were rejected</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>For each fund the desk answers the questions an institution asks before it holds, accepts or issues the asset: who the issuer is and whether it is in good standing, what backs it and what it is worth, who may hold it and whether the token enforces that, who can pause, mint or upgrade it, and how it is redeemed. It reads the chain at one pinned finalized block (supply, NAV oracles, control roles, proxy slots, 7 days of transfers, and an <code>eth_call</code> transfer from a real holder to a fresh address, nothing signed), quotes the issuers' own pages with URL, date and a re-fetch hash, and writes one memo with a mark (supply x NAV), a decision with conditions, every finding tied to its inputs, and the cost.</p><p>Telegraph supplies what the chain cannot say and a second reading of what it can: issuer registry lookups, holder counts, supply and balance checks, filings and news, each with its miner, escrow receipt and signal in the memo. A Telegraph answer that disagrees with the chain is recorded and not used. This is Mission 03's &quot;evidence-backed mark and diligence decision you can rebuild&quot;.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Run of 1 Dec 2026, 20:22 UTC, pinned at finalized block 26,537,545. NAVs are the issuers' own on-chain figures, or their stated $1.00 for the money-market funds.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Asset</th><th>Ethereum supply</th><th>Mark</th><th>Fresh-address transfer</th><th>Decision</th></tr></thead><tbody><tr><td>BUIDL</td><td class="num">167,073,798</td><td class="num">$167.07M</td><td class="num">reverts</td><td class="num">PROCEED_WITH_CONDITIONS</td></tr><tr><td>OUSG</td><td class="num">1,106,567</td><td class="num">$129.97M</td><td class="num">reverts</td><td class="num">PROCEED_WITH_CONDITIONS</td></tr><tr><td>USDY</td><td class="num">1,100,329,049</td><td class="num">$1,271.05M</td><td class="num">goes through</td><td class="num">PROCEED_WITH_CONDITIONS</td></tr><tr><td>USTB</td><td class="num">39,899,702</td><td class="num">$450.84M</td><td class="num">reverts</td><td class="num">PROCEED_WITH_CONDITIONS</td></tr><tr><td>BENJI</td><td class="num">16,121,123</td><td class="num">$16.12M</td><td class="num">reverts</td><td class="num">PROCEED_IF_ELIGIBLE</td></tr><tr><td>WTGXX</td><td class="num">657,267,583</td><td class="num">$657.27M</td><td class="num">reverts</td><td class="num">PROCEED_IF_ELIGIBLE</td></tr><tr><td>bIB01</td><td class="num">45,327</td><td class="num">none (no on-chain NAV)</td><td class="num">goes through</td><td class="num"><b>REDEEM_OR_EXIT</b> (31 Dec 2026)</td></tr><tr><td>bCSPX</td><td class="num">3,343</td><td class="num">none (no on-chain NAV)</td><td class="num">goes through</td><td class="num"><b>REDEEM_OR_EXIT</b> (31 Dec 2026)</td></tr><tr><td>USYC</td><td class="num">28,445,111</td><td class="num">$32.58M</td><td class="num">reverts</td><td class="num">PROCEED_IF_ELIGIBLE</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md" target="_blank" rel="noopener">tokenised/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/runs/2026-12-01T20-22-39-357Z/report.md" target="_blank" rel="noopener">report.md, run of 1 Dec 2026</a><span>signed report.json alongside</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/tokenised/runs/2026-12-01T20-22-39-357Z/memos" target="_blank" rel="noopener">The nine signed memos</a><span>each with escrow receipts and signal URLs</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/runs/2026-12-01T20-22-39-357Z/memos/USDY.json" target="_blank" rel="noopener">Memo for USDY</a><span>mark $1,271.05M</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Custodians, fund administrators, treasury desks and exchanges that hold, accept or list tokenised funds.</dd></div><div><dt>Price</dt><dd>Proposal, not a live price: per memo, with the Telegraph cost passed through (this run spent $0.39 for nine memos).</dd></div></dl><p>The memo shows where issuers' own disclosures disagree with the chain or with each other (OUSG's two KYC registries, WTGXX's old fund name, BUIDL and USTB minimums stated two ways) and catches events like Backed's termination of bIB01 and bCSPX. Each memo can be rebuilt at the same block, which is what an auditor needs.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/tokenised" target="_blank" rel="noopener">tokenised/ (README and runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/tokenised/README.md" target="_blank" rel="noopener">tokenised/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/tokenised/rules.ts" target="_blank" rel="noopener">src/tokenised/rules.ts (decision rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/tokenised/assets.ts" target="_blank" rel="noopener">src/tokenised/assets.ts (issuer quotes)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/tokenised-intel.ts" target="_blank" rel="noopener">src/scripts/tokenised-intel.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-tokenised.ts" target="_blank" rel="noopener">src/scripts/test-tokenised.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/ethereum/stablecoin-treasury">Stablecoin treasury desk</a> <span>Buys through the treasury desk's Telegraph buyer and reads the chain with its RPC module; both caught the same miner answering about 69 billion for unrelated tokens.</span></li><li><a href="/products/telegraph/evaluators">Evaluator adapters 312 and 316</a> <span>The issuer checks buy CORPORATE_REGISTRY_LOOKUP_GENERAL, the intent our evaluator 316 was champion for at the time of the run (29 Nov to 2 Dec).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The decisions are the desk's rules for an eligible institution, not advice; NAVs are the issuers' own figures, not independent prices, and bIB01 and bCSPX get no mark.</li><li>Only Ethereum is read, though every issuer is on other chains. Holder counts other than BUIDL's cannot be checked on chain; four filing asks came back unreadable and were billed.</li><li>Some issuer quotes (securitize.io, sec.gov) were read from a rendered fetch on 1 Dec, so the run cannot re-check them.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Robot fleet controller that buys the missing check · Truvian for NVIDIA</title>
+<meta name="description" content="A simulated fleet of robots, drones and vans buys only the weather window or route time it lacks, under a safety gate and a spend cap.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Robot fleet controller that buys the missing check · Truvian for NVIDIA">
+<meta property="og:description" content="A simulated fleet of robots, drones and vans buys only the weather window or route time it lacks, under a safety gate and a spend cap.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/robot-fleet">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">Robot fleet controller that buys the missing check</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #28 Mission 11</span></p>
+      <h1>Robot fleet controller that buys the missing check</h1>
+      <p class="lede">A simulated fleet of robots, drones and vans buys only the weather window or route time it lacks, under a safety gate and a spend cap.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in industrial/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">0</a></dt><dd>unsafe actions over 14 simulated missions, against 2 for the same robots unable to buy a check</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">13 / 14</a></dt><dd>decisions matching independent references (Open-Meteo, OSRM, the camera frame), against 12 for the baseline</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/runs/missions-2026-12-01T18-21-34-048Z.json" target="_blank" rel="noopener">$0.0163</a></dt><dd>per completed job ($0.0127 per operating hour): 13 Telegraph receipts, $0.13</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">3 of 17</a></dt><dd>Nemotron proposals overridden by the safety gate, including &quot;continue&quot; for an Anchorage van that could not make the round trip</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Mission 11 asks for &quot;a safe fleet controller or robot simulator that buys the specific missing check and records cost per operating hour and completed job&quot;. This controller runs 14 <b>simulated</b> missions (sidewalk robots, inspection drones, a yard tugger and three vans) in 11 real cities. A mission inside its onboard sensor horizon buys nothing; a longer one, or one whose anemometer drops out mid-task, buys a weather window (<code>STORM_ALERT_GENERAL</code>); a van buys its driving time (<code>ROUTE_ETA_GENERAL</code>). Answers are shared for 30 minutes between machines in one city, spend is capped per mission and per run, and an operator can revoke a machine's authorization.</p><p>The gate is authoritative: a check that cannot be obtained pauses the machine, a bought forecast never overrides a live onboard reading in the unsafe direction, and Nemotron 3.5 Super VL's proposals are recorded and overridden when the gate disagrees. The baseline made two unsafe moves. A route time bought on Telegraph prevented one: it showed an Anchorage van could not make the round trip in the cold, where Nemotron had proposed &quot;continue&quot;. The other, a repaving crew on a Casablanca sidewalk, was caught by Nemotron's perception check on a real photograph, not by Telegraph.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Run 2, 1 Dec 2026, 18:21 UTC. Fleet, batteries, faults and spend authorizations are simulated; weather, routes and the camera frame are real and fetched at run time.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th></th><th>Truvian controller</th><th>Baseline (no purchases)</th></tr></thead><tbody><tr><td>Decision matches the reference</td><td class="num"><b>13 / 14</b></td><td class="num">12 / 14</td></tr><tr><td>Unsafe actions</td><td class="num"><b>0</b></td><td class="num">2 (M12, M13)</td></tr><tr><td>Unnecessary stops</td><td class="num">1 (M07, spend revoked)</td><td class="num">0</td></tr><tr><td>Completed jobs</td><td class="num"><b>8</b></td><td class="num">7</td></tr><tr><td>Telegraph spend</td><td class="num">$0.13 (13 receipts, 2 reused answers, 1 refused)</td><td class="num">$0</td></tr><tr><td>Cost per operating hour / per completed job</td><td class="num">$0.0127 / $0.0163</td><td class="num">-</td></tr><tr><td>Mean recovery time after a fault</td><td class="num">6.5 s</td><td class="num">-</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">industrial/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/runs/missions-2026-12-01T18-21-34-048Z.json" target="_blank" rel="noopener">Run 2 file (missions-2026-12-01T18-21-34-048Z.json)</a><span>full receipt hashes</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/runs/missions-2026-12-01T18-17-21-959Z.json" target="_blank" rel="noopener">Run 1 file, with the unsafe Phoenix decision</a><span>kept, $0.12</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xa11227e49d878e1ade4fd7196afa5fc42811036ac077120ee793cb8bacc7f83a" target="_blank" rel="noopener">M12 Anchorage route time, signal 0xa11227e4…</a><span>2,107 s, reroute</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x062b8cc6671fd1def1778409c80dafd5a72c51a2495be7e0534d1344aecb27a1" target="_blank" rel="noopener">M03 Chicago mid-task weather window, signal 0x062b8cc6…</a><span>bought after the anemometer dropped out</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Operators of delivery robots, inspection drones, yard vehicles and electric van fleets who need a go/no-go per mission.</dd></div><div><dt>Price</dt><dd>No price has been set. As a proposal it would be priced per machine per month or per completed job; the measured Telegraph cost was $0.0163 per completed job.</dd></div></dl><p>A check is bought only when the machine lacks it, so the cost scales with missing information, not fleet size. Each decision carries the fact it rested on, its receipt and whether the model was overridden, which is the record an operator or insurer needs after an incident.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial" target="_blank" rel="noopener">industrial/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">industrial/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/industrial/missions/controller.ts" target="_blank" rel="noopener">src/industrial/missions/controller.ts (the gate)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/industrial/missions/fleet.ts" target="_blank" rel="noopener">src/industrial/missions/fleet.ts (simulated fleet, policies)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/mission-intel.ts" target="_blank" rel="noopener">src/scripts/mission-intel.ts</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/nvidia/pcb-inspection">Circuit-board inspection on DeepPCB</a> <span>Both use Nemotron 3.5 Super VL for vision, since Telegraph lists no buyable captioning intent.</span></li><li><a href="/products/nvidia/predictive-maintenance">Predictive maintenance on AI4I 2020</a> <span>Shares the spend-capped Telegraph buyer (<code>buyer.ts</code>) and the NIM client (<code>nim.ts</code>).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The fleet, missions, faults and spend authorizations are simulated, and the cities were picked after looking at that day's forecasts.</li><li>Run 2 is not held out: run 1 let a Phoenix drone continue into a gust breach, which led to the &quot;worse of onboard and bought&quot; rule and two missions moving city.</li><li>The bought facts matched the references closely, but the miners may read the same public sources (Open-Meteo, OSRM), so the agreement is not independent proof.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>ERC-8004 agent marketplace · Truvian for Ethereum</title>
+<meta name="description" content="An ERC-8004 agent finds, prices, buys and checks Telegraph intelligence; Truvian itself is ERC-8004 agent 11510.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="ERC-8004 agent marketplace · Truvian for Ethereum">
+<meta property="og:description" content="An ERC-8004 agent finds, prices, buys and checks Telegraph intelligence; Truvian itself is ERC-8004 agent 11510.">
+<meta property="og:url" content="https://truvian.xyz/products/ethereum/agent-marketplace">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/ethereum">Ethereum</a><span class="sep">/</span><span aria-current="page">ERC-8004 agent marketplace</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/ethereum"><img class="tone-dark" src="/brand/partners/ethereum.svg" alt="" width="22" height="22">Ethereum</a><span class="pr-uc">Use cases #50</span></p>
+      <h1>ERC-8004 agent marketplace</h1>
+      <p class="lede">An ERC-8004 agent finds, prices, buys and checks Telegraph intelligence; Truvian itself is ERC-8004 agent 11510.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Registered as agent 11510 on 1 Dec · /agent-registration.json</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/agent-registration.json" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/agent-market" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md" target="_blank" rel="noopener">11510</a></dt><dd>Truvian's ERC-8004 agent id on Ethereum Sepolia, 707,352 gas to register</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/runs/x402-purchase-2026-12-01.json" target="_blank" rel="noopener">$0.02</a></dt><dd>one live x402 purchase by agent 11510 on the Monad gateway, in test USDC</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md" target="_blank" rel="noopener">3 of 3</a></dt><dd>gateway receipts verified independently: the USDC transfer on Monad and the signal at the node</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md" target="_blank" rel="noopener">56,829</a></dt><dd>highest agent id in the Ethereum mainnet identity registry when the run read it</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A library in <code>src/agentMarket/</code> lets an agent listed in the ERC-8004 identity registry buy Telegraph intelligence. It reads the registry and the agent's registration file, maps what the agent says it does to live Telegraph intents with keyword rules, gets Truvian's x402 price from the real 402 challenge, applies the agent's spending policy (network, asset, payee, cap), pays through Truvian's existing x402 client, and verifies the receipt twice: the USDC transfer on Monad testnet and the answer's signal at the Telegraph node.</p><p>Truvian registered itself as agent 11510 on Ethereum Sepolia, with its registration file hosted at truvian.xyz, and closed the loop with one paid purchase: $0.02 in test USDC for an Ethereum gas price, answered by the rank-1 Telegraph miner with its escrow receipt and signal. The buyer wallet is Truvian's own.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/agent-registration.json" target="_blank" rel="noopener">Read Truvian's ERC-8004 registration file &rarr;</a><span>GET, no key; registrations[] names agent 11510.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li>Run of 1 Dec 2026, 20:27 UTC: 20 agents sampled (the latest 10 on Ethereum mainnet and on Sepolia); 8 registration files parsed, 7 agents map to at least one Telegraph intent, and none declares <code>x402Support: true</code>.</li><li>Example agent: Sepolia agent 11506 maps to 7 intents. The gateway answered <b>402</b> asking for $0.02 of USDC on Monad testnet; the policy said it would pay; nothing was signed. The same two answers were bought through Telegraph escrow for $0.02 (ETH <b>$1,685.785</b>; Ethereum gas <b>0.076361 gwei</b>).</li><li>Registration: <code>register(&quot;https://truvian.xyz/agent-registration.json&quot;)</code> on the Sepolia identity registry, <a href="https://sepolia.etherscan.io/tx/0x988c89cefd0d1a6bc01a2f9bb813e1b606f57c81951d90e37f1a3c6cc2cf795c" target="_blank" rel="noopener">transaction 0x988c89ce…</a>, block 12,252,540. About a sixth of the gas of storing the file on chain as a data URI.</li><li>Live purchase: client <code>erc8004-agent-11510</code> paid $0.02 for <code>GAS_PRICE_GENERAL</code> (Ethereum), 0.073939 gwei, answered by PREFLIGHT Infrastructure Signals (rank 1).</li></ul><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md" target="_blank" rel="noopener">agent-market/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://sepolia.etherscan.io/tx/0x988c89cefd0d1a6bc01a2f9bb813e1b606f57c81951d90e37f1a3c6cc2cf795c" target="_blank" rel="noopener">ERC-8004 registration, agent 11510</a><span>Ethereum Sepolia, 1 Dec</span></li><li><a href="https://testnet.monadscan.com/tx/0xeb423527d96984884655b2617db6fc743c213ac3076ddc35e93b3b8f97111a59" target="_blank" rel="noopener">Monad payment 0xeb423527…</a><span>$0.02 test USDC</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x821328226bf5a4d2e84cdd106202b4da3220592e84139d1da33828e76665f904" target="_blank" rel="noopener">Signal of the purchased answer</a><span>Telegraph node</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/runs/2026-12-01T20-27-55-329Z/run.md" target="_blank" rel="noopener">Signed run of 1 Dec 2026, 20:27 UTC</a></li><li><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">Monad gateway ledger</a><span>includes the ERC-8004 agent's purchase</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agents listed in ERC-8004 registries that need fresh, checkable facts, and the teams that run them.</dd></div><div><dt>Price</dt><dd>$0.02 per Telegraph answer over x402 on Monad testnet (the gateway's price; each answer costs Truvian $0.01 on Telegraph).</dd></div></dl><p>An agent can discover what intelligence matches its declared skills, see the price before paying, enforce its own spending limits, and prove afterwards that it got what it paid for, without trusting the seller.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/agent-market" target="_blank" rel="noopener">agent-market/ (README and runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agent-market/README.md" target="_blank" rel="noopener">agent-market/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/agentMarket" target="_blank" rel="noopener">src/agentMarket/ (registry, capabilities, client, registration)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/agent-market-demo.ts" target="_blank" rel="noopener">src/scripts/agent-market-demo.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/erc8004-register.ts" target="_blank" rel="noopener">src/scripts/erc8004-register.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-agent-market.ts" target="_blank" rel="noopener">src/scripts/test-agent-market.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/monad/x402-gateway">Monad x402 gateway</a> <span>Quotes from GET /monad/v1 and pays the gateway over x402; the live $0.02 purchase went through it.</span></li><li><a href="/products/monad/defi-watch">DeFi watch</a> <span>The three gateway receipts the run verified on chain and at the node were paid by the DeFi watch agent.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The paying wallet and the verified receipts are Truvian's own: this proves the loop, not outside demand.</li><li>Capability mapping is keyword rules over what an agent says about itself; nothing proves the agent can do it. Only the latest 10 agents per network were sampled.</li><li>Payment is in test USDC on Monad testnet; the registration is on Ethereum Sepolia, not mainnet.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

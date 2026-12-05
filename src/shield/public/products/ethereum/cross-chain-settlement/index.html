@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Cross-chain settlement check · Truvian for Ethereum</title>
+<meta name="description" content="What one USDC transfer costs and how long it takes to be final on four chains, and whether a real payment met its agreement.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Cross-chain settlement check · Truvian for Ethereum">
+<meta property="og:description" content="What one USDC transfer costs and how long it takes to be final on four chains, and whether a real payment met its agreement.">
+<meta property="og:url" content="https://truvian.xyz/products/ethereum/cross-chain-settlement">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/ethereum">Ethereum</a><span class="sep">/</span><span aria-current="page">Cross-chain settlement check</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/ethereum"><img class="tone-dark" src="/brand/partners/ethereum.svg" alt="" width="22" height="22">Ethereum</a><span class="pr-uc">Use cases #54 Mission 02</span></p>
+      <h1>Cross-chain settlement check</h1>
+      <p class="lede">What one USDC transfer costs and how long it takes to be final on four chains, and whether a real payment met its agreement.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in settlement/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/settlement" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">$0.00011 to $0.0075</a></dt><dd>per USDC transfer to a new holder, OP Mainnet to Ethereum L1</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">18-19 min</a></dt><dd>to finalized on all four chains: the difference between them is cost, not finality</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">7 of 7</a></dt><dd>Telegraph transaction lookups agreed with the chain, in both runs</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">$0.12</a></dt><dd>of Telegraph answers for the current run: 13 asks, 12 answered</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Before a business treats a USDC payment as settled, it needs two answers: where settling is cheapest and how long each chain takes to be final, and whether the payment the counterparty points to meets the agreed conditions (payee, minimum amount, chain, deadline, finality). The run estimates a USDC transfer to a fresh address on Ethereum, Base, OP Mainnet and Arbitrum One (with the OP-stack L1 data fee bound) and reads each chain's finalized head; then it judges seven real transfers against agreements, including a CCTP transfer from Base to Arbitrum checked to the mint on the destination.</p><p>Telegraph miners are asked the same facts (gas price, ETH price, transaction lookup, cross-chain state) to check the chain reads. A miner answer that contradicts the chain is reported and never used. The report is signed.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Seven real transactions, each with an example agreement written around it to show one outcome. Run of 1 Dec 2026, 00:00 UTC.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Id</th><th>Agreement (example)</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>S-1</td><td class="num">3,007.588864 USDC on Base</td><td class="num"><b>delivered</b></td><td class="num">exact amount to the payee, final</td></tr><tr><td>S-2</td><td class="num">1,000 USDC on Ethereum</td><td class="num"><b>not delivered</b></td><td class="num">payee received 56.396217 USDC short</td></tr><tr><td>S-3</td><td class="num">5,413.033344 USDC on Ethereum</td><td class="num"><b>not delivered</b></td><td class="num">the transaction reverted: no USDC moved</td></tr><tr><td>S-4</td><td class="num">15 USDC on Base</td><td class="num"><b>not delivered</b></td><td class="num">the right amount went to a different address</td></tr><tr><td>S-5</td><td class="num">10 USDC, agreed on Arbitrum</td><td class="num"><b>needs investigation</b></td><td class="num">not on Arbitrum; the same hash settled on Base</td></tr><tr><td>S-6</td><td class="num">newest Ethereum transfer at run time</td><td class="num"><b>needs investigation</b></td><td class="num">paid as agreed, block not yet final</td></tr><tr><td>S-7</td><td class="num">1,242.201229 USDC, Base to Arbitrum (CCTP)</td><td class="num"><b>delivered</b></td><td class="num">burn on Base, Circle attestation complete, nonce used on Arbitrum</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">settlement/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/runs/2026-12-01T00-00-42-154Z/report.md" target="_blank" rel="noopener">report.md, run of 1 Dec 2026, 00:00 UTC</a><span>signed report.json alongside, with escrow receipts</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/runs/2026-11-30T23-26-46-197Z/report.md" target="_blank" rel="noopener">Earlier run, 30 Nov 23:26 UTC</a><span>same seven verdicts</span></li><li><a href="https://etherscan.io/tx/0x017adfdd4b00b044bcd0a75e773005f37d1c9d3155efad1d7c9b6eb24562d5de" target="_blank" rel="noopener">S-3: a reverted transfer</a><span>Ethereum</span></li><li><a href="https://basescan.org/tx/0x9576921e9b01a17d50cc4af9d21aee0be21f388d37e41f1015e20257266b1951" target="_blank" rel="noopener">S-7: CCTP burn on Base</a><span>minted on Arbitrum</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Merchants, marketplaces and treasury teams that accept or send USDC across chains.</dd></div><div><dt>Price</dt><dd>Proposal, not a live price: per settlement check, with the Telegraph cost passed through (this run spent $0.12 on seven records and four chains).</dd></div></dl><p>A transaction hash is not proof of payment: S-3 has one and moved nothing, S-5 settled on the wrong chain, S-4 paid someone else. The check says which, from the chain, before goods ship.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/settlement" target="_blank" rel="noopener">settlement/ (README and runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/settlement/README.md" target="_blank" rel="noopener">settlement/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/settlementIntel" target="_blank" rel="noopener">src/settlementIntel/ (cost, evidence, records)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/settlement-intel.ts" target="_blank" rel="noopener">src/scripts/settlement-intel.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-ethereum-cases.ts" target="_blank" rel="noopener">src/scripts/test-ethereum-cases.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/ethereum/stablecoin-treasury">Stablecoin treasury desk</a> <span>Buys through the treasury desk's Telegraph buyer and reads with its RPC module.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The agreements are examples written around real transactions; none of these parties is a Truvian customer.</li><li>CCTP v2 only; other bridges are not decoded. The L1 data fee is the GasPriceOracle's upper bound, not a quote.</li><li>The cross-chain-state miner answered S-7 as &quot;NOT consistent&quot; because it looked for the same hash on Arbitrum; recorded as a disagreement, not used. Ethereum's gas price got no Telegraph answer.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

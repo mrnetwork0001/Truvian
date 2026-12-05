@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Token preflight · Truvian for Telegraph network</title>
+<meta name="description" content="A trading agent asks whether it may buy a token through a pool and gets HOLD, REVIEW or REJECT in a signed memo.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Token preflight · Truvian for Telegraph network">
+<meta property="og:description" content="A trading agent asks whether it may buy a token through a pool and gets HOLD, REVIEW or REJECT in a signed memo.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/token-preflight">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Token preflight</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 14</span></p>
+      <h1>Token preflight</h1>
+      <p class="lede">A trading agent asks whether it may buy a token through a pool and gets HOLD, REVIEW or REJECT in a signed memo.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /preflight?desk=trade</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/preflight?desk=trade" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/preflight.ts" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/memo/FKLfi2qT" target="_blank" rel="noopener">514 bps</a></dt><dd>supply gap caught on SQUID, the 2021 rug pull a miner rated &quot;Secure&quot;</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/FKLfi2qT" target="_blank" rel="noopener">$0.04</a></dt><dd>of Telegraph answers per preflight: security review, total supply, wash trading, pool depth</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/FKLfi2qT" target="_blank" rel="noopener">39 s</a></dt><dd>from request to signed memo on the SQUID preflight</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/HnCGMGFK" target="_blank" rel="noopener">$0</a></dt><dd>spent when the address is not a contract (REJECT before buying)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Shield reads the token contract itself at one block (code, name, symbol, decimals, <code>totalSupply()</code>, proxy slots, <code>owner()</code>), then buys four facts from Telegraph at $0.01 each: a security review, the total supply, a wash-trading check and the pool depth. Fixed rules turn the reads and answers into findings: any block finding gives REJECT, any review finding gives REVIEW, and only a clean set gives HOLD. A fact with no answer is a review finding, so nothing is cleared on a missing check. The buy itself is simulated; Shield never trades.</p><p>Telegraph supplies the four facts from its ranked miners, one routed ask per fact, each with its miner, signal hash, escrow receipt and latency recorded in the memo. Shield's own chain read is the check on them: supply is compared with <code>totalSupply()</code> within 50 bps.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/preflight?desk=trade" target="_blank" rel="noopener">Open the token preflight desk &rarr;</a><span>Pick a fixture under Try one; five free runs a day per IP address.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Stored memos, each signed under EIP-191 and verifiable in the browser.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Memo</th><th>Token</th><th>Decision</th><th>Cost</th><th>Why</th></tr></thead><tbody><tr><td><a href="https://truvian.xyz/preflight?m=FKLfi2qT" target="_blank" rel="noopener">FKLfi2qT</a>, 20 Nov</td><td class="num">SQUID on BSC</td><td class="num">REVIEW</td><td class="num">$0.04</td><td class="num">Security review said &quot;Secure&quot; with no code examined; Telegraph supply 758,870,612 against 800,000,000 on chain (514 bps)</td></tr><tr><td><a href="https://truvian.xyz/preflight?m=B4k2AxbY" target="_blank" rel="noopener">B4k2AxbY</a>, 21 Nov</td><td class="num">WETH</td><td class="num">REVIEW</td><td class="num">$0.04</td><td class="num">Four answers, each with miner, signal and escrow receipt</td></tr><tr><td><a href="https://truvian.xyz/preflight?m=63zSY25V" target="_blank" rel="noopener">63zSY25V</a>, 20 Nov</td><td class="num">WETH</td><td class="num">HOLD</td><td class="num">$0.04</td><td class="num">Every check answered and clean under the rules of that day; replayed through today's rules it is REVIEW</td></tr><tr><td><a href="https://truvian.xyz/preflight?m=HnCGMGFK" target="_blank" rel="noopener">HnCGMGFK</a>, 20 Nov</td><td class="num">vitalik.eth's address</td><td class="num">REJECT</td><td class="num">$0</td><td class="num">Not a contract, so nothing was bought</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://truvian.xyz/docs/token-preflight" target="_blank" rel="noopener">https://truvian.xyz/docs/token-preflight</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/preflight?m=FKLfi2qT" target="_blank" rel="noopener">Memo FKLfi2qT (SQUID)</a><span>REVIEW, $0.04</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x77847c7096258b1574d44654fc069dd98f1a51176e48083618458dc729243cc8" target="_blank" rel="noopener">Signal of the SQUID supply answer</a><span>miner 20260828</span></li><li><a href="https://truvian.xyz/preflight?m=B4k2AxbY" target="_blank" rel="noopener">Memo B4k2AxbY (WETH)</a><span>REVIEW, $0.04</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Trading agents and desks, before every buy of a token they have not cleared.</dd></div><div><dt>Price</dt><dd>$0.05 per check in test USDC over x402 on Base Sepolia once the five free daily runs are used; each run buys $0.04 of Telegraph answers.</dd></div></dl><p>One wrong token buy costs more than years of checks. The memo shows what was bought, from which miner, what the chain said and which rule decided, so a desk can audit a refusal or a clearance without trusting Truvian.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/preflight.ts" target="_blank" rel="noopener">src/shield/preflight.ts (plan, buy, rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/tokenFacts.ts" target="_blank" rel="noopener">src/shield/tokenFacts.ts (chain reads)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/memo.ts" target="_blank" rel="noopener">src/shield/memo.ts (signing)</a></li><li><a href="https://truvian.xyz/docs/token-preflight" target="_blank" rel="noopener">Token preflight docs</a></li></ul><p class="pr-src">Tests: <code>npm run test:preflight</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/listing-review">Listing review</a> <span>Listing review runs every token check of the preflight, then screens the issuer and the treasury.</span></li><li><a href="/products/telegraph/onchain-miner">Onchain truth miner</a> <span>Its supply and pool-depth asks are routed by the node among the miners for those intents, 6194 among them.</span></li><li><a href="/products/telegraph/evaluators">Evaluator adapters 312 and 316</a> <span>Its security review stands in for <code>SMART_CONTRACT_AUDIT_GENERAL</code>, the family adapter 312 judged from 29 Nov to 2 Dec.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Since 22 Nov most routed <code>SECURITY_REVIEW_GENERAL</code> asks have ended in a gateway timeout, so most preflights end in REVIEW. Shield does not retry a timeout, because it would pay twice.</li><li>The trade is simulated, and Telegraph answers are paid in test USDC on the Season II devnode.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

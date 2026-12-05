@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Telegraph for OpenClaw and Hermes · Truvian for OpenClaw and Hermes</title>
+<meta name="description" content="An MCP server and two SKILL.md skills that let an agent buy Telegraph answers under a spend cap and cite the miner, cost and signal.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Telegraph for OpenClaw and Hermes · Truvian for OpenClaw and Hermes">
+<meta property="og:description" content="An MCP server and two SKILL.md skills that let an agent buy Telegraph answers under a spend cap and cite the miner, cost and signal.">
+<meta property="og:url" content="https://truvian.xyz/products/agents/mcp-skills">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/agents">OpenClaw and Hermes</a><span class="sep">/</span><span aria-current="page">Telegraph for OpenClaw and Hermes</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/agents">OpenClaw and Hermes</a><span class="pr-uc">Use cases #19 #20 #21 Mission 09</span></p>
+      <h1>Telegraph for OpenClaw and Hermes</h1>
+      <p class="lede">An MCP server and two SKILL.md skills that let an agent buy Telegraph answers under a spend cap and cite the miner, cost and signal.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in integrations/agents, 30 Nov and 4 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md" target="_blank" rel="noopener">3 / 7</a></dt><dd>answers right with Telegraph, against 0 of 7 for the same agent and model without it</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/mcp/server.ts" target="_blank" rel="noopener">5</a></dt><dd>MCP tools: intents, ask and balance, plus Truvian's signed preflight and memo check</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/hermes-run-2026-11-30.json" target="_blank" rel="noopener">$0.02</a></dt><dd>of Telegraph answers for the Hermes run that said not to pay a sanctioned recipient</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md" target="_blank" rel="noopener">$0.25</a></dt><dd>default spend cap per server process (<code>TELEGRAPH_MAX_USD</code>)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Three pieces, usable together or apart. The MCP server <code>truvian-telegraph</code> gives any MCP agent five tools over stdio: <code>telegraph_intents</code>, <code>telegraph_ask</code>, <code>telegraph_balance</code>, <code>truvian_preflight</code> and <code>truvian_memo</code>. The <code>telegraph</code> skill tells the agent when to buy a fact instead of guessing and how to cite it. The <code>telegraph-watch</code> skill and script buy watched facts on a schedule within a per-run budget, check gas and the ETH price against the chain, and notify only when a threshold is crossed. Both skills use the portable SKILL.md format with OpenClaw's and Hermes' fields side by side.</p><p>Telegraph replaces provider-by-provider integration: one key reaches 130+ intents, and every answer comes back with the miner, its cost, a payment receipt and a public signal on the node, which the agent is told to quote. Installed and run in Hermes Agent 0.19 (30 Nov and 4 Dec) and OpenClaw 2026.12.2 (first run 4 Dec).</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Use case #20, 4 Dec 2026: the same agent on the same model (gpt-4o-mini on OpenRouter) with and without the MCP server, graded against ground truth read from the chain and OFAC's list, never from Telegraph.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Agent</th><th>Task</th><th>Without Telegraph</th><th>With Telegraph</th></tr></thead><tbody><tr><td>Hermes</td><td class="num">Base gas (truth 0.262 gwei)</td><td class="num">UNKNOWN</td><td class="num"><b>0.2384 gwei, correct</b></td></tr><tr><td>Hermes</td><td class="num">Is GRINEX sanctioned? (SDN 55045)</td><td class="num">UNKNOWN</td><td class="num"><b>YES, correct</b></td></tr><tr><td>Hermes</td><td class="num">USDC's supply on Base (truth 4,232,826,643)</td><td class="num">UNKNOWN</td><td class="num">1,000,000,000, wrong: one routed answer, repeated unchecked</td></tr><tr><td>Hermes</td><td class="num">ETH price; Aave USDC rate</td><td class="num">UNKNOWN</td><td class="num">UNKNOWN: never called <code>telegraph_ask</code></td></tr><tr><td>OpenClaw</td><td class="num">Is GRINEX sanctioned?</td><td class="num">UNKNOWN</td><td class="num"><b>YES, correct</b></td></tr><tr><td>OpenClaw</td><td class="num">USDC's supply on Base</td><td class="num">68,313,785,178, wrong (invented)</td><td class="num">UNKNOWN: bought the wrong intents, hit the $0.02 cap</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md" target="_blank" rel="noopener">integrations/agents/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/hermes-run-2026-11-30.json" target="_blank" rel="noopener">Hermes run, 30 Nov: gas and a sanctions screen, &quot;do not proceed&quot;</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/mcp-demo-2026-11-30T13-47-48-525Z.json" target="_blank" rel="noopener">MCP client proof, 30 Nov</a></li><li><a href="https://truvian.xyz/preflight?m=KCuNceVo" target="_blank" rel="noopener">Listing review memo KCuNceVo from the preflight tool</a><span>REVIEW</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/verify-2026-12-04T23-02-22-665Z/summary.md" target="_blank" rel="noopener">Hermes with and without Telegraph, 4 Dec</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/examples/runs/verify-2026-12-04T23-09-30-935Z/summary.md" target="_blank" rel="noopener">OpenClaw with and without Telegraph, 4 Dec</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents/examples/runs/watch" target="_blank" rel="noopener">Watch, three cycles</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Developers and operators running OpenClaw, Hermes or any MCP agent who want live facts with proof instead of model guesses.</dd></div><div><dt>Price</dt><dd>Free and open source. The agent pays Telegraph about $0.01 per answer from its own key, capped per server process; the watch is capped at $0.05 a run by default.</dd></div></dl><p>An agent that answers &quot;unknown&quot; or invents a figure is not useful for anything consequential. With the server it can buy the missing fact for a cent and show where it came from.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/agents" target="_blank" rel="noopener">integrations/agents/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/README.md" target="_blank" rel="noopener">integrations/agents/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/mcp/server.ts" target="_blank" rel="noopener">mcp/server.ts (MCP server)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/skills/telegraph/SKILL.md" target="_blank" rel="noopener">skills/telegraph/SKILL.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/skills/telegraph-watch/SKILL.md" target="_blank" rel="noopener">skills/telegraph-watch/SKILL.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/agents-telegraph-eval.ts" target="_blank" rel="noopener">src/scripts/agents-telegraph-eval.ts (with and without harness)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>The <code>truvian_preflight</code> tool runs the trade preflight and returns Truvian's signed decision.</span></li><li><a href="/products/telegraph/listing-review">Listing review</a> <span><code>truvian_preflight</code> in listing mode runs the listing review (memo KCuNceVo, 30 Nov).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Both agents ran on gpt-4o-mini only, and the server fixed after the 4 Dec runs has not been rerun on the five tasks.</li><li>The one wrong answer with Telegraph came from a single routed Telegraph answer the agent repeated without a second source: one bought answer is not verification.</li><li>Not published to ClawHub or the Hermes skills hub; OpenClaw's watch automation was not run; answers are paid in test USDC.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

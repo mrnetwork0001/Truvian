@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>DeFi watch · Truvian for Monad</title>
+<meta name="description" content="An agent that pays the Monad gateway for every DeFi fact it uses and checks each answer against the chain before acting on it.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="DeFi watch · Truvian for Monad">
+<meta property="og:description" content="An agent that pays the Monad gateway for every DeFi fact it uses and checks each answer against the chain before acting on it.">
+<meta property="og:url" content="https://truvian.xyz/products/monad/defi-watch">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/monad">Monad</a><span class="sep">/</span><span aria-current="page">DeFi watch</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/monad"><img src="/brand/partners/monad.svg" alt="" width="22" height="22">Monad</a><span class="pr-uc">Use cases Mission 14</span></p>
+      <h1>DeFi watch</h1>
+      <p class="lede">An agent that pays the Monad gateway for every DeFi fact it uses and checks each answer against the chain before acting on it.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Every 2 hours since 30 Nov; asks in /monad/v1/ledger</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/defiWatch.ts" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">494</a></dt><dd>answers bought and paid for on Monad testnet by 5 Dec</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json" target="_blank" rel="noopener">2 of 5</a></dt><dd>answers rejected by chain checks in the first cycle</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json" target="_blank" rel="noopener">141 bps</a></dt><dd>more on USDC at Spark than at Compound v3: the first finding</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json" target="_blank" rel="noopener">$0.10</a></dt><dd>paid for 8 asks in that cycle: only the 5 answered were charged</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Each cycle the watch buys one answer per watched fact through the Monad gateway: USDC lending yields on Aave v3, Compound v3 and Spark, Aave and Lido TVL, the ETH price, the Uniswap v3 USDC/WETH pool's depth and USDC's supply on Ethereum. It compares the new readings with the last cycle's and writes findings a treasury or trading desk can act on: a better yield for the same asset, a TVL or liquidity drop, a price move, a supply jump.</p><p>Telegraph answers are not taken on trust. Before an answer is used, the price is checked against the Uniswap v3 pool (1%), the pool depth against the pool (2%), the supply against the token contract (0.5%), and a TVL answer must name the protocol asked about. Every reading carries its Telegraph receipt and the Monad transaction that paid for it.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>First cycle, 30 Nov 2026: 8 asks, 5 answered, 2 rejected by the chain checks, $0.10 paid for $0.05 of Telegraph answers.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Fact</th><th>Answer</th><th>Check</th><th>Used</th></tr></thead><tbody><tr><td>Aave v3 USDC yield</td><td class="num">3.03%</td><td class="num">no chain reference</td><td class="num">yes</td></tr><tr><td>Compound v3 USDC yield</td><td class="num">2.94%</td><td class="num">no chain reference</td><td class="num">yes</td></tr><tr><td>Spark USDC yield</td><td class="num">4.35%</td><td class="num">no chain reference</td><td class="num">yes</td></tr><tr><td>Lido TVL</td><td class="num">2,333,941</td><td class="num">asked about Lido, but the answer is for &quot;0G&quot;</td><td class="num"><b>rejected</b></td></tr><tr><td>USDC supply (Ethereum)</td><td class="num">69,444,848,472.69</td><td class="num">differs from the chain by 53.6% (tolerance 0.5%)</td><td class="num"><b>rejected</b></td></tr><tr><td>Aave TVL, ETH price, pool depth</td><td class="num">no answer</td><td class="num">not charged</td><td class="num">no</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json" target="_blank" rel="noopener">monad/runs/defi-2026-11-30T01-28-25-914Z.json</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/monad/runs/defi-2026-11-30T01-28-25-914Z.json" target="_blank" rel="noopener">First cycle report</a><span>readings, checks, findings</span></li><li><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">Every ask on the gateway books</a><span>client truvian-defi-watch</span></li><li><a href="https://testnet.monadscan.com/address/0x3010b283FA851702061EA0150667BDe2b6F4C1CD" target="_blank" rel="noopener">The watch's paying wallet 0x3010…C1CD</a><span>Monad testnet</span></li><li><a href="https://testnet.monadscan.com/tx/0x6ed01621466560482ea574907ee5f6ccb22a13a7491ee57c4d1396cc5017aaf9" target="_blank" rel="noopener">A supply answer paid on 5 Dec</a><span>miner 4126</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Treasury and trading desks holding stablecoins or liquidity positions that want to hear when a better yield, a TVL or liquidity drop, or a supply jump appears.</dd></div><div><dt>Price</dt><dd>Proposal: a monthly fee per watchlist. Today a cycle costs $0.02 per answered fact at the gateway, at most $0.16 for the 8 default facts, every 2 hours.</dd></div></dl><p>A desk acting on a wrong TVL or supply figure loses more than the cost of a year of checks. The watch only acts on answers the chain agrees with, and shows the rejected ones.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/defiWatch.ts" target="_blank" rel="noopener">src/monad/defiWatch.ts (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/chainCheck.ts" target="_blank" rel="noopener">src/monad/chainCheck.ts (chain checks)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/monad-defi-watch.ts" target="_blank" rel="noopener">src/scripts/monad-defi-watch.ts (the agent)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/monad/runs" target="_blank" rel="noopener">monad/runs/ (reports)</a></li></ul><p class="pr-src">Tests: <code>npm run test:monad</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/monad/x402-gateway">Monad x402 gateway</a> <span>Pays the gateway $0.02 in test USDC for each answer it uses.</span></li><li><a href="/products/telegraph/onchain-miner">Onchain truth miner</a> <span>Telegraph's routing sent some of its pool-depth asks to Truvian's miner 6194 (gateway ledger, 5 Dec).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Our own agent buying from our own gateway, in test USDC.</li><li>Yields have no chain check here; only the price, pool depth, supply and the TVL subject are checked.</li><li>Only the first cycle report is in the repository; later cycles are written on the server and show on the gateway ledger.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

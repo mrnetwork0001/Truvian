@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Circuit-board inspection on DeepPCB · Truvian for NVIDIA</title>
+<meta name="description" content="Two NVIDIA vision models inspect 162 DeepPCB tiles against their templates, alone, tiered and by consensus.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Circuit-board inspection on DeepPCB · Truvian for NVIDIA">
+<meta property="og:description" content="Two NVIDIA vision models inspect 162 DeepPCB tiles against their templates, alone, tiered and by consensus.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/pcb-inspection">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">Circuit-board inspection on DeepPCB</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #27</span></p>
+      <h1>Circuit-board inspection on DeepPCB</h1>
+      <p class="lede">Two NVIDIA vision models inspect 162 DeepPCB tiles against their templates, alone, tiered and by consensus.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in industrial/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">79 / 84</a></dt><dd>defective tiles caught by Nemotron 3.5 Super VL 120B alone; it also rejected 39% of clean tiles</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">21</a></dt><dd>defective tiles passed by Nemotron 3 Nano Omni 30B alone (25%), so screening with it is a bad trade here</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">$0.000136</a></dt><dd>per tile for Super VL at list price (NVIDIA billed $0; the hosted endpoints are free)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/runs/inspection-2026-12-01T20-20-59-630Z.json" target="_blank" rel="noopener">0 of 8</a></dt><dd>Telegraph image-integrity checks with a usable answer: all came back Inconclusive ($0.08)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>The data is DeepPCB (MIT licence): bare printed circuit boards, each a defect-free template and an aligned tested image with boxes for six defect types. 18 boards are cut into 162 tiles (84 defective, 66 clean, 12 only grazed by a box and not scored). Each tile pair goes with a written reject spec to Nemotron 3 Nano Omni 30B and Nemotron 3.5 Super VL 120B on NVIDIA's hosted API, and four policies are scored: each model alone, tiered (Nano screens, Super decides the rest) and consensus (disagreements held for a human).</p><p>Telegraph has no intent that inspects defects or captions images, so the inspection itself is done by the NVIDIA models alone. The only Telegraph purchase was an evidence-integrity check (<code>IMAGE_VERIFICATION_GENERAL</code>) on 8 board images; all 8 came back Inconclusive because the miner could not retrieve the image, so the $0.08 bought no information.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Run of 1 Dec 2026: 162 tiles, 84 defective and 66 clean scored. Median latency per tile: Nano 0.85 s, Super 1.31 s.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Policy</th><th>Defects caught</th><th>Missed</th><th>False positives</th><th>Held for review</th><th>Type named right</th><th>Cost per tile</th></tr></thead><tbody><tr><td>Nano Omni 30B alone</td><td class="num">63 / 84</td><td class="num">21 (25%)</td><td class="num">21 / 66 (32%)</td><td class="num">0</td><td class="num">40%</td><td class="num">unknown (no paid price)</td></tr><tr><td><b>Super VL 120B alone</b></td><td class="num"><b>79 / 84</b></td><td class="num"><b>5 (6%)</b></td><td class="num">26 / 66 (39%)</td><td class="num">0</td><td class="num">63%</td><td class="num">$0.000136</td></tr><tr><td>Tiered (Nano screens)</td><td class="num">63 / 84</td><td class="num">21 (25%)</td><td class="num">20 / 66 (30%)</td><td class="num">0</td><td class="num">67%</td><td class="num">$0.000073 + Nano</td></tr><tr><td>Consensus, disagreement escalated</td><td class="num">63 / 84</td><td class="num">5 (6%)</td><td class="num">20 / 66 (30%)</td><td class="num">23 (16 defective)</td><td class="num">67%</td><td class="num">$0.00063 (incl. $0.08 Telegraph)</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">industrial/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/runs/inspection-2026-12-01T20-20-59-630Z.json" target="_blank" rel="noopener">Run file (inspection-2026-12-01T20-20-59-630Z.json)</a><span>every tile and reading</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial/inspection/data" target="_blank" rel="noopener">Tiles and manifest</a><span>DeepPCB at commit 08e98c4d</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xe4ddcf52eeb6be2d192e8341e8962bcf834677ba4c4e1411e7c740abc2a49852" target="_blank" rel="noopener">Integrity check on board 20085291, signal 0xe4ddcf52…</a><span>Inconclusive</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xcf8995598cfb13baa0cce77d42f37b7fe5b3a202760770c60ff09d622a1f4c93" target="_blank" rel="noopener">Integrity check on board 20085319, signal 0xcf899559…</a><span>Inconclusive</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Electronics manufacturers and PCB assembly lines doing automated optical inspection against a golden board.</dd></div><div><dt>Price</dt><dd>No price has been set. As a proposal it would be priced per inspected board; at list price the Super VL model costs $0.000136 per tile.</dd></div></dl><p>The measurements say which policy to buy: Super VL alone misses fewest defects, consensus keeps that miss rate with fewer false rejects at the cost of holding 14% of tiles for a person, and screening with the small model passes too many defective boards.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/industrial" target="_blank" rel="noopener">industrial/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/industrial/README.md" target="_blank" rel="noopener">industrial/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/industrial/inspection" target="_blank" rel="noopener">src/industrial/inspection/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/inspection-intel.ts" target="_blank" rel="noopener">src/scripts/inspection-intel.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/industrial/nim.ts" target="_blank" rel="noopener">src/industrial/nim.ts (NIM client and list prices)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/nvidia/robot-fleet">Robot fleet controller that buys the missing check</a> <span>Its perception check runs on the same Nemotron 3.5 Super VL model, since Telegraph has no captioning intent either.</span></li><li><a href="/products/nvidia/predictive-maintenance">Predictive maintenance on AI4I 2020</a> <span>Shares the spend-capped Telegraph buyer (<code>buyer.ts</code>) and the NIM client (<code>nim.ts</code>).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>DeepPCB's authors added artificial defects to every tested image; 18 boards is a small sample.</li><li>Some &quot;clean&quot; tiles show specks DeepPCB did not annotate (checked by eye on one tile), so part of the false-positive rate may be unlabelled noise.</li><li>Telegraph contributed nothing useful here: no defect-inspection or captioning intent exists to buy.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

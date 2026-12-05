@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Site days-to-impact · Truvian for Telegraph network</title>
+<meta name="description" content="Days until a site's operating threshold is forecast to be crossed, with Telegraph evidence and forecast error at the station.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Site days-to-impact · Truvian for Telegraph network">
+<meta property="og:description" content="Days until a site's operating threshold is forecast to be crossed, with Telegraph evidence and forecast error at the station.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/site-impact">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Site days-to-impact</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 06</span></p>
+      <h1>Site days-to-impact</h1>
+      <p class="lede">Days until a site's operating threshold is forecast to be crossed, with Telegraph evidence and forecast error at the station.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in sites/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/sites" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md" target="_blank" rel="noopener">8</a></dt><dd>site decisions: 1 ACT, 5 WATCH, 2 CLEAR</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md" target="_blank" rel="noopener">4 / 4</a></dt><dd>answered recorded-weather asks agreed with the weather station</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md" target="_blank" rel="noopener">5 days</a></dt><dd>of warning on the one ACT: Longreach heat at 40 °C (116 h)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md" target="_blank" rel="noopener">~$0.03</a></dt><dd>per site per run; run 1 cost $0.11 on receipts for 14 asks</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Four example operator sites at real towns (Moree, Newman, Longreach, Dodge City) each have two example thresholds, such as rain that stops a harvest or heat that triggers a roster. Two independent global models (ECMWF IFS and NOAA GFS, through Open-Meteo) give the first day each crosses the threshold; agreement within a day is firm. ACT needs a firm impact within 7 days with no conflict in the Telegraph evidence; otherwise WATCH or CLEAR.</p><p>Telegraph supplies three asks per site: a 72-hour forecast and a storm alert, compared with the models, and yesterday's recorded weather, compared with the site's BOM or NWS station. An answer counts only when its location is the site and it agrees. Each run also logs its own forecasts so later runs can score them against the station.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Site</th><th>Threshold</th><th>Decision</th><th>Warning</th></tr></thead><tbody><tr><td>Longreach, QLD</td><td class="num">heat ≥ 40 °C</td><td class="num"><b>ACT</b>: start daily water-point runs from 6 Dec</td><td class="num">5 d (116 h)</td></tr><tr><td>Newman, WA</td><td class="num">heat ≥ 42 °C</td><td class="num">WATCH: one model only</td><td class="num">1 d (22 h)</td></tr><tr><td>Moree, NSW</td><td class="num">rain ≥ 5 mm</td><td class="num">WATCH: one model only</td><td class="num">6 d (139 h)</td></tr><tr><td>Dodge City, KS</td><td class="num">precip ≥ 10 mm</td><td class="num">WATCH: one model only</td><td class="num">5 d (108 h)</td></tr><tr><td>Longreach, QLD / Dodge City, KS</td><td class="num">rain ≥ 25 mm / min ≤ -10 °C</td><td class="num">CLEAR</td><td class="num">none</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/README.md" target="_blank" rel="noopener">sites/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/runs/2026-12-01T18-22-09-503Z.json" target="_blank" rel="noopener">Run of 1 Dec, four sites</a></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xffbe4264056023652dd561aa09882cf465ec7e8f3d4588d886ef71e34d2d7a52" target="_blank" rel="noopener">Forecast answered for Newman, California</a><span>paid, plausible, wrong town: not used</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/sites/runs/forecast-ledger.jsonl" target="_blank" rel="noopener">Forecast ledger</a></li><li><a href="https://github.com/telegraphprotocol/bounties/issues/194" target="_blank" rel="noopener">Mission brief, bounties#194</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Grain growers, mine-site superintendents, station and feedlot managers with an operating threshold.</dd></div><div><dt>Price</dt><dd>Proposal: a subscription per site, priced above its measured cost of about $0.03 per site per run.</dd></div></dl><p>A town forecast has no record of how good it was at your site. This gives days of warning per threshold, how sure that is, and the forecast error at the nearest station, with every bought answer and its cost.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/sites" target="_blank" rel="noopener">sites/ (README, runs, ledger)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/sites" target="_blank" rel="noopener">src/sites/ (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/sites/decide.ts" target="_blank" rel="noopener">src/sites/decide.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/sites-run.ts" target="_blank" rel="noopener">src/scripts/sites-run.ts</a></li></ul><p class="pr-src">Tests: <code>npx tsx src/scripts/test-sites.ts</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/ethereum/stablecoin-treasury">Stablecoin treasury desk</a> <span>It buys its Telegraph answers through the treasury's buyer (src/treasury/buyer.ts).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Sites, thresholds and actions are examples at real towns; no action was taken. Telegraph answers are paid in test USDC.</li><li>The forecast-error table covers 2 to 3 days per site, not a season, and one Telegraph miner answered Newman for a town in California (caught after the run, re-judged without buying again; no decision changed).</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

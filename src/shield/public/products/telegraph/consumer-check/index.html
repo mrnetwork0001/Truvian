@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Consumer check widget · Truvian for Telegraph network</title>
+<meta name="description" content="An embeddable check for claims, links and product listings that shows every answer behind the verdict and its price.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Consumer check widget · Truvian for Telegraph network">
+<meta property="og:description" content="An embeddable check for claims, links and product listings that shows every answer behind the verdict and its price.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/consumer-check">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Consumer check widget</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 07</span></p>
+      <h1>Consumer check widget</h1>
+      <p class="lede">An embeddable check for claims, links and product listings that shows every answer behind the verdict and its price.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in consumer-check/runs, 1 Dec · not deployed</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/consumer-check" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md" target="_blank" rel="noopener">0</a></dt><dd>confident verdicts that were wrong, over 9 checks</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md" target="_blank" rel="noopener">$0.02</a></dt><dd>per check, two Telegraph answers, 13 to 45 s</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md" target="_blank" rel="noopener">11 / 12</a></dt><dd>fact-check answers not counted: no source, no side, or contradicting their own reasoning</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md" target="_blank" rel="noopener">1</a></dt><dd>wrong miner answer caught: a live phishing URL rated safe</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>One check takes a claim, a link or a product listing. Claims go to <code>FACT_CHECK_GENERAL</code> with a pinned second opinion; links to two URL-safety intents plus Truvian's own lookup in the OpenPhish feed; Shopify listings to price and authenticity intents plus Truvian's read of the store's own product feed. Fixed rules decide: an answer counts only if it takes a side, cites a source and does not contradict its own reasoning. One counted answer is tentative, two agreeing are confident, none is Unknown, and a link with no warning is never called safe.</p><p>The widget is one static page with no dependencies that shows each verdict with every Telegraph answer behind it (miner, counted or not and why, receipt, signal, cost). It runs from disk or from a local server; it is not deployed on truvian.xyz.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Input</th><th>Verdict</th><th>Price</th></tr></thead><tbody><tr><td>A real phishing URL, live in the OpenPhish feed</td><td class="num"><b>Dangerous</b> (confident, from the feed); one miner rated it safe</td><td class="num">$0.02</td></tr><tr><td>&quot;A nationwide 90-day blackout will happen Nov. 17, 2026.&quot; (rated False by PolitiFact)</td><td class="num">Unknown: no sourced, self-consistent answer</td><td class="num">$0.02</td></tr><tr><td>FEMA EAS test on 17 Nov 2026 (true control)</td><td class="num">Unknown after the rule change (Leans true in run 1)</td><td class="num">$0.02</td></tr><tr><td>Raspberry Pi 5 8GB at The Pi Hut, GBP 168.00</td><td class="num"><b>Price confirmed</b> (tentative, one source)</td><td class="num">$0.02</td></tr><tr><td>https://www.wikipedia.org/ (control)</td><td class="num">No warning found, not a guarantee</td><td class="num">$0.02</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/README.md" target="_blank" rel="noopener">consumer-check/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/runs/2026-12-01T18-11-19-850Z.json" target="_blank" rel="noopener">Run of 1 Dec, six inputs</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/runs/2026-12-01T18-14-55-934Z.json" target="_blank" rel="noopener">Run of 1 Dec, claims after the rule change</a></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xb16ed39b80a2319bd42acdd62dfe54dc02041fd31a0cf40a3dda37fbd7470e40" target="_blank" rel="noopener">URL Sentinel (5001) answering safe for the phishing URL</a></li><li><a href="https://github.com/telegraphprotocol/bounties/issues/195" target="_blank" rel="noopener">Mission brief, bounties#195</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Messaging apps, marketplaces and browser extensions that want an in-product &quot;is this true, safe or the real price?&quot; check.</dd></div><div><dt>Price</dt><dd>Proposal: per check, above its measured cost of $0.02 in Telegraph answers.</dd></div></dl><p>A blocklist or a model's guess gives a verdict with nothing behind it. This one shows the evidence and its price, and says Unknown when the evidence does not hold up, which is what it did on both real claims.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/consumer-check" target="_blank" rel="noopener">consumer-check/ (README, runs, widget)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/consumerCheck/check.ts" target="_blank" rel="noopener">src/consumerCheck/check.ts (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/consumerCheck/trust.ts" target="_blank" rel="noopener">src/consumerCheck/trust.ts (known miner issues)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/consumer-check/widget/index.html" target="_blank" rel="noopener">consumer-check/widget/index.html</a></li></ul><p class="pr-src">Tests: <code>npx tsx src/scripts/test-consumer-check.ts</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/purchase-agent">Verified purchase agent</a> <span>The purchase agent tags miners with known issues from this check's list (src/consumerCheck/trust.ts).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Not deployed on truvian.xyz: the widget runs from disk, and the live API (<code>consumer-check-serve.ts</code>) only on localhost.</li><li>On both real claims Telegraph's fact-check supply gave no sourced, self-consistent verdict, so the check said Unknown. No media checks yet. Telegraph answers are paid in test USDC.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

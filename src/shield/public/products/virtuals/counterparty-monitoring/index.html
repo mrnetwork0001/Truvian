@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Recurring counterparty monitoring · Truvian for Virtuals</title>
+<meta name="description" content="A watchlist subscription on ACP: each period Truvian buys fresh sanctions and registry facts and delivers only what materially changed.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Recurring counterparty monitoring · Truvian for Virtuals">
+<meta property="og:description" content="A watchlist subscription on ACP: each period Truvian buys fresh sanctions and registry facts and delivers only what materially changed.">
+<meta property="og:url" content="https://truvian.xyz/products/virtuals/counterparty-monitoring">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/virtuals">Virtuals</a><span class="sep">/</span><span aria-current="page">Recurring counterparty monitoring</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/virtuals"><img src="/brand/partners/virtuals.png" alt="" width="22" height="22">Virtuals</a><span class="pr-uc">Use cases #56</span></p>
+      <h1>Recurring counterparty monitoring</h1>
+      <p class="lede">A watchlist subscription on ACP: each period Truvian buys fresh sanctions and registry facts and delivers only what materially changed.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Listed on Truvian's live ACP agent since 5 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/USE-CASES-55-56.md" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/acp/books" target="_blank" rel="noopener">8 / 9</a></dt><dd>jobs completed over three periods on Base mainnet, 4 to 5 Dec</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/USE-CASES-55-56.md" target="_blank" rel="noopener">34%</a></dt><dd>margin in periods 2 and 3: 6 of 6 completed, +$0.037</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/acp/books" target="_blank" rel="noopener">46 s</a></dt><dd>mean time from funding to delivery</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/USE-CASES-55-56.md" target="_blank" rel="noopener">44%</a></dt><dd>kept per one-company job at a daily cadence ($0.008 of $0.018)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A subscriber holds a watchlist per subscription and opens one ACP job (<code>counterpartyMonitoring</code>) per period. Once funded, the desk buys what is due, compares it with what that subscription was told last time, and delivers only material changes: newly sanctioned, no longer active in the registry, a match on another name, a registry answer for another entity. A change that needs action gets a signed investigation memo. The subscriber checks the delivery before it pays.</p><p>Telegraph supplies a sanctions screen every period and the registry record when the desk holds none younger than 24 hours. An answer bought in the last few minutes serves every subscriber watching the same company, so a second subscriber to a company costs nothing more.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>ACP v2 on Base mainnet, $0.02 a job. Customer (Truvian Demo Buyer) and desk (Truvian Demo Seller, standing in for the production agent) were our own test agents. All nine jobs: 8 completed, margin +$0.002.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Job</th><th>Period</th><th>Subscription</th><th>Outcome</th><th>Telegraph</th><th>Margin</th></tr></thead><tbody><tr><td>83159</td><td class="num">1</td><td class="num">exchange-risk (Garantex Europe OU)</td><td class="num">2 changes: sanctioned, not active; DECLINE memo <a href="https://truvian.xyz/api/work/2gyuVteE" target="_blank" rel="noopener">2gyuVteE</a>; completed</td><td class="num">$0.03</td><td class="num">-$0.0124</td></tr><tr><td>83160</td><td class="num">1</td><td class="num">venue-kraken (Payward, Inc.)</td><td class="num">baseline, no change; completed</td><td class="num">$0.02</td><td class="num">-$0.002</td></tr><tr><td>83162</td><td class="num">1</td><td class="num">treasury-partners</td><td class="num">passed the check; the complete tx failed (no ETH), job expired, $0.02 refunded</td><td class="num">$0.02</td><td class="num">-$0.02</td></tr><tr><td>83168</td><td class="num">2</td><td class="num">exchange-risk</td><td class="num">completed</td><td class="num">$0.01</td><td class="num">+$0.0073</td></tr><tr><td>83169</td><td class="num">2</td><td class="num">venue-kraken</td><td class="num">completed</td><td class="num">$0.02</td><td class="num">-$0.002</td></tr><tr><td>83170</td><td class="num">2</td><td class="num">treasury-partners</td><td class="num">completed</td><td class="num">$0.04</td><td class="num">-$0.0225</td></tr><tr><td>83171</td><td class="num">3</td><td class="num">exchange-risk</td><td class="num">completed, facts reused</td><td class="num">$0</td><td class="num">+$0.018</td></tr><tr><td>83172</td><td class="num">3</td><td class="num">venue-kraken</td><td class="num">completed, facts reused</td><td class="num">$0</td><td class="num">+$0.018</td></tr><tr><td>83173</td><td class="num">3</td><td class="num">treasury-partners</td><td class="num">completed, facts reused</td><td class="num">$0</td><td class="num">+$0.018</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/USE-CASES-55-56.md" target="_blank" rel="noopener">acp/USE-CASES-55-56.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/api/acp/books" target="_blank" rel="noopener">Books for #55 and #56</a><span>live, read from each job's transactions</span></li><li><a href="https://basescan.org/tx/0x664dbaef8ef86b6cb9368e17e94fc2de0fd0a37d5fab2e96bbba829706552b50" target="_blank" rel="noopener">Job 83159 on Base</a></li><li><a href="https://truvian.xyz/api/work/2gyuVteE" target="_blank" rel="noopener">Investigation memo 2gyuVteE</a><span>DECLINE</span></li><li><a href="https://basescan.org/tx/0x3672e0569f9b164385028619fd2810e59c84c396c5ff67f0f92af21ad1f3226c" target="_blank" rel="noopener">Job 83162 refund</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/recurring-rebuilt-2026-12-05T00-08-34-106Z.json" target="_blank" rel="noopener">Period 1 record</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/recurring-2026-12-05T08-37-39-804Z.json" target="_blank" rel="noopener">Periods 2 and 3 record</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Treasuries, exchanges and payment desks that depend on a set of counterparties and need to hear when one is sanctioned or stops being active.</dd></div><div><dt>Price</dt><dd>$0.02 per subscription per period in these runs, set by the test spending cap (<code>ACP_MONITOR_MAX_PRICE_USD</code>). The write-up says a live price would also cover the first (baseline) period.</dd></div></dl><p>After the baseline, a period costs one sanctions screen per company ($0.01), shared across every subscriber watching it. The subscriber pays for silence most periods and gets a signed memo the period something changes.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/USE-CASES-55-56.md" target="_blank" rel="noopener">acp/USE-CASES-55-56.md (write-up)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/monitor.ts" target="_blank" rel="noopener">acp/src/monitor.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/monitorSeller.ts" target="_blank" rel="noopener">acp/src/monitorSeller.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/recurring.ts" target="_blank" rel="noopener">acp/src/recurring.ts (the subscriber schedule)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/enterpriseWatch.ts" target="_blank" rel="noopener">src/shield/commerce/enterpriseWatch.ts (change rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/acpBooksRoutes.ts" target="_blank" rel="noopener">src/shield/acpBooksRoutes.ts (the books)</a></li></ul><p class="pr-src">Tests: <code>cd acp &amp;&amp; npm test</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/tencent/decision-investigation">Decision investigation and enterprise watch</a> <span>A change that needs action is investigated through <code>POST /api/investigate</code> (Hunyuan reads the brief, fixed rules decide).</span></li><li><a href="/products/virtuals/counterparty-diligence">Counterparty due diligence on ACP</a> <span>Watches the same two Telegraph facts, sanctions and registry, period after period.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Customer and desk were our own labelled test agents; no outside subscriber yet.</li><li>Period 1 ran at a loss and one job was refunded because the test buyer ran out of ETH during a Base gas spike on 4 Dec.</li><li>No ACP subscription package is registered yet, so the runs used repeated paid jobs.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Telegraph for NeMo Agent Toolkit · Truvian for NVIDIA</title>
+<meta name="description" content="A NeMo Agent Toolkit workflow on Nemotron buys live facts from Telegraph through the toolkit's own MCP client, each with a receipt.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Telegraph for NeMo Agent Toolkit · Truvian for NVIDIA">
+<meta property="og:description" content="A NeMo Agent Toolkit workflow on Nemotron buys live facts from Telegraph through the toolkit's own MCP client, each with a receipt.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/nemo-agent-toolkit">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">Telegraph for NeMo Agent Toolkit</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #23</span></p>
+      <h1>Telegraph for NeMo Agent Toolkit</h1>
+      <p class="lede">A NeMo Agent Toolkit workflow on Nemotron buys live facts from Telegraph through the toolkit's own MCP client, each with a receipt.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in integrations/nemo/runs, 30 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/nemo" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">$0.08</a></dt><dd>for four real tasks (treasury, compliance, research, logistics): 8 paid asks, each with a receipt and a public signal</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">5</a></dt><dd>Telegraph tools exposed to the agent by NAT 1.9's built-in mcp_client, with no NAT-specific plugin code</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">2.1x</a></dt><dd>how far the same agent's ETH guess was off without Telegraph; its fee guess was off roughly 300x to 800x</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">81-125 s</a></dt><dd>per task with Telegraph (each paid ask 18-59 s on the devnode), against 18-25 s without</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Any agent built on <a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit" target="_blank" rel="noopener">NVIDIA NeMo Agent Toolkit</a> (pip package <code>nvidia-nat</code>) can add Telegraph by copying one <code>function_groups</code> block into its config. The block points NAT's built-in <code>mcp_client</code> at Truvian's MCP server over stdio, which gives the agent five tools: list intents, buy one answer (spend-capped per run by <code>TELEGRAPH_MAX_USD</code>), check the escrow balance, ask Truvian's preflight for a signed go/no-go, and verify a signed memo.</p><p>Telegraph supplies the facts the model cannot know: in our runs Nemotron 3 Ultra 550B on NVIDIA's hosted NIM looked up the intents itself and bought gas prices, ETH price, a sanctions screen, a registry lookup, a lending yield, news and weather forecasts from ranked miners. The same model without the tools either invented stale numbers (ETH at about $3,500 against $1,659.35 bought) or handed the task back to a human.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Four tasks on 30 Nov 2026, about 23:00 UTC: Nemotron 3 Ultra 550B on hosted NIM, NAT 1.9.0 <code>tool_calling_agent</code>, paid in test USDC. Our own test runs, not customers.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Task</th><th>Bought</th><th>Time</th><th>Cost</th><th>Agent's decision</th></tr></thead><tbody><tr><td>A. Pay a supplier 2,500 USDC on Base</td><td class="num"><code>GAS_PRICE_GENERAL</code>, <code>CRYPTO_PRICE_USD</code></td><td class="num">81 s</td><td class="num">$0.02</td><td class="num">Send now (about $0.00065 execution fee)</td></tr><tr><td>B. Onboard a supplier (Garantex Europe OU)</td><td class="num"><code>SANCTIONS_SCREENING_MATCH_GENERAL</code>, <code>CORPORATE_REGISTRY_LOOKUP_GENERAL</code></td><td class="num">125 s</td><td class="num">$0.02</td><td class="num">REJECT on the sanctions match</td></tr><tr><td>C. Park idle USDC on Aave v3?</td><td class="num"><code>CRYPTO_YIELD_RATE_GENERAL</code>, <code>NEWS_SEARCH_GENERAL</code></td><td class="num">117 s</td><td class="num">$0.02</td><td class="num">Small, time-bounded allocation (3.02% APY, matches DefiLlama)</td></tr><tr><td>D. Crane loading at Rotterdam tomorrow</td><td class="num"><code>STORM_ALERT_GENERAL</code>, <code>WEATHER_FORECAST_GENERAL</code></td><td class="num">120 s</td><td class="num">$0.02</td><td class="num">WATCH (no wind figure was bought)</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">integrations/nemo/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/runs/task-a-treasury.json" target="_blank" rel="noopener">Task A run record</a><span>2 asks, $0.02</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/runs/task-a-treasury-baseline-no-tools.json" target="_blank" rel="noopener">Task A without Telegraph</a><span>baseline</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/runs/task-b-counterparty.json" target="_blank" rel="noopener">Task B run record</a><span>2 asks, $0.02</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/runs/task-c-research.json" target="_blank" rel="noopener">Task C run record</a><span>2 asks, $0.02</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/runs/task-d-logistics.json" target="_blank" rel="noopener">Task D run record</a><span>2 asks, $0.02</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xcc13b22affcbc69224527c33398bef43c586ebd5194e3e3562a2fdba9f7c08d6" target="_blank" rel="noopener">Base gas price bought in task A, signal 0xcc13b22a…</a><span>0.00605212 gwei</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xc3dab80df20c6d2c62b6e05d00102aca763bee88e272f97d1ff37e6f10078155" target="_blank" rel="noopener">Sanctions screen bought in task B, signal 0xc3dab80d…</a><span>match_score 1</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Teams building agents on NeMo Agent Toolkit (or NVIDIA AI Blueprints whose agent is a NAT workflow) that need live, attributable facts for treasury, compliance, research or operations decisions.</dd></div><div><dt>Price</dt><dd>The integration is open source. The agent pays Telegraph's per-answer price, $0.01 per ask in these runs, capped per run (default $0.10).</dd></div></dl><p>Every number the agent used can be traced to a miner, a receipt and a public signal, which is what an auditor or risk officer needs before an agent acts. One integration covers every Telegraph intent instead of one API contract per data source.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/nemo" target="_blank" rel="noopener">integrations/nemo/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/README.md" target="_blank" rel="noopener">integrations/nemo/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/configs/telegraph_agent.yml" target="_blank" rel="noopener">configs/telegraph_agent.yml (the workflow)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/configs/baseline_no_tools.yml" target="_blank" rel="noopener">configs/baseline_no_tools.yml</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/nemo/run_task.py" target="_blank" rel="noopener">run_task.py (run records)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/agents/mcp/server.ts" target="_blank" rel="noopener">integrations/agents/mcp/server.ts (MCP server)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/agents/mcp-skills">Telegraph for OpenClaw and Hermes</a> <span>NAT connects to the same MCP server that the OpenClaw and Hermes integration uses.</span></li><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>The <code>truvian_preflight</code> tool calls Truvian's preflight for a signed go/no-go on a token.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Our own test runs, paid in test USDC on the Season II devnode.</li><li>Some bought answers were incomplete (the sanctions miner returned only a match score, the registry miner no record, the storm miner no wind speed); in task B the agent added list names and an inference the answers did not contain.</li><li>NAT's file trace did not record LLM events, so NVIDIA call and token counts are not reported. NVIDIA AI Blueprints were not wired.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

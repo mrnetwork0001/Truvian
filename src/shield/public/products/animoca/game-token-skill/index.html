@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Game-Token Intelligence (Minds Skill) · Truvian for Animoca Minds</title>
+<meta name="description" content="A Minds Skill that profiles a game token from chain reads and Telegraph answers, and rates claims about it TRUE, FALSE or UNVERIFIED.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Game-Token Intelligence (Minds Skill) · Truvian for Animoca Minds">
+<meta property="og:description" content="A Minds Skill that profiles a game token from chain reads and Telegraph answers, and rates claims about it TRUE, FALSE or UNVERIFIED.">
+<meta property="og:url" content="https://truvian.xyz/products/animoca/game-token-skill">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/animoca">Animoca Minds</a><span class="sep">/</span><span aria-current="page">Game-Token Intelligence (Minds Skill)</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/animoca"><img class="tone-light" src="/brand/partners/minds.png" alt="" width="22" height="22">Animoca Minds</a><span class="pr-uc">Use cases #57</span></p>
+      <h1>Game-Token Intelligence (Minds Skill)</h1>
+      <p class="lede">A Minds Skill that profiles a game token from chain reads and Telegraph answers, and rates claims about it TRUE, FALSE or UNVERIFIED.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>On the Ethoswarm Bazaar since 2 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/animoca-minds" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">11 / 11</a></dt><dd>claim verdicts right on a labelled set of 8 addresses</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">7 / 7</a></dt><dd>Telegraph supply answers within 50 bps of the chain</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">$0.03</a></dt><dd>per token profile (3 Telegraph answers), 21.7 s each</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">$0</a></dt><dd>spent on an address that is not a token: rated NOT_A_TOKEN</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>For a token address the skill returns total supply, decimals, upgradeability and owner read from the chain at one block; holder count, USD price and supply bought from Telegraph, with the supply cross-checked against the chain within 50 bps; optional pool liquidity and news; the share of supply held by wallets the caller names; flags; and a rating (CLEAR, WATCH, RISK or NOT_A_TOKEN). Claims about <code>total_supply</code>, <code>holders_count</code>, <code>decimals</code> and <code>upgradeable</code> come back TRUE, FALSE or UNVERIFIED with what they rest on.</p><p>It is packaged in the four parts Minds builds a Skill from (registry offering, app manifest, tool schemas, playbook) plus an OpenAPI document for outside apps, on the live route <code>POST /api/platform/v1/token-intel</code>. Telegraph supplies the facts the chain does not hold, each with its miner and signal; on 2 Dec a Mind built the skill from the playbook and listed it on the Ethoswarm Bazaar.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Evaluation of 1 Dec 2026: 7 game and digital-asset tokens on Ethereum and one wallet given as if it were a token, labels read from the chain at block 26,536,931 before any Telegraph answer was bought. Holder counts are Telegraph answers with no ground truth in the set.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Token</th><th>Rating</th><th>Flags</th><th>Holders (Telegraph)</th></tr></thead><tbody><tr><td>SAND</td><td class="num">CLEAR</td><td class="num">-</td><td class="num">217,376</td></tr><tr><td>MANA</td><td class="num">WATCH</td><td class="num">has an <code>owner()</code></td><td class="num">293,059</td></tr><tr><td>AXS</td><td class="num">CLEAR</td><td class="num">-</td><td class="num">82,577</td></tr><tr><td>APE</td><td class="num">CLEAR</td><td class="num">-</td><td class="num">191,910</td></tr><tr><td>GALA</td><td class="num">WATCH</td><td class="num">upgradeable proxy</td><td class="num">208,652</td></tr><tr><td>ILV</td><td class="num">CLEAR</td><td class="num">-</td><td class="num">54,327</td></tr><tr><td>REVV</td><td class="num">CLEAR</td><td class="num">-</td><td class="num">9,948</td></tr><tr><td>a wallet, not a token</td><td class="num">NOT_A_TOKEN</td><td class="num">not a token</td><td class="num">- ($0 spent)</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">integrations/platforms/animoca-minds/eval/results.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://amind.ai/bazaar/skills/5864B342-F36B-1410-8467-00039CE7DF11" target="_blank" rel="noopener">Listing on the Ethoswarm Bazaar</a><span>published 2 Dec</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/results.md" target="_blank" rel="noopener">Evaluation results, every answer with its miner and signal</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/eval/labelled-set.json" target="_blank" rel="noopener">Labelled set</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/runs/minds-2026-12-01T20-17-49-264Z.json" target="_blank" rel="noopener">Full-profile run with the wrong-token holder answer</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/runs/spend-ledger.jsonl" target="_blank" rel="noopener">Spend ledger for all platform runs</a><span>receipts and signals</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Game studios, launchpads, wallets and community tools on Minds that need to check claims about a token before repeating them.</dd></div><div><dt>Price</dt><dd>$0.03 per profile in Telegraph answers, stated in the Bazaar description (the Bazaar has no price field); each caller uses its own Truvian key with a daily cap.</dd></div></dl><p>A wrong supply or holder figure in a game economy announcement is public and hard to retract. The skill says which figures rest on the chain, which on a bought answer, and refuses an answer about the wrong token.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/animoca-minds" target="_blank" rel="noopener">integrations/platforms/animoca-minds/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/README.md" target="_blank" rel="noopener">README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/skill/SKILL.md" target="_blank" rel="noopener">skill/SKILL.md (the playbook)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/animoca-minds/openapi.json" target="_blank" rel="noopener">openapi.json (for outside apps)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/platforms/tokenIntel.ts" target="_blank" rel="noopener">src/platforms/tokenIntel.ts (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/platforms-minds-eval.ts" target="_blank" rel="noopener">src/scripts/platforms-minds-eval.ts (evaluation)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/bytedance/coze-plugin">Coze plugin and workflows</a> <span>Built on the same shared core (<code>src/platforms/</code>) and served from the same route, <code>/api/platform/v1</code>.</span></li><li><a href="/products/tencent/adp-plugin">Tencent Cloud ADP plugin and Hunyuan agents</a> <span>Built on the same shared core (<code>src/platforms/</code>) and served from the same route, <code>/api/platform/v1</code>.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Supply, decimals and upgradeability verdicts rest on the chain, so 11 of 11 measures the plumbing and tolerance rules, not judgement; the claims and tokens were chosen by us, in one run.</li><li>In a second full-profile run the holder-count miner answered about USDC instead of SAND and the skill took it; it now refuses such answers, but the fix was not re-run live, so liquidity and news have not yet been shown end to end.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

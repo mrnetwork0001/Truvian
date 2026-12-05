@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Validator reward assurance · Truvian for P2P.org</title>
+<meta name="description" content="P2P.org's 686 active Lido validators checked over 225 epochs: duties, rewards against the ideal, and every balance reconciled to the gwei.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Validator reward assurance · Truvian for P2P.org">
+<meta property="og:description" content="P2P.org's 686 active Lido validators checked over 225 epochs: duties, rewards against the ideal, and every balance reconciled to the gwei.">
+<meta property="og:url" content="https://truvian.xyz/products/p2p/validator-assurance">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/p2p">P2P.org</a><span class="sep">/</span><span aria-current="page">Validator reward assurance</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/p2p"><img class="wide tone-light" src="/brand/partners/p2p.svg" alt="P2P.org" height="14"></a><span class="pr-uc">Use cases #45</span></p>
+      <h1>Validator reward assurance</h1>
+      <p class="lede">P2P.org's 686 active Lido validators checked over 225 epochs: duties, rewards against the ideal, and every balance reconciled to the gwei.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in staking/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/staking" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">0</a></dt><dd>missed attestations in 154,350 duties, against 1.068% missed by a random network sample of 600</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">99.847%</a></dt><dd>of the ideal attestation reward earned, against 98.234% for the network sample</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/runs/assure-2026-12-01T20-34-32-480Z.json" target="_blank" rel="noopener">685 of 685</a></dt><dd>balances outside the sync committee reconciled to the gwei: end - start + withdrawals = rewards</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">5 of 6</a></dt><dd>Telegraph validator answers exact; one miner answered in ETH where the field asks for gwei ($0.06)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Lido's NodeOperatorsRegistry names operator 2 &quot;P2P.org&quot; and holds the key of every validator it submitted; on 1 Dec 2026, 686 were active. For one day of finalized epochs (492823-493047) the run reads, per validator and epoch, the ideal and actual attestation reward from an archive beacon node, the proposer duties and their rewards, and every withdrawal in the window's 7,167 execution blocks, then reconciles each balance change to the rewards the beacon chain reports. Lido's reported counts (deposited, exited, stuck) are checked against each key's beacon record.</p><p>Telegraph is the independent second reading: <code>VALIDATOR_PERFORMANCE_VERIFY_GENERAL</code> asked for an active P2P.org validator, an exited one and a compounding network validator, each answer judged against the finalized effective balance, with its miner, receipt and signal in the signed run file.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Window: epochs 492823-493047, 30 Nov 19:47 to 1 Dec 19:47 UTC. Baseline: 600 validators drawn at random, seeded by the first epoch so the draw is reproducible.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Check</th><th>P2P.org (686 validators)</th><th>Network sample (600)</th></tr></thead><tbody><tr><td>Attestation duties</td><td class="num">154,350</td><td class="num">135,000</td></tr><tr><td>Missed attestations</td><td class="num"><b>0</b> (0.000%)</td><td class="num">1,442 (1.068%)</td></tr><tr><td>Effectiveness (actual / ideal)</td><td class="num"><b>99.847%</b></td><td class="num">98.234%</td></tr><tr><td>Proposals</td><td class="num">0 (3.56 expected; P(0) = 0.028)</td><td class="num">1, produced</td></tr><tr><td>Balance reconciliation to the gwei</td><td class="num"><b>685 of 685</b> outside the sync committee</td><td class="num">not read</td></tr><tr><td>Lido registry: 12,919 deposited, 12,233 exited</td><td class="num">match, against the beacon chain</td><td class="num"></td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">staking/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/runs/assure-2026-12-01T20-34-32-480Z.json" target="_blank" rel="noopener">Signed run file, #45</a><span>every Telegraph purchase with miner, receipt and signal</span></li><li><a href="https://etherscan.io/address/0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5" target="_blank" rel="noopener">Lido NodeOperatorsRegistry</a><span>operator 2 is P2P.org</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Institutions staking through P2P.org or through Lido, and the operators themselves when they report to clients.</dd></div><div><dt>Price</dt><dd>Proposal, not a live price: a signed reconciliation per validator set per period; this run cost $0.06 of Telegraph answers, and the chain reads are free.</dd></div></dl><p>A client can see that its operator missed nothing and that every gwei of balance change is explained by protocol rewards, from public data, without trusting the operator's own report.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/staking" target="_blank" rel="noopener">staking/ (README and runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">staking/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/staking" target="_blank" rel="noopener">src/staking/ (beacon, execution, Lido, assure)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/staking-assure.ts" target="_blank" rel="noopener">src/scripts/staking-assure.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-staking.ts" target="_blank" rel="noopener">src/scripts/test-staking.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/p2p/staking-allocation">Staking allocation</a> <span>The allocation run reads this run file and uses P2P.org's effectiveness against the sample (1.016x) as its Ethereum performance score.</span></li><li><a href="/products/p2p/incident-replay">Validator incident replay</a> <span>The incident replay reuses this run's per-epoch aggregation and its seeded 600-validator sampling.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>These are only the validators P2P.org runs for Lido; its other clients' validators are not attributable from public data and are not claimed.</li><li>One day holds too few proposals to judge execution rewards; P2P.org had none in the window.</li><li>Lido's registry and API and Telegraph miners stand in for &quot;provider-reported figures&quot;: P2P.org's own client reports are not public.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

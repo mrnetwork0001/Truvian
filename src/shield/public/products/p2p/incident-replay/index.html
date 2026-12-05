@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Validator incident replay · Truvian for P2P.org</title>
+<meta name="description" content="Seven real validator incidents rebuilt from beacon data, measured against their write-ups and diagnosed by Hunyuan and by rules.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Validator incident replay · Truvian for P2P.org">
+<meta property="og:description" content="Seven real validator incidents rebuilt from beacon data, measured against their write-ups and diagnosed by Hunyuan and by rules.">
+<meta property="og:url" content="https://truvian.xyz/products/p2p/incident-replay">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/p2p">P2P.org</a><span class="sep">/</span><span aria-current="page">Validator incident replay</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/p2p"><img class="wide tone-light" src="/brand/partners/p2p.svg" alt="P2P.org" height="14"></a><span class="pr-uc">Use cases #47</span></p>
+      <h1>Validator incident replay</h1>
+      <p class="lede">Seven real validator incidents rebuilt from beacon data, measured against their write-ups and diagnosed by Hunyuan and by rules.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in staking/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">7</a></dt><dd>windows: one network-wide incident, four Lido operators' incidents, two controls with nothing reported</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">14 / 17</a></dt><dd>diagnosis points for Hunyuan hy4 on beacon features, against 13 / 17 for fixed rules</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">96%</a></dt><dd>of the Develp fleet's reported loss measured from the chain (1.274 ETH vs 1.323)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">0 of 14</a></dt><dd>Telegraph news answers found an article on any incident ($0.14)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>For each incident window the run reads attestation rewards for the operator's validators (P2P.org's for the network incident) and for a 600-validator random sample, every slot's block, the finality distance per epoch, proposer duties and slashed keys. It measures the loss against the ideal, plus the consensus reward of each missed proposal, and compares it with what the operator's post-mortem reported. The catalogue of write-ups, with URLs, dates and quoted figures, is in <code>src/staking/incidents.ts</code>.</p><p>Diagnosis is scored against the write-ups (scope, kind, and the root-cause client where named). Hunyuan hy4 and fixed rules work from the same beacon features; a third pass added Telegraph <code>NEWS_SEARCH_GENERAL</code> answers to Hunyuan's prompt. All three got scope right everywhere and raised no false alarm on the controls.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Measured loss is a floor: the execution value of a missed block is not estimated.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Incident</th><th>What the beacon chain shows</th><th>Measured vs reported</th></tr></thead><tbody><tr><td>Loss of finality, 12 May 2023</td><td class="num">152 of 320 slots without a block; up to 12 epochs since finality</td><td class="num">P2P.org exposure 0.826 ETH; no loss reported</td></tr><tr><td>Launchnodes slashing, 11 Oct 2023</td><td class="num">20 slashed at epoch 234936; cohort of 2,582 stopped attesting for 12 epochs</td><td class="num">0.53 ETH in the window vs 28.463 reported (report adds penalties and weeks of downtime)</td></tr><tr><td>Develp fleet, 14 Feb 2025</td><td class="num">100% of 7,905 validators missed, 9 epochs</td><td class="num"><b>1.274 vs 1.323 ETH</b> (96%)</td></tr><tr><td>Staking Facilities, 8 Jun 2025</td><td class="num">3,276 of 7,422 for 8 epochs; 3 of 4 proposals missed</td><td class="num"><b>0.660 vs 0.7171 ETH</b> (92%)</td></tr><tr><td>Launchnodes DC outage, 14 Feb 2026</td><td class="num">up to 5,267 of 7,014 for 20 epochs</td><td class="num">1.367 vs 3.836 ETH (36%)</td></tr><tr><td>Two controls</td><td class="num">nothing found</td><td class="num">0.004 ETH each</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">staking/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/runs/incidents-2026-12-01T20-23-56-904Z.json" target="_blank" rel="noopener">Signed run file, #47</a><span>every Hunyuan answer and Telegraph receipt</span></li><li><a href="https://research.lido.fi/t/post-mortem-develp-fleet-downtime-2025-02-14/9657" target="_blank" rel="noopener">Develp post-mortem (Lido forum)</a><span>reported 1.323 ETH</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/staking/incidents.ts" target="_blank" rel="noopener">Incident catalogue</a><span>write-up URLs, dates, quoted figures</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Staking clients and protocols that curate operators (such as Lido) and need to check a post-mortem, and the operators that publish them.</dd></div><div><dt>Price</dt><dd>Proposal, not a live price: per incident report; this run cost $0.14 of Telegraph answers plus 14 Hunyuan calls.</dd></div></dl><p>An operator's reported loss can be checked against public chain data, and a first diagnosis of scope and kind comes from beacon data alone, before any write-up exists.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/staking/README.md" target="_blank" rel="noopener">staking/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/staking/incidents.ts" target="_blank" rel="noopener">src/staking/incidents.ts (catalogue, rules, scoring)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/validator-incidents.ts" target="_blank" rel="noopener">src/scripts/validator-incidents.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-staking.ts" target="_blank" rel="noopener">src/scripts/test-staking.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/p2p/validator-assurance">Validator reward assurance</a> <span>Uses the same per-epoch aggregation and seeded network sampling code as the #45 run.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Telegraph news did not help: the news miners do not index Lido's forum, and with their answers in the prompt Hunyuan scored lower (12 / 17).</li><li>The May 2023 window fell in an inactivity leak and was read as 100% missed for everyone; the fix is in the code and tested, but the run file was not regenerated. The Fusaka/Prysm window of 4 Dec 2025 is catalogued but was not run.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

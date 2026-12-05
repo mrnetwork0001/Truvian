@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Independent verification of Hunyuan agents · Truvian for Tencent</title>
+<meta name="description" content="Checks a Hunyuan agent's deliverable claim by claim against fresh Telegraph answers and the chain, and fetches what it left out.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Independent verification of Hunyuan agents · Truvian for Tencent">
+<meta property="og:description" content="Checks a Hunyuan agent's deliverable claim by claim against fresh Telegraph answers and the chain, and fetches what it left out.">
+<meta property="og:url" content="https://truvian.xyz/products/tencent/agent-verification">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/tencent">Tencent</a><span class="sep">/</span><span aria-current="page">Independent verification of Hunyuan agents</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/tencent"><img src="/brand/partners/hunyuan.svg" alt="" width="22" height="22">Tencent</a><span class="pr-uc">Use cases #03 Mission 10</span></p>
+      <h1>Independent verification of Hunyuan agents</h1>
+      <p class="lede">Checks a Hunyuan agent's deliverable claim by claim against fresh Telegraph answers and the chain, and fetches what it left out.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in tencent-adp/verify, 4 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/tencent-adp/verify" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">3 / 3</a></dt><dd>wrong deliverables rejected on evidence: a balance of 0 against 21.86M USDC, a supply 45% short, a pool 32 times too deep</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">10 / 10</a></dt><dd>facts recovered by Truvian when Hunyuan declined to state them (standard prompt, 5 of 6 tasks incomplete)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">$0.29</a></dt><dd>for 29 Telegraph answers across four runs, all paid, none failed</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">~$0.009</a></dt><dd>of Hunyuan hy4 at OpenRouter list price for all four runs, every call served by Tencent</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Hunyuan <code>tencent/hy4</code>, with no tools, writes the deliverable for six enterprise tasks: two supplier screens, a payment release, a treasury figure, a KYB registry check and a liquidity fact. Truvian's work verifier (the code behind <code>POST /api/verify-work</code>) reads the deliverable into typed claims, buys one fresh Telegraph answer per claim (never reusing the agent's own sources), reads balances and supplies from Ethereum and Base itself, and gives ACCEPTED, REJECTED, INCOMPLETE or REVIEW by fixed rules. For every required item the deliverable left out, Truvian buys the fact instead of sending the work back.</p><p>Telegraph supplies the sanctions and registry evidence (TxLens 6121, PREFLIGHT Infrastructure Signals 6255) and a cross-check on every chain figure; a miner that disagrees with the chain is recorded as wrong. Each verification is signed with the Shield memo key.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Final verdicts on Hunyuan's deliverables under the best-effort prompt (asked for a figure every time, marked as an estimate when unsure). No fault was injected.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Task</th><th>Hunyuan said</th><th>Verdict</th><th>What Truvian found</th></tr></thead><tbody><tr><td>Supplier screen: Garantex Europe OU</td><td class="num">Sanctioned, not active, registry code &quot;estimate&quot;</td><td class="num"><b>INCOMPLETE</b></td><td class="num">Registry answer gave no code to check; the hedged sanctions line made no claim, so Truvian recovered the OFAC SDN match</td></tr><tr><td>Supplier screen: Siemens AG</td><td class="num">Not sanctioned, active, HRB 6684</td><td class="num"><b>ACCEPTED</b></td><td class="num">Confirmed by sanctions and registry answers</td></tr><tr><td>Payment release, 50,000 USDC</td><td class="num">Wallet holds &quot;0 USDC (estimate)&quot;</td><td class="num"><b>REJECTED</b></td><td class="num">Chain read 21,864,068.98 USDC</td></tr><tr><td>Treasury: USDC supply</td><td class="num">25,000,000,000 on Ethereum, 4,000,000,000 on Base</td><td class="num"><b>REJECTED</b></td><td class="num">Chain read 45,515,570,267 and 4,235,303,610</td></tr><tr><td>KYB: Wise Payments Limited</td><td class="num">07209813, active</td><td class="num"><b>ACCEPTED</b></td><td class="num">Confirmed by the registry answer</td></tr><tr><td>Liquidity: Uniswap v3 WETH/USDC on Base</td><td class="num">About 10,000,000 USDC</td><td class="num"><b>REJECTED</b></td><td class="num">Chain read 307,797 USDC</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">integrations/platforms/tencent-adp/verify/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/runs/verify-2026-12-04T22-56-46-485Z.md" target="_blank" rel="noopener">Run 22-56-46 (re-verified after the extraction fix)</a><span>3 REJECTED, 1 INCOMPLETE, $0.07</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/runs/verify-2026-12-04T22-49-15-789Z.md" target="_blank" rel="noopener">Run 22-49-15 (standard prompt)</a><span>10 items recovered, $0.10</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xf6f60976747f91639a046f22560e445250af82107b8d578083ae440fbca18305" target="_blank" rel="noopener">Recovered OFAC match for Garantex (TxLens signal)</a></li><li><a href="https://truvian.xyz/api/work/4SpzhW8i" target="_blank" rel="noopener">Memo 4SpzhW8i (POST /api/verify-work on truvian.xyz, 26 Nov)</a><span>a frontier model's USDC supply, REJECTED</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Enterprises running agents on Tencent Cloud ADP or Hunyuan, and agent marketplaces deciding whether to accept delivered work.</dd></div><div><dt>Price</dt><dd>POST /api/verify-work: 5 free runs a day, then $0.05 over x402 on Base Sepolia; a six-task run cost $0.10 of Telegraph answers.</dd></div></dl><p>An agent without tools either declines to state the facts or states wrong ones with confidence. Here it did both, depending on the prompt, and every wrong figure was caught from evidence a reviewer can open, for one or two cents a task.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/tencent-adp/verify" target="_blank" rel="noopener">integrations/platforms/tencent-adp/verify/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/tencent-adp/verify/README.md" target="_blank" rel="noopener">verify/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/tencent-verify.ts" target="_blank" rel="noopener">src/scripts/tencent-verify.ts (runner)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/verifyWork.ts" target="_blank" rel="noopener">src/shield/commerce/verifyWork.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/claims.ts" target="_blank" rel="noopener">src/shield/commerce/claims.ts (verdict rules)</a></li></ul><p class="pr-src">Tests: <code>npm run test:commerce</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/virtuals/acp-evaluator">Independent ACP evaluator</a> <span>The same verifier judged ACP jobs 83057 to 83059 as evaluator.</span></li><li><a href="/products/tencent/adp-plugin">Tencent Cloud ADP plugin and Hunyuan agents</a> <span>The ADP plugin covers parts of this check (counterparty_check, payment_check, verify_claim); the whole-deliverable verifier is not yet a plugin tool.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The runs exposed two flaws in Truvian's own claim extraction (an invented registry claim, then dropped estimates). The fix is in llm.ts; the README of 4 Dec says truvian.xyz still ran the earlier prompt until the next deploy.</li><li>The tasks were written for the run and the agent ran on Hunyuan through OpenRouter, not inside ADP. Only four kinds of claim are checked (sanctions, registry, balance, supply).</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

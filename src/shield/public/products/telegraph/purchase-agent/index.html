@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Verified purchase agent · Truvian for Telegraph network</title>
+<meta name="description" content="A shopping agent that prepares a checkout only when price and stock are verified within budget, and never buys.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Verified purchase agent · Truvian for Telegraph network">
+<meta property="og:description" content="A shopping agent that prepares a checkout only when price and stock are verified within budget, and never buys.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/purchase-agent">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Verified purchase agent</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 15</span></p>
+      <h1>Verified purchase agent</h1>
+      <p class="lede">A shopping agent that prepares a checkout only when price and stock are verified within budget, and never buys.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in shopper/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/shopper" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md" target="_blank" rel="noopener">1 / 4</a></dt><dd>goals reached a dry-run checkout; 3 held (over budget, wrong stock answer, sold out)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md" target="_blank" rel="noopener">4 / 4</a></dt><dd>answered price asks matched the retailer to the penny</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md" target="_blank" rel="noopener">2 / 5</a></dt><dd>answered stock asks were wrong, both from one miner</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md" target="_blank" rel="noopener">$0.025 to $0.045</a></dt><dd>per decision, 35 to 80 s</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>For a goal (store, product variant, budget) the agent buys the shelf price and stock status from Telegraph by routed ask, buys one second opinion on each from a named miner, and reads the retailer's own public product feed. Fixed rules set before any run: at least one bought price within 1% of the retailer's and none outside it, at least one stock answer agreeing with the page and none contradicting it, the price within budget, and no change when the page is read again just before checkout. A wrong answer holds the purchase.</p><p>Only when every rule passes does it prepare a dry-run checkout: the Shopify cart link it would open. It never opens the link, never places an order and never requests the user's approval. The goals and budgets are examples; the stores, prices, stock and Telegraph answers are live.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Goal (example budget)</th><th>Retailer page</th><th>Decision</th><th>Cost</th></tr></thead><tbody><tr><td>Pi 5 4GB at The Pi Hut, GBP 110</td><td class="num">GBP 105.60, available</td><td class="num"><b>DRY_RUN_CHECKOUT</b> (cart link prepared, not opened)</td><td class="num">$0.02</td></tr><tr><td>Pi 5 8GB at The Pi Hut, GBP 150</td><td class="num">GBP 168.00, available</td><td class="num">HOLD: over budget, and the stock answer was wrong</td><td class="num">$0.02</td></tr><tr><td>Pi 5 8GB at The Pi Hut, GBP 180</td><td class="num">GBP 168.00, available</td><td class="num"><b>HOLD on the wrong stock answer alone</b> (miner 302 said out of stock)</td><td class="num">$0.03</td></tr><tr><td>Pi 5 4GB at Pimoroni, GBP 100</td><td class="num">GBP 88.00, sold out</td><td class="num">HOLD: out of stock</td><td class="num">$0.03</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/README.md" target="_blank" rel="noopener">shopper/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/runs/2026-12-01T18-05-14-959Z.json" target="_blank" rel="noopener">Run of 1 Dec, 18:05 UTC</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/shopper/runs/2026-12-01T18-08-20-204Z.json" target="_blank" rel="noopener">Run of 1 Dec, 18:08 UTC</a></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x69468cc6eb9ca5cdba192b9d8559878f61dafc92546f8b8dd3c497c69ebd1211" target="_blank" rel="noopener">The wrong stock answer that held the purchase</a><span>miner 302</span></li><li><a href="https://github.com/telegraphprotocol/bounties/issues/203" target="_blank" rel="noopener">Mission brief, bounties#203</a></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>People and assistants that let an agent buy a specific item within a budget; retailers and marketplaces offering agent checkout.</dd></div><div><dt>Price</dt><dd>Proposal: per verified decision, above its measured cost of $0.025 to $0.045 in Telegraph answers.</dd></div></dl><p>A checkout bot that trusts one feed buys at the wrong price or gives up on an item that is in stock. Here a wrong answer holds the purchase, and every answer behind the decision is kept with its miner, receipt and cost.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/shopper" target="_blank" rel="noopener">shopper/ (README, runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shopper/agent.ts" target="_blank" rel="noopener">src/shopper/agent.ts (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/shopper-run.ts" target="_blank" rel="noopener">src/scripts/shopper-run.ts</a></li></ul><p class="pr-src">Tests: <code>npx tsx src/scripts/test-shopper.ts</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/consumer-check">Consumer check widget</a> <span>It tags miners with public bug reports from the consumer check's known-issues list (src/consumerCheck/trust.ts).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The checkout is simulated: nothing was bought, no cart link was opened, and no approval was requested.</li><li>The second-opinion miners were down during the runs (Cloudflare 502s, &quot;variant not found&quot;), so verification rested on the routed answer and the retailer page. Telegraph answers are paid in test USDC.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

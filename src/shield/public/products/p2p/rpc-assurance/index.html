@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>RPC assurance and data provider profile · Truvian for P2P.org</title>
+<meta name="description" content="26 keyless RPC endpoints on Ethereum, Base and Arbitrum, measured in signed cycles for freshness, correctness, completeness and uptime.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="RPC assurance and data provider profile · Truvian for P2P.org">
+<meta property="og:description" content="26 keyless RPC endpoints on Ethereum, Base and Arbitrum, measured in signed cycles for freshness, correctness, completeness and uptime.">
+<meta property="og:url" content="https://truvian.xyz/products/p2p/rpc-assurance">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/p2p">P2P.org</a><span class="sep">/</span><span aria-current="page">RPC assurance and data provider profile</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/p2p"><img class="wide tone-light" src="/brand/partners/p2p.svg" alt="P2P.org" height="14"></a><span class="pr-uc">Use cases #48 #49</span></p>
+      <h1>RPC assurance and data provider profile</h1>
+      <p class="lede">26 keyless RPC endpoints on Ethereum, Base and Arbitrum, measured in signed cycles for freshness, correctness, completeness and uptime.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>7 signed cycles in rpc-assurance/runs, 30 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/rpc-assurance" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/README.md" target="_blank" rel="noopener">26</a></dt><dd>keyless public endpoints measured on Ethereum (10), Base (8) and Arbitrum One (8); 16 more failed discovery</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/RESULTS.md" target="_blank" rel="noopener">0</a></dt><dd>wrong reads: no provider dissented from the majority on any judged block, receipt, log or state read</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/README.md" target="_blank" rel="noopener">12 of 12</a></dt><dd>answered Telegraph checks on a transaction block or a balance confirmed the provider majority; 21 checks in all, $0.18</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/PROVIDER.md" target="_blank" rel="noopener">6 of 15</a></dt><dd>miner 6194's rank on transaction lookup at epoch 90, 0.973 of the leader's score</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Each cycle measures every endpoint on block freshness (corrected for reply time), which block it calls finalized, correctness of block, receipt and state reads judged against the majority and against two archive endpoints of different operators, log completeness and <code>eth_getLogs</code> range limits, availability by error class, and latency under a small burst. Scores are pure functions, tested without the network. On a spot audit or a disagreement it asks the best-ranked Telegraph miner that is not Truvian's for the transaction's block or a wallet balance.</p><p>PROVIDER.md (#48) writes up Truvian's own on-chain miner, registration 6194, as an institutional data provider: what its six intents sell at $0.01 an answer, how the node ranks it, the ground-truth cases these runs contribute for <code>ONCHAIN_TX_LOOKUP_GENERAL</code>, and what can and cannot be shown about who buys from it.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li><b>Failures were availability and completeness, not correctness.</b> 1RPC answered nothing after its usage limit in cycle 1; OnFinality (Base) answered 13.7% of calls, MeowRPC (Arbitrum) 21.8%, drpc (Ethereum) 44.5%.</li><li><b><code>eth_getLogs</code> limits differ by three orders of magnitude</b>: 10 blocks (Blast API, BlockRazor) to 10,000 or more (Arbitrum Foundation, MEV Blocker).</li><li><b>Finality is not one number on Base</b>: in 2 of 7 cycles no finalized block had a majority, and two providers reported one 1,994 blocks (66 min) older than the majority's.</li><li><b>On Arbitrum, state a minute old was refused</b> by PublicNode and drpc: an institution reporting at a finalized block could not use them.</li><li>The rank-1 <code>TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL</code> miner answered about 69.29 billion for USDC on Ethereum, Base and Arbitrum alike, where the chains read 45.08, 4.23 and 2.54 billion.</li><li>Miner 6194, epoch 90: rank 6 of 15 on transaction lookup (0.973 of best), 7 of 12 on total supply, 12 of 15 on gas price; 181 requests served since 25 Nov (read 30 Nov).</li></ul><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/README.md" target="_blank" rel="noopener">rpc-assurance/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/RESULTS.md" target="_blank" rel="noopener">RESULTS.md (generated from the signed runs)</a><span>every Telegraph check with its receipt</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/rpc-assurance/runs" target="_blank" rel="noopener">Seven signed cycle files</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/provider-6194.json" target="_blank" rel="noopener">provider-6194.json (signed)</a><span>node epochs 80 to 90</span></li><li><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">Registration 6194 on the node</a><span>active, six intents</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Custodians, staking providers, funds and exchanges that report balances or settle transfers from RPC data, and RPC providers proving their service.</dd></div><div><dt>Price</dt><dd>Proposal for the assurance feed, not a live price. The miner written up in PROVIDER.md sells at $0.01 an answer on Telegraph.</dd></div></dl><p>Choosing an RPC provider on a status page misses what this measured: endpoints that rate-limit silently, refuse state at the finalized block, or disagree on finality. A signed, repeatable score lets an institution choose, and catch a provider before it serves a wrong figure.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/rpc-assurance" target="_blank" rel="noopener">rpc-assurance/ (README, results, runs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/rpc-assurance/PROVIDER.md" target="_blank" rel="noopener">rpc-assurance/PROVIDER.md (#48)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/rpcAssurance" target="_blank" rel="noopener">src/rpcAssurance/ (probe, providers, score, Telegraph check)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/rpc-assurance.ts" target="_blank" rel="noopener">src/scripts/rpc-assurance.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/provider-profile.ts" target="_blank" rel="noopener">src/scripts/provider-profile.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/test-rpc-assurance.ts" target="_blank" rel="noopener">src/scripts/test-rpc-assurance.ts (no network)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/onchain-miner">Onchain truth miner</a> <span>PROVIDER.md profiles this miner (registration 6194), and the runs' agreed transaction blocks are ground-truth cases for its tx-lookup intent; the probe itself never asks Truvian's own miner.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Seven cycles over 43 minutes: a short series, stopped to meet the hand-off. All reads came from one client IP shared with other Truvian agents, so per-IP rate limits may be stricter than for a dedicated client.</li><li>Who buys from miner 6194 cannot be determined from the node's public APIs, so no outside consumption is claimed. The evaluation material has not been uploaded to the node's pool.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

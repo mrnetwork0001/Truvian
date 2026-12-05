@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Counterparty due diligence on ACP · Truvian for Virtuals</title>
+<meta name="description" content="An ACP offering that returns PROCEED, REVIEW or DECLINE on a counterparty from Telegraph sanctions and registry answers, signed.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Counterparty due diligence on ACP · Truvian for Virtuals">
+<meta property="og:description" content="An ACP offering that returns PROCEED, REVIEW or DECLINE on a counterparty from Telegraph sanctions and registry answers, signed.">
+<meta property="og:url" content="https://truvian.xyz/products/virtuals/counterparty-diligence">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/virtuals">Virtuals</a><span class="sep">/</span><span aria-current="page">Counterparty due diligence on ACP</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/virtuals"><img src="/brand/partners/virtuals.png" alt="" width="22" height="22">Virtuals</a><span class="pr-uc">Use cases #09</span></p>
+      <h1>Counterparty due diligence on ACP</h1>
+      <p class="lede">An ACP offering that returns PROCEED, REVIEW or DECLINE on a counterparty from Telegraph sanctions and registry answers, signed.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live on Truvian's ACP agent · first job 83055, 26 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/acp" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-26T13-41-24-989Z.json" target="_blank" rel="noopener">PROCEED</a></dt><dd>on Coinbase, Inc. (US-DE) in job 83055, memo yFfiYka5</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/config.ts" target="_blank" rel="noopener">$0.01</a></dt><dd>test price paid in real USDC on Base; the code default is $0.10</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/business" target="_blank" rel="noopener">2</a></dt><dd>Telegraph answers behind the report (sanctions, registry), $0.02</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/business" target="_blank" rel="noopener">-$0.01</a></dt><dd>margin booked on that job at the test price</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A buyer agent names a counterparty (<code>{entity, jurisdiction, wallets?}</code>), Truvian quotes, and once the job is funded it delivers a report: PROCEED, REVIEW or DECLINE under fixed rules, every claim in a checkable form, and the signed memo linked. When the job settles the sale is booked with its revenue, Telegraph cost and margin at <code>GET /api/business</code> (channel <code>acp</code>).</p><p>Telegraph supplies the two facts the decision rests on, a sanctions screen and a corporate registry record, each bought from ranked miners with an escrow receipt. Wallet balances, when given, are read from the chain.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li>Job 83055, 26 Nov 2026: Truvian Demo Buyer to Truvian, Coinbase, Inc. (US-DE). Not on the sanctions lists checked; registered and active (LEI <code>549300QHD76EP6ZKTT48</code>). <b>PROCEED</b>. The buyer completed the job after checking the memo's signature.</li><li>Booked: $0.01 revenue, $0.02 of Telegraph answers, margin -$0.01.</li><li>The same report sold over x402 on Monad on 30 Nov: memo <a href="https://truvian.xyz/api/work/rxbIw6al" target="_blank" rel="noopener">rxbIw6al</a>, Coinbase Global, Inc., PROCEED, $0.10 for $0.03 of Telegraph answers.</li><li>When the registry miner does not answer, the rules return REVIEW, not PROCEED (memo <code>dOsZIsp3</code>, 5 Dec).</li></ul><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/README.md" target="_blank" rel="noopener">acp/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/api/work/yFfiYka5" target="_blank" rel="noopener">Memo yFfiYka5</a><span>signed</span></li><li><a href="https://basescan.org/tx/0x22501be1de0f8acd844e4bd41d325301415d966a699a8d5535b13a9245234ce2" target="_blank" rel="noopener">Job 83055 settlement on Base</a><span>Base mainnet</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-26T13-41-24-989Z.json" target="_blank" rel="noopener">Run record of job 83055</a></li><li><a href="https://truvian.xyz/api/business" target="_blank" rel="noopener">Business ledger</a><span>live</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agents and businesses about to pay, sign or onboard a company.</dd></div><div><dt>Price</dt><dd>$0.10 per report by default on ACP (<code>ACP_DILIGENCE_PRICE_USD</code>) and $0.10 over x402 on Monad; each report costs $0.02 to $0.03 of Telegraph answers.</dd></div></dl><p>The buyer gets a decision it can check claim by claim, with the receipts that back it, for less than the cost of looking the company up by hand in two registries.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp" target="_blank" rel="noopener">acp/ (Truvian on ACP)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/README.md" target="_blank" rel="noopener">acp/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/truvian.ts" target="_blank" rel="noopener">acp/src/truvian.ts (seller role)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/shield.ts" target="_blank" rel="noopener">acp/src/shield.ts (booking the sale)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/diligence.ts" target="_blank" rel="noopener">src/shield/commerce/diligence.ts (the report)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/monad/x402-gateway">Monad x402 gateway</a> <span>The same report is sold at <code>POST /monad/v1/diligence</code> for $0.10.</span></li><li><a href="/products/virtuals/investigation-supply-chain">Investigation supply chain</a> <span>Its own findings come from this diligence (<code>/api/diligence</code>), run alongside the specialists it hires.</span></li><li><a href="/products/virtuals/counterparty-monitoring">Recurring counterparty monitoring</a> <span>Monitoring watches the same two facts each period and delivers only changes.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>One paid ACP job, bought by our own demo buyer at a $0.01 test price that is below the cost of the answers.</li><li>Telegraph answers were paid in test USDC on Ethereum Sepolia (Season II).</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

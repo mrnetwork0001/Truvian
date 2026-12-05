@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Evaluator adapters 312 and 316 · Truvian for Telegraph network</title>
+<meta name="description" content="Two LoRA adapters on the MiniCheck foundation that held the champion seats for two judgment intents from 29 Nov to 2 Dec.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Evaluator adapters 312 and 316 · Truvian for Telegraph network">
+<meta property="og:description" content="Two LoRA adapters on the MiniCheck foundation that held the champion seats for two judgment intents from 29 Nov to 2 Dec.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/evaluators">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Evaluator adapters 312 and 316</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Track 2</span></p>
+      <h1>Evaluator adapters 312 and 316</h1>
+      <p class="lede">Two LoRA adapters on the MiniCheck foundation that held the champion seats for two judgment intents from 29 Nov to 2 Dec.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Champions 29 Nov to 2 Dec · superseded since 2 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/evaluator" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://devnode.telegraphprotocol.com/api/wasm/312" target="_blank" rel="noopener">79.31%</a></dt><dd>of 29 hidden pairs: 312 was the first canonical SMART_CONTRACT_AUDIT adapter on the MiniCheck foundation</dd></div>
+        <div><dt><a href="https://devnode.telegraphprotocol.com/api/wasm/316" target="_blank" rel="noopener">76.67%</a></dt><dd>of 30 hidden pairs: 316 was the first canonical CORPORATE_REGISTRY_LOOKUP adapter on the MiniCheck foundation</dd></div>
+        <div><dt><a href="https://devnode.telegraphprotocol.com/api/wasm/665" target="_blank" rel="noopener">80.00%</a></dt><dd>316's score in the round 665 won at 83.33% on 2 Dec (312 scored 75.86% against 668's 100%)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/evaluator/adapter/README.md" target="_blank" rel="noopener">92.08%</a></dt><dd>312 on our own 240 held-out pairs, against a 54.37% length-only baseline</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A judgment intent has no single right answer, so Telegraph's node scores its miners with an adapter: a LoRA layer and reward head on the shared foundation model that must rank the better of two answers higher. On 27 Nov Telegraph replaced the foundation (ModernBERT-base) with MiniCheck-DeBERTa-v3-Large and retired every adapter built for the old one, including our earlier champions 187 and 242. Ours were retrained on generated preference pairs and registered on 29 Nov.</p><p><b>312</b> judges <code>SMART_CONTRACT_AUDIT</code>: pairs about Solidity contracts assembled from parts with known weaknesses (11 SWC entries), so the better answer is derived from the code. <b>316</b> judges <code>CORPORATE_REGISTRY_LOOKUP</code>: GLEIF-style lookups with one planted fault in the worse answer (a city with another country's code, a status flipped, the LEI of a similarly named entity). Each held its intent's champion seat from 29 Nov until another team's adapter beat it on the node's hidden pairs on 2 Dec. The executors run at <code>scorer.truvian.xyz</code>.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>From the node's records (<code>/api/wasm/&lt;id&gt;</code>), read on 5 Dec 2026.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Registration</th><th>Intent</th><th>Promoted</th><th>Hidden pairs</th><th>Replaced</th></tr></thead><tbody><tr><td><b>312</b></td><td class="num"><code>SMART_CONTRACT_AUDIT</code></td><td class="num">29 Nov, 19:07 UTC</td><td class="num">79.31% of 29</td><td class="num">2 Dec, 16:16 UTC, by 668 at 100% (312: 75.86%)</td></tr><tr><td><b>316</b></td><td class="num"><code>CORPORATE_REGISTRY_LOOKUP</code></td><td class="num">29 Nov, 23:12 UTC</td><td class="num">76.67% of 30</td><td class="num">2 Dec, 19:14 UTC, by 665 at 83.33% (316: 80.00%)</td></tr><tr><td>187 (old foundation)</td><td class="num"><code>SMART_CONTRACT_AUDIT</code></td><td class="num">22 Nov</td><td class="num">83.33% of 30</td><td class="num">retired with the foundation, 27 Nov</td></tr><tr><td>242 (old foundation)</td><td class="num"><code>CORPORATE_REGISTRY_LOOKUP</code></td><td class="num">25 Nov</td><td class="num">76.67% of 30</td><td class="num">retired with the foundation, 27 Nov</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/evaluator/README.md" target="_blank" rel="noopener">evaluator/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://devnode.telegraphprotocol.com/api/wasm/312" target="_blank" rel="noopener">Adapter 312 on the node</a><span>first canonical, now superseded</span></li><li><a href="https://devnode.telegraphprotocol.com/api/wasm/316" target="_blank" rel="noopener">Adapter 316 on the node</a><span>first canonical, now superseded</span></li><li><a href="https://sepolia.etherscan.io/tx/0x170b92476d422970ee1d42f1407ccfa177dc68251d7ee9b7e3be05c2a1f5a775" target="_blank" rel="noopener">Registration 312, tx 0x170b9247…</a><span>29 Nov, Ethereum Sepolia</span></li><li><a href="https://sepolia.etherscan.io/tx/0x4ab6e435c3ba7258b3f62edae3b2b33339169f794368b8aae26c6c9dbb71ef9d" target="_blank" rel="noopener">Registration 316, tx 0x4ab6e435…</a><span>29 Nov, Ethereum Sepolia</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Telegraph's network, which ranks miners for these intents by the champion adapter, and the buyers who pick miners by that ranking.</dd></div><div><dt>Price</dt><dd>No price: an evaluator seat is won on the node's hidden benchmark, not sold. Proposal: offer the pair generators as paid evaluation work to teams that open a new judgment intent.</dd></div></dl><p>A miner ranking is only as good as the judge behind it. These adapters were the first to pass the node's floor on the new foundation for both intents, with generators that build each better answer from known facts rather than from a model's opinion.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/evaluator" target="_blank" rel="noopener">evaluator/ (adapters, truth sources, pairs)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/evaluator/adapter/README.md" target="_blank" rel="noopener">evaluator/adapter/README.md (312)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/evaluator/adapter-crl/README.md" target="_blank" rel="noopener">evaluator/adapter-crl/README.md (316)</a></li><li><a href="https://truvian.xyz/docs/evaluators" target="_blank" rel="noopener">Evaluator docs</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>The desk's security review (<code>SECURITY_REVIEW_GENERAL</code>) stands in for <code>SMART_CONTRACT_AUDIT_GENERAL</code>, the family 312 was trained to judge, which the node has not opened.</span></li><li><a href="/products/telegraph/legal-diligence">Five-jurisdiction diligence pack</a> <span>The pack buys <code>CORPORATE_REGISTRY_LOOKUP_GENERAL</code> for each entity, the registry answers 316 was trained to judge.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Neither is champion now: both read <code>superseded</code> on the node since 2 Dec.</li><li>Our own held-out scores do not carry over: a later SMART_CONTRACT_AUDIT version reached 97.08% on our 240 held-out pairs and 68.97% on the node's hidden pairs, below the 70% floor, and was rejected (registration 336).</li><li>Our miner serves neither intent, so the adapters never scored our own answers; on 21 Nov the node listed no miners for <code>SMART_CONTRACT_AUDIT</code>.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

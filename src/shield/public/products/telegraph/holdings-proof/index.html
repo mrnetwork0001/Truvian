@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Holdings proof · Truvian for Telegraph network</title>
+<meta name="description" content="An investor checks what a fund says a custody wallet holds, on EVM chains and Solana, without trusting the issuer.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Holdings proof · Truvian for Telegraph network">
+<meta property="og:description" content="An investor checks what a fund says a custody wallet holds, on EVM chains and Solana, without trusting the issuer.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/holdings-proof">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Holdings proof</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 13</span></p>
+      <h1>Holdings proof</h1>
+      <p class="lede">An investor checks what a fund says a custody wallet holds, on EVM chains and Solana, without trusting the issuer.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /preflight?desk=holdings</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/preflight?desk=holdings" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/holdings.ts" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/memo/JYjvJrmy" target="_blank" rel="noopener">2 / 2</a></dt><dd>claimed holdings of the ENS DAO treasury covered on chain at one block</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/JYjvJrmy" target="_blank" rel="noopener">0.00 bps</a></dt><dd>between Telegraph's USDC balance answer and the chain read</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/JYjvJrmy" target="_blank" rel="noopener">$0.06</a></dt><dd>for six Telegraph answers, one a second opinion; REVIEW because one answer was about another address</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/IfNN2L2y" target="_blank" rel="noopener">VERIFIED</a></dt><dd>Lido LDO holdings, every claim covered and every answer agreeing, $0.02</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>The investor gives a custody wallet and up to three claimed holdings. Shield reads every holding at one block (or one finalized slot on Solana), then buys the wallet balance, the token's total supply and, when a pool is named, its liquidity from Telegraph. VERIFIED needs every claim covered on chain and every bought answer agreeing with the read. A holding short by more than 10 bps is rejected with the exact shortfall; an answer about another address counts as no evidence.</p><p>Telegraph supplies the independent second source: a balance answer from a ranked miner that the chain read must agree with. On Solana the desk sums every account the wallet holds of the mint, listed on one provider and re-read on a second, and flags a mint whose issuer can move or burn tokens.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/preflight?desk=holdings" target="_blank" rel="noopener">Open the holdings proof desk &rarr;</a><span>Try one: &quot;Overstated claim (300M UNI)&quot; gives REJECT with the exact shortfall.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li><a href="https://truvian.xyz/preflight?m=JYjvJrmy" target="_blank" rel="noopener">JYjvJrmy</a>, 23 Nov, ENS DAO treasury: 2,435,008.16 USDC against 2,400,000 claimed and 8,632,326.60 ENS against 8,600,000 claimed, at block 26476881. The balance miner the node chose answered for the ENS token contract instead of the wallet, so it counted as no evidence: <b>REVIEW</b>, $0.06.</li><li><a href="https://truvian.xyz/preflight?m=IfNN2L2y" target="_blank" rel="noopener">IfNN2L2y</a>, 25 Nov, Lido LDO holdings: <b>VERIFIED</b>, $0.02.</li><li>On 25 Nov the node routed Solana supply asks to Truvian's own miner, which agreed with the chain; no miner answered Solana balances that day.</li></ul><p class="pr-src">Source: <a href="https://truvian.xyz/docs/holdings-proof" target="_blank" rel="noopener">https://truvian.xyz/docs/holdings-proof</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/preflight?m=JYjvJrmy" target="_blank" rel="noopener">Memo JYjvJrmy (ENS DAO treasury)</a><span>REVIEW, $0.06</span></li><li><a href="https://truvian.xyz/preflight?m=IfNN2L2y" target="_blank" rel="noopener">Memo IfNN2L2y (Lido LDO)</a><span>VERIFIED, $0.02</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xd8623839a84a1a6f40e9680a73f8fadd3f328871452113dde006f39f31ce4d40" target="_blank" rel="noopener">Signal of the USDC balance answer in JYjvJrmy</a><span>ChainWire Wallet Balance, 7303</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Fund investors, index providers and auditors checking claimed custody holdings, daily.</dd></div><div><dt>Price</dt><dd>$0.05 per check in test USDC over x402 on Base Sepolia once the five free daily runs are used; a run buys $0.02 to $0.06 of Telegraph answers.</dd></div></dl><p>Proof of holdings usually means trusting the issuer's own report. Here the chain and a second, independent source must agree, and the memo states the shortfall in exact units when they do not.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/holdings.ts" target="_blank" rel="noopener">src/shield/holdings.ts (rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/solanaHoldings.ts" target="_blank" rel="noopener">src/shield/solanaHoldings.ts (Solana reads)</a></li><li><a href="https://truvian.xyz/docs/holdings-proof" target="_blank" rel="noopener">Holdings proof docs</a></li></ul><p class="pr-src">Tests: <code>npm run test:preflight</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/onchain-miner">Onchain truth miner</a> <span>On 25 Nov its Solana supply asks were routed to 6194, which agreed with the chain.</span></li><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>It applies the preflight's supply and liquidity rules to each holding.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>A Solana proof ends in REVIEW until the node routes balance questions to a miner that can read Solana balances.</li><li>Telegraph answers are paid in test USDC; the holdings checked are on mainnet chains.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

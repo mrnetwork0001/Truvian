@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Onchain truth miner · Truvian for Telegraph network</title>
+<meta name="description" content="Six onchain intents answered from direct reads of 14 EVM chains and Solana, anchored to a block and never guessed.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Onchain truth miner · Truvian for Telegraph network">
+<meta property="og:description" content="Six onchain intents answered from direct reads of 14 EVM chains and Solana, anchored to a block and never guessed.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/onchain-miner">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Onchain truth miner</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Track 1</span></p>
+      <h1>Onchain truth miner</h1>
+      <p class="lede">Six onchain intents answered from direct reads of 14 EVM chains and Solana, anchored to a block and never guessed.</p>
+      <p class="pr-status"><span class="pr-dot active"></span>Active on Telegraph · registration 6194</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://miner.truvian.xyz/gas?chain=base" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/src/miner" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://devnode.telegraphprotocol.com/leaderboard/miners/epoch/123" target="_blank" rel="noopener">#2 of 16</a></dt><dd>on ONCHAIN_TX_LOOKUP in epochs 121 and 123 (#3 in 122), score 0.88 to 0.99</dd></div>
+        <div><dt><a href="https://devnode.telegraphprotocol.com/leaderboard/miners/epoch/124" target="_blank" rel="noopener">0.9921</a></dt><dd>wallet balance score in epoch 124, #4 of 11; pool liquidity #3 of 23 the same epoch</dd></div>
+        <div><dt><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6 / 6</a></dt><dd>intents active and routable on the node</dd></div>
+        <div><dt><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">$0.01</a></dt><dd>minimum price per answer registered on the node</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Registration <b>6194</b> answers <code>ONCHAIN_TX_LOOKUP_GENERAL</code>, <code>GAS_PRICE_GENERAL</code>, <code>WALLET_BALANCE_CHECK_GENERAL</code>, <code>TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL</code>, <code>CRYPTO_TRANSFER_VERIFY_GENERAL</code> and <code>LIQUIDITY_DEPTH_VERIFY_GENERAL</code>. Each answer is read live over public JSON-RPC at request time and anchored to one block: Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, Avalanche, Scroll, Linea, Gnosis, zkSync Era, X Layer, Sepolia and Base Sepolia, plus Solana mainnet and devnet since 25 Nov, read at finalized from two providers that must agree. Fees on OP-stack chains include the L1 data fee. A transaction with no receipt is reported pending and an unknown hash <code>not_found</code>.</p><p>Telegraph's node sends it questions each hourly epoch and scores the answers against a reference. Besides the node, two other Season II entries call it: Steady confirms its Solana loan rescues with the transfer verification (the node's dispatcher called <code>/transfer?chain=solana</code> twice for Steady's first mainnet rescue on 30 Nov), and Acceptor calls <code>GET /transfer</code> directly as one of its four Truvian checks.</p>
+    <p class="pr-try"><a href="https://miner.truvian.xyz/gas?chain=base" target="_blank" rel="noopener">Gas price on Base &rarr;</a><span>GET, no key. A diagnostic request, not one of the node's scored questions.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Ranks and scores of 6194 on the node's leaderboard for finished epochs 121 to 124, read on 5 Dec 2026 (epoch 125 was still running). Ranks move every epoch.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Epoch</th><th>Transaction lookup</th><th>Wallet balance</th><th>Pool liquidity</th><th>Gas price</th></tr></thead><tbody><tr><td>121</td><td class="num"><b>#2 of 16</b>, 0.9909</td><td class="num">#9 of 11, 0.0015</td><td class="num">#7 of 23, 0.0117</td><td class="num">#8 of 19, 0.0027</td></tr><tr><td>122</td><td class="num">#3 of 16, 0.9922</td><td class="num">#9 of 11, 0.0060</td><td class="num">#10 of 22, 0.0021</td><td class="num">#10 of 19, 0.0027</td></tr><tr><td>123</td><td class="num"><b>#2 of 16</b>, 0.8826</td><td class="num">#7 of 11, 0.9897</td><td class="num">#19 of 23, 0.0014</td><td class="num">#12 of 19, 0.0026</td></tr><tr><td>124</td><td class="num">not listed (8 ranked)</td><td class="num"><b>#4 of 11</b>, 0.9921</td><td class="num"><b>#3 of 23</b>, 0.5916</td><td class="num">#8 of 20, 0.6872</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://devnode.telegraphprotocol.com/leaderboard/miners/epoch/124" target="_blank" rel="noopener">https://devnode.telegraphprotocol.com/leaderboard/miners/epoch/124</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">Registration 6194 on the node</a><span>active, six intents</span></li><li><a href="https://sepolia.etherscan.io/tx/0xa49244818b8d2dbd8a495909af93bf6f5af985cfd58571f581b6298e984d01f8" target="_blank" rel="noopener">updateMiner transaction 0xa4924481…</a><span>adds Solana, 25 Nov, Ethereum Sepolia</span></li><li><a href="https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3" target="_blank" rel="noopener">Steady's first mainnet rescue, checked by /transfer</a><span>another Season II entry, 30 Nov</span></li><li><a href="https://miner.truvian.xyz/transfer?tx_hash=0xfb4c59910686f76d80708cc4830a2b54cbc4ae722c8898306494b9cee0568382&chain=sepolia" target="_blank" rel="noopener">A transfer verification, asked directly</a><span>1.3 test USDC to the Diamond, Ethereum Sepolia</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agents, wallets and apps that must confirm a payment, a fee, a balance or a supply before they act: rescue and lending apps, agent marketplaces, treasury tools.</dd></div><div><dt>Price</dt><dd>$0.01 per answer on Telegraph (minimum price registered on the node).</dd></div></dl><p>An onchain fact has one right answer at a given block. This miner returns it with the block, the chain and the source named, so the buyer can re-read it, and it says pending or not found instead of filling a gap.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/miner" target="_blank" rel="noopener">src/miner/ (the miner)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-miner.yaml" target="_blank" rel="noopener">telegraph/truvian-miner.yaml (descriptor)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/config/chains.ts" target="_blank" rel="noopener">src/config/chains.ts (chain registry)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/miner/solana.ts" target="_blank" rel="noopener">src/miner/solana.ts (Solana reads)</a></li><li><a href="https://truvian.xyz/docs/miner" target="_blank" rel="noopener">Miner docs</a></li></ul><p class="pr-src">Tests: <code>npm run test:miner</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/holdings-proof">Holdings proof</a> <span>On 25 Nov the node routed holdings proof's Solana supply asks to this miner, which agreed with the chain.</span></li><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>The desk buys total supply and pool depth by routed asks, and this miner is one of those the node can route them to.</span></li><li><a href="/products/solana/x402-gateway">Solana x402 gateway</a> <span>The gateway's $0.05 pre-trade check includes this miner's total supply answer.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Ranks move every hourly epoch: on gas price and pool liquidity it scored near zero in most of these epochs, and in epoch 124 it was not listed on transaction lookup.</li><li><code>CRYPTO_TRANSFER_VERIFY_GENERAL</code> has no response format on the node yet, so it is judged on the answer text.</li><li>Callers besides the node are other Season II entries and our own Shield desks; no outside paying customer. Payments are test USDC.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

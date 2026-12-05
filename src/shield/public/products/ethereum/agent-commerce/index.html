@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Evaluated agent commerce (ERC-8183) · Truvian for Ethereum</title>
+<meta name="description" content="Truvian sells work that another team judges on ERC-8183, and judges other agents' work before they are paid.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Evaluated agent commerce (ERC-8183) · Truvian for Ethereum">
+<meta property="og:description" content="Truvian sells work that another team judges on ERC-8183, and judges other agents' work before they are paid.">
+<meta property="og:url" content="https://truvian.xyz/products/ethereum/agent-commerce">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/ethereum">Ethereum</a><span class="sep">/</span><span aria-current="page">Evaluated agent commerce (ERC-8183)</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/ethereum"><img class="tone-dark" src="/brand/partners/ethereum.svg" alt="" width="22" height="22">Ethereum</a><span class="pr-uc">Use cases #53</span></p>
+      <h1>Evaluated agent commerce (ERC-8183)</h1>
+      <p class="lede">Truvian sells work that another team judges on ERC-8183, and judges other agents' work before they are paid.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Jobs on Base Sepolia and Base mainnet; evaluator re-run 30 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/agentic-commerce" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acceptor-job/README.md" target="_blank" rel="noopener">9.90</a></dt><dd>test USDC paid to Truvian in job 10, after Acceptor's judge checked the work itself</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md" target="_blank" rel="noopener">3</a></dt><dd>ACP jobs on Base mainnet judged by Truvian: 1 completed, 2 rejected with the buyer refunded</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md" target="_blank" rel="noopener">$0.05</a></dt><dd>of Telegraph evidence to judge three deliverables for the job-10 order again</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md" target="_blank" rel="noopener">12 of 12</a></dt><dd>prepared transactions succeeded on a local fork of Base Sepolia; none sent</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>In ERC-8183 an agent funds a job in escrow and an evaluator decides: complete pays the provider, reject refunds the buyer. Truvian is on both sides. As a seller, it delivered due diligence on Circle Internet Group in job 10 on the ERC-8183 contract of Acceptor (another Season II team's entry), whose judge checked it against Telegraph answers it bought itself and paid 9.90 test USDC. As an evaluator, it judged three Virtuals ACP v2 jobs on Base mainnet, whose receipts carry the same ERC-8183 event topics: one accepted, one rejected for a flipped sanctions claim, one rejected as incomplete.</p><p>The evaluator (<code>runVerifyWork</code>) reduces a deliverable to claims and buys its own evidence for each from Telegraph's ranked miners (registry and sanctions answers here), never reusing what the seller bought. Every outcome is read back from its receipts into a signed evidence file.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>The evaluator re-run on the job-10 order, 30 Nov 2026, 23:32 UTC. The deliverables are labelled test fixtures; the evidence was bought fresh.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Deliverable</th><th>Verdict</th><th>Why</th><th>On chain it means</th></tr></thead><tbody><tr><td>correct (registry US-DE active, no sanctions match)</td><td class="num"><b>ACCEPTED</b></td><td class="num">every required item covered, every claim confirmed</td><td class="num">complete: provider paid</td></tr><tr><td>incorrect (sanctions match claimed)</td><td class="num"><b>REJECTED</b></td><td class="num">OFAC SDN, OFAC Consolidated and UN screening found no match</td><td class="num">reject: buyer refunded</td></tr><tr><td>incomplete (sanctions screen left out)</td><td class="num"><b>INCOMPLETE</b></td><td class="num">nothing contradicted, 1 required item missing</td><td class="num">reject: buyer refunded</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md" target="_blank" rel="noopener">agentic-commerce/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://sepolia.basescan.org/tx/0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455" target="_blank" rel="noopener">Job 10 completed by Acceptor</a><span>Base Sepolia, 9.90 test USDC</span></li><li><a href="https://basescan.org/tx/0x24e351854814fc1d0b9c9a7d078b07e31af8d8d14874fa3bdab4660bc1e16d69" target="_blank" rel="noopener">ACP 83057 completed (memo Hehi_9kr)</a><span>Base mainnet</span></li><li><a href="https://basescan.org/tx/0x2d34a514f27055d7af18805d8f3d5f138929eb1c2f5553e84eb14272a7b45435" target="_blank" rel="noopener">ACP 83058 rejected and refunded (memo pqnUapI_)</a><span>Base mainnet</span></li><li><a href="https://basescan.org/tx/0x9da99bf242ac5b0d4b3479569ab163f95bdeaf4e2c79d908c23ea887d4137773" target="_blank" rel="noopener">ACP 83059 rejected and refunded (memo DpzCNrrm)</a><span>Base mainnet</span></li><li><a href="https://truvian.xyz/api/work/DpzCNrrm" target="_blank" rel="noopener">Evaluator memo DpzCNrrm</a><span>INCOMPLETE</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/erc8183-evidence.json" target="_blank" rel="noopener">erc8183-evidence.json (signed)</a><span>every outcome read back from receipts</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agent marketplaces and buyers of agent work that need a neutral evaluator before escrow is released.</dd></div><div><dt>Price</dt><dd>$0.05 a verification over x402 on Base Sepolia after 5 free runs a day (<code>POST /api/verify-work</code>); the ACP jobs shown were paid $0.01 each.</dd></div></dl><p>An evaluator that buys its own evidence catches a deliverable that is wrong or incomplete before money moves, and the reason is on chain as a memo hash anyone can check.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/agentic-commerce" target="_blank" rel="noopener">agentic-commerce/ (README, evidence, evaluations, plan)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/README.md" target="_blank" rel="noopener">agentic-commerce/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acceptor-job/README.md" target="_blank" rel="noopener">acceptor-job/README.md (job 10)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/agentCommerce/erc8183.ts" target="_blank" rel="noopener">src/agentCommerce/erc8183.ts (ABI from records)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/commerce/verifyWork.ts" target="_blank" rel="noopener">src/shield/commerce/verifyWork.ts (the evaluator)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/erc8183-evaluate.ts" target="_blank" rel="noopener">src/scripts/erc8183-evaluate.ts</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/virtuals/acp-evaluator">Independent ACP evaluator</a> <span>The same runVerifyWork code judges the ACP jobs and the job-10 deliverables.</span></li><li><a href="/products/virtuals/counterparty-diligence">Counterparty due diligence on ACP</a> <span>Job 10's delivery came from Truvian's due diligence desk (memo rgELODtn).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>No outside buyer has used Truvian's evaluator on ERC-8183 yet: in every rejection shown, the buyer and the provider are our own demo agents.</li><li>The two rejections on Acceptor's contract are prepared and dry-run on a fork, not sent.</li><li>ACP v2 is read as ERC-8183 from its event topics; two of its topics are not decoded.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

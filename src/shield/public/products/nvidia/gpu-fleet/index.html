@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>GPU fleet watch and power allocation · Truvian for NVIDIA</title>
+<meta name="description" content="DCGM telemetry from a simulated 48-GPU fleet scored for incident detection, plus hourly batch allocation on real CAISO day-ahead prices.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="GPU fleet watch and power allocation · Truvian for NVIDIA">
+<meta property="og:description" content="DCGM telemetry from a simulated 48-GPU fleet scored for incident detection, plus hourly batch allocation on real CAISO day-ahead prices.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/gpu-fleet">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">GPU fleet watch and power allocation</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #24 Mission 12</span></p>
+      <h1>GPU fleet watch and power allocation</h1>
+      <p class="lede">DCGM telemetry from a simulated 48-GPU fleet scored for incident detection, plus hourly batch allocation on real CAISO day-ahead prices.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in gpu/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/gpu" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md" target="_blank" rel="noopener">10 / 10</a></dt><dd>injected incidents found by Nemotron 3.5 Super 120B, against 8 / 10 for classic DCGM alert rules (simulated fleet)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md" target="_blank" rel="noopener">51</a></dt><dd>fewer GPU-hours lost than the rules (477.3 vs 528.6); 4 false alarms put its total cost 382 USD above them</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md" target="_blank" rel="noopener">185</a></dt><dd>batch GPU-hours run that the recorded schedule left undone, for 9.46 USD more energy at real CAISO prices</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/runs/2026-12-01T20-22-36-818Z/report.json" target="_blank" rel="noopener">$0.12</a></dt><dd>for 12 Telegraph answers; none changed a diagnosis, and three grid-price answers read 0 USD/MWh and were not used</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A week (24-30 Nov 2026) of 15-minute telemetry in NVIDIA DCGM field names from a <b>simulated</b> fleet of 32 H100 SXM and 16 L40S GPUs, with 10 injected incidents (Xid 79, 48/64 and 74 errors, a cooling fault, a Black Friday surge, idle reserved GPUs, a fine-tune without mixed precision, CPU starvation, a crash-looping image, a PCIe replay counter) and 3 benign look-alikes. Three engines are scored against that truth: DCGM alert rules, Nemotron 3.5 Super 120B on NVIDIA's hosted API reading case files, and the same model allowed one specialist answer from Telegraph. Lost GPU-hours are priced at real RunPod and Lambda rental prices.</p><p>The same week drives Mission 12: each Pacific day, the batch work goes into that day's cheapest hours on real CAISO day-ahead prices (TH_NP15_GEN-APND), and every hourly decision is hash-chained to its inputs so <code>verifyChain</code> can re-derive it. Telegraph supplied a CVE score (CVE-2024-0132, 9.0 CRITICAL, NVIDIA's own CNA score), research answers and grid-price cross-checks; the research answers were off-topic and the grid prices disagreed with OASIS, and the run records both.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Run of 1 Dec 2026, signed (<code>gpu/runs/2026-12-01T20-22-36-818Z/report.json</code>). Fleet, incidents and cost model are simulated; rental and power prices are real.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Engine</th><th>Detected</th><th>False alarms</th><th>Harmful actions</th><th>Category acc.</th><th>Action acc.</th><th>GPU-h lost</th><th>Cost (USD)</th></tr></thead><tbody><tr><td>No monitoring (daily review)</td><td class="num">0/10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">885</td><td class="num">20,426</td></tr><tr><td>Rules (classic DCGM alerts)</td><td class="num">8/10</td><td class="num">2</td><td class="num">3</td><td class="num">0.5</td><td class="num">0.6</td><td class="num">528.6</td><td class="num">10,690</td></tr><tr><td><b>Nemotron 3.5 Super 120B</b></td><td class="num"><b>10/10</b></td><td class="num">4</td><td class="num">2</td><td class="num"><b>0.8</b></td><td class="num">0.6</td><td class="num"><b>477.3</b></td><td class="num">11,072</td></tr><tr><td>Nemotron + Telegraph</td><td class="num">10/10</td><td class="num">4</td><td class="num">2</td><td class="num">0.8</td><td class="num">0.6</td><td class="num">477.3</td><td class="num">11,072</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md" target="_blank" rel="noopener">gpu/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/runs/2026-12-01T20-22-36-818Z/report.json" target="_blank" rel="noopener">Signed run record (report.json)</a><span>12 Telegraph receipts inside</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/runs/2026-12-01T20-22-36-818Z/hourly.json" target="_blank" rel="noopener">Hourly decision chain (hourly.json)</a><span>168 hours, verifies</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/gpu/data/caiso" target="_blank" rel="noopener">CAISO OASIS day-ahead prices, stored with sha256</a><span>real input</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xcfb45b4aa6516d412338da39363d148251add54d723e15b1fa811d16b186e407" target="_blank" rel="noopener">CVE-2024-0132 score from Telegraph, signal 0xcfb45b4a…</a><span>9.0 CRITICAL</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x6d5b120ceb85b87295ab0a4908bb39dfc2484feff18df43a9be16c1fd4b36eba" target="_blank" rel="noopener">Grid price cross-check, signal 0x6d5b120c…</a><span>read 0 USD/MWh, not used</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x13cfe9acc12c47dd00441c397eebbd962bb56a72167c542cc496e36337dad6ff" target="_blank" rel="noopener">Off-topic research answer, signal 0x13cfe9ac…</a><span>cooling question, ATLAS detector answer</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>GPU cloud operators and inference providers running H100 and L40S fleets, and data centres with flexible batch load on wholesale power prices.</dd></div><div><dt>Price</dt><dd>No price has been set. As a proposal it would be priced per monitored GPU per month, with the allocation sold as an add-on; the run itself cost $0.12 in Telegraph answers and 38 Nemotron calls.</dd></div></dl><p>The model found the two problems alert rules cannot see (a fine-tune at 97% util with the tensor pipe at 0.03, and a climbing PCIe replay counter), and the allocator ran 185 GPU-hours of otherwise unfinished work, worth 498 USD at the 2.69 USD community H100 rate. The run also shows the limits: GPU power is cheap next to GPU time, so curtailing never paid at these prices.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/gpu" target="_blank" rel="noopener">gpu/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/gpu/README.md" target="_blank" rel="noopener">gpu/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/gpu" target="_blank" rel="noopener">src/gpu/ (fleet, telemetry, incidents, detection, power)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/gpu/power.ts" target="_blank" rel="noopener">src/gpu/power.ts (Mission 12 allocation and hash chain)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/gpu-watch.ts" target="_blank" rel="noopener">src/scripts/gpu-watch.ts</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/statseeker/network-intelligence">Network intelligence for retail and pharmacy estates</a> <span>Same design (rules against Nemotron against Nemotron plus a Telegraph answer, on known ground truth) and the same signed run record.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The fleet, workloads, telemetry, incidents and cost model are simulated, and the incidents were written alongside the scoring: the results compare engines on this pack and measure no real data centre.</li><li>One run; model answers vary between runs. Mission 12 uses the day-ahead price for every hour, not the real-time market.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

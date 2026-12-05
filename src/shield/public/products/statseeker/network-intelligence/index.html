@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Network intelligence for retail and pharmacy estates · Truvian for Statseeker</title>
+<meta name="description" content="Root cause, business impact, failure prediction and carrier credit claims, scored against known answers on a simulated estate in Statseeker API shapes.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Network intelligence for retail and pharmacy estates · Truvian for Statseeker">
+<meta property="og:description" content="Root cause, business impact, failure prediction and carrier credit claims, scored against known answers on a simulated estate in Statseeker API shapes.">
+<meta property="og:url" content="https://truvian.xyz/products/statseeker/network-intelligence">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/statseeker">Statseeker</a><span class="sep">/</span><span aria-current="page">Network intelligence for retail and pharmacy estates</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/statseeker"><img class="wide tone-dark" src="/brand/partners/statseeker.png" alt="Statseeker" height="14"></a><span class="pr-uc">Use cases #39 #40 #41 #42 #44</span></p>
+      <h1>Network intelligence for retail and pharmacy estates</h1>
+      <p class="lede">Root cause, business impact, failure prediction and carrier credit claims, scored against known answers on a simulated estate in Statseeker API shapes.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Run in statseeker/runs, 30 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md" target="_blank" rel="noopener">11 / 12</a></dt><dd>incident root causes named by Nemotron 3 Ultra, against 10 / 12 for the rules baseline (services F1 0.98 against 0.73)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md" target="_blank" rel="noopener">9 / 9</a></dt><dd>carrier credit claims decided exactly by Truvian's SLA engine: 711 USD owed of 2,851 claimed; an uptime report would pay 1,691</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md" target="_blank" rel="noopener">4 / 6</a></dt><dd>held-out failures warned by the precursor model, with 0 false alarms and a median 56 h ahead</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/runs/2026-11-30T23-52-16-993Z/report.json" target="_blank" rel="noopener">0</a></dt><dd>incident decisions changed by the 10 Telegraph fact-checks ($0.10); only CrowdStrike came back &quot;Mostly True&quot;</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A <b>simulated</b> retail estate (stores, in-house pharmacies, distribution centres, one data centre) emits telemetry in Statseeker's documented REST API v2.1 shapes (<code>cdt_device</code>, <code>cdt_port</code>, <code>event_record</code>, <code>syslog</code>). On it sit 12 incident packs (six dated to real public events such as CrowdStrike channel file 291, the Change Healthcare attack and Hurricane Milton), a six-month history with ten failures, and nine carrier service-credit claims, each with known ground truth. Rules, Nemotron 3 Ultra 550B on NVIDIA's hosted API, and Nemotron with Telegraph evidence are scored on root cause, affected services and sites, priority, financial impact and recovery actions (#39 retail, #40 pharmacy, #41 all twelve), on useful warning time (#42), and on claim outcome and credit (#44).</p><p>Telegraph supplies outside evidence: when the investigator names a checkable claim about a public event, Truvian buys a fact-check (<code>FACT_CHECK_GENERAL</code>) and the investigator revises. In this run it changed no decision, and two of Nemotron's claims that were wrong (TECO thunderstorms for Tampa, Worldpay for the 7 Sep 2023 card outage) came back &quot;Unverified&quot; rather than corrected. Claims under #44 are decided by Truvian's own deterministic SLA and credit engine, not by a miner; one Telegraph fact-check is recorded there as supporting evidence and changes no amount.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>All 12 incidents (#41), run of 30 Nov 2026 23:52 UTC, signed. The estate and incidents are simulated; one run, and Nemotron's answers vary between runs.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Engine</th><th>Root cause</th><th>Root entity</th><th>Completeness</th><th>Services F1</th><th>Priority</th><th>Impact within 25%</th><th>Recovery actions</th><th>Time per investigation</th></tr></thead><tbody><tr><td>Rules (baseline)</td><td class="num">83.3%</td><td class="num">91.7%</td><td class="num">0.78</td><td class="num">0.732</td><td class="num">58.3%</td><td class="num">58.3%</td><td class="num">0.542</td><td class="num">0.0 s</td></tr><tr><td><b>Nemotron 3 Ultra</b></td><td class="num"><b>91.7%</b></td><td class="num">83.3%</td><td class="num"><b>0.913</b></td><td class="num"><b>0.983</b></td><td class="num"><b>75%</b></td><td class="num"><b>100%</b></td><td class="num"><b>0.833</b></td><td class="num">11.7 s</td></tr><tr><td>Nemotron + Telegraph</td><td class="num">91.7%</td><td class="num">83.3%</td><td class="num">0.913</td><td class="num">0.983</td><td class="num">75%</td><td class="num">100%</td><td class="num">0.833</td><td class="num">56.7 s</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md" target="_blank" rel="noopener">statseeker/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/runs/2026-11-30T23-52-16-993Z/report.json" target="_blank" rel="noopener">Signed run record (report.json)</a><span>EIP-191, 10 Telegraph receipts</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker/data" target="_blank" rel="noopener">Simulated Statseeker API responses per incident</a><span>INC-01 to INC-12</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x29aeb800857e8f3f26c748aba65e7258c7f23818ed87bce67705f60e5f69d621" target="_blank" rel="noopener">CrowdStrike fact-check (INC-07), signal 0x29aeb800…</a><span>Mostly True</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x38666bfad6cd4f39fa6ffa45824bf25e40abc640f0230e808ef4cf309b91a8b6" target="_blank" rel="noopener">Tampa outage fact-check (INC-05), signal 0x38666bfa…</a><span>Unverified, wrong claim not caught</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x5e742ddf4acb915b9082294c48eef8164c0df7c03973ffa02d0611460ae1fe47" target="_blank" rel="noopener">CLM-6 force-majeure fact-check, signal 0x5e742ddf…</a><span>Unverified, ruling rests on records</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Network operations teams at retailers, pharmacy chains and distribution businesses that already monitor with Statseeker, and Statseeker itself as an analysis layer on its API.</dd></div><div><dt>Price</dt><dd>No price has been set. As a proposal it would be priced per monitored site per month, with claim review priced per carrier claim; in this run an investigation cost 11.7 s of model time and $0.01 per fact-check.</dd></div></dl><p>The SLA engine is the clearest value: on these claims it recovered the exact 711 USD owed, where an uptime report would have paid 1,691 USD by ignoring notified maintenance, customer-caused outages and the filing deadline. The model investigator priced business impact within 25% on every incident, against 7 of 12 for rules.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker" target="_blank" rel="noopener">statseeker/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/README.md" target="_blank" rel="noopener">statseeker/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/statseeker" target="_blank" rel="noopener">src/statseeker/ (estate, incidents, telemetry, engines)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/statseeker/contracts.ts" target="_blank" rel="noopener">src/statseeker/contracts.ts (SLA and credit engine)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/statseeker/predict.ts" target="_blank" rel="noopener">src/statseeker/predict.ts (#42)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/statseeker-run.ts" target="_blank" rel="noopener">src/scripts/statseeker-run.ts</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/statseeker/capacity-planning">Network capacity and capital allocation</a> <span>Runs on the same simulated estate and Statseeker-shaped telemetry (<code>estate.ts</code>, <code>telemetry.ts</code>).</span></li><li><a href="/products/nvidia/gpu-fleet">GPU fleet watch and power allocation</a> <span>Same design (rules against Nemotron against Nemotron plus a Telegraph answer, on known ground truth) and the same signed run record.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Everything about the estate is simulated, and the incidents, rules baseline and scoring were written by the same people: the results compare engines on this pack and measure no real network.</li><li>&quot;Unverified&quot; from the fact-check miner means it declined to confirm, not that it caught an error; two real events (Change Healthcare, AWS us-east-1) also came back Unverified.</li><li>Single run; recovery quality is a pattern check, not expert review.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

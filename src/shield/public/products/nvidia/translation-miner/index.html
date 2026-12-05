@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Nemotron translation miner · Truvian for NVIDIA</title>
+<meta name="description" content="Telegraph's translation intent, served on NVIDIA-hosted Nemotron and bought by measured quality.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Nemotron translation miner · Truvian for NVIDIA">
+<meta property="og:description" content="Telegraph's translation intent, served on NVIDIA-hosted Nemotron and bought by measured quality.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/translation-miner">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">Nemotron translation miner</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #16 #17 #18 #22</span></p>
+      <h1>Nemotron translation miner</h1>
+      <p class="lede">Telegraph's translation intent, served on NVIDIA-hosted Nemotron and bought by measured quality.</p>
+      <p class="pr-status"><span class="pr-dot active"></span>Active on Telegraph · registration 6234</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://miner.truvian.xyz/nvidia/translate?text=Good%20morning&target_language=Italian" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/src/nvidia" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">99.4%</a></dt><dd>of the 550B model's chrF, at about a quarter of the cost per completed task</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">62.65</a></dt><dd>chrF, measured best of six Telegraph providers on 8 paid tasks</dd></div>
+        <div><dt><a href="https://miner.truvian.xyz/nvidia/health" target="_blank" rel="noopener">~1 s</a></dt><dd>per translation: Nemotron 3.5 Bolt names the language, Super translates</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">$0.01</a></dt><dd>per answer on Telegraph; 42 paid answers cost $0.42</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Registration <b>6234</b> answers <code>LANGUAGE_TRANSLATION_GENERAL</code> on Telegraph with two NVIDIA-hosted models: Nemotron 3.5 Bolt detects the source language and Nemotron 3.5 Super 120B translates, at temperature 0. A language it cannot translate is refused with the reason, never guessed.</p><p>Behind it is a benchmark of one translation task on seven models and three clouds: 160 FLORES-200 sentences per model, scored by chrF against professional references, with a task counted only when it passes every completeness check. A buyer on Telegraph then asked six providers the same eight sentences and picked this miner by measurement, before the node had ranked it.</p>
+    <p class="pr-try"><a href="https://miner.truvian.xyz/nvidia/translate?text=Good%20morning&target_language=Italian" target="_blank" rel="noopener">Translate &quot;Good morning&quot; into Italian &rarr;</a><span>GET, no key; the answer names both models and the latency.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Cost per 1,000 fulfilled translations, from the run of 30 Nov 2026 (FLORES-200 devtest, 40 sentences each into de, es, zh, ja). NVIDIA prices are list prices; our calls were free.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>System</th><th>Mean chrF</th><th>Fulfilled</th><th>Per 1,000 done</th><th>Price basis</th></tr></thead><tbody><tr><td>Seed 2.0 Lite</td><td class="num">52.08</td><td class="num">154/160</td><td class="num">$0.0994</td><td class="num">list price</td></tr><tr><td>Nemotron 3 Ultra 550B</td><td class="num">51.55</td><td class="num">156/160</td><td class="num">$0.1105</td><td class="num">list price</td></tr><tr><td><b>Nemotron 3.5 Super 120B</b> (this miner)</td><td class="num"><b>51.25</b></td><td class="num">155/160</td><td class="num"><b>$0.0262</b></td><td class="num">list price</td></tr><tr><td>Hunyuan HY-MT2 7B</td><td class="num">50.41</td><td class="num">154/160</td><td class="num">$0.0158</td><td class="num">billed</td></tr><tr><td>Hunyuan hy4</td><td class="num">48.78</td><td class="num">154/160</td><td class="num">$0.0760</td><td class="num">billed</td></tr><tr><td>Riva Translate 4B</td><td class="num">47.89</td><td class="num">154/160</td><td class="num">unknown</td><td class="num">no published price</td></tr><tr><td>Nemotron 3.5 Lightning 30B</td><td class="num">46.58</td><td class="num">154/160</td><td class="num">$0.0117</td><td class="num">list price</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">nvidia/econ/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://devnode.telegraphprotocol.com/api/miners/6234" target="_blank" rel="noopener">Registration 6234 on the node</a><span>active</span></li><li><a href="https://sepolia.etherscan.io/tx/0x034db79cc61748b55c51eeceeec2be520924eec443759130d806836aef973f02" target="_blank" rel="noopener">Registration transaction 0x034db79c…</a><span>Ethereum Sepolia</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">Performance-based buying: 42 paid asks with signals</a><span>4 Dec, $0.42</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Apps and agents that translate support replies, listings, ads and documents.</dd></div><div><dt>Price</dt><dd>$0.01 per answer on Telegraph, the same price as every other translation provider there.</dd></div></dl><p>When every provider charges the same, quality is the only lever. The buyer rule in use case #17 buys by measured chrF on a held-out set and switches when a provider stops answering, which is how this miner was chosen before the node ranked it.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/nvidia" target="_blank" rel="noopener">src/nvidia/ (miner)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md" target="_blank" rel="noopener">nvidia/README.md (specialist against general)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">nvidia/econ/ (seven models, three clouds)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">nvidia/market/ (buying by measured quality)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/telegraph/truvian-nvidia-miner.yaml" target="_blank" rel="noopener">telegraph/truvian-nvidia-miner.yaml</a></li></ul><p class="pr-src">Tests: <code>npm run test:nvidia</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/qld-gold-research">Queensland gold research miner</a> <span>Nemotron also answers its general research questions, labelled as the model's own knowledge.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Eight tasks is a small sample, and three of the four providers that answered are ours.</li><li>The node had not ranked 6234 when the buyer chose it; it was down for some hours on 30 Nov when NVIDIA's Riva Translate stopped answering our server, and moved to Nemotron 3.5 Super on 1 Dec.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

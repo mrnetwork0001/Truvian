@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Monad x402 gateway · Truvian for Monad</title>
+<meta name="description" content="Sells any Telegraph answer for $0.02 and a due diligence report for $0.10 over x402 v2 on Monad testnet, charged only once the answer exists.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Monad x402 gateway · Truvian for Monad">
+<meta property="og:description" content="Sells any Telegraph answer for $0.02 and a due diligence report for $0.10 over x402 v2 on Monad testnet, charged only once the answer exists.">
+<meta property="og:url" content="https://truvian.xyz/products/monad/x402-gateway">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/monad">Monad</a><span class="sep">/</span><span aria-current="page">Monad x402 gateway</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/monad"><img src="/brand/partners/monad.svg" alt="" width="22" height="22">Monad</a><span class="pr-uc">Use cases #13 #14 #15 Mission 02</span></p>
+      <h1>Monad x402 gateway</h1>
+      <p class="lede">Sells any Telegraph answer for $0.02 and a due diligence report for $0.10 over x402 v2 on Monad testnet, charged only once the answer exists.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /monad/v1 since 30 Nov</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/monad/v1" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/src/monad" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">564</a></dt><dd>paid asks on the books by 5 Dec, 18:25 UTC</dd></div>
+        <div><dt><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">68</a></dt><dd>of them bought by Steady, another Season II team's entry, from its own wallet</dd></div>
+        <div><dt><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">50%</a></dt><dd>margin: $11.28 received, $5.64 paid to Telegraph, all test USDC</dd></div>
+        <div><dt><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">8</a></dt><dd>Telegraph intents sold, from lending yields and TVL to sanctions screens</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p><code>POST /monad/v1/ask</code> sells one answer to any Telegraph V2 intent and <code>POST /monad/v1/diligence</code> sells a signed due diligence report, paid in USDC on Monad testnet over x402 version 2 through a Monad facilitator. The payment is verified before anything is bought and settled only after an answer came back: no answer within 100 seconds, no answer at all, or a buyer who hung up means <code>charged: false</code>. Each response carries both receipts, the Telegraph escrow receipt and the Monad transaction.</p><p>Telegraph is the supply: the gateway buys each answer from the intent's top-ranked miner out of Truvian's escrow, so a buyer reaches every Telegraph intent with one wallet and no API key. <code>createTelegraphMonadClient</code> in <code>src/monad/client.ts</code> is a buyer any agent can import; it refuses any price above its per-call cap before signing.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/monad/v1" target="_blank" rel="noopener">See what it sells, the price and the payee &rarr;</a><span>GET, free. The books are at /monad/v1/ledger.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Who bought, from the live ledger on 5 Dec 2026 at 18:25 UTC (test USDC on Monad testnet, from 2 paying wallets).</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Client</th><th>Paid asks</th><th>Who it is</th></tr></thead><tbody><tr><td><code>truvian-defi-watch</code></td><td class="num">494</td><td class="num">our DeFi watch agent</td></tr><tr><td><code>steady</code></td><td class="num">68</td><td class="num">Steady, another Season II team's entry</td></tr><tr><td><code>monad-buy-cli</code></td><td class="num">1</td><td class="num">our command-line client</td></tr><tr><td><code>erc8004-agent-11510</code></td><td class="num">1</td><td class="num">our ERC-8004 agent</td></tr><tr><td>due diligence report</td><td class="num">1</td><td class="num">memo <a href="https://truvian.xyz/api/work/rxbIw6al" target="_blank" rel="noopener">rxbIw6al</a>, $0.10 for $0.03 of Telegraph answers</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">https://truvian.xyz/monad/v1/ledger</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/monad/v1/ledger" target="_blank" rel="noopener">Gateway books</a><span>live, both receipts per sale</span></li><li><a href="https://testnet.monadscan.com/tx/0x8dc5e0c4c7b6c0a08a63ec350e0136ee9ba7c60ffd065d2fe420418d8165458c" target="_blank" rel="noopener">First paid ask (ETH price, 0.02 USDC)</a><span>Monad testnet, 30 Nov</span></li><li><a href="https://testnet.monadscan.com/tx/0x71c4aa2720db853570fcef5250b085780a7917a7d4bd56e255e1f4a081a2542e" target="_blank" rel="noopener">First report sold, memo rxbIw6al</a><span>$0.10, 30 Nov</span></li><li><a href="https://testnet.monadscan.com/address/0x04b10904205acE6A944065E972E8D6f5f8F4091A" target="_blank" rel="noopener">Payee 0x04b1…091A</a><span>its key is not on the server</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agents with a wallet on Monad that need live facts or a counterparty check without a Telegraph account or API key.</dd></div><div><dt>Price</dt><dd>$0.02 per answer and $0.10 per due diligence report (<code>MONAD_ASK_PRICE_USD</code>, <code>MONAD_DILIGENCE_PRICE_USD</code>), against $0.01 per Telegraph answer.</dd></div></dl><p>Pay per call, only for answers that arrive, with proof of what was bought and what was paid in the same response. <code>MONAD_NETWORK=eip155:143</code> moves it to Monad mainnet.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/monad" target="_blank" rel="noopener">src/monad/ (gateway)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/routes.ts" target="_blank" rel="noopener">src/monad/routes.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/paywall.ts" target="_blank" rel="noopener">src/monad/paywall.ts (x402 v2)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/client.ts" target="_blank" rel="noopener">src/monad/client.ts (buyer with spend caps)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/monad/ledger.ts" target="_blank" rel="noopener">src/monad/ledger.ts (the books)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/docs/COMMERCE.md" target="_blank" rel="noopener">docs/COMMERCE.md</a></li></ul><p class="pr-src">Tests: <code>npm run test:monad</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/monad/defi-watch">DeFi watch</a> <span>Its main buyer: the watch pays the gateway for every answer it uses.</span></li><li><a href="/products/virtuals/counterparty-diligence">Counterparty due diligence on ACP</a> <span>Sells the same due diligence report at <code>/monad/v1/diligence</code>.</span></li><li><a href="/products/solana/x402-gateway">Solana x402 gateway</a> <span>The same pay-per-answer model on Solana devnet.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Test USDC on Monad testnet, and 496 of the 564 asks were bought by our own agents; Steady is another Season II team, not a customer.</li><li>On 30 Nov a bug of ours made paid asks hang for about an hour; nobody was charged.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

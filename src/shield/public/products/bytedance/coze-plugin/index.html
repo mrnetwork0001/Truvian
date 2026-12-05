@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Coze plugin and workflows · Truvian for ByteDance</title>
+<meta name="description" content="Seven spend-capped Telegraph tools as a Coze plugin, with three workflows: supplier due diligence, ad-claim fact check, payment verification.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Coze plugin and workflows · Truvian for ByteDance">
+<meta property="og:description" content="Seven spend-capped Telegraph tools as a Coze plugin, with three workflows: supplier due diligence, ad-claim fact check, payment verification.">
+<meta property="og:url" content="https://truvian.xyz/products/bytedance/coze-plugin">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/bytedance">ByteDance</a><span class="sep">/</span><span aria-current="page">Coze plugin and workflows</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/bytedance"><img src="/brand/partners/bytedance.svg" alt="" width="22" height="22">ByteDance</a><span class="pr-uc">Use cases #34 Mission 09</span></p>
+      <h1>Coze plugin and workflows</h1>
+      <p class="lede">Seven spend-capped Telegraph tools as a Coze plugin, with three workflows: supplier due diligence, ad-claim fact check, payment verification.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /api/platform/v1 · plugin published in Coze on 2 Dec</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/api/platform/v1/openapi/coze" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/coze" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md" target="_blank" rel="noopener">7</a></dt><dd>tools in the OpenAPI 3.0.1 plugin, all passing Coze's test runs with live paid asks</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/runs/coze-2026-12-01T18-16-08-990Z.json" target="_blank" rel="noopener">9</a></dt><dd>Telegraph answers for $0.09 across the three workflows, all usable</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md" target="_blank" rel="noopener">8 / 8</a></dt><dd>plugin responses matched the response shape the OpenAPI document declares</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/platform/v1" target="_blank" rel="noopener">$0.10</a></dt><dd>cap per call; each key also has a daily cap</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>A Coze plugin with <code>list_intents</code> (free), <code>ask_intent</code>, <code>second_opinion</code>, <code>verify_claim</code>, <code>counterparty_check</code>, <code>payment_check</code> and <code>token_intel</code>, served at <code>/api/platform/v1</code> with the key in <code>X-Api-Key</code>. Each call runs under the smallest of the caller's limit, $0.10 and what is left of the key's day, and returns every answer as evidence with its miner, cost, escrow receipt and signal. Three workflow files (Start, Loop or Plugin, Code, End) cover commercial jobs of different kinds: sanctions and registry screening, editorial fact checks and on-chain payment checks.</p><p>Telegraph supplies every answer from its ranked miners; decisions come from Shield's fixed rules, and for payments the chain decides with Telegraph's lookup as a recorded second opinion. The plugin was published in Coze on 2 Dec and the Truvian Fact Desk agent built on it was submitted to the Coze Agent Store the same day.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/api/platform/v1/openapi/coze" target="_blank" rel="noopener">Coze import file &rarr;</a><span>GET, free; paid tools need an API key.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Workflows run on 1 Dec 2026 over the plugin's HTTP route, the way Coze runs them.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Workflow</th><th>Input</th><th>Result</th></tr></thead><tbody><tr><td>Ad-claim fact check</td><td class="num">An example ad with 3 claims</td><td class="num"><b>BLOCK</b>: &quot;USDC is issued by Tether&quot; CONTRADICTED; the other two SUPPORTED. $0.03</td></tr><tr><td>Payment verification</td><td class="num">Real Base tx 0x654e0206…</td><td class="num"><b>RELEASE_ORDER</b>: 3,007.588864 USDC reached the payee in block 64,441,254. $0.01</td></tr><tr><td>Payment verification</td><td class="num">Real Base tx 0xf9bbcf6f…</td><td class="num"><b>REJECT_PAYMENT</b>: the 15 USDC went to another address. $0.01</td></tr><tr><td>Supplier due diligence</td><td class="num">Robert Bosch GmbH, PAO Sovcomflot</td><td class="num"><b>PO may not be issued</b>: Sovcomflot BLOCK; Bosch held for a person (long-form legal name). $0.04</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md" target="_blank" rel="noopener">integrations/platforms/coze/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/runs/coze-2026-12-01T18-16-08-990Z.json" target="_blank" rel="noopener">Coze workflow run record</a><span>9 answers, $0.09</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xc79737bf5913760240077febfdc038fd8f430f41defb244df37cf5ef973bcca7" target="_blank" rel="noopener">&quot;USDC is issued by Tether&quot; fact check (signal)</a></li><li><a href="https://www.coze.com/store/agent/7714722954739597317" target="_blank" rel="noopener">Truvian Fact Desk agent in the Coze Agent Store</a><span>opens once Coze approves it; under review on 3 Dec</span></li><li><a href="https://truvian.xyz/api/platform/v1" target="_blank" rel="noopener">GET /api/platform/v1</a><span>live tool list</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Coze bot and workflow builders who need checked facts (suppliers, ad claims, payments) inside a workflow.</dd></div><div><dt>Price</dt><dd>Today the caller pays nothing; each key's daily cap bounds what Truvian spends on Telegraph for it (about $0.01 to $0.03 per paid call). A per-call price is a proposal, not set.</dd></div></dl><p>A Coze workflow can block an ad with a false claim or hold a payment that went to the wrong address, from answers it can show a receipt for, under a hard spend cap.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/coze" target="_blank" rel="noopener">integrations/platforms/coze/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/README.md" target="_blank" rel="noopener">coze/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/integrations/platforms/coze/openapi.json" target="_blank" rel="noopener">coze/openapi.json</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/integrations/platforms/coze/workflows" target="_blank" rel="noopener">coze/workflows/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/platforms/routes.ts" target="_blank" rel="noopener">src/platforms/routes.ts (the HTTP route)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/tencent/adp-plugin">Tencent Cloud ADP plugin and Hunyuan agents</a> <span>The same seven tools, generated from one catalogue and served by the same route.</span></li><li><a href="/products/animoca/game-token-skill">Game-Token Intelligence (Minds Skill)</a> <span>Its token_intel tool is the Minds skill.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The workflows ran through Truvian's local runner, not Coze's engine, and were not rebuilt in Coze's canvas. The ad, brand and order ids are examples.</li><li>The Fact Desk agent was still in Coze's review on 3 Dec. Coze ends tool calls at about a minute, so a miner gets at most 45 s.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

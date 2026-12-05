@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Listing review · Truvian for Telegraph network</title>
+<meta name="description" content="An exchange's listings desk checks a token, its issuer and its treasury, and gets LIST, REVIEW or REJECT in a signed memo.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Listing review · Truvian for Telegraph network">
+<meta property="og:description" content="An exchange's listings desk checks a token, its issuer and its treasury, and gets LIST, REVIEW or REJECT in a signed memo.">
+<meta property="og:url" content="https://truvian.xyz/products/telegraph/listing-review">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/telegraph">Telegraph network</a><span class="sep">/</span><span aria-current="page">Listing review</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/telegraph"><img class="tone-light" src="/brand/partners/telegraph.png" alt="" width="22" height="22">Telegraph network</a><span class="pr-uc">Use cases Mission 01</span></p>
+      <h1>Listing review</h1>
+      <p class="lede">An exchange's listings desk checks a token, its issuer and its treasury, and gets LIST, REVIEW or REJECT in a signed memo.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /preflight?desk=listing</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/preflight?desk=listing" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/preflight.ts" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/memo/WOYbyG3x" target="_blank" rel="noopener">score 1</a></dt><dd>Garantex Europe OU matched the OFAC SDN list: REJECT</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/WOYbyG3x" target="_blank" rel="noopener">$0.04</a></dt><dd>of Telegraph answers for that listing review, four answers</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/vqIwW-wF" target="_blank" rel="noopener">79 s</a></dt><dd>end to end for a listing review on 30 Nov, buying included</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/memo/WOYbyG3x" target="_blank" rel="noopener">0.0 bps</a></dt><dd>between Telegraph's USDC supply and Shield's chain read in the same memo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Listing review runs every token check of the token preflight, then screens the issuer's legal name with <code>SANCTIONS_SCREENING_MATCH_GENERAL</code> and, when a treasury wallet is given, compares Telegraph's balance with Shield's own read at the same block (5 bps tolerance). A sanctions match blocks; a fuzzy score of 0.85 or more without a match goes to a person. The clean decision is LIST.</p><p>Telegraph supplies the screening and the token facts from its ranked miners, each answer recorded in the memo with its miner, signal and receipt. The same issuer screening, with a registry lookup added, runs in the settlement desk before a payment on Solana devnet.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/preflight?desk=listing" target="_blank" rel="noopener">Open the listing review desk &rarr;</a><span>Five free runs a day per IP address.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li><a href="https://truvian.xyz/preflight?m=WOYbyG3x" target="_blank" rel="noopener">WOYbyG3x</a>, 20 Nov: &quot;Garantex Europe OU&quot; as the issuer of a token matched GARANTEX EUROPE OU with a score of 1. <b>REJECT</b>, $0.04.</li><li><a href="https://truvian.xyz/preflight?m=Py5ehwTL" target="_blank" rel="noopener">Py5ehwTL</a>, 25 Nov, the same issuer through the settlement desk: matched on the OFAC SDN list (miner 78004) and shown inactive in the Estonian registry, so the 1-token payment on Solana devnet was <b>not sent</b>. $0.04.</li><li><a href="https://truvian.xyz/preflight?m=Pi1JfTCY" target="_blank" rel="noopener">Pi1JfTCY</a>, 20 Nov: UNI by &quot;Uniswap Labs&quot;, a refused security review, an unmeasured wash figure and a 0.85 near match for the issuer. <b>REVIEW</b>, $0.04.</li><li><a href="https://truvian.xyz/preflight?m=vqIwW-wF" target="_blank" rel="noopener">vqIwW-wF</a>, 30 Nov: UNI with Garantex Europe OU as issuer, <b>REJECT</b> in 79 s for $0.05.</li></ul><p class="pr-src">Source: <a href="https://truvian.xyz/docs/listing-review" target="_blank" rel="noopener">https://truvian.xyz/docs/listing-review</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/preflight?m=WOYbyG3x" target="_blank" rel="noopener">Memo WOYbyG3x (listing, Garantex Europe OU)</a><span>REJECT, $0.04</span></li><li><a href="https://truvian.xyz/preflight?m=Py5ehwTL" target="_blank" rel="noopener">Memo Py5ehwTL (settlement, same issuer)</a><span>REJECT, payment not sent</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xb152750fe4038b371d9cc0a75970695c2ef76edf77fbd3769ebe57cd89ba0667" target="_blank" rel="noopener">Signal of the sanctions answer in Py5ehwTL</a><span>OpenSanctions US OFAC Index, 78004</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Exchange listings and compliance desks, before each listing.</dd></div><div><dt>Price</dt><dd>$0.05 per check in test USDC over x402 on Base Sepolia once the five free daily runs are used; a run buys $0.04 to $0.06 of Telegraph answers.</dd></div></dl><p>Listing a sanctioned issuer's token is a regulatory event. The memo records the match, the list, the miner and the cost, so the desk has a dated record of why it refused or what a person must still review.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/preflight.ts" target="_blank" rel="noopener">src/shield/preflight.ts (sanctionsFindings, treasuryFindings)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/settlement.ts" target="_blank" rel="noopener">src/shield/settlement.ts (settlement desk)</a></li><li><a href="https://truvian.xyz/docs/listing-review" target="_blank" rel="noopener">Listing review docs</a></li></ul><p class="pr-src">Tests: <code>npm run test:preflight</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/telegraph/token-preflight">Token preflight</a> <span>It runs every token rule of the preflight before adding the issuer and treasury checks.</span></li><li><a href="/products/telegraph/legal-diligence">Five-jurisdiction diligence pack</a> <span>The legal pack judges its sanctions and registry answers with the settlement desk's judges (sanctionsJudge, registryJudge).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>WOYbyG3x also blocks on an 86% wash figure from an answer that saw no trades; it predates the rule that makes such a figure a review, so its REJECT rests on the sanctions match.</li><li>Listing reviews share the token preflight's security-review timeouts, and the treasury balance intent covers Ethereum, Polygon and Arbitrum only, so elsewhere the chain read stands alone.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Truvian Resolve · Truvian for Solana</title>
+<meta name="description" content="Before a prediction market settles, asks several Telegraph miners what happened, counts only sourced answers, and anchors the decision on Solana devnet.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Truvian Resolve · Truvian for Solana">
+<meta property="og:description" content="Before a prediction market settles, asks several Telegraph miners what happened, counts only sourced answers, and anchors the decision on Solana devnet.">
+<meta property="og:url" content="https://truvian.xyz/products/solana/market-resolution">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/solana">Solana</a><span class="sep">/</span><span aria-current="page">Truvian Resolve</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/solana"><img src="/brand/partners/solana.svg" alt="" width="22" height="22">Solana</a><span class="pr-uc">Use cases Apps track</span></p>
+      <h1>Truvian Resolve</h1>
+      <p class="lede">Before a prediction market settles, asks several Telegraph miners what happened, counts only sourced answers, and anchors the decision on Solana devnet.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Live at /resolve since 25 Nov</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">Try it live</a>
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/resolve.ts" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/resolutions" target="_blank" rel="noopener">12</a></dt><dd>resolutions on 25 Nov, every memo digest anchored on Solana devnet</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/resolution/UnLKfa5v" target="_blank" rel="noopener">3 / 3</a></dt><dd>sourced answers agreed with Polymarket's settlement in UnLKfa5v: RESOLVED YES</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/resolve.ts" target="_blank" rel="noopener">$0.04</a></dt><dd>at most per decision, and at most $0.02 per pinned miner</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/README.md" target="_blank" rel="noopener">49</a></dt><dd>checks in the resolution tests, replaying recorded answers twice</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Resolve reads a Polymarket or Kalshi market from the venue's free public API and decides: TOO EARLY when the market has not closed (nothing is bought), RESOLVED when at least two independent sourced answers agree with each other and with the venue's settlement, DISPUTED when they disagree, and REVIEW with fewer than two sourced answers. The memo is signed, and its sha256 digest is written to Solana devnet with one Memo-program instruction, so anyone can prove the decision existed, unchanged, by that slot.</p><p>Telegraph supplies the answers: the node's routed pick for <code>EVENT_OUTCOME_RESOLUTION_GENERAL</code>, then up to two specialists pinned by id, at most one per operator, and never a miner that reads the market's own venue (it would only echo the market). An answer counts only with a yes or no and a source that names the event.</p>
+    <p class="pr-try"><a href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">Open the UnLKfa5v resolution &rarr;</a><span>Free to view; each memo shows its answers, sources and Solana anchor.</span></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Real markets, 25 Nov 2026. Of the 12 memos: 7 REVIEW, 2 RESOLVED, 2 DISPUTED, 1 TOO EARLY.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Memo</th><th>Market</th><th>Decision</th><th>Why</th><th>Cost</th></tr></thead><tbody><tr><td><a href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">UnLKfa5v</a></td><td class="num">Polymarket 253591, Trump wins 2024</td><td class="num"><b>RESOLVED</b> YES</td><td class="num">3 sourced answers agree with each other and with the venue's settlement</td><td class="num">$0.03</td></tr><tr><td><a href="https://truvian.xyz/resolve?r=gRjkzMqM" target="_blank" rel="noopener">gRjkzMqM</a></td><td class="num">Kalshi, Dallas vs Denver, 24 Nov</td><td class="num"><b>REVIEW</b></td><td class="num">the top-ranked miner answered from the wrong season's page, so it was not counted</td><td class="num">$0.03</td></tr><tr><td><a href="https://truvian.xyz/resolve?r=Osb8KXlo" target="_blank" rel="noopener">Osb8KXlo</a></td><td class="num">Kalshi, the Fed's December 2026 decision</td><td class="num"><b>TOO EARLY</b></td><td class="num">still open: nothing bought</td><td class="num">$0</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/public/docs/pages/resolution.html" target="_blank" rel="noopener">src/shield/public/docs/pages/resolution.html</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">Resolution UnLKfa5v</a><span>RESOLVED YES</span></li><li><a href="https://explorer.solana.com/tx/2pjabbtR6bAtWpNdqZB7s8e4L6cScNmn8Sk2ATxVxuZakvEgNvfrMaVXC2mnsDEZcGRXcabXk1jqzyLS6a1Y1qGn?cluster=devnet" target="_blank" rel="noopener">Its anchor on Solana devnet</a><span>slot 526136427</span></li><li><a href="https://truvian.xyz/api/resolution/UnLKfa5v" target="_blank" rel="noopener">The memo as JSON, with signature and digest</a></li><li><a href="https://truvian.xyz/api/resolutions" target="_blank" rel="noopener">All resolutions</a><span>live</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Prediction-market operators, market makers and settlement agents that want a second, sourced opinion before paying out.</dd></div><div><dt>Price</dt><dd>$0.05 per resolution over x402 on Base Sepolia after five free runs a day, the same admission as Shield's desks; the Telegraph answers cost $0 to $0.04 per decision.</dd></div></dl><p>A wrong settlement is paid out to every holder of the losing side. Resolve shows which miners answered, which sources they cited, why any answer was not counted, and a public anchor that the memo was not changed afterwards.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/resolve.ts" target="_blank" rel="noopener">src/shield/resolve.ts (selection, judging, rules)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/solanaAnchor.ts" target="_blank" rel="noopener">src/shield/solanaAnchor.ts (the anchor)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/resolveRoutes.ts" target="_blank" rel="noopener">src/shield/resolveRoutes.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/public/resolve.html" target="_blank" rel="noopener">src/shield/public/resolve.html (the page)</a></li><li><a href="https://truvian.xyz/docs/resolution" target="_blank" rel="noopener">Docs: market resolution</a></li></ul><p class="pr-src">Tests: <code>npm run test:resolve</code></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/solana/x402-gateway">Solana x402 gateway</a> <span>Both run on Solana devnet from the same devnet wallet: Resolve anchors its digests with it.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Markets come from Polymarket and Kalshi: the one Solana-native market API tried (DFlow) refused every request, so the Solana part is the anchor.</li><li>Few miners on the node resolve free-text events: of five settled markets tried, one reached RESOLVED.</li><li>All 12 resolutions were our own runs on 25 Nov.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

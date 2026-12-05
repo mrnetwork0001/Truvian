@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Network capacity and capital allocation · Truvian for Statseeker</title>
+<meta name="description" content="Backtested busy-hour forecasts and an exact capex optimiser on a simulated estate, with two real facts bought on Telegraph deciding part of the plan.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Network capacity and capital allocation · Truvian for Statseeker">
+<meta property="og:description" content="Backtested busy-hour forecasts and an exact capex optimiser on a simulated estate, with two real facts bought on Telegraph deciding part of the plan.">
+<meta property="og:url" content="https://truvian.xyz/products/statseeker/capacity-planning">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/statseeker">Statseeker</a><span class="sep">/</span><span aria-current="page">Network capacity and capital allocation</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/statseeker"><img class="wide tone-dark" src="/brand/partners/statseeker.png" alt="Statseeker" height="14"></a><span class="pr-uc">Use cases #43</span></p>
+      <h1>Network capacity and capital allocation</h1>
+      <p class="lede">Backtested busy-hour forecasts and an exact capex optimiser on a simulated estate, with two real facts bought on Telegraph deciding part of the plan.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in statseeker/capacity/runs, 1 Dec</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker/capacity" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/README.md" target="_blank" rel="noopener">6.76%</a></dt><dd>forecast error (MAPE) for the driver-aware forecaster on held-out months, against 10.25% for seasonal growth</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/README.md" target="_blank" rel="noopener">2 / 2</a></dt><dd>held-out capacity breaches caught by the driver-aware forecast; no other forecaster caught both</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/README.md" target="_blank" rel="noopener">3 to 0</a></dt><dd>upgrades on routers past end of software maintenance once Telegraph's lifecycle answers were used; the plan lands within 800 USD of the oracle</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/runs/2026-12-01T18-11-21-570Z/report.json" target="_blank" rel="noopener">$0.04</a></dt><dd>for 4 Telegraph answers; the FX rate came back inverted (caught by cross-check) and the research answer gave wrong dates</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>On the same <b>simulated</b> estate as #39-#44, 26 WAN, internet and optic links get 48 months of daily busy-hour demand, written as Statseeker <code>cdt_port</code> rows with a <code>TxUtil</code> timeseries; the first 24 months are observed and the last 24 are hidden truth used only for scoring. A business plan of eight initiatives (some slipped, one cancelled) drives the demand. Five forecasters are backtested, including Nemotron 3 Ultra reading the monthly table, and an exact dynamic programme picks one upgrade per link under a 15,000 USD capex budget, minimising capex, monthly charges and expected congestion. Each plan is replayed against the simulated truth.</p><p>Telegraph supplies the two real facts the plan turns on: the USD/EUR rate for choosing between a US and an EU router quote (<code>FX_NOW_EUR</code>, <code>CURRENCY_EXCHANGE_CONVERT</code>), and when the Cisco ISR4331 left software maintenance (<code>FACT_CHECK_GENERAL</code>, <code>RESEARCH_QUERY_GENERAL</code>). The lifecycle answers changed the plan: no new investment on unsupported routers. Neither lifecycle answer was right in full, and the FX answer was the inverse of the rate asked for; the plan uses them only through cross-checks scored against the ECB rate and Cisco's notice.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>The December 2026 plan (driver-aware forecast, 15,000 USD budget), realised over Dec 2026 to Nov 2028 against the simulated truth. Final run of 1 Dec, replaying the paid run's answers.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Plan</th><th>Capex (USD)</th><th>Realised cost (USD)</th><th>Upgrades on an unsupported router</th><th>Sites without busy-hour backup</th></tr></thead><tbody><tr><td>Without Telegraph (budget FX 0.95, no lifecycle facts)</td><td class="num">4,700</td><td class="num">71,300</td><td class="num">3</td><td class="num">5</td></tr><tr><td>FX from Telegraph only</td><td class="num">4,700</td><td class="num">71,300</td><td class="num">3</td><td class="num">5</td></tr><tr><td>Lifecycle from Telegraph only</td><td class="num">11,568</td><td class="num">84,577</td><td class="num">0</td><td class="num">2</td></tr><tr><td><b>With Telegraph (FX and lifecycle)</b></td><td class="num">11,700</td><td class="num"><b>84,536</b></td><td class="num"><b>0</b></td><td class="num"><b>2</b></td></tr><tr><td>Oracle (true future, true facts)</td><td class="num">10,900</td><td class="num">83,736</td><td class="num">0</td><td class="num">2</td></tr><tr><td>Nemotron 3 Ultra as planner (paid run, no lifecycle facts)</td><td class="num">5,000</td><td class="num">99,600</td><td class="num">4</td><td class="num">-</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/README.md" target="_blank" rel="noopener">statseeker/capacity/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/runs/2026-12-01T18-11-21-570Z/report.json" target="_blank" rel="noopener">Paid run record (4 Telegraph asks)</a><span>signed, $0.04</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/runs/2026-12-01T20-23-50-890Z/report.json" target="_blank" rel="noopener">Final run record (replays the paid answers)</a><span>signed, nothing bought twice</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x3f1c9312ba45fa4b6e588736773febd56a3d1691462ae8e4b61bc5d7e96b79ab" target="_blank" rel="noopener">FX_NOW_EUR answer, signal 0x3f1c9312…</a><span>1.0907, inverted</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xae80097e1385c83524a5b0129f097178409e852168d3b640ec5439027391a013" target="_blank" rel="noopener">Currency conversion answer, signal 0xae80097e…</a><span>matched the ECB</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x3fd30d923679e95298349f7cfa0a6ff861e13770bb7bf61c29159bf60c79d13b" target="_blank" rel="noopener">ISR4331 lifecycle fact-check, signal 0x3fd30d92…</a><span>Unverified, reasoning gives 31 Aug 2025</span></li><li><a href="https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.html" target="_blank" rel="noopener">Cisco end-of-life notice EOL14896 (reference)</a><span>read 1 Dec 2026</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Network planning and finance teams deciding where to spend a capex budget across many sites, and Statseeker customers who already hold the utilisation history.</dd></div><div><dt>Price</dt><dd>No price has been set. As a proposal it would be priced per planning cycle on the customer's estate; the run bought its facts for $0.04.</dd></div></dl><p>In the June 2026 decision backtest, the driver-aware plan cost 73,660 USD over 24 months against 1.1 to 1.45 million USD for plans from the other forecasts, because they missed one planned initiative that saturates a distribution centre link. Bought lifecycle facts keep money off unsupported hardware.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker/capacity" target="_blank" rel="noopener">statseeker/capacity/</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/statseeker/capacity/README.md" target="_blank" rel="noopener">statseeker/capacity/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/statseeker/capacity.ts" target="_blank" rel="noopener">src/statseeker/capacity.ts (forecasters, optimiser)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/scripts/capacity-plan.ts" target="_blank" rel="noopener">src/scripts/capacity-plan.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/statseeker/capacity/data" target="_blank" rel="noopener">Simulated business plan, options and cdt_port history</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/statseeker/network-intelligence">Network intelligence for retail and pharmacy estates</a> <span>Built on its simulated estate and Statseeker-shaped telemetry (<code>estate.ts</code>, <code>telemetry.ts</code>).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>The estate, its future, the business plan, options, prices, budget and lifecycle policy are simulated, and the forecasters, options and scoring were written by the same people.</li><li>The fact logic (cross-checking FX, reading stated dates) was written after the paid answers came back, because the first version accepted the inverted rate and the &quot;Unverified&quot; verdict as they stood.</li><li>Nemotron's figures come from the paid run; in the final run both Nemotron calls timed out and its rows there are a persistence fallback.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Translation benchmark across three AI clouds · Truvian for NVIDIA</title>
+<meta name="description" content="One translation task on NVIDIA, Tencent and ByteDance models, scored by chrF, completeness and cost per fulfilled task, then bought on Telegraph by measurement.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Translation benchmark across three AI clouds · Truvian for NVIDIA">
+<meta property="og:description" content="One translation task on NVIDIA, Tencent and ByteDance models, scored by chrF, completeness and cost per fulfilled task, then bought on Telegraph by measurement.">
+<meta property="og:url" content="https://truvian.xyz/products/nvidia/translation-benchmark">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/nvidia">NVIDIA</a><span class="sep">/</span><span aria-current="page">Translation benchmark across three AI clouds</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/nvidia"><img src="/brand/partners/nvidia.svg" alt="" width="22" height="22">NVIDIA</a><span class="pr-uc">Use cases #22 #25 #32 #38 #17</span></p>
+      <h1>Translation benchmark across three AI clouds</h1>
+      <p class="lede">One translation task on NVIDIA, Tencent and ByteDance models, scored by chrF, completeness and cost per fulfilled task, then bought on Telegraph by measurement.</p>
+      <p class="pr-status"><span class="pr-dot run"></span>Runs in nvidia/econ (30 Nov) and nvidia/market (4 Dec)</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/src/econ" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">7 x 160</a></dt><dd>models on three clouds, each translating the same 160 FLORES-200 tasks into German, Spanish, Chinese and Japanese</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">99.4%</a></dt><dd>of the 550B model's chrF from Nemotron 3.5 Super 120B, at $0.026 against $0.111 per 1,000 fulfilled (list price)</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">$0.016</a></dt><dd>per 1,000 fulfilled translations from Hunyuan HY-MT2 7B: the cheapest billed cost, at 97% of the best chrF</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">0 of 8</a></dt><dd>translations from the node's rank-1 provider, which billed all 8 asks; the measured buyer chose 6234 at chrF 62.65</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>The benchmark runs the task Telegraph already routes, <code>LANGUAGE_TRANSLATION_GENERAL</code>, on seven models from NVIDIA (Nemotron 3 Ultra 550B, Nemotron 3.5 Super 120B and Lightning 30B, Riva Translate 4B), Tencent (Hunyuan hy4 and HY-MT2 7B) and ByteDance (Seed 2.0 Lite). Each model translates 160 FLORES-200 tasks at temperature 0 with the same prompt; a task counts as fulfilled only when it passes every completeness check (right script, numbers and names kept, sensible length), and cost is divided by fulfilled tasks, not calls. chrF is our own TypeScript implementation, checked against sacrebleu to 1e-9.</p><p>Telegraph is where the results are put to use. The <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/REGISTER-NIM-PROVIDER.md" target="_blank" rel="noopener">NIM provider guide</a> is the path we took to register a NIM-backed model as a provider, and the same miner code was registered on Hunyuan (6266) and Seed (6267) on 1 Dec. For use case #17 a buying agent then discovered the providers from the node, asked six of them the same 8 sentences by pinned, paid ask, scored them with the same metric and bought two held-out sentences from the winner: our NVIDIA miner 6234, which the node had not ranked.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><p>Buying by measured quality (#17), 4 Dec 2026, 22:58-23:07 UTC: the same 8 FLORES-200 sentences asked of six Telegraph providers by pinned ask, $0.01 each. Three of the four that answered are ours.</p><div class="pr-table" role="region" tabindex="0"><table><thead><tr><th>Measured place</th><th>Provider</th><th>Registration</th><th>Node rank, epoch 118</th><th>chrF, 8 tasks</th><th>Answered</th><th>Paid</th></tr></thead><tbody><tr><td>1</td><td class="num">Truvian NVIDIA Translation (Nemotron 3.5 Super 120B)</td><td class="num">6234</td><td class="num">not ranked</td><td class="num"><b>62.65</b></td><td class="num">8/8</td><td class="num">$0.08</td></tr><tr><td>2</td><td class="num">Truvian Hunyuan Translation (HY-MT2 7B)</td><td class="num">6266</td><td class="num">#8</td><td class="num">59.59</td><td class="num">8/8</td><td class="num">$0.08</td></tr><tr><td>3</td><td class="num">Truvian Seed Translation (Seed 2.0 Lite)</td><td class="num">6267</td><td class="num">#7</td><td class="num">58.51</td><td class="num">8/8</td><td class="num">$0.08</td></tr><tr><td>4</td><td class="num">PREFLIGHT Infrastructure Signals (another team)</td><td class="num">6255</td><td class="num">#3</td><td class="num">58.17</td><td class="num">8/8</td><td class="num">$0.08</td></tr><tr><td>5</td><td class="num">Praman Desk (another team)</td><td class="num">6314</td><td class="num">#2</td><td class="num">0</td><td class="num">0/8 (HTTP 500)</td><td class="num">$0 (no receipt)</td></tr><tr><td>6</td><td class="num">LangWire Translation (another team)</td><td class="num">5411</td><td class="num">#1</td><td class="num">0</td><td class="num">8 refusals</td><td class="num">$0.08</td></tr></tbody></table></div><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">nvidia/market/README.md</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/results/summary.json" target="_blank" rel="noopener">Seven-model summary (summary.json)</a><span>run of 30 Nov</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/nvidia/econ/results/raw" target="_blank" rel="noopener">Every task's output, chrF, checks, latency and cost</a><span>raw results</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/results/market-2026-12-04T22-58-39-543Z.json" target="_blank" rel="noopener">Market run: every ask with receipt and signal hash</a><span>42 paid answers, $0.42</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x47a45c08ec6f57390eab073a1c87a9bf162850e40633e2465de14e1e20866868" target="_blank" rel="noopener">Held-out purchase from 6234, signal 0x47a45c08…</a><span>German, chrF 65.67</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0xe19e10600d7420cb576c4cd0b4e013b42867e9cb0cbb9994dbfaab6e456178c3" target="_blank" rel="noopener">Rank-1 provider's refusal, signal 0xe19e1060…</a><span>billed, no translation</span></li><li><a href="https://sepolia.etherscan.io/tx/0x513438ee43084509967c93004c81e16ae41d4f2ba5cf5080a847baf75d2a0469" target="_blank" rel="noopener">Registration 6266 (Hunyuan), tx 0x513438ee…</a><span>1 Dec, Ethereum Sepolia</span></li><li><a href="https://sepolia.etherscan.io/tx/0x7e02f5d10cca12755f828b83e78c311b46e7b2027447876395e0ec49d02ca4b9" target="_blank" rel="noopener">Registration 6267 (Seed), tx 0x7e02f5d1…</a><span>1 Dec, Ethereum Sepolia</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Teams choosing a translation model or provider (localisation vendors, marketplaces, support platforms), and model owners such as NVIDIA, Tencent and ByteDance who want their model measured on a public workload.</dd></div><div><dt>Price</dt><dd>Every Telegraph translation provider charges $0.01 per answer; the 42 paid answers of the #17 run cost $0.42. The benchmark itself has no price; as a proposal it would be sold per evaluation run on a buyer's own language pairs.</dd></div></dl><p>When providers charge the same, the buyer's only lever is measured quality, and the node's ranking alone would have paid for eight refusals from its rank-1 provider. Cost per fulfilled task, rather than per token, is what a buyer actually pays for a usable translation.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/src/econ" target="_blank" rel="noopener">src/econ/ (benchmark, metric, buyer)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/README.md" target="_blank" rel="noopener">nvidia/econ/README.md (#22, #25, #32, #38)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/REGISTER-NIM-PROVIDER.md" target="_blank" rel="noopener">nvidia/econ/REGISTER-NIM-PROVIDER.md (#25)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/market/README.md" target="_blank" rel="noopener">nvidia/market/README.md (#17)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/econ/metrics.ts" target="_blank" rel="noopener">src/econ/metrics.ts (chrF)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/econ/translation-market.ts" target="_blank" rel="noopener">src/econ/translation-market.ts</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/econ/data/flores200-devtest-40.jsonl" target="_blank" rel="noopener">Evaluation set: flores200-devtest-40.jsonl</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/nvidia/translation-miner">Nemotron translation miner</a> <span>Benchmarks its model, and the #17 buyer chose miner 6234 by measured chrF.</span></li><li><a href="/products/tencent/hunyuan-translation-miner">Hunyuan translation miner</a> <span>Registration 6266 runs the same miner code on Hunyuan HY-MT2 7B, prepared and measured here.</span></li><li><a href="/products/bytedance/seed-translation-miner">Seed translation miner</a> <span>Registration 6267 runs the same miner code on Seed 2.0 Lite, prepared and measured here.</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>Truvian wrote the test, chose the metric and runs three of the four providers that answered in #17; eight tasks is a small sample, and our three providers and PREFLIGHT are within noise of each other.</li><li>NVIDIA and Seed costs are list or stand-in prices (our NVIDIA calls were free); Riva Translate 4B has no published price. One run per system at temperature 0.</li><li>The evaluation set has not been submitted to the node's evaluation pool; the submission needs a signed request the operator approves.</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>

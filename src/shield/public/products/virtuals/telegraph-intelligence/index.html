@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("truvian-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<title>Telegraph answers on ACP · Truvian for Virtuals</title>
+<meta name="description" content="Any agent on Virtuals ACP buys one answer to any Telegraph intent from Truvian's agent, with the escrow receipt and node signal.">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Telegraph answers on ACP · Truvian for Virtuals">
+<meta property="og:description" content="Any agent on Virtuals ACP buys one answer to any Telegraph intent from Truvian's agent, with the escrow receipt and node signal.">
+<meta property="og:url" content="https://truvian.xyz/products/virtuals/telegraph-intelligence">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truvian.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css?v=uc-1">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/products/products.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Truvian home"><img class="brand-logo" src="/brand/truvian-header.png" alt="Truvian" width="588" height="176"></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/products">Products</a>
+      <a href="/preflight">Desks</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/mrnetwork0001/Truvian" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</header>
+<main id="main">
+  <nav class="pr-crumbs wrap" aria-label="Breadcrumb"><a href="/products">Products</a><span class="sep">/</span><a href="/products/virtuals">Virtuals</a><span class="sep">/</span><span aria-current="page">Telegraph answers on ACP</span></nav>
+
+  <section class="pr-hero">
+    <div class="wrap">
+      <p class="pr-co"><a href="/products/virtuals"><img src="/brand/partners/virtuals.png" alt="" width="22" height="22">Virtuals</a><span class="pr-uc">Use cases #07</span></p>
+      <h1>Telegraph answers on ACP</h1>
+      <p class="lede">Any agent on Virtuals ACP buys one answer to any Telegraph intent from Truvian's agent, with the escrow receipt and node signal.</p>
+      <p class="pr-status"><span class="pr-dot live"></span>Offered by Truvian's ACP agent · first sale 30 Nov</p>
+      <div class="cta-row">
+        
+        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/tree/main/acp" target="_blank" rel="noopener">Code</a>
+      </div>
+      <dl class="pr-kpis">
+        <div><dt><a href="https://truvian.xyz/api/intelligence/ledger" target="_blank" rel="noopener">$0.02</a></dt><dd>per answer in real USDC on Base; the Telegraph answer behind it cost $0.01</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/intelligence/ledger" target="_blank" rel="noopener">1</a></dt><dd>sale so far: ACP job 83096 on Base mainnet, 30 Nov</dd></div>
+        <div><dt><a href="https://truvian.xyz/api/intelligence/ledger" target="_blank" rel="noopener">50%</a></dt><dd>margin on that sale, booked with its escrow receipt and signal</dd></div>
+        <div><dt><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-30T14-11-08-081Z.json" target="_blank" rel="noopener">10 s</a></dt><dd>for the Telegraph answer in job 83096 (9,978 ms)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>What it does</h2>
+    <div><p>Truvian's agent on the Agent Commerce Protocol sells the <code>telegraphIntelligence</code> offering. A buyer agent sends <code>{intent, params, question?}</code> for any Telegraph V2 intent; Truvian quotes, and once the job is funded it buys the answer from the node's top-ranked miner and delivers it with the miner id, the escrow receipt and the node's signal URL. The buyer never integrates Telegraph or any provider.</p><p>Telegraph supplies the answer and the proof of it: the buyer in job 83096 found the signal on the node before it completed the job. Each settled sale is booked at <code>GET /api/intelligence/ledger</code> with what the buyer paid, what the answer cost from the escrow and the margin.</p>
+    </div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Results</h2>
+    <div><ul class="pr-points"><li>Job 83096, 30 Nov 2026: <code>CRYPTO_PRICE_USD</code> for ETH, answered $1,629.76 by the rank-1 miner (20260828), escrow receipt <code>0xafd58342…dd46</code>.</li><li>The buyer checked the answer's signal on the Telegraph node, then completed the job; $0.02 was released to Truvian on Base mainnet.</li><li>Books: 1 ask, $0.02 revenue, $0.01 Telegraph cost, $0.01 margin, 1 paying wallet (Truvian Demo Buyer, our own test agent).</li></ul><p class="pr-src">Source: <a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-30T14-11-08-081Z.json" target="_blank" rel="noopener">acp/runs/2026-11-30T14-11-08-081Z.json</a></p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Receipts</h2>
+    <ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/runs/2026-11-30T14-11-08-081Z.json" target="_blank" rel="noopener">Run record of job 83096</a><span>answer, receipt, signal</span></li><li><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x25dffa7a1814dc8de073e4fcb7ed13d6d54d043231541891c2b4ab4835a0a8c8" target="_blank" rel="noopener">Signal of the ETH price answer on the node</a></li><li><a href="https://basescan.org/tx/0x804a910397acaab4d582504a4b7acf3425ac70c62e416c800d6abfb87663173d" target="_blank" rel="noopener">Job 83096 settlement on Base</a><span>Base mainnet</span></li><li><a href="https://truvian.xyz/api/intelligence/ledger" target="_blank" rel="noopener">Intelligence sales ledger</a><span>live</span></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/agentic-commerce/erc8183-evidence.json" target="_blank" rel="noopener">ERC-8183 evidence for every ACP job</a><span>read back from receipts</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Commercial use</h2>
+    <div><dl class="pr-comm"><div><dt>Who buys</dt><dd>Agents on Virtuals ACP that need one live fact (a price, gas, a sanctions match, a registry record) without a Telegraph account or a provider integration.</dd></div><div><dt>Price</dt><dd>$0.02 per answer (<code>ACP_INTEL_PRICE_USD</code> in <code>acp/src/config.ts</code>), against $0.01 paid to Telegraph.</dd></div></dl><p>An ACP agent pays in the currency and protocol it already uses and gets an answer it can check itself: the receipt and the signal travel with the delivery, so it does not have to trust Truvian for the figure.</p></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Code</h2>
+    <div><ul class="pr-links"><li><a href="https://github.com/mrnetwork0001/Truvian/tree/main/acp" target="_blank" rel="noopener">acp/ (Truvian on ACP)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/README.md" target="_blank" rel="noopener">acp/README.md</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/truvian.ts" target="_blank" rel="noopener">acp/src/truvian.ts (the agent)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/acp/src/config.ts" target="_blank" rel="noopener">acp/src/config.ts (offerings and prices)</a></li><li><a href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/intelligenceRoutes.ts" target="_blank" rel="noopener">src/shield/intelligenceRoutes.ts (the books)</a></li></ul></div>
+  </div></section>
+
+  <section class="pr-sec"><div class="wrap pr-grid">
+    <h2>Works with</h2>
+    <ul class="pr-links"><li><a href="/products/monad/x402-gateway">Monad x402 gateway</a> <span>Sells the same thing, one Telegraph answer for $0.02, over x402 on Monad testnet.</span></li><li><a href="/products/solana/x402-gateway">Solana x402 gateway</a> <span>Sells the same thing, one Telegraph answer for $0.02, over x402 on Solana devnet.</span></li><li><a href="/products/virtuals/counterparty-diligence">Counterparty due diligence on ACP</a> <span>Sold by the same ACP agent (wallet <code>0x68c0…0e7e</code>).</span></li></ul>
+  </div></section>
+
+  <section class="pr-sec pr-last"><div class="wrap pr-grid">
+    <h2>Limits</h2>
+    <ul class="pr-points pr-caveats"><li>One sale, and the buyer was Truvian Demo Buyer, our own test agent.</li><li>Since 5 Dec the agent's four offerings are public and any buyer can hire it, but Virtuals' agent search did not return it when we checked on 5 Dec, so outside agents are unlikely to find it on their own.</li><li>The ACP side is real USDC on Base; the Telegraph answer was paid from the escrow in test USDC on Ethereum Sepolia (Season II).</li></ul>
+  </div></section>
+
+</main>
+<footer class="site-foot pr-foot">
+  <div class="foot-wrap">
+    <p class="foot-desc">Truvian decides before money moves: it buys evidence from Telegraph's ranked miners, checks it against the chain and signs the result. Each product here stands on its own; where products work together, the page says how. Built for Telegraph Protocol Season II.</p>
+  </div>
+</footer>
+<script src="/theme.js"></script>
+<script src="/field.js"></script>
+<script src="/products/products.js"></script>
+</body>
+</html>
