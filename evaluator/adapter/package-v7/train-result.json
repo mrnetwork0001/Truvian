@@ -1,0 +1,63 @@
+{
+  "intent": "SMART_CONTRACT_AUDIT",
+  "base_model": "foundation/training-base",
+  "foundation_identity": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "upstream_model": "lytang/MiniCheck-DeBERTa-v3-Large",
+  "upstream_revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+  "base_model_sha256": "49bca68b9a2988f5ded2fe43407460d1c0e97b42b902ead7d2b699841b84b891",
+  "base_config_sha256": "5116f3a0490b00a695ef87f14eb7c33a38ae8970115e5fcdab226c29ebf0512d",
+  "tokenizer_sha256": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "adapter_dir": "runs/sca7/out/adapter",
+  "reward_head": "runs/sca7/out/adapter/reward_head.pt",
+  "train_pairs": 2040,
+  "gate_split": "test",
+  "dataset_gate": {
+    "ok": true,
+    "n": 2400,
+    "warnings": [
+      "360/2400 pairs have no reference: they are trained on the two-part input the node uses only for a question with no reference"
+    ],
+    "metrics": {
+      "reference_share": 0.85,
+      "reference_overlap_acc": 0.8314,
+      "reference_equals_chosen": 0.2804,
+      "unique_rejected_frac": 0.9821,
+      "top_rejected_share": 0.0063,
+      "length_shortcut_acc": 0.5202,
+      "eval_negative_leak": 0.0167,
+      "surface_probe_acc": 0.6172,
+      "mean_len_chosen": 242.5,
+      "mean_len_rejected": 251.8
+    },
+    "failures": []
+  },
+  "n_eval": 400,
+  "pairwise_accuracy": 0.8825,
+  "val_loss": 0.197742,
+  "length_baseline": 0.5513,
+  "beats_length_baseline": true,
+  "verdict": "PASS",
+  "negative_memorisation": 0.02,
+  "hyperparameters": {
+    "max_length": 512,
+    "batch_size": 1,
+    "grad_accum": 16,
+    "grad_checkpointing": true,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "epochs": 3,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "eval_split": 0.15,
+    "seed": 7,
+    "eval_batch": 4,
+    "gate_min_acc": 0.65,
+    "gate_min_margin_over_baseline": 0.1,
+    "early_stopping": true,
+    "es_metric": "val_loss",
+    "es_patience": 1,
+    "es_min_delta": 0.001,
+    "loss_floor": 0.0001
+  }
+}

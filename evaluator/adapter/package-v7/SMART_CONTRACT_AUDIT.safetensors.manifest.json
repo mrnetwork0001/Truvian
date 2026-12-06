@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "builder": "github.com/telegraphprotocol/telegraph-wasm-baseline/cmd/adapterbuild",
+  "builder_version": "adapterbuild/2 702b82c89e62+dirty",
+  "intent": "SMART_CONTRACT_AUDIT",
+  "class": "judgment",
+  "abi": "lora-v2",
+  "foundation": {
+    "hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "version": "minicheck-deberta-v3-large"
+  },
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "attn.query",
+    "attn.value"
+  ],
+  "max_tokens": 512,
+  "tensors": 98,
+  "delta_bytes": 3153928,
+  "package": {
+    "file": "sca-v7.safetensors",
+    "sha256": "07646174f71344b5bed8b4475f898ad5cfc1fb2d0f51b63006a8c3ac2bb1ef1c",
+    "bytes": 3162928
+  },
+  "keccak256": "0xcabe94e33fd69abafbf875bf73dddf48f2faf0a331b3380db6d07cfb722da6f5",
+  "verification": {
+    "stage1": true,
+    "loaded": true,
+    "score_hex": "0xbfa8a574",
+    "repeats": 2,
+    "seconds": "26.042",
+    "input": "provided-or-smoke"
+  },
+  "built_at": "2026-12-06T10:28:44Z"
+}
