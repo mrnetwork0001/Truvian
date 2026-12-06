@@ -39,6 +39,7 @@
 <ul>
   <li><strong>Steady</strong> (another Season II entry) confirms its Solana loan rescues with this miner's transfer verification. For its first live rescue on Solana mainnet, on 30 Nov, the node's dispatcher called <code>/transfer?chain=solana</code> at 08:25 and 08:27 UTC; our server log shows both calls.</li>
   <li><strong>Acceptor</strong> (another Season II entry) calls <code>GET miner.truvian.xyz/transfer</code> directly as one of its four Truvian checks. The other three are Shield's preflight, holdings and due diligence desks.</li>
+  <li><strong>Takar</strong> (another Season II entry) pins this miner as one of two operators for token supply and pool depth on its stablecoin treasury and cross-chain settlement desks, and checks each figure against its own chain read. At its request, since 5 Dec a supply question that asks across all chains (or sets <code>breakdown=true</code>) is answered chain by chain in <code>by_chain</code> and <code>breakdown[]</code>; through the node the scored field is the sum, and the breakdown is on the signal record (<a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a22e8c35c3a437f75b5d50508ef95e9b0ff760f817dd2589ec82b4dfb86afb0">PYUSD example</a>).</li>
   <li><strong>Truvian Shield</strong> (ours): every desk buys its onchain facts through Telegraph, where this miner is one of the miners answering.</li>
 </ul>
 

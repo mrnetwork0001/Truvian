@@ -34,6 +34,7 @@ Since 2 Dec 2026 the node addresses a miner by its registration id (`POST /engin
 
 **Who calls the miners besides the node's own scoring:**
 - **Steady**, another Season II entry, confirms its Solana loan rescues with 6194's transfer verification. For its first live rescue on Solana mainnet (30 Nov, tx `2Nkmhw9H…3yhH3`), the node's dispatcher called our `/transfer?chain=solana` at 08:25 and 08:27 UTC; our nginx log shows both calls.
+- **Takar**, another Season II entry, pins 6194 as one of two operators for token supply and pool depth on its stablecoin treasury and cross-chain settlement desks (#51, #54). At its request, since 5 Dec a supply question across all chains is answered chain by chain (`by_chain`, `breakdown[]`); example signal: https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a22e8c35c3a437f75b5d50508ef95e9b0ff760f817dd2589ec82b4dfb86afb0
 - **Acceptor**, another Season II entry, calls 6194's `GET /transfer` directly as one of its four Truvian checks. The other three are Shield's preflight, holdings and due diligence desks.
 - **Truvian Shield** (related party): every desk buys its onchain facts from Telegraph, and our own miner is one of the miners answering.
 
@@ -141,6 +142,7 @@ A counterparty or auditor can therefore check the decision without trusting Truv
 Other agents already use it:
 - **Acceptor** judges paid ERC-8183 jobs with four Truvian checks. In job 10, Truvian sold Acceptor a due diligence check. Acceptor's judge checked it against Telegraph answers it bought itself and paid 9.90 test USDC ([acceptor-job/](https://github.com/mrnetwork0001/Truvian/tree/main/acceptor-job)).
 - **Steady** confirms its Solana loan rescues with Truvian's transfer verification. Its first live rescue on mainnet was checked by our miner through Telegraph.
+- **Takar** pins Truvian's miner as one of two operators for token supply and pool depth on its stablecoin and settlement desks, and checks each figure against the chain. In return, Truvian Resolve asks Takar's Outcome miner (6114) first on every market decision.
 
 **What remains before production:**
 - Telegraph mainnet, with real USDC instead of test USDC.

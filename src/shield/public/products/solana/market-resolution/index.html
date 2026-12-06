@@ -49,7 +49,7 @@
       <p class="pr-status"><span class="pr-dot live"></span>Live at /resolve since 25 Nov</p>
       <div class="cta-row">
         <a class="btn btn-gold" href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">Try it live</a>
-        <span class="btn btn-quiet pr-soon">Demo video: being cut</span>
+        <a class="btn" href="/products/solana#film">Watch the walkthrough (4:31)</a>
         <a class="btn btn-quiet" href="https://github.com/mrnetwork0001/Truvian/blob/main/src/shield/resolve.ts" target="_blank" rel="noopener">Code</a>
       </div>
       <dl class="pr-kpis">
@@ -63,7 +63,7 @@
 
   <section class="pr-sec"><div class="wrap pr-grid">
     <h2>What it does</h2>
-    <div><p>Resolve reads a Polymarket or Kalshi market from the venue's free public API and decides: TOO EARLY when the market has not closed (nothing is bought), RESOLVED when at least two independent sourced answers agree with each other and with the venue's settlement, DISPUTED when they disagree, and REVIEW with fewer than two sourced answers. The memo is signed, and its sha256 digest is written to Solana devnet with one Memo-program instruction, so anyone can prove the decision existed, unchanged, by that slot.</p><p>Telegraph supplies the answers: the node's routed pick for <code>EVENT_OUTCOME_RESOLUTION_GENERAL</code>, then up to two specialists pinned by id, at most one per operator, and never a miner that reads the market's own venue (it would only echo the market). An answer counts only with a yes or no and a source that names the event.</p>
+    <div><p>Resolve reads a Polymarket or Kalshi market from the venue's free public API and decides: TOO EARLY when the market has not closed (nothing is bought), RESOLVED when at least two independent sourced answers agree with each other and with the venue's settlement, DISPUTED when they disagree, and REVIEW with fewer than two sourced answers. The memo is signed, and its sha256 digest is written to Solana devnet with one Memo-program instruction, so anyone can prove the decision existed, unchanged, by that slot.</p><p>Telegraph supplies the answers: the node's routed pick for <code>EVENT_OUTCOME_RESOLUTION_GENERAL</code>, then up to two specialists pinned by id, at most one per operator, and never a miner that reads the market's own venue (it would only echo the market). Takar Outcome (registration 6114, another Season II team's miner) is asked first among them, by agreement with Takar since 5 Dec. An answer counts only with a yes or no and a source that names the event.</p>
     <p class="pr-try"><a href="https://truvian.xyz/resolve?r=UnLKfa5v" target="_blank" rel="noopener">Open the UnLKfa5v resolution &rarr;</a><span>Free to view; each memo shows its answers, sources and Solana anchor.</span></p></div>
   </div></section>
 

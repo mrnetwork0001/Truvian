@@ -76,7 +76,7 @@ export const products: Product[] = [
     ],
     summary: [
       'Resolve reads a Polymarket or Kalshi market from the venue\'s free public API and decides: TOO EARLY when the market has not closed (nothing is bought), RESOLVED when at least two independent sourced answers agree with each other and with the venue\'s settlement, DISPUTED when they disagree, and REVIEW with fewer than two sourced answers. The memo is signed, and its sha256 digest is written to Solana devnet with one Memo-program instruction, so anyone can prove the decision existed, unchanged, by that slot.',
-      "Telegraph supplies the answers: the node's routed pick for `EVENT_OUTCOME_RESOLUTION_GENERAL`, then up to two specialists pinned by id, at most one per operator, and never a miner that reads the market's own venue (it would only echo the market). An answer counts only with a yes or no and a source that names the event.",
+      "Telegraph supplies the answers: the node's routed pick for `EVENT_OUTCOME_RESOLUTION_GENERAL`, then up to two specialists pinned by id, at most one per operator, and never a miner that reads the market's own venue (it would only echo the market). Takar Outcome (registration 6114, another Season II team's miner) is asked first among them, by agreement with Takar since 5 Dec. An answer counts only with a yes or no and a source that names the event.",
     ],
     tryIt: { label: 'Open the UnLKfa5v resolution', href: 'https://truvian.xyz/resolve?r=UnLKfa5v', note: 'Free to view; each memo shows its answers, sources and Solana anchor.' },
     video: null,

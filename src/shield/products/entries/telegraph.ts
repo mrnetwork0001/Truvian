@@ -67,7 +67,7 @@ export const products: Product[] = [
     ],
     summary: [
       'Registration **6194** answers `ONCHAIN_TX_LOOKUP_GENERAL`, `GAS_PRICE_GENERAL`, `WALLET_BALANCE_CHECK_GENERAL`, `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL`, `CRYPTO_TRANSFER_VERIFY_GENERAL` and `LIQUIDITY_DEPTH_VERIFY_GENERAL`. Each answer is read live over public JSON-RPC at request time and anchored to one block: Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, Avalanche, Scroll, Linea, Gnosis, zkSync Era, X Layer, Sepolia and Base Sepolia, plus Solana mainnet and devnet since 25 Nov, read at finalized from two providers that must agree. Fees on OP-stack chains include the L1 data fee. A transaction with no receipt is reported pending and an unknown hash `not_found`.',
-      "Telegraph's node sends it questions each hourly epoch and scores the answers against a reference. Besides the node, two other Season II entries call it: Steady confirms its Solana loan rescues with the transfer verification (the node's dispatcher called `/transfer?chain=solana` twice for Steady's first mainnet rescue on 30 Nov), and Acceptor calls `GET /transfer` directly as one of its four Truvian checks.",
+      "Telegraph's node sends it questions each hourly epoch and scores the answers against a reference. Besides the node, two other Season II entries call it: Steady confirms its Solana loan rescues with the transfer verification (the node's dispatcher called `/transfer?chain=solana` twice for Steady's first mainnet rescue on 30 Nov), and Acceptor calls `GET /transfer` directly as one of its four Truvian checks. A third, Takar, pins it as one of two operators for token supply and pool depth on its stablecoin and settlement desks; at Takar's request, since 5 Dec a supply question across all chains is answered chain by chain (`by_chain`, `breakdown[]`).",
     ],
     tryIt: { label: 'Gas price on Base', href: 'https://miner.truvian.xyz/gas?chain=base', note: 'GET, no key. A diagnostic request, not one of the node\'s scored questions.' },
     video: null,
@@ -86,6 +86,8 @@ export const products: Product[] = [
       { label: 'Registration 6194 on the node', href: 'https://devnode.telegraphprotocol.com/api/miners/6194', note: 'active, six intents' },
       { label: 'updateMiner transaction 0xa4924481…', href: 'https://sepolia.etherscan.io/tx/0xa49244818b8d2dbd8a495909af93bf6f5af985cfd58571f581b6298e984d01f8', note: 'adds Solana, 25 Nov, Ethereum Sepolia' },
       { label: "Steady's first mainnet rescue, checked by /transfer", href: 'https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3', note: 'another Season II entry, 30 Nov' },
+      { label: 'PYUSD supply by chain, bought through the node', href: 'https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a22e8c35c3a437f75b5d50508ef95e9b0ff760f817dd2589ec82b4dfb86afb0', note: 'Ethereum and Solana, 5 Dec; the breakdown Takar asked for' },
+      { label: 'Pool depth bought by Takar', href: 'https://devnode.telegraphprotocol.com/engine/v1/signal/0x2ba785d32f64047d48385082e5b94f63f9fcb0dbf083210519b7fd91509933c6', note: 'Ethereum WETH/USDC 0.05%, $57.2M at block 26,562,803, 5 Dec' },
       { label: 'A transfer verification, asked directly', href: 'https://miner.truvian.xyz/transfer?tx_hash=0xfb4c59910686f76d80708cc4830a2b54cbc4ae722c8898306494b9cee0568382&chain=sepolia', note: '1.3 test USDC to the Diamond, Ethereum Sepolia' },
     ],
     commercial: {
