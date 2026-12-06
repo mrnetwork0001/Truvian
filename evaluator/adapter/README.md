@@ -699,3 +699,80 @@ not carry over to the node's corpus, where v5 (312) scored 79.31%; a better
 score on our test split is not evidence of a better adapter on theirs. 312
 stays champion. The v6 executor can be stopped; the package stays here as the
 record.
+
+## Version 7: the reference-judging foundation (6 Dec 2026)
+
+On 4 Dec 2026 at 20:17 UTC the node changed its foundation again, to a
+MiniCheck-DeBERTa-v3-Large fine-tuned to judge an answer **against a reference
+answer** (identity `ec915083…`, release
+`minicheck-deberta-v3-large-512-with-ref-v1-with-training-base`, kit commit
+`702b82c`). Every adapter for the previous foundation was superseded, ours and
+the 2 Dec winners alike, so the seat was empty. A first champion must win at
+least 2 more of the hidden pairs than the foundation alone; the 70% floor is
+gone (`min_win_rate: 0`).
+
+The input is now `### Task` (question, first 400 characters), `### Reference`
+(the pool row's `truth`, first 700 characters) and `### Answer`. Two things
+follow:
+
+- **The question is cut to 400 characters whenever there is a reference**, so
+  the contract code of an access-control pair is mostly gone. Such a pair can
+  only be judged from the reference and from cues that survive (the target
+  path, the contract name in a revert message).
+- **Pool rows written before the change have no `truth`, and the node supplies
+  a reference for them itself**; how is not published. On
+  CORPORATE_REGISTRY_LOOKUP the foundation alone won 22 of 30 hidden pairs
+  (rival registration 811), which rules out "the better answer as reference"
+  (on our dev pairs that gives the foundation 25 of 28).
+
+### Training data: `generate_pairs_v7.py`
+
+v3's three kinds (access-control JSON, Solidity 0.4 audits with line numbers,
+audits by address), each row given a reference in one of four styles: `copy`
+(the better answer), `facts` (its facts, reworded), `rubric` (what a good answer
+does, without the answer) and `none` (the two-part input). 2,400 pairs, seed 75,
+`--mix access=0.5,legacy=0.3,address=0.2`; the kit's dataset gate passed
+(surface probe 61.7%, length shortcut 52.0%). `extra_kinds_v7.py` adds three
+more kinds (single-function audits, free-form contract audits, questions about
+standards) for a later run.
+
+### Results
+
+Trained on the Apple GPU (lr 2e-4, seed 7, 3 epochs, 381 steps, about 70 minutes).
+
+| | foundation alone | v7 |
+|---|---:|---:|
+| Held-out test, 400 pairs (seed 977) | 298 (74.5%) | **353 (88.25%)** |
+| Node's captured public SCA pairs (43), reference = the better answer | 42 | 43 |
+| same, reference = its facts reworded | 36 | **43** |
+| same, no reference | 35 | **39** |
+| same, reference = a generic rubric | 37 | 36 |
+
+The captured pairs are the node's public batches for registrations 306, 312
+and 336 (28 to 30 Nov), decoded with the pinned tokenizer on the scorer server
+and kept there; their real references are not known, hence the four guesses.
+
+### Package and executor
+
+[`package-v7/SMART_CONTRACT_AUDIT.safetensors`](package-v7/): 3,162,928 bytes,
+sha256 `07646174…1ef1c`, keccak256
+`0xcabe94e33fd69abafbf875bf73dddf48f2faf0a331b3380db6d07cfb722da6f5`.
+`adapterbuild lora --score` (kit `702b82c`, its catalog patched to list
+SMART_CONTRACT_AUDIT as judgment) loaded it on the released foundation and
+scored the same input twice as `0xbfa8a574`. The executor is
+`truvian-scorer-sca-v7` (kit `702b82c`'s `adapterexec`, built with Go 1.25.7)
+behind the gate at `https://scorer.truvian.xyz/v3/sca/runnable`; an empty batch
+echoes the adapter, foundation and tokenizer hashes.
+
+### Registration
+
+Registered on 6 Dec 2026 as **id 966** from the translation wallet
+`0x72E0…db63` (tx
+`0x710c62b15db9ebfd176b0867efde0129ee5ea59ddc2eb20bfdb16361235e3415`, block
+12281776, bond 0.10 test USDC), package URL pinned at commit `39bea30`.
+
+Status on 6 Dec 2026, 13:31 UTC: the seat is no longer empty. Another team's
+adapter, 939, became the first SMART_CONTRACT_AUDIT champion in epoch 129 at 27
+of 29 pairs (the foundation alone scored 23 of 29). Id 966 registered after that
+epoch's cut-off, so it is judged in the next epoch and must beat 939 by at least
+two pairs on that sample to replace it.
