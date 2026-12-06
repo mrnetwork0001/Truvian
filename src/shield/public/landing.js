@@ -553,3 +553,31 @@
     io.observe(frame);
   }
 })();
+
+/* Built on Truvian: arrows step one card along the row; swipe and trackpad scroll work natively. */
+(function () {
+  var rail = document.querySelector('.bw-rail');
+  if (!rail) return;
+  var nav = document.querySelector('.bw-nav');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.bw-arrow'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step() {
+    var first = rail.firstElementChild;
+    var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    return first ? first.getBoundingClientRect().width + gap : rail.clientWidth;
+  }
+  function update() {
+    var max = rail.scrollWidth - rail.clientWidth - 2;
+    if (nav) nav.hidden = max <= 0;
+    btns.forEach(function (b) { b.disabled = Number(b.dataset.dir) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { rail.scrollBy({ left: step() * Number(b.dataset.dir), behavior: still ? 'auto' : 'smooth' }); });
+  });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: still ? 'auto' : 'smooth' }); }
+  });
+  rail.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./tokens.css">
-<link rel="stylesheet" href="./landing.css?v=film-1">
+<link rel="stylesheet" href="./landing.css?v=rail-1">
 <link rel="stylesheet" href="./landing-motion.css">
 <link rel="stylesheet" href="./roadmap.css?v=tabs-1">
 <link rel="stylesheet" href="./footer.css">
@@ -424,8 +424,14 @@
         <h2 id="built-title">Other teams, deciding with <span class="accent">Truvian.</span></h2>
         <p class="sub">Season II projects that call Truvian's desks and miners from their own apps and agents. Each says what it uses Truvian for and how far along it is, and links to its own proof.</p>
       </header>
-      <div class="bw-legend" aria-hidden="true"><span class="bw-st talks">In talks</span><span class="bw-st building">Integrating</span><span class="bw-st live">Live</span></div>
-      <div class="bw-grid">
+      <div class="bw-bar">
+        <div class="bw-legend" aria-hidden="true"><span class="bw-st talks">In talks</span><span class="bw-st building">Integrating</span><span class="bw-st live">Live</span></div>
+        <div class="bw-nav">
+          <button class="bw-arrow" type="button" data-dir="-1" aria-label="Previous project" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="bw-arrow" type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="bw-grid bw-rail" role="region" aria-label="Projects built on Truvian" tabindex="0">
         <article class="bw-card">
           <div class="bw-top"><span class="bw-mono bw-logo" aria-hidden="true"><img src="/brand/partners/acceptor.svg" alt="" width="46" height="46"></span><span class="bw-st live">Live</span></div>
           <h3>Acceptor</h3>
@@ -444,12 +450,6 @@
           <div class="bw-gain"><p class="bw-gain-k">What they gain</p><ul><li>Their first live rescue on Solana mainnet, confirmed by our miner through Telegraph on 30 Nov</li><li>Settlement, fee and token amounts from one call, on 16 chains</li><li>Paid use of their own miner too: Truvian bought Solana pool liquidity from Steady's miner (registration 6203) through Telegraph, Orca SOL/USDC, 30 Nov</li><li>News and crypto prices bought from Truvian's Monad gateway, paid in test USDC on Monad testnet (9 asks, 30 Nov and 1 Dec)</li></ul></div>
           <p class="bw-foot bw-foot-links"><a href="https://steady.jdollar.site" target="_blank" rel="noopener">Live site</a><a class="bw-tg" href="https://t.me/steadysol_bot" target="_blank" rel="noopener"><img src="/brand/partners/telegram.svg" alt="" width="13" height="13">Telegram</a><a href="https://github.com/jenzylove/steady" target="_blank" rel="noopener">Repo</a><a href="https://solscan.io/tx/2Nkmhw9Hsn3yvEtJnKC4uPKg9UGh42XhgVdmSA3UCZ6W9PpARTYHjFx1ZoXq2CQjvfMWiTJEUeZNHtWLqbg3yhH3" target="_blank" rel="noopener">Proof</a></p>
         </article>
-        <!-- Project cards (template, shown once a team agrees to be listed):
-        <article class="bw-card bw-placeholder">
-          <div class="bw-top"><span class="bw-mono" aria-hidden="true">P1</span><span class="bw-st talks">In talks</span></div>
-          <h3>Project one <span class="bw-ph">placeholder</span></h3>
-          <p class="bw-by">Team name · Telegraph Season II</p>
-          <p class="bw-what">One or two lines on what the project does, and what it asks Truvian before acting: for example, whether a counterparty can be paid, or whether another agent's work holds up.</p>
         <article class="bw-card">
           <div class="bw-top"><span class="bw-mono bw-logo" aria-hidden="true"><img src="/brand/partners/takar.svg" alt="" width="46" height="46"></span><span class="bw-st live">Live</span></div>
           <h3>Takar</h3>
@@ -459,6 +459,12 @@
           <div class="bw-gain"><p class="bw-gain-k">What they gain</p><ul><li>Truvian's miner 6194 as one of the two operators they pin for token supply and liquidity depth (desks #51 and #54)</li><li>Supply chain by chain: asked for on 5 Dec, shipped the same day; their desk checks the Ethereum figure against its own read, within 0.02%</li><li>Paid use the other way too: Truvian Resolve asks Takar's Outcome miner (registration 6114) first on every market decision</li></ul></div>
           <p class="bw-foot bw-foot-links"><a href="https://takar-telegraph.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://takar-telegraph.vercel.app/desks.html" target="_blank" rel="noopener">Their desks</a><a href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x9a22e8c35c3a437f75b5d50508ef95e9b0ff760f817dd2589ec82b4dfb86afb0" target="_blank" rel="noopener">Signal</a></p>
         </article>
+        <!-- Project cards (template, shown once a team agrees to be listed):
+        <article class="bw-card bw-placeholder">
+          <div class="bw-top"><span class="bw-mono" aria-hidden="true">P1</span><span class="bw-st talks">In talks</span></div>
+          <h3>Project one <span class="bw-ph">placeholder</span></h3>
+          <p class="bw-by">Team name · Telegraph Season II</p>
+          <p class="bw-what">One or two lines on what the project does, and what it asks Truvian before acting: for example, whether a counterparty can be paid, or whether another agent's work holds up.</p>
           <p class="bw-uses"><span>Settlement assurance</span><span>Agent work verification</span></p>
           <div class="bw-gain"><p class="bw-gain-k">What they gain</p><ul><li>Sanctions and registry checks they did not have to build</li><li>A signed memo per decision, their audit trail</li></ul></div>
           <p class="bw-foot"><span>Since Nov 2026</span><a href="#built">Project link</a></p>
@@ -654,7 +660,7 @@ curl -s https://truvian.xyz/api/preflight \
 
 <script src="./theme.js"></script>
 <script src="./field.js"></script>
-<script src="./landing.js?v=film-1"></script>
+<script src="./landing.js?v=rail-1"></script>
 <script src="./desk-switch.js?v=2"></script>
 <script src="/docs-menu.js"></script>
 </body>
