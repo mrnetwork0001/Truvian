@@ -511,3 +511,14 @@ html[data-theme="light"] .runs-on-list img.on-light-invert { filter: invert(1); 
 .bw-rail:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
 @media (max-width: 980px) { .bw-rail { grid-template-columns: none; grid-auto-columns: calc((100% - 1rem) / 2); } }
 @media (max-width: 620px) { .bw-rail { grid-template-columns: none; grid-auto-columns: 86%; } .bw-bar { margin-top: -1rem; } .bw-arrow { width: 40px; height: 40px; } }
+
+/* Three tracks: the same shape in each column (figure, one sentence, a table, one fine line, links) */
+.track { display: flex; flex-direction: column; }
+.track .track-fig span { white-space: nowrap; }
+.track .track-lede { color: var(--bone); font-size: 1rem; line-height: 1.5; min-height: 4.5em; margin-bottom: 1.2rem; }
+.track .mini th { white-space: nowrap; word-break: normal; padding-right: 1rem; color: var(--gold-soft); }
+.track .mini td { color: var(--bone); }
+.track .mini .num { white-space: nowrap; font-size: .78rem; color: var(--bone-dim); padding-left: .8rem; }
+.track .mini .num a { color: var(--gold-soft); }
+.track .fine { line-height: 1.55; }
+.track .track-links { margin-top: auto; padding: .4rem 0 2rem; }

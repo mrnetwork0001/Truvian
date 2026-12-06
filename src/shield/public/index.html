@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./tokens.css">
-<link rel="stylesheet" href="./landing.css?v=rail-1">
+<link rel="stylesheet" href="./landing.css?v=tracks-1">
 <link rel="stylesheet" href="./landing-motion.css">
 <link rel="stylesheet" href="./roadmap.css?v=tabs-1">
 <link rel="stylesheet" href="./footer.css">
@@ -336,25 +336,40 @@
         <article class="track">
           <p class="track-k">Miners</p>
           <p class="track-fig">5 <span>miners</span></p>
-          <p><b>6194</b> answers six onchain intents on Telegraph's devnode: transaction lookup, gas price, wallet balance, total supply, transfer verification and pool liquidity, across 14 EVM chains and, since 25 Nov, Solana. <b>6234</b>, since 30 Nov, translates on two NVIDIA models: Nemotron 3.5 Bolt names the language and, since 1 Dec, Nemotron 3.5 Super 120B translates. It started on Riva Translate 4B, which stopped answering our server on 30 Nov; the 120B scored higher in our seven-model benchmark and answers in about a second. Since 1 Dec the same miner code also serves the intent on Tencent's Hunyuan HY-MT2 7B (<b>6266</b>) and ByteDance's Seed 2.0 Lite (<b>6267</b>), registered from the same wallet; each answered its first paid ask through the node. On 5 Dec the node ranked Seed first or second of 9 translation miners every epoch from 119 to 123, and Hunyuan third. <b>6349</b>, active since 5 Dec, answers research questions about Queensland gold workings from the Geological Survey of Queensland's records, and Gold Rush, another team's app, asks it on every new investigation (first paid call 5 Dec, <a href="https://oathcastcourt.duckdns.org/gold-rush/api/ledger" target="_blank" rel="noopener">ledger</a>). Takar, another team's app, pins <b>6194</b> as one of two operators for token supply and pool depth on its stablecoin and settlement desks; on 5 Dec it asked for supply chain by chain, and the miner has answered it since that day (<a href="https://miner.truvian.xyz/total-supply?token=PYUSD%20across%20all%20chains" target="_blank" rel="noopener">try it</a>).</p>
-          <p class="track-links"><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6194 on the node</a><a href="https://devnode.telegraphprotocol.com/api/miners/6234" target="_blank" rel="noopener">6234 on the node</a><a href="https://devnode.telegraphprotocol.com/api/miners/6266" target="_blank" rel="noopener">6266 on the node</a><a href="https://devnode.telegraphprotocol.com/api/miners/6267" target="_blank" rel="noopener">6267 on the node</a><a href="https://devnode.telegraphprotocol.com/api/miners/6349" target="_blank" rel="noopener">6349 on the node</a><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md" target="_blank" rel="noopener">NVIDIA results</a></p>
+          <p class="track-lede">Five registrations on Telegraph's devnode. Other teams' apps buy from them: Takar pins 6194, Gold Rush asks 6349.</p>
+          <table class="mini">
+            <tr><th scope="row">6194</th><td>Onchain facts, EVM and Solana</td><td class="num">6 intents</td></tr>
+            <tr><th scope="row">6234</th><td>Translation, NVIDIA Nemotron</td><td class="num">~1 s</td></tr>
+            <tr><th scope="row">6266</th><td>Translation, Tencent Hunyuan</td><td class="num">#3 of 9</td></tr>
+            <tr><th scope="row">6267</th><td>Translation, ByteDance Seed</td><td class="num">#1–2 of 9</td></tr>
+            <tr><th scope="row">6349</th><td>Queensland gold research</td><td class="num">since 5 Dec</td></tr>
+          </table>
+          <p class="fine">Translation ranks: epochs 119 to 123. Takar asked for supply chain by chain on 5 Dec; it shipped that day (<a href="https://miner.truvian.xyz/total-supply?token=PYUSD%20across%20all%20chains" target="_blank" rel="noopener">try it</a>).</p>
+          <p class="track-links"><a href="/docs/miner">Miner docs</a><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6194 on the node</a><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md" target="_blank" rel="noopener">NVIDIA results</a></p>
         </article>
         <article class="track">
           <p class="track-k">Evaluator</p>
-          <p class="track-fig">2 <span>champion seats, 29 Nov to 2 Dec</span></p>
-          <p>LoRA adapters that judge other teams' miners. On 27 Nov Telegraph changed its foundation model and retired every adapter, our champions 187 and 242 included; we retrained both:</p>
+          <p class="track-fig">2 <span>evaluators</span></p>
+          <p class="track-lede">LoRA adapters that judge other teams' miners. Both were champions for their intents from 29 Nov to 2 Dec.</p>
           <table class="mini">
-            <tr><th scope="row">SMART_CONTRACT_AUDIT</th><td>id 312</td><td class="num">79.31%</td></tr>
-            <tr><th scope="row">CORPORATE_REGISTRY_LOOKUP</th><td>id 316</td><td class="num">76.67%</td></tr>
+            <tr><th scope="row">312</th><td>SMART_CONTRACT_AUDIT</td><td class="num">79.31%</td></tr>
+            <tr><th scope="row">316</th><td>CORPORATE_REGISTRY_LOOKUP</td><td class="num">76.67%</td></tr>
           </table>
-          <p class="fine">Both were the first champions for their intents on the new foundation: 312 on 29 hidden pairs, 316 on 30, both promoted 29 Nov. On 2 Dec both seats went to challengers from one team: 668 at 100% on SMART_CONTRACT_AUDIT and 665 at 83.33% on CORPORATE_REGISTRY_LOOKUP. Our truth sources are also eligible in the node's evaluation pool.</p>
-          <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/316" target="_blank" rel="noopener">316</a></p>
+          <p class="fine">Retrained after Telegraph retired every adapter on 27 Nov (our 187 and 242 included). On 2 Dec both seats went to one challenger team: 668 and 665.</p>
+          <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/316" target="_blank" rel="noopener">316</a><a href="/docs/evaluators">Evaluator docs</a></p>
         </article>
         <article class="track">
           <p class="track-k">Apps</p>
           <p class="track-fig">12 <span>desks live</span></p>
-          <p>Truvian Shield: four desks at <a href="/preflight">truvian.xyz/preflight</a>, market resolution at <a href="/resolve">/resolve</a>, and decision investigation, agent work verification and due diligence through the API below, also sold to other agents on Virtuals ACP and with settlement on Monad. Three watch agents run on their own: a DeFi watch paid on Monad, an enterprise watch over a business's suppliers and counterparties, and a creative watch that rewrites outdated ads with ByteDance's Seed; an ad campaign agent researches a product through Telegraph and makes checked ads with Seed and Seedream. Other agents can buy any Telegraph answer from Truvian on Virtuals ACP, and OpenClaw and Hermes agents can install Telegraph through our MCP server and skills. The counterparty checks buy CORPORATE_REGISTRY_LOOKUP answers, the intent our adapter 316 judged as champion from 29 Nov to 2 Dec. The sponsor use cases further down, for NVIDIA, Tencent, Statseeker, ByteDance, P2P.org, Ethereum, Solana and others, are built on the same network, and since the 48-hour extension every one of the 15 Season II missions has a product; Truvian is also ERC-8004 agent 11510.</p>
-          <p class="track-links"><a href="/preflight">Open the desks</a><a href="#usecases">Sponsor use cases</a></p>
+          <p class="track-lede">Truvian Shield buys from the same network and signs every decision. Also sold to agents on Virtuals ACP, Monad and Solana.</p>
+          <table class="mini">
+            <tr><th scope="row">D-01–04</th><td>Token, listing, holdings, settlement</td><td class="num"><a href="/preflight">/preflight</a></td></tr>
+            <tr><th scope="row">D-05</th><td>Prediction-market resolution</td><td class="num"><a href="/resolve">/resolve</a></td></tr>
+            <tr><th scope="row">D-06–08</th><td>Investigation, work check, diligence</td><td class="num"><a href="#agents">API</a></td></tr>
+            <tr><th scope="row">D-09–12</th><td>Watch agents and ad campaigns</td><td class="num">running</td></tr>
+          </table>
+          <p class="fine">Every one of the 15 Season II missions has a product. Truvian is also ERC-8004 agent 11510.</p>
+          <p class="track-links"><a href="/preflight">Open the desks</a><a href="#usecases">Sponsor use cases</a><a href="/products">Products</a></p>
         </article>
       </div>
     </div>
