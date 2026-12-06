@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANIES, PRODUCTS, type Company, type Product } from '../shield/products/catalog.js';
+import { FILMS, filmFor, filmLength, filmPoster, filmSrc, type Film } from '../shield/products/films.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = resolve(ROOT, 'src/shield/public/products');
@@ -116,7 +117,7 @@ function productPage(p: Product): string {
       <p class="pr-status"><span class="pr-dot ${p.status.kind}"></span>${esc(p.status.text)}</p>
       <div class="cta-row">
         ${p.tryIt ? `<a class="btn btn-gold" href="${p.tryIt.href}"${ext(p.tryIt.href)}>Try it live</a>` : ''}
-        ${p.video ? `<a class="btn" href="${p.video.href}" target="_blank" rel="noopener">${esc(p.video.label)}</a>` : '<span class="btn btn-quiet pr-soon">Demo video: being cut</span>'}
+        ${p.video ? `<a class="btn" href="${p.video.href}" target="_blank" rel="noopener">${esc(p.video.label)}</a>` : filmFor(c.id) ? `<a class="btn" href="/products/${c.id}#film">Watch the walkthrough (${filmLength(filmFor(c.id)!)})</a>` : ''}
         ${p.code[0] ? `<a class="btn btn-quiet" href="${p.code[0].href}" target="_blank" rel="noopener">Code</a>` : ''}
       </div>
       <dl class="pr-kpis">
@@ -164,8 +165,40 @@ ${works ? `
   return page(`${p.name} · Truvian for ${c.name}`, p.tagline, productUrl(p), body, [['Products', '/products'], [c.name, `/products/${c.id}`], [p.name, null]]);
 }
 
+/** A narrated walkthrough, played from Truvian's own server; the poster and a play button until it is started. */
+function filmSection(f: Film, c: Company): string {
+  const covers = f.companies.map((id) => { const o = company(id); return o.id === c.id ? `<span aria-current="page">${esc(o.name)}</span>` : `<a href="/products/${o.id}#film">${esc(o.name)}</a>`; }).join('<span class="sep">·</span>');
+  return `
+  <section class="pr-sec pr-film" id="film"><div class="wrap">
+    <div class="pr-film-head">
+      <p class="pr-film-k"><span class="pr-film-rec"></span>Walkthrough · narrated · ${filmLength(f)}</p>
+      <h2>${esc(f.title)}</h2>
+      <p>${esc(f.sub)}</p>
+    </div>
+    <div class="pr-film-frame">
+      <video controls preload="none" playsinline poster="${filmPoster(f)}" aria-label="${esc(f.title)}, narrated walkthrough, ${filmLength(f)}"><source src="${filmSrc(f)}" type="video/mp4"></video>
+      <button class="pr-film-play" type="button" hidden aria-label="Play the walkthrough, ${filmLength(f)}"><img src="${filmPoster(f)}" alt="" width="1280" height="720" loading="lazy"><span class="pr-film-pill"><span class="pr-film-tri"></span><span class="pr-film-word">Play the walkthrough</span><span class="pr-film-len">${filmLength(f)}</span></span></button>
+    </div>
+    <div class="pr-film-cap">
+      <span>${f.companies.length > 1 ? `Covers ${covers}` : 'Every figure is read from the run records it shows'}</span>
+      <a href="${filmSrc(f)}" download>Download MP4</a>
+    </div>
+  </div></section>`;
+}
+
+/** Every walkthrough, as a strip of posters on the catalogue page. */
+function filmStrip(): string {
+  return `
+  <section class="pr-sec pr-last pr-films"><div class="wrap">
+    <h2 class="pr-sub">Walkthroughs</h2>
+    <p class="pr-films-lede">${FILMS.length} narrated films, each showing the live runs and their receipts for the companies it covers.</p>
+    <div class="pr-films-grid">${FILMS.map((f) => `<a class="pr-film-tile" href="/products/${f.companies[0]}#film"><span class="pr-film-tile-img"><img src="${filmPoster(f)}" alt="" width="1280" height="720" loading="lazy"><span class="pr-film-pill pr-film-pill-sm"><span class="pr-film-tri"></span>${filmLength(f)}</span></span><span class="pr-film-tile-t">${esc(f.title)}</span><span class="pr-film-tile-c">${f.companies.map((id) => esc(company(id).name)).join(' · ')}</span></a>`).join('')}</div>
+  </div></section>`;
+}
+
 function companyPage(c: Company): string {
   const list = PRODUCTS.filter((p) => p.company === c.id);
+  const film = filmFor(c.id);
   const body = `
   <section class="pr-hero pr-hero-sm">
     <div class="wrap">
@@ -174,7 +207,8 @@ function companyPage(c: Company): string {
       <p class="lede">${md(c.blurb)}</p>
     </div>
   </section>
-  <section class="pr-sec pr-last"><div class="wrap"><div class="pr-cards">${list.map(card).join('')}</div></div></section>
+${film ? filmSection(film, c) : ''}
+  <section class="pr-sec pr-last"><div class="wrap">${film ? '<h2 class="pr-sub">Products</h2>' : ''}<div class="pr-cards">${list.map(card).join('')}</div></div></section>
 `;
   return page(`Truvian for ${c.name}`, c.blurb, `/products/${c.id}`, body, [['Products', '/products'], [c.name, null]]);
 }
@@ -192,7 +226,7 @@ function indexPage(): string {
       <p class="lede">Each product on its own page, with its demo, results, receipts, code and commercial use. ${PRODUCTS.length} products for ${cos.length} companies.</p>
     </div>
   </section>
-  <section class="pr-sec pr-last"><div class="wrap">
+  <section class="pr-sec"><div class="wrap">
     <div class="pr-chips" role="group" aria-label="Filter by company">${chips}</div>
     <div class="pr-cards pr-cards-all">${cards}</div>
     <nav class="pr-pager" aria-label="Pages" hidden></nav>
@@ -240,6 +274,7 @@ function indexPage(): string {
     w = perPage(); render();
   })();
   </script>
+${filmStrip()}
 `;
   return page('Truvian products', 'Every Truvian product on its own page: demo, results, receipts, code and commercial use.', '/products', body, [['Products', null]]);
 }
@@ -312,6 +347,21 @@ const JS = `/* Product pages: scroll reveals, counting figures and card light, i
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   // the breadcrumb is at the top and starts fully clipped (a clipped element never reports as visible)
+  // Walkthroughs: the poster and a play button until started, then the
+  // browser's own controls. Without this script the video shows its controls.
+  each('.pr-film-frame', function (fr) {
+    var v = fr.querySelector('video'), b = fr.querySelector('.pr-film-play');
+    if (!v || !b) return;
+    v.controls = false; b.hidden = false;
+    b.addEventListener('click', function () {
+      v.controls = true; fr.classList.add('playing'); b.hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.focus();
+    });
+  });
+  if (location.hash === '#film') each('.pr-film-frame', function (fr) { fr.classList.add('cue'); });
+  each('.pr-film-head, .pr-film-frame, .pr-films-grid', function (el) { io.observe(el); });
+  each('.pr-film-tile', function (el, i) { el.style.setProperty('--i', String(i)); });
   each('.pr-crumbs', function (el) { requestAnimationFrame(function () { el.classList.add('in'); }); });
   each('.pr-hero, .pr-kpis, .pr-grid, .pr-chips', function (el) { io.observe(el); });
 
@@ -471,6 +521,56 @@ img.wide { width: auto !important; object-fit: contain; }
 .js-reveal .pr-card { opacity: 0; transform: translate3d(0, 18px, 0); }
 .js-reveal .pr-card.in { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--i, 0) * 70ms), transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 70ms), border-color .2s, box-shadow .25s; }
 .js-reveal .pr-card.in:hover, .js-reveal .pr-card.in:focus-visible { transform: translate3d(0, -3px, 0); transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .25s; }
+/* Walkthroughs */
+.pr-sub { margin: 0 0 1.4rem; font: 500 .74rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-faint); }
+.pr-film { scroll-margin-top: 80px; }
+.pr-film-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; max-width: 56rem; margin-bottom: 1.6rem; }
+.pr-film-head h2 { margin: 0; font-weight: 300; font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; }
+.pr-film-head p { margin: 0; color: var(--bone-dim); }
+.pr-film-k { display: flex; align-items: center; gap: .6rem; font: 500 .7rem/1.3 var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold) !important; }
+.pr-film-rec { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pr-pulse 1.8s ease-out infinite; }
+.pr-film-frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: #000; overflow: hidden; box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
+.pr-film-frame::before, .pr-film-frame::after { content: ""; position: absolute; z-index: 2; width: 22px; height: 22px; pointer-events: none; border-color: var(--gold); border-style: solid; opacity: .8; transition: opacity .3s; }
+.pr-film-frame::before { left: 10px; top: 10px; border-width: 1px 0 0 1px; }
+.pr-film-frame::after { right: 10px; bottom: 10px; border-width: 0 1px 1px 0; }
+.pr-film-frame.playing::before, .pr-film-frame.playing::after { opacity: 0; }
+.pr-film-frame.cue { border-color: var(--gold); }
+.pr-film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.pr-film-play[hidden] { display: none; }
+.pr-film-play { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.pr-film-play img, .pr-film-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.pr-film-play img { opacity: .86; }
+.pr-film-play:hover img, .pr-film-play:focus-visible img { opacity: 1; transform: scale(1.015); }
+.pr-film-pill { position: absolute; right: 26px; bottom: 24px; display: inline-flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .8rem; background: var(--bone); color: #0b0a08; font: 500 .82rem/1 var(--sans, inherit); letter-spacing: -.005em; box-shadow: 0 0 0 0 rgba(212,175,95,.5), 0 12px 30px -12px rgba(0,0,0,.9); transition: background .2s, transform .25s cubic-bezier(.2,.8,.2,1); animation: pr-ring 2.6s ease-out infinite; }
+.pr-film-tri { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; }
+.pr-film-len { padding-left: .7rem; border-left: 1px solid rgba(11,10,8,.25); font: 500 .74rem/1 var(--mono); letter-spacing: .04em; }
+.pr-film-play:hover .pr-film-pill, .pr-film-play:focus-visible .pr-film-pill, .pr-film-tile:hover .pr-film-pill, .pr-film-tile:focus-visible .pr-film-pill { background: var(--gold); transform: translate3d(0, -2px, 0); }
+@keyframes pr-ring { 0% { box-shadow: 0 0 0 0 rgba(212,175,95,.5), 0 12px 30px -12px rgba(0,0,0,.9); } 70%, 100% { box-shadow: 0 0 0 16px rgba(212,175,95,0), 0 12px 30px -12px rgba(0,0,0,.9); } }
+.pr-film-pill-sm { right: 10px; bottom: 9px; gap: .45rem; padding: .42rem .6rem .42rem .5rem; font: 500 .68rem/1 var(--mono); animation: none; }
+.pr-film-pill-sm .pr-film-tri { border-width: 5px 0 5px 8px; }
+.pr-film-play:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pr-film-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.2rem; margin-top: 1rem; font: 400 .74rem/1.5 var(--mono); color: var(--bone-faint); }
+.pr-film-cap a { color: var(--bone-dim); }
+.pr-film-cap a:hover { color: var(--gold); }
+.pr-film-cap .sep { margin: 0 .45rem; color: var(--rule); }
+.pr-film-cap [aria-current] { color: var(--bone); }
+.pr-films-lede { margin: -.6rem 0 1.4rem; color: var(--bone-dim); max-width: 46rem; }
+.pr-films-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; }
+.pr-film-tile { display: grid; gap: .5rem; color: inherit; text-decoration: none; }
+.pr-film-tile-img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--rule); background: #000; transition: border-color .2s; }
+.pr-film-tile-img img { opacity: .8; }
+.pr-film-tile:hover .pr-film-tile-img, .pr-film-tile:focus-visible .pr-film-tile-img { border-color: var(--gold); }
+.pr-film-tile:hover img { opacity: 1; transform: scale(1.03); }
+.pr-film-tile-t { font-size: 1rem; line-height: 1.3; }
+.pr-film-tile-c { font: 400 .68rem/1.4 var(--mono); letter-spacing: .06em; color: var(--bone-faint); text-transform: uppercase; }
+.js-reveal .pr-film-head { opacity: 0; transform: translate3d(0, 12px, 0); }
+.js-reveal .pr-film-head.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js-reveal .pr-film-frame { opacity: 0; transform: translate3d(0, 22px, 0) scale(.985); }
+.js-reveal .pr-film-frame.in { opacity: 1; transform: none; transition: opacity .8s ease .15s, transform .9s cubic-bezier(.2,.8,.2,1) .15s; }
+.js-reveal .pr-film-tile { opacity: 0; transform: translate3d(0, 16px, 0); }
+.js-reveal .pr-films-grid.in .pr-film-tile { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--i, 0) * 70ms), transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 70ms); }
+@media (max-width: 640px) { .pr-film-pill:not(.pr-film-pill-sm) { right: 10px; bottom: 10px; gap: .5rem; padding: .5rem .65rem .5rem .55rem; } .pr-film-word { display: none; } .pr-film-len { padding-left: 0; border-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .pr-film-pill, .pr-film-rec { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pr-dot { animation: none !important; } .pr-card, .pr-links li { transition: none; } }
 .pr-foot .foot-wrap { padding-top: 2rem; padding-bottom: 2rem; }
 @media (max-width: 960px) {

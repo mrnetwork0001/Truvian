@@ -66,6 +66,21 @@
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   // the breadcrumb is at the top and starts fully clipped (a clipped element never reports as visible)
+  // Walkthroughs: the poster and a play button until started, then the
+  // browser's own controls. Without this script the video shows its controls.
+  each('.pr-film-frame', function (fr) {
+    var v = fr.querySelector('video'), b = fr.querySelector('.pr-film-play');
+    if (!v || !b) return;
+    v.controls = false; b.hidden = false;
+    b.addEventListener('click', function () {
+      v.controls = true; fr.classList.add('playing'); b.hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.focus();
+    });
+  });
+  if (location.hash === '#film') each('.pr-film-frame', function (fr) { fr.classList.add('cue'); });
+  each('.pr-film-head, .pr-film-frame, .pr-films-grid', function (el) { io.observe(el); });
+  each('.pr-film-tile', function (el, i) { el.style.setProperty('--i', String(i)); });
   each('.pr-crumbs', function (el) { requestAnimationFrame(function () { el.classList.add('in'); }); });
   each('.pr-hero, .pr-kpis, .pr-grid, .pr-chips', function (el) { io.observe(el); });
 
