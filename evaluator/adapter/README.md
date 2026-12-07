@@ -776,3 +776,8 @@ adapter, 939, became the first SMART_CONTRACT_AUDIT champion in epoch 129 at 27
 of 29 pairs (the foundation alone scored 23 of 29). Id 966 registered after that
 epoch's cut-off, so it is judged in the next epoch and must beat 939 by at least
 two pairs on that sample to replace it.
+
+Result, epoch 130 (seed block `25b4ab12…3c`): **rejected.** Id 966 won 21 of
+29 pairs (0.724). On the same sample the incumbent, 939, won 28 of 29, so 966
+would have needed 30 to replace it. 939 remains the SMART_CONTRACT_AUDIT
+champion. The foundation (`ec915083`) did not change between the two epochs.
