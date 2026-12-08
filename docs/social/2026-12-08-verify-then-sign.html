@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1600px; height:900px; background:#0a0a0a; color:#ededed; font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; overflow:hidden; }
+  .mono { font-family:"SF Mono",Menlo,Monaco,monospace; }
+  .page { position:relative; width:1600px; height:900px; padding:64px 88px; }
+  .logo { height:72px; display:block; margin-left:-6px; }
+
+  h1 { position:absolute; left:88px; top:290px; font-size:84px; line-height:1.02; font-weight:600; letter-spacing:-.03em; }
+  h1 .dim { color:#6f6f6f; }
+  h1 .gold { color:#d4a53a; }
+
+  /* the object: a signed memo, tilted, with a stamp */
+  .memo { position:absolute; right:100px; top:230px; width:440px; background:#f2efe8; color:#111; border-radius:6px;
+          padding:32px 32px 64px; transform:rotate(3deg); }
+  .memo .h { font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:#777; }
+  .memo .t { margin-top:8px; font-size:28px; font-weight:600; letter-spacing:-.01em; }
+  .memo ul { list-style:none; margin-top:26px; border-top:1px solid #d8d3c8; }
+  .memo li { display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid #d8d3c8; font-size:20px; }
+  .memo li span { font-size:24px; line-height:1; }
+  .memo .ok { color:#4a4a4a; }
+  .memo .no { color:#b3261e; font-weight:700; }
+  .memo .sig { margin-top:22px; font-size:13px; color:#888; }
+  .stamp { position:absolute; right:28px; bottom:-30px; transform:rotate(-10deg); background:#f2efe8; border:5px solid #b3261e; color:#b3261e;
+           font-size:50px; font-weight:800; letter-spacing:.08em; padding:2px 20px; border-radius:8px; opacity:.92; }
+
+  .foot { position:absolute; left:88px; right:88px; bottom:58px; display:flex; justify-content:space-between; align-items:baseline; font-size:22px; color:#8f8f8f; }
+  .foot b { color:#ededed; font-weight:600; }
+</style></head>
+<body><div class="page">
+  <img class="logo" src="../../src/shield/public/brand/truvian-header.png" alt="Truvian">
+
+  <h1>Agents shouldn't trust.<br><span class="dim">They should</span> <span class="gold">verify,</span><br>then sign.</h1>
+
+  <div class="memo">
+    <div class="h">Signed memo</div>
+    <div class="t">Pay 4,800 USDC?</div>
+    <ul>
+      <li>Transfer landed <span class="ok mono">✓</span></li>
+      <li>Token is the real one <span class="ok mono">✓</span></li>
+      <li>Counterparty sanctioned <span class="no mono">✕</span></li>
+    </ul>
+    <div class="sig mono">bought on Telegraph · checked on-chain</div>
+    <div class="stamp">BLOCK</div>
+  </div>
+
+  <div class="foot"><b>truvian.xyz</b><span>Built on @Telegraphprotoc</span></div>
+</div></body></html>
