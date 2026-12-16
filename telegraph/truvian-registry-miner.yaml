@@ -1,0 +1,231 @@
+version: "1"
+kind: miner
+slug: truvian-registry-truth
+protocol: generic
+name: Truvian Registry Truth (company registers and VAT, official sources only)
+base_url: https://truth.truvian.xyz/registry
+description: >-
+  Supplier due diligence from official registers, read live at request time.
+  Company lookup says whether a company is active in its own register:
+  Norway's Brønnøysund Register Centre, France's INSEE Sirene, Czechia's ARES,
+  Finland's PRH trade register, and the GLEIF Global LEI Index for every other
+  jurisdiction (entities that hold an LEI, including US states and Canadian
+  provinces). It returns the registered legal name, identifier (organisation
+  number, SIREN, IČO, Business ID or LEI, with the national number behind an
+  LEI), the register's own status words (bankrupt, in liquidation, ceased,
+  deregistered), registered address and incorporation date, and lists other
+  entries that share the name. Names are matched on the register's legal name
+  with the legal form normalised ("Siemens AG" is "Siemens Aktiengesellschaft",
+  "Siemens Energy AG" is not), and an identifier given in brackets decides
+  between namesakes. Vendor verification checks a VAT number with the issuing
+  authority, through the European Commission's VIES for the EU 27 and Northern
+  Ireland and Brønnøysund's VAT register for Norway, and says whether the
+  registered name matches the vendor given, warning when a valid number belongs
+  to someone else. A company the register does not hold is reported not found,
+  never inactive; a register that cannot be reached is an error, never
+  invalid.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The company name or identifier may be at most 200 bytes.
+    param: company
+    property: length
+    value_num: 200
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /company
+    external_path: /company
+    method: GET
+    intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL]
+    description: >-
+      CORPORATE_REGISTRY_LOOKUP_GENERAL. Pass ?company= (legal name,
+      registry identifier, LEI, or "Name (identifier)") and ?jurisdiction=
+      (country name or ISO code, or a US state / Canadian province). Returns
+      whether the company is active in its register, with the register's own
+      status, legal name, identifier, address, incorporation date and source
+      link. HTTP 400 for bad input, 404 when the register holds no such
+      company, 502 when the register does not answer.
+    params:
+      query:
+        required:
+          - name: company
+            type: string
+            intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL]
+            description: >-
+              Company name or registry identifier as given, e.g. "Equinor ASA",
+              "552100554", "Siemens AG (HRB 6684)" or an LEI.
+          - name: jurisdiction
+            type: string
+            intents: [CORPORATE_REGISTRY_LOOKUP_GENERAL]
+            description: >-
+              Country of registration, by name or ISO code ("Norway", "FR",
+              "United Kingdom"), or a US state / Canadian province ("Delaware",
+              "US-DE"). May be empty when company is an LEI.
+  - path: /vendor
+    external_path: /vendor
+    method: GET
+    intents: [VENDOR_VERIFY_GENERAL]
+    description: >-
+      VENDOR_VERIFY_GENERAL. Pass ?vendor= and ?vat_number= with its country
+      prefix (DE129273398, FR40303265045, NO923609016MVA). Returns whether the
+      VAT number is valid with the issuing authority today, the registered
+      name and address where the authority discloses them, and whether that
+      name matches the vendor given. HTTP 400 for a number without a country
+      prefix, 422 for prefixes outside the EU 27, Northern Ireland and Norway
+      (UK GB numbers need HMRC), 502 when the authority does not answer.
+    params:
+      query:
+        required:
+          - name: vendor
+            type: string
+            intents: [VENDOR_VERIFY_GENERAL]
+            description: The vendor or company the number is claimed for, as given.
+          - name: vat_number
+            type: string
+            intents: [VENDOR_VERIFY_GENERAL]
+            description: The VAT or tax identifier with its two-letter country prefix; spaces and dots are ignored.
+
+input_schema:
+  type: object
+  properties:
+    company:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: "/company: legal name, registry identifier, LEI, or \"Name (identifier)\"."
+    jurisdiction:
+      type: string
+      maxLength: 80
+      description: "/company: country name or ISO code, or a US state / Canadian province."
+    vendor:
+      type: string
+      maxLength: 200
+      description: "/vendor: the vendor the VAT number is claimed for."
+    vat_number:
+      type: string
+      maxLength: 40
+      description: "/vendor: VAT number with its two-letter country prefix."
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first (Active / Not active, Valid / Not valid), then the facts and the register that gave them.
+    brief:
+      type: string
+      maxLength: 80
+    legal_name:
+      type: string
+      description: "/company: registered legal name."
+    registration_id:
+      type: string
+      description: "/company: organisation number, SIREN, IČO, Business ID or LEI."
+    id_kind:
+      type: string
+    active:
+      type: boolean
+      description: "/company: whether the register shows the company active (not dissolved, ceased, deleted, bankrupt or in liquidation)."
+    status:
+      type: string
+      description: "/company: the register's own status words."
+    jurisdiction:
+      type: string
+    registered_address:
+      type: [string, "null"]
+    incorporated:
+      type: [string, "null"]
+      description: "/company: date of incorporation or registration, YYYY-MM-DD."
+    registered_as:
+      type: [string, "null"]
+      description: "/company: the national registration number behind an LEI."
+    matched_by:
+      type: string
+      enum: [identifier, exact_name, name_other_legal_form]
+    other_matches:
+      type: array
+      items:
+        type: object
+        properties:
+          legal_name: { type: string }
+          registration_id: { type: string }
+          active: { type: boolean }
+    vendor:
+      type: string
+    vat_number:
+      type: string
+      description: "/vendor: the number checked, normalised with its prefix."
+    valid:
+      type: boolean
+      description: "/vendor: whether the VAT number is valid with the issuing authority."
+    registered_name:
+      type: [string, "null"]
+    name_match:
+      type: string
+      enum: [exact, same_name_other_form, partial, different, not_disclosed, not_checked]
+      description: "/vendor: whether the registered name matches the vendor given."
+    stale:
+      type: boolean
+      description: "/vendor: true when the authority could not be reached and the answer is the last confirmed check (at most 7 days old), dated in the answer."
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, source]
+
+intent_mapping:
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /company
+    input:
+      company:
+        from: company
+        how: The company name or registry identifier exactly as given; keep any identifier in brackets after the name.
+      jurisdiction:
+        from: jurisdiction
+        how: The country or jurisdiction of registration as given (name or ISO code; a US state or Canadian province when named).
+    output:
+      legal_name: { path: legal_name }
+      registration_id: { path: registration_id }
+      active: { path: active }
+      jurisdiction: { path: jurisdiction }
+      registered_address: { path: registered_address }
+      incorporated: { path: incorporated }
+  VENDOR_VERIFY_GENERAL:
+    endpoint: /vendor
+    input:
+      vendor:
+        from: vendor
+        how: The vendor or company name as given.
+      vat_number:
+        from: vat_number
+        how: The VAT or tax identifier as given, including its two-letter country prefix.
+    output:
+      vendor: { path: vendor }
+      vat_number: { path: vat_number }
+      valid: { path: valid }
+      registered_name: { path: registered_name }
+      registered_address: { path: registered_address }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - CORPORATE_REGISTRY_LOOKUP_GENERAL
+    - VENDOR_VERIFY_GENERAL
