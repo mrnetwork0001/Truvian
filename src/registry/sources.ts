@@ -69,7 +69,7 @@ const clean = (s: unknown) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').tr
 
 const BRREG = 'https://data.brreg.no/enhetsregisteret/api/enheter';
 
-function brregRecord(e: any): RegistryRecord {
+export function brregRecord(e: any): RegistryRecord {
   const deleted = Boolean(e.slettedato);
   const flags: string[] = [];
   if (deleted) flags.push(`deleted ${e.slettedato}`);
@@ -121,7 +121,7 @@ export async function brregVat(orgnr: string): Promise<{ found: boolean; vat: bo
 
 const SIRENE = 'https://recherche-entreprises.api.gouv.fr/search';
 
-function sireneRecord(r: any): RegistryRecord {
+export function sireneRecord(r: any): RegistryRecord {
   const active = r.etat_administratif === 'A';
   return {
     legal_name: clean(r.nom_raison_sociale) || clean(r.nom_complet),
@@ -372,7 +372,7 @@ const ZEFIX = 'https://www.zefix.ch/ZefixREST/api/v1/firm';
 const ZEFIX_STATUS: Record<string, string> = { EXISTIEREND: 'registered', AUFGELOEST: 'dissolved (being wound up)', GELOESCHT: 'deleted from the register' };
 const LIQUIDATION = /\b(en liquidation|in liquidation|in liquidazione|in liquidaziun)\b/i;
 
-function zefixRecord(f: any): RegistryRecord {
+export function zefixRecord(f: any): RegistryRecord {
   const liquidation = LIQUIDATION.test(f.name ?? '');
   const words = ZEFIX_STATUS[f.status] ?? String(f.status ?? 'unknown').toLowerCase();
   const a = f.address;

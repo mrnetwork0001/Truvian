@@ -87,3 +87,7 @@ video/walkthroughs/out/
 
 # Walkthrough MP4s: served by nginx from /opt/truvian-media/, never in git
 src/shield/public/media/
+
+# Evaluation-pool rows are protected material: keep them local, never publish them.
+evaluator/pool-registry/*.jsonl
+evaluator/pool-registry/*.local
