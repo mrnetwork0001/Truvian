@@ -12,6 +12,7 @@
 import { compareNames, coreKey, countryName, parseJurisdiction, type Jurisdiction, type NameMatch } from './names.js';
 import {
   aresById, aresByName, brregById, brregByName, gleifByLei, gleifSearch, prh, sirene, type RegistryRecord,
+  companiesHouseById, companiesHouseByName, ukCompanyNumber, zefixSearch,
 } from './sources.js';
 import { checkVat } from './vat.js';
 
@@ -30,7 +31,7 @@ export function splitCompany(raw: string): { name: string; id: string | null } {
   const paren = /\(([^)]*\d[^)]*)\)/.exec(s);
   if (paren) return { name: s.replace(paren[0], '').trim(), id: paren[1]!.trim() };
   // Mostly digits (an identifier on its own): "923 609 016", "HRB 6684", "0112038-9".
-  if (/^[A-Z]{0,4}[\s.]?[0-9][0-9 .\-/]{3,}[A-Z]?$/i.test(s)) return { name: '', id: s };
+  if (/^[A-Z]{0,4}[\s.\-]?[0-9][0-9 .\-/]{3,}[A-Z]?$/i.test(s)) return { name: '', id: s };
   const tail = /^(.*?)[,;]?\s+(?:no\.?|nr\.?|number|id|reg(?:istration)?(?: no\.?)?)?\s*#?([0-9][0-9 .\-/]{5,})$/i.exec(s);
   if (tail && /[a-z]/i.test(tail[1]!)) return { name: tail[1]!.trim(), id: tail[2]!.trim() };
   return { name: s, id: null };
@@ -89,6 +90,16 @@ async function byIdentifier(j: Jurisdiction, id: string): Promise<RegistryRecord
       const m = /(\d{7})-?(\d)/.exec(id);
       return m ? prh({ businessId: `${m[1]}-${m[2]}` }) : null;
     }
+    case 'GB': {
+      const n = ukCompanyNumber(id);
+      if (!n) return null;
+      const r = await companiesHouseById(n);
+      return r ? [r] : [];
+    }
+    case 'CH': {
+      const m = /CHE[\s.\-]?(\d{3})[\s.]?(\d{3})[\s.]?(\d{3})/i.exec(id) ?? (d.length === 9 ? [d, d.slice(0, 3), d.slice(3, 6), d.slice(6)] : null);
+      return m ? (await zefixSearch(`CHE-${m[1]}.${m[2]}.${m[3]}`)) : null;
+    }
     default: {
       const rows = await gleifSearch({ registeredAs: id.trim(), country: j.country, ...(j.sub ? { sub: j.sub } : {}) });
       if (rows.length === 0 && d && d !== id.trim()) return gleifSearch({ registeredAs: d, country: j.country, ...(j.sub ? { sub: j.sub } : {}) });
@@ -103,6 +114,14 @@ async function byName(j: Jurisdiction, name: string): Promise<RegistryRecord[]> 
     case 'FR': return sirene(name);
     case 'CZ': return aresByName(name);
     case 'FI': return prh({ name });
+    // The national register first; GLEIF too when it holds no company of that name
+    // (Zefix's search is accent-sensitive: "Nestle S.A." finds nothing, GLEIF finds Nestlé S.A.).
+    case 'GB':
+    case 'CH': {
+      const rows = j.country === 'GB' ? await companiesHouseByName(name) : await zefixSearch(name);
+      if (rows.some((r) => compareNames(name, r.legal_name) !== 'different')) return rows;
+      return [...(await gleifSearch({ name, country: j.country })), ...rows];
+    }
     default: return gleifSearch({ name, country: j.country, ...(j.sub ? { sub: j.sub } : {}) });
   }
 }
@@ -113,6 +132,8 @@ function registerName(j: Jurisdiction): string {
     case 'FR': return 'The INSEE Sirene register';
     case 'CZ': return 'ARES (Czech business register)';
     case 'FI': return 'The Finnish trade register (PRH)';
+    case 'GB': return 'Companies House';
+    case 'CH': return 'Zefix (Swiss commercial register)';
     default: return `The GLEIF Global LEI Index for ${j.label}`;
   }
 }

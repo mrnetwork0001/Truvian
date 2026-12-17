@@ -55,7 +55,10 @@ export function nameKey(raw: string): string {
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+    .trim()
+    // A company being wound up keeps its name with a suffix: "Ecogrow SA en liquidation" is "Ecogrow SA".
+    .replace(/ (en|in|i|w|v) (liquidation|liquidazione|liquidaziun|liquidatie|liquidacion|likvidation|likwidacji|likvidaci)$/, '')
+    .replace(/ under avvikling$/, '');
   for (const [re, short] of LEGAL_FORMS) s = s.replace(re, short);
   return s.replace(/\s+/g, ' ').trim();
 }

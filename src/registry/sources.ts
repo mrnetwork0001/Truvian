@@ -17,7 +17,7 @@
  * entity is operating, whatever the state of its LEI renewal).
  */
 
-import { nameVariants } from './names.js';
+import { compareNames, nameVariants } from './names.js';
 
 export class UpstreamError extends Error {}
 
@@ -271,4 +271,140 @@ export async function gleifSearch(opts: { name?: string; registeredAs?: string; 
     await run({ 'filter[fulltext]': opts.name });
   }
   return out;
+}
+
+// ---------------------------------------------------------------- United Kingdom
+
+/**
+ * Companies House, read from its public service (find-and-update.company-information.service.gov.uk):
+ * the company page carries the register's status, dissolution date, incorporation date and
+ * registered office. The REST API needs a key; the public pages do not.
+ */
+const CH = 'https://find-and-update.company-information.service.gov.uk';
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+function ukDate(s: string | undefined): string | null {
+  const m = /(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/.exec(s ?? '');
+  const mi = m ? MONTHS.indexOf(m[2]!.toLowerCase()) : -1;
+  return m && mi >= 0 ? `${m[3]}-${String(mi + 1).padStart(2, '0')}-${m[1]!.padStart(2, '0')}` : null;
+}
+
+const decodeHtml = (s: string) => s
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
+  .replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ').trim();
+
+async function getText(url: string, okStatuses: number[] = []): Promise<{ status: number; text: string }> {
+  let lastErr = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(20_000) });
+      if (res.ok || okStatuses.includes(res.status)) return { status: res.status, text: await res.text() };
+      lastErr = `HTTP ${res.status}`;
+      if (res.status < 500 && res.status !== 429) break;
+    } catch (err) {
+      lastErr = err instanceof Error ? err.message : String(err);
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  throw new UpstreamError(`${new URL(url).host} did not answer (${lastErr})`);
+}
+
+/** Normalises a Companies House number: 8 characters, digits left-padded ("3877937" -> "03877937"). */
+export function ukCompanyNumber(raw: string): string | null {
+  const s = raw.replace(/[\s.\-/]/g, '').toUpperCase();
+  if (/^\d{1,8}$/.test(s)) return s.padStart(8, '0');
+  if (/^[A-Z]{2}\d{1,6}$/.test(s)) return s.slice(0, 2) + s.slice(2).padStart(6, '0');
+  return null;
+}
+
+export async function companiesHouseById(number: string): Promise<RegistryRecord | null> {
+  const url = `${CH}/company/${encodeURIComponent(number)}`;
+  const { status, text } = await getText(url, [404]);
+  if (status === 404) return null;
+  const pick = (re: RegExp) => { const m = re.exec(text); return m ? decodeHtml(m[1]!) : ''; };
+  const name = pick(/<h1 class="heading-xlarge"[^>]*>([\s\S]*?)<\/h1>/);
+  if (!name) throw new UpstreamError(`Companies House page for ${number} could not be read`);
+  const statusWords = pick(/id="company-status"[^>]*>([\s\S]*?)<\/dd>/);
+  const endLabel = pick(/id="cessation-date-label"[^>]*>([\s\S]*?)<\/dt>/);
+  const endDate = ukDate(pick(/id="cessation-date"[^>]*>([\s\S]*?)<\/dd>/));
+  const type = pick(/id="company-type-value"[^>]*>([\s\S]*?)<\/span>/);
+  const active = /^active\b/i.test(statusWords);
+  return {
+    legal_name: name,
+    registration_id: number,
+    id_kind: 'Companies House company number',
+    active,
+    status: [statusWords || 'unknown', endLabel && endDate ? `${endLabel.toLowerCase()} ${endDate}` : '', type].filter(Boolean).join('; '),
+    jurisdiction: 'GB',
+    registered_address: pick(/id="roa-address"[^>]*>([\s\S]*?)<\/span>/) || null,
+    incorporated: ukDate(pick(/id="company-creation-date"[^>]*>([\s\S]*?)<\/dd>/)),
+    source: 'Companies House (UK register of companies)',
+    source_url: url,
+  };
+}
+
+export async function companiesHouseByName(name: string): Promise<RegistryRecord[]> {
+  const { text } = await getText(`${CH}/search/companies?${new URLSearchParams({ q: name })}`);
+  const found: { number: string; title: string }[] = [];
+  for (const m of text.matchAll(/<li class="type-company">[\s\S]*?href="\/company\/([A-Z0-9]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    found.push({ number: m[1]!, title: decodeHtml(m[2]!) });
+  }
+  // Read the register entry of every candidate with the same name (at most 5); the rest only feed the "closest" hint.
+  const same = found.filter((f) => compareNames(name, f.title) !== 'different').slice(0, 5);
+  const records = (await Promise.all(same.map((f) => companiesHouseById(f.number)))).filter((r): r is RegistryRecord => r !== null);
+  const rest = found.filter((f) => !same.includes(f)).slice(0, 5).map((f) => ({
+    legal_name: f.title, registration_id: f.number, id_kind: 'Companies House company number', active: false, status: 'not read',
+    jurisdiction: 'GB', registered_address: null, incorporated: null, source: 'Companies House (UK register of companies)', source_url: `${CH}/company/${f.number}`,
+  }));
+  return [...records, ...rest];
+}
+
+// ---------------------------------------------------------------- Switzerland
+
+/**
+ * Zefix, the Swiss Federal Commercial Registry index (www.zefix.ch), deleted companies included.
+ * Status words: EXISTIEREND (registered), AUFGELOEST (dissolved, being wound up), GELOESCHT (deleted).
+ */
+const ZEFIX = 'https://www.zefix.ch/ZefixREST/api/v1/firm';
+const ZEFIX_STATUS: Record<string, string> = { EXISTIEREND: 'registered', AUFGELOEST: 'dissolved (being wound up)', GELOESCHT: 'deleted from the register' };
+const LIQUIDATION = /\b(en liquidation|in liquidation|in liquidazione|in liquidaziun)\b/i;
+
+function zefixRecord(f: any): RegistryRecord {
+  const liquidation = LIQUIDATION.test(f.name ?? '');
+  const words = ZEFIX_STATUS[f.status] ?? String(f.status ?? 'unknown').toLowerCase();
+  const a = f.address;
+  const address = a ? [[a.street, a.houseNumber].filter(Boolean).join(' '), a.addon, a.poBox, [a.swissZipCode, a.town].filter(Boolean).join(' '), a.country].map(clean).filter(Boolean).join(', ') : null;
+  return {
+    legal_name: clean(f.name),
+    registration_id: f.uidFormatted ?? f.uid,
+    id_kind: 'UID',
+    active: f.status === 'EXISTIEREND' && !liquidation,
+    status: `${words}${f.deleteDate ? ` ${f.deleteDate}` : ''}${liquidation && f.status === 'EXISTIEREND' ? '; in liquidation' : ''} (Zefix status ${f.status})`,
+    jurisdiction: 'CH',
+    registered_address: address || (f.legalSeat ? `${clean(f.legalSeat)}, CH` : null),
+    incorporated: null,
+    registered_as: f.chidFormatted ?? null,
+    source: 'Zefix, Swiss Federal Commercial Registry index',
+    source_url: f.cantonalExcerptWeb ?? `https://www.zefix.ch/en/search/entity/list/firm/${f.ehraid}`,
+  };
+}
+
+export async function zefixSearch(query: string): Promise<RegistryRecord[]> {
+  const { status, body } = await getJson(`${ZEFIX}/search.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: query, languageKey: 'en', maxEntries: 20, deletedFirms: true }),
+  }, [404]);
+  if (status === 404) return [];
+  const list: any[] = body?.list ?? [];
+  const isUid = /^CHE/i.test(query.trim());
+  const same = list.filter((f) => isUid || compareNames(query, f.name ?? '') !== 'different').slice(0, 5);
+  const detailed = await Promise.all(same.map(async (f) => {
+    const d = await getJson(`${ZEFIX}/${f.ehraid}.json`, {}, [404]);
+    return zefixRecord(d.status === 200 && d.body ? { ...f, ...d.body } : f);
+  }));
+  return [...detailed, ...list.filter((f) => !same.includes(f)).slice(0, 5).map(zefixRecord)];
 }

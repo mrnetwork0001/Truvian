@@ -4,7 +4,7 @@ Supplier due diligence from official registers, for two Telegraph intents:
 
 | Intent | Endpoint | Scored field | Sources |
 |---|---|---|---|
-| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | `GET /company?company=&jurisdiction=` | `active` | NO Brønnøysund, FR INSEE Sirene, CZ ARES, FI PRH; GLEIF for every other jurisdiction |
+| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | `GET /company?company=&jurisdiction=` | `active` | NO Brønnøysund, FR INSEE Sirene, CZ ARES, FI PRH, GB Companies House, CH Zefix; GLEIF for every other jurisdiction (and for GB/CH names the national register does not hold) |
 | `VENDOR_VERIFY_GENERAL` | `GET /vendor?vendor=&vat_number=` | `valid` | EU VIES (EU 27 + XI), Brønnøysund VAT flag (NO) |
 
 Every source is official, free and keyless, and is read at request time.
@@ -28,8 +28,19 @@ Every source is official, free and keyless, and is read at request time.
 ## Not covered
 
 UK VAT numbers (HMRC's API needs an authorised application), and companies
-outside NO/FR/CZ/FI that hold no LEI. The UK's Companies House and Denmark's CVR
-need free API keys; they are the next registers to add.
+outside NO/FR/CZ/FI/GB/CH that hold no LEI. Denmark's CVR needs an API key.
+
+Companies House is read from its public service pages
+(find-and-update.company-information.service.gov.uk), since its REST API needs a
+key; Zefix from the search the public zefix.ch site uses, deleted companies
+included. Zefix's name search is accent-sensitive ("Nestle S.A." finds nothing),
+so a GB or CH name the national register does not hold is also looked up in
+GLEIF. A name with a winding-up suffix ("Ecogrow SA en liquidation", "X AG in
+Liquidation") compares equal to the name without it.
+
+These were added on 17 Dec 2026 after Telegraph's validator asked registration
+6389 about `03877937` (GB, dissolved) and `Ecogrow SA` (CH, deleted 2025), which
+had been answered "not found".
 
 ## Run and test
 
