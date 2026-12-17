@@ -8,6 +8,8 @@
  *   PHASE=register npx tsx src/scripts/register-registry-miner.ts
  *     Refuses to run unless the Diamond is still the one on anjoman.ai's addresses page and the
  *     YAML served at YAML_URL hashes to the local file; then simulates and sends registerMiner.
+ * Other miners from the same wallet: YAML_FILE=telegraph/<file>.yaml INTENTS=A,B (comma-separated).
+ * DRY_RUN=1 simulates every call and sends nothing.
  *
  * Every transaction is simulated before it is sent. Never prints a key.
  */
@@ -22,8 +24,9 @@ const DIAMOND = '0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b' as const;
 const USDC = '0xcc194e1a843B658526D0D5C431f670028582Ae17' as const;
 const RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
 const DOCS = 'https://anjoman.ai/docs/protocol/addresses-and-params';
-const YAML_FILE = 'telegraph/truvian-registry-miner.yaml';
-const INTENTS = ['CORPORATE_REGISTRY_LOOKUP_GENERAL', 'VENDOR_VERIFY_GENERAL'];
+const YAML_FILE = process.env.YAML_FILE ?? 'telegraph/truvian-registry-miner.yaml';
+const INTENTS = (process.env.INTENTS ?? 'CORPORATE_REGISTRY_LOOKUP_GENERAL,VENDOR_VERIFY_GENERAL').split(',').map((s) => s.trim()).filter(Boolean);
+const DRY_RUN = process.env.DRY_RUN === '1';
 const MIN_PRICE = 10_000n; // $0.01, the protocol floor
 const USDC_AMOUNT = 2_000_000n; // 2 test USDC; the bond for two intents is 1.10
 const GAS_FLOOR = parseEther('0.01');
@@ -52,6 +55,10 @@ const diamond = parseAbi([
 async function send(label: string, from: ReturnType<typeof account>, req: any) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sim: any = await pub.simulateContract({ ...req, account: from });
+  if (DRY_RUN) {
+    console.log(JSON.stringify({ step: label, dryRun: true, result: sim.result === undefined ? null : String(sim.result) }));
+    return sim.result;
+  }
   const wallet = createWalletClient({ account: from, chain: sepolia, transport: http(RPC) });
   const hash = await wallet.writeContract(sim.request);
   const rc = await pub.waitForTransactionReceipt({ hash, timeout: 300_000 });
@@ -79,7 +86,7 @@ const before = await state();
 console.log(JSON.stringify({ phase, before: show(before) }));
 
 if (phase === 'prep') {
-  if (before.eth < GAS_FLOOR) {
+  if (before.eth < GAS_FLOOR && !DRY_RUN) {
     const funder = account('NVIDIA_MINER_KEY');
     const wallet = createWalletClient({ account: funder, chain: sepolia, transport: http(RPC) });
     const hash = await wallet.sendTransaction({ to: miner.address, value: GAS_TOPUP });
