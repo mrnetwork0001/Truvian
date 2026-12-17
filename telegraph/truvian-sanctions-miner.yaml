@@ -1,0 +1,153 @@
+version: "1"
+kind: miner
+slug: truvian-sanctions-truth
+protocol: generic
+name: Truvian Sanctions Truth (official sanctions lists, screened by name or crypto address)
+base_url: https://truth.truvian.xyz/sanctions
+description: >-
+  Sanctions screening against the official lists, each downloaded from its
+  publisher and refreshed every 6 hours: the US Treasury OFAC Specially
+  Designated Nationals (SDN) List with its aliases, OFAC's consolidated non-SDN
+  lists, the UN Security Council Consolidated List and the UK Sanctions List
+  (FCDO), about 27,000 listed persons, entities, vessels and aircraft and
+  70,000 names. Names are compared word by word after removing accents,
+  punctuation, Arabic particles and legal forms, so "Vladimir Putin" matches
+  "PUTIN, Vladimir Vladimirovich", "Bashar al-Assad" matches "Bashar Al Asad",
+  and names in Cyrillic or Arabic script match the UK list's original-script
+  entries. A close spelling counts (Jaro-Winkler 0.94 or more per word), at
+  most one extra word on either side (a patronymic, a second surname), and a
+  single word matches only a listing that is that one word, so common names
+  ("Maria Garcia", "John Smith") are not flagged on a partial overlap. Weak
+  aliases (OFAC's weak a.k.a.s, the UK's low-quality aliases) are shown as
+  possible matches, never as matches. OFAC-listed digital currency addresses
+  are screened exactly (EVM addresses in any letter case). Every answer names
+  the lists checked and the date each was published, the listed entry, its
+  programme and the name or alias that matched.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The name may be at most 256 bytes.
+    param: name
+    property: length
+    value_num: 256
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /screen
+    external_path: /screen
+    method: GET
+    intents: [SANCTIONS_SCREENING_MATCH_GENERAL]
+    description: >-
+      SANCTIONS_SCREENING_MATCH_GENERAL. Pass ?name= (a person, entity, vessel
+      or crypto address). Returns whether it matches an entry on the OFAC SDN,
+      OFAC non-SDN, UN Security Council or UK sanctions lists, the matching
+      entries with list, programme and matched name, closest non-matching
+      names, the lists checked with their publication dates, and the best
+      match score. HTTP 400 for an empty or over-long name, 503 while the
+      lists are loading.
+    params:
+      query:
+        required:
+          - name: name
+            type: string
+            intents: [SANCTIONS_SCREENING_MATCH_GENERAL]
+            description: >-
+              Person, entity or vessel name as given, in any script, e.g.
+              "Vladimir Putin", "Mahan Air", "Владимир Путин", or a crypto
+              address listed by OFAC.
+
+input_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 256
+      description: Person, entity, vessel or crypto address to screen.
+  required: [name]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first (Matched / No match), then the entries matched or the closest names, and the lists checked with their dates.
+    brief:
+      type: string
+      maxLength: 80
+    name:
+      type: string
+      description: The name screened, as given.
+    matched:
+      type: boolean
+      description: Whether the name or address matched an entry on a sanctions list.
+    matches:
+      type: array
+      description: Matching entries (at most 10), best first.
+      items:
+        type: object
+        properties:
+          list: { type: string }
+          list_title: { type: string }
+          id: { type: string }
+          listed_name: { type: string }
+          matched_name: { type: string }
+          type: { type: string }
+          programs: { type: array, items: { type: string } }
+          score: { type: number }
+          matched_by: { type: string, enum: [name, address, weak_alias] }
+    match_count:
+      type: integer
+    possible_matches:
+      type: array
+      description: Closest listed names that are not a match (at most 3), for a person to review.
+      items:
+        type: object
+    lists:
+      type: array
+      items: { type: string }
+      description: Sanctions lists checked, each with the date it was published.
+    match_score:
+      type: number
+      description: Best name-match score, 0 to 1.
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, name, matched, lists]
+
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /screen
+    input:
+      name:
+        from: name
+        how: The person, entity, vessel or crypto address to screen, exactly as given.
+    output:
+      name: { path: name }
+      matched: { path: matched }
+      matches: { path: matches }
+      lists: { path: lists }
+      match_score: { path: match_score }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - SANCTIONS_SCREENING_MATCH_GENERAL
