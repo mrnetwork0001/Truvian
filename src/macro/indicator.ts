@@ -83,13 +83,17 @@ async function getJsonOnce(url: string, timeoutMs: number): Promise<any> {
   return res.json();
 }
 
-/** The World Bank API sometimes hangs on a request it answers at once when repeated: one retry. */
+/**
+ * The World Bank API answers a request in about 0.2 s or not at all: under load some connections hang
+ * for over a minute while the next one succeeds. So retry a hung request rather than wait on it:
+ * three attempts of 9 s, at most 27 s, inside the 60 s proxy timeout.
+ */
 async function getJson(url: string): Promise<any> {
-  try { return await getJsonOnce(url, 25_000); }
-  catch {
-    try { return await getJsonOnce(url, 25_000); }
-    catch (err) { throw new MacroUpstreamError(`the World Bank API did not answer: ${err instanceof Error ? err.message : String(err)}`); }
+  let last: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { return await getJsonOnce(url, 9_000); } catch (err) { last = err; if (err instanceof MacroUpstreamError && !/did not answer|timeout|aborted/i.test(err.message)) throw err; }
   }
+  throw new MacroUpstreamError(`the World Bank API did not answer: ${last instanceof Error ? last.message : String(last)}`);
 }
 
 const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|of)\b/g, ' ').replace(/\s+/g, ' ').trim();
