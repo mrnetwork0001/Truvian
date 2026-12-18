@@ -97,3 +97,52 @@ the name is an alias; "sanctions lists do not cover wallet addresses"; a false
 positive on one shared name; or the outdated 2022 Tornado Cash listing.
 Address and vessel rows use their own scenario sentences. Closest prompt pair:
 78% similar.
+
+## Batch 6: `REGULATORY_FILING_MONITOR_GENERAL`, 18 Dec 2026
+
+44 rows, all **admitted**, **attested** (`source_url` is the issuer's EDGAR
+filing index or its Companies House filing history). Built by
+[`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts). Every row
+asks how many filings of one kind an issuer made over a closed period
+(calendar years 2022 to 2024, a quarter, a half-year or a month), so the
+count cannot drift. Counts come from the raw `data.sec.gov` submissions files
+(the recent block plus every older file overlapping the window) and from the
+Companies House filing-history pages, and a case is kept only when the
+filings miner returns the same count. Cases with an amendment of the asked
+form in the window are left out, so "how many" has one reading.
+
+| Group | Rows |
+|---|---|
+| SEC Form 8-K current reports | 12 |
+| SEC Form 10-Q quarterly reports | 7 |
+| SEC Form 4 insider reports in one month | 7 |
+| SEC Form 6-K reports of foreign issuers | 3 |
+| SEC Form 10-K and 20-F annual reports | 4 |
+| Companies House officer filings (AP, TM, CH) | 4 |
+| Companies House filings of every type | 3 |
+| Companies House accounts and confirmation statements | 4 |
+
+The worse answer is a count from a realistic mistake, computed from the same
+data: every form counted instead of the one asked, the neighbouring period,
+counting by report period instead of filing date, or one 10-Q per quarter.
+Closest prompt pair: 79% similar.
+
+## Batch 7: `ACADEMIC_SEARCH_GENERAL`, 18 Dec 2026
+
+41 rows, all **admitted**, **attested** (`source_url` is the PubMed search
+that defines the set). Built by
+[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts). Each row
+asks which randomized controlled trials or meta-analyses on a topic one
+journal published in one year (2016 to 2022), or names one such paper by its
+first author. A search cell is kept only when its answer has one reading:
+
+- 1 to 3 papers, and the same papers whether the topic is a MeSH major topic
+  or any MeSH heading;
+- every paper's print and online publication years equal the year asked;
+- every DOI resolves in OpenAlex to the same title and year.
+
+The truth gives the count, then each title and DOI, inside the 700 characters
+the judge reads. The worse answer uses a real paper: one of another design
+from the same journal, topic and year; a paper from the next year; a trial
+left out; or, for a named paper, another paper by the same first author.
+Closest prompt pair: 74% similar.
