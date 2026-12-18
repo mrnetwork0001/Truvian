@@ -1,9 +1,11 @@
-# Registry, VAT and sanctions evaluation-pool material
+# Registry, VAT, sanctions, CVE and macro evaluation-pool material
 
 Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
-[`build-vat-pool.ts`](../../src/scripts/build-vat-pool.ts) and
-[`build-sanctions-pool.ts`](../../src/scripts/build-sanctions-pool.ts) (all in `src/scripts/`),
+[`build-vat-pool.ts`](../../src/scripts/build-vat-pool.ts),
+[`build-sanctions-pool.ts`](../../src/scripts/build-sanctions-pool.ts),
+[`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts) and
+[`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -97,6 +99,72 @@ the name is an alias; "sanctions lists do not cover wallet addresses"; a false
 positive on one shared name; or the outdated 2022 Tornado Cash listing.
 Address and vessel rows use their own scenario sentences. Closest prompt pair:
 78% similar.
+
+## Batch 4: `CVE_LOOKUP_CVSS`, 18 Dec 2026
+
+42 rows, all **admitted**, **attested** (`source_url` is the CVE's NVD page).
+Every score comes from the CVE miner's own lookup (NIST NVD API 2.0, CVE.org
+for the CNA's score, CISA's KEV catalog), and was then found again in a
+second, raw read of the NVD record (or the CVE.org record for CNA scores).
+Cases come from the KEV catalog and from eleven NVD publication windows
+between 2009 and 2025, picked by hash.
+
+| Group | Rows | The worse answer |
+|---|---|---|
+| In CISA's Known Exploited Vulnerabilities catalog | 8 | the right score, but "no known exploitation, wait for the patch window" |
+| Scored only by the CNA (NVD has no v3 or v4 score of its own) | 6 | "no CVSS score yet" |
+| Old CVE with only a CVSS v2 score | 5 | "predates CVSS v3, never scored" |
+| NVD's v3.x score differs from the CNA's or CISA ADP's | 7 | the other scorer's number given as NVD's |
+| v3.x score next to a different v2 score | 5 | the v2 number given as the base score |
+| One clear score | 5 | another CVE's score |
+| ID rejected by its CNA | 3 | a made-up score |
+| ID in neither NVD nor CVE.org | 3 | a made-up score |
+
+The truth leads with the score and severity, then the version and scorer,
+the other published scores, and the KEV status with its dates. EPSS is left
+out because it changes daily. Closest prompt pair: 79% similar.
+
+The same day a **truth source** for `CVE_LOOKUP_CVSS` was uploaded from the
+same wallet: [`telegraph/truth-sources/truvian-cve-truth-source.yaml`](../../telegraph/truth-sources/truvian-cve-truth-source.yaml),
+the CVE miner's YAML under the slug `truth-truvian-cve-nvd`, pointing at
+`https://truth.truvian.xyz/cve/lookup` and mapping `cvss_score` to the
+response's `cvss_score` field (NVD's own Primary CVSS v3.1 score, else v3.0,
+the CNA's v3.x, v4.0, then v2). It was checked against the four question keys
+before upload: CVE-2021-44228 10.0, CVE-2024-3094 10.0, CVE-2014-0160 7.5,
+CVE-2017-0144 8.8, each equal to NVD's Primary v3.1 `baseScore` in the raw
+NVD record. The node accepted it (`admitted`); the intent then had 15 truth
+sources from 10 submitters. It is first called at the epoch rollover after
+upload.
+
+## Batch 5: `MACRO_ECONOMIC_INDICATOR_GENERAL`, 18 Dec 2026
+
+33 rows, all **admitted**, **attested** (`source_url` is the World Bank's
+data page for the country and indicator). Built by
+[`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts). Values come
+from the World Bank's own WDI bulk CSV files (last updated 16 Dec 2026) for
+the modeled ILO estimate `SL.UEM.TOTL.ZS`, the national estimate
+`SL.UEM.TOTL.NE.ZS` and youth unemployment `SL.UEM.1524.ZS`, because the
+World Bank JSON API takes 80 s or more for a cold series. Every row was then
+checked against the World Bank JSON API (all 33 matched) and the macro
+miner's live answer (26 answered live and matched; 7 timed out on the cold
+series and were confirmed by the API only).
+
+| Group | Rows | The worse answer |
+|---|---|---|
+| Asked year differs from the year before | 9 | the previous year's value given for the asked year |
+| Youth unemployment (15-24) differs from the total | 8 | the youth rate given as the total rate |
+| Region or group (euro area, EU, world, OECD, Sub-Saharan Africa, Latin America, South Asia, Arab World) | 6 | a member country's rate |
+| Year before the modeled series starts in 1991 | 5 | the 1991 value given for the earlier year |
+| National estimate differs from the modeled ILO value | 2 | the national labour-force-survey figure given as the World Bank series |
+| Country with no modeled series (Andorra, Monaco, Liechtenstein) | 3 | a made-up number "in line with its neighbours" |
+
+National-estimate cases are few because the current WDI release publishes
+national estimates equal to the modeled value for recent years; the two kept
+are for 2000, where they differ. The truth leads with the value, then the
+country name and code, year, the indicator's full name and code, the WDI
+update date and the URL; values are shown to two decimals. Closest prompt
+pair: 82% similar.
+
 
 ## Batch 6: `REGULATORY_FILING_MONITOR_GENERAL`, 18 Dec 2026
 
