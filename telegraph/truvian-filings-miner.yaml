@@ -1,0 +1,146 @@
+version: "1"
+kind: miner
+slug: truvian-filings
+protocol: generic
+name: Truvian Filings (SEC EDGAR and UK Companies House filings, counted exactly for a period)
+base_url: https://truth.truvian.xyz/filings
+description: >-
+  An issuer's statutory filings over a period, read live from the
+  regulator's own index: SEC EDGAR for US issuers and foreign issuers that
+  file with the SEC (10-K, 10-Q, 8-K, 20-F, 6-K, S-1, proxy statements,
+  Form 4, 13F, Schedule 13D/G), and UK Companies House filing history for
+  UK companies (accounts, confirmation statements, officer changes, share
+  capital filings). The issuer can be a name ("Tesla", "Tesco PLC"), a
+  ticker, an SEC CIK or a Companies House number; a form named with it
+  ("Tesla 10-Q", "Apple annual reports", "Barclays PLC confirmation
+  statement") restricts the count to that form, amendments included. The
+  period can be "last 12 months", "last 30 days", "2025", "Q3 2025",
+  "since 2020", "year to date" or two dates. The count is exact for the
+  window, older EDGAR index files included; the answer gives the filer's
+  identifier and tickers, the count by form, the latest filing with its
+  report period and 8-K items, and links to each filing document, newest
+  first. Filing dates are the dates the regulator accepted the filing.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The entity may be at most 200 characters.
+    param: entity
+    property: length
+    value_num: 200
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /monitor
+    external_path: /monitor
+    method: GET
+    intents: [REGULATORY_FILING_MONITOR_GENERAL]
+    description: >-
+      REGULATORY_FILING_MONITOR_GENERAL. Pass ?entity= (company name, ticker,
+      SEC CIK or Companies House number, optionally with a form such as
+      "10-Q" or "annual reports") and ?period= (e.g. "last 12 months",
+      "Q3 2025", "2024", "since 2020"). Returns the number of matching
+      filings, their titles and document URLs newest first, the count by
+      form and the latest filing. HTTP 400 for a missing entity or an
+      unreadable period, 404 for an issuer neither regulator holds, 502 when
+      the regulator could not be read.
+    params:
+      query:
+        required:
+          - name: entity
+            type: string
+            intents: [REGULATORY_FILING_MONITOR_GENERAL]
+            description: Company, ticker, SEC CIK or Companies House number, optionally with a form type.
+          - name: period
+            type: string
+            intents: [REGULATORY_FILING_MONITOR_GENERAL]
+            description: Period to search, e.g. "last 12 months", "Q3 2025", "2024".
+
+input_schema:
+  type: object
+  properties:
+    entity:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: Company, ticker, SEC CIK or Companies House number, optionally with a form type.
+    period:
+      type: string
+      maxLength: 100
+      description: Period to search, e.g. last 12 months.
+  required: [entity, period]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The filer, the number of matching filings in the window, the count by form and the latest filing with its link.
+    brief:
+      type: string
+      maxLength: 80
+    entity:
+      type: string
+      description: The filer's registered name.
+    identifier:
+      type: string
+    filing_count:
+      type: integer
+      description: Number of matching filings in the period.
+    filings:
+      type: array
+      items: { type: string }
+      description: Titles of the matching filings, newest first (at most 25).
+    urls:
+      type: array
+      items: { type: string }
+      description: Document URLs of the matching filings, in the same order.
+    forms:
+      type: array
+      items: { type: string }
+    period:
+      type: object
+    latest:
+      type: [object, "null"]
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, entity, filing_count, filings, urls]
+
+intent_mapping:
+  REGULATORY_FILING_MONITOR_GENERAL:
+    endpoint: /monitor
+    input:
+      entity:
+        from: entity
+        how: The company, ticker or number as given, with any form type named in the request (e.g. "Tesla 10-Q").
+      period:
+        from: period
+        how: The period as given, e.g. "last 12 months".
+    output:
+      entity: { path: entity }
+      filing_count: { path: filing_count }
+      filings: { path: filings }
+      urls: { path: urls }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - REGULATORY_FILING_MONITOR_GENERAL
