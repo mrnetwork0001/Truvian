@@ -1,0 +1,134 @@
+version: "1"
+kind: miner
+slug: truvian-scholar
+protocol: generic
+name: Truvian Scholar (PubMed and OpenAlex search that keeps study type, dates and peer review)
+base_url: https://truth.truvian.xyz/academic
+description: >-
+  Scholarly literature search that turns the constraints a request states into
+  search filters instead of keywords. "Randomised trials and systematic
+  reviews of semaglutide versus tirzepatide in type 2 diabetes" is searched in
+  PubMed with the publication types Randomized Controlled Trial and Systematic
+  Review; "published in the last two years", "since 2020", "between 2018 and
+  2022" or "in 2024" become an exact publication-date window; preprints are
+  excluded unless asked for. Biomedical and life-science requests are
+  searched in PubMed (US National Library of Medicine); engineering, physical
+  sciences, computing, economics and other fields in OpenAlex's index of over
+  250 million works; each falls back to the other when it finds nothing.
+  Every answer states the source, the filters applied and the total number of
+  matching papers, then lists the most relevant papers with authors, journal,
+  year, study type, DOI or PMID and citation count (from OpenAlex), and says
+  that it lists papers without assessing their quality. For research and
+  evidence review, not for clinical decisions.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 21600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The query may be at most 500 characters.
+    param: query
+    property: length
+    value_num: 500
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /search
+    external_path: /search
+    method: GET
+    intents: [ACADEMIC_SEARCH_GENERAL]
+    description: >-
+      ACADEMIC_SEARCH_GENERAL. Pass ?query= (a topic or a request in plain
+      words, e.g. "systematic reviews of intermittent fasting for weight loss
+      since 2020"). Returns the papers found with titles and DOIs in relevance
+      order, the total number of matches, each paper's authors, journal, year,
+      study type, PMID and citation count, and the filters and source query
+      used. HTTP 400 for an empty or over-long query, 502 when neither PubMed
+      nor OpenAlex could be searched.
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: [ACADEMIC_SEARCH_GENERAL]
+            description: >-
+              Topic or question to search scholarly papers for; study designs,
+              date windows and "peer-reviewed" or "preprints" in it are
+              applied as filters.
+
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      minLength: 3
+      maxLength: 500
+      description: Topic or question to search scholarly papers for.
+  required: [query]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The total matches, source and filters, then the most relevant papers with authors, journal, year, study type, DOI and citations.
+    brief:
+      type: string
+      maxLength: 80
+    paper_titles:
+      type: array
+      items: { type: string }
+      description: Titles of the papers found, in relevance order (papers with a DOI).
+    dois:
+      type: array
+      items: { type: string }
+      description: DOIs of the papers found, in the same order as paper_titles.
+    total_matches:
+      type: integer
+      description: How many papers match the search in the source.
+    papers:
+      type: array
+      items: { type: object }
+    query:
+      type: string
+    search:
+      type: object
+      description: The topic, study designs, date window and source query applied.
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, paper_titles, dois, total_matches]
+
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /search
+    input:
+      query:
+        from: query
+        how: The topic or request as given, including any study type, date window or peer-review condition.
+    output:
+      answer: { path: answer }
+      paper_titles: { path: paper_titles }
+      dois: { path: dois }
+      total_matches: { path: total_matches }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - ACADEMIC_SEARCH_GENERAL
