@@ -13,6 +13,12 @@
 const LEGAL_FORMS: Array<[RegExp, string]> = [
   [/\bgesellschaft mit beschrankter haftung\b/g, 'gmbh'],
   [/\bpublic limited company\b/g, 'plc'],
+  // Dotted forms reach here letter by letter: "BP P.L.C." is "bp p l c", "Acme L.L.C." is "acme l l c".
+  [/\bp l c\b/g, 'plc'],
+  [/\bl l c\b/g, 'llc'],
+  [/\bl l p\b/g, 'llp'],
+  [/\bn v\b/g, 'nv'],
+  [/\bb v\b/g, 'bv'],
   [/\bprivate limited company\b/g, 'ltd'],
   [/\bspolka z ograniczona odpowiedzialnoscia\b/g, 'sp zoo'],
   [/\bsp z o o\b/g, 'sp zoo'],

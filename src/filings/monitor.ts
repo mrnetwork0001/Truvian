@@ -178,22 +178,35 @@ async function edgar(cik: string, period: Period, forms: FormFilter[]) {
 // ---------------------------------------------------------------- Companies House
 
 const decode = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const CH_MAX_PAGES = 120;
+const CH_BATCH = 4;
 const MON: Record<string, string> = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
 
 async function companiesHouse(number: string, title: string, period: Period, forms: FormFilter[]) {
   const want = forms.map((f) => f.ch).filter((r): r is RegExp => r !== null);
   const out: Filing[] = [];
-  for (let page = 1; page <= 20; page++) {
+  // The register's website filters by category only in the browser, so a company that files share buybacks
+  // daily (hundreds of filings a year) is paged through: 25 rows a page, read CH_BATCH pages at a time, newest
+  // first, until a page reaches back past the period. CH_MAX_PAGES bounds one answer; reaching it is an error,
+  // never a silent undercount.
+  const fetchPage = async (page: number): Promise<string | null> => {
     let res: Response;
     try {
       res = await fetch(`${CH}/company/${number}/filing-history?page=${page}`, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; truvian-filings/1.0; +https://truvian.xyz)' }, signal: AbortSignal.timeout(20_000) });
     } catch (err) { throw new FilingUpstreamError(`Companies House did not answer: ${err instanceof Error ? err.message : String(err)}`); }
-    if (res.status === 404) break;
+    if (res.status === 404) return null;
     if (!res.ok) throw new FilingUpstreamError(`Companies House answered HTTP ${res.status}`);
-    const html = await res.text();
+    return res.text();
+  };
+  let reachedEnd = false;
+  for (let first = 1; first <= CH_MAX_PAGES && !reachedEnd; first += CH_BATCH) {
+    const htmls = await Promise.all(Array.from({ length: Math.min(CH_BATCH, CH_MAX_PAGES - first + 1) }, (_, i) => fetchPage(first + i)));
+    for (const html of htmls) {
+    if (reachedEnd) break;
+    if (html === null) { reachedEnd = true; break; }
     const table = /<table id="fhTable"[\s\S]*?<\/table>/.exec(html)?.[0] ?? '';
     const rows = [...table.matchAll(/<tr>\s*<td class="nowrap">\s*([\s\S]*?)<\/td>\s*<td class="filing-type[^"]*">\s*([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>([\s\S]*?)<\/tr>/g)];
-    if (!rows.length) break;
+    if (!rows.length) { reachedEnd = true; break; }
     let older = false;
     for (const r of rows) {
       const dm = /(\d{1,2}) (\w{3}) (\d{4})/.exec(decode(r[1]!));
@@ -207,8 +220,10 @@ async function companiesHouse(number: string, title: string, period: Period, for
       const href = /href="(\/company\/[^"]+\/document\?format=pdf)/.exec(r[4]!)?.[1];
       out.push({ date, form: type, title: `${type} filed ${date}: ${desc}`.slice(0, 220), url: href ? `${CH}${href.replace(/&amp;/g, '&')}` : `${CH}/company/${number}/filing-history` });
     }
-    if (older) break;
+    if (older) reachedEnd = true;
+    }
   }
+  if (!reachedEnd) throw new FilingUpstreamError(`Companies House filing history of ${number} is longer than ${CH_MAX_PAGES * 25} filings back to ${period.from}; ask for a shorter or more recent period`);
   return { name: title, id: `Companies House ${number}`, tickers: [] as string[], filings: out, source: 'UK Companies House', sourceUrl: `${CH}/company/${number}/filing-history` };
 }
 
@@ -232,10 +247,12 @@ export async function monitorFilings(entityRaw: string, periodRaw: string) {
   const period = parsePeriod(periodRaw);
   const ukOnlyForms = forms.length > 0 && forms.every((f) => f.sec === null);
   const secOnlyForms = forms.length > 0 && forms.every((f) => f.ch === null);
-  const ukFirst = !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw));
+  const ukFirst = !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw) || UK_HINT.test(name));
 
   let res: Awaited<ReturnType<typeof edgar>> | null = null;
-  const tryEdgar = async () => { const c = await resolveCik(name); return c ? edgar(c.cik, period, forms) : null; };
+  // A register that has no such filer is not an answer: the other register is tried next.
+  const orNull = async <T>(p: Promise<T>): Promise<T | null> => { try { return await p; } catch (err) { if (err instanceof FilingNotFoundError) return null; throw err; } };
+  const tryEdgar = async () => { const c = await resolveCik(name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
   const tryUk = async () => { const u = await resolveUk(name.replace(/\b(uk|united kingdom)\b/gi, '').trim() || name); return u ? companiesHouse(u.number, u.title, period, forms) : null; };
   for (const run of ukFirst ? [tryUk, tryEdgar] : [tryEdgar, tryUk]) {
     if ((ukOnlyForms && run === tryEdgar) || (secOnlyForms && run === tryUk)) continue;
