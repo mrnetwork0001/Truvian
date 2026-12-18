@@ -56,6 +56,7 @@ export function parsePeriod(raw: string, now = new Date()): Period {
   if (/year[- ]to[- ]date|\bytd\b|this year/.test(p)) return { from: `${now.getUTCFullYear()}-01-01`, to: today, label: `${now.getUTCFullYear()} to date`, assumed: false };
   if ((m = /(\d{4}-\d{2}-\d{2})\s*(?:to|until|through|-|–|and)\s*(\d{4}-\d{2}-\d{2})/.exec(p))) return { from: m[1]!, to: m[2]!, label: `${m[1]} to ${m[2]}`, assumed: false };
   if ((m = /(?:since|after|from)\s+(\d{4}-\d{2}-\d{2})/.exec(p))) return { from: m[1]!, to: today, label: `${m[1]} to ${today}`, assumed: false };
+  if ((m = /^(?:on\s+)?(\d{4}-\d{2}-\d{2})$/.exec(p))) return { from: m[1]!, to: m[1]!, label: `the single day ${m[1]}`, assumed: false };
   if ((m = /\bq([1-4])\s*(?:fy)?\s*(\d{4})\b|\b(\d{4})\s*q([1-4])\b/.exec(p))) {
     const q = Number(m[1] ?? m[4]); const y = Number(m[2] ?? m[3]);
     const from = `${y}-${String(3 * q - 2).padStart(2, '0')}-01`;
@@ -97,15 +98,22 @@ const FORMS: Array<{ re: RegExp; f: FormFilter }> = [
   { re: /\b(?:officer|director)s? (?:changes?|appointments?|filings?)\b/i, f: { label: 'officer changes', sec: null, ch: /^(AP|TM|CH)0\d/ } },
 ];
 
-export function splitEntity(raw: string): { name: string; forms: FormFilter[] } {
+export function splitEntity(raw: string): { name: string; forms: FormFilter[]; ticker: string | undefined } {
   let s = ` ${raw} `;
+  // "Intel Corp (INTC)" and "TEXAS INSTRUMENTS INC (TXN)": an upper-case ticker in brackets is the exchange symbol.
+  let ticker: string | undefined;
+  const tk = /\s*\(\s*(?:NASDAQ|NYSE|AMEX|NYSE American)?\s*:?\s*([A-Z][A-Z.\-]{0,5})\s*\)/.exec(raw);
+  if (tk && !/^(?:PLC|LTD|INC|CORP|LLC|LP|SA|AG|NV|BV|UK|US|USA|GB|EU)$/.test(tk[1]!)) {
+    ticker = tk[1]!.replace(/\.$/, '');
+    s = s.replace(tk[0], ' ');
+  }
   const forms: FormFilter[] = [];
   for (const { re, f } of FORMS) {
     if (re.test(s)) { forms.push(f); s = s.replace(new RegExp(re.source, 'gi'), ' '); }
   }
   s = s.replace(/\bp\.\s?l\.\s?c\.?/gi, 'plc').replace(/\b(filings?|reports?|on|sec|edgar|companies house|form|forms|its|the|of|by|for|from|latest|statutory|disclosures?)\b/gi, ' ').replace(/[,;:()]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!s) throw new FilingInputError('entity is empty: name the company, ticker or Companies House number');
-  return { name: s, forms };
+  if (!s && !ticker) throw new FilingInputError('entity is empty: name the company, ticker or Companies House number');
+  return { name: s, forms, ticker };
 }
 
 // ---------------------------------------------------------------- EDGAR
@@ -243,7 +251,8 @@ async function resolveUk(name: string): Promise<{ number: string; title: string 
 const UK_HINT = /\b(plc|ltd|limited|llp|companies house|uk|united kingdom|england|scotland|wales)\b|^\s*(?:[A-Z]{2}\d{6}|\d{7,8})\s*$/i;
 
 export async function monitorFilings(entityRaw: string, periodRaw: string) {
-  const { name, forms } = splitEntity(entityRaw);
+  const { name: nameRaw, forms, ticker } = splitEntity(entityRaw);
+  const name = nameRaw || ticker!;
   const period = parsePeriod(periodRaw);
   const ukOnlyForms = forms.length > 0 && forms.every((f) => f.sec === null);
   const secOnlyForms = forms.length > 0 && forms.every((f) => f.ch === null);
@@ -252,7 +261,7 @@ export async function monitorFilings(entityRaw: string, periodRaw: string) {
   let res: Awaited<ReturnType<typeof edgar>> | null = null;
   // A register that has no such filer is not an answer: the other register is tried next.
   const orNull = async <T>(p: Promise<T>): Promise<T | null> => { try { return await p; } catch (err) { if (err instanceof FilingNotFoundError) return null; throw err; } };
-  const tryEdgar = async () => { const c = await resolveCik(name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
+  const tryEdgar = async () => { const c = await resolveCik(ticker ?? name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
   const tryUk = async () => { const u = await resolveUk(name.replace(/\b(uk|united kingdom)\b/gi, '').trim() || name); return u ? companiesHouse(u.number, u.title, period, forms) : null; };
   for (const run of ukFirst ? [tryUk, tryEdgar] : [tryEdgar, tryUk]) {
     if ((ukOnlyForms && run === tryEdgar) || (secOnlyForms && run === tryUk)) continue;

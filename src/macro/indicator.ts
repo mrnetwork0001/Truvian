@@ -22,18 +22,59 @@ export class MacroInputError extends Error {}
 export class MacroNotFoundError extends Error {}
 export class MacroUpstreamError extends Error {}
 
-const INDICATORS: Record<string, { code: string; name: string; unit: string }> = {
-  unemployment: { code: 'SL.UEM.TOTL.ZS', name: 'Unemployment, total (% of total labor force) (modeled ILO estimate)', unit: '% of total labour force' },
-  inflation: { code: 'FP.CPI.TOTL.ZG', name: 'Inflation, consumer prices (annual %)', unit: '% per year' },
-  gdp_growth: { code: 'NY.GDP.MKTP.KD.ZG', name: 'GDP growth (annual %)', unit: '% per year' },
+type Source = 'wb' | 'fred' | 'treasury';
+const INDICATORS: Record<string, { code: string; name: string; unit: string; src: Source }> = {
+  unemployment: { code: 'SL.UEM.TOTL.ZS', name: 'Unemployment, total (% of total labor force) (modeled ILO estimate)', unit: '% of total labour force', src: 'wb' },
+  inflation: { code: 'FP.CPI.TOTL.ZG', name: 'Inflation, consumer prices (annual %)', unit: '% per year', src: 'wb' },
+  gdp_growth: { code: 'NY.GDP.MKTP.KD.ZG', name: 'GDP growth (annual %)', unit: '% per year', src: 'wb' },
+  exports_share: { code: 'NE.EXP.GNFS.ZS', name: 'Exports of goods and services (% of GDP)', unit: '% of GDP', src: 'wb' },
+  gov_debt: { code: 'GC.DOD.TOTL.GD.ZS', name: 'Central government debt, total (% of GDP)', unit: '% of GDP', src: 'wb' },
+  fed_funds: { code: 'FEDFUNDS', name: 'Federal Funds Effective Rate (monthly, annual average)', unit: '% per year', src: 'fred' },
+  public_debt: { code: 'debt_to_penny', name: 'Total Public Debt Outstanding', unit: 'US dollars', src: 'treasury' },
 };
 
 export function indicatorKey(raw: string): keyof typeof INDICATORS {
   const s = raw.toLowerCase();
   if (!s.trim() || /unemploy|jobless|sl\.uem/.test(s)) return 'unemployment';
+  if (/federal funds|fed funds|policy rate/.test(s)) return 'fed_funds';
+  if (/public debt|national debt|debt outstanding|total debt/.test(s)) return 'public_debt';
+  if (/government debt|gross debt|debt.*(% of gdp|to gdp|as a share)/.test(s)) return 'gov_debt';
+  if (/export/.test(s)) return 'exports_share';
   if (/inflation|cpi|consumer price|fp\.cpi/.test(s)) return 'inflation';
   if (/gdp.*growth|growth.*gdp|ny\.gdp\.mktp\.kd\.zg/.test(s)) return 'gdp_growth';
-  throw new MacroInputError(`indicator "${raw.slice(0, 60)}" is not served: use "unemployment rate" (also inflation, GDP growth)`);
+  throw new MacroInputError(`indicator "${raw.slice(0, 60)}" is not served: use "unemployment rate" (also inflation, GDP growth, exports share of GDP, government debt, US federal funds rate, US total public debt)`);
+}
+
+async function getText(url: string): Promise<string> {
+  const once = async (ms: number) => {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: AbortSignal.timeout(ms) });
+    if (!res.ok) throw new MacroUpstreamError(`the upstream API answered HTTP ${res.status}`);
+    return res.text();
+  };
+  try { return await once(25_000); } catch { try { return await once(25_000); } catch (err) { throw new MacroUpstreamError(`the upstream API did not answer: ${err instanceof Error ? err.message : String(err)}`); } }
+}
+
+/** Federal Funds Effective Rate (FRED FEDFUNDS, monthly): the mean of the months a year has; latest year without a year. */
+async function fredSeries(code: string, year: number | null) {
+  const from = year ? `${year}-01-01` : '2020-01-01';
+  const csv = await getText(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${code}&cosd=${from}`);
+  const rows = csv.trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((c) => c.length >= 2 && c[1] !== '.' && c[1] !== '').map((c) => ({ month: c[0]!.slice(0, 7), value: Number(c[1]) }));
+  const useYear = year ?? (rows.length ? Number(rows[rows.length - 1]!.month.slice(0, 4)) : null);
+  const inYear = rows.filter((r) => r.month.startsWith(`${useYear}-`));
+  if (!inYear.length) return { value: null as number | null, year: useYear, n: 0, latest: rows[rows.length - 1] ?? null };
+  const mean = inYear.reduce((a, r) => a + r.value, 0) / inYear.length;
+  return { value: mean, year: useYear, n: inYear.length, latest: inYear[inYear.length - 1]! };
+}
+
+/** US Treasury Total Public Debt Outstanding: the value at the fiscal year end (30 September), or the latest record. */
+async function treasuryDebt(year: number | null) {
+  const fields = 'record_date,tot_pub_debt_out_amt';
+  const url = year
+    ? `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:lte:${year}-09-30&sort=-record_date&page[size]=1&fields=${fields}`
+    : `https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=1&fields=${fields}`;
+  const d = JSON.parse(await getText(url));
+  const row = d?.data?.[0];
+  return row ? { value: Number(row.tot_pub_debt_out_amt), date: String(row.record_date) } : { value: null as number | null, date: null as string | null };
 }
 
 async function getJsonOnce(url: string, timeoutMs: number): Promise<any> {
@@ -44,9 +85,9 @@ async function getJsonOnce(url: string, timeoutMs: number): Promise<any> {
 
 /** The World Bank API sometimes hangs on a request it answers at once when repeated: one retry. */
 async function getJson(url: string): Promise<any> {
-  try { return await getJsonOnce(url, 12_000); }
+  try { return await getJsonOnce(url, 25_000); }
   catch {
-    try { return await getJsonOnce(url, 15_000); }
+    try { return await getJsonOnce(url, 25_000); }
     catch (err) { throw new MacroUpstreamError(`the World Bank API did not answer: ${err instanceof Error ? err.message : String(err)}`); }
   }
 }
@@ -126,6 +167,25 @@ export async function macroIndicator(indicatorRaw: string, countryRaw: string, y
     if (!Number.isInteger(year) || year < 1960 || year > 2100) throw new MacroInputError(`year "${String(yearRaw).slice(0, 10)}" is not a year between 1960 and 2100`);
   }
   const c = await resolveCountry(countryRaw);
+  if (ind.src !== 'wb') {
+    if (c.id !== 'USA') throw new MacroInputError(`${ind.name} is published for the United States only; "${countryRaw.slice(0, 40)}" (${c.id}) has no ${key.replace('_', ' ')} series here`);
+    if (ind.src === 'fred') {
+      const f = await fredSeries(ind.code, year);
+      if (f.value == null) return { answer: `FRED has no ${ind.name} value for ${f.year}.`, brief: `No ${key} value for ${f.year}`, rate_pct: null, indicator: ind.code, indicator_name: ind.name, unit: ind.unit, country: 'USA', country_name: c.name, year: f.year, national_estimate_pct: null, latest_available: f.latest ? { year: Number(f.latest.month.slice(0, 4)), value: f.latest.value } : null, source: 'FRED, Federal Reserve Bank of St. Louis', source_updated: f.latest?.month ?? null, source_url: `https://fred.stlouisfed.org/series/${ind.code}` };
+      const v = Math.round(f.value * 1000) / 1000;
+      return {
+        answer: `United States: the Federal Funds Effective Rate averaged ${v}% in ${f.year} (mean of the ${f.n} monthly values of FRED series FEDFUNDS for ${f.year}). Source: FRED, Federal Reserve Bank of St. Louis (${ind.code}), latest month in series ${f.latest?.month}.`,
+        brief: `US federal funds rate ${f.year}: ${v}%`.slice(0, 80), rate_pct: v, indicator: ind.code, indicator_name: ind.name, unit: ind.unit, country: 'USA', country_name: c.name, year: f.year, months_averaged: f.n, national_estimate_pct: null, latest_available: null, source: 'FRED, Federal Reserve Bank of St. Louis', source_updated: f.latest?.month ?? null, source_url: `https://fred.stlouisfed.org/series/${ind.code}`,
+      };
+    }
+    const t = await treasuryDebt(year);
+    if (t.value == null) return { answer: `The US Treasury publishes no Total Public Debt Outstanding record up to ${year}.`, brief: 'No public debt record', rate_pct: null, indicator: ind.code, indicator_name: ind.name, unit: ind.unit, country: 'USA', country_name: c.name, year, national_estimate_pct: null, latest_available: null, source: 'US Department of the Treasury, Fiscal Data', source_updated: null, source_url: 'https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/' };
+    const trillions = (t.value / 1e12).toFixed(2);
+    return {
+      answer: `United States: Total Public Debt Outstanding was $${trillions} trillion ($${Math.round(t.value).toLocaleString('en-US')}) on ${t.date}${year ? ', the last record on or before 30 September ' + year + ', the end of federal fiscal year ' + year : ', the latest record'}. Source: US Department of the Treasury, Fiscal Data, Debt to the Penny.`,
+      brief: `US public debt ${t.date}: $${trillions}T`.slice(0, 80), rate_pct: null, value_usd: t.value, indicator: ind.code, indicator_name: ind.name, unit: ind.unit, country: 'USA', country_name: c.name, year: Number(String(t.date).slice(0, 4)), national_estimate_pct: null, latest_available: null, source: 'US Department of the Treasury, Fiscal Data', source_updated: t.date, source_url: 'https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/',
+    };
+  }
   const main = await series(c.id, ind.code, year);
   const latest = main.value == null && year ? await series(c.id, ind.code, null).catch(() => null) : null;
   const national = key === 'unemployment' && main.year ? await series(c.id, 'SL.UEM.TOTL.NE.ZS', main.year).catch(() => null) : null;

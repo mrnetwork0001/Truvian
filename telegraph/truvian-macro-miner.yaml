@@ -2,14 +2,19 @@ version: "1"
 kind: miner
 slug: truvian-macro
 protocol: generic
-name: Truvian Macro (World Bank unemployment, inflation and GDP growth by country and year)
+name: Truvian Macro (World Bank, FRED and US Treasury indicators by country and year)
 base_url: https://truth.truvian.xyz/macro
 description: >-
-  Macroeconomic indicators read live from the World Bank's World Development
-  Indicators API: the unemployment rate as a percentage of the total labour
-  force (SL.UEM.TOTL.ZS, the modeled ILO estimate), with consumer-price
-  inflation (FP.CPI.TOTL.ZG) and real GDP growth (NY.GDP.MKTP.KD.ZG) also
-  served. The value is the World Bank's figure as published, unrounded, for
+  Macroeconomic indicators read live from the source that publishes them. From
+  the World Bank's World Development Indicators: the unemployment rate as a
+  percentage of the total labour force (SL.UEM.TOTL.ZS, the modeled ILO
+  estimate), consumer-price inflation (FP.CPI.TOTL.ZG), real GDP growth
+  (NY.GDP.MKTP.KD.ZG), exports of goods and services as a share of GDP
+  (NE.EXP.GNFS.ZS) and central government debt as a share of GDP
+  (GC.DOD.TOTL.GD.ZS). For the United States also the Federal Funds Effective
+  Rate as the annual mean of FRED's monthly FEDFUNDS series, and Total Public
+  Debt Outstanding at the end of the federal fiscal year (30 September) from
+  the US Treasury's Debt to the Penny. Values are as published, unrounded, for
   the year asked or, with no year, the latest year that has a value, which
   the answer names. Countries can be given by common name ("South Korea",
   "UK", "Turkey", "Ivory Coast"), the World Bank's name, ISO alpha-2 or
@@ -17,9 +22,8 @@ description: >-
   "European Union", "Sub-Saharan Africa"). For unemployment the answer adds
   the national estimate (SL.UEM.TOTL.NE.ZS) when it differs, since the two
   are often confused, and every answer gives the series code, the date the
-  World Bank last updated it and a link to the series. A year with no
-  published value is reported as such with the latest value available,
-  never filled in.
+  source last updated it and a link to the series. A year with no published
+  value is reported as such with the latest value available, never filled in.
 
 docs:
   repository: https://github.com/mrnetwork0001/Truvian
@@ -51,12 +55,14 @@ endpoints:
     intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
     description: >-
       MACRO_ECONOMIC_INDICATOR_GENERAL. Pass ?indicator=unemployment rate
-      (also inflation or GDP growth), ?country= (name, ISO code or World Bank
+      (also inflation, GDP growth, exports as a share of GDP, government debt
+      as a share of GDP, and for the US the Federal Funds Effective Rate and
+      Total Public Debt Outstanding), ?country= (name, ISO code or World Bank
       aggregate) and optionally ?year= (absent for the latest year with a
-      value). Returns rate_pct, the World Bank value unrounded, with the
-      series code, year, country, national estimate and update date. HTTP 400
-      for an unknown indicator or a bad year, 404 for a country the World
-      Bank does not publish, 502 when the API did not answer.
+      value). Returns rate_pct, the source's value unrounded, with the series
+      code, year, country, national estimate, update date and source. HTTP
+      400 for an unknown indicator or a bad year, 404 for a country the World
+      Bank does not publish, 502 when the source did not answer.
     params:
       query:
         required:
