@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "builder": "github.com/telegraphprotocol/telegraph-wasm-baseline/cmd/adapterbuild",
+  "builder_version": "adapterbuild/2",
+  "intent": "VENDOR_VERIFY",
+  "class": "judgment",
+  "abi": "lora-v2",
+  "foundation": {
+    "hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "version": "minicheck-deberta-v3-large"
+  },
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "attn.query",
+    "attn.value"
+  ],
+  "max_tokens": 512,
+  "tensors": 98,
+  "delta_bytes": 3153928,
+  "package": {
+    "file": "vv-v1.safetensors",
+    "sha256": "8d780b58605a3a84789096754f80a9d58132fdc19379bbe70b5468fb2ce9d184",
+    "bytes": 3162920
+  },
+  "keccak256": "0xd3288c65fdec60dd7db3b0bbf5d29fe19b9690ce533a7c2b203603218e4ba049",
+  "verification": {
+    "stage1": true,
+    "loaded": true,
+    "score_hex": "0xbf8ca9f7",
+    "repeats": 2,
+    "seconds": "25.456",
+    "input": "provided-or-smoke"
+  },
+  "built_at": "2026-12-18T16:35:37Z"
+}
