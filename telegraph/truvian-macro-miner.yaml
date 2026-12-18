@@ -1,0 +1,152 @@
+version: "1"
+kind: miner
+slug: truvian-macro
+protocol: generic
+name: Truvian Macro (World Bank unemployment, inflation and GDP growth by country and year)
+base_url: https://truth.truvian.xyz/macro
+description: >-
+  Macroeconomic indicators read live from the World Bank's World Development
+  Indicators API: the unemployment rate as a percentage of the total labour
+  force (SL.UEM.TOTL.ZS, the modeled ILO estimate), with consumer-price
+  inflation (FP.CPI.TOTL.ZG) and real GDP growth (NY.GDP.MKTP.KD.ZG) also
+  served. The value is the World Bank's figure as published, unrounded, for
+  the year asked or, with no year, the latest year that has a value, which
+  the answer names. Countries can be given by common name ("South Korea",
+  "UK", "Turkey", "Ivory Coast"), the World Bank's name, ISO alpha-2 or
+  alpha-3 code, or as a World Bank aggregate ("World", "Euro area",
+  "European Union", "Sub-Saharan Africa"). For unemployment the answer adds
+  the national estimate (SL.UEM.TOTL.NE.ZS) when it differs, since the two
+  are often confused, and every answer gives the series code, the date the
+  World Bank last updated it and a link to the series. A year with no
+  published value is reported as such with the latest value available,
+  never filled in.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The country may be at most 100 characters.
+    param: country
+    property: length
+    value_num: 100
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /indicator
+    external_path: /indicator
+    method: GET
+    intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
+    description: >-
+      MACRO_ECONOMIC_INDICATOR_GENERAL. Pass ?indicator=unemployment rate
+      (also inflation or GDP growth), ?country= (name, ISO code or World Bank
+      aggregate) and optionally ?year= (absent for the latest year with a
+      value). Returns rate_pct, the World Bank value unrounded, with the
+      series code, year, country, national estimate and update date. HTTP 400
+      for an unknown indicator or a bad year, 404 for a country the World
+      Bank does not publish, 502 when the API did not answer.
+    params:
+      query:
+        required:
+          - name: indicator
+            type: string
+            intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
+            description: The indicator, e.g. "unemployment rate".
+          - name: country
+            type: string
+            intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
+            description: Country or region, e.g. "Germany", "US", "Euro area".
+        optional:
+          - name: year
+            type: integer
+            intents: [MACRO_ECONOMIC_INDICATOR_GENERAL]
+            description: Year; absent for the latest year with a value.
+
+input_schema:
+  type: object
+  properties:
+    indicator:
+      type: string
+      description: The indicator, e.g. unemployment rate.
+    country:
+      type: string
+      minLength: 1
+      maxLength: 100
+      description: Country or region.
+    year:
+      type: integer
+      minimum: 1960
+      maximum: 2100
+      description: Year; absent for the latest.
+  required: [indicator, country]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The value with its country, year, series code and update date.
+    brief:
+      type: string
+      maxLength: 80
+    rate_pct:
+      type: [number, "null"]
+      description: The World Bank value in percent, unrounded; null when no value is published for the year.
+    indicator:
+      type: string
+    indicator_name:
+      type: string
+    unit:
+      type: string
+    country:
+      type: string
+    country_name:
+      type: string
+    year:
+      type: [integer, "null"]
+    national_estimate_pct:
+      type: [number, "null"]
+    latest_available:
+      type: [object, "null"]
+    source:
+      type: string
+    source_updated:
+      type: [string, "null"]
+    source_url:
+      type: string
+  required: [answer, brief, rate_pct, indicator, country, year]
+
+intent_mapping:
+  MACRO_ECONOMIC_INDICATOR_GENERAL:
+    endpoint: /indicator
+    input:
+      indicator:
+        from: indicator
+        how: The indicator as given, e.g. "unemployment rate".
+      country:
+        from: country
+        how: The country or region as given.
+      year:
+        from: year
+        how: The year when given; omit for the latest.
+    output:
+      rate_pct: { path: rate_pct }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - MACRO_ECONOMIC_INDICATOR_GENERAL
