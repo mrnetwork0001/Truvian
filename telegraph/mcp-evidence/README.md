@@ -21,6 +21,26 @@ escrow receipt. Receipts settle in the epoch's ledger root.
 | `telegraph_ask` (ranked routing) | SANCTIONS_SCREENING_MATCH_GENERAL, `name=Sovcomflot` | 6255 a1-preflight | `matched: true`, OFAC SDN JOINT STOCK COMPANY SOVCOMFLOT | $0.01 | `0x8e1729ecfcf07019506a71e0c0133a1db5500568752ac30ac712cc76322b6a22` |
 | `telegraph_ask` (ranked routing) | CORPORATE_REGISTRY_LOOKUP_GENERAL, `company=Credit Suisse Group AG`, `jurisdiction=Switzerland` | 6229 sentinel-risk-oracle | `active: false` (GLEIF LEI status INACTIVE) | $0.01 | `0x8561c54db158453aafdc2d9c43607a094fc0107f428de0878da72c452df1bfe3` |
 
+## 19 December 2026 (epoch 225)
+
+Second UTC date, with different inputs from 18 December, one ask to each of
+our five active Part 2 miners. This is the "repeated use" evidence: three or
+more distinct inputs on two UTC dates.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Microsoft Corp. (MSFT) Form 10-Q`, `period=2025-01-01 to 2025-12-31` | 6479 truvian-filings | `filing_count: 3` (10-Q filed 2025-01-29, 2025-04-30, 2025-10-29), each with its EDGAR URL | $0.01 | `0x09553187aa831f4324e5c5f00c9bde1a55443a9c1456ef702d510f3da3763049` |
+| `telegraph_ask_miner` | ACADEMIC_SEARCH_GENERAL, `query=randomized controlled trials of tirzepatide in type 2 diabetes since 2022` | 6478 truvian-scholar | `total_matches: 77` in PubMed, randomised controlled trials, 2022-01-01 to 2026-12-19, peer reviewed; top 8 titles and DOIs | $0.01 | `0x3b3a3b33e1b2ebeec2914619b3239d04565c8a0f4de0710f908c94172afccfb4` |
+| `telegraph_ask_miner` | MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=unemployment rate`, `country=Brazil`, `year=2023` | 6480 truvian-macro | `rate_pct: 7.947` (World Bank SL.UEM.TOTL.ZS, updated 2026-12-16) | $0.01 | `0x1d03fb53d8bad32e7ec4766ff62fe53bc34de1528ecafb3a958e0fb460f832d4` |
+| `telegraph_ask_miner` | CORPORATE_REGISTRY_LOOKUP_GENERAL, `company=Siemens AG`, `jurisdiction=DE` | 6389 truvian-registry-truth | `active: true`, Siemens Aktiengesellschaft, GLEIF LEI W38RGI023J3WT1HWRP32 (HRB 6684) | $0.01 | `0x5d0fc91ec6fde47bded83590a8d061b3b89115b89ac7bc5e6bcf6db065e3c3e4` |
+| `telegraph_ask_miner` | SANCTIONS_SCREENING_MATCH_GENERAL, `name=Gazprombank` | 6390 truvian-sanctions-truth | `matched: true`, UK Sanctions List RUS1072; three possible matches on OFAC (Gazprombank Switzerland Ltd, Gazprombank Leasing ZAO) | $0.01 | `0xcf2376743b489354e0c91b36550b03ae7929782100a06b320f6c404f44ba8dad` |
+
+Two asks on the same day were refused before any payment and are kept for
+the record:
+
+- **VENDOR_VERIFY_GENERAL, `vendor=Tesco PLC`, `vat_number=GB220430257`:** the node answered 500, the miner 422 `UNSUPPORTED`: UK VAT numbers are checked by HMRC, whose API needs an authorised application; only Northern Ireland (XI) numbers are in VIES. A gap for UK vendor checks.
+- **MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=inflation`:** the node's request schema for the intent allows only `indicator=unemployment rate`, so a structured ask for any other macro series is refused at the node. The miner serves them when called directly at `truth.truvian.xyz/macro/indicator`.
+
 ### Findings from the ranked asks
 
 Reproducible with the same requests:
