@@ -41,16 +41,20 @@ Built for Telegraph Protocol Season II (from Nov 1, 2026; development stays open
 
 Six registrations, each serving one family from official public sources, read live, with the source URL in every answer. They are registered separately because one rejected intent rejects a whole registration.
 
-| Registration | Intent | Source | Try it | Node status (18 Dec) |
+| Registration | Intent | Source | Try it | Node status (19 Dec) |
 | --- | --- | --- | --- | --- |
 | [6389](https://devnode.telegraphprotocol.com/api/miners/6389) | `CORPORATE_REGISTRY_LOOKUP_GENERAL`, `VENDOR_VERIFY_GENERAL` | official company registries (Companies House, Zefix, Brønnøysund, ARES, Sirene, PRH, GLEIF) and EU VIES | [`/registry/company?company=Thomas Cook Group plc&jurisdiction=GB`](https://truth.truvian.xyz/registry/company?company=Thomas%20Cook%20Group%20plc&jurisdiction=GB) | active since 18 Dec |
 | [6390](https://devnode.telegraphprotocol.com/api/miners/6390) | `SANCTIONS_SCREENING_MATCH_GENERAL` | OFAC SDN, UN consolidated and UK sanctions lists, with vessels and crypto addresses | [`/sanctions/screen?name=Mahan Air`](https://truth.truvian.xyz/sanctions/screen?name=Mahan%20Air) | active since 17 Dec |
 | [6477](https://devnode.telegraphprotocol.com/api/miners/6477) | `CVE_LOOKUP_CVSS` | NIST NVD, CVE.org as fallback, CISA KEV, FIRST EPSS | [`/cve/lookup?cve_id=CVE-2021-44228`](https://truth.truvian.xyz/cve/lookup?cve_id=CVE-2021-44228) | in validation |
-| [6478](https://devnode.telegraphprotocol.com/api/miners/6478) | `ACADEMIC_SEARCH_GENERAL` | PubMed E-utilities and OpenAlex; keeps study type, date window and peer review | [`/academic/search?query=…`](https://truth.truvian.xyz/academic/search?query=randomized%20controlled%20trials%20of%20semaglutide%20since%202022) | in validation |
-| [6479](https://devnode.telegraphprotocol.com/api/miners/6479) | `REGULATORY_FILING_MONITOR_GENERAL` | SEC EDGAR and UK Companies House filing history, counted exactly for a period | [`/filings/monitor?entity=Tesla&period=2024`](https://truth.truvian.xyz/filings/monitor?entity=Tesla&period=2024) | in validation |
-| [6480](https://devnode.telegraphprotocol.com/api/miners/6480) | `MACRO_ECONOMIC_INDICATOR_GENERAL` | World Bank: unemployment, inflation, GDP growth, exports and government debt by country and year; FRED and the US Treasury for the US federal funds rate and total public debt | [`/macro/indicator?indicator=unemployment&country=Germany&year=2023`](https://truth.truvian.xyz/macro/indicator?indicator=unemployment&country=Germany&year=2023) | in validation |
+| [6478](https://devnode.telegraphprotocol.com/api/miners/6478) | `ACADEMIC_SEARCH_GENERAL` | PubMed E-utilities and OpenAlex; keeps study type, date window and peer review | [`/academic/search?query=…`](https://truth.truvian.xyz/academic/search?query=randomized%20controlled%20trials%20of%20semaglutide%20since%202022) | active, validated 5/5 |
+| [6479](https://devnode.telegraphprotocol.com/api/miners/6479) | `REGULATORY_FILING_MONITOR_GENERAL` | SEC EDGAR and UK Companies House filing history, counted exactly for a period | [`/filings/monitor?entity=Tesla&period=2024`](https://truth.truvian.xyz/filings/monitor?entity=Tesla&period=2024) | active |
+| [6480](https://devnode.telegraphprotocol.com/api/miners/6480) | `MACRO_ECONOMIC_INDICATOR_GENERAL` | World Bank: unemployment, inflation, GDP growth, exports and government debt by country and year; FRED and the US Treasury for the US federal funds rate and total public debt | [`/macro/indicator?indicator=unemployment&country=Germany&year=2023`](https://truth.truvian.xyz/macro/indicator?indicator=unemployment&country=Germany&year=2023) | active |
 
 Code: [`src/registry/`](src/registry), [`src/sanctions/`](src/sanctions), [`src/cve/`](src/cve), [`src/academic/`](src/academic), [`src/filings/`](src/filings), [`src/macro/`](src/macro); descriptors in [`telegraph/`](telegraph). Evaluation-pool material for these intents: [`evaluator/pool-registry/`](evaluator/pool-registry/README.md). MCP usage evidence (Claude Code with the Telegraph MCP, paid asks with receipts): [`telegraph/mcp-evidence/`](telegraph/mcp-evidence/README.md).
+
+**Evaluator adapters on the current MiniCheck foundation** (registered from the same wallet, hosted at `scorer.truvian.xyz/v3/{ssm,vv,crl}/runnable`, packages at `truth.truvian.xyz/pkg/`): **1582** `SANCTIONS_SCREENING_MATCH` is champion (won 26 of 30 pairs against the incumbent's 22); 1584 `CORPORATE_REGISTRY_LOOKUP` tied the incumbent 1434 at 0.90 and lost the tie-break 27 to 28; 1583 `VENDOR_VERIFY` was rejected at the public-pair floor. See [`evaluator/adapter-ref/`](evaluator/adapter-ref/README.md).
+
+**Evaluation-pool material:** 542 attested rows across seven intents (two batches each for registry, VAT, CVE, macro, filings and academic search) and one truth source for `CVE_LOOKUP_CVSS` (NVD v3.1). Batch tables: [`evaluator/pool-registry/`](evaluator/pool-registry/README.md).
 
 ---
 
