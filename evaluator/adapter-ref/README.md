@@ -177,10 +177,10 @@ used only as a dev set.
 
 | Model | Captured public pairs (15) | vv3-broad-test 400 | vv3-gleif-test 300 | vv2-broad-test 400 |
 |---|---:|---:|---:|---:|
-| foundation | 12 (80.00%) | 333 (83.25%) | 236 (78.67%) | see below |
-| 1432 (champion) | 14 (93.33%) | 308 (77.00%) | 228 (76.00%) | see below |
-| vv2 (1630) | 13 (86.67%) | 344 (86.00%) | 239 (79.67%) | see below |
-| vv3 (1704) | **15 (100%)** | **363 (90.75%)** | **266 (88.67%)** | see below |
+| foundation | 12 (80.00%) | 333 (83.25%) | 236 (78.67%) | 326 (81.50%) |
+| 1432 (champion) | 14 (93.33%) | 308 (77.00%) | 228 (76.00%) | 297 (74.25%) |
+| vv2 (1630) | 13 (86.67%) | 344 (86.00%) | 239 (79.67%) | 363 (90.75%) |
+| vv3 (1704) | **15 (100%)** | **363 (90.75%)** | **266 (88.67%)** | 346 (86.50%) |
 
 vv3: `gen_vendor3.py --n 4000 --seed 31`, rank 8 alpha 16, all four attention projections,
 lr 2e-4, batch 4 x 4, seed 7; best checkpoint epoch 0 (val acc 89.17%, val loss 0.2129; epochs
