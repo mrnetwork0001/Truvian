@@ -4,8 +4,10 @@ Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
 [`build-vat-pool.ts`](../../src/scripts/build-vat-pool.ts),
 [`build-sanctions-pool.ts`](../../src/scripts/build-sanctions-pool.ts),
-[`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts) and
-[`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts) (all in `src/scripts/`),
+[`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts),
+[`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts),
+[`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts) and
+[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -214,3 +216,113 @@ the judge reads. The worse answer uses a real paper: one of another design
 from the same journal, topic and year; a paper from the next year; a trial
 left out; or, for a named paper, another paper by the same first author.
 Closest prompt pair: 74% similar.
+
+## Batch 8: `VENDOR_VERIFY_GENERAL` (second batch), 19 Dec 2026
+
+44 rows, all **admitted**, **attested**, body sha256 `a4690d2a…38321`. Built by
+[`build-vat-pool.ts`](../../src/scripts/build-vat-pool.ts) with `VARIANT=2`:
+other sectors and other result pages, so no vendor or VAT number repeats
+Batch 2. Every verdict is the issuing authority's at build time (EU VIES for
+EU numbers, the Brønnøysund VAT register for Norway), checked through the
+same `verifyVendor` the registry miner uses. The wording pairs (scenario,
+question) are ones Batch 2 did not use, so no prompt repeats with only the
+vendor changed.
+
+| Group | Rows |
+|---|---|
+| Valid number (Norway 9, France 4, Czechia 4) | 17 |
+| Valid number given under another vendor's name (France 5, Czechia 4, Norway 1) | 10 |
+| Registered Norwegian company not in the VAT register | 7 |
+| France, wrong check key on a real SIREN | 5 |
+| France, number of a ceased company | 5 |
+
+Closest prompt pair: 77% similar; closest to Batch 2: 77%.
+
+## Batch 9: `CVE_LOOKUP_CVSS` (second batch), 19 Dec 2026
+
+42 rows, all **admitted**, **attested**, body sha256 `d44e61dc…faf95`. Built
+by [`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts) with
+`EXCLUDE_IDS` (every CVE of Batch 4) and `AVOID` (its wording pairs), over
+the same 19 NVD publication windows and the KEV catalog, each score found
+again in a raw read of the NVD or CVE.org record. No CVE repeats Batch 4.
+
+| Group | Rows | The worse answer |
+|---|---|---|
+| In CISA's KEV catalog | 8 | "no known exploitation, wait for the patch window" |
+| NVD's v3.x score differs from the CNA's or CISA ADP's | 7 | the other scorer's number given as NVD's |
+| Scored only by the CNA | 6 | "no CVSS score yet" |
+| Old CVE with only a CVSS v2 score | 5 | "predates CVSS v3, never scored" |
+| v3.x score next to a different v2 score | 5 | the v2 number given as the base score |
+| One clear score | 5 | another CVE's score |
+| ID rejected by its CNA | 3 | a made-up score |
+| ID in neither NVD nor CVE.org | 3 | a made-up score |
+
+Closest prompt pair: 80% similar; closest to Batch 4: 81%.
+
+## Batch 10: `MACRO_ECONOMIC_INDICATOR_GENERAL` (second batch), 19 Dec 2026
+
+32 rows, all **admitted**, **attested**, body sha256 `3f51fe86…2e714`. Built
+by [`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts) with
+`AVOID` (Batch 5's wording pairs), from the World Bank WDI bulk CSVs of
+16 Dec 2026. Every value was checked against the World Bank JSON API and
+the live macro miner: 26 matched both; 6 could not be re-checked live while
+the World Bank API was hanging (Croatia 1988, Oman 2007, Bulgaria 1995,
+Slovenia 2007, Ukraine 2014, Latin America & Caribbean 2017) and rest on the
+WDI bulk file, the same source the miner reads. Ukraine 2014 and Latin
+America 2017 matched the miner when re-asked afterwards; no country and year
+repeats Batch 5.
+
+| Group | Rows | The worse answer |
+|---|---|---|
+| Asked year differs from the year before | 9 | the previous year's value |
+| Youth unemployment (15-24) differs from the total | 8 | the youth rate as the total |
+| Region or group (world, OECD, euro area, South Asia, Latin America, Sub-Saharan Africa) | 6 | a member country's rate |
+| Year before the modeled series starts in 1991 | 5 | the 1991 value for the earlier year |
+| Country with no modeled series (Andorra, Monaco, Liechtenstein) | 3 | a made-up number |
+| National estimate differs from the modeled ILO value (Albania 1996) | 1 | the national survey figure |
+
+Closest prompt pair: 82% similar; closest to Batch 5: 84%.
+
+## Batch 11: `REGULATORY_FILING_MONITOR_GENERAL` (second batch), 19 Dec 2026
+
+48 rows, all **admitted**, **attested**, body sha256 `a503b692…c4200`. Built
+by [`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts) with
+`CASES=2` (45 other SEC issuers and 31 other Companies House companies, with
+closed periods from 2022 to 2025) and `AVOID` (Batch 6's wording pairs). Each
+count comes from the raw EDGAR submissions files or Companies House filing
+history and is kept only when the filings miner returns the same count; no
+amendment of the asked form falls in a window; no issuer, form and period
+repeats Batch 6. The worse answer is computed from the same data.
+
+| Group | Rows |
+|---|---|
+| SEC Form 8-K current reports | 10 |
+| SEC Form 10-Q quarterly reports | 9 |
+| SEC Form 10-K and 20-F annual reports | 12 |
+| SEC Form 4 insider reports in one month | 4 |
+| SEC Form 6-K reports of foreign issuers | 3 |
+| Companies House accounts, confirmation statements, officer filings and all filings | 10 |
+
+Mistakes: every form counted (34), the neighbouring period (11), one 10-Q
+per quarter (3). Closest prompt pair: 79% similar; closest to Batch 6: 80%.
+
+## Batch 12: `ACADEMIC_SEARCH_GENERAL` (second batch), 19 Dec 2026
+
+29 rows, all **admitted**, **attested**, body sha256 `5c6c478a…af4fd`. Built
+by [`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) with
+`BATCH=scholar-batch2`: other PubMed cells (journal, MeSH topic, year
+2016-2022, randomised controlled trial or meta-analysis), each checked the
+same way as Batch 7 (same set as major or any MeSH heading, print and online
+year equal the year asked, OpenAlex agrees on DOI, title and year). Rows
+whose cell or PMIDs repeated Batch 7, or whose prompt was 80% or more
+similar to a Batch 7 prompt, were dropped before upload (13 of 42).
+
+| Worse answer | Rows |
+|---|---|
+| Another paper by the same first author (known-item ask) | 15 |
+| A paper of another design from the same journal, topic and year | 7 |
+| A paper from the next year | 6 |
+| A trial left out | 1 |
+
+Meta-analyses 20, randomised controlled trials 9. Closest prompt pair: 77%
+similar; closest to Batch 7: 79%.

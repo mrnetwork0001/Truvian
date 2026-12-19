@@ -22,6 +22,7 @@
  *                country's value.
  *
  *   curl -L -o X.zip 'https://api.worldbank.org/v2/en/indicator/<CODE>?downloadformat=csv'   (each of the three codes, unzipped into WB_CSV_DIR)
+ *   BATCH=macro-batch2 AVOID=macro-batch1:33 (batch 1's 33 rows) uses wording pairs batch 1 did not use.
  *   WB_CSV_DIR=… BATCH=macro-batch1 npx tsx src/scripts/build-macro-pool.ts > evaluator/pool-registry/macro-batch1.jsonl 2> evaluator/pool-registry/macro-batch1.manifest.local
  */
 import { createHash } from 'node:crypto';
@@ -243,7 +244,15 @@ const ASKS = [
 function combos(): Array<[number, number]> {
   const all: Array<[number, number]> = [];
   for (let i = 0; i < SCENARIOS.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
-  return byHash(all, (x) => String(x));
+  // AVOID="macro-batch1:33,...": the (scenario, ask) pairs an earlier batch used, so a second batch
+  // never repeats a wording with only the country or year changed (the pool rejects 85% similarity).
+  const hh = (salt: string, x: string) => createHash('sha256').update(`${salt}|${x}`).digest('hex');
+  const used = new Set<string>();
+  for (const spec of (process.env.AVOID ?? '').split(',').filter(Boolean)) {
+    const [ps, pn] = spec.split(':');
+    for (const p of [...all].sort((x, y) => hh(ps!, String(x)).localeCompare(hh(ps!, String(y)))).slice(0, Number(pn))) used.add(String(p));
+  }
+  return byHash(all, (x) => String(x)).filter((x) => !used.has(String(x)));
 }
 
 const truthOf = (c: Case) => (c.kind === 'pre1991' || c.kind === 'no_series' ? `No value. ${c.answer}` : `${f2(c.value!)}%. ${c.answer}`) + (c.answer.includes(c.url) ? '' : ` ${c.url}`);

@@ -225,11 +225,14 @@ for (const [i, f] of found.entries()) {
   const journal = JOURNAL_NAME[c.ta] ?? c.ta;
   const n = papers.length;
   const item = n === 1 && !!f.sameAuthor && h(`${salt}item${i}`)[0]! % 2 === 0;
+  // AVOID="item:s:q,...": wording pairs an earlier batch used, so a second batch never repeats one
+  // with only the topic or journal changed (the pool rejects 85% similarity).
+  const avoid = new Set((process.env.AVOID ?? '').split(',').filter(Boolean));
   let s = 0, q = 0;
   for (let k = 0; k < 500; k++) {
     s = h(`${salt}s${i}.${k}`)[0]! % SCENARIOS.length;
     q = h(`${salt}q${i}.${k}`)[0]! % (item ? ITEM_ASKS.length : SET_ASKS.length);
-    if (!used.has(`${item}${s}.${q}`)) break;
+    if (!used.has(`${item}${s}.${q}`) && !avoid.has(`${item}:${s}:${q}`)) break;
   }
   used.add(`${item}${s}.${q}`);
   const fill = (t: string) => t.replace('{many}', c.d.many).replace('{one}', c.d.one).replace('{topic}', c.topic).replace('{journal}', journal).replace('{year}', String(c.year)).replace('{author}', papers[0]!.first);

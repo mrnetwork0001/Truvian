@@ -11,7 +11,7 @@
  * registered company taken for a VAT-registered one, a valid number accepted without comparing the
  * registered name, or a valid number reported invalid.
  *
- *   BATCH=vat-batch1 npx tsx src/scripts/build-vat-pool.ts [perGroup=10] > evaluator/pool-registry/<file>.jsonl
+ *   BATCH=vat-batch1 npx tsx  (VARIANT=2 with BATCH=vat-batch2: other sectors and result pages) src/scripts/build-vat-pool.ts [perGroup=10] > evaluator/pool-registry/<file>.jsonl
  * Manifest on stderr. Only rows whose authority check succeeded are written.
  */
 import { createHash } from 'node:crypto';
@@ -31,13 +31,20 @@ type Kind = 'valid' | 'wrong_check_key' | 'ceased_company' | 'not_vat_registered
 interface Case { vendor: string; vat: string; kind: Kind; group: string; owner?: string; answer?: VendorAnswer }
 
 const frKey = (siren: string) => String((12 + 3 * (Number(siren) % 97)) % 97).padStart(2, '0');
-const FR_WORDS = ['industrie', 'distribution', 'services', 'construction', 'commerce', 'emballage', 'mecanique', 'chimie', 'energie', 'nettoyage', 'securite', 'location', 'peinture', 'menuiserie', 'transport', 'materiaux'];
+const FR_WORDS_1 = ['industrie', 'distribution', 'services', 'construction', 'commerce', 'emballage', 'mecanique', 'chimie', 'energie', 'nettoyage', 'securite', 'location', 'peinture', 'menuiserie', 'transport', 'materiaux'];
+// BATCH 2 (VARIANT=2): other sectors and other result pages, so no company or number repeats batch 1.
+const V2 = process.env.VARIANT === '2';
+const FR_WORDS_V2 = ['plomberie', 'electricite', 'carrelage', 'charpente', 'couverture', 'isolation', 'finition', 'froid', 'climatisation', 'restauration', 'boulangerie', 'imprimerie', 'graphisme', 'informatique', 'telecom', 'formation', 'conseil', 'recrutement', 'comptabilite', 'assurance', 'immobilier', 'hotellerie', 'blanchisserie', 'jardinage', 'paysage', 'demolition', 'terrassement', 'soudure', 'tolerie', 'usinage', 'moulage', 'plastique', 'verre', 'papier', 'cuir', 'textile', 'alimentaire', 'boisson', 'pharmacie', 'cosmetique'];
+const FR_WORDS = V2 ? FR_WORDS_V2 : FR_WORDS_1;
+const FR_PAGE = V2 ? '3' : '2';
+const NO_PAGE_VAT = V2 ? '75' : '30';
+const NO_PAGE_NOVAT = V2 ? '95' : '45';
 
 async function france(etat: 'A' | 'C', n: number): Promise<{ name: string; siren: string }[]> {
   const out: { name: string; siren: string }[] = [];
   for (const w of FR_WORDS) {
     if (out.length >= n) break;
-    const d = await json(`https://recherche-entreprises.api.gouv.fr/search?${new URLSearchParams({ q: w, etat_administratif: etat, per_page: '10', page: '2' })}`);
+    const d = await json(`https://recherche-entreprises.api.gouv.fr/search?${new URLSearchParams({ q: w, etat_administratif: etat, per_page: '10', page: FR_PAGE })}`);
     for (const r of d?.results ?? []) {
       if (out.length >= n) break;
       if (!r.nature_juridique || String(r.nature_juridique).startsWith('1')) continue; // no sole traders
@@ -51,15 +58,17 @@ async function france(etat: 'A' | 'C', n: number): Promise<{ name: string; siren
 }
 
 async function norway(vat: boolean, n: number): Promise<{ name: string; orgnr: string }[]> {
-  const d = await json(`https://data.brreg.no/enhetsregisteret/api/enheter?${new URLSearchParams({ registrertIMvaregisteret: String(vat), organisasjonsform: 'AS', konkurs: 'false', underAvvikling: 'false', size: '40', page: vat ? '30' : '45' })}`);
+  const d = await json(`https://data.brreg.no/enhetsregisteret/api/enheter?${new URLSearchParams({ registrertIMvaregisteret: String(vat), organisasjonsform: 'AS', konkurs: 'false', underAvvikling: 'false', size: '40', page: vat ? NO_PAGE_VAT : NO_PAGE_NOVAT })}`);
   return (d?._embedded?.enheter ?? []).slice(0, n).map((e: any) => ({ name: e.navn, orgnr: String(e.organisasjonsnummer) }));
 }
 
 const CZ_WORDS = ['stavební', 'strojírny', 'logistika', 'obchodní', 'elektro', 'doprava', 'technik', 'servis', 'potraviny', 'nábytek', 'tiskárna', 'kovo'];
+const CZ_WORDS_V2 = ['pekárna', 'maso', 'mlékárna', 'nápoje', 'chemie', 'plast', 'sklo', 'papír', 'textil', 'oděvy', 'obuv', 'dřevo', 'nářadí', 'zahrada', 'úklid', 'realit', 'stavby', 'okna', 'dveře', 'topení', 'voda', 'plyn', 'síť', 'IT', 'software', 'data', 'media', 'reklama', 'foto', 'tisk'];
+const CZ_LIST = V2 ? CZ_WORDS_V2 : CZ_WORDS;
 
 async function czech(n: number): Promise<{ name: string; ico: string }[]> {
   const out: { name: string; ico: string }[] = [];
-  for (const w of CZ_WORDS) {
+  for (const w of CZ_LIST) {
     if (out.length >= n) break;
     const rows = await aresByName(w).catch(() => []);
     const r = rows.find((x) => x.active && /s\.r\.o\.|a\.s\./i.test(x.legal_name));
@@ -108,7 +117,15 @@ const ASKS = [
 function combos(salt: string): Array<[number, number]> {
   const all: Array<[number, number]> = [];
   for (let i = 0; i < SCENARIOS.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
-  return all.sort((x, y) => createHash('sha256').update(`${salt}${x}`).digest().compare(createHash('sha256').update(`${salt}${y}`).digest()));
+  const hh = (s: string, x: string) => createHash('sha256').update(`${s}${x}`).digest();
+  // AVOID="vat-batch1:37": wording pairs an earlier batch used, so a second batch never repeats one
+  // with only the vendor or number changed (the pool rejects 85% similarity).
+  const used = new Set<string>();
+  for (const spec of (process.env.AVOID ?? '').split(',').filter(Boolean)) {
+    const [ps, pn] = spec.split(':');
+    for (const p of [...all].sort((x, y) => hh(ps!, String(x)).compare(hh(ps!, String(y)))).slice(0, Number(pn))) used.add(String(p));
+  }
+  return all.sort((x, y) => hh(salt, String(x)).compare(hh(salt, String(y)))).filter((x) => !used.has(String(x)));
 }
 
 // ------------------------------------------------------------------ rows
