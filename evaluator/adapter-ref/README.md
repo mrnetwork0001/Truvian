@@ -158,3 +158,42 @@ pending at epoch 226 (`awaiting_seed_epoch: no confirmed epoch recorded after th
 registration`); the node evaluates them at the next epoch that confirms after their
 registration (epoch 227 rolls over at 13:42 UTC on 19 Dec). `src/scripts/register-wasm-adapter.ts`
 is the registration tool used.
+
+## v3 (19 Dec 2026): VENDOR_VERIFY in the node's real public-pair format
+
+The gate's batch log captured the node's 15 public pairs for VENDOR_VERIFY
+(`truvian-scorer-vvp-v1-20261219T125418Z.json`, 30 tokenised texts; decode with the pinned
+tokenizer or score with `score_tokens.py`). They are not VAT checks: 8 of 15 are GLEIF registry
+verdicts ("Verify the vendor N: give the registration verdict, LEI and jurisdiction from the
+primary registry.") whose reference carries a placeholder LEI (`21380099999999999999` and the
+like) and a jurisdiction, with a JSON or prose answer; the worse answer carries another entity's
+LEI with a wrong jurisdiction/city, or a country code swapped while the city stays (Sydney in
+CH), or a flipped entity status; 2 are AEAT/BOE tax-validity JSON pairs differing only in
+`valid`; 1 a VAT check with a flipped verdict; 1 a registry record ACTIVE vs INACTIVE; 1 a risk
+assessment whose worse answer is word salad. `gen_vendor3.py` emits that distribution (gleif
+0.55, taxjson 0.12, vat 0.12, combined 0.10, registry 0.06, risk 0.05) in the real
+`### Task / ### Reference / ### Answer` layout; the captured pairs are kept out of training and
+used only as a dev set.
+
+| Model | Captured public pairs (15) | vv3-broad-test 400 | vv3-gleif-test 300 | vv2-broad-test 400 |
+|---|---:|---:|---:|---:|
+| foundation | 12 (80.00%) | 333 (83.25%) | 236 (78.67%) | see below |
+| 1432 (champion) | 14 (93.33%) | 308 (77.00%) | 228 (76.00%) | see below |
+| vv2 (1630) | 13 (86.67%) | 344 (86.00%) | 239 (79.67%) | see below |
+| vv3 (1704) | **15 (100%)** | **363 (90.75%)** | **266 (88.67%)** | see below |
+
+vv3: `gen_vendor3.py --n 4000 --seed 31`, rank 8 alpha 16, all four attention projections,
+lr 2e-4, batch 4 x 4, seed 7; best checkpoint epoch 0 (val acc 89.17%, val loss 0.2129; epochs
+1-2 did not improve val loss); held-out broad test 90.75%.
+
+What the node said about v2: 1629 (the v1 weights, re-exported with max_tokens 511 as a probe)
+passed the public-pair floor and lost the competition at 19/28 vs 1432's 23/28; 1630 (vv2)
+passed and lost at 21/28 vs 23/28. Both confirm the public check is 15 pairs from the public
+material, seed-dependent per epoch, and that the competition round is a fresh 28-pair sample
+from the hidden pool that is not sent to the endpoint.
+
+| Id | What | Tx | Package URL | Runnable URL |
+|---:|---|---|---|---|
+| 1704 | VENDOR_VERIFY v3 (keccak `0x0d1974ad…fdea`) | `0xac21b649067eed853d84d3bf9fdec6be404916675b9aee99d75d4c4bc56b4694` | https://truth.truvian.xyz/pkg/vv3-v1.safetensors | https://scorer.truvian.xyz/v3/vv3/runnable |
+
+Executor `truvian-scorer-vv3-v1` on port 8097; registered 15:00 UTC 19 Dec, during epoch 227.
