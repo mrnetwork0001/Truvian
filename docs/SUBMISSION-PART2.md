@@ -1,0 +1,121 @@
+# Season II Part 2 submission: inventory
+
+Truvian, Telegraph Protocol Season II Part 2 (17 Dec 2026 – 1 Jan 2027, 23:59 UTC).
+Account: mrnetwork0001 (Anjoman account email mrnetwork0001@gmail.com, X @encrypt_wizard, Discord mrnetwork001).
+Wallet for every Part 2 registration and pool submission: `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
+Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b` (checked against
+<https://anjoman.ai/docs/protocol/addresses-and-params> before each transaction). Node: <https://devnode.telegraphprotocol.com>.
+
+Everything below was done between 17 and 19 December 2026. Status lines say what the node reports; check
+`/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
+
+## 1. Miners (six registrations, `truth.truvian.xyz`, code in `src/`)
+
+| Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status 19 Dec |
+|---|---|---|---|---|---|---|
+| 6389 | `truvian-registry-truth` | `CORPORATE_REGISTRY_LOOKUP_GENERAL`, `VENDOR_VERIFY_GENERAL` | `src/registry/` | `telegraph/truvian-registry-miner.yaml` | `0xaf7b05f528669452f9d95a48aabe1d0b947f3f932e6e9e421c74a02565ec14e6` | active; registry validated 4/4, VAT inconclusive |
+| 6390 | `truvian-sanctions-truth` | `SANCTIONS_SCREENING_MATCH_GENERAL` | `src/sanctions/` | `telegraph/truvian-sanctions-miner.yaml` | `0x443654988559c9acad1f68491b8fdf4b63785749d99b69987e80c698c875441e` | active; validated 3/5 |
+| 6477 | `truvian-cve-truth` | `CVE_LOOKUP_CVSS` | `src/cve/` | `telegraph/truvian-cve-miner.yaml` (sha256 `ba151d7e45ad2dbf6117ec002927d25fec783abedba7cf671069868d2dea9467`) | `0x96bcfe3c8969a6b1e30ca2e4d31420c16422b7697380afa7771f0dc981e3bddd` | rejected at validation: the node's CVE references did not match NVD v3.1 (0 of 2); an NVD v3.1 truth source is in the pool |
+| 6478 | `truvian-scholar` | `ACADEMIC_SEARCH_GENERAL` | `src/academic/` | `telegraph/truvian-scholar-miner.yaml` (sha256 `660c6dc991e4d4bc2c2707a267133334faf6edf0fb1aec26ba688358dc21c3d6`) | `0x4d0d4f25aac929d0716329176c65a1a18ed71c13ac2499b10e9212c085868adb` | active; validated 5/5 |
+| 6479 | `truvian-filings` | `REGULATORY_FILING_MONITOR_GENERAL` | `src/filings/` | `telegraph/truvian-filings-miner.yaml` (sha256 `a96990396ac25a9ed1b024cea95c7b4b8970531200a7abda53582fd13b69e705`) | `0x0ca55b36a323c9539df30225a54b7c6f37f1f088228f9606aa043d720ef0ff8f`; updateMiner `0xa77d604e5eac763bce7d8e3771e92bc859cc1ce8725f5e8ff6e38d266d3de831` | active; validated 2/3 after the update |
+| 6480 | `truvian-macro` | `MACRO_ECONOMIC_INDICATOR_GENERAL` | `src/macro/` | `telegraph/truvian-macro-miner.yaml` (sha256 `deb9e83fc116ac82195f84859e0c9f81613b3bbdd60460a916bbad436b6c2bd4`) | `0xa5d99be98916c7ba77445cf9c8ebcd28e34e9bf0d1f849cb43caf0585370fe31`; updateMiner `0x269852552d369d7f6f8fffe4b57d6f59b83417939a32c84b593633b4e27fd657` | active; validated 3/5 after the update |
+
+Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<name>` (ports 8797–8800), proxied by
+`truth.truvian.xyz/<name>/`. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
+`update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
+
+### What each one answers from
+
+- **Registry and VAT:** Companies House, Zefix, Brønnøysund, ARES, Sirene, PRH, GLEIF; EU VIES for VAT numbers.
+- **Sanctions:** OFAC SDN and non-SDN, UN Consolidated, UK Sanctions List; vessels and crypto addresses.
+- **CVE:** NIST NVD API 2.0 with CVE.org (CVE Services) as fallback, CISA KEV, FIRST EPSS.
+- **Academic search:** PubMed E-utilities and OpenAlex; study type, date window and peer review parsed from the question.
+- **Filings:** SEC EDGAR submissions and UK Companies House filing history, counted by form for a period.
+- **Macro:** World Bank WDI (unemployment, inflation, GDP growth, exports share, government debt); FRED for the US federal funds rate; US Treasury Fiscal Data for total public debt.
+
+## 2. Evaluation-pool material (542 rows, 12 batches, plus 1 truth source)
+
+All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
+(git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
+
+| Intent | Batch | Rows | Body sha256 |
+|---|---|---:|---|
+| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 1 | 95 | `596f116652365405ceb8302476e4c59fcfb7dadceedda8d3ea2b52e31a18a8b2` |
+| `VENDOR_VERIFY_GENERAL` | 1 | 37 | `a7ad33d28d1d7e7e1bf4c63a36d7b074b0502894b0500fa32195ad7d04f25f4e` |
+| `VENDOR_VERIFY_GENERAL` | 2 | 44 | `a4690d2ab7edc48c38463cd0fce4bbe67ea805a859f8b4acb06974f0abd38321` |
+| `SANCTIONS_SCREENING_MATCH_GENERAL` | 1 | 55 | `ca6ac29fe56188012b0b36eed08d6dd37a162e9df1b57cc1da06c8b038a4491a` |
+| `CVE_LOOKUP_CVSS` | 1 | 42 | `414a660af1e95a687beca4b27f6630d3c001f9ddcac3834f65d174f9f7713e56` |
+| `CVE_LOOKUP_CVSS` | 2 | 42 | `d44e61dc0780f556bdf7561c6bbb65fa6785e2446e2c8b9655a3cd32356faf95` |
+| `MACRO_ECONOMIC_INDICATOR_GENERAL` | 1 | 33 | `25afd90d66191405503a69a94f7df6e6e6f4b62039ae782addab5a6bc44f8816` |
+| `MACRO_ECONOMIC_INDICATOR_GENERAL` | 2 | 32 | `3f51fe8647148f7208b9eb6a393dfdd12372ebc723547e676acba9444ca2e714` |
+| `REGULATORY_FILING_MONITOR_GENERAL` | 1 | 44 | `fdf2b681b029f601bed3297b97e5e28bb5c9acae2f810d58b4981ee1e1c15d61` |
+| `REGULATORY_FILING_MONITOR_GENERAL` | 2 | 48 | `a503b692f54bf133dda42ee50695bf7748f73647fcf68d441c65ee70ca9c4200` |
+| `ACADEMIC_SEARCH_GENERAL` | 1 | 41 | `acf527f5f8511265057429ec523721128172f2b50fe21cfc5ae668d766b709fa` |
+| `ACADEMIC_SEARCH_GENERAL` | 2 | 29 | `5c6c478adc6addac0f331665776d4a289227ebd20f4be2962bf6fbf4832af4fd` |
+| `CVE_LOOKUP_CVSS` | truth source | 1 | `72135d393698f1ebabda629b29cbe8c6fa0602dcd4b3672720fa4c3100ced59b` (`telegraph/truth-sources/truvian-cve-truth-source.yaml`, NVD v3.1 primary score) |
+
+Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar}-pool.ts`. Every truth was cross-checked
+against the raw upstream record and the live miner. The CVE truth source was accepted on 18 Dec (CVE truth sources
+14 → 15, submitters 9 → 10).
+
+## 3. Evaluator adapters (current MiniCheck foundation, `evaluator/adapter-ref/`)
+
+Foundation identity `ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726` (minicheck-deberta-v3-large).
+LoRA packages (lora-v2, F32) at `truth.truvian.xyz/pkg/{ssm,vv,crl}-v1.safetensors`; runnable endpoints at
+`scorer.truvian.xyz/v3/{ssm,vv,crl}/runnable`. Registered from `0x5Eff…3a50`, 0.10 tUSDC bond each.
+
+| Wasm id | Intent | Tx | Result |
+|---|---|---|---|
+| 1582 | `SANCTIONS_SCREENING_MATCH` | `0x9573f655daa9eef7d3b1a4e5400c1bc8ca0ba8591c9553fc95f8669d00443a31` | **champion** since epoch 220: won 26 of 30 pairs vs incumbent 1453's 22, score 0.8667 |
+| 1583 | `VENDOR_VERIFY` | `0x6c977b189650c1c45eb75e5c026dd86110b72011e03fbc4fc9bd2344344f265a` | rejected at the public-pair floor (9 of 15, 60%; needs 11); retrained and re-registered as 1630 |
+| 1584 | `CORPORATE_REGISTRY_LOOKUP` | `0x9154c23a0d858e360007efe515fddcb63abc22ffd73ac9291ed9b48ba86ef981` | lost on tie-break: tied incumbent 1434 at 0.90, then 27 of 30 vs 28; retrained v2 being registered |
+
+Training ran on the local M5 Pro with the kit's trainer and `score_packages.py`; see `evaluator/adapter-ref/README.md`
+for the generators, the six reference styles, baselines against champions 1434, 1432 and 1453, and the result files.
+
+## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
+
+Claude Code 2.1.337 with `@telegraphprotocol/telegraph-protocol-mcp` 2.4.2 (key mode, escrow, caps $0.30/ask and
+$3/day). Ten paid asks with receipts on two UTC dates: five on 18 Dec (epoch 217) and five on 19 Dec (epoch 225),
+distinct inputs, covering the five active Part 2 miners. Two refused asks (GB VAT unsupported; macro schema only
+accepts `unemployment rate`) are recorded with their causes.
+
+## 5. Smart contract security
+
+Private advisory **GHSA-v6cc-hwmx-cq39** on `telegraphprotocol/telegraph-contracts`, filed 18 Dec by mrnetwork0001
+(Medium 5.3, CWE-841): an honest ledger root becomes challengeable with `challengeLimit` once `LENIENT_WINDOW`
+lapses, so any agent can halt the diamond after a settlement stall. Reporter: Anjoman account email, X
+@encrypt_wizard, Discord mrnetwork001, payout `0x5Eff…3a50`. Draft and Foundry PoCs stay local in
+`security/telegraph-audit/`. A second pass found no stronger in-scope finding.
+
+## 6. Missions
+
+- **#266 Business & Commerce** — claimed 17 Dec; `/progress` posted 17 Dec and 19 Dec (comment 7863830612).
+- **#267 Healthcare & Life Sciences** — claimed 19 Dec (scholar miner, pool rows, adapters, MCP evidence).
+- **#268 Science & Engineering** — claimed 19 Dec (scholar, CVE, filings, macro miners; pool rows; adapters).
+
+## 7. Reproduce
+
+```bash
+# miner endpoints (live)
+curl -s 'https://truth.truvian.xyz/filings/monitor?entity=Microsoft%20Corp.%20(MSFT)%20Form%2010-Q&period=2025-01-01%20to%202025-12-31'
+curl -s 'https://truth.truvian.xyz/macro/indicator?indicator=Federal%20Funds%20Effective%20Rate&country=US&year=2024'
+curl -s 'https://truth.truvian.xyz/cve/lookup?cve_id=CVE-2021-44228'
+curl -s 'https://truth.truvian.xyz/academic/search?query=randomized%20controlled%20trials%20of%20tirzepatide%20in%20type%202%20diabetes%20since%202022'
+curl -s 'https://truth.truvian.xyz/registry/company?company=Siemens%20AG&jurisdiction=DE'
+curl -s 'https://truth.truvian.xyz/sanctions/screen?name=Gazprombank'
+
+# node state
+curl -s https://devnode.telegraphprotocol.com/api/miners/6479/validation
+curl -s https://devnode.telegraphprotocol.com/api/wasm/1582
+curl -s 'https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50&intent_id=CVE_LOOKUP_CVSS'
+
+# tests and builds
+npm run test:miner            # miner handlers
+npx tsx src/scripts/upload-evalpool.ts CVE_LOOKUP_CVSS --mine
+python3 evaluator/adapter-ref/score_packages.py --help
+```
+
+MCP: connect the Telegraph MCP server with the Anjoman API key (see `telegraph/mcp-evidence/README.md`) and call
+`telegraph_ask_miner` with `miner=truvian-filings`, `intent=REGULATORY_FILING_MONITOR_GENERAL`,
+`params={"entity":"Microsoft Corp. (MSFT) Form 10-Q","period":"2025-01-01 to 2025-12-31"}`.
