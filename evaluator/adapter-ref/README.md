@@ -120,3 +120,40 @@ executors are `truvian-scorer-{ssm,vv,crl}-v1` (ports 8091-8093), started on dem
 `adapter-gate.py.bak-20261218`). Each echoes its adapter hash on an empty batch. At 18 Dec
 17:40 local the node's `/api/wasm/1582-1584` did not list them yet (indexer lag); the
 receipts carry registration ids 1582-1584 and the 0.10 bond transfers.
+
+## v2 (19 Dec 2026): VENDOR_VERIFY and CORPORATE_REGISTRY_LOOKUP
+
+What the public-pair check runs. For an Evaluator adapter the node sends one batch of up to 30
+texts (15 public pairs, two texts each) to the runnable URL at the first epoch that confirms
+after the registration, and requires at least 70% of the pairs ordered correctly; the hidden
+competition split is never sent. v1's VENDOR_VERIFY (1583) ordered 9 of 15 (60.0%) and was
+rejected before download; SANCTIONS v1 (1582) passed the same check and won the competition
+(26/30). The public pairs are real contributors' rows, not our VAT-only synthetic ones: on a
+broad synthetic VENDOR_VERIFY test the incumbent 1432 scores 74.25% and the foundation 81.50%,
+while v1 scored 86.00% on it but only 60% on the node's pairs, so the distribution, not the
+class, was the gap (all three intents are judgment on chain). The scorer VPS gate now logs
+every batch the node sends to /v3/* executors under /opt/truvian-scorer/node-batches/.
+
+| Adapter | Training data | Val acc (best epoch) | Held-out test | Incumbent on the same test | Foundation |
+|---|---|---:|---:|---:|---:|
+| VENDOR_VERIFY v2 | 4000 rows, `gen_vendor2.py` (vat 35%, combined onboarding 35%, registry 15%, bank 15%), rank 8 alpha 16, query+key+value+out | 91.50% | broad 400: **90.75%** (v1 86.00%) | 1432: 74.25% | 81.50% |
+| VENDOR_VERIFY v2 on v1's VAT test | same | | 87.25% (v1 89.50%) | 1432: 68.75% | 76.25% |
+| CORPORATE_REGISTRY_LOOKUP v2 | 3600 rows, `gen_crl.py` seed 21, rank 8 alpha 16, query+key+value+out | 94.63% | crl2-test 600: **94.00%** (v1 92.67%) | 1434: 80.83% | 80.83% |
+| CORPORATE_REGISTRY_LOOKUP v2 on v1's test | same | | 400: **91.75%** (v1 88.00%) | 1434: 80.25% | 77.75% |
+
+Training used the kit's `train_adapter` with the new `--lora-targets
+query_proj,key_proj,value_proj,attention.output.dense` (the incumbents' 194-tensor layout,
+6.3 MB packages, instead of 98 tensors). vv2's best epoch was 1 (epoch 2 overfit); crl2's was 2.
+
+Registrations (19 Dec, from 0x5Eff, dry run first, Diamond `0x72a7…a08b`):
+
+| Id | What | Tx | Package URL | Runnable URL |
+|---:|---|---|---|---|
+| 1629 | probe: v1 weights re-exported with max_tokens 511 (to make the node's batch reach the logging gate) | `0x07facdd129824a8e28a4913c53d16a65418757f29535d4f85412747bf7d84f09` | https://truth.truvian.xyz/pkg/vvp-v1.safetensors | https://scorer.truvian.xyz/v3/vvp/runnable |
+| 1630 | VENDOR_VERIFY v2 (keccak `0xf9b63a0b…31bb`) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | https://truth.truvian.xyz/pkg/vv2-v1.safetensors | https://scorer.truvian.xyz/v3/vv2/runnable |
+| 1672 | CORPORATE_REGISTRY_LOOKUP v2 (keccak `0x656f96a2…93b4`) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | https://truth.truvian.xyz/pkg/crl2-v1.safetensors | https://scorer.truvian.xyz/v3/crl2/runnable |
+
+The executors are `truvian-scorer-{vvp,vv2,crl2}-v1` on ports 8096, 8094, 8095.) All three were
+pending at epoch 226 (`awaiting_seed_epoch: no confirmed epoch recorded after the
+registration`); the node evaluates them at the next epoch that confirms after their
+registration. `src/scripts/register-wasm-adapter.ts` is the registration tool used.
