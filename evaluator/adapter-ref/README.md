@@ -153,7 +153,8 @@ Registrations (19 Dec, from 0x5Eff, dry run first, Diamond `0x72a7…a08b`):
 | 1630 | VENDOR_VERIFY v2 (keccak `0xf9b63a0b…31bb`) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | https://truth.truvian.xyz/pkg/vv2-v1.safetensors | https://scorer.truvian.xyz/v3/vv2/runnable |
 | 1672 | CORPORATE_REGISTRY_LOOKUP v2 (keccak `0x656f96a2…93b4`) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | https://truth.truvian.xyz/pkg/crl2-v1.safetensors | https://scorer.truvian.xyz/v3/crl2/runnable |
 
-The executors are `truvian-scorer-{vvp,vv2,crl2}-v1` on ports 8096, 8094, 8095.) All three were
+The executors are `truvian-scorer-{vvp,vv2,crl2}-v1` on ports 8096, 8094, 8095. All three were
 pending at epoch 226 (`awaiting_seed_epoch: no confirmed epoch recorded after the
 registration`); the node evaluates them at the next epoch that confirms after their
-registration. `src/scripts/register-wasm-adapter.ts` is the registration tool used.
+registration (epoch 227 rolls over at 13:42 UTC on 19 Dec). `src/scripts/register-wasm-adapter.ts`
+is the registration tool used.

@@ -68,10 +68,15 @@ LoRA packages (lora-v2, F32) at `truth.truvian.xyz/pkg/{ssm,vv,crl}-v1.safetenso
 |---|---|---|---|
 | 1582 | `SANCTIONS_SCREENING_MATCH` | `0x9573f655daa9eef7d3b1a4e5400c1bc8ca0ba8591c9553fc95f8669d00443a31` | **champion** since epoch 220: won 26 of 30 pairs vs incumbent 1453's 22, score 0.8667 |
 | 1583 | `VENDOR_VERIFY` | `0x6c977b189650c1c45eb75e5c026dd86110b72011e03fbc4fc9bd2344344f265a` | rejected at the public-pair floor (9 of 15, 60%; needs 11); retrained and re-registered as 1630 |
-| 1584 | `CORPORATE_REGISTRY_LOOKUP` | `0x9154c23a0d858e360007efe515fddcb63abc22ffd73ac9291ed9b48ba86ef981` | lost on tie-break: tied incumbent 1434 at 0.90, then 27 of 30 vs 28; retrained v2 being registered |
+| 1584 | `CORPORATE_REGISTRY_LOOKUP` | `0x9154c23a0d858e360007efe515fddcb63abc22ffd73ac9291ed9b48ba86ef981` | lost on tie-break: tied incumbent 1434 at 0.90, then 27 of 30 vs 28; retrained and re-registered as 1672 |
+| 1629 | `VENDOR_VERIFY` (probe) | `0x07facdd129824a8e28a4913c53d16a65418757f29535d4f85412747bf7d84f09` | probe copy of vv1 to capture the node's public-pair batch; pending (`awaiting_seed_epoch` at 19 Dec 11:45 UTC) |
+| 1630 | `VENDOR_VERIFY` (v2) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | v2 trained on 4,000 mixed vendor pairs (VAT, onboarding, registry); held-out 90.75% vs v1 86.00%, foundation 81.50%, 1432 74.25%; pending (`awaiting_seed_epoch`) |
+| 1672 | `CORPORATE_REGISTRY_LOOKUP` (v2) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | v2 trained on 3,600 CRL pairs (seed 21); held-out 94.00% vs v1 92.67%, 1434 80.83%; pending (`awaiting_seed_epoch`) |
 
 Training ran on the local M5 Pro with the kit's trainer and `score_packages.py`; see `evaluator/adapter-ref/README.md`
 for the generators, the six reference styles, baselines against champions 1434, 1432 and 1453, and the result files.
+The v2 packages are at `truth.truvian.xyz/pkg/{vvp,vv2,crl2}-v1.safetensors`; epochs are 3 hours and the
+public-pair check for 1629/1630/1672 is expected at the 13:42 UTC rollover on 19 Dec.
 
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
 
