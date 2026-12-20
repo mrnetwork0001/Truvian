@@ -6,10 +6,10 @@ Wallet for every Part 2 registration and pool submission: `0x5Eff20c89f0D7abE9A5
 Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b` (checked against
 <https://anjoman.ai/docs/protocol/addresses-and-params> before each transaction). Node: <https://devnode.telegraphprotocol.com>.
 
-Everything below was done between 17 and 19 December 2026. Status lines say what the node reports; check
+Everything below was done between 17 and 20 December 2026. Status lines say what the node reports; check
 `/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
 
-## 1. Miners (six registrations, `truth.truvian.xyz`, code in `src/`)
+## 1. Miners (ten registrations, `truth.truvian.xyz`, code in `src/`)
 
 | Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status 19 Dec |
 |---|---|---|---|---|---|---|
@@ -19,8 +19,12 @@ Everything below was done between 17 and 19 December 2026. Status lines say what
 | 6478 | `truvian-scholar` | `ACADEMIC_SEARCH_GENERAL` | `src/academic/` | `telegraph/truvian-scholar-miner.yaml` (sha256 `660c6dc991e4d4bc2c2707a267133334faf6edf0fb1aec26ba688358dc21c3d6`) | `0x4d0d4f25aac929d0716329176c65a1a18ed71c13ac2499b10e9212c085868adb` | active; validated 5/5 |
 | 6479 | `truvian-filings` | `REGULATORY_FILING_MONITOR_GENERAL` | `src/filings/` | `telegraph/truvian-filings-miner.yaml` (sha256 `a96990396ac25a9ed1b024cea95c7b4b8970531200a7abda53582fd13b69e705`) | `0x0ca55b36a323c9539df30225a54b7c6f37f1f088228f9606aa043d720ef0ff8f`; updateMiner `0xa77d604e5eac763bce7d8e3771e92bc859cc1ce8725f5e8ff6e38d266d3de831` | active; validated 2/3 after the update |
 | 6480 | `truvian-macro` | `MACRO_ECONOMIC_INDICATOR_GENERAL` | `src/macro/` | `telegraph/truvian-macro-miner.yaml` (sha256 `deb9e83fc116ac82195f84859e0c9f81613b3bbdd60460a916bbad436b6c2bd4`) | `0xa5d99be98916c7ba77445cf9c8ebcd28e34e9bf0d1f849cb43caf0585370fe31`; updateMiner `0x269852552d369d7f6f8fffe4b57d6f59b83417939a32c84b593633b4e27fd657` | active; validated 3/5 after the update |
+| 6560 | `truvian-ssl` | `SSL_VERIFICATION_CERT` | `src/ssl/` | `telegraph/truvian-ssl-miner.yaml` (sha256 `d65b085c88e8d78378033dd6e2f46783f10925b4f5a0ab526899ea7e6d86ae52`) | `0x7766c13e1657c593d59f9cc98ebb0187ee25ce7183425d8babd4723414196366` | registered 20 Dec; pending validation |
+| 6561 | `truvian-dns` | `DNS_RECORD_LOOKUP_GENERAL` | `src/dns/` | `telegraph/truvian-dns-miner.yaml` (sha256 `01f617ec4a0f5bb0c17889c4d8868e6e331998606aa45efc231a2b52d5f8a86a`) | `0x2a7d63102be816bc9fce054e64f26cbc0ad274306572441c376551977c634de9` | registered 20 Dec; pending validation |
+| 6562 | `truvian-weather` | `WEATHER_FORECAST_VERIFY_GENERAL` | `src/weather/` | `telegraph/truvian-weather-miner.yaml` (sha256 `fa5fbb1b32755f68d5f36a5d77b2a808ab415feb09189c2f3c217bd780ba94d9`) | `0x9bf5ac68c082f9b6b9a20155f56e3aa076ff212ea9a91b64973af46675259cf5` | registered 20 Dec; pending validation |
+| 6563 | `truvian-emailsec` | `EMAIL_SECURITY_GENERAL` | `src/emailsec/` | `telegraph/truvian-emailsec-miner.yaml` (sha256 `16dbcd97b7e8758c370577d4a45ed11374463f52f0c47ebf60725709618e8fc1`) | `0x1e95659eb17ec613f7aa040ead5cec18a64a3f8aabe5dfdd227dab9c12d59f54` | registered 20 Dec; pending validation |
 
-Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<name>` (ports 8797–8800), proxied by
+Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<name>` (ports 8797–8804), proxied by
 `truth.truvian.xyz/<name>/`. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
@@ -32,6 +36,10 @@ Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<
 - **Academic search:** PubMed E-utilities and OpenAlex; study type, date window and peer review parsed from the question.
 - **Filings:** SEC EDGAR submissions and UK Companies House filing history, counted by form for a period.
 - **Macro:** World Bank WDI (unemployment, inflation, GDP growth, exports share, government debt); FRED for the US federal funds rate; US Treasury Fiscal Data for total public debt.
+- **SSL:** a live TLS handshake with the host on port 443, verified against the public trust store; the certificate is read even when invalid, so expired, self-signed, hostname-mismatch and untrusted verdicts name the issuer and expiry.
+- **DNS:** DNS-over-HTTPS (Cloudflare 1.1.1.1, Google 8.8.8.8 fallback) for A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV and PTR; `has_record` is NOERROR with at least one record of the requested type.
+- **Weather:** Open-Meteo historical weather (ERA5 reanalysis) for the recorded daily high, low, precipitation and condition at a place on a past date; Open-Meteo geocoding for the place, forecast-API past days as the fallback for the newest days.
+- **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`, DKIM selectors probed), with the SPF record, DMARC policy, MX hosts and DKIM selectors in every answer; `lookup_ok` is DNS status NOERROR.
 
 ## 2. Evaluation-pool material (542 rows, 12 batches, plus 1 truth source)
 
@@ -109,6 +117,10 @@ curl -s 'https://truth.truvian.xyz/cve/lookup?cve_id=CVE-2021-44228'
 curl -s 'https://truth.truvian.xyz/academic/search?query=randomized%20controlled%20trials%20of%20tirzepatide%20in%20type%202%20diabetes%20since%202022'
 curl -s 'https://truth.truvian.xyz/registry/company?company=Siemens%20AG&jurisdiction=DE'
 curl -s 'https://truth.truvian.xyz/sanctions/screen?name=Gazprombank'
+curl -s 'https://truth.truvian.xyz/ssl/verify?host=example.com'
+curl -s 'https://truth.truvian.xyz/dns/lookup?name=example.com&record_type=MX'
+curl -s 'https://truth.truvian.xyz/weather/verify?location=Lisbon&date=2026-12-15'
+curl -s 'https://truth.truvian.xyz/emailsec/check?domain=example.com&record_type=TXT'
 
 # node state
 curl -s https://devnode.telegraphprotocol.com/api/miners/6479/validation
