@@ -1,0 +1,139 @@
+version: "1"
+kind: miner
+slug: truvian-dns
+protocol: generic
+name: Truvian DNS (authoritative DNS record lookup over DNS-over-HTTPS)
+base_url: https://truth.truvian.xyz/dns
+description: >-
+  Resolves whether a domain name has a record of a given type, read live over
+  DNS-over-HTTPS from Cloudflare (1.1.1.1) with Google Public DNS (8.8.8.8) as
+  fallback. The record types served are A, AAAA, CNAME, MX, NS, TXT, SOA, CAA,
+  SRV and PTR. The scored field `has_record` is true when the resolver answers
+  NOERROR and the answer section holds at least one record of the requested
+  type; a name that does not exist (NXDOMAIN) or exists without a record of
+  that type is false. The answer gives the verdict first, then the records
+  themselves (for MX with priority, for TXT as published), the DNS status and
+  the resolver that answered. The name can be a domain ("example.com"), a URL
+  ("https://example.com/path", reduced to the host) or, for PTR, an IP address
+  (converted to its in-addr.arpa or ip6.arpa name). Record types are matched
+  case-insensitively and a phrase such as "MX record" or "TXT (SPF)" is read
+  as the type it names.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The name may be at most 300 characters.
+    param: name
+    property: length
+    value_num: 300
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /lookup
+    external_path: /lookup
+    method: GET
+    intents: [DNS_RECORD_LOOKUP_GENERAL]
+    description: >-
+      DNS_RECORD_LOOKUP_GENERAL. Pass ?name= (a domain name, URL or IP address
+      for PTR) and ?record_type= (A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV or
+      PTR). Returns has_record (true when the lookup returned NOERROR with at
+      least one record of that type), the records, the DNS status and the
+      resolver that answered. HTTP 400 for a missing name or an unknown record
+      type, 502 when neither DNS-over-HTTPS resolver answered.
+    params:
+      query:
+        required:
+          - name: name
+            type: string
+            intents: [DNS_RECORD_LOOKUP_GENERAL]
+            description: Domain name to look up, e.g. "example.com".
+          - name: record_type
+            type: string
+            intents: [DNS_RECORD_LOOKUP_GENERAL]
+            description: DNS record type, e.g. "MX" or "TXT" (A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR).
+
+input_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 300
+      description: Domain name to look up.
+    record_type:
+      type: string
+      description: DNS record type, e.g. MX or TXT.
+  required: [name, record_type]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first (Yes/No), then the records found or the DNS status, and the resolver used.
+    brief:
+      type: string
+      maxLength: 80
+    name:
+      type: string
+      description: The name looked up (lowercase, no trailing dot; an IP converted to its reverse name for PTR).
+    record_type:
+      type: string
+      enum: [A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR]
+    has_record:
+      type: boolean
+      description: Whether the DNS lookup returned at least one record of the requested type.
+    record_count:
+      type: integer
+    records:
+      type: array
+      items: { type: string }
+      description: The matching records as the resolver returned them (at most 25).
+    dns_status:
+      type: string
+      description: DNS response code, e.g. NOERROR or NXDOMAIN.
+    dns_status_code:
+      type: integer
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, name, record_type, has_record, records, dns_status]
+
+intent_mapping:
+  DNS_RECORD_LOOKUP_GENERAL:
+    endpoint: /lookup
+    input:
+      name:
+        from: name
+        how: The domain name as given.
+      record_type:
+        from: record_type
+        how: The DNS record type as given, e.g. "MX".
+    output:
+      name: { path: name }
+      record_type: { path: record_type }
+      has_record: { path: has_record }
+      records: { path: records }
+      dns_status: { path: dns_status }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - DNS_RECORD_LOOKUP_GENERAL

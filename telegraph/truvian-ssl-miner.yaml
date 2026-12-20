@@ -1,0 +1,139 @@
+version: "1"
+kind: miner
+slug: truvian-ssl
+protocol: generic
+name: Truvian SSL (live TLS certificate check for a hostname)
+base_url: https://truth.truvian.xyz/ssl
+description: >-
+  Checks whether a hostname's TLS certificate is currently valid and trusted by
+  making a real TLS handshake with the host on port 443 and reading the
+  certificate it serves. The verdict follows the intent's categories: valid
+  (the chain verifies against the public trust store and the hostname matches
+  the certificate), expired (the certificate is past its notAfter date),
+  self_signed, hostname_mismatch, untrusted (unknown or incomplete chain) and
+  unreachable (no TLS connection could be made). The answer names the issuing
+  certificate authority, the subject, the certificate's validity dates and the
+  days until it expires, and gives the boolean `valid` verdict first. The host
+  can be a bare hostname ("example.com"), a URL ("https://example.com/path")
+  or a host with a port ("example.com:8443"); a port other than 443 is used as
+  given. The certificate is read even when it is invalid, so an expired or
+  mismatched certificate still reports its issuer and expiry.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The host may be at most 300 characters.
+    param: host
+    property: length
+    value_num: 300
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /verify
+    external_path: /verify
+    method: GET
+    intents: [SSL_VERIFICATION_CERT]
+    description: >-
+      SSL_VERIFICATION_CERT. Pass ?host= (a hostname such as example.com, a URL
+      or host:port). Makes a live TLS handshake with the host, verifies the
+      certificate chain and hostname against the public trust store, and
+      returns valid (true/false), category (valid, expired, self_signed,
+      hostname_mismatch, untrusted or unreachable), the issuer, subject,
+      validity dates and days until expiry. HTTP 400 for a missing or malformed
+      host; an unreachable host answers valid=false, category=unreachable.
+    params:
+      query:
+        required:
+          - name: host
+            type: string
+            intents: [SSL_VERIFICATION_CERT]
+            description: The hostname to check, e.g. "example.com" (a URL or host:port is accepted too).
+
+input_schema:
+  type: object
+  properties:
+    host:
+      type: string
+      minLength: 1
+      maxLength: 300
+      description: Hostname, URL or host:port to check the TLS certificate of.
+  required: [host]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first (Yes/No), then the issuer, the validity dates and the days until expiry or the reason the certificate is not valid.
+    brief:
+      type: string
+      maxLength: 80
+    host:
+      type: string
+      description: The hostname checked.
+    port:
+      type: integer
+    valid:
+      type: boolean
+      description: Whether the certificate the host serves is valid and trusted.
+    category:
+      type: string
+      enum: [valid, expired, self_signed, hostname_mismatch, untrusted, unreachable]
+      description: The named certificate verdict.
+    issuer:
+      type: [string, "null"]
+      description: Certificate authority that issued the certificate.
+    subject:
+      type: [string, "null"]
+      description: Common name the certificate is issued to.
+    valid_from:
+      type: [string, "null"]
+      description: Start of the certificate validity period (ISO 8601).
+    valid_to:
+      type: [string, "null"]
+      description: Expiry date and time of the certificate (ISO 8601).
+    days_until_expiry:
+      type: [integer, "null"]
+      description: Days until the certificate expires, negative if expired; null when no certificate was served.
+    error:
+      type: [string, "null"]
+      description: Connection error when the host is unreachable.
+    source:
+      type: string
+  required: [answer, brief, host, valid, category, issuer, valid_to, days_until_expiry]
+
+intent_mapping:
+  SSL_VERIFICATION_CERT:
+    endpoint: /verify
+    input:
+      host:
+        from: host
+        how: The hostname as given, e.g. "example.com".
+    output:
+      host: { path: host }
+      valid: { path: valid }
+      issuer: { path: issuer }
+      valid_to: { path: valid_to }
+      days_until_expiry: { path: days_until_expiry }
+      category: { path: category }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - SSL_VERIFICATION_CERT
