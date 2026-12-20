@@ -28,6 +28,8 @@ export interface CertResult {
   brief: string;
   host: string;
   port: number;
+  /** The intent's scored field: whether the certificate is currently valid and trusted. */
+  certificate_valid: boolean;
   valid: boolean;
   category: CertCategory;
   issuer: string | null;
@@ -176,6 +178,7 @@ export async function checkCertificate(rawHost: string): Promise<CertResult> {
     brief: brief.slice(0, 80),
     host,
     port,
+    certificate_valid: valid,
     valid,
     category,
     issuer,

@@ -87,9 +87,12 @@ output_schema:
       description: The hostname checked.
     port:
       type: integer
+    certificate_valid:
+      type: boolean
+      description: Whether the certificate the host serves is valid and trusted (the scored field).
     valid:
       type: boolean
-      description: Whether the certificate the host serves is valid and trusted.
+      description: Alias of certificate_valid.
     category:
       type: string
       enum: [valid, expired, self_signed, hostname_mismatch, untrusted, unreachable]
@@ -114,7 +117,7 @@ output_schema:
       description: Connection error when the host is unreachable.
     source:
       type: string
-  required: [answer, brief, host, valid, category, issuer, valid_to, days_until_expiry]
+  required: [answer, brief, host, certificate_valid, valid, category, issuer, valid_to, days_until_expiry]
 
 intent_mapping:
   SSL_VERIFICATION_CERT:
@@ -124,12 +127,7 @@ intent_mapping:
         from: host
         how: The hostname as given, e.g. "example.com".
     output:
-      host: { path: host }
-      valid: { path: valid }
-      issuer: { path: issuer }
-      valid_to: { path: valid_to }
-      days_until_expiry: { path: days_until_expiry }
-      category: { path: category }
+      certificate_valid: { path: certificate_valid }
 
 semantics:
   signal_mapping:
