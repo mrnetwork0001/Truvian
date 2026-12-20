@@ -41,6 +41,29 @@ the record:
 - **VENDOR_VERIFY_GENERAL, `vendor=Tesco PLC`, `vat_number=GB220430257`:** the node answered 500, the miner 422 `UNSUPPORTED`: UK VAT numbers are checked by HMRC, whose API needs an authorised application; only Northern Ireland (XI) numbers are in VIES. A gap for UK vendor checks.
 - **MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=inflation`:** the node's request schema for the intent allows only `indicator=unemployment rate`, so a structured ask for any other macro series is refused at the node. The miner serves them when called directly at `truth.truvian.xyz/macro/indicator`.
 
+## 20 December 2026 (epoch 234)
+
+Third UTC date, new inputs again, one ask to each of seven active Truvian miners: the five
+from 18-19 December plus the SSL and DNS miners registered on 20 December (6560, 6561), whose
+first paid asks these are.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | SSL_VERIFICATION_CERT, "Is the TLS certificate for www.ecb.europa.eu currently valid and trusted?" | 6560 truvian-ssl | `certificate_valid: true` (Sectigo Limited, valid to 2027-02-15, 57 days left; live TLS handshake) | $0.01 | `0x435de90c7266ed32e3a49047e9110c281f7690351082ab20734f875e00a48ca4` |
+| `telegraph_ask_miner` | DNS_RECORD_LOOKUP_GENERAL, "What MX records does bundesbank.de have?" | 6561 truvian-dns | `has_record: true`, 2 MX records (10 cluster4.eu.messagelabs.com., 20 cluster4a.eu.messagelabs.com.), Cloudflare DoH, NOERROR | $0.01 | `0x5706e25307019ef1d0f9d19d7c89b58f4d90efadffe8674d861126ac84091c05` |
+| `telegraph_ask_miner` | SANCTIONS_SCREENING_MATCH_GENERAL, "Is the company Sovcomflot on any official sanctions list?" | 6390 truvian-sanctions-truth | `matched: true`, OFAC SDN 34741 and UK Sanctions List RUS1097 (listed as PAO SOVCOMFLOT) | $0.01 | `0x5c2aaca9607d5e18bf1dcd3bdef1df471f6fd71e501cd7b26b20b186fd9e8789` |
+| `telegraph_ask_miner` | ACADEMIC_SEARCH_GENERAL, "Find systematic reviews on air pollution and childhood asthma published since 2022." | 6478 truvian-scholar | `total_matches: 20` in PubMed, systematic reviews, 2022-01-01 to 2026-12-20, peer reviewed; top 8 titles and DOIs | $0.01 | `0xb450892d55d415371b0a55058497056261b3e53f66bcab4a2f9cfbb789da8570` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, "How many 8-K filings did NVIDIA file with the SEC between 2026-10-01 and 2026-12-15?" | 6479 truvian-filings | `filing_count: 28` (all forms: 15 Form 4, 4 Form 144, 4 8-K, 1 10-Q, 1 NT 10-Q, 1 Form 3), each with its EDGAR URL | $0.01 | `0xacaa4eee27636ea949d59a6b11e0e6464b1b937d09c87af65dd84d28af2620c4` |
+| `telegraph_ask_miner` | MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=unemployment rate`, `country=Spain`, `year=2023` | 6480 truvian-macro | `rate_pct: 12.179` (World Bank SL.UEM.TOTL.ZS, updated 2026-12-16) | $0.01 | `0xb50cd3fca01e01fe9bdec166342d480da4c0131f108157e27a03a34d7108d3e2` |
+
+Findings from these asks, both passed to the miners' fixes the same day:
+
+- **Filings:** the question asked for 8-K filings only; the miner counted every form (28) and
+  listed the four 8-Ks among them. The form filter in a free-text question was not applied.
+- **Registry:** "Is Equinor ASA an active company in the Norwegian register…" was refused
+  before payment with the miner's 400 `INVALID_INPUT` ("Norwegian" is not a recognised
+  jurisdiction): the miner took a country name or ISO code but not a demonym.
+
 ### Findings from the ranked asks
 
 Reproducible with the same requests:
