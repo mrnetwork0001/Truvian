@@ -117,6 +117,17 @@ const DESIGNS: Array<{ pt: string; one: string; many: string }> = [
 ];
 
 interface Cell { mesh: string; topic: string; ta: string; year: number; d: (typeof DESIGNS)[number] }
+// EXCLUDE="a.manifest.local,b.manifest.local": cells and PMIDs an earlier batch used are skipped.
+const EXCL_CELLS = new Set<string>();
+const EXCL_PMIDS = new Set<string>();
+for (const f of (process.env.EXCLUDE ?? '').split(',').filter(Boolean)) {
+  const { readFileSync } = await import('node:fs');
+  const lines = readFileSync(f, 'utf8').trim().split('\n');
+  for (const m of JSON.parse(lines[lines.length - 1]!) as Array<{ topic: string; journal: string; year: number; design: string; pmids: string[] }>) {
+    EXCL_CELLS.add(`${m.topic}|${m.journal}|${m.year}|${m.design}`);
+    for (const p of m.pmids) EXCL_PMIDS.add(p);
+  }
+}
 const cells: Cell[] = [];
 for (const [mesh, topic, special] of TOPICS) {
   for (const ta of [...special, ...GENERAL]) {
@@ -140,12 +151,14 @@ let tried = 0;
 for (const c of cells) {
   if (found.length >= WANT) break;
   if ((perJournal.get(c.ta) ?? 0) >= 3 || (perTopic.get(c.mesh) ?? 0) >= 2) continue;
+  if (EXCL_CELLS.has(`${c.topic}|${c.ta}|${c.year}|${c.d.pt}`)) continue;
   tried++;
   try {
     const major = await esearch(term(c, 'majr'));
     if (major.count < 1 || major.count > 3) continue;
     const any = await esearch(term(c, 'mh'));
     if (any.count !== major.count || [...any.ids].sort().join() !== [...major.ids].sort().join()) continue;
+    if (major.ids.some((id) => EXCL_PMIDS.has(id))) continue;
     const papers = await esummary(major.ids);
     if (papers.some((p) => !p.doi || yearOf(p.pubdate) !== String(c.year) || (p.epubdate && yearOf(p.epubdate) !== String(c.year)))) continue;
     let ok = true;
@@ -198,6 +211,23 @@ const SCENARIOS = [
   'A patient-advocacy group asked us for the published evidence.',
   'I teach evidence-based medicine and need a worked example.',
 ] as const;
+// SCEN=3: scenario sentences no earlier batch used, so no prompt repeats one with only the topic changed.
+const SCENARIOS_3 = [
+  'A hospital pharmacist is updating a drug-information leaflet.',
+  'Our health-technology assessment unit is scoping a new appraisal.',
+  'A clinical nurse specialist is preparing a teaching session for the ward.',
+  'A science journalist is writing an explainer and wants the primary sources.',
+  'A medical student is preparing for a critical-appraisal exam.',
+  "A charity's research committee is reviewing what has already been published.",
+  'A payer\'s medical director asked for the trial evidence behind a coverage decision.',
+  'Our quality-improvement team is benchmarking practice against published research.',
+  'A peer reviewer wants to check whether a manuscript cites the relevant earlier work.',
+  'A pharmaceutical medical-affairs team is building a literature tracker.',
+  'A guideline methodologist is checking the search results of a working group.',
+  'A public-health registrar is preparing a briefing for the director.',
+] as const;
+const SCEN = process.env.SCEN === '3' ? SCENARIOS_3 : SCENARIOS;
+
 const SET_ASKS = [
   'Which {many} on {topic} did {journal} publish in {year}? Give titles and DOIs.',
   'List the peer-reviewed {many} about {topic} that appeared in {journal} in {year}, with DOIs.',
@@ -230,13 +260,13 @@ for (const [i, f] of found.entries()) {
   const avoid = new Set((process.env.AVOID ?? '').split(',').filter(Boolean));
   let s = 0, q = 0;
   for (let k = 0; k < 500; k++) {
-    s = h(`${salt}s${i}.${k}`)[0]! % SCENARIOS.length;
+    s = h(`${salt}s${i}.${k}`)[0]! % SCEN.length;
     q = h(`${salt}q${i}.${k}`)[0]! % (item ? ITEM_ASKS.length : SET_ASKS.length);
     if (!used.has(`${item}${s}.${q}`) && !avoid.has(`${item}:${s}:${q}`)) break;
   }
   used.add(`${item}${s}.${q}`);
   const fill = (t: string) => t.replace('{many}', c.d.many).replace('{one}', c.d.one).replace('{topic}', c.topic).replace('{journal}', journal).replace('{year}', String(c.year)).replace('{author}', papers[0]!.first);
-  const prompt = `${SCENARIOS[s]} ${fill(item ? ITEM_ASKS[q]! : SET_ASKS[q]!)}`;
+  const prompt = `${SCEN[s]} ${fill(item ? ITEM_ASKS[q]! : SET_ASKS[q]!)}`;
   const crit = `PubMed: publication type ${c.d.pt}, MeSH heading "${c.mesh}", journal ${c.ta}, published ${c.year} in print and online`;
 
   let truth: string, chosen: string, rejected: string, mistake: string;

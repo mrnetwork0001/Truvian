@@ -6,8 +6,9 @@ sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
 [`build-sanctions-pool.ts`](../../src/scripts/build-sanctions-pool.ts),
 [`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts),
 [`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts),
-[`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts) and
-[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) (all in `src/scripts/`),
+[`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts),
+[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) and
+[`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -326,3 +327,159 @@ similar to a Batch 7 prompt, were dropped before upload (13 of 42).
 
 Meta-analyses 20, randomised controlled trials 9. Closest prompt pair: 77%
 similar; closest to Batch 7: 79%.
+
+## Third round, 20 Dec 2026: shared checks
+
+Every batch below was built with scenario sentences no earlier batch of ours used, then passed
+through one post-check before upload (kept with the rows' manifests, git-ignored):
+
+- no prompt is 80% or more similar (Python `difflib`) to any earlier prompt of ours for the intent,
+  or to another prompt of the batch (the pool's limit is 85%);
+- no case repeats an earlier batch (excluded by id, VAT number, CVE, cell, issuer and period or
+  country and year), and no row names an entity, identifier or country-year that the node's
+  validator asked our miners about (read from the scorer server's access log for that miner's route);
+- every row's answer was asked again of the live miner at `truth.truvian.xyz` and had to agree:
+  registry status and identifier (`/registry/company`), the screening verdict and listed record
+  (`/sanctions/screen`), the score, version and KEV flag (`/cve/lookup`, only answers the miner read
+  from NVD count), the filing count (`/filings/monitor`), the rate (`/macro/indicator`), and for
+  academic search each paper of the set, found by its PubMed title with the same DOI
+  (`/academic/search`).
+
+## Batch 13: `VENDOR_VERIFY_GENERAL` (third batch), 20 Dec 2026
+
+54 rows, all **admitted**, **attested**, body sha256 `46659e9c…bf2d3c`. Built by the new
+[`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts): the
+onboarding shapes of the intent besides a bare VAT check, every truth read from the raw record
+(GLEIF API, recherche-entreprises / INSEE Sirene, the Brønnøysund API, EU VIES) and matched by
+the live registry miner.
+
+| Group | Rows | The worse answer |
+|---|---:|---|
+| GLEIF registry verdict, active entity with an issued LEI | 9 | another entity's LEI (5), or the wrong jurisdiction (4) |
+| GLEIF registry verdict, active entity whose LEI has lapsed | 9 | "the LEI is valid and current" |
+| GLEIF registry verdict, inactive entity (LEI retired) | 9 | "registered" because the LEI record exists |
+| (GLEIF rows cover 15 countries, including the Delaware, Quebec and British Columbia sub-jurisdictions) | | |
+| Combined onboarding verdict, France (Sirene + VIES): approve; wrong check key; another company's number; ceased company | 4 + 4 + 3 + 4 | approve instead of hold or reject, or hold instead of approve |
+| Combined onboarding verdict, Norway (Brønnøysund + VAT register): approve; not VAT-registered; bankrupt | 4 + 4 + 4 | "valid" for a company outside the VAT register, approve for a bankrupt company, or "VIES cannot confirm it" |
+
+Closest prompt pair: 74% similar; closest to Batches 2 and 8: 53%.
+
+## Batch 14: `SANCTIONS_SCREENING_MATCH_GENERAL` (second batch), 20 Dec 2026
+
+48 rows, all **admitted**, **attested**, body sha256 `34861927…ec09c5e`. Built by
+[`build-sanctions-pool.ts`](../../src/scripts/build-sanctions-pool.ts) with `SCEN=2` (new name,
+address and vessel scenarios, other near-miss given names) and `EXCLUDE` (every query and listed
+record of Batch 3) plus the validator's screening asks. Same lists as the miner reads (OFAC SDN and
+non-SDN, UN, UK); every verdict and listed id matched the live sanctions miner.
+
+| Group | Rows |
+|---|---:|
+| Listed person asked in natural order (OFAC 8, UN 4, UK 4) | 16 |
+| Listed entity | 8 |
+| Crypto address OFAC lists | 8 |
+| Listed surname with another given name: no match | 8 |
+| Entity asked by a strong a.k.a. | 4 |
+| Listed vessel | 4 |
+
+Closest prompt pair: 75% similar; closest to Batch 3: 72%.
+
+## Batch 15: `ACADEMIC_SEARCH_GENERAL` (third batch), 20 Dec 2026
+
+38 rows, all **admitted**, **attested**, body sha256 `1eb5666f…a7af55`. Built by
+[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) with `SCEN=3` and `EXCLUDE`
+(every cell and PMID of Batches 7 and 12), with the same PubMed and OpenAlex checks. Every paper
+of every set was found by the live academic miner, by title, with the same DOI.
+
+| Worse answer | Rows |
+|---|---:|
+| A paper of another design from the same journal, topic and year | 21 |
+| Another paper by the same first author (known-item ask) | 11 |
+| A paper from the next year | 4 |
+| A trial left out | 2 |
+
+Meta-analyses 22, randomised controlled trials 16. Closest prompt pair: 76% similar; closest to
+earlier batches: 77%.
+
+## Batch 16: `MACRO_ECONOMIC_INDICATOR_GENERAL` (third batch), 20 Dec 2026
+
+29 rows, all **admitted**, **attested**, body sha256 `b444c57b…fc59e461`. Built by
+[`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts) with `SCEN=3` and
+`EXCLUDE_KEYS` (every country-year of Batches 5 and 10, the three no-series countries already
+used, and the validator's unemployment asks), from the WDI bulk files of 16 Dec 2026. All 29 were
+then answered by the live macro miner with the same value (the 7 no-value rows with no value).
+
+| Group | Rows |
+|---|---:|
+| Asked year differs from the year before | 8 |
+| Youth unemployment (15-24) given as the total | 6 |
+| Region or group | 5 |
+| Year before the modeled series starts in 1991 | 4 |
+| National estimate differs from the modeled ILO value | 3 |
+| Country with no modeled series (San Marino, Palau, the Marshall Islands) | 3 |
+
+Closest prompt pair: 77% similar; closest to earlier batches: 77%.
+
+## Batch 17: `CORPORATE_REGISTRY_LOOKUP_GENERAL` (second batch), 20 Dec 2026
+
+57 rows, all **admitted**, **attested**, body sha256 `037f7f40…b13fc0`. Built by
+[`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts) with `VARIANT=2`: 24 new
+scenario sentences, other search words, result pages and deletion days, Czech (ARES) and Finnish
+(PRH) groups, and `EXCLUDE` (every company of Batch 1). Every row's status and identifier matched
+the live registry miner (42 not active, 15 active).
+
+| Group | Rows |
+|---|---:|
+| Norway: being wound up 6, deleted 6, bankrupt 3, similar-name trap 3 | 18 |
+| France: ceased 6, active 3 | 9 |
+| Switzerland: deleted or in liquidation 6, active 3 | 9 |
+| United Kingdom: dissolved 6, in liquidation 3, active 3 | 12 |
+| Finland: deregistered, bankrupt or in liquidation 3, active 3 | 6 |
+| Czechia: active | 3 |
+
+Worse answers: an inactive company called active (23), an existing company reported missing (24),
+an active one called dissolved (7), a similarly named entity (3). Closest prompt pair: 78%;
+closest to Batch 1: 79%.
+
+## Batch 18: `REGULATORY_FILING_MONITOR_GENERAL` (third batch), 20 Dec 2026
+
+60 rows, all **admitted**, **attested**, body sha256 `30b5ec7e…a8193e1`. Built by
+[`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts) with `CASES=3`: 46 other SEC
+issuers (8 foreign) and 25 other Companies House companies, none used by Batches 6 or 11 or asked
+by the validator, with their own scenario sentences. Counts from the raw EDGAR and Companies House
+histories, kept only when the filings miner agreed at build time and again live.
+
+| Group | Rows |
+|---|---:|
+| SEC Form 8-K | 13 |
+| SEC Form 10-Q | 10 |
+| SEC Form 10-K and 20-F | 11 |
+| SEC Form 4 in one month | 4 |
+| SEC Form 6-K | 3 |
+| Companies House confirmation statements, accounts, officer filings and all filings | 19 |
+
+Mistakes: every form counted (38), the neighbouring period (19), one 10-Q per quarter (2), two
+filings a year (1). Closest prompt pair: 80%; closest to earlier batches: 80%.
+
+## Batch 19: `CVE_LOOKUP_CVSS` (third batch), 20 Dec 2026
+
+39 rows, all **admitted**, **attested**, body sha256 `7fc7d7ea…d6d67d701`. Built by
+[`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts) with `SCEN=3` and `EXCLUDE_IDS` (every
+CVE of Batches 4 and 9 and the four the validator asked about); a publication window NVD does not
+answer in time is now skipped rather than fatal. Each score was found again in a raw NVD or CVE.org
+read, then matched by the live CVE miner from NVD. The miner caches answers for 6 hours, including
+its CVE.org fallback when NVD rate-limits it, so a cached fallback was asked again under the ID's
+other accepted spellings (`CVE2008-6642`, `CVE-20086642`); 3 CVEs the miner could not read from NVD
+in time were left out. The batch keeps our share of the intent's pool under half (124 of 266).
+
+| Group | Rows |
+|---|---:|
+| In CISA's KEV catalog | 8 |
+| NVD's v3.x score differs from the CNA's | 7 |
+| Scored only by the CNA | 6 |
+| Only a CVSS v2 score | 5 |
+| v3.x score next to a different v2 score | 4 |
+| One clear score | 3 |
+| ID rejected by its CNA | 3 |
+| ID in neither NVD nor CVE.org | 3 |
+
+Closest prompt pair: 79% similar; closest to earlier batches: 76%.

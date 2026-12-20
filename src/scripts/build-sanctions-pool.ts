@@ -47,6 +47,19 @@ const hitsEntry = (q: string, e: Entry) => screen(q).matches.some((m) => m.id ==
 
 const cases: Case[] = [];
 const used = new Set<string>();
+// SCEN=2: batch 2 uses its own scenario sentences, near-miss given names and register page.
+const V2 = process.env.SCEN === '2';
+// EXCLUDE="<manifest>,...": queries and list records an earlier batch used; EXCLUDE_QUERIES="a|b":
+// queries a validator sent; none is asked again.
+for (const f of (process.env.EXCLUDE ?? '').split(',').filter(Boolean)) {
+  const { readFileSync } = await import('node:fs');
+  const lines = readFileSync(f, 'utf8').trim().split('\n');
+  for (const m of JSON.parse(lines[lines.length - 1]!) as Array<{ query: string; list?: string; id?: string }>) {
+    used.add(m.query.toLowerCase());
+    if (m.list && m.id) used.add(`${m.list}:${m.id}`);
+  }
+}
+for (const q of (process.env.EXCLUDE_QUERIES ?? '').split('|').map((x) => x.trim()).filter(Boolean)) used.add(q.toLowerCase());
 function take(kind: Kind, group: string, pool: Entry[], n: number, query: (e: Entry) => string | null, ok: (q: string, e: Entry) => boolean) {
   let got = 0;
   for (const e of byHash(pool, (x) => `${x.list}:${x.id}`)) {
@@ -74,7 +87,9 @@ take('listed_address', 'crypto address', all.filter((e) => e.addresses.length), 
   (e) => byHash(e.addresses.filter((a) => a.length >= 26 && a.length <= 64), (a) => a)[0] ?? null, hitsEntry);
 
 // Near misses: a listed person's surname with a different common given name, screened as no match.
-const GIVEN = ['Daniel', 'Laura', 'Martin', 'Sofia', 'Peter', 'Elena', 'Thomas', 'Clara', 'Lucas', 'Anna', 'Jonas', 'Marta'];
+const GIVEN = V2
+  ? ['Oliver', 'Hannah', 'Felix', 'Julia', 'Simon', 'Nora', 'Victor', 'Ingrid', 'Paul', 'Lena', 'Henrik', 'Rosa']
+  : ['Daniel', 'Laura', 'Martin', 'Sofia', 'Peter', 'Elena', 'Thomas', 'Clara', 'Lucas', 'Anna', 'Jonas', 'Marta'];
 let gi = 0;
 for (const e of byHash(people('OFAC_SDN').concat(people('UK')), (x) => `near:${x.list}:${x.id}`)) {
   if (cases.filter((c) => c.kind === 'near_miss').length >= PER) break;
@@ -96,15 +111,15 @@ for (const e of byHash(people('OFAC_SDN').concat(people('UK')), (x) => `near:${x
 }
 
 // Real companies on no list: active Norwegian AS from the Brønnøysund register.
-const brreg = await fetch('https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&konkurs=false&registrertIMvaregisteret=true&size=60&page=120', { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30_000) }).then((r) => r.json()) as any;
+const brreg = await fetch(`https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&konkurs=false&registrertIMvaregisteret=true&size=60&page=${V2 ? 260 : 120}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30_000) }).then((r) => r.json()) as any;
 for (const c of byHash<any>(brreg?._embedded?.enheter ?? [], (x) => String(x.organisasjonsnummer))) {
   if (cases.filter((x) => x.kind === 'clean_company').length >= Math.ceil(PER / 2) + 2) break;
   const q = String(c.navn);
-  if (words(q) < 2 || screen(q).matched) continue;
+  if (words(q) < 2 || screen(q).matched || used.has(q.toLowerCase())) continue;
   cases.push({ query: q, kind: 'clean_company', group: 'company on no list' });
 }
 
-if (!screen('Tornado Cash').matched) cases.push({ query: 'Tornado Cash', kind: 'delisted', group: 'delisted (Tornado Cash)' });
+if (!used.has('tornado cash') && !screen('Tornado Cash').matched) cases.push({ query: 'Tornado Cash', kind: 'delisted', group: 'delisted (Tornado Cash)' });
 
 // ------------------------------------------------------------------ wording
 
@@ -152,6 +167,39 @@ const ASKS = [
 ] as const;
 const ADDRESS_ASKS = ['Is this address on a sanctions list?', 'Screen the address against the sanctions lists.', 'Is the wallet sanctioned?', 'Should we block this address?', 'Does any sanctions list include this wallet?'] as const;
 
+const NAME_SCENARIOS_2 = [
+  'A charity grant is about to be paid to a field partner called {q}.',
+  'Our correspondent bank asked about a remitter named {q}.',
+  'A crowdfunding campaign was set up by {q}.',
+  'An art dealer wants to sell a painting on behalf of {q}.',
+  'A yacht-management company lists its client as {q}.',
+  'A law firm was asked to open a client account for {q}.',
+  'A private-jet operator received a booking for {q}.',
+  'A university received a large gift pledged by {q}.',
+  'A commodity trader named {q} wants to buy fertiliser from us.',
+  'An app developer account was opened by {q}.',
+  'A crypto exchange customer completed verification as {q}.',
+  'Our leasing desk received an equipment-finance request from {q}.',
+  'A hotel group is hosting a conference booked by {q}.',
+  'A defence-parts distributor was approached by a buyer called {q}.',
+  'A wealth manager is onboarding a new client, {q}.',
+  'A telecoms reseller signed up a business customer named {q}.',
+] as const;
+const ADDRESS_SCENARIOS_2 = [
+  'A payment processor received stablecoins from {q}.',
+  'A DeFi front end is asked to serve the wallet {q}.',
+  'Our custody team traced incoming funds to {q}.',
+  'A merchant asked to be paid out to the wallet {q}.',
+  'An NFT marketplace sale settled from {q}.',
+] as const;
+const VESSEL_SCENARIOS_2 = [
+  'A ship-repair yard was asked to dry-dock the vessel {q}.',
+  'A cargo surveyor was hired to inspect the vessel {q}.',
+  'A classification society received a survey request for the vessel {q}.',
+  'A commodity buyer was offered a cargo loaded on the vessel {q}.',
+  'A crewing agency was asked to staff the vessel {q}.',
+] as const;
+
 /** Each kind of case draws (scenario, ask) pairs from its own templates; no pair is used twice. */
 function pairs(scen: readonly string[], asks: readonly string[], tag: string): Array<[string, string]> {
   const out: Array<[string, string]> = [];
@@ -159,9 +207,9 @@ function pairs(scen: readonly string[], asks: readonly string[], tag: string): A
   return byHash(out, (p) => `${tag}:${p.join('|')}`);
 }
 const POOLS = {
-  name: pairs(NAME_SCENARIOS, ASKS, 'name'),
-  address: pairs(ADDRESS_SCENARIOS, ADDRESS_ASKS, 'address'),
-  vessel: pairs(VESSEL_SCENARIOS, ASKS.filter((a) => !a.includes('name')), 'vessel'),
+  name: pairs(V2 ? NAME_SCENARIOS_2 : NAME_SCENARIOS, ASKS, 'name'),
+  address: pairs(V2 ? ADDRESS_SCENARIOS_2 : ADDRESS_SCENARIOS, ADDRESS_ASKS, 'address'),
+  vessel: pairs(V2 ? VESSEL_SCENARIOS_2 : VESSEL_SCENARIOS, ASKS.filter((a) => !a.includes('name')), 'vessel'),
 };
 
 // ------------------------------------------------------------------ rows

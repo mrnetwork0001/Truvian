@@ -105,6 +105,11 @@ const AGGREGATES: Array<[string, string, string]> = [
   ['Latin America & Caribbean', 'LCN', 'BRA'], ['South Asia', 'SAS', 'IND'], ['the OECD members', 'OED', 'USA'], ['the Arab World', 'ARB', 'EGY'],
 ];
 
+// EXCLUDE_KEYS="DEU:2003,AND:*,...": country-year pairs (or whole countries) an earlier batch or a
+// validator ask already used; skipped here so no question repeats.
+const EXCL = new Set((process.env.EXCLUDE_KEYS ?? '').split(',').map((x) => x.trim()).filter(Boolean));
+const excluded = (iso3: string, year: number) => EXCL.has(`${iso3}:${year}`) || EXCL.has(`${iso3}:*`);
+
 interface Case { kind: Kind; country: string; year: number; iso3: string; name: string; value: number | null; wrong: number | null; answer: string; url: string; updated: string; miner?: string }
 const cases: Case[] = [];
 const have = (k: Kind) => cases.filter((c) => c.kind === k).length;
@@ -127,6 +132,7 @@ for (const [n, [country, iso3]] of byHash(COUNTRIES, (x) => x[0]).entries()) {
   // National estimates in the current WDI release equal the modeled value for recent years and
   // differ for older ones, so national cases look at 1995-2004 and the others at 1995-2024.
   const year = want === 'pre1991' ? 1980 + (parseInt(h(country).slice(0, 4), 16) % 11) : want === 'national' ? 1995 + (parseInt(h(country).slice(4, 8), 16) % 10) : 1995 + (parseInt(h(country).slice(0, 4), 16) % 30); // 1995-2024
+  if (excluded(iso3, year)) { console.error(`skip ${country} ${year}: used before`); continue; }
   const v = val(TOTAL, iso3, year);
   const base = { country, year, iso3, name, url: urlOf(iso3), updated: TOTAL.updated };
   if (want === 'pre1991') {
@@ -157,6 +163,7 @@ for (const [n, [country, iso3]] of byHash(COUNTRIES, (x) => x[0]).entries()) {
 for (const [country, iso3] of NO_SERIES) {
   if (have('no_series') >= QUOTA.no_series) break;
   const year = 2015 + (parseInt(h(country).slice(0, 4), 16) % 9);
+  if (excluded(iso3, year)) { console.error(`skip ${country}: used before`); continue; }
   const name = TOTAL.names.get(iso3);
   if (!name) { console.error(`skip ${country}: not in the file`); continue; }
   if ((TOTAL.rows.get(iso3)?.size ?? 0) > 0) { console.error(`skip ${country}: has a series`); continue; }
@@ -166,6 +173,7 @@ for (const [country, iso3] of NO_SERIES) {
 for (const [agg, iso3, member] of byHash(AGGREGATES, (x) => x[0])) {
   if (have('aggregate') >= QUOTA.aggregate) break;
   const year = 2000 + (parseInt(h(agg).slice(0, 4), 16) % 25);
+  if (excluded(iso3, year)) { console.error(`skip ${agg} ${year}: used before`); continue; }
   const v = val(TOTAL, iso3, year);
   const m = val(TOTAL, member, year);
   if (v == null || m == null || Math.abs(m - v) < 0.3) { console.error(`skip ${agg} ${year}: no value or member too close`); continue; }
@@ -232,6 +240,23 @@ const SCENARIOS = [
   'A trade-union newsletter recalls the labour market in {country} in {year}.',
 ] as const;
 
+// SCEN=3: scenario sentences no earlier batch used, so no prompt repeats one with only the country changed.
+const SCENARIOS_3 = [
+  'A development bank\'s country strategy paper on {country} reviews the labour market in {year}.',
+  'A consultancy pitch deck for a client entering {country} quotes {year} labour statistics.',
+  'An insurance actuary modelling unemployment cover in {country} needs the {year} rate.',
+  'A high-school economics project compares {country} in {year} with its neighbours.',
+  'A documentary script on {country} mentions how many people were out of work in {year}.',
+  'A rating agency\'s back-test for {country} uses {year} as a stress year.',
+  'A diaspora remittances study looks at {country} in {year}.',
+  'A labour-economics seminar paper uses {country} in {year} as a case study.',
+  'An embassy trade officer is briefing exporters on {country} as it was in {year}.',
+  'A microfinance lender\'s portfolio review for {country} goes back to {year}.',
+  'A parliamentary research note on {country} cites the jobless rate in {year}.',
+  'A comparative-politics dataset needs {country}\'s {year} labour-market figure.',
+] as const;
+const SCEN = process.env.SCEN === '3' ? SCENARIOS_3 : SCENARIOS;
+
 const ASKS = [
   'What was the unemployment rate (% of the total labour force) that year?',
   'What unemployment rate does the World Bank give for that country and year?',
@@ -243,7 +268,7 @@ const ASKS = [
 
 function combos(): Array<[number, number]> {
   const all: Array<[number, number]> = [];
-  for (let i = 0; i < SCENARIOS.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
+  for (let i = 0; i < SCEN.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
   // AVOID="macro-batch1:33,...": the (scenario, ask) pairs an earlier batch used, so a second batch
   // never repeats a wording with only the country or year changed (the pool rejects 85% similarity).
   const hh = (salt: string, x: string) => createHash('sha256').update(`${salt}|${x}`).digest('hex');
@@ -279,7 +304,7 @@ const counts: Record<string, number> = {};
 const manifest: unknown[] = [];
 for (const [i, c] of cases.entries()) {
   const [s, q] = free[i]!;
-  const prompt = `${SCENARIOS[s]!.replaceAll('{country}', c.country).replaceAll('{year}', String(c.year))} ${ASKS[q]!}`;
+  const prompt = `${SCEN[s]!.replaceAll('{country}', c.country).replaceAll('{year}', String(c.year))} ${ASKS[q]!}`;
   process.stdout.write(`${JSON.stringify({
     prompt, truth: truthOf(c), chosen: chosenOf(c), rejected: rejectedOf(c), label_kind: 'preference_pair', intent_id: 'MACRO_ECONOMIC_INDICATOR_GENERAL',
     provenance: { source_kind: 'official_statistics', source_url: c.url },

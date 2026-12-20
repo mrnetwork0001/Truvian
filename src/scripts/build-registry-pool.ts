@@ -15,7 +15,11 @@
  */
 import { createHash } from 'node:crypto';
 import { compareNames, coreKey, countryName } from '../registry/names.js';
-import { brregByName, brregRecord, companiesHouseById, sireneRecord, zefixRecord, type RegistryRecord } from '../registry/sources.js';
+import { aresByName, brregByName, brregRecord, companiesHouseById, prh, sireneRecord, zefixRecord, type RegistryRecord } from '../registry/sources.js';
+
+// VARIANT=2 (batch 2): other result pages, search words, update days and scenario sentences, plus
+// Czech (ARES) and Finnish (PRH) groups, so no company or wording repeats batch 1.
+const V2 = process.env.VARIANT === '2';
 
 const PER_GROUP = Number(process.argv[2] ?? 12);
 const UA = 'truvian-registry-pool/1.0 (+https://truvian.xyz)';
@@ -52,7 +56,7 @@ async function norway(filter: 'konkurs' | 'underAvvikling', page: number, n: num
 
 async function norwayDeleted(n: number): Promise<Case[]> {
   const out: Case[] = [];
-  for (const day of ['2026-11-03', '2026-11-17', '2026-12-01', '2026-12-08']) {
+  for (const day of V2 ? ['2026-10-06', '2026-10-20', '2026-11-24', '2026-12-15'] : ['2026-11-03', '2026-11-17', '2026-12-01', '2026-12-08']) {
     const d = await json(`https://data.brreg.no/enhetsregisteret/api/oppdateringer/enheter?dato=${day}T00:00:00.000Z&size=200`);
     for (const u of d?._embedded?.oppdaterteEnheter ?? []) {
       if (u.endringstype !== 'Sletting' || out.length >= n) continue;
@@ -73,13 +77,15 @@ async function norwayNamesake(c: Case): Promise<RegistryRecord | undefined> {
   return rows.find((r) => r.registration_id !== c.record.registration_id && r.active && compareNames(c.record.legal_name, r.legal_name) === 'different');
 }
 
-const FR_WORDS = ['boulangerie', 'transports', 'menuiserie', 'conseil', 'immobiliere', 'garage', 'informatique', 'restauration', 'plomberie', 'logistique', 'textile', 'imprimerie', 'pharmacie', 'agricole', 'electricite'];
+const FR_WORDS_1 = ['boulangerie', 'transports', 'menuiserie', 'conseil', 'immobiliere', 'garage', 'informatique', 'restauration', 'plomberie', 'logistique', 'textile', 'imprimerie', 'pharmacie', 'agricole', 'electricite'];
+
+const FR_WORDS = V2 ? ['charcuterie', 'traiteur', 'coiffure', 'architecture', 'paysagiste', 'carrosserie', 'ambulances', 'serrurerie', 'nettoyage', 'vitrerie', 'chauffage', 'maconnerie', 'audiovisuel', 'evenementiel', 'optique'] : FR_WORDS_1;
 
 async function france(etat: 'A' | 'C', n: number, group: string): Promise<Case[]> {
   const out: Case[] = [];
   for (const w of FR_WORDS) {
     if (out.length >= n) break;
-    const d = await json(`https://recherche-entreprises.api.gouv.fr/search?${new URLSearchParams({ q: w, etat_administratif: etat, per_page: '10', page: '3' })}`);
+    const d = await json(`https://recherche-entreprises.api.gouv.fr/search?${new URLSearchParams({ q: w, etat_administratif: etat, per_page: '10', page: V2 ? '5' : '3' })}`);
     const r = (d?.results ?? []).find((x: any) => x.nature_juridique && !String(x.nature_juridique).startsWith('1') && (etat === 'A' || x.date_fermeture));
     if (r) out.push({ record: sireneRecord(r), askedAs: r.nom_raison_sociale || r.nom_complet, withId: out.length % 3 === 1, group });
     await sleep(250);
@@ -87,7 +93,9 @@ async function france(etat: 'A' | 'C', n: number, group: string): Promise<Case[]
   return out;
 }
 
-const CH_WORDS = ['Immobilien', 'Treuhand', 'Transport', 'Bau', 'Garage', 'Consulting', 'Informatique', 'Trading', 'Gastro', 'Holding', 'Architektur', 'Elektro', 'Fiduciaire', 'Logistik', 'Technik'];
+const CH_WORDS_1 = ['Immobilien', 'Treuhand', 'Transport', 'Bau', 'Garage', 'Consulting', 'Informatique', 'Trading', 'Gastro', 'Holding', 'Architektur', 'Elektro', 'Fiduciaire', 'Logistik', 'Technik'];
+
+const CH_WORDS = V2 ? ['Verwaltung', 'Handel', 'Software', 'Beratung', 'Reinigung', 'Medical', 'Invest', 'Energie', 'Design', 'Montage', 'Services', 'Sanitär', 'Garten', 'Malerei', 'Optik'] : CH_WORDS_1;
 
 async function switzerland(wantActive: boolean, n: number, group: string): Promise<Case[]> {
   const out: Case[] = [];
@@ -112,7 +120,9 @@ async function switzerland(wantActive: boolean, n: number, group: string): Promi
   return out;
 }
 
-const GB_WORDS = ['bakery', 'logistics', 'engineering', 'consulting', 'construction', 'textiles', 'catering', 'software', 'plumbing', 'freight', 'printing', 'joinery', 'garage', 'electrical', 'trading'];
+const GB_WORDS_1 = ['bakery', 'logistics', 'engineering', 'consulting', 'construction', 'textiles', 'catering', 'software', 'plumbing', 'freight', 'printing', 'joinery', 'garage', 'electrical', 'trading'];
+
+const GB_WORDS = V2 ? ['roofing', 'scaffolding', 'recruitment', 'cleaning', 'landscaping', 'motors', 'security', 'interiors', 'brewing', 'dental', 'pharmacy', 'marine', 'plastics', 'packaging', 'media'] : GB_WORDS_1;
 
 async function uk(status: 'dissolved' | 'liquidation' | 'active', n: number, group: string): Promise<Case[]> {
   const out: Case[] = [];
@@ -126,6 +136,35 @@ async function uk(status: 'dissolved' | 'liquidation' | 'active', n: number, gro
       if (rec && rec.active === (status === 'active')) out.push({ record: rec, askedAs: rec.legal_name, withId: out.length % 3 === 0, group });
     }
     await sleep(400);
+  }
+  return out;
+}
+
+const CZ_WORDS = ['stavby', 'pekárna', 'doprava', 'elektro', 'servis', 'reality', 'strojírna', 'obchod', 'agro', 'kovo', 'tisk', 'nábytek', 'logistika', 'software', 'zahrada'];
+
+async function czechia(wantActive: boolean, n: number, group: string): Promise<Case[]> {
+  const out: Case[] = [];
+  for (const w of CZ_WORDS) {
+    if (out.length >= n) break;
+    const rows = await aresByName(w).catch(() => [] as RegistryRecord[]);
+    const r = rows.find((x) => x.active === wantActive && /s\.r\.o\.|a\.s\.|spol\./i.test(x.legal_name) && (wantActive || /^dissolved/.test(x.status)));
+    if (r) out.push({ record: r, askedAs: r.legal_name, withId: out.length % 3 === 1, group });
+    await sleep(300);
+  }
+  return out;
+}
+
+const FI_WORDS = ['rakennus', 'kuljetus', 'konsultointi', 'kiinteistö', 'sähkö', 'metalli', 'puutarha', 'ravintola', 'siivous', 'autokorjaamo', 'logistiikka', 'ohjelmisto', 'maalaus', 'putki', 'kauppa'];
+
+async function finland(wantActive: boolean, n: number, group: string): Promise<Case[]> {
+  const out: Case[] = [];
+  for (const w of FI_WORDS) {
+    if (out.length >= n) break;
+    const rows = await prh({ name: w }).catch(() => [] as RegistryRecord[]);
+    // Limited companies (Oy, Oyj) only.
+    const r = rows.find((x) => x.active === wantActive && /\b(oy|oyj|ab)\b/i.test(x.legal_name));
+    if (r) out.push({ record: r, askedAs: r.legal_name, withId: out.length % 3 === 2, group });
+    await sleep(300);
   }
   return out;
 }
@@ -159,6 +198,34 @@ const SCENARIOS = [
   'A tender rule requires every bidder, including {name}, to be a registered, operating company.',
 ] as const;
 
+const SCENARIOS_2 = [
+  'A sub-contractor, {name}, has asked us to pay its first stage invoice in advance.',
+  'Our franchise team received an application from {name}.',
+  'A logistics tender shortlisted {name} as a carrier.',
+  'An equipment lessor, {name}, sent us a new master lease.',
+  'Our customer-due-diligence file on {name} is up for its annual refresh.',
+  '{name} was named as a supplier in a public procurement award we are bidding against.',
+  'A software vendor, {name}, wants us to sign a three-year licence.',
+  'The factoring company asks us to confirm our debtor {name}.',
+  'A property agent introduced {name} as the tenant for our warehouse.',
+  'Our travel agency partner, {name}, owes us commission for last quarter.',
+  'An import licence application lists {name} as the consignor.',
+  'A cleaning contractor, {name}, has bid for our office contract.',
+  'We are paying a deposit to {name} for a trade-fair stand.',
+  'A bank guarantee in our favour was issued on behalf of {name}.',
+  'Our ESG team wants to add {name} to the supplier sustainability survey.',
+  'A debt-collection agency asked us to file a claim against {name}.',
+  '{name} is listed as the manufacturer on a product we plan to resell.',
+  'An insurance broker placed our cover with an intermediary called {name}.',
+  'A joint bid for a public tender would be made with {name}.',
+  'Our warranty claim is against the installer {name}.',
+  'A customs broker named {name} wants a power of attorney from us.',
+  'The board approved a small investment in {name}, subject to checks.',
+  'Our catering contract for the canteen would go to {name}.',
+  'A media agency, {name}, invoiced us for an advertising campaign.',
+] as const;
+const SCEN = V2 ? SCENARIOS_2 : SCENARIOS;
+
 const ASKS = [
   'Is it an active company according to the official register?',
   'Check the official company register: is it still active, and what exactly does the register show?',
@@ -175,13 +242,13 @@ const ASKS = [
 /** Every row gets its own (scenario, question) pair, so no two prompts in a batch share both. */
 function combos(count: number, salt: string): Array<[number, number]> {
   const all: Array<[number, number]> = [];
-  for (let i = 0; i < SCENARIOS.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
+  for (let i = 0; i < SCEN.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
   all.sort((x, y) => createHash('sha256').update(`${salt}${x}`).digest().compare(createHash('sha256').update(`${salt}${y}`).digest()));
   if (count > all.length) throw new Error(`at most ${all.length} rows per batch`);
   return all.slice(0, count);
 }
 
-const REGISTER: Record<string, string> = { NO: 'the Brønnøysund Register Centre', FR: 'the INSEE Sirene register', CH: 'the Swiss commercial register (Zefix)', GB: 'Companies House' };
+const REGISTER: Record<string, string> = { NO: 'the Brønnøysund Register Centre', FR: 'the INSEE Sirene register', CH: 'the Swiss commercial register (Zefix)', GB: 'Companies House', CZ: 'ARES (the Czech register of economic entities)', FI: 'the Finnish Trade Register (PRH)' };
 
 const the = (cc: string) => (['GB', 'US', 'NL', 'CZ', 'AE', 'PH'].includes(cc) ? `the ${countryName(cc)}` : countryName(cc));
 
@@ -239,7 +306,7 @@ function rejectedOf(c: Case): { text: string; mistake: Mistake } {
 
 function row(c: Case, combo: [number, number]) {
   const name = c.askedAs.replace(/[\s,;:.]+$/, '');
-  const prompt = `${SCENARIOS[combo[0]]!.replace('{name}', name)} ${place(c)} ${ASKS[combo[1]]!}`;
+  const prompt = `${SCEN[combo[0]]!.replace('{name}', name)} ${place(c)} ${ASKS[combo[1]]!}`;
   const rej = rejectedOf(c);
   return {
     out: {
@@ -262,8 +329,8 @@ const groups: Case[][] = [];
 const run = async (label: string, f: () => Promise<Case[]>) => {
   try { const cs = await f(); groups.push(cs); console.error(`${label}: ${cs.length}`); } catch (err) { console.error(`${label}: failed ${err instanceof Error ? err.message : String(err)}`); }
 };
-await run('NO bankrupt', () => norway('konkurs', 7, n, 'NO bankrupt'));
-await run('NO wound up', () => norway('underAvvikling', 11, n, 'NO being wound up'));
+await run('NO bankrupt', () => norway('konkurs', V2 ? 19 : 7, n, 'NO bankrupt'));
+await run('NO wound up', () => norway('underAvvikling', V2 ? 23 : 11, n, 'NO being wound up'));
 await run('NO deleted', () => norwayDeleted(n));
 await run('FR ceased', () => france('C', n, 'FR ceased'));
 await run('FR active', () => france('A', Math.ceil(n / 2), 'FR active'));
@@ -272,6 +339,12 @@ await run('CH active', () => switzerland(true, Math.ceil(n / 2), 'CH active'));
 await run('GB dissolved', () => uk('dissolved', n, 'GB dissolved'));
 await run('GB liquidation', () => uk('liquidation', Math.ceil(n / 2), 'GB liquidation'));
 await run('GB active', () => uk('active', Math.ceil(n / 2), 'GB active'));
+if (V2) {
+  await run('CZ dissolved', () => czechia(false, Math.ceil(n / 2), 'CZ dissolved'));
+  await run('CZ active', () => czechia(true, Math.ceil(n / 2), 'CZ active'));
+  await run('FI deregistered/bankrupt/liquidation', () => finland(false, Math.ceil(n / 2), 'FI deregistered, bankrupt or in liquidation'));
+  await run('FI active', () => finland(true, Math.ceil(n / 2), 'FI active'));
+}
 
 // Namesake traps: Norwegian bankrupt or wound-up companies with an active, similarly named other company.
 const traps: Case[] = [];
@@ -286,6 +359,12 @@ console.error(`NO similar-name traps: ${traps.length}`);
 // A company used for a similar-name trap is asked about once, in the trap row only.
 const trapIds = new Set(traps.map((t) => `${t.record.jurisdiction}:${t.record.registration_id}`));
 const seen = new Set<string>();
+// EXCLUDE="<manifest>,...": companies an earlier batch asked about are not asked again.
+for (const f of (process.env.EXCLUDE ?? '').split(',').filter(Boolean)) {
+  const { readFileSync } = await import('node:fs');
+  const lines = readFileSync(f, 'utf8').trim().split('\n');
+  for (const m of JSON.parse(lines[lines.length - 1]!) as Array<{ case: string }>) seen.add(m.case);
+}
 const manifest: unknown[] = [];
 const cases = [...groups.flat().filter((c) => !trapIds.has(`${c.record.jurisdiction}:${c.record.registration_id}`)), ...traps].filter((c) => {
   const key = `${c.record.jurisdiction}:${c.record.registration_id}`;
@@ -295,7 +374,7 @@ const cases = [...groups.flat().filter((c) => !trapIds.has(`${c.record.jurisdict
 });
 // Assign each case an unused (scenario, question) pair; a case without an incorporation date
 // never gets the question that asks for one.
-const free = combos(SCENARIOS.length * ASKS.length, process.env.BATCH ?? 'batch1');
+const free = combos(SCEN.length * ASKS.length, process.env.BATCH ?? 'batch1');
 for (const c of cases) {
   const at = free.findIndex(([, j]) => c.record.incorporated || !ASKS[j]!.includes('incorporation date'));
   const [combo] = free.splice(at, 1);

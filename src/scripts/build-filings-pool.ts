@@ -194,9 +194,86 @@ const CHS2: Array<[string, string, ChForm, Win]> = [
   ['08592515', 'Auto Trader Group plc', 'all', quarter(2024, 1)],
   ['00543351', 'Howden Joinery Group Plc', 'accounts', year(2023)],
 ];
+// BATCH 3 (CASES=3): other issuers again, none an earlier batch or a validator ask used.
+const SEC3: Array<[string, string, SecForm, Win]> = [
+  ['ADP', 'Automatic Data Processing, Inc.', '8-K', year(2023)],
+  ['ISRG', 'Intuitive Surgical, Inc.', '10-Q', year(2023)],
+  ['NOW', 'ServiceNow, Inc.', '4', month(2024, 2)],
+  ['INTU', 'Intuit Inc.', '10-K', year(2024)],
+  ['ADI', 'Analog Devices, Inc.', '8-K', year(2022)],
+  ['LRCX', 'Lam Research Corporation', '10-Q', half2(2023)],
+  ['KLAC', 'KLA Corporation', '8-K', quarter(2024, 3)],
+  ['PANW', 'Palo Alto Networks, Inc.', '4', month(2023, 9)],
+  ['SNPS', 'Synopsys, Inc.', '10-K', year(2023)],
+  ['CDNS', 'Cadence Design Systems, Inc.', '8-K', year(2024)],
+  ['MDLZ', 'Mondelez International, Inc.', '10-Q', year(2022)],
+  ['MO', 'Altria Group, Inc.', '8-K', year(2023)],
+  ['PM', 'Philip Morris International Inc.', '10-K', year(2022)],
+  ['CL', 'Colgate-Palmolive Company', '8-K', quarter(2023, 2)],
+  ['KMB', 'Kimberly-Clark Corporation', '10-Q', year(2024)],
+  ['GIS', 'General Mills, Inc.', '8-K', year(2022)],
+  ['TGT', 'Target Corporation', '10-K', year(2024)],
+  ['LOW', "Lowe's Companies, Inc.", '8-K', year(2023)],
+  ['TJX', 'The TJX Companies, Inc.', '10-Q', half2(2024)],
+  ['MAR', 'Marriott International, Inc.', '8-K', year(2024)],
+  ['HLT', 'Hilton Worldwide Holdings Inc.', '10-Q', year(2023)],
+  ['DAL', 'Delta Air Lines, Inc.', '8-K', quarter(2024, 1)],
+  ['FDX', 'FedEx Corporation', '10-K', year(2023)],
+  ['UNP', 'Union Pacific Corporation', '8-K', year(2022)],
+  ['CSX', 'CSX Corporation', '4', month(2024, 2)],
+  ['WM', 'Waste Management, Inc.', '10-Q', year(2023)],
+  ['EMR', 'Emerson Electric Co.', '8-K', year(2023)],
+  ['ETN', 'Eaton Corporation plc', '10-K', year(2024)],
+  ['GD', 'General Dynamics Corporation', '8-K', year(2024)],
+  ['NOC', 'Northrop Grumman Corporation', '10-Q', half2(2022)],
+  ['VRTX', 'Vertex Pharmaceuticals Incorporated', '8-K', year(2023)],
+  ['REGN', 'Regeneron Pharmaceuticals, Inc.', '4', month(2024, 6)],
+  ['AMGN', 'Amgen Inc.', '10-K', year(2022)],
+  ['CVS', 'CVS Health Corporation', '8-K', year(2024)],
+  ['SYK', 'Stryker Corporation', '10-Q', year(2024)],
+  ['SPGI', 'S&P Global Inc.', '8-K', year(2023)],
+  ['GS', 'The Goldman Sachs Group, Inc.', '10-K', year(2023)],
+  ['SCHW', 'The Charles Schwab Corporation', '10-Q', half2(2023)],
+  ['RIO', 'Rio Tinto plc', '20-F', year(2023)],
+  ['BHP', 'BHP Group Limited', '6-K', quarter(2024, 2)],
+  ['TTE', 'TotalEnergies SE', '20-F', year(2024)],
+  ['EQNR', 'Equinor ASA', '6-K', quarter(2023, 4)],
+  ['SAN', 'Banco Santander, S.A.', '20-F', year(2022)],
+  ['HMC', 'Honda Motor Co., Ltd.', '20-F', year(2024)],
+  ['INFY', 'Infosys Limited', '6-K', quarter(2024, 4)],
+  ['NOK', 'Nokia Corporation', '20-F', year(2023)],
+];
+const CHS3: Array<[string, string, ChForm, Win]> = [
+  ['02231246', 'THE SAGE GROUP PLC.', 'accounts', year(2024)],
+  ['00358948', 'BUNZL PUBLIC LIMITED COMPANY', 'confirmation', year(2023)],
+  ['00040932', 'HALMA PUBLIC LIMITED COMPANY', 'officers', year(2024)],
+  ['04267576', 'INTERTEK GROUP PLC', 'accounts', year(2023)],
+  ['00206132', 'CRODA INTERNATIONAL PUBLIC LIMITED COMPANY', 'confirmation', year(2024)],
+  ['00137013', 'SMITHS GROUP PLC', 'all', quarter(2024, 4)],
+  ['00714275', 'IMI PLC', 'officers', year(2023)],
+  ['05393279', 'RENTOKIL INITIAL PLC', 'accounts', year(2024)],
+  ['05172586', 'THE BERKELEY GROUP HOLDINGS PLC', 'confirmation', year(2023)],
+  ['01818486', 'PERSIMMON PUBLIC LIMITED COMPANY', 'all', half2(2024)],
+  ['00296805', 'TAYLOR WIMPEY PLC', 'accounts', year(2022)],
+  ['04369054', 'LAND SECURITIES GROUP PLC', 'confirmation', year(2024)],
+  ['00167591', 'SEGRO PUBLIC LIMITED COMPANY', 'officers', year(2022)],
+  ['01142830', '3I GROUP PLC', 'accounts', year(2024)],
+  ['03183415', "ST. JAMES'S PLACE PLC", 'confirmation', year(2022)],
+  ['11444019', 'M&G PLC', 'all', year(2023)],
+  ['03033654', 'CENTRICA PLC', 'officers', year(2024)],
+  ['02366640', 'PENNON GROUP PLC', 'accounts', year(2023)],
+  ['01888425', 'JD SPORTS FASHION PLC', 'confirmation', year(2023)],
+  ['06035106', 'FRASERS GROUP PLC', 'all', quarter(2023, 3)],
+  ['04708277', 'DUNELM GROUP PLC', 'accounts', year(2024)],
+  ['08860726', 'INFORMA PLC', 'officers', year(2023)],
+  ['00596337', 'SPIRAX GROUP PLC', 'confirmation', year(2024)],
+  ['06209386', 'MONDI PLC', 'accounts', year(2022)],
+  ['01372603', 'BELLWAY P L C', 'confirmation', year(2023)],
+];
 const CASES2 = process.env.CASES === '2';
-const SEC_LIST = CASES2 ? SEC2 : SEC;
-const CHS_LIST = CASES2 ? CHS2 : CHS;
+const CASES3 = process.env.CASES === '3';
+const SEC_LIST = CASES3 ? SEC3 : CASES2 ? SEC2 : SEC;
+const CHS_LIST = CASES3 ? CHS3 : CASES2 ? CHS2 : CHS;
 
 // ------------------------------------------------------------------ EDGAR, raw
 
@@ -299,6 +376,23 @@ const SCENARIOS_EXTRA = [
   'Our data team is validating a regulatory-events dataset, starting with {who}.',
 ] as const;
 
+// CASES=3 uses only these scenario sentences, none of which an earlier batch used.
+const SCENARIOS_3 = [
+  'A bond investor is reviewing how regularly {who} reports.',
+  'Our supplier-risk platform keeps a disclosure history for {who}.',
+  'A corporate-governance course uses {who} as a worked example.',
+  'A short seller\'s research note on {who} questions its disclosure cadence.',
+  'An index provider is checking the reporting record of {who}.',
+  'A newsroom data desk is building a chart of filings by {who}.',
+  'A whistle-blower hotline triage team is looking at {who}.',
+  'An investment-club member wants to verify a claim about {who}.',
+  'A regulatory-technology startup is testing its parser on {who}.',
+  'An activist investor is preparing a letter to the board of {who}.',
+  'A pension trustee is reviewing the disclosure record of {who}.',
+  'A competitive-intelligence analyst is profiling {who}.',
+] as const;
+const scenarioList = (): readonly string[] => (CASES3 ? SCENARIOS_3 : CASES2 ? [...SCENARIOS, ...SCENARIOS_EXTRA] : [...SCENARIOS]);
+
 function combos(salt: string): Array<[number, number]> {
   const base: Array<[number, number]> = [];
   for (let i = 0; i < SCENARIOS.length; i++) for (let j = 0; j < ASKS.length; j++) base.push([i, j]);
@@ -309,7 +403,7 @@ function combos(salt: string): Array<[number, number]> {
     const [ps, pn] = spec.split(':');
     for (const p of [...base].sort((x, y) => h(`${ps}${x}`).compare(h(`${ps}${y}`))).slice(0, Number(pn))) used.add(String(p));
   }
-  const scenarios = CASES2 ? [...SCENARIOS, ...SCENARIOS_EXTRA] : [...SCENARIOS];
+  const scenarios = scenarioList();
   const all: Array<[number, number]> = [];
   for (let i = 0; i < scenarios.length; i++) for (let j = 0; j < ASKS.length; j++) all.push([i, j]);
   return all.sort((x, y) => h(`${salt}${x}`).compare(h(`${salt}${y}`))).filter((x) => !used.has(String(x)));
@@ -413,7 +507,7 @@ for (const [i, b] of built.entries()) {
   const who = c.kind === 'sec' ? `${c.name} (ticker ${c.ticker})` : `${c.name} (Companies House number ${c.number})`;
   const forms = c.kind === 'sec' ? SEC_FORM_WORDS[c.form].ask : CH_FORM_WORDS[c.form].ask;
   const where = c.kind === 'sec' ? 'with the SEC' : 'at Companies House';
-  const scenario = (CASES2 ? [...SCENARIOS, ...SCENARIOS_EXTRA] : [...SCENARIOS])[s]!;
+  const scenario = scenarioList()[s]!;
   const prompt = `${scenario.replace('{who}', who)} ${ASKS[q]!.replace('{forms}', forms).replace('{period}', `${where} ${c.win.words}`)}`;
   process.stdout.write(`${JSON.stringify({
     prompt, truth: b.truth, chosen: b.chosen, rejected: b.rejected, label_kind: 'preference_pair', intent_id: 'REGULATORY_FILING_MONITOR_GENERAL',

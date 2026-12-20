@@ -41,7 +41,7 @@ Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<
 - **Weather:** Open-Meteo historical weather (ERA5 reanalysis) for the recorded daily high, low, precipitation and condition at a place on a past date; Open-Meteo geocoding for the place, forecast-API past days as the fallback for the newest days.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`, DKIM selectors probed), with the SPF record, DMARC policy, MX hosts and DKIM selectors in every answer; `lookup_ok` is DNS status NOERROR.
 
-## 2. Evaluation-pool material (542 rows, 12 batches, plus 1 truth source)
+## 2. Evaluation-pool material (867 rows, 19 batches, plus 1 truth source)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
@@ -60,11 +60,23 @@ All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, ad
 | `REGULATORY_FILING_MONITOR_GENERAL` | 2 | 48 | `a503b692f54bf133dda42ee50695bf7748f73647fcf68d441c65ee70ca9c4200` |
 | `ACADEMIC_SEARCH_GENERAL` | 1 | 41 | `acf527f5f8511265057429ec523721128172f2b50fe21cfc5ae668d766b709fa` |
 | `ACADEMIC_SEARCH_GENERAL` | 2 | 29 | `5c6c478adc6addac0f331665776d4a289227ebd20f4be2962bf6fbf4832af4fd` |
+| `VENDOR_VERIFY_GENERAL` | 3 (GLEIF registry verdicts, combined onboarding verdicts) | 54 | `46659e9c759a5dc23405f20e0f7e4b040087d7419caa180a5ee3037b0abf2d3c` |
+| `SANCTIONS_SCREENING_MATCH_GENERAL` | 2 | 48 | `34861927213b9e8b548dbaef29d7c1122733321005381c04fbe817dc4ec09c5e` |
+| `ACADEMIC_SEARCH_GENERAL` | 3 | 38 | `1eb5666f3430b2dfea3c3590b90686265393e75ec61b448bee58a1eb24a7af55` |
+| `MACRO_ECONOMIC_INDICATOR_GENERAL` | 3 | 29 | `b444c57bf6b3ca266c914b9fe72afa6410b085349365282ea25ba1fefc59e461` |
+| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 2 | 57 | `037f7f4075798030dd4806541888a694b7698576cb35fdb9aaded8efb5b13fc0` |
+| `REGULATORY_FILING_MONITOR_GENERAL` | 3 | 60 | `30b5ec7e65606d60649e546e112b34ef1243fbf5e494700df72eb24d0a8193e1` |
+| `CVE_LOOKUP_CVSS` | 3 | 39 | `7fc7d7eae7937165a58ce5e682cd392c25cccbed7033527411e1f35d6d67d701` |
 | `CVE_LOOKUP_CVSS` | truth source | 1 | `72135d393698f1ebabda629b29cbe8c6fa0602dcd4b3672720fa4c3100ced59b` (`telegraph/truth-sources/truvian-cve-truth-source.yaml`, NVD v3.1 primary score) |
 
-Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar}-pool.ts`. Every truth was cross-checked
+Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding}-pool.ts`. Every truth was cross-checked
 against the raw upstream record and the live miner. The CVE truth source was accepted on 18 Dec (CVE truth sources
 14 → 15, submitters 9 → 10).
+
+Batches of 20 Dec (the third round) use scenario sentences no earlier batch used, skip every case an earlier
+batch or a validator ask used, keep every prompt under 80% similarity to our earlier ones, and were each
+answered again by the live miner with the same result before upload. Per intent we now hold: VENDOR_VERIFY
+135, SANCTIONS 103, CRL 152, CVE 124 (under half of that pool), macro 94, academic search 108, filings 152.
 
 ## 3. Evaluator adapters (current MiniCheck foundation, `evaluator/adapter-ref/`)
 
