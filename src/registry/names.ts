@@ -105,6 +105,33 @@ const ALIASES: Record<string, string> = {
   deutschland: 'DE', germany: 'DE', france: 'FR', norge: 'NO', suomi: 'FI', polska: 'PL', sverige: 'SE', 'cesko': 'CZ',
 };
 
+/** Demonyms: how a jurisdiction is often named in a question ("the Norwegian register"). */
+const DEMONYMS: Record<string, string> = {
+  norwegian: 'NO', british: 'GB', english: 'GB', scottish: 'GB', welsh: 'GB', 'northern irish': 'GB',
+  german: 'DE', french: 'FR', danish: 'DK', swedish: 'SE', finnish: 'FI', dutch: 'NL', belgian: 'BE', irish: 'IE', swiss: 'CH',
+  australian: 'AU', austrian: 'AT', italian: 'IT', spanish: 'ES', portuguese: 'PT', polish: 'PL', czech: 'CZ', slovak: 'SK',
+  hungarian: 'HU', romanian: 'RO', bulgarian: 'BG', greek: 'GR', croatian: 'HR', slovenian: 'SI', estonian: 'EE', latvian: 'LV',
+  lithuanian: 'LT', luxembourgish: 'LU', maltese: 'MT', cypriot: 'CY', icelandic: 'IS', canadian: 'CA', american: 'US',
+  japanese: 'JP', chinese: 'CN', indian: 'IN', brazilian: 'BR', mexican: 'MX', singaporean: 'SG', korean: 'KR', 'south korean': 'KR',
+  israeli: 'IL', turkish: 'TR', russian: 'RU', ukrainian: 'UA', 'south african': 'ZA', 'new zealander': 'NZ', 'new zealand': 'NZ',
+  emirati: 'AE', saudi: 'SA', 'saudi arabian': 'SA', argentine: 'AR', argentinian: 'AR', chilean: 'CL',
+  colombian: 'CO', peruvian: 'PE', thai: 'TH', vietnamese: 'VN', indonesian: 'ID', malaysian: 'MY', filipino: 'PH',
+  nigerian: 'NG', kenyan: 'KE', egyptian: 'EG', moroccan: 'MA', taiwanese: 'TW',
+};
+
+/** Register names a jurisdiction hint can name, mapped to the country whose register it is. */
+const REGISTERS: Record<string, string> = {
+  'companies house': 'GB', 'company house': 'GB', 'uk companies house': 'GB', 'companies house uk': 'GB', 'companies house no': 'GB',
+  bronnoysund: 'NO', 'bronnoysund register centre': 'NO', bronnoysundregistrene: 'NO', foretaksregisteret: 'NO', enhetsregisteret: 'NO',
+  bolagsverket: 'SE', handelsregister: 'DE', unternehmensregister: 'DE', sirene: 'FR', insee: 'FR', 'registre du commerce': 'FR',
+  'recherche entreprises': 'FR', zefix: 'CH', 'commercial register': 'CH', 'swiss commercial register': 'CH',
+  kvk: 'NL', 'kamer van koophandel': 'NL', kbo: 'BE', bce: 'BE', 'kruispuntbank van ondernemingen': 'BE',
+  cro: 'IE', 'companies registration office': 'IE', prh: 'FI', ytj: 'FI', 'patentti ja rekisterihallitus': 'FI',
+  ares: 'CZ', 'obchodni rejstrik': 'CZ', asic: 'AU', 'companies office': 'NZ', edgar: 'US', 'sec edgar': 'US',
+  'securities and exchange commission': 'US', 'registro mercantil': 'ES', 'registro delle imprese': 'IT', firmenbuch: 'AT',
+  krs: 'PL', 'krajowy rejestr sadowy': 'PL',
+};
+
 const US_STATES: Record<string, string> = {
   alabama: 'AL', alaska: 'AK', arizona: 'AZ', arkansas: 'AR', california: 'CA', colorado: 'CO', connecticut: 'CT', delaware: 'DE',
   florida: 'FL', georgia: 'GA', hawaii: 'HI', idaho: 'ID', illinois: 'IL', indiana: 'IN', iowa: 'IA', kansas: 'KS', kentucky: 'KY',
@@ -146,8 +173,19 @@ export function parseJurisdiction(raw: string): Jurisdiction | null {
     const code = full.toUpperCase() === 'EL' ? 'GR' : full.toUpperCase() === 'UK' ? 'GB' : full.toUpperCase();
     if (display.of(code)) return { country: code, label: code };
   }
-  const code = ALIASES[full] ?? COUNTRY_BY_NAME.get(full);
-  return code ? { country: code, label: code } : null;
+  const known = (k: string) => ALIASES[k] ?? DEMONYMS[k] ?? REGISTERS[k] ?? COUNTRY_BY_NAME.get(k);
+  const direct = known(full);
+  if (direct) return { country: direct, label: direct };
+  // A phrase naming the jurisdiction, such as "Norwegian register", "Companies House (UK)" or "German Handelsregister":
+  // longest phrase first so "companies house" wins over "house".
+  const words = full.split(' ');
+  for (let n = Math.min(4, words.length); n >= 1; n--) {
+    for (let i = 0; i + n <= words.length; i++) {
+      const code = known(words.slice(i, i + n).join(' '));
+      if (code) return { country: code, label: code };
+    }
+  }
+  return null;
 }
 
 export function countryName(code: string): string {
