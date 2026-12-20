@@ -14,6 +14,12 @@
  * NVD and most scanners report; then v3.0; then the CNA's v3.x; then v4.0
  * (NVD's, then the CNA's); then v2. The answer always says which version and
  * which scorer it is, and lists the other scores published for the CVE.
+ *
+ * NVD is retried with backoff before giving up (it allows 5 requests per 30 s
+ * without a key). The CVE.org record is read alongside NVD so the CNA's and
+ * CISA's scores are listed with NVD's. When NVD could not be read at all the
+ * answer is marked `degraded` (it is built from CVE.org alone, which has no
+ * v2 scores) and the miner does not cache it.
  */
 
 const UA = 'truvian-cve/1.0 (+https://truvian.xyz)';
@@ -35,13 +41,36 @@ export function parseCveId(raw: string): string {
   return `CVE-${m[1]}-${m[2]}`;
 }
 
-async function getJson(url: string, timeoutMs = 15_000): Promise<{ status: number; body: any }> {
+async function getJsonOnce(url: string, timeoutMs: number): Promise<{ status: number; body: any }> {
   const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
   const text = await res.text();
   let body: unknown = null;
   try { body = text ? JSON.parse(text) : null; } catch { body = null; }
   return { status: res.status, body };
 }
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** One call, retried on a network error, a timeout, 429, 403 or 5xx (NVD rate-limits with 403/429). */
+async function getJson(url: string, timeoutMs = 15_000, retryDelays: number[] = []): Promise<{ status: number; body: any }> {
+  let last: unknown;
+  for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+    if (attempt > 0) await sleep(retryDelays[attempt - 1]!);
+    try {
+      const r = await getJsonOnce(url, timeoutMs);
+      const transient = r.status === 403 || r.status === 429 || r.status >= 500;
+      if (!transient || attempt === retryDelays.length) return r;
+      last = `HTTP ${r.status}`;
+    } catch (err) {
+      last = err;
+      if (attempt === retryDelays.length) throw err;
+    }
+  }
+  throw last instanceof Error ? last : new Error(String(last));
+}
+
+/** NVD without a key allows 5 requests per 30 s: wait and try again before falling back. */
+const NVD_RETRY_MS = [1_500, 3_500, 6_000];
 
 /** v2 metrics carry the severity outside cvssData; v3/v4 inside. */
 function severityOf(m: any, score: number): Severity {
@@ -88,7 +117,7 @@ function nvdScores(metrics: any): Score[] {
 
 async function fromNvd(id: string): Promise<CveRecord | null | 'unavailable'> {
   let r;
-  try { r = await getJson(`${NVD}?cveId=${id}`); } catch { return 'unavailable'; }
+  try { r = await getJson(`${NVD}?cveId=${id}`, 15_000, NVD_RETRY_MS); } catch { return 'unavailable'; }
   if (r.status === 403 || r.status === 429 || r.status >= 500) return 'unavailable';
   if (r.status === 404) return null;
   const v = r.body?.vulnerabilities?.[0]?.cve;
@@ -123,7 +152,7 @@ function cveOrgScores(container: any, scorer: string): Score[] {
 
 async function fromCveOrg(id: string): Promise<CveRecord | null> {
   let r;
-  try { r = await getJson(`${CVE_ORG}/${id}`); } catch (err) { throw new CveUpstreamError(`CVE.org did not answer: ${err instanceof Error ? err.message : String(err)}`); }
+  try { r = await getJson(`${CVE_ORG}/${id}`, 15_000, [1_000, 2_500]); } catch (err) { throw new CveUpstreamError(`CVE.org did not answer: ${err instanceof Error ? err.message : String(err)}`); }
   if (r.status === 404) return null;
   if (r.status !== 200 || !r.body?.cveMetadata) throw new CveUpstreamError(`CVE.org answered HTTP ${r.status}`);
   const meta = r.body.cveMetadata;
@@ -180,18 +209,26 @@ const SCORERS: Record<string, string> = { 'nvd@nist.gov': 'NIST NVD', '134c704f-
 
 export async function lookupCve(raw: string) {
   const id = parseCveId(raw);
-  let rec = await fromNvd(id);
+  // NVD and CVE.org are read together: NVD decides the score, CVE.org adds the CNA's and CISA's scores.
+  const [nvdRec, orgRec] = await Promise.all([fromNvd(id), fromCveOrg(id).catch(() => null)]);
+  let rec: CveRecord | null;
   let nvdNote = '';
-  if (rec === 'unavailable') {
-    nvdNote = 'NVD was not reachable, so this is the CVE.org record. ';
-    rec = await fromCveOrg(id);
-  } else if (rec && !rec.scores.length) {
-    // NVD holds the CVE but has not scored it yet: the CNA's or CISA's score may be on CVE.org.
-    const org = await fromCveOrg(id).catch(() => null);
-    if (org?.scores.length) { rec.scores = org.scores; nvdNote = 'NVD has not scored it yet; the score is from the CVE.org record. '; }
-  } else if (rec === null) {
-    rec = await fromCveOrg(id);
+  let degraded = false;
+  if (nvdRec === 'unavailable') {
+    rec = orgRec;
+    degraded = true;
+    nvdNote = 'NVD was not reachable after retries, so this is the CVE.org record. ';
+  } else if (nvdRec === null) {
+    rec = orgRec;
     if (rec) nvdNote = 'NVD does not hold it yet; this is the CVE.org record. ';
+  } else {
+    rec = nvdRec;
+    if (orgRec) {
+      const have = new Set(rec.scores.map((x) => `${x.version}|${x.score}`));
+      const extra = orgRec.scores.filter((x) => !have.has(`${x.version}|${x.score}`)).map((x) => ({ ...x, scorer: `CVE.org ${x.scorer}`, primary: false }));
+      if (extra.length) rec = { ...rec, scores: [...rec.scores, ...extra] };
+      if (!nvdRec.scores.length && orgRec.scores.length) nvdNote = 'NVD has not scored it yet; the score is from the CVE.org record. ';
+    }
   }
   if (!rec) throw new CveNotFoundError(`${id} is not in NVD or the CVE.org list: it may be reserved but not yet published, or mistyped.`);
 
@@ -208,7 +245,7 @@ export async function lookupCve(raw: string) {
     answer = `${id} has no CVSS score published yet (NVD status: ${rec.status ?? 'unknown'}). ${nvdNote}`.trim();
   } else {
     answer = `${id} has a CVSS v${best.version} base score of ${fmt(best.score)} (${best.severity}), scored by ${scorerName(best)}${best.primary ? '' : ' (the CNA; NVD has not published its own)'}. ${nvdNote}`
-      + (others.length ? `Other published scores: ${others.slice(0, 4).map((s) => `v${s.version} ${fmt(s.score)} by ${scorerName(s)}`).join('; ')}. ` : '')
+      + (others.length ? `Other published scores: ${others.slice(0, 5).map((s) => `v${s.version} ${fmt(s.score)} by ${scorerName(s)}`).join('; ')}. ` : '')
       + (k ? `It is in CISA's Known Exploited Vulnerabilities catalog (added ${k.dateAdded}${k.knownRansomwareCampaignUse === 'Known' ? ', used in ransomware campaigns' : ''}; federal remediation due ${k.dueDate}). ` : cat ? 'It is not in CISA\'s Known Exploited Vulnerabilities catalog. ' : '')
       + (prob ? `EPSS: ${(prob.epss * 100).toFixed(1)}% chance of exploitation in the next 30 days (percentile ${(prob.percentile * 100).toFixed(1)}, ${prob.date}).` : '');
   }
@@ -234,5 +271,6 @@ export async function lookupCve(raw: string) {
     references: rec.references.slice(0, 15),
     source: rec.source === 'NVD' ? 'NIST National Vulnerability Database' : 'CVE Program (CVE.org)',
     source_url: rec.source_url,
+    degraded,
   };
 }

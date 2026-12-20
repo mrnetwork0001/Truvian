@@ -16,8 +16,10 @@ import Fastify from 'fastify';
 import { CveInputError, CveNotFoundError, kevCatalog, lookupCve } from './lookup.js';
 
 const TTL_MS = 6 * 3600_000;
+// A fallback answer (NVD unreachable, built from CVE.org alone) is never kept: the next request tries NVD again.
+const TTL_DEGRADED_MS = 0;
 const MAX_CACHE = 2000;
-const cache = new Map<string, { at: number; value: unknown }>();
+const cache = new Map<string, { at: number; value: { degraded?: boolean } }>();
 
 type Reply = { status: (n: number) => { send: (b: unknown) => unknown } };
 const str = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v));
@@ -37,12 +39,16 @@ export function buildCveMiner(opts: { logger?: boolean } = {}) {
     }
     const key = raw.toUpperCase().replace(/[\s_]/g, '-');
     const hit = cache.get(key);
-    if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+    if (hit && Date.now() - hit.at < (hit.value.degraded ? TTL_DEGRADED_MS : TTL_MS)) return hit.value;
     try {
       const value = await lookupCve(raw);
-      cache.delete(key);
-      cache.set(key, { at: Date.now(), value });
-      while (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value as string);
+      if (!value.degraded) {
+        cache.delete(key);
+        cache.set(key, { at: Date.now(), value });
+        while (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value as string);
+      } else {
+        cache.delete(key);
+      }
       return value;
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
