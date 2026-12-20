@@ -69,6 +69,21 @@ endpoints:
             type: string
             intents: [REGULATORY_FILING_MONITOR_GENERAL]
             description: Period to search, e.g. "last 12 months", "Q3 2025", "2024".
+        optional:
+          - name: question
+            type: string
+            intents: [REGULATORY_FILING_MONITOR_GENERAL]
+            description: >-
+              The user's complete request in plain language, copied verbatim
+              (e.g. "How many 8-K filings did NVIDIA file with the SEC between
+              2026-10-01 and 2026-12-15?"). A form named only in the question
+              (8-K, 10-K, 10-Q, 20-F, 6-K, S-1, Form 4, 13F, DEF 14A, annual
+              reports, accounts, confirmation statements, officer changes) is
+              applied as the form filter.
+          - name: query
+            type: string
+            intents: [REGULATORY_FILING_MONITOR_GENERAL]
+            description: Alias of question, the complete request verbatim.
 
 input_schema:
   type: object
@@ -82,6 +97,10 @@ input_schema:
       type: string
       maxLength: 100
       description: Period to search, e.g. last 12 months.
+    question:
+      type: string
+      maxLength: 600
+      description: The user's complete request verbatim; a form named in it filters the count.
   required: [entity, period]
 
 output_schema:

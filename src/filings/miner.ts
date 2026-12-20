@@ -29,15 +29,16 @@ export function buildFilingsMiner(opts: { logger?: boolean } = {}) {
   const monitor = async (input: Record<string, unknown>, reply: Reply) => {
     const entity = str(input.entity ?? input.company ?? input.issuer ?? input.ticker).trim();
     const period = str(input.period ?? input.window ?? '').trim();
+    const question = str(input.question ?? input.query ?? input.prompt ?? input.q ?? '').trim().slice(0, 600);
     if (!entity || entity.length > 200) {
       const message = entity ? 'entity is longer than 200 characters' : 'entity is required: a company name, ticker, SEC CIK or Companies House number';
       return reply.status(400).send({ answer: `Not answered: ${message}.`, error: 'INVALID_INPUT', message });
     }
-    const key = `${entity.toLowerCase()}|${period.toLowerCase()}|${new Date().toISOString().slice(0, 10)}`;
+    const key = `${entity.toLowerCase()}|${period.toLowerCase()}|${question.toLowerCase()}|${new Date().toISOString().slice(0, 10)}`;
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
     try {
-      const value = await monitorFilings(entity, period);
+      const value = await monitorFilings(entity, period, question);
       cache.delete(key);
       cache.set(key, { at: Date.now(), value });
       while (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value as string);

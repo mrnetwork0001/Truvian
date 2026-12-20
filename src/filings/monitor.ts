@@ -98,6 +98,13 @@ const FORMS: Array<{ re: RegExp; f: FormFilter }> = [
   { re: /\b(?:officer|director)s? (?:changes?|appointments?|filings?)\b/i, f: { label: 'officer changes', sec: null, ch: /^(AP|TM|CH)0\d/ } },
 ];
 
+/** The forms a piece of text names, e.g. "8-K", "10-Q", "annual reports", "confirmation statements". */
+export function formsIn(text: string): FormFilter[] {
+  const out: FormFilter[] = [];
+  for (const { re, f } of FORMS) if (re.test(text) && !out.includes(f)) out.push(f);
+  return out;
+}
+
 export function splitEntity(raw: string): { name: string; forms: FormFilter[]; ticker: string | undefined } {
   let s = ` ${raw} `;
   // "Intel Corp (INTC)" and "TEXAS INSTRUMENTS INC (TXN)": an upper-case ticker in brackets is the exchange symbol.
@@ -250,10 +257,14 @@ async function resolveUk(name: string): Promise<{ number: string; title: string 
 
 const UK_HINT = /\b(plc|ltd|limited|llp|companies house|uk|united kingdom|england|scotland|wales)\b|^\s*(?:[A-Z]{2}\d{6}|\d{7,8})\s*$/i;
 
-export async function monitorFilings(entityRaw: string, periodRaw: string) {
-  const { name: nameRaw, forms, ticker } = splitEntity(entityRaw);
+export async function monitorFilings(entityRaw: string, periodRaw: string, questionRaw = '') {
+  const split = splitEntity(entityRaw);
+  const nameRaw = split.name;
+  const ticker = split.ticker;
+  // A form named only in the verbatim question ("How many 8-K filings did NVIDIA file...") still filters the count.
+  const forms = split.forms.length ? split.forms : formsIn(questionRaw);
   const name = nameRaw || ticker!;
-  const period = parsePeriod(periodRaw);
+  const period = parsePeriod(periodRaw.trim() || questionRaw);
   const ukOnlyForms = forms.length > 0 && forms.every((f) => f.sec === null);
   const secOnlyForms = forms.length > 0 && forms.every((f) => f.ch === null);
   const ukFirst = !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw) || UK_HINT.test(name));
