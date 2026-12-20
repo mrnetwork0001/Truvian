@@ -86,17 +86,20 @@ LoRA packages (lora-v2, F32) at `truth.truvian.xyz/pkg/{ssm,vv,crl}-v1.safetenso
 
 | Wasm id | Intent | Tx | Result |
 |---|---|---|---|
-| 1582 | `SANCTIONS_SCREENING_MATCH` | `0x9573f655daa9eef7d3b1a4e5400c1bc8ca0ba8591c9553fc95f8669d00443a31` | **champion** since epoch 220: won 26 of 30 pairs vs incumbent 1453's 22, score 0.8667 |
+| 1582 | `SANCTIONS_SCREENING_MATCH` | `0x9573f655daa9eef7d3b1a4e5400c1bc8ca0ba8591c9553fc95f8669d00443a31` | won the seat at epoch 220 (26 of 30 vs incumbent 1453's 22, score 0.8667); champion until 19 Dec 19:27 UTC, when rival 1659 won 24 of 30 vs its 21; retrained as 1780 |
 | 1583 | `VENDOR_VERIFY` | `0x6c977b189650c1c45eb75e5c026dd86110b72011e03fbc4fc9bd2344344f265a` | rejected at the public-pair floor (9 of 15, 60%; needs 11); retrained and re-registered as 1630 |
 | 1584 | `CORPORATE_REGISTRY_LOOKUP` | `0x9154c23a0d858e360007efe515fddcb63abc22ffd73ac9291ed9b48ba86ef981` | lost on tie-break: tied incumbent 1434 at 0.90, then 27 of 30 vs 28; retrained and re-registered as 1672 |
-| 1629 | `VENDOR_VERIFY` (probe) | `0x07facdd129824a8e28a4913c53d16a65418757f29535d4f85412747bf7d84f09` | probe copy of vv1 to capture the node's public-pair batch; pending (`awaiting_seed_epoch` at 19 Dec 11:45 UTC) |
-| 1630 | `VENDOR_VERIFY` (v2) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | v2 trained on 4,000 mixed vendor pairs (VAT, onboarding, registry); held-out 90.75% vs v1 86.00%, foundation 81.50%, 1432 74.25%; pending (`awaiting_seed_epoch`) |
-| 1672 | `CORPORATE_REGISTRY_LOOKUP` (v2) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | v2 trained on 3,600 CRL pairs (seed 21); held-out 94.00% vs v1 92.67%, 1434 80.83%; pending (`awaiting_seed_epoch`) |
+| 1629 | `VENDOR_VERIFY` (probe) | `0x07facdd129824a8e28a4913c53d16a65418757f29535d4f85412747bf7d84f09` | probe copy of vv1 that captured the node's public-pair batch; passed the public floor, then lost 19 of 28 vs 1432's 23 |
+| 1630 | `VENDOR_VERIFY` (v2) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | v2 trained on 4,000 mixed vendor pairs (VAT, onboarding, registry); held-out 90.75% vs v1 86.00%, foundation 81.50%, 1432 74.25%; passed the public floor, then lost 21 of 28 vs 1432's 23 |
+| 1672 | `CORPORATE_REGISTRY_LOOKUP` (v2) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | v2 trained on 3,600 CRL pairs (seed 21); held-out 94.00% vs v1 92.67%, 1434 80.83%; rejected by a node-side error (adapter RAM budget unavailable), never judged; re-exported as 1756 |
 
+| 1704 | `VENDOR_VERIFY` (v3) | `0xac21b649067eed853d84d3bf9fdec6be404916675b9aee99d75d4c4bc56b4694` | trained in the node's GLEIF registry-verdict format; 15/15 on the captured public batch but 10 of 15 on the next epoch's batch (needs 11), rejected |
+| 1756 | `CORPORATE_REGISTRY_LOOKUP` (v2b) | `0xea0af0646d7bc73908392109a667e29c2b1d4a205f89ca2b4ec856b12a9d3695` | crl2 weights re-exported with an envelope note (new hash); 15/15 on the captured CRL public batch (1434: 14), held-out 94.00% vs 1434 80.83%; pending |
+| 1780 | `SANCTIONS_SCREENING_MATCH` (v2) | `0x409a2c7eded7cd599f46b60f619a9755cebdb5a6f45f53c580151071adb4b5fd` | four-projection LoRA on 4,000 `gen_sanctions2.py` rows; held-out 98.25% vs 1582 95.00%, 1453 77.25%, champion 1659 61.75%; pending |
 Training ran on the local M5 Pro with the kit's trainer and `score_packages.py`; see `evaluator/adapter-ref/README.md`
 for the generators, the six reference styles, baselines against champions 1434, 1432 and 1453, and the result files.
-The v2 packages are at `truth.truvian.xyz/pkg/{vvp,vv2,crl2}-v1.safetensors`; epochs are 3 hours and the
-public-pair check for 1629/1630/1672 is expected at the 13:42 UTC rollover on 19 Dec.
+Later packages are at `truth.truvian.xyz/pkg/{vvp,vv2,crl2,vv3,crl2b,ssm2}-v1.safetensors`. VENDOR_VERIFY v4 was trained
+but not registered: 15/15 on the first captured public batch, 11/15 on the second (bar 13).
 
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
 
