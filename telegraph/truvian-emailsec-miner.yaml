@@ -1,0 +1,160 @@
+version: "1"
+kind: miner
+slug: truvian-emailsec
+protocol: generic
+name: Truvian Email Security (SPF, DKIM, DMARC and DNS authentication records for an email domain)
+base_url: https://truth.truvian.xyz/emailsec
+description: >-
+  Looks up an email domain's authentication records live over DNS-over-HTTPS
+  from Cloudflare (1.1.1.1) with Google Public DNS (8.8.8.8) as fallback. The
+  scored field `lookup_ok` is true when the DNS lookup of the requested record
+  type for the domain succeeded, that is the resolver returned DNS status 0
+  (NOERROR); NXDOMAIN, SERVFAIL, REFUSED and the rest are false. The record
+  type is a DNS type such as MX, TXT, A, AAAA, NS, CAA or SOA, or an email
+  authentication term: SPF is queried as the SPF RR type (99), DMARC as the TXT
+  record at _dmarc.<domain>, and DKIM as the domain's TXT records since the
+  selector is not known in advance. Every answer also reports the SPF policy
+  (v=spf1), the DMARC record and its policy (p=none/quarantine/reject), the MX
+  hosts and the DKIM selectors that resolve (default, google, selector1,
+  selector2, k1, s1), with the DNS status and the resolver used. A domain can
+  be given as a bare domain or an email address (the part after @ is used).
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 120
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The domain may be at most 253 characters.
+    param: domain
+    property: length
+    value_num: 253
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /check
+    external_path: /check
+    method: GET
+    intents: [EMAIL_SECURITY_GENERAL]
+    description: >-
+      EMAIL_SECURITY_GENERAL. Pass ?domain= (an email domain such as
+      example.com) and ?record_type= (a DNS type such as MX or TXT, or SPF,
+      DKIM, DMARC). Returns lookup_ok (true when the DNS lookup returned
+      NOERROR), the DNS status, the matching records, the SPF record, the
+      DMARC record and policy, the MX hosts and the DKIM selectors found. HTTP
+      400 for a missing or malformed domain or record type, 502 when no
+      DNS-over-HTTPS resolver answered.
+    params:
+      query:
+        required:
+          - name: domain
+            type: string
+            intents: [EMAIL_SECURITY_GENERAL]
+            description: Email domain, e.g. "example.com".
+          - name: record_type
+            type: string
+            intents: [EMAIL_SECURITY_GENERAL]
+            description: DNS record type to look up, e.g. "MX" or "TXT" (also SPF, DKIM, DMARC).
+
+input_schema:
+  type: object
+  properties:
+    domain:
+      type: string
+      minLength: 1
+      maxLength: 253
+      description: Email domain, e.g. example.com.
+    record_type:
+      type: string
+      description: DNS record type, e.g. MX or TXT.
+  required: [domain, record_type]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The lookup verdict first (Yes/No), then the records, SPF, DMARC, MX and DKIM findings.
+    brief:
+      type: string
+      maxLength: 80
+    domain:
+      type: string
+      description: The email domain checked (lowercase, no trailing dot).
+    record_type:
+      type: string
+    lookup_ok:
+      type: boolean
+      description: Whether the DNS lookup of the requested record type succeeded (DNS status NOERROR).
+    dns_status:
+      type: string
+      description: DNS response code, e.g. NOERROR or NXDOMAIN.
+    dns_status_code:
+      type: integer
+    query_name:
+      type: string
+      description: The DNS name queried for the scored lookup.
+    query_type:
+      type: string
+      description: The DNS record type queried for the scored lookup.
+    records:
+      type: array
+      items: { type: string }
+      description: Records returned for the requested lookup (at most 25).
+    spf:
+      type: [string, "null"]
+      description: The domain's SPF record (v=spf1), when published.
+    dmarc:
+      type: [string, "null"]
+      description: The domain's DMARC record at _dmarc (v=DMARC1), when published.
+    dmarc_policy:
+      type: [string, "null"]
+      description: The DMARC policy (none, quarantine or reject).
+    dkim_selectors:
+      type: array
+      items: { type: string }
+      description: Common DKIM selectors whose _domainkey TXT record resolves.
+    mx:
+      type: array
+      items: { type: string }
+      description: MX records with priority.
+    source:
+      type: string
+  required: [answer, brief, domain, record_type, lookup_ok, dns_status, records]
+
+intent_mapping:
+  EMAIL_SECURITY_GENERAL:
+    endpoint: /check
+    input:
+      domain:
+        from: domain
+        how: The email domain as given.
+      record_type:
+        from: record_type
+        how: The DNS record type as given, e.g. "MX" or "TXT".
+    output:
+      domain: { path: domain }
+      record_type: { path: record_type }
+      lookup_ok: { path: lookup_ok }
+      dns_status: { path: dns_status }
+      records: { path: records }
+      spf: { path: spf }
+      dmarc: { path: dmarc }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - EMAIL_SECURITY_GENERAL
