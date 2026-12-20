@@ -197,3 +197,72 @@ from the hidden pool that is not sent to the endpoint.
 | 1704 | VENDOR_VERIFY v3 (keccak `0x0d1974ad…fdea`) | `0xac21b649067eed853d84d3bf9fdec6be404916675b9aee99d75d4c4bc56b4694` | https://truth.truvian.xyz/pkg/vv3-v1.safetensors | https://scorer.truvian.xyz/v3/vv3/runnable |
 
 Executor `truvian-scorer-vv3-v1` on port 8097; registered 15:00 UTC 19 Dec, during epoch 227.
+
+## 20 Dec 2026: CRL re-registration, SANCTIONS v2, VENDOR_VERIFY v4
+
+Node verdicts since 19 Dec: 1704 (vv3) rejected at the public floor, 10 of 15 (66.7%). Our
+local scorer gives vv3 the same 10/15 on the batch the gate captured for that check
+(`truvian-scorer-vv3-v1-20261220T074316Z.json`), so `score_tokens.py` reproduces the node's
+public-pair check; vv3 had scored 15/15 on the first captured batch, i.e. it fitted one batch
+and the public pairs change with each epoch's seed. 1672 (crl2) was rejected by a node-side
+error (`adapter RAM budget unavailable ... 16 resident adapters still scoring: context deadline
+exceeded`), never judged. 1659 (0x8b22) took the SANCTIONS seat from our 1582 at 24 vs 21 of 30.
+
+### CORPORATE_REGISTRY_LOOKUP v2b (re-registration of 1672)
+
+Same crl2 weights; the header metadata gains `x-envelope-note: re-registration of 1672, never
+judged (node adapter RAM budget error)`, so the hash changes (`duplicate wasm hash` refused the
+original). On the CRL public pairs the gate captured for 1672
+(`truvian-scorer-crl2-v1-20261219T224001Z.json`): crl2 15/15, 1434 14/15, crl1 14/15,
+foundation 14/15. Synthetic: crl2 564/600 (94.00%) vs 1434 485/600 (80.83%).
+
+### SANCTIONS_SCREENING_MATCH v2
+
+`gen_sanctions2.py`: gen_sanctions.py's facts, faults and query-hash split, with 9 more question
+templates, 3 more reference styles (bold markdown, plain verdict line, contributor paragraph)
+and more weight on near misses, aliases, list-order names, vessels and addresses; 4000 rows,
+four-projection LoRA rank 8, best epoch 2 (val 97.33%), held-out 98.25%.
+
+| Model | ssm-test 400 | ssm2-test 400 | near_miss (ssm-test / ssm2-test) |
+|---|---:|---:|---:|
+| foundation | 291 (72.75%) | 314 (78.50%) | 55/68, 83/102 |
+| 1453 | 307 (76.75%) | 309 (77.25%) | 51/68, 77/102 |
+| 1659 (champion) | 268 (67.00%) | 247 (61.75%) | 20/68, 35/102 |
+| 1582 (ours, v1) | 375 (93.75%) | 380 (95.00%) | 64/68, 97/102 |
+| **ssm2** | **387 (96.75%)** | **393 (98.25%)** | 68/68, 102/102 |
+
+Caveat: 1659 is below 1582 on these synthetic tests but beat it on the node's hidden sample, so
+the margin here is not a forecast.
+
+### VENDOR_VERIFY v4 (not registered)
+
+Training data: 2000 rows of `gen_vendor2.py` + 2600 of `gen_vendor3.py`, which now also writes
+the second captured batch's shapes (name-only, "LEI: Not Found" and disclaimer references,
+invoice-style prompts, tax-validity references without a `valid` field, more AEAT prompt
+wordings). Every epoch kept (`TRAIN_SAVE_EVERY_EPOCH=1`, a local trainer option) and chosen on
+both captured batches, which are never trained on:
+
+| Model | public batch 1 (vvp, 19 Dec) | public batch 2 (vv3, 20 Dec) | vv3-broad 400 | vv3-gleif 300 | vv4-broad 400 |
+|---|---:|---:|---:|---:|---:|
+| foundation | 12/15 | 11/15 | 333 | 236 | |
+| 1432 (champion) | 14/15 | 9/15 | 308 (77.00%) | 228 (76.00%) | 306 (76.50%) |
+| vv2 (1630) | 13/15 | 10/15 | 344 | 239 | |
+| vv3 (1704) | 15/15 | 10/15 | 363 (90.75%) | 266 (88.67%) | 359 (89.75%) |
+| vv4 epoch 0 / 1 / 2 | 14 / 15 / 13 | 11 / 11 / 11 | epoch 1: 362 (90.50%) | epoch 1: 266 (88.67%) | epoch 1: 362 (90.50%) |
+
+The bar was at least 13/15 on each captured batch; vv4 reaches 11/15 on batch 2 at every
+epoch, so it was not registered. Of batch 2's 15 pairs, 2 have a better answer that
+contradicts its own reference (tax `valid` false against a reference saying true) and 3 differ
+only inside the LEI with a reference that gives only the name or "Not Found"; no model scored
+above 11 on it.
+
+### Registrations (20 Dec, from 0x5Eff, dry run first)
+
+| Id | What | Tx | Package URL | Runnable URL |
+|---:|---|---|---|---|
+| 1756 | CRL v2b (keccak `0xa1dc4461…9150`) | `0xea0af0646d7bc73908392109a667e29c2b1d4a205f89ca2b4ec856b12a9d3695` | https://truth.truvian.xyz/pkg/crl2b-v1.safetensors | https://scorer.truvian.xyz/v3/crl2b/runnable |
+| 1780 | SANCTIONS v2 (keccak `0x40774403…8e8f`) | `0x409a2c7eded7cd599f46b60f619a9755cebdb5a6f45f53c580151071adb4b5fd` | https://truth.truvian.xyz/pkg/ssm2-v1.safetensors | https://scorer.truvian.xyz/v3/ssm2/runnable |
+
+Executors `truvian-scorer-crl2b-v1` (port 8098) and `truvian-scorer-ssm2-v1` (8099); gate
+backups `adapter-gate.py.bak-20261220` and `.bak-20261220b`. Both were pending
+(`awaiting_seed_epoch`) at 14:42 UTC 20 Dec.

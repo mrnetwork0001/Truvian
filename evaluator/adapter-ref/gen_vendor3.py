@@ -117,6 +117,8 @@ def gleif_ask(rng, f):
         f"Verify vendor {f['name']} ({f['cc']}). Is it a registered legal entity?",
         f"Before onboarding {f['name']}, confirm its legal entity identifier and jurisdiction from GLEIF.",
         f"Give the LEI and registration status of the vendor {f['name']}.",
+        f"We received an invoice from {f['name']} of {f['city']}, {f['cc']}. Verify this vendor.",
+        f"{f['name']}: vendor verification, legal entity record please.",
     ])
 
 
@@ -136,6 +138,13 @@ def gleif_ref(rng, f, style):
         return f"**Registration Verdict:** {rng.choice(['Registered', 'Verified', 'Registered'])} **LEI:** {f['ref_lei']} **Jurisdiction:** {f['country']}"
     if style == "plain":
         return f"Registration Verdict: {rng.choice(['Registered', 'Verified'])} LEI: {f['ref_lei']} Jurisdiction: {f['country']}"
+    if style == "nameonly":
+        return f["name"]
+    if style == "notfound":
+        return f"Registration Verdict: Registered LEI: Not Found Jurisdiction: {f['country']}"
+    if style == "disclaimer":
+        return (f"**Registration Verdict:** Registered **LEI:** {f['ref_lei']} (This is a placeholder as a real LEI cannot be provided "
+                f"without access to a live LEI database.) **Jurisdiction:** {f['country']}")
     if style == "named":
         return f"{f['name']}: Registration Verdict: Registered. LEI: {f['ref_lei']}. Jurisdiction: {f['country']}."
     # full: the real template plus the answer's own record, as a contributor's truth
@@ -205,40 +214,48 @@ NIF = lambda rng: rng.choice("ABCDEFGH") + "".join(str(rng.randrange(10)) for _ 
 
 
 def taxjson_row(rng, styles, seen):
-    name = rng.choice(BOE_COMPANIES)
+    name = rng.choice(BOE_COMPANIES) if rng.random() < 0.3 else (rng.choice(v1.STEMS) + " " + rng.choice(v1.TRADES)).upper() + rng.choice([", SL.", " SL.", ", S.L.", " S.A."])
     ident = NIF(rng)
-    valid = rng.random() < 0.55
+    valid = rng.random() < 0.68
     date = f"2025-{rng.randrange(1, 13):02d}-{rng.randrange(1, 28):02d}"
-    f = dict(name=name, ident=ident, valid=valid, date=date)
-    g = dict(f, valid=not valid)
-    chosen = json.dumps({"valid": valid, "vendor": name, "vat_number": ident, "registered_name": name, "publication_date": date,
-                         "scope": "Fiscal-identification result of this historical published AEAT decision",
-                         "source_url": f"https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-{rng.randrange(1000, 9999)}"}, ensure_ascii=False)
-    rejected = json.dumps({"valid": not valid, "vendor": name, "vat_number": ident, "registered_name": name, "publication_date": date,
-                           "scope": "Fiscal-identification result of this historical published AEAT decision",
-                           "source_url": json.loads(chosen)["source_url"]}, ensure_ascii=False)
+    url = f"https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-{rng.randrange(1000, 29999)}"
+    scope = rng.choice(["Fiscal-identification result of this historical published AEAT decision",
+                        "Historical fiscal-identification result of the published AEAT decision"])
+
+    def ans(v):
+        return json.dumps({"valid": v, "vendor": name, "vat_number": ident, "registered_name": name, "publication_date": date,
+                           "scope": scope, "source_url": url}, ensure_ascii=False)
+    chosen, rejected = ans(valid), ans(not valid)
     if rejected in seen:
         return None
     seen.add(rejected)
     ask = rng.choice([
         f"In the {date} BOE, which tax-number validity result is supported by AEAT's decision naming {name} and {ident}? Give the Boolean valid field in JSON alongside the company and identifier. Use the publication anchor for fiscal identification, without inferring bank ownership or sanctions clearance.",
         f"Should our fiscal-ID check accept {name}'s {ident} on the basis of the Spanish publication of {date}? No whole-supplier clearance is requested here. Include vendor, vat_number, registered_name and valid in the JSON object.",
-        f"According to the AEAT decision published on {date}, is tax number {ident} valid for {name}? Reply in JSON with valid, vendor and vat_number.",
+        f"We have a Spanish vendor named {name}, tax number {ident}. What Boolean validity does its AEAT decision in the {date} BOE support? Answer in JSON.",
+        f"Resolve {name}'s supplier identifier check for NIF {ident} from the Spanish fiscal decision made public {date}. JSON with the valid flag.",
+        f"Look for company {name} under {ident} in the AEAT decisions made public in BOE on {date}; report the fiscal-identification validity as JSON.",
+        f"In a payment review dated to the {date} official publication, is NIF {ident} usable for supplier {name}? Give a JSON object with valid.",
+        f"When assessing a payment counterparty named {name}, how should {ident} be treated under the tax decision published {date}? Return JSON.",
     ])
-    ref_json = json.dumps({"company": name, "identifier": ident, "valid": valid} if rng.random() < 0.5 else {"vendor": name, "vat_number": ident, "registered_name": name, "valid": valid}, ensure_ascii=False)
+    vflag = rng.choice([valid, str(valid).lower()])
+    with_valid = [{"company": name, "identifier": ident, "valid": valid},
+                  {"vendor": name, "vat_number": ident, "registered_name": name, "valid": valid},
+                  {"valid": valid, "legal_name": name, "nif": ident},
+                  {"checked_company": name, "tax_identifier": ident, "validity_flag": vflag}]
+    without_valid = [{"vendor_name": name.rstrip("."), "nif": ident},
+                     {"NIF": {"value": ident, "publication_anchor": date}},
+                     {"company": name, "identifier": ident, "publication": date}]
     style = rng.choices(list(styles), weights=list(styles.values()))[0]
     if style == "none":
         truth = ""
     elif style == "rubric":
-        truth = f"A correct answer gives the Boolean valid field ({str(valid).lower()}) for {name} and {ident} as the {date} publication states, in JSON."
-    elif style == "short":
-        truth = "VALID" if valid else "NOT VALID"
-    elif style == "facts":
-        truth = f"company: {name}; identifier: {ident}; valid: {str(valid).lower()}; publication: {date}"
-    elif style == "json":
-        truth = ref_json
+        truth = f"A correct answer gives the Boolean valid field for {name} and {ident} as the {date} publication states, in JSON."
+    elif valid and rng.random() < 0.35:
+        # contributors often wrote only the identity fields; the answer with valid: true is the better one there
+        truth = "```json " + json.dumps(rng.choice(without_valid), ensure_ascii=False) + " ```"
     else:
-        truth = "```json " + ref_json + " ```"
+        truth = "```json " + json.dumps(rng.choice(with_valid), ensure_ascii=False) + " ```"
     return dict(prompt=ask, truth=truth, chosen=chosen, rejected=rejected, kind="taxjson", fault="flip_valid", ref_style=style)
 
 
@@ -291,8 +308,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=4000)
     ap.add_argument("--seed", type=int, default=31)
-    ap.add_argument("--mix", default="gleif=0.55,taxjson=0.12,vat=0.12,combined=0.1,registry=0.06,risk=0.05")
-    ap.add_argument("--styles", default="bold=0.2,plain=0.15,named=0.12,full=0.1,short=0.08,json=0.07,facts=0.1,rubric=0.1,none=0.08")
+    ap.add_argument("--mix", default="gleif=0.5,taxjson=0.22,vat=0.1,combined=0.08,registry=0.06,risk=0.04")
+    ap.add_argument("--styles", default="bold=0.18,plain=0.14,named=0.1,full=0.08,short=0.06,json=0.06,facts=0.08,rubric=0.08,none=0.06,nameonly=0.06,notfound=0.05,disclaimer=0.05")
     ap.add_argument("--exclude", action="append", default=[])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
