@@ -91,9 +91,16 @@ const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').
 
 interface GeoHit { name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; admin2?: string; admin3?: string; timezone?: string; population?: number }
 
+const COUNTRY_ALIASES: Record<string, string> = {
+  usa: 'united states', us: 'united states', 'u s': 'united states', 'u s a': 'united states', america: 'united states',
+  uk: 'united kingdom', 'u k': 'united kingdom', britain: 'united kingdom', 'great britain': 'united kingdom', england: 'united kingdom',
+  uae: 'united arab emirates', 'u a e': 'united arab emirates', holland: 'netherlands', 'the netherlands': 'netherlands',
+};
+
 function hintMatches(c: GeoHit, hint: string): boolean {
-  const h = norm(hint);
+  let h = norm(hint);
   if (!h) return true;
+  h = COUNTRY_ALIASES[h] ?? h;
   const full = US_STATES[h];
   const candidates = [c.country, c.country_code, c.admin1, c.admin2, c.admin3].filter((x): x is string => !!x).map(norm);
   if (candidates.includes(h)) return true;
