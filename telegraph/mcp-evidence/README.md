@@ -43,9 +43,9 @@ the record:
 
 ## 20 December 2026 (epoch 234)
 
-Third UTC date, new inputs again, one ask to each of seven active Truvian miners: the five
-from 18-19 December plus the SSL and DNS miners registered on 20 December (6560, 6561), whose
-first paid asks these are.
+Third UTC date, new inputs again: asks to seven active Truvian miners, the five from 18-19
+December plus the SSL and DNS miners registered on 20 December (6560, 6561), whose first paid
+asks these are. Six were paid; the registry ask was refused before payment (below).
 
 | Tool | Request | Miner | Result | Cost | Receipt |
 |---|---|---|---|---|---|
