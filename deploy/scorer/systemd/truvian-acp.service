@@ -1,0 +1,16 @@
+[Unit]
+Description=Truvian ACP agent (Virtuals ACP on Base: sells counterparty due diligence, evaluates jobs)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/truvian-acp/acp
+Environment=PATH=/usr/local/node/bin:/usr/bin:/bin
+ExecStart=/opt/truvian-acp/acp/node_modules/.bin/tsx src/truvian.ts
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Truvian CORPORATE_REGISTRY_LOOKUP adapter executor, MiniCheck foundation (started on demand by truvian-adapter-gate)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/telegraph-kit-v2
+Environment=FOUNDATION_MODEL_PATH=/opt/telegraph-kit-v2/foundation/foundation.json
+Environment=FOUNDATION_MODEL_HASH=675c4647469e021e184631ad5bf2b68ca518fcdc192100eee439a420a757300c
+Environment=FOUNDATION_MODEL_VERSION=minicheck-deberta-v3-large
+Environment=FOUNDATION_ENGINE_WASM_PATH=/opt/telegraph-kit-v2/foundation/foundation_engine.wasm
+Environment=FOUNDATION_ENGINE_WASM_HASH=7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8
+ExecStart=/opt/telegraph-kit-v2/adapterexec --package /opt/truvian-scorer/v2/crl-v5.safetensors --listen 127.0.0.1:8087
+Restart=always
+RestartSec=5
+MemoryMax=3500M

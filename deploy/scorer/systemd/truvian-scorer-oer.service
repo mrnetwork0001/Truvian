@@ -1,0 +1,18 @@
+[Unit]
+Description=Truvian evaluator adapter executor for OPTIMAL_EXECUTION_ROUTE (Telegraph runnable URL)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/telegraph-wasm-baseline
+Environment=FOUNDATION_MODEL_PATH=/opt/telegraph-wasm-baseline/foundation/foundation_lora_fp32.onnx
+Environment=FOUNDATION_MODEL_HASH=0a49b325304bb4cf292e683929689d0457966be264f60bfc94d0072b614bf8e6
+Environment=FOUNDATION_ENGINE_WASM_PATH=/opt/telegraph-wasm-baseline/foundation/foundation_engine.wasm
+Environment=FOUNDATION_ENGINE_WASM_HASH=77643d6e1176ab8744801cef93ccb844d0136ed32b8daa865d541f37d13292de
+ExecStart=/opt/telegraph-wasm-baseline/bin/adapterexec --package /opt/truvian-scorer/oer-current.safetensors --listen 127.0.0.1:8082
+Restart=always
+RestartSec=5
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target

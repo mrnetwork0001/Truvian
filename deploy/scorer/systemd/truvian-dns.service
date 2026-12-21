@@ -1,0 +1,28 @@
+[Unit]
+Description=Truvian DNS miner (DNS_RECORD_LOOKUP_GENERAL)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/truvian-registry
+ExecStart=/usr/local/node/bin/node /opt/truvian-registry/node_modules/.bin/tsx src/dns/miner.ts
+Environment=NODE_ENV=production DNS_MINER_PORT=8802 DNS_MINER_HOST=127.0.0.1 HOME=/tmp
+Restart=always
+RestartSec=5
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

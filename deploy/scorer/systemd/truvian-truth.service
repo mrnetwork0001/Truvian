@@ -1,0 +1,17 @@
+[Unit]
+Description=Truvian truth API (truth.truvian.xyz): balance at a block, agreed by two archive endpoints
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/truvian-truth
+Environment=PATH=/usr/local/node/bin:/usr/bin:/bin
+Environment=TRUTH_PORT=8790
+Environment=TRUTH_HOST=127.0.0.1
+ExecStart=/opt/truvian-truth/node_modules/.bin/tsx src/truth/server.ts
+Restart=always
+RestartSec=5
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

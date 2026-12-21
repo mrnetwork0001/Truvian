@@ -1,0 +1,30 @@
+[Unit]
+Description=Truvian Sanctions miner (SANCTIONS_SCREENING_MATCH)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/truvian-registry
+ExecStart=/usr/local/node/bin/node /opt/truvian-registry/node_modules/.bin/tsx src/sanctions/miner.ts
+Environment=NODE_ENV=production SANCTIONS_MINER_PORT=8796 SANCTIONS_MINER_HOST=127.0.0.1 HOME=/tmp SANCTIONS_CACHE_DIR=/var/lib/truvian-sanctions
+StateDirectory=truvian-sanctions
+Restart=always
+RestartSec=5
+# Runs as a throwaway unprivileged user with a read-only view of the system.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

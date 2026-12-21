@@ -1,0 +1,16 @@
+[Unit]
+Description=Truvian SANCTIONS_SCREENING_MATCH adapter executor v1, reference-judging MiniCheck foundation ec915083 (started on demand by truvian-adapter-gate)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/telegraph-kit-v3
+Environment=FOUNDATION_MODEL_PATH=/opt/telegraph-kit-v3/foundation/foundation.json
+Environment=FOUNDATION_MODEL_HASH=ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726
+Environment=FOUNDATION_MODEL_VERSION=minicheck-deberta-v3-large
+Environment=FOUNDATION_ENGINE_WASM_PATH=/opt/telegraph-kit-v3/foundation/foundation_engine.wasm
+Environment=FOUNDATION_ENGINE_WASM_HASH=7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8
+ExecStart=/opt/telegraph-kit-v3/adapterexec --package /opt/truvian-scorer/v3/ssm-v1.safetensors --listen 127.0.0.1:8091
+Restart=always
+RestartSec=5
+MemoryMax=3500M
