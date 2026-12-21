@@ -85,7 +85,10 @@ then `git pull && pm2 restart truvian-shield`. Check:
 Anjoman escrow balance. Each check costs $0.01 per question it asks (up to
 four), so 1 test USDC funds about 25 checks; the faucet gives 1 a day.
 
-## Deploy to the VPS (38.49.213.208, repo at /opt/truvian)
+## Deploy to the VPS (repo at /opt/truvian)
+
+These are the Season I steps. Since Dec 21, 2026 Truvian runs on a new server,
+`38.49.209.147`, set up as the README's Deploying section describes.
 
 ```bash
 ssh <vps>
@@ -102,11 +105,12 @@ sudo nginx -t && sudo systemctl reload nginx
 
 DNS + TLS:
 
-1. A records: `truvian.xyz` → `38.49.213.208`, `www.truvian.xyz` → same.
+1. A records: `truvian.xyz` → `38.49.209.147` (the Season I server was
+   `38.49.213.208`), `www.truvian.xyz` → same.
 2. Once resolving: `sudo certbot --nginx -d truvian.xyz -d www.truvian.xyz`.
-3. If DNS lags, use the commented fallback block in `deploy/nginx-shield.conf`
-   to serve Shield at `miner.truvian.xyz/shield/` temporarily (imperfect -
-   see the caveat in that file).
+3. In Season I, a commented fallback block in `deploy/nginx-shield.conf` served
+   Shield at `miner.truvian.xyz/shield/` while DNS lagged; the live file no
+   longer carries it.
 
 Smoke test: `curl -s https://truvian.xyz/healthz` → `{"ok":true}`.
 
