@@ -49,7 +49,7 @@ npx tsx src/registry/miner.ts            # port REGISTRY_MINER_PORT, default 879
 npx tsx src/scripts/test-registry.ts     # live: 21 register cases + unit checks
 ```
 
-Deployed on the scorer VPS (38.9.97.25) as systemd `truvian-registry` from
+Deployed on 38.49.209.147 (since 21 Dec 2026; before that on the scorer VPS 38.9.97.25) as systemd `truvian-registry` from
 `/opt/truvian-registry` (a copy of `package*.json`, `tsconfig.json` and
 `src/registry`), as a throwaway unprivileged user with a read-only system view.
 nginx serves it at `https://truth.truvian.xyz/registry/` and the descriptor at

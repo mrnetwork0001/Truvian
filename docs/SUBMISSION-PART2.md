@@ -24,8 +24,11 @@ Everything below was done between 17 and 20 December 2026. Status lines say what
 | 6562 | `truvian-weather` | `WEATHER_FORECAST_VERIFY_GENERAL` | `src/weather/` | `telegraph/truvian-weather-miner.yaml` (sha256 `fa5fbb1b32755f68d5f36a5d77b2a808ab415feb09189c2f3c217bd780ba94d9`) | `0x9bf5ac68c082f9b6b9a20155f56e3aa076ff212ea9a91b64973af46675259cf5` | active; validated 20 Dec, 4 of 4 matched |
 | 6563 | `truvian-emailsec` | `EMAIL_SECURITY_GENERAL` | `src/emailsec/` | `telegraph/truvian-emailsec-miner.yaml` (sha256 `16dbcd97b7e8758c370577d4a45ed11374463f52f0c47ebf60725709618e8fc1`) | `0x1e95659eb17ec613f7aa040ead5cec18a64a3f8aabe5dfdd227dab9c12d59f54` | active; validated 20 Dec, 3 of 4 matched |
 
-Each miner is deployed on the scorer VPS `38.9.97.25` as systemd unit `truvian-<name>` (ports 8797–8804), proxied by
-`truth.truvian.xyz/<name>/`. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
+Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
+38.49.209.147, the server that also runs Shield; before that they ran on the scorer VPS 38.9.97.25. They listen on the ports
+in their code (8795–8802), except academic search, weather and email security, which use 8811, 8813 and 8814 there through
+a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMAILSEC_MINER_PORT`, because pm2 miners on that
+server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
 ### What each one answers from

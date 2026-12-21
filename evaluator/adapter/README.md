@@ -253,6 +253,13 @@ The checker's first text is the kit's default verification input, and the
 executor gave it `0xbf909d3f`, the bits `adapterbuild` recorded in the
 manifest.
 
+On 21 Dec 2026 the gate, the executors, the kits and the packages moved to
+38.49.209.147, which serves `scorer.truvian.xyz` and `truth.truvian.xyz` from
+then on (`deploy/scorer/` has the units and sites). There, the node's 21 Dec
+07:38 UTC batch for `crl2b` (30 texts), sent again through nginx and the gate,
+came back 200 with 30 results in 239 s, cold start included, and the 30
+results were byte-identical to the old server's for the same batch.
+
 See it answer (an empty batch scores nothing and returns the identity):
 
 ```bash
