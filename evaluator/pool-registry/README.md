@@ -1,4 +1,4 @@
-# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS and on-chain state
+# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS, on-chain state and email authentication
 
 Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
@@ -568,3 +568,40 @@ the address's existence "cannot be verified from the text alone") and 1 rejected
 about the native POL balance of the wrapped POL contract, which the check read as a token
 balance. Native-balance questions about wrapped-token contracts invite that reading; later
 batches should use other contracts. 25 rows were waiting for the check.
+
+## Batch 22: `EMAIL_SECURITY_GENERAL`, 22 Dec 2026
+
+61 rows, **attested**, body sha256 `61df6d76…55bbe9ed`. Built by
+[`build-emailsec-pool.ts`](../../src/scripts/build-emailsec-pool.ts): what a domain's SPF,
+DMARC and DKIM records say, and what that means for mail that spoofs it, which is the scope the
+intent's description names. Every record was read over DNS over HTTPS by Google Public DNS and
+Cloudflare 1.1.1.1, which had to agree on the status and on the record itself, then read a
+third time by AdGuard's unfiltered resolver, which returned the same for all 61. A case whose
+record was not what its kind needs was dropped, never relabelled. Domains the node has sent
+our email miner were left out.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| SPF ends in `~all` (softfail) | 6 | calls it a hard fail that rejects unlisted senders |
+| SPF ends in `-all` (hardfail) | 5 | calls it a soft fail |
+| SPF ends in `?all` (neutral) | 4 | reads it as `~all` |
+| SPF with `redirect=` and no `all` term | 4 | says the domain sets no SPF policy (the policy is the target's) |
+| No SPF record | 3 | takes another TXT record, or an invented one, for SPF |
+| DMARC `p=none` | 6 | says a DMARC record blocks spoofed mail |
+| DMARC `p=quarantine` | 5 | says reject |
+| DMARC `p=reject` | 5 | says `p=none` |
+| DMARC `pct` below 100 | 2 | says the policy covers all failing mail |
+| DMARC `sp=none` under an enforcing `p=` | 4 | says the domain's policy covers its subdomains |
+| No DMARC record | 5 | says the domain enforces DMARC |
+| DKIM key at a named selector | 6 | reads the domain's own TXT records and says it has no DKIM key |
+| Sender domain that does not exist (NXDOMAIN) | 3 | invents an SPF record that lets it pass |
+| Parked domain: null MX, `v=spf1 -all`, DMARC `p=reject` | 3 | says that with no mail servers it has no protection |
+
+One planned case was dropped: a record with `sp=none` that also carries DMARCbis's `np=` tag,
+which gives subdomains that do not exist a policy of their own. Closest prompt pair: 80%.
+
+The node's material check took 16 rows at upload: 11 admitted and 5 held for review, none
+rejected. Its reasons: a question that names SPF or DMARC but not the DNS record type it is
+read from (TXT), a domain whose records "cannot be verified here", and a non-existent domain
+whose existence it could not confirm. 45 rows were waiting for the check.
+
