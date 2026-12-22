@@ -138,8 +138,8 @@
         <div><dt>Desk decisions</dt><dd><span id="st-decisions">58</span> <small>incl. market resolutions since 25 Nov</small></dd></div>
         <div><dt>Telegraph requests</dt><dd id="st-requests">342</dd></div>
         <div><dt>Paid to Telegraph</dt><dd id="st-paid"><a class="st-src" id="st-paid-link" href="https://devnode.telegraphprotocol.com/v1/ledger/account/0x29476125898638c8634a97fdca8994530e8c9055" target="_blank" rel="noopener" title="charged $12.45 + unbilled $0.07, from the node's ledger for Shield's escrow">$12.52</a> <small id="st-paid-note">test USDC · node ledger</small></dd></div>
-        <div><dt>Evaluators</dt><dd>2 <small>312 · 316, champions 29 Nov to 2 Dec</small></dd></div>
-        <div><dt>Miners</dt><dd>11 <small>6194 onchain · translation on NVIDIA, Tencent, ByteDance · 6349 Queensland gold research · Part 2: registry, sanctions, CVE, academic, filings, macro</small></dd></div>
+        <div><dt>Evaluators</dt><dd>3 <small>champions: 312 · 316 from 29 Nov to 2 Dec · 1582 for Part 2, 19 Dec</small></dd></div>
+        <div><dt>Miners</dt><dd>30 <small>6194 onchain · translation on NVIDIA, Tencent, ByteDance · 6349 Queensland gold research · 25 for Part 2: registries, sanctions, research, filings, macro, SSL, DNS, weather, email, live data</small></dd></div>
       </dl>
       <p class="stats-note" id="stats-note">Counters from <a href="/api/stats">/api/stats</a>; nearly all decisions so far are our own test runs.</p>
       <div class="ledger fig-frame" id="ledger">
@@ -335,30 +335,34 @@
       <div class="tracks">
         <article class="track">
           <p class="track-k">Miners</p>
-          <p class="track-fig">11 <span>miners</span></p>
-          <p class="track-lede">Eleven registrations on Telegraph's devnode, six of them added for Season II Part 2. Other teams' apps buy from them: Takar pins 6194, Gold Rush asks 6349.</p>
+          <p class="track-fig">30 <span>miners</span></p>
+          <p class="track-lede">Thirty registrations on Telegraph's devnode, twenty-five of them added for Season II Part 2, one intent each. Other teams' apps buy from them: Takar pins 6194, Gold Rush asks 6349.</p>
           <table class="mini">
             <tr><th scope="row">6194</th><td>Onchain facts, EVM and Solana</td><td class="num">6 intents</td></tr>
             <tr><th scope="row">6234</th><td>Translation, NVIDIA Nemotron</td><td class="num">~1 s</td></tr>
             <tr><th scope="row">6266</th><td>Translation, Tencent Hunyuan</td><td class="num">#3 of 9</td></tr>
             <tr><th scope="row">6267</th><td>Translation, ByteDance Seed</td><td class="num">#1–2 of 9</td></tr>
             <tr><th scope="row">6349</th><td>Queensland gold research</td><td class="num">since 5 Dec</td></tr>
-            <tr><th scope="row">6389</th><td>Company registry and VAT</td><td class="num">since 18 Dec</td></tr>
-            <tr><th scope="row">6390</th><td>Sanctions screening</td><td class="num">since 17 Dec</td></tr>
-            <tr><th scope="row">6477–80</th><td>CVE scores, academic search, filings, macro</td><td class="num">in validation</td></tr>
+            <tr><th scope="row">6389–90</th><td>Company registry, VAT, sanctions</td><td class="num">active</td></tr>
+            <tr><th scope="row">6478–80</th><td>Academic search, filings, macro</td><td class="num">active</td></tr>
+            <tr><th scope="row">6560–63</th><td>SSL, DNS, past weather, email security</td><td class="num">active</td></tr>
+            <tr><th scope="row">7014–33</th><td>15 live-data miners: FX, crypto, weather, IP, validators, stocks, gas, holders, market caps, CVE</td><td class="num">in validation</td></tr>
+            <tr><th scope="row">6477</th><td>Vulnerability triage</td><td class="num">in validation</td></tr>
           </table>
           <p class="fine">Translation ranks: epochs 119 to 123. Takar asked for supply chain by chain on 5 Dec; it shipped that day (<a href="https://miner.truvian.xyz/total-supply?token=PYUSD%20across%20all%20chains" target="_blank" rel="noopener">try it</a>).</p>
           <p class="track-links"><a href="/docs/miner">Miner docs</a><a href="https://devnode.telegraphprotocol.com/api/miners/6194" target="_blank" rel="noopener">6194 on the node</a><a href="https://github.com/mrnetwork0001/Truvian/blob/main/nvidia/README.md" target="_blank" rel="noopener">NVIDIA results</a></p>
         </article>
         <article class="track">
           <p class="track-k">Evaluator</p>
-          <p class="track-fig">2 <span>evaluators</span></p>
-          <p class="track-lede">LoRA adapters that judge other teams' miners. Both were champions for their intents from 29 Nov to 2 Dec.</p>
+          <p class="track-fig">3 <span>champions</span></p>
+          <p class="track-lede">LoRA adapters that judge other teams' miners. 312 and 316 held their seats from 29 Nov to 2 Dec; for Part 2, 1582 won the sanctions seat on 19 Dec.</p>
           <table class="mini">
             <tr><th scope="row">312</th><td>SMART_CONTRACT_AUDIT</td><td class="num">79.31%</td></tr>
             <tr><th scope="row">316</th><td>CORPORATE_REGISTRY_LOOKUP</td><td class="num">76.67%</td></tr>
+            <tr><th scope="row">1582</th><td>SANCTIONS_SCREENING_MATCH</td><td class="num">26 of 30</td></tr>
+            <tr><th scope="row">1982, 1984</th><td>Sanctions and registry v2</td><td class="num">pending</td></tr>
           </table>
-          <p class="fine">Retrained after Telegraph retired every adapter on 27 Nov (our 187 and 242 included). On 2 Dec both seats went to one challenger team: 668 and 665.</p>
+          <p class="fine">Retrained after Telegraph retired every adapter on 27 Nov (our 187 and 242 included). On 2 Dec both seats went to one challenger team: 668 and 665. 1582 held its seat until a rival won it later on 19 Dec; its retrained successor was never judged because of a node fault and was registered again on 22 Dec.</p>
           <p class="track-links"><a href="https://anjoman.ai/dashboard/explore/wasm/312" target="_blank" rel="noopener">312</a><a href="https://anjoman.ai/dashboard/explore/wasm/316" target="_blank" rel="noopener">316</a><a href="/docs/evaluators">Evaluator docs</a></p>
         </article>
         <article class="track">
