@@ -77,3 +77,32 @@ Reproducible with the same requests:
   Group AG was merged into UBS in 2023), but the text contradicts it. Its
   source is the GLEIF LEI record, not the Swiss commercial register (Zefix),
   which lists the company as deleted.
+
+## 22 December 2026 (epoch 251)
+
+Fourth UTC date, new inputs again: ten asks to the active Truvian Part 2 miners, all paid. These
+are the first paid asks to the weather and email-security miners (6562, 6563) and the first
+VENDOR_VERIFY ask on an EU VAT number. Two of them repeat the 20 December asks that showed a
+fault, to check the fixes.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | WEATHER_FORECAST_VERIFY_GENERAL, `location=Rotterdam`, `date=2026-12-20` (a shipping forecast called for heavy rain: what was recorded?) | 6562 truvian-weather | high 8.7 °C, low 4.5 °C, `precipitation_mm: 1.9`, dense drizzle (Open-Meteo historical API, ERA5) | $0.01 | `0x468ed6963a976535f584def31ca22a555019595b30445e27fd5b722fb56755b3` |
+| `telegraph_ask_miner` | EMAIL_SECURITY_GENERAL, `domain=maersk.com`, `record_type=TXT` (check a supplier's mail domain before paying an emailed invoice) | 6563 truvian-emailsec | `lookup_ok: true`; SPF ends `-all`, DMARC `p=reject; pct=100`, DKIM selector1, MX on Exchange Online (Cloudflare DoH, NOERROR) | $0.01 | `0xd4e93b38b2c054b11935f6673c5f4bc3ce2052b84b016a9c34386c28b3efe702` |
+| `telegraph_ask_miner` | CORPORATE_REGISTRY_LOOKUP_GENERAL, "Is Equinor ASA an active company in the Norwegian register?" (refused on 20 December) | 6389 truvian-registry-truth | `active: true`, EQUINOR ASA, organisasjonsnummer 923609016, incorporated 1972-09-18 (Brønnøysund Enhetsregisteret) | $0.01 | `0x9c822c76ced3a704510817651ae2260090455c51ff8208129f6dbdaf45901faa` |
+| `telegraph_ask_miner` | VENDOR_VERIFY_GENERAL, `vendor=Anheuser-Busch InBev`, `vat_number=BE0417497106` (accounts payable) | 6389 truvian-registry-truth | `valid: true`, registered to NV Anheuser-Busch InBev, Grote Markt 1, 1000 Brussel; same name with the legal form written differently (EU VIES) | $0.01 | `0xbba8583397309b7ad0faeda3e85b405a70445cde8c196d2bf4db1921fdc47d9a` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, "How many 8-K filings did Tesla file with the SEC between 2026-10-01 and 2026-12-15?" | 6479 truvian-filings | `filing_count: 4`, 8-K only (filed 2026-10-02, 2026-10-21, 2026-12-04, 2026-12-07), each with its EDGAR URL | $0.01 | `0xea58ef808acfe32271033d7111c4d1e9acd857e089809bca5820c970b0b3ad82` |
+| `telegraph_ask_miner` | SANCTIONS_SCREENING_MATCH_GENERAL, "Before sending a payment: is the Ethereum address 0x098B716B8Aaf21512996dC57EB0615e2383E2f96 on any sanctions list?" | 6390 truvian-sanctions-truth | `matched: true` by address, OFAC SDN 27307 LAZARUS GROUP (DPRK3); lists dated 17 Dec (OFAC), 22 Dec (UN, UK) | $0.01 | `0xce4052649e7ea4d0b8ff2d1b3356ea267961490ccf2750f23b6938cefcc5dfec` |
+| `telegraph_ask_miner` | SSL_VERIFICATION_CERT, "Is the TLS certificate for www.dhl.com currently valid and trusted?" | 6560 truvian-ssl | `certificate_valid: true` (Deutsche Post AG, valid to 2027-02-13, 52 days left; live TLS handshake) | $0.01 | `0x569d96313734e18e598b63eb027fd6fe6c54dc59ea6362dfc7cf7a641b68dcdc` |
+| `telegraph_ask_miner` | DNS_RECORD_LOOKUP_GENERAL, "What TXT records does _dmarc.maersk.com have?" | 6561 truvian-dns | `has_record: true`, 1 TXT record (`v=DMARC1; p=reject; pct=100; …`), Cloudflare DoH, NOERROR | $0.01 | `0xc31dad33ca0dedca8c0366a389de737bc9464aa826e80b5ef680346ca50c719e` |
+| `telegraph_ask_miner` | MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=unemployment rate`, `country=Poland`, `year=2024` | 6480 truvian-macro | `rate_pct: 2.807` (World Bank SL.UEM.TOTL.ZS, updated 2026-12-16) | $0.01 | `0xe688df1a04d1abc636bc595b64f61e09bb6c33b35a0ceb12219c62d310243c34` |
+| `telegraph_ask_miner` | ACADEMIC_SEARCH_GENERAL, "Find randomised controlled trials of semaglutide in heart failure published since 2023." | 6478 truvian-scholar | `total_matches: 31` in PubMed, randomised controlled trials, 2023-01-01 to 2026-12-22, peer reviewed; top 8 titles and DOIs | $0.01 | `0x89169eaa9e90b3cd09f6caea94ee1a2e8238af962173d55cc973a900e37d82f5` |
+
+Findings from these asks:
+
+- **Both 20 December fixes hold:** the registry miner reads "Norwegian" as Norway, and the
+  filings miner counts only the form a question names (four 8-Ks, where on 20 December it
+  counted every form).
+- **Scholar:** the first paper listed is the FLOW kidney trial, which matches through its heart
+  failure outcomes; the list follows PubMed's relevance order rather than the question's main
+  topic. The count and the filters (design, dates, peer review) are right.
