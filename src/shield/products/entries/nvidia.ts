@@ -15,7 +15,7 @@ export const products: Product[] = [
       { v: '$0.01', k: 'per answer on Telegraph; 42 paid answers cost $0.42', src: `${GH}/nvidia/market/README.md` },
     ],
     summary: [
-      'Registration **6234** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with two NVIDIA-hosted models: Nemotron 3.5 Bolt detects the source language and Nemotron 3.5 Super 120B translates, at temperature 0. A language it cannot translate is refused with the reason, never guessed.',
+      'Registration **6234** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with two NVIDIA-hosted models: Nemotron 3.5 Bolt detects the source language and Nemotron 3.5 Super 120B translates, at temperature 0. It takes the target language in English, in the language itself, by code, or as 43 other languages name it ("Inggris", "inglés", "英語"); a language it cannot translate is refused with the reason, never guessed.',
       'Behind it is a benchmark of one translation task on seven models and three clouds: 160 FLORES-200 sentences per model, scored by chrF against professional references, with a task counted only when it passes every completeness check. A buyer on Telegraph then asked six providers the same eight sentences and picked this miner by measurement, before the node had ranked it.',
     ],
     tryIt: { label: 'Translate "Good morning" into Italian', href: 'https://miner.truvian.xyz/nvidia/translate?text=Good%20morning&target_language=Italian', note: 'GET, no key; the answer names both models and the latency.' },

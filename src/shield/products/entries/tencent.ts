@@ -240,7 +240,7 @@ export const products: Product[] = [
       { v: '$0.016', k: 'per 1,000 fulfilled translations, billed: the cheapest billed cost in the benchmark', src: `${GH}/nvidia/econ/README.md` },
     ],
     summary: [
-      'Registration **6266** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with Tencent Hunyuan HY-MT2 7B, a translation specialist, reached through OpenRouter pinned to the Tencent provider at temperature 0. It is the same miner code as the NVIDIA miner (`src/nvidia/`) started with `TRANSLATE_BACKEND=hunyuan`, under its own descriptor; a language it cannot translate is refused with the reason.',
+      'Registration **6266** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with Tencent Hunyuan HY-MT2 7B, a translation specialist, reached through OpenRouter pinned to the Tencent provider at temperature 0. It is the same miner code as the NVIDIA miner (`src/nvidia/`) started with `TRANSLATE_BACKEND=hunyuan`, under its own descriptor, so it also takes the target language as 43 other languages name it ("Inggris", "inglés", "英語"); a language it cannot translate is refused with the reason.',
       "It was chosen from the translation benchmark, where HY-MT2 7B beat Hunyuan's general model hy4 (50.41 against 48.78 chrF) at about a fifth of the billed cost. Registered at 23:55 UTC on 30 Nov, it passed validation on its first attempt eight minutes later, and the node's own scoring has ranked it since.",
     ],
     tryIt: { label: 'Translate "Good morning" into Italian', href: 'https://miner.truvian.xyz/hunyuan/translate?text=Good%20morning&target_language=Italian', note: 'GET, no key; the answer names the model and the latency.' },

@@ -292,7 +292,7 @@ export const products: Product[] = [
       { v: '1.21 s', k: 'median latency called alone (p95 2.07 s), the steadiest outside NVIDIA', src: `${GH}/nvidia/econ/README.md` },
     ],
     summary: [
-      'Registration **6267** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with ByteDance Seed 2.0 Lite (`seed-2-0-lite-260428`) on BytePlus ModelArk, at temperature 0 with thinking off. It is the same miner code as the NVIDIA miner (`src/nvidia/`) started with `TRANSLATE_BACKEND=seed`, under its own descriptor; a language it cannot translate is refused with the reason.',
+      'Registration **6267** answers `LANGUAGE_TRANSLATION_GENERAL` on Telegraph with ByteDance Seed 2.0 Lite (`seed-2-0-lite-260428`) on BytePlus ModelArk, at temperature 0 with thinking off. It is the same miner code as the NVIDIA miner (`src/nvidia/`) started with `TRANSLATE_BACKEND=seed`, under its own descriptor, so it also takes the target language as 43 other languages name it ("Inggris", "inglés", "英語"); a language it cannot translate is refused with the reason.',
       "Seed 2.0 Lite scored highest in the translation benchmark (chrF 52.08 on German, Spanish, Chinese and Japanese). Registered at 23:55 UTC on 30 Nov, it passed validation on its first attempt thirteen minutes later, and the node's own scoring has ranked it first or second in every finished epoch from 119 to 124.",
     ],
     tryIt: { label: 'Translate "Good morning" into Italian', href: 'https://miner.truvian.xyz/seed/translate?text=Good%20morning&target_language=Italian', note: 'GET, no key; the answer names the model and the latency.' },
