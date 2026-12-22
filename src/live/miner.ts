@@ -3,6 +3,7 @@
  * registration (each registration has its own YAML and serves one intent):
  *
  *   GET|POST /fx/rate?currency=EUR                  FX_NOW_EUR, FX_NOW_SEK, FX_NOW_CAD (one registration each)
+ *   GET|POST /convert/currency?from_currency=USD&to_currency=EUR&amount=100   CURRENCY_EXCHANGE_CONVERT
  *   GET|POST /crypto/price?symbol=BTC               CRYPTO_PRICE_USD
  *   GET|POST /temperature/now?location=London       WEATHER_CHECK_TEMPERATURE
  *   GET|POST /forecast/window?location=Lisbon&window_hours=24   WEATHER_FORECAST_GENERAL
@@ -30,7 +31,7 @@ import { validator } from './beacon.js';
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
 import { cryptoPrice } from './crypto.js';
 import { financialData } from './financial.js';
-import { fxRate } from './fx.js';
+import { fxConvert, fxRate } from './fx.js';
 import { gasPrice } from './gas.js';
 import { holderCount } from './holders.js';
 import { locateIp } from './ipgeo.js';
@@ -69,6 +70,11 @@ const ROUTES: Route[] = [
     prefix: 'fx', path: 'rate', intents: ['FX_NOW_EUR', 'FX_NOW_SEK', 'FX_NOW_CAD'],
     sources: ['ExchangeRate-API (open.er-api.com)', 'Frankfurter (ECB)', 'fawazahmed0 currency-api', 'Coinbase exchange rates', 'FloatRates', 'Kraken spot FX'],
     handle: (i) => fxRate(first(i, 'currency', 'code', 'quote', 'symbol', 'to', 'pair')),
+  },
+  {
+    prefix: 'convert', path: 'currency', intents: ['CURRENCY_EXCHANGE_CONVERT'],
+    sources: ['ExchangeRate-API (open.er-api.com)', 'Frankfurter (ECB)', 'fawazahmed0 currency-api', 'Coinbase exchange rates', 'FloatRates', 'Kraken spot FX'],
+    handle: (i) => fxConvert(first(i, 'from_currency', 'from', 'base', 'source_currency'), first(i, 'to_currency', 'to', 'target', 'quote', 'target_currency'), first(i, 'amount', 'value', 'quantity')),
   },
   {
     prefix: 'crypto', path: 'price', intents: ['CRYPTO_PRICE_USD'],

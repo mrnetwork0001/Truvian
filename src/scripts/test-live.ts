@@ -9,7 +9,7 @@ import { parseValidator } from '../live/beacon.js';
 import { LiveInputError, median, robustMedian } from '../live/common.js';
 import { parseSymbol } from '../live/crypto.js';
 import { parseMoney, words } from '../live/financial.js';
-import { parseCurrency } from '../live/fx.js';
+import { parseAmount, parseCurrency } from '../live/fx.js';
 import { parseGasChain } from '../live/gas.js';
 import { parseHolderChain, parseTokenInput } from '../live/holders.js';
 import { isPublic, parseIp } from '../live/ipgeo.js';
@@ -37,7 +37,17 @@ await test('currency codes', () => {
   assert.equal(parseCurrency('EURUSD'), 'EUR');
   assert.equal(parseCurrency(' usd-jpy '), 'JPY');
   assert.throws(() => parseCurrency(''), LiveInputError);
-  assert.throws(() => parseCurrency('EURO'), LiveInputError);
+  assert.throws(() => parseCurrency('EURO!X'), LiveInputError);
+  assert.equal(parseCurrency('US dollars'), 'USD');
+  assert.equal(parseCurrency('euros'), 'EUR');
+  assert.equal(parseCurrency('Japanese yen'), 'JPY');
+  assert.equal(parseCurrency('pounds sterling'), 'GBP');
+  assert.equal(parseAmount('100'), 100);
+  assert.equal(parseAmount('1,000.50'), 1000.5);
+  assert.equal(parseAmount('$100'), 100);
+  assert.equal(parseAmount('100 USD'), 100);
+  assert.equal(parseAmount(''), 1);
+  assert.throws(() => parseAmount('lots'), LiveInputError);
 });
 
 await test('crypto symbols', () => {
@@ -154,12 +164,12 @@ await test('health lists every miner', async () => {
   const res = await app.inject({ method: 'GET', url: '/health' });
   assert.equal(res.statusCode, 200);
   const d = res.json();
-  assert.equal(d.miners.length, 12);
+  assert.equal(d.miners.length, 13);
 });
 
 await test('bad input is a 400 with an answer', async () => {
   for (const url of ['/fx/rate', '/crypto/price?symbol=', '/ipgeo/locate?ip=10.0.0.1', '/beacon/validator?validator_index=x', '/forecast/window?location=Lisbon&window_hours=999', '/onchain/metric?address=0x12&block=1', '/vuln/triage?cve_id=CVE-ABC',
-    '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=']) {
+    "/convert/currency?from_currency=USD&to_currency=EUR&amount=lots", '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=']) {
     const res = await app.inject({ method: 'GET', url });
     assert.equal(res.statusCode, 400, `${url} → ${res.statusCode}`);
     assert.match(res.json().answer, /^Not answered/);
@@ -214,6 +224,15 @@ if (process.env.LIVE === '1') {
     const d = await get('/onchain/metric?chain=ethereum&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&block=20000000');
     assert.equal(d.balance_gwei_exact, '495394228822.711118729');
     assert.equal(d.tx_count, 1253);
+  });
+  await test('live currency conversion', async () => {
+    const eur = await get('/convert/currency?from_currency=USD&to_currency=EUR&amount=100');
+    const rate = await get('/fx/rate?currency=EUR');
+    assert.ok(Math.abs(eur.converted_amount - 100 * rate.rate) < 0.01 * 100 * rate.rate, `${eur.converted_amount} vs ${rate.rate}`);
+    const jpy = await get('/convert/currency?from_currency=EUR&to_currency=JPY&amount=50');
+    assert.ok(jpy.converted_amount > 1000 && jpy.legs.length === 2, JSON.stringify(jpy).slice(0, 200));
+    const words = await get('/convert/currency?from_currency=US%20dollars&to_currency=GBP&amount=100');
+    assert.equal(words.from_currency, 'USD');
   });
   await test('live stock prices', async () => {
     for (const t of ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'BRK.B', 'SPY']) {

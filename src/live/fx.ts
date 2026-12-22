@@ -118,8 +118,25 @@ function readers(code: string) {
   return list;
 }
 
-/** "EUR", "eur", "USD/EUR", "USDEUR", "EUR/USD" (read as the non-USD side) → "EUR". */
+/** Currency names people write instead of codes ("US dollars", "euro", "yen"), singular, lower case. */
+const CURRENCY_NAMES: Record<string, string> = {
+  'us dollar': 'USD', 'u.s. dollar': 'USD', 'united states dollar': 'USD', 'american dollar': 'USD', dollar: 'USD', buck: 'USD',
+  euro: 'EUR', 'british pound': 'GBP', 'pound sterling': 'GBP', pound: 'GBP', sterling: 'GBP', 'japanese yen': 'JPY', yen: 'JPY',
+  'swiss franc': 'CHF', franc: 'CHF', 'canadian dollar': 'CAD', 'australian dollar': 'AUD', 'new zealand dollar': 'NZD',
+  'swedish krona': 'SEK', 'swedish kronor': 'SEK', krona: 'SEK', kronor: 'SEK', 'norwegian krone': 'NOK', 'danish krone': 'DKK',
+  'chinese yuan': 'CNY', yuan: 'CNY', renminbi: 'CNY', rmb: 'CNY', 'indian rupee': 'INR', rupee: 'INR', 'mexican peso': 'MXN',
+  'brazilian real': 'BRL', real: 'BRL', 'south african rand': 'ZAR', rand: 'ZAR', 'turkish lira': 'TRY', lira: 'TRY',
+  'south korean won': 'KRW', 'korean won': 'KRW', won: 'KRW', 'singapore dollar': 'SGD', 'hong kong dollar': 'HKD',
+  'nigerian naira': 'NGN', naira: 'NGN', 'russian ruble': 'RUB', ruble: 'RUB', rouble: 'RUB', 'polish zloty': 'PLN', zloty: 'PLN',
+};
+
+/** "EUR", "eur", "USD/EUR", "USDEUR", "EUR/USD" (read as the non-USD side), "euros", "US dollars" → a code. */
 export function parseCurrency(raw: string): string {
+  const words = String(raw ?? '').toLowerCase().replace(/[^a-z. ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const singular = words.split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)).join(' ');
+  for (const w of [words, singular]) {
+    if (w.length > 3 && Object.hasOwn(CURRENCY_NAMES, w)) return CURRENCY_NAMES[w]!;
+  }
   const s = String(raw ?? '').toUpperCase().replace(/[^A-Z]/g, '');
   if (!s) throw new LiveInputError('currency is required: a three-letter code such as EUR');
   let code = s;
@@ -179,3 +196,52 @@ export async function fxRate(raw: string): Promise<FxAnswer> {
     read_at: new Date().toISOString(),
   };
 }
+
+/** "100", "1,000.50", "100 USD", "$100" → the number; nothing → 1. */
+export function parseAmount(raw: unknown): number {
+  const text = String(raw ?? '').trim();
+  if (!text) return 1;
+  const digits = text.replace(/[,\s]/g, '').replace(/^[^0-9.+-]+|[^0-9.]+$/g, '');
+  const n = /[0-9]/.test(digits) ? Number(digits) : NaN;
+  if (!Number.isFinite(n) || n < 0) throw new LiveInputError(`"${text.slice(0, 30)}" is not an amount: give a number such as 100`);
+  if (n > 1e15) throw new LiveInputError('the amount may be at most 10^15');
+  return n;
+}
+
+export interface ConvertAnswer {
+  answer: string; brief: string; from_currency: string; to_currency: string; amount: number; rate: number; inverse_rate: number;
+  converted_amount: number; method: string; legs: Array<{ currency: string; usd_rate: number; sources: SourceValue[] }>; source: string; read_at: string;
+}
+
+/**
+ * CURRENCY_EXCHANGE_CONVERT: an amount in one currency, in another, mid-market, now. Each currency's
+ * rate against the US dollar is the FX miner's median of live sources; a cross rate (EUR to JPY) is
+ * the ratio of the two.
+ */
+export async function fxConvert(rawFrom: string, rawTo: string, rawAmount: unknown): Promise<ConvertAnswer> {
+  const from = parseCurrency(rawFrom);
+  const to = parseCurrency(rawTo);
+  const amount = parseAmount(rawAmount);
+  const [a, b] = await Promise.all([fxRate(from), fxRate(to)]);
+  const rate = sig(b.rate / a.rate, 6);
+  const converted = sig(amount * (b.rate / a.rate), 10);
+  const legs = [a, b].filter((x) => x.currency !== 'USD').map((x) => ({ currency: x.currency, usd_rate: x.rate, sources: x.sources }));
+  const how = from === to ? 'the same currency' : from === 'USD' || to === 'USD'
+    ? `the USD/${from === 'USD' ? to : from} mid-market rate ${from === 'USD' ? b.rate : a.rate}, the median of ${(from === 'USD' ? b : a).sources.length} sources read live (${(from === 'USD' ? b : a).source})`
+    : `the cross rate of USD/${to} ${b.rate} over USD/${from} ${a.rate}, each the median of sources read live`;
+  return {
+    answer: `${amount} ${from} is ${converted} ${to} at ${rate} ${to} per ${from} (${how}).`,
+    brief: `${amount} ${from} = ${converted} ${to}`,
+    from_currency: from,
+    to_currency: to,
+    amount,
+    rate,
+    inverse_rate: sig(a.rate / b.rate, 6),
+    converted_amount: converted,
+    method: from === 'USD' || to === 'USD' ? 'amount x the median USD rate of live sources' : 'amount x cross rate of two median USD rates',
+    legs,
+    source: [...new Set([...a.source.split('; '), ...b.source.split('; ')].filter((x) => x && x !== 'identity'))].join('; '),
+    read_at: new Date().toISOString(),
+  };
+}
+
