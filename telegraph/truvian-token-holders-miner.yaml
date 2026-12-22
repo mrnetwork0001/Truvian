@@ -1,0 +1,148 @@
+version: "1"
+kind: miner
+slug: truvian-token-holders
+protocol: generic
+name: Truvian Token Holder Count (explorer indexes, median)
+base_url: https://truth.truvian.xyz/holders
+description: >-
+  How many distinct addresses hold a token, read live from explorers that
+  index every holder: GeckoTerminal's token info on every chain it covers
+  and, on Ethereum and BNB Smart Chain, Ethplorer and Binplorer. The count
+  is the median of the indexes that answered (two: their mean, rounded).
+  GoPlus Security's holder count is read as a cross-check and used only when
+  no index answered. The token is a contract address, or a symbol or name
+  looked up first in Truvian's verified token table and then with
+  CoinGecko's coin search (the best-ranked exact match) and that coin's
+  contract on the chain. Chains: Ethereum, Base, BNB Smart Chain, Arbitrum
+  One, Polygon PoS, OP Mainnet, Avalanche, Linea, Scroll, ZKsync Era, Gnosis
+  and Solana. The scored field is `holders_count`. Built for
+  TOKEN_HOLDER_COUNT_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The token may be at most 120 characters.
+    param: token
+    property: length
+    value_num: 120
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /count
+    external_path: /count
+    method: GET
+    intents: [TOKEN_HOLDER_COUNT_GENERAL]
+    description: >-
+      TOKEN_HOLDER_COUNT_GENERAL. Pass ?token= (a contract address, symbol
+      or name) and ?chain= (e.g. ethereum, base, bsc). Returns
+      holders_count, the token's address and symbol, each index's count, the
+      GoPlus cross-check and an answer sentence. HTTP 400 for a malformed
+      address, an unknown chain or a chain's own coin, 404 for a token no
+      index or search knows, 502 when no source answered.
+    params:
+      query:
+        required:
+          - name: token
+            type: string
+            intents: [TOKEN_HOLDER_COUNT_GENERAL]
+            description: >-
+              Token contract address, symbol or name, e.g. USDT.
+          - name: chain
+            type: string
+            intents: [TOKEN_HOLDER_COUNT_GENERAL]
+            description: >-
+              Chain of the token, e.g. ethereum, base or bsc.
+
+input_schema:
+  type: object
+  properties:
+    token:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: Token contract address or name.
+    chain:
+      type: string
+      minLength: 1
+      maxLength: 40
+      description: Chain of the token.
+  required: [token, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The holder count, the token and every index read.
+    brief:
+      type: string
+    token:
+      type: string
+      description: The token as given.
+    token_address:
+      type: string
+      description: The contract the count is for.
+    token_symbol:
+      type: [string, "null"]
+      description: The token's symbol.
+    token_name:
+      type: [string, "null"]
+    chain:
+      type: string
+      description: The chain, as a key such as ethereum.
+    chain_label:
+      type: string
+    holders_count:
+      type: integer
+      description: Distinct addresses holding the token.
+    as_of:
+      type: [string, "null"]
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each index's own count.
+    cross_checks:
+      type: array
+    source:
+      type: string
+    read_at:
+      type: string
+  required: [answer, brief, token, chain, holders_count]
+
+intent_mapping:
+  TOKEN_HOLDER_COUNT_GENERAL:
+    endpoint: /count
+    input:
+      token:
+        from: token
+        how: The token address, symbol or name as given, e.g. "USDT".
+      chain:
+        from: chain
+        how: The chain as given, e.g. "ethereum".
+    output:
+      token: { path: token }
+      chain: { path: chain }
+      holders_count: { path: holders_count }
+      token_symbol: { path: token_symbol }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - TOKEN_HOLDER_COUNT_GENERAL

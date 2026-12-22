@@ -1,0 +1,134 @@
+version: "1"
+kind: miner
+slug: truvian-financial-data
+protocol: generic
+name: Truvian Market Cap (crypto assets, US companies, crypto market)
+base_url: https://truth.truvian.xyz/financial
+description: >-
+  The market capitalisation of a crypto asset, a US-listed company or the
+  whole crypto market in US dollars, with 24-hour trading volume and the
+  other figures the sources report. A crypto asset: the median of CoinGecko,
+  CoinPaprika and CoinLore (outliers beyond 5% dropped). A company or ETF:
+  the median of Robinhood, Webull, Nasdaq, CNBC and TradingView (outliers
+  beyond 3% dropped), with P/E, EPS, revenue, dividend yield and the 52-week
+  range in `metrics`. "The crypto market": the total market cap from the
+  same three crypto sources. Words such as stock, shares, Inc or Corp make
+  an asset a company; otherwise one of the 500 largest crypto assets by
+  exact symbol or name is crypto; otherwise it is a company found with
+  Nasdaq's symbol search. The scored field is `market_cap_usd`. Built for
+  FINANCIAL_DATA_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The asset may be at most 120 characters.
+    param: asset
+    property: length
+    value_num: 120
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /data
+    external_path: /data
+    method: GET
+    intents: [FINANCIAL_DATA_GENERAL]
+    description: >-
+      FINANCIAL_DATA_GENERAL. Pass ?asset= (a company, ticker, crypto asset
+      or "crypto market"). Returns asset, market_cap_usd (median of the
+      sources), volume_24h_usd, metrics, as_of, each source's figure and an
+      answer sentence. HTTP 400 for an empty or over-long asset, 404 for
+      something no source knows, 502 when no source answered.
+    params:
+      query:
+        required:
+          - name: asset
+            type: string
+            intents: [FINANCIAL_DATA_GENERAL]
+            description: >-
+              Company, token or market, e.g. Apple, BTC or "crypto market".
+
+input_schema:
+  type: object
+  properties:
+    asset:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: Company, token or market.
+  required: [asset]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The market cap, how it was formed, volume and the other figures.
+    brief:
+      type: string
+    asset:
+      type: string
+      description: The asset the figures are for, as resolved.
+    asset_type:
+      type: string
+      description: crypto, stock or crypto market.
+    symbol:
+      type: [string, "null"]
+    market_cap_usd:
+      type: number
+      description: Market capitalisation, US dollars (median of the sources).
+    volume_24h_usd:
+      type: [number, "null"]
+      description: Trading volume over the last 24 hours (for a company, the current session), US dollars.
+    price_usd:
+      type: [number, "null"]
+    metrics:
+      type: string
+      description: Other figures such as price, P/E, EPS, revenue, supply and rank.
+    as_of:
+      type: string
+      description: Time of the latest figure (UTC).
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each source's own market cap.
+    source:
+      type: string
+    read_at:
+      type: string
+  required: [answer, brief, asset, market_cap_usd, as_of]
+
+intent_mapping:
+  FINANCIAL_DATA_GENERAL:
+    endpoint: /data
+    input:
+      asset:
+        from: asset
+        how: The company, token or market as given, e.g. "Apple".
+    output:
+      asset: { path: asset }
+      market_cap_usd: { path: market_cap_usd }
+      volume_24h_usd: { path: volume_24h_usd }
+      metrics: { path: metrics }
+      as_of: { path: as_of }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - FINANCIAL_DATA_GENERAL

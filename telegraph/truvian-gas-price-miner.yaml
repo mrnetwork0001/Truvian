@@ -1,0 +1,126 @@
+version: "1"
+kind: miner
+slug: truvian-gas-price
+protocol: generic
+name: Truvian Gas Price (median eth_gasPrice of public RPCs)
+base_url: https://truth.truvian.xyz/gas
+description: >-
+  The current gas price of an EVM chain in gwei and the US-dollar cost of a
+  standard 21,000-gas transfer. The gas price is the median of eth_gasPrice
+  read at once from two to seven public RPC endpoints of the chain, each run
+  by a different provider and each checked once with eth_chainId; the answer
+  lists every endpoint's own value. The transfer cost is 21,000 gas times
+  that price times the chain's own coin in US dollars (the median of US-
+  dollar markets); on rollups this is the L2 execution fee, and the L1 data
+  fee is charged on top. Chains: Ethereum, Base, Arbitrum One, OP Mainnet,
+  Polygon PoS, BNB Smart Chain, Avalanche C-Chain, Linea, Scroll, ZKsync
+  Era, Gnosis, Mantle, Celo, Sonic, Unichain and Monad, by name, common
+  alias or chain id. The scored field is `gas_price_gwei`. Built for
+  GAS_PRICE_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 10
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /price
+    external_path: /price
+    method: GET
+    intents: [GAS_PRICE_GENERAL]
+    description: >-
+      GAS_PRICE_GENERAL. Pass ?chain= (e.g. ethereum, base, arbitrum,
+      polygon, bsc, or a chain id). Returns gas_price_gwei (median
+      eth_gasPrice), transfer_fee_usd (21,000 gas at that price), the native
+      coin price, each endpoint's value, as_of and an answer sentence. HTTP
+      400 for an unknown or non-EVM chain, 502 when no endpoint answered.
+    params:
+      query:
+        required:
+          - name: chain
+            type: string
+            intents: [GAS_PRICE_GENERAL]
+            description: >-
+              Blockchain network, e.g. ethereum, base or bsc.
+
+input_schema:
+  type: object
+  properties:
+    chain:
+      type: string
+      minLength: 1
+      maxLength: 40
+      description: Blockchain network, e.g. ethereum.
+  required: [chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The gas price, the transfer cost and every endpoint read.
+    brief:
+      type: string
+    chain:
+      type: string
+      description: The chain, as a key such as ethereum or base.
+    chain_label:
+      type: string
+    chain_id:
+      type: integer
+    gas_price_gwei:
+      type: number
+      description: Current gas price in gwei (median eth_gasPrice).
+    gas_price_wei:
+      type: string
+      description: The same in wei, exact.
+    transfer_fee_usd:
+      type: [number, "null"]
+      description: US-dollar cost of a 21,000-gas transfer at that price.
+    transfer_fee_native:
+      type: number
+    native_symbol:
+      type: string
+    native_price_usd:
+      type: [number, "null"]
+    as_of:
+      type: string
+      description: When the endpoints were read (UTC).
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each endpoint's own gas price.
+    source:
+      type: string
+  required: [answer, brief, chain, gas_price_gwei, as_of]
+
+intent_mapping:
+  GAS_PRICE_GENERAL:
+    endpoint: /price
+    input:
+      chain:
+        from: chain
+        how: The chain as given, e.g. "ethereum".
+    output:
+      chain: { path: chain }
+      gas_price_gwei: { path: gas_price_gwei }
+      transfer_fee_usd: { path: transfer_fee_usd }
+      as_of: { path: as_of }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - GAS_PRICE_GENERAL
