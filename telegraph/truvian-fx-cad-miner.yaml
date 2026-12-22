@@ -1,0 +1,112 @@
+version: "1"
+kind: miner
+slug: truvian-fx-cad
+protocol: generic
+name: Truvian FX USD/CAD (median of live sources)
+base_url: https://truth.truvian.xyz/fx
+description: >-
+  How many Canadian dollars (CAD) one US dollar buys, mid-market, now: the
+  median of independent sources read live at request time: ExchangeRate-
+  API's open endpoint (open.er-api.com), Frankfurter (the ECB's daily
+  reference rates), the fawazahmed0 currency-api, Coinbase's exchange-rate
+  table, FloatRates and, for EUR and CAD, Kraken's spot FX book. A source
+  more than 1% from the first-pass median is dropped as stale, then the
+  median is taken again. The scored field is `rate` (CAD per USD); the
+  answer lists every source's own value and date, the inverse rate (USD per
+  CAD) and any source left out, so the median can be checked by hand. Built
+  for FX_NOW_CAD.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /rate
+    external_path: /rate
+    method: GET
+    intents: [FX_NOW_CAD]
+    description: >-
+      FX_NOW_CAD. Pass ?currency=CAD. Returns rate (CAD per US dollar, the
+      median of the live sources), inverse (USD per CAD), the sources with
+      their own values and dates, and an answer sentence. HTTP 400 for
+      something that is not a currency code, 502 when no source answered.
+    params:
+      query:
+        required:
+          - name: currency
+            type: string
+            intents: [FX_NOW_CAD]
+            description: >-
+              Currency code quoted per US dollar, here CAD.
+
+input_schema:
+  type: object
+  properties:
+    currency:
+      type: string
+      minLength: 3
+      maxLength: 7
+      description: Three-letter currency code, e.g. CAD.
+  required: [currency]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The rate, how it was formed and every source read.
+    brief:
+      type: string
+    base:
+      type: string
+      description: Always USD.
+    currency:
+      type: string
+      description: The quoted currency.
+    rate:
+      type: number
+      description: How many units of the currency one US dollar buys (mid-market).
+    inverse:
+      type: number
+      description: US dollars per unit of the currency.
+    unit:
+      type: string
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each source with its own value and date.
+    source:
+      type: string
+    read_at:
+      type: string
+      description: When the sources were read (UTC).
+  required: [answer, brief, currency, rate]
+
+intent_mapping:
+  FX_NOW_CAD:
+    endpoint: /rate
+    input:
+      currency:
+        from: currency
+        how: The currency code as given, e.g. "CAD".
+    output:
+      rate: { path: rate }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - FX_NOW_CAD

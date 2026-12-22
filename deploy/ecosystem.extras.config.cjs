@@ -1,4 +1,4 @@
-// pm2 process definitions for the two apps added on 30 Nov 2026. Separate from
+// pm2 process definitions for the apps added since 30 Nov 2026. Separate from
 // the miner's and Shield's files so each can be started or reloaded alone:
 //   pm2 start deploy/ecosystem.extras.config.cjs && pm2 save
 // Both read /opt/truvian/.env (dotenv): NVIDIA_API_KEY for the miner, and
@@ -50,6 +50,22 @@ module.exports = {
       script: 'node_modules/.bin/tsx',
       args: 'src/qldgeo/miner.ts',
       env: { QLD_GEO_MINER_PORT: 8805, QLD_GEO_MINER_HOST: '127.0.0.1' },
+      instances: 1,
+      autorestart: true,
+    },
+    {
+      // Live-data miners (src/live): FX (EUR, SEK, CAD), crypto price, current
+      // temperature, forecast, IP geolocation, beacon validator, onchain metric and
+      // vulnerability triage, one path prefix per Telegraph registration. nginx
+      // serves each at https://truth.truvian.xyz/<prefix>/
+      // (deploy/scorer/nginx/truvian-truth.conf); YAMLs telegraph/truvian-{fx-eur,
+      // fx-sek,fx-cad,crypto-price,temperature,forecast,ipgeo,validator,
+      // onchain-metric,vuln-triage}-miner.yaml.
+      name: 'truvian-live',
+      cwd: __dirname + '/..',
+      script: 'node_modules/.bin/tsx',
+      args: 'src/live/miner.ts',
+      env: { LIVE_MINER_PORT: 8815, LIVE_MINER_HOST: '127.0.0.1' },
       instances: 1,
       autorestart: true,
     },

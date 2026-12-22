@@ -1,0 +1,107 @@
+version: "1"
+kind: miner
+slug: truvian-validator
+protocol: generic
+name: Truvian Ethereum Validator (beacon-node API)
+base_url: https://truth.truvian.xyz/beacon
+description: >-
+  An Ethereum beacon-chain validator's effective balance in gwei, with its
+  status, actual balance, slashing flag and withdrawal-credential type (0x02
+  compounding validators can hold up to 2048 ETH effective). Read from the
+  standard beacon-node API (/eth/v1/beacon/states/head/validators/{index})
+  on PublicNode's public endpoint, with ChainSafe's Lodestar endpoint as the
+  fallback; the finalized state is read alongside and any difference is
+  reported. Effective balance is consensus state, so every honest node
+  returns the same number. The scored field is `effective_balance` (gwei).
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /validator
+    external_path: /validator
+    method: GET
+    intents: [VALIDATOR_PERFORMANCE_VERIFY_GENERAL]
+    description: >-
+      VALIDATOR_PERFORMANCE_VERIFY_GENERAL. Pass ?validator_index= (a whole
+      number; a 48-byte public key also works). Returns effective_balance
+      (gwei), effective_balance_eth, status, balance_gwei, slashed and an
+      answer sentence. HTTP 400 for something that is not an index, 404 for
+      an index with no validator, 502 when no beacon node answered.
+    params:
+      query:
+        required:
+          - name: validator_index
+            type: integer
+            intents: [VALIDATOR_PERFORMANCE_VERIFY_GENERAL]
+            description: >-
+              Ethereum beacon-chain validator index, e.g. 1000.
+
+input_schema:
+  type: object
+  properties:
+    validator_index:
+      type: integer
+      minimum: 0
+      maximum: 1000000000
+      description: Validator index.
+  required: [validator_index]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The effective balance, status and balance.
+    brief:
+      type: string
+    validator_index:
+      type: integer
+    effective_balance:
+      type: number
+      description: Effective balance, gwei.
+    effective_balance_eth:
+      type: number
+    status:
+      type: string
+    balance_gwei:
+      type: number
+      description: Actual balance, gwei.
+    slashed:
+      type: boolean
+    withdrawal_credentials_type:
+      type: string
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, validator_index, effective_balance]
+
+intent_mapping:
+  VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
+    endpoint: /validator
+    input:
+      validator_index:
+        from: validator_index
+        how: The validator index as a whole number.
+    output:
+      effective_balance: { path: effective_balance }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - VALIDATOR_PERFORMANCE_VERIFY_GENERAL

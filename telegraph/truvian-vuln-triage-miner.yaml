@@ -1,0 +1,107 @@
+version: "1"
+kind: miner
+slug: truvian-cve-truth
+protocol: generic
+name: Truvian Vulnerability Triage (NVD CVSS v3.1, KEV, EPSS)
+base_url: https://truth.truvian.xyz/vuln
+description: >-
+  Triage of a CVE: its CVSS v3.1 base score as NVD's primary assessment
+  (then v3.0, then the CNA's v3.x; a CVE with no v3 score is answered with
+  the best score that exists and says which version), its severity and
+  vector, whether CISA lists it as known exploited, and its EPSS probability
+  of exploitation. Read live from the NIST NVD API 2.0 (with backoff), the
+  CVE.org record, CISA's Known Exploited Vulnerabilities catalog and FIRST's
+  EPSS. The scored field is `cvss_base_score`.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 21600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /triage
+    external_path: /triage
+    method: GET
+    intents: [VULNERABILITY_TRIAGE_GENERAL]
+    description: >-
+      VULNERABILITY_TRIAGE_GENERAL. Pass ?cve_id= (e.g. CVE-2021-44228).
+      Returns cvss_base_score, cvss_version, severity, cvss_vector,
+      scored_by, known_exploited, epss, priority and an answer sentence.
+      HTTP 400 for a malformed ID, 404 for an ID neither NVD nor CVE.org
+      holds, 502 when the records could not be read.
+    params:
+      query:
+        required:
+          - name: cve_id
+            type: string
+            intents: [VULNERABILITY_TRIAGE_GENERAL]
+            description: >-
+              CVE identifier, e.g. CVE-2021-44228.
+
+input_schema:
+  type: object
+  properties:
+    cve_id:
+      type: string
+      minLength: 9
+      maxLength: 64
+      description: CVE identifier.
+  required: [cve_id]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The score, severity, exploitation status and priority.
+    brief:
+      type: string
+    cve_id:
+      type: string
+    cvss_base_score:
+      type: [number, "null"]
+      description: CVSS v3.1 base score (NVD primary).
+    cvss_version:
+      type: [string, "null"]
+    severity:
+      type: [string, "null"]
+    cvss_vector:
+      type: [string, "null"]
+    scored_by:
+      type: [string, "null"]
+    known_exploited:
+      type: [boolean, "null"]
+    priority:
+      type: string
+    source:
+      type: string
+    source_url:
+      type: string
+  required: [answer, brief, cve_id, cvss_base_score]
+
+intent_mapping:
+  VULNERABILITY_TRIAGE_GENERAL:
+    endpoint: /triage
+    input:
+      cve_id:
+        from: cve_id
+        how: The CVE identifier exactly as given, e.g. "CVE-2021-44228".
+    output:
+      cvss_base_score: { path: cvss_base_score }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - VULNERABILITY_TRIAGE_GENERAL

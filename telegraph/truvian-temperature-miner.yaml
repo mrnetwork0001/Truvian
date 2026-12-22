@@ -1,0 +1,116 @@
+version: "1"
+kind: miner
+slug: truvian-temperature
+protocol: generic
+name: Truvian Current Temperature (median of three weather services)
+base_url: https://truth.truvian.xyz/temperature
+description: >-
+  The current air temperature at a place, in degrees Celsius: the median of
+  three weather services read live, each from its own model or observations:
+  Open-Meteo's current conditions, MET Norway's locationforecast (the
+  instant nearest now) and wttr.in's current condition. Services can differ
+  by a degree or two at the same moment; the median keeps one outlier from
+  setting the answer. The place is a city or place name resolved with Open-
+  Meteo's geocoding API ("London", "Paris, Texas", "Portland, OR"), or a
+  "latitude,longitude" pair. The scored field is `temperature_c`; the answer
+  lists each service's own reading.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The location may be at most 120 characters.
+    param: location
+    property: length
+    value_num: 120
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /now
+    external_path: /now
+    method: GET
+    intents: [WEATHER_CHECK_TEMPERATURE]
+    description: >-
+      WEATHER_CHECK_TEMPERATURE. Pass ?location= (a city or place name,
+      optionally with a country or state, or "latitude,longitude"). Returns
+      temperature_c (median of the three services), the place resolved, each
+      service's reading and an answer sentence. HTTP 400 for a missing or
+      over-long location, 404 for a place the geocoder does not know, 502
+      when no service answered.
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: [WEATHER_CHECK_TEMPERATURE]
+            description: >-
+              City or place name, or latitude,longitude, e.g. "London".
+
+input_schema:
+  type: object
+  properties:
+    location:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: City or place name, or latitude,longitude.
+  required: [location]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The temperature, the place and every service read.
+    brief:
+      type: string
+    location:
+      type: string
+      description: The place as resolved.
+    temperature_c:
+      type: number
+      description: Current air temperature, degrees Celsius.
+    latitude:
+      type: number
+    longitude:
+      type: number
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each service's own reading.
+    source:
+      type: string
+    read_at:
+      type: string
+  required: [answer, brief, location, temperature_c]
+
+intent_mapping:
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /now
+    input:
+      location:
+        from: location
+        how: The city or place as given, e.g. "London".
+    output:
+      temperature_c: { path: temperature_c }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - WEATHER_CHECK_TEMPERATURE
