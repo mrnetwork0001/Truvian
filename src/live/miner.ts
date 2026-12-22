@@ -10,6 +10,10 @@
  *   GET|POST /beacon/validator?validator_index=1    VALIDATOR_PERFORMANCE_VERIFY_GENERAL
  *   GET|POST /onchain/metric?chain=ethereum&address=0x…&block=N&metric=balance   ONCHAIN_METRIC_VERIFY_GENERAL
  *   GET|POST /vuln/triage?cve_id=CVE-2021-44228     VULNERABILITY_TRIAGE_GENERAL
+ *   GET|POST /stock/price?ticker=AAPL               STOCK_PRICE_US_EQUITY
+ *   GET|POST /gas/price?chain=ethereum              GAS_PRICE_GENERAL
+ *   GET|POST /holders/count?token=USDT&chain=ethereum   TOKEN_HOLDER_COUNT_GENERAL
+ *   GET|POST /financial/data?asset=Apple            FINANCIAL_DATA_GENERAL
  *   GET      /<prefix>/health, /health
  *
  * Every response leads with `answer`. 400 for an unusable input, 404 for
@@ -25,9 +29,13 @@ import { WeatherInputError, WeatherNotFoundError, WeatherUpstreamError } from '.
 import { validator } from './beacon.js';
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
 import { cryptoPrice } from './crypto.js';
+import { financialData } from './financial.js';
 import { fxRate } from './fx.js';
+import { gasPrice } from './gas.js';
+import { holderCount } from './holders.js';
 import { locateIp } from './ipgeo.js';
 import { onchainMetric } from './onchain.js';
+import { stockPrice } from './stock.js';
 import { triage } from './vuln.js';
 import { forecastWindow, temperatureNow } from './weather.js';
 
@@ -96,6 +104,26 @@ const ROUTES: Route[] = [
     prefix: 'vuln', path: 'triage', intents: ['VULNERABILITY_TRIAGE_GENERAL'],
     sources: ['NIST NVD API 2.0', 'CVE.org record API', 'CISA Known Exploited Vulnerabilities', 'FIRST EPSS'],
     handle: (i) => triage(first(i, 'cve_id', 'cve', 'id', 'query')),
+  },
+  {
+    prefix: 'stock', path: 'price', intents: ['STOCK_PRICE_US_EQUITY'],
+    sources: ['Nasdaq quote API', 'CNBC quote service', 'Robinhood quotes', 'Webull quotes', 'TradingView screener (15 min delayed)', 'Nasdaq symbol search (names)'],
+    handle: (i) => stockPrice(first(i, 'ticker', 'symbol', 'stock', 'company', 'query')),
+  },
+  {
+    prefix: 'gas', path: 'price', intents: ['GAS_PRICE_GENERAL'],
+    sources: ['eth_gasPrice from 2 to 7 public RPC endpoints per chain', 'US-dollar markets for the native coin'],
+    handle: (i) => gasPrice(first(i, 'chain', 'network', 'blockchain') || 'ethereum'),
+  },
+  {
+    prefix: 'holders', path: 'count', intents: ['TOKEN_HOLDER_COUNT_GENERAL'],
+    sources: ['GeckoTerminal token info', 'Ethplorer (Ethereum)', 'Binplorer (BNB Smart Chain)', 'GoPlus Security (cross-check)', 'CoinGecko coin search (names)'],
+    handle: (i) => holderCount(first(i, 'token', 'token_address', 'address', 'contract', 'symbol'), first(i, 'chain', 'network', 'blockchain')),
+  },
+  {
+    prefix: 'financial', path: 'data', intents: ['FINANCIAL_DATA_GENERAL'],
+    sources: ['CoinGecko', 'CoinPaprika', 'CoinLore', 'Robinhood fundamentals', 'Webull', 'Nasdaq', 'CNBC', 'TradingView screener'],
+    handle: (i) => financialData(first(i, 'asset', 'company', 'token', 'ticker', 'symbol', 'query')),
   },
 ];
 

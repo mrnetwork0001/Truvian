@@ -11,7 +11,7 @@
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError, TtlCache, gather, getJson, robustMedian, sig, type SourceMiss, type SourceValue } from './common.js';
 
 /** CoinGecko ids for the symbols people ask about most. */
-const GECKO: Record<string, string> = {
+export const GECKO: Record<string, string> = {
   BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', BNB: 'binancecoin', XRP: 'ripple', ADA: 'cardano', DOGE: 'dogecoin',
   TRX: 'tron', DOT: 'polkadot', POL: 'polygon-ecosystem-token', MATIC: 'matic-network', LTC: 'litecoin', AVAX: 'avalanche-2',
   LINK: 'chainlink', ATOM: 'cosmos', XLM: 'stellar', BCH: 'bitcoin-cash', UNI: 'uniswap', TON: 'the-open-network',
@@ -20,9 +20,11 @@ const GECKO: Record<string, string> = {
   ICP: 'internet-computer', XMR: 'monero', AAVE: 'aave', MKR: 'maker', HYPE: 'hyperliquid', TAO: 'bittensor',
   WBTC: 'wrapped-bitcoin', STETH: 'staked-ether', SEI: 'sei-network', INJ: 'injective-protocol', TIA: 'celestia',
   RENDER: 'render-token', FET: 'fetch-ai', ALGO: 'algorand', VET: 'vechain', CRO: 'crypto-com-chain', KAS: 'kaspa',
+  // The own coins of the chains the gas miner prices a transfer on (checked against CoinGecko 2026-12-22).
+  MNT: 'mantle', CELO: 'celo', S: 'sonic-3', MON: 'monad', XDAI: 'xdai',
 };
 
-const NAMES: Record<string, string> = {
+export const NAMES: Record<string, string> = {
   BITCOIN: 'BTC', ETHEREUM: 'ETH', ETHER: 'ETH', SOLANA: 'SOL', RIPPLE: 'XRP', CARDANO: 'ADA', DOGECOIN: 'DOGE',
   LITECOIN: 'LTC', POLKADOT: 'DOT', CHAINLINK: 'LINK', AVALANCHE: 'AVAX', TRON: 'TRX', STELLAR: 'XLM', XBT: 'BTC',
 };

@@ -27,6 +27,46 @@ export async function getJson(url: string, opts: { timeoutMs?: number; headers?:
   return res.json();
 }
 
+/**
+ * A desktop browser's User-Agent, for the quote services (Nasdaq, CNBC,
+ * Robinhood, Webull) whose public JSON endpoints hang or refuse a request
+ * that does not look like their own web pages calling them.
+ */
+export const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+/** POST a JSON body and read a JSON answer; throws like getJson. */
+export async function postJson(url: string, body: unknown, opts: { timeoutMs?: number; headers?: Record<string, string> } = {}): Promise<any> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'User-Agent': UA, Accept: 'application/json', 'Content-Type': 'application/json', ...opts.headers },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? 8_000),
+  });
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status}`) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+/** A JSON read where 404 or 400 means "this source does not list it" (null), not an outage. */
+export async function getListed(url: string, opts: { timeoutMs?: number; headers?: Record<string, string> } = {}): Promise<any | null> {
+  try {
+    return await getJson(url, opts);
+  } catch (err) {
+    const status = (err as { status?: number }).status;
+    if (status === 404 || status === 400) return null;
+    throw err;
+  }
+}
+
+/** A positive finite number from a number or a string such as "$1,234.50"; null otherwise. */
+export function num(v: unknown): number | null {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v.replace(/[$,\s]/g, '')) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
 export function median(xs: number[]): number {
   if (!xs.length) throw new Error('median of no values');
   const s = [...xs].sort((a, b) => a - b);

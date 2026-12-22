@@ -8,9 +8,13 @@ import assert from 'node:assert/strict';
 import { parseValidator } from '../live/beacon.js';
 import { LiveInputError, median, robustMedian } from '../live/common.js';
 import { parseSymbol } from '../live/crypto.js';
+import { parseMoney, words } from '../live/financial.js';
 import { parseCurrency } from '../live/fx.js';
+import { parseGasChain } from '../live/gas.js';
+import { parseHolderChain, parseTokenInput } from '../live/holders.js';
 import { isPublic, parseIp } from '../live/ipgeo.js';
 import { buildLiveMiner } from '../live/miner.js';
+import { parseTicker } from '../live/stock.js';
 import { parseWindow } from '../live/weather.js';
 
 let passed = 0;
@@ -80,6 +84,58 @@ await test('validator ids', () => {
   assert.throws(() => parseValidator('abc'), LiveInputError);
 });
 
+await test('stock tickers and names', () => {
+  assert.deepEqual(parseTicker('AAPL'), { ticker: 'AAPL', name: null });
+  assert.deepEqual(parseTicker('$aapl'), { ticker: 'AAPL', name: null });
+  assert.deepEqual(parseTicker('NASDAQ:MSFT'), { ticker: 'MSFT', name: null });
+  assert.deepEqual(parseTicker('NVDA US'), { ticker: 'NVDA', name: null });
+  assert.deepEqual(parseTicker('brk-b'), { ticker: 'BRK.B', name: null });
+  assert.deepEqual(parseTicker('BRK/B'), { ticker: 'BRK.B', name: null });
+  assert.deepEqual(parseTicker('Apple'), { ticker: null, name: 'Apple' });
+  assert.deepEqual(parseTicker('Tesla stock'), { ticker: null, name: 'Tesla' });
+  assert.deepEqual(parseTicker('aapl'), { ticker: null, name: 'aapl' });
+  assert.throws(() => parseTicker(''), LiveInputError);
+  assert.throws(() => parseTicker('123'), LiveInputError);
+});
+
+await test('gas chains', () => {
+  assert.equal(parseGasChain('Ethereum'), 'ethereum');
+  assert.equal(parseGasChain('eth'), 'ethereum');
+  assert.equal(parseGasChain('Base Mainnet'), 'base');
+  assert.equal(parseGasChain('BNB Smart Chain'), 'bsc');
+  assert.equal(parseGasChain('eip155:42161'), 'arbitrum');
+  assert.equal(parseGasChain('Polygon PoS'), 'polygon');
+  assert.equal(parseGasChain('avalanche c-chain'), 'avalanche');
+  assert.equal(parseGasChain('zkSync Era'), 'zksync');
+  assert.throws(() => parseGasChain('bitcoin'), /not an EVM chain/);
+  assert.throws(() => parseGasChain('narnia'), LiveInputError);
+  assert.throws(() => parseGasChain(''), LiveInputError);
+});
+
+await test('holder chains and token inputs', () => {
+  assert.equal(parseHolderChain('Ethereum'), 'ethereum');
+  assert.equal(parseHolderChain('BEP20'), 'bsc');
+  assert.equal(parseHolderChain('polygon'), 'polygon');
+  assert.equal(parseHolderChain('Solana'), 'solana');
+  assert.throws(() => parseHolderChain('narnia'), LiveInputError);
+  assert.deepEqual(parseTokenInput('0xdAC17F958D2ee523a2206206994597C13D831ec7', 'ethereum'), { address: '0xdAC17F958D2ee523a2206206994597C13D831ec7', symbol: null, from: 'the request' });
+  assert.deepEqual(parseTokenInput('Pepe (PEPE)', 'ethereum'), { address: null, query: 'PEPE' });
+  assert.deepEqual(parseTokenInput('USDC', 'base'), { address: null, query: 'USDC' });
+  assert.equal((parseTokenInput('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'solana') as { address: string }).address, 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
+  assert.throws(() => parseTokenInput('0x1234', 'ethereum'), LiveInputError);
+  assert.throws(() => parseTokenInput('0xdAC17F958D2ee523a2206206994597C13D831ec7', 'solana'), LiveInputError);
+});
+
+await test('money strings', () => {
+  assert.equal(parseMoney('4.965T'), 4.965e12);
+  assert.equal(parseMoney('640.004B'), 640.004e9);
+  assert.equal(parseMoney('3,240,000,000,000'), 3.24e12);
+  assert.equal(parseMoney('$12.5M'), 12.5e6);
+  assert.equal(parseMoney('n/a'), null);
+  assert.equal(words(4965504342790), '4.97 trillion');
+  assert.equal(words(640004000000), '640.00 billion');
+});
+
 await test('median and outlier guard', () => {
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([4, 1, 3, 2]), 2.5);
@@ -98,11 +154,12 @@ await test('health lists every miner', async () => {
   const res = await app.inject({ method: 'GET', url: '/health' });
   assert.equal(res.statusCode, 200);
   const d = res.json();
-  assert.equal(d.miners.length, 8);
+  assert.equal(d.miners.length, 12);
 });
 
 await test('bad input is a 400 with an answer', async () => {
-  for (const url of ['/fx/rate', '/crypto/price?symbol=', '/ipgeo/locate?ip=10.0.0.1', '/beacon/validator?validator_index=x', '/forecast/window?location=Lisbon&window_hours=999', '/onchain/metric?address=0x12&block=1', '/vuln/triage?cve_id=CVE-ABC']) {
+  for (const url of ['/fx/rate', '/crypto/price?symbol=', '/ipgeo/locate?ip=10.0.0.1', '/beacon/validator?validator_index=x', '/forecast/window?location=Lisbon&window_hours=999', '/onchain/metric?address=0x12&block=1', '/vuln/triage?cve_id=CVE-ABC',
+    '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=']) {
     const res = await app.inject({ method: 'GET', url });
     assert.equal(res.statusCode, 400, `${url} → ${res.statusCode}`);
     assert.match(res.json().answer, /^Not answered/);
@@ -157,6 +214,54 @@ if (process.env.LIVE === '1') {
     const d = await get('/onchain/metric?chain=ethereum&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&block=20000000');
     assert.equal(d.balance_gwei_exact, '495394228822.711118729');
     assert.equal(d.tx_count, 1253);
+  });
+  await test('live stock prices', async () => {
+    for (const t of ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'BRK.B', 'SPY']) {
+      const d = await get(`/stock/price?ticker=${t}`);
+      assert.ok(d.price_usd > 1, `${t} ${d.price_usd}`);
+      assert.equal(d.price_usd, d.last_price);
+      assert.ok(d.sources.length >= 3, `${t} only ${d.sources.length} services: ${JSON.stringify(d.missed)}`);
+    }
+    const byName = await get('/stock/price?ticker=Apple');
+    assert.equal(byName.ticker, 'AAPL');
+    const missing = await app.inject({ method: 'GET', url: '/stock/price?ticker=ZZZZQ' });
+    assert.equal(missing.statusCode, 404, missing.body.slice(0, 200));
+  });
+  await test('live gas prices', async () => {
+    for (const c of ['ethereum', 'base', 'arbitrum', 'optimism', 'polygon', 'bsc', 'avalanche', 'linea', 'scroll', 'zksync', 'gnosis', 'mantle', 'celo', 'sonic', 'unichain', 'monad']) {
+      const d = await get(`/gas/price?chain=${c}`);
+      assert.ok(d.gas_price_gwei >= 0 && d.gas_price_gwei < 100000, `${c} ${d.gas_price_gwei}`);
+      assert.ok(d.sources.length >= 2, `${c} only ${d.sources.length} endpoints: ${JSON.stringify(d.missed)}`);
+      assert.ok(d.transfer_fee_usd === null || d.transfer_fee_usd >= 0, `${c} fee ${d.transfer_fee_usd}`);
+    }
+  });
+  await test('live token holders', async () => {
+    const usdt = await get('/holders/count?token=0xdAC17F958D2ee523a2206206994597C13D831ec7&chain=ethereum');
+    assert.ok(usdt.holders_count > 1_000_000, String(usdt.holders_count));
+    assert.equal(usdt.token_symbol, 'USDT');
+    const usdcBase = await get('/holders/count?token=USDC&chain=base');
+    assert.equal(usdcBase.token_address, '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913');
+    const pepe = await get('/holders/count?token=PEPE&chain=ethereum');
+    assert.ok(pepe.holders_count > 10_000);
+    const bsc = await get('/holders/count?token=0x55d398326f99059fF775485246999027B3197955&chain=bsc');
+    assert.ok(bsc.sources.length >= 2, JSON.stringify(bsc.missed));
+  });
+  await test('live market caps', async () => {
+    const btc = await get('/financial/data?asset=Bitcoin');
+    assert.equal(btc.asset_type, 'crypto');
+    assert.equal(btc.symbol, 'BTC');
+    assert.ok(btc.market_cap_usd > 1e11 && btc.sources.length >= 2, JSON.stringify(btc.sources));
+    const apple = await get('/financial/data?asset=Apple');
+    assert.equal(apple.asset_type, 'stock');
+    assert.equal(apple.symbol, 'AAPL');
+    assert.ok(apple.market_cap_usd > 1e12 && apple.sources.length >= 3, JSON.stringify(apple.sources));
+    const nvda = await get('/financial/data?asset=NVDA');
+    assert.equal(nvda.asset_type, 'stock');
+    const eth = await get('/financial/data?asset=ETH');
+    assert.equal(eth.asset_type, 'crypto');
+    const market = await get('/financial/data?asset=total crypto market cap');
+    assert.equal(market.asset_type, 'crypto market');
+    assert.ok(market.market_cap_usd > btc.market_cap_usd);
   });
   await test('live vulnerability triage', async () => {
     const d = await get('/vuln/triage?cve_id=CVE-2021-44228');
