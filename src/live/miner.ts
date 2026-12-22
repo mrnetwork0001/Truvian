@@ -1,0 +1,124 @@
+/**
+ * Truvian live-data miners: one process, one path prefix per Telegraph miner
+ * registration (each registration has its own YAML and serves one intent):
+ *
+ *   GET|POST /fx/rate?currency=EUR                  FX_NOW_EUR, FX_NOW_SEK, FX_NOW_CAD (one registration each)
+ *   GET|POST /crypto/price?symbol=BTC               CRYPTO_PRICE_USD
+ *   GET|POST /temperature/now?location=London       WEATHER_CHECK_TEMPERATURE
+ *   GET|POST /forecast/window?location=Lisbon&window_hours=24   WEATHER_FORECAST_GENERAL
+ *   GET|POST /ipgeo/locate?ip=8.8.8.8               IP_GEOLOCATION_GENERAL
+ *   GET|POST /beacon/validator?validator_index=1    VALIDATOR_PERFORMANCE_VERIFY_GENERAL
+ *   GET|POST /onchain/metric?chain=ethereum&address=0x…&block=N&metric=balance   ONCHAIN_METRIC_VERIFY_GENERAL
+ *   GET|POST /vuln/triage?cve_id=CVE-2021-44228     VULNERABILITY_TRIAGE_GENERAL
+ *   GET      /<prefix>/health, /health
+ *
+ * Every response leads with `answer`. 400 for an unusable input, 404 for
+ * something the sources do not hold, 502 when the sources could not be read.
+ * nginx serves each prefix at https://truth.truvian.xyz/<prefix>/.
+ *
+ *   npx tsx src/live/miner.ts   (port LIVE_MINER_PORT, default 8815)
+ */
+import 'dotenv/config';
+import Fastify from 'fastify';
+import { CveInputError, CveNotFoundError } from '../cve/lookup.js';
+import { WeatherInputError, WeatherNotFoundError, WeatherUpstreamError } from '../weather/verify.js';
+import { validator } from './beacon.js';
+import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
+import { cryptoPrice } from './crypto.js';
+import { fxRate } from './fx.js';
+import { locateIp } from './ipgeo.js';
+import { onchainMetric } from './onchain.js';
+import { triage } from './vuln.js';
+import { forecastWindow, temperatureNow } from './weather.js';
+
+type Reply = { status: (n: number) => { send: (b: unknown) => unknown } };
+type Input = Record<string, unknown>;
+const str = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+const first = (input: Input, ...keys: string[]) => {
+  for (const k of keys) {
+    const v = str(input[k]).trim();
+    if (v) return v;
+  }
+  return '';
+};
+
+function fail(reply: Reply, err: unknown) {
+  const message = err instanceof Error ? err.message : String(err);
+  if (err instanceof LiveInputError || err instanceof WeatherInputError || err instanceof CveInputError) {
+    return reply.status(400).send({ answer: `Not answered: ${message}.`, error: 'INVALID_INPUT', message });
+  }
+  if (err instanceof LiveNotFoundError || err instanceof WeatherNotFoundError || err instanceof CveNotFoundError) {
+    return reply.status(404).send({ answer: `Not found: ${message}`, error: 'NOT_FOUND', message });
+  }
+  const upstream = err instanceof LiveUpstreamError || err instanceof WeatherUpstreamError;
+  return reply.status(502).send({ answer: `Not answered: the sources could not be read (${message}). This is not a finding about the request.`, error: 'UPSTREAM_UNAVAILABLE', message: upstream ? message : `internal: ${message}` });
+}
+
+interface Route { prefix: string; path: string; intents: string[]; sources: string[]; handle: (input: Input) => Promise<unknown> }
+
+const ROUTES: Route[] = [
+  {
+    prefix: 'fx', path: 'rate', intents: ['FX_NOW_EUR', 'FX_NOW_SEK', 'FX_NOW_CAD'],
+    sources: ['ExchangeRate-API (open.er-api.com)', 'Frankfurter (ECB)', 'fawazahmed0 currency-api', 'Coinbase exchange rates', 'FloatRates', 'Kraken spot FX'],
+    handle: (i) => fxRate(first(i, 'currency', 'code', 'quote', 'symbol', 'to', 'pair')),
+  },
+  {
+    prefix: 'crypto', path: 'price', intents: ['CRYPTO_PRICE_USD'],
+    sources: ['Coinbase', 'Kraken', 'Bitstamp', 'Gemini', 'Binance.US', 'CoinGecko'],
+    handle: (i) => cryptoPrice(first(i, 'symbol', 'asset', 'coin', 'ticker', 'token')),
+  },
+  {
+    prefix: 'temperature', path: 'now', intents: ['WEATHER_CHECK_TEMPERATURE'],
+    sources: ['Open-Meteo geocoding', 'Open-Meteo current conditions', 'MET Norway locationforecast', 'wttr.in'],
+    handle: (i) => temperatureNow(first(i, 'location', 'city', 'place', 'q', 'query')),
+  },
+  {
+    prefix: 'forecast', path: 'window', intents: ['WEATHER_FORECAST_GENERAL'],
+    sources: ['Open-Meteo geocoding', 'Open-Meteo hourly forecast'],
+    handle: (i) => forecastWindow(first(i, 'location', 'city', 'place', 'q', 'query'), first(i, 'window_hours', 'hours', 'window')),
+  },
+  {
+    prefix: 'ipgeo', path: 'locate', intents: ['IP_GEOLOCATION_GENERAL'],
+    sources: ['ipinfo.io', 'ipwho.is', 'ip-api.com', 'FreeIPAPI', 'ipapi.co', 'GeoJS'],
+    handle: (i) => locateIp(first(i, 'ip', 'address', 'ip_address', 'query')),
+  },
+  {
+    prefix: 'beacon', path: 'validator', intents: ['VALIDATOR_PERFORMANCE_VERIFY_GENERAL'],
+    sources: ['PublicNode beacon API', 'ChainSafe Lodestar beacon API (fallback)'],
+    handle: (i) => validator(first(i, 'validator_index', 'index', 'validator', 'pubkey')),
+  },
+  {
+    prefix: 'onchain', path: 'metric', intents: ['ONCHAIN_METRIC_VERIFY_GENERAL'],
+    sources: ['two independent archive nodes per chain, which must agree exactly'],
+    handle: (i) => onchainMetric({ chain: first(i, 'chain') || 'ethereum', address: first(i, 'address', 'wallet'), block: first(i, 'block', 'block_number', 'blockno'), metric: first(i, 'metric') || 'balance' }),
+  },
+  {
+    prefix: 'vuln', path: 'triage', intents: ['VULNERABILITY_TRIAGE_GENERAL'],
+    sources: ['NIST NVD API 2.0', 'CVE.org record API', 'CISA Known Exploited Vulnerabilities', 'FIRST EPSS'],
+    handle: (i) => triage(first(i, 'cve_id', 'cve', 'id', 'query')),
+  },
+];
+
+export function buildLiveMiner(opts: { logger?: boolean } = {}) {
+  const app = Fastify({ logger: opts.logger ?? true });
+  for (const r of ROUTES) {
+    const run = async (input: Input, reply: Reply) => {
+      try {
+        return await r.handle(input);
+      } catch (err) {
+        return fail(reply, err);
+      }
+    };
+    app.get(`/${r.prefix}/${r.path}`, async (req, reply) => run((req.query ?? {}) as Input, reply));
+    app.post(`/${r.prefix}/${r.path}`, async (req, reply) => run({ ...((req.query ?? {}) as Input), ...((req.body ?? {}) as Input) }, reply));
+    app.get(`/${r.prefix}/health`, async () => ({ ok: true, endpoint: `/${r.prefix}/${r.path}`, intents: r.intents, sources: r.sources }));
+  }
+  app.get('/health', async () => ({ ok: true, miners: ROUTES.map((r) => ({ endpoint: `/${r.prefix}/${r.path}`, intents: r.intents })) }));
+  return app;
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
+  const app = buildLiveMiner();
+  const port = Number(process.env.LIVE_MINER_PORT ?? 8815);
+  await app.listen({ port, host: process.env.LIVE_MINER_HOST ?? '127.0.0.1' });
+}
