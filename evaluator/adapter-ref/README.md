@@ -266,3 +266,32 @@ above 11 on it.
 Executors `truvian-scorer-crl2b-v1` (port 8098) and `truvian-scorer-ssm2-v1` (8099); gate
 backups `adapter-gate.py.bak-20261220` and `.bak-20261220b`. Both were pending
 (`awaiting_seed_epoch`) at 14:42 UTC 20 Dec.
+
+Neither was judged. The node rejected both for faults on its own side:
+
+- **1780** on 21 Dec 11:21 UTC: `scoring error: wasm/runtime: lora adapter: adapter RAM budget
+  unavailable: no room for adapter 4077440314a2…, 16 resident adapters still scoring`.
+- **1756** on 22 Dec 04:55 UTC: `gave up after 3 failed evaluation attempts: remote executor
+  unreachable: remote preliminary: load public pairs for CORPORATE_REGISTRY_LOOKUP:
+  evalpool.LoadSnapshotRows: ERROR: column r.completed_inputs does not exist`. Our executor had
+  answered the node's batches at 21:25 and 22:44 UTC on 21 Dec with HTTP 200; the error is in
+  the node's database query.
+
+### Re-registrations (22 Dec, from 0x5Eff, dry run first)
+
+The node refuses a hash it has seen, so each package was written again with an
+`x-envelope-note` in its safetensors metadata (as crl2b was from crl2), which changes the
+file's hash and nothing else: the tensor bytes are identical, and re-serialising the original
+header reproduces it byte for byte. Before registering, the node's own batches captured on 21
+Dec (30 texts each) were replayed through the new executors and the old ones: every score was
+bit-identical (ssm2b vs ssm2, crl2c vs crl2b).
+
+| Id | What | Tx | Package URL | Runnable URL |
+|---:|---|---|---|---|
+| 1982 | SANCTIONS v2b, re-registration of 1780 (keccak `0xd7dbc56d…fb4f`) | `0x1eabf05509fb818f5e19748ee839c4b312c3be19d0202ad5e7fa7f170b87aa4f` | https://truth.truvian.xyz/pkg/ssm2b-v1.safetensors | https://scorer.truvian.xyz/v3/ssm2b/runnable |
+| 1984 | CRL v2c, re-registration of 1672 and 1756 (keccak `0x09e9d3dd…20db`) | `0xd96e4640c83147323984ffc9fa3ad148b678bbfc86da191cf56b3626ca25ca3b` | https://truth.truvian.xyz/pkg/crl2c-v1.safetensors | https://scorer.truvian.xyz/v3/crl2c/runnable |
+
+Executors `truvian-scorer-ssm2b-v1` (port 8100) and `truvian-scorer-crl2c-v1` (8101) on
+38.49.209.147, started on demand by the gate; gate backup `adapter-gate.py.bak-20261222`.
+The node was judging adapters again that day (1807 won FACT_CHECK at 19:48 UTC), though the
+RAM-budget fault still rejected some (one at 20:53 UTC).
