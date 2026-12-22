@@ -642,3 +642,25 @@ a historical state that not every node keeps, effective balance being "only loos
 with the metrics the intent lists (slashing history is one of them), and one question that
 did not name the network. 30 rows were waiting for the check. Later batches name Ethereum
 mainnet and the slot's UTC time in the question.
+
+## Truth sources for five more deterministic intents, 22 Dec 2026
+
+Five more **truth sources** went up at 22:50 UTC from the same wallet, for the deterministic
+intents of the live-data miners registered that evening. As before, each is the miner's own
+YAML under a `truth-` slug without the rate-limit, cache and circuit-breaker settings. Each was
+read the way the node reads it, with the request built from the YAML and the value taken from
+the mapped field, and compared with an independent reference:
+
+| Intent | File | Endpoint | Scored field | Checked against |
+|---|---|---|---|---|
+| `FX_NOW_EUR` | [`truvian-fx-eur-truth-source.yaml`](../../telegraph/truth-sources/truvian-fx-eur-truth-source.yaml) | `truth.truvian.xyz/fx/rate` | `rate` | EUR 0.934764 per USD vs the ECB's 0.93545 |
+| `FX_NOW_SEK` | [`truvian-fx-sek-truth-source.yaml`](../../telegraph/truth-sources/truvian-fx-sek-truth-source.yaml) | `truth.truvian.xyz/fx/rate` | `rate` | SEK 10.5127 vs the ECB's 10.529 |
+| `FX_NOW_CAD` | [`truvian-fx-cad-truth-source.yaml`](../../telegraph/truth-sources/truvian-fx-cad-truth-source.yaml) | `truth.truvian.xyz/fx/rate` | `rate` | CAD 1.43572 vs the ECB's 1.4355 |
+| `CRYPTO_PRICE_USD` | [`truvian-crypto-price-truth-source.yaml`](../../telegraph/truth-sources/truvian-crypto-price-truth-source.yaml) | `truth.truvian.xyz/crypto/price` | `price_usd` | BTC, ETH, SOL, XRP, DOGE, each within 0.1% of Kraken's last trade |
+| `WEATHER_CHECK_TEMPERATURE` | [`truvian-temperature-truth-source.yaml`](../../telegraph/truth-sources/truvian-temperature-truth-source.yaml) | `truth.truvian.xyz/temperature/now` | `temperature_c` | London, Tokyo, New York, Sydney, Lagos, each within 0.9 °C of Open-Meteo |
+
+The ECB publishes once a day and the miner reads live markets, so the FX gaps (under 0.2%) are
+the expected spread. The scored field names are the child intents' own (`price_usd`,
+`temperature_c`, `rate`), not the families' (`price`, `temp_c`). All five were **admitted**,
+which makes nine truth sources in all.
+
