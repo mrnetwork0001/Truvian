@@ -51,7 +51,8 @@ The live-data miners (7014–7022, 7026–7029 and 7032, and 6477 since its 22 D
 registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
 `onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`, `convert`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
 intent, so one failed validation cannot take another down. Registered with `register-registry-miner.ts` after a
-`DRY_RUN=1` simulation of each; the bond charged was 0.07 test USDC per registration.
+`DRY_RUN=1` simulation of each; the bond charged was 0.07 test USDC per registration. At 22:00 UTC on 22 Dec the
+node's validation queue (one queue for every miner on the network) held them at positions 431–457, with 6477 at 435.
 
 ### What each one answers from
 
@@ -78,9 +79,9 @@ intent, so one failed validation cannot take another down. Registered with `regi
 - **Token holder count (7028):** GeckoTerminal, with Ethplorer (Ethereum) or Binplorer (BNB Smart Chain) where they exist; GoPlus Security as a cross-check only; symbols and names resolved through the verified token table, then CoinGecko's coin search.
 - **Market cap (7029):** a crypto asset from CoinGecko, CoinPaprika and CoinLore; a US company from Robinhood, Webull and TradingView, with Nasdaq's and CNBC's rounded figures as a check; the whole crypto market from the three crypto sources.
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
-- **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`, DKIM selectors probed), with the SPF record, DMARC policy, MX hosts and DKIM selectors in every answer; `lookup_ok` is DNS status NOERROR.
+- **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`), with the SPF record, DMARC policy, MX hosts and DKIM keys in every answer; `lookup_ok` is DNS status NOERROR. Since 22 Dec a DKIM question is the TXT lookup at `<selector>._domainkey.<domain>` across 40 selectors mail services use: `lookup_ok` is true when one returns a public key (with or without `v=DKIM1`, which RFC 6376 makes optional), and each key is listed with its service (named from the CNAME target), type and size.
 
-## 2. Evaluation-pool material (867 rows, 19 batches, plus 1 truth source)
+## 2. Evaluation-pool material (963 rows, 21 batches, plus 4 truth sources)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
@@ -107,8 +108,13 @@ All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, ad
 | `REGULATORY_FILING_MONITOR_GENERAL` | 3 | 60 | `30b5ec7e65606d60649e546e112b34ef1243fbf5e494700df72eb24d0a8193e1` |
 | `CVE_LOOKUP_CVSS` | 3 | 39 | `7fc7d7eae7937165a58ce5e682cd392c25cccbed7033527411e1f35d6d67d701` |
 | `CVE_LOOKUP_CVSS` | truth source | 1 | `72135d393698f1ebabda629b29cbe8c6fa0602dcd4b3672720fa4c3100ced59b` (`telegraph/truth-sources/truvian-cve-truth-source.yaml`, NVD v3.1 primary score) |
+| `SSL_VERIFICATION_CERT` | truth source | 1 | `533d8aa5bbea186fd1d1179c40f61f75f3098e8d40a934103aa29ef0f21fd0d7` (`telegraph/truth-sources/truvian-ssl-truth-source.yaml`, live TLS handshake) |
+| `STOCK_PRICE_US_EQUITY` | truth source | 1 | `40586743b93ae199312cf8ad92e687b20710126db9939003b5ef9e344fcf542f` (`telegraph/truth-sources/truvian-stock-truth-source.yaml`, median of five quote services) |
+| `CURRENCY_EXCHANGE_CONVERT` | truth source | 1 | `eec27a6641200703943a70e2611a58cce6b9be9007c6970f3409553c747bdfc3` (`telegraph/truth-sources/truvian-convert-truth-source.yaml`, median of live FX sources) |
+| `DNS_RECORD_LOOKUP_GENERAL` | 1 | 55 | `2bed09cecadcb03382ab0eadba5290edf3e178ddda35d58b8ae0e3ae14ee3ead` |
+| `ONCHAIN_METRIC_VERIFY_GENERAL` | 1 | 41 | `925859ee9aaf3492d12444d330d1baabe1dfd18dfaad7a7e1d754e184d4cdb5d` |
 
-Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding}-pool.ts`. Every truth was cross-checked
+Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding,dns,onchain-metric}-pool.ts`. Every truth was cross-checked
 against the raw upstream record and the live miner. The CVE truth source was accepted on 18 Dec (CVE truth sources
 14 → 15, submitters 9 → 10).
 
@@ -116,6 +122,22 @@ Batches of 20 Dec (the third round) use scenario sentences no earlier batch used
 batch or a validator ask used, keep every prompt under 80% similarity to our earlier ones, and were each
 answered again by the live miner with the same result before upload. Per intent we now hold: VENDOR_VERIFY
 135, SANCTIONS 103, CRL 152, CVE 124 (under half of that pool), macro 94, academic search 108, filings 152.
+
+On 22 Dec the pool reached two intents our new miners serve, and three deterministic intents got truth sources:
+
+- **Truth sources** for SSL, US stock price and currency conversion: each is the miner's own YAML under a `truth-`
+  slug, checked against the intent's question keys before upload; all three admitted. Only deterministic intents
+  (comparator scoring) use truth sources, so none was sent for the judgment intents.
+- **DNS batch** (55 rows): every case resolved by Google and Cloudflare over DNS over HTTPS, which must agree on the
+  status and on `has_record`, then checked by a third resolver; each kind invites a real mistake (a null MX read as
+  no MX, a CNAME read through to its A records, the parent zone's SOA or MX, an invented CAA). The node's material
+  check admitted 6 and held 12 for review (questions about CAA, SOA, SRV and PTR, which the intent's description does
+  not list though its `record_type` parameter accepts them); 37 were still waiting at 22:00 UTC.
+- **On-chain batch** (41 rows): balances and nonces at a block read by two state archives of different providers
+  that agree to the wei, 38 of them confirmed by a third provider; the worse answers are the balance at a later
+  block, the wrong unit, the same address on another chain, a balance before the contract existed and a later
+  nonce. The material check admitted 11, held 4 (it cannot see from the text that an address exists) and rejected 1
+  (a native-balance question about a wrapped-token contract, read as a token balance); 25 were still waiting.
 
 ## 3. Evaluator adapters (current MiniCheck foundation, `evaluator/adapter-ref/`)
 
@@ -131,13 +153,14 @@ LoRA packages (lora-v2, F32) at `truth.truvian.xyz/pkg/{ssm,vv,crl}-v1.safetenso
 | 1629 | `VENDOR_VERIFY` (probe) | `0x07facdd129824a8e28a4913c53d16a65418757f29535d4f85412747bf7d84f09` | probe copy of vv1 that captured the node's public-pair batch; passed the public floor, then lost 19 of 28 vs 1432's 23 |
 | 1630 | `VENDOR_VERIFY` (v2) | `0x07ac34e19bfd2635b6e45d43137224b8f90f16fa4b66da452cb95fb36a5b2419` | v2 trained on 4,000 mixed vendor pairs (VAT, onboarding, registry); held-out 90.75% vs v1 86.00%, foundation 81.50%, 1432 74.25%; passed the public floor, then lost 21 of 28 vs 1432's 23 |
 | 1672 | `CORPORATE_REGISTRY_LOOKUP` (v2) | `0x67288e7a09610ddaf37c2690e4aa2f55f1cb79dbb1cbcc7f66d32462fc3ddc77` | v2 trained on 3,600 CRL pairs (seed 21); held-out 94.00% vs v1 92.67%, 1434 80.83%; rejected by a node-side error (adapter RAM budget unavailable), never judged; re-exported as 1756 |
-
 | 1704 | `VENDOR_VERIFY` (v3) | `0xac21b649067eed853d84d3bf9fdec6be404916675b9aee99d75d4c4bc56b4694` | trained in the node's GLEIF registry-verdict format; 15/15 on the captured public batch but 10 of 15 on the next epoch's batch (needs 11), rejected |
-| 1756 | `CORPORATE_REGISTRY_LOOKUP` (v2b) | `0xea0af0646d7bc73908392109a667e29c2b1d4a205f89ca2b4ec856b12a9d3695` | crl2 weights re-exported with an envelope note (new hash); 15/15 on the captured CRL public batch (1434: 14), held-out 94.00% vs 1434 80.83%; pending: the node has recorded no confirmed epoch since 19 Dec 23:16 UTC, so no new adapter (ours or rivals') has been judged |
-| 1780 | `SANCTIONS_SCREENING_MATCH` (v2) | `0x409a2c7eded7cd599f46b60f619a9755cebdb5a6f45f53c580151071adb4b5fd` | four-projection LoRA on 4,000 `gen_sanctions2.py` rows; held-out 98.25% vs 1582 95.00%, 1453 77.25%, champion 1659 61.75%; pending (same node-side wait) |
+| 1756 | `CORPORATE_REGISTRY_LOOKUP` (v2b) | `0xea0af0646d7bc73908392109a667e29c2b1d4a205f89ca2b4ec856b12a9d3695` | crl2 weights re-exported with an envelope note (new hash); 15/15 on the captured CRL public batch (1434: 14), held-out 94.00% vs 1434 80.83%; rejected 22 Dec 04:55 UTC by a node-side database error (`evalpool.LoadSnapshotRows: column r.completed_inputs does not exist`) after our executor had answered its batches; never judged; re-exported as 1984 |
+| 1780 | `SANCTIONS_SCREENING_MATCH` (v2) | `0x409a2c7eded7cd599f46b60f619a9755cebdb5a6f45f53c580151071adb4b5fd` | four-projection LoRA on 4,000 `gen_sanctions2.py` rows; held-out 98.25% vs 1582 95.00%, 1453 77.25%, champion 1659 61.75%; rejected 21 Dec 11:21 UTC by a node-side error (adapter RAM budget unavailable, 16 resident adapters still scoring), never judged; re-exported as 1982 |
+| 1982 | `SANCTIONS_SCREENING_MATCH` (v2b) | `0x1eabf05509fb818f5e19748ee839c4b312c3be19d0202ad5e7fa7f170b87aa4f` | the 1780 weights re-exported with an envelope note (new hash, identical tensors); the node's 30 captured texts scored bit-identically to 1780's package before registering; registered 22 Dec, block 12392224; pending |
+| 1984 | `CORPORATE_REGISTRY_LOOKUP` (v2c) | `0xd96e4640c83147323984ffc9fa3ad148b678bbfc86da191cf56b3626ca25ca3b` | the crl2 weights (1672, 1756) re-exported again; bit-identical replay of the node's 30 captured texts; registered 22 Dec, block 12392272; pending |
 Training ran on the local M5 Pro with the kit's trainer and `score_packages.py`; see `evaluator/adapter-ref/README.md`
 for the generators, the six reference styles, baselines against champions 1434, 1432 and 1453, and the result files.
-Later packages are at `truth.truvian.xyz/pkg/{vvp,vv2,crl2,vv3,crl2b,ssm2}-v1.safetensors`. VENDOR_VERIFY v4 was trained
+Later packages are at `truth.truvian.xyz/pkg/{vvp,vv2,crl2,vv3,crl2b,ssm2,ssm2b,crl2c}-v1.safetensors`. VENDOR_VERIFY v4 was trained
 but not registered: 15/15 on the first captured public batch, 11/15 on the second (bar 13).
 
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
