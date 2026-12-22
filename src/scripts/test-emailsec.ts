@@ -68,7 +68,7 @@ if (process.env.LIVE === '1') {
 
   const spf = await checkEmailSecurity('no-such-domain-7f3a9c.com', 'SPF');
   assert.equal(spf.lookup_ok, false);
-  const dmarc = await checkEmailSecurity('paypal.com', 'DMARC');
+  const dmarc = await checkEmailSecurity('nasa.gov', 'DMARC');
   assert.equal(dmarc.lookup_ok, true);
   assert.equal(dmarc.dmarc_policy, 'reject');
   ok('live: SPF and DMARC unchanged');
