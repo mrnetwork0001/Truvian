@@ -35,9 +35,15 @@ const CHAIN_BY_ID: Record<string, TruthChain> = { '1': 'ethereum', '137': 'polyg
  * 2 days, 60 days and 1 year old on 2026-11-20, except api.zan.top, which
  * stops short of a year and is the Arbitrum fallback. Two endpoints run by
  * different providers must agree, so a chain needs at least two.
+ *
+ * Ethereum gained three more on 2026-12-22 (Tenderly, Blast, Nodies), each of
+ * which returned the same balance as dRPC at blocks 4,000,000, 20,000,000 and
+ * 23,500,000 from the server: rpc.mevblocker.io timed out on block 20,000,000
+ * that day, which left a single answering endpoint and no agreed value. It is
+ * kept last.
  */
 const STATE_ARCHIVES: Record<TruthChain, string[]> = {
-  ethereum: ['https://eth.drpc.org', 'https://rpc.mevblocker.io'],
+  ethereum: ['https://eth.drpc.org', 'https://gateway.tenderly.co/public/mainnet', 'https://eth-mainnet.public.blastapi.io', 'https://eth-pokt.nodies.app', 'https://rpc.mevblocker.io'],
   polygon: ['https://polygon.drpc.org', 'https://rpc-mainnet.matic.quiknode.pro'],
   arbitrum: ['https://arb-pokt.nodies.app', 'https://arbitrum-one.public.blastapi.io', 'https://api.zan.top/arb-one'],
 };
