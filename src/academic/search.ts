@@ -23,6 +23,8 @@ const UA = 'truvian-academic/1.0 (+https://truvian.xyz)';
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
 const OPENALEX = 'https://api.openalex.org/works';
 const MAX_PAPERS = 8;
+/** Candidates read from the source before they are re-ranked by title (see rankByTitle). */
+const CANDIDATES = 30;
 
 export class SearchInputError extends Error {}
 export class SearchUpstreamError extends Error {}
@@ -129,7 +131,7 @@ export function pubmedTerm(p: Plan): string {
 
 async function pubmed(p: Plan): Promise<{ total: number; papers: Paper[]; query: string; url: string }> {
   const term = pubmedTerm(p);
-  const s = await getJson(`${EUTILS}/esearch.fcgi?${new URLSearchParams({ db: 'pubmed', term, retmode: 'json', sort: 'relevance', retmax: String(MAX_PAPERS + 4), tool: 'truvian' })}`);
+  const s = await getJson(`${EUTILS}/esearch.fcgi?${new URLSearchParams({ db: 'pubmed', term, retmode: 'json', sort: 'relevance', retmax: String(CANDIDATES), tool: 'truvian' })}`);
   const ids: string[] = s?.esearchresult?.idlist ?? [];
   const total = Number(s?.esearchresult?.count ?? 0);
   const url = `https://pubmed.ncbi.nlm.nih.gov/?${new URLSearchParams({ term, sort: 'relevance' })}`;
@@ -168,7 +170,7 @@ function openalexFilter(p: Plan): string {
 }
 
 async function openalex(p: Plan): Promise<{ total: number; papers: Paper[]; query: string; url: string }> {
-  const params = new URLSearchParams({ search: p.topic, filter: openalexFilter(p), per_page: String(MAX_PAPERS + 4), select: 'id,doi,title,publication_year,publication_date,cited_by_count,primary_location,authorships,type,ids' });
+  const params = new URLSearchParams({ search: p.topic, filter: openalexFilter(p), per_page: String(CANDIDATES), select: 'id,doi,title,publication_year,publication_date,cited_by_count,primary_location,authorships,type,ids' });
   const d = await getJson(`${OPENALEX}?${params}`);
   const papers: Paper[] = (d?.results ?? []).map((r: any) => ({
     title: String(r.title ?? ''),
@@ -196,6 +198,30 @@ async function citations(papers: Paper[]): Promise<void> {
   } catch { /* counts stay unknown */ }
 }
 
+// ---------------------------------------------------------------- ranking
+
+/** The topic's words a title can carry: lower case, three letters or more. */
+function topicTerms(topic: string): string[] {
+  return [...new Set(topic.toLowerCase().replace(/"/g, ' ').split(/[^a-z0-9-]+/).filter((w) => w.length >= 3))];
+}
+
+/**
+ * PubMed's and OpenAlex's relevance order weighs abstracts and indexing terms, so a trial
+ * about kidney disease that reports heart-failure outcomes can lead a search for heart-failure
+ * trials. The candidates are re-ordered so that papers whose titles carry more of the topic's
+ * words come first; the source's relevance order breaks ties. A word longer than five letters
+ * matches without its last letter ("trials" and "trial", "failure" and "failures").
+ */
+export function rankByTitle<T extends { title: string }>(papers: T[], topic: string): T[] {
+  const terms = topicTerms(topic).map((w) => (w.length > 5 ? w.slice(0, -1) : w));
+  if (!terms.length) return papers;
+  const score = (title: string) => {
+    const t = title.toLowerCase();
+    return terms.filter((w) => t.includes(w)).length;
+  };
+  return papers.map((p, i) => ({ p, i, s: score(p.title) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.p);
+}
+
 // ---------------------------------------------------------------- answer
 
 const DESIGN_LABEL: Record<Design, string> = { 'randomized controlled trial': 'randomised controlled trials', 'clinical trial': 'clinical trials', 'systematic review': 'systematic reviews', 'meta-analysis': 'meta-analyses', review: 'reviews' };
@@ -214,10 +240,10 @@ export async function searchPapers(raw: string) {
     } catch (err) { errors.push(err instanceof Error ? err.message : String(err)); }
   }
   if (!res) throw new SearchUpstreamError(`PubMed and OpenAlex could not be searched: ${errors.join('; ')}`);
-  if (source.startsWith('PubMed')) await citations(res.papers);
-
-  // Papers with a DOI first, so paper_titles and dois stay in the same order.
-  const papers = [...res.papers.filter((x) => x.doi), ...res.papers.filter((x) => !x.doi)].slice(0, MAX_PAPERS);
+  // The best-matching titles first; then papers with a DOI first, so paper_titles and dois stay in the same order.
+  const ranked = rankByTitle(res.papers, plan.topic).slice(0, MAX_PAPERS);
+  if (source.startsWith('PubMed')) await citations(ranked);
+  const papers = [...ranked.filter((x) => x.doi), ...ranked.filter((x) => !x.doi)];
   const withDoi = papers.filter((x) => x.doi);
   const filters = [
     plan.designs.length ? plan.designs.map((d) => DESIGN_LABEL[d]).join(' or ') : null,
@@ -227,7 +253,7 @@ export async function searchPapers(raw: string) {
 
   const line = (x: Paper, i: number) => `${i + 1}. ${x.title} (${[x.authors, x.journal, x.year].filter(Boolean).join(', ')}${x.types.length ? `; ${x.types.slice(0, 2).join(', ')}` : ''}${x.doi ? `; doi:${x.doi}` : x.pmid ? `; PMID ${x.pmid}` : ''}${x.cited_by != null ? `; cited ${x.cited_by} times` : ''})`;
   const answer = papers.length
-    ? `${res.total.toLocaleString('en-US')} papers in ${source} match "${plan.topic}" (${filters}). Most relevant: ${papers.slice(0, 5).map(line).join(' ')}${papers.length > 5 ? ` Also: ${papers.slice(5).map((x) => x.title).join('; ')}.` : ''} The search covers titles, abstracts and indexing terms; it lists papers, it does not assess their quality or applicability.`
+    ? `${res.total.toLocaleString('en-US')} papers in ${source} match "${plan.topic}" (${filters}). Most relevant (titles naming the most of the topic first): ${papers.slice(0, 5).map(line).join(' ')}${papers.length > 5 ? ` Also: ${papers.slice(5).map((x) => x.title).join('; ')}.` : ''} The search covers titles, abstracts and indexing terms; it lists papers, it does not assess their quality or applicability.`
     : `No papers in PubMed or OpenAlex match "${plan.topic}" (${filters}). Try fewer constraints or other terms.`;
   const top = papers[0]?.title ?? '';
   const brief = papers.length ? `${res.total} papers; top: ${top}`.slice(0, 80) : 'No matching papers found';
