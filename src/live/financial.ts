@@ -292,6 +292,9 @@ export interface FinancialAnswer {
 
 const cache = new TtlCache<FinancialAnswer>(60_000, 1000);
 
+/** Company sources whose market cap is rounded to a few significant digits. */
+const ROUNDED = new Set(['Nasdaq', 'CNBC']);
+
 function medianOf(xs: Array<number | null | undefined>): number | null {
   const v = xs.filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0).sort((a, b) => a - b);
   if (!v.length) return null;
@@ -341,8 +344,14 @@ export async function financialData(raw: unknown): Promise<FinancialAnswer> {
     throw new LiveUpstreamError(`no source answered for ${what}: ${missed.map((m) => `${m.name}: ${m.error}`).join('; ')}`);
   }
   const guard = kind === 'crypto market' ? 0.10 : kind === 'crypto' ? 0.05 : 0.03;
-  const { value, kept, dropped } = robustMedian(ok, guard);
+  const { value: all, kept, dropped } = robustMedian(ok, guard);
+  // Nasdaq and CNBC give a company's market cap to 3 or 4 significant digits ("4.971T"): they
+  // check the others, but the figure is the median of the exact ones when at least two answered.
+  const exact = kind === 'stock' ? kept.filter((s) => !ROUNDED.has(s.name)) : kept;
+  const value = exact.length >= 2 ? medianOf(exact.map((s) => s.value))! : all;
   const cap = Math.round(value);
+  const keptValues = kept.map((s) => s.value);
+  const spread = keptValues.length > 1 ? (Math.max(...keptValues) - Math.min(...keptValues)) / value : 0;
   const ex = kept.map((s) => extras.get(s.name) ?? {});
   const allEx = [...extras.values()];
   let price = medianOf(ex.map((e) => e.price));
@@ -378,8 +387,11 @@ export async function financialData(raw: unknown): Promise<FinancialAnswer> {
   const vol = volume === null ? null : Math.round(volume);
   const asOf = kept.map((s) => s.as_of).filter((a): a is string => !!a).sort().pop() ?? new Date().toISOString();
   const out: FinancialAnswer = {
-    answer: `The market capitalisation of ${label} is ${cap.toLocaleString('en-US')} US dollars (about ${words(cap)}): the median of ${kept.length} source${kept.length === 1 ? '' : 's'} read live (${kept.map((s) => `${s.name} ${words(s.value)}`).join(', ')}).`
+    answer: `The market capitalisation of ${label} is ${cap.toLocaleString('en-US')} US dollars (about ${words(cap)}): the median of ${exact.length >= 2 && exact.length < kept.length
+      ? `${exact.length} sources read live (${exact.map((s) => `${s.name} ${Math.round(s.value).toLocaleString('en-US')}`).join(', ')}), which ${kept.filter((s) => ROUNDED.has(s.name)).map((s) => `${s.name} (${words(s.value)})`).join(' and ')} confirm${kept.filter((s) => ROUNDED.has(s.name)).length === 1 ? 's' : ''}`
+      : `${kept.length} source${kept.length === 1 ? '' : 's'} read live (${kept.map((s) => `${s.name} ${words(s.value)}`).join(', ')})`}.`
       + (dropped.length ? ` Left out as more than ${guard * 100}% from the others: ${dropped.map((s) => `${s.name} ${words(s.value)}`).join(', ')}.` : '')
+      + (spread > guard ? ` The sources differ by ${(spread * 100).toFixed(1)}%, more than the ${guard * 100}% a median absorbs, so treat this figure as approximate${kind === 'stock' ? ' (funds and multi-class companies are counted differently by each source)' : ''}.` : '')
       + (vol !== null ? ` ${kind === 'stock' ? "Today's trading volume" : '24-hour trading volume'}: ${vol.toLocaleString('en-US')} US dollars (about ${words(vol)}).` : '')
       + (metrics.length ? ` Also: ${metrics.join('; ')}.` : '')
       + (resolvedFrom ? ` (${resolvedFrom}.)` : ''),
@@ -392,7 +404,7 @@ export async function financialData(raw: unknown): Promise<FinancialAnswer> {
     price_usd: price === null ? null : Number(price.toPrecision(8)),
     metrics: metrics.join('; '),
     as_of: asOf,
-    method: `median market cap of ${kept.length} sources (outliers beyond ${guard * 100}% dropped)`,
+    method: `median market cap of ${exact.length >= 2 ? exact.length : kept.length} sources (outliers beyond ${guard * 100}% dropped${exact.length >= 2 && exact.length < kept.length ? '; rounded figures used as a check only' : ''})`,
     sources: kept.map((s) => ({ ...s, value: Math.round(s.value) })),
     dropped: dropped.map((s) => ({ ...s, value: Math.round(s.value) })),
     missed,
