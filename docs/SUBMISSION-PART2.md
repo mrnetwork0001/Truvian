@@ -9,7 +9,7 @@ Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f9
 Everything below was done between 17 and 22 December 2026. Status lines say what the node reports; check
 `/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
 
-## 1. Miners (twenty-three registrations, `truth.truvian.xyz`, code in `src/`)
+## 1. Miners (twenty-five registrations, `truth.truvian.xyz`, code in `src/`)
 
 | Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status |
 |---|---|---|---|---|---|---|
@@ -36,6 +36,8 @@ Everything below was done between 17 and 22 December 2026. Status lines say what
 | 7027 | `truvian-gas-price` | `GAS_PRICE_GENERAL` | `src/live/gas.ts` | `telegraph/truvian-gas-price-miner.yaml` (sha256 `b9de51420653dc29fefcd1359eec5fc80b99c883369977e1e76ebdd7bd8bf1a1`) | `0x060e0b3cc8b916c5ecf22e57b91038007bb64c6d3c568b4ed5e8722db00977a1` | registered 22 Dec; validation pending |
 | 7028 | `truvian-token-holders` | `TOKEN_HOLDER_COUNT_GENERAL` | `src/live/holders.ts` | `telegraph/truvian-token-holders-miner.yaml` (sha256 `9deccadab81e60264c5600dbcecf56c7b4bebd79c9e26b2555399808c17c6ce4`) | `0x9709f6cac1ab0292b0e62fd8c9e8807ead15fa09d1cefc53b2c0d5c541b9f4da` | registered 22 Dec; validation pending |
 | 7029 | `truvian-financial-data` | `FINANCIAL_DATA_GENERAL` | `src/live/financial.ts` | `telegraph/truvian-financial-data-miner.yaml` (sha256 `b9a4f15163f57390b37b94969427b23f5e1c3d2274474c46ee848c65aefb2b1e`) | `0x381ad34453a98f596f3dbf0e3817fb7a3a3a567743055472f9c92f2f8fa4381f` | registered 22 Dec; validation pending |
+| 7032 | `truvian-currency-convert` | `CURRENCY_EXCHANGE_CONVERT` | `src/live/fx.ts` | `telegraph/truvian-currency-convert-miner.yaml` (sha256 `7f3b4dcc2951582a26f7e3e1fd4adf8e7cfcd757589d285050942bd6c30b1181`) | `0xc78aef02ac27c7ec20a133a40d703531878b0f250076b188c2cd95d9154e31bf` | registered 22 Dec; validation pending |
+| 7033 | `truvian-cve-cvss` | `CVE_LOOKUP_CVSS` | `src/cve/` | `telegraph/truvian-cve-cvss-miner.yaml` (sha256 `040d94a1e9e14b37558d8ba464774d367cfec9bc69418a7cb09ab237db583ec4`) | `0x6f639e71b469c2798f3278de840a096c3bc87704f8410f44d72ef01eb5c26603` | registered 22 Dec; validation pending |
 
 Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
 38.49.209.147, the server that also runs Shield; before that they ran on the scorer VPS 38.9.97.25. They listen on the ports
@@ -44,10 +46,10 @@ a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMA
 server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
-The live-data miners (7014–7022 and 7026–7029, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
+The live-data miners (7014–7022, 7026–7029 and 7032, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
 (`src/live/miner.ts`, port 8815), run from the `/opt/truvian` git clone on the same server; nginx serves each
 registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
-`onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
+`onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`, `convert`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
 intent, so one failed validation cannot take another down. Registered with `register-registry-miner.ts` after a
 `DRY_RUN=1` simulation of each; the bond charged was 0.07 test USDC per registration.
 
@@ -69,6 +71,8 @@ intent, so one failed validation cannot take another down. Registered with `regi
 - **IP geolocation (7020):** six services (ipinfo.io, ipwho.is, ip-api.com, FreeIPAPI, ipapi.co, GeoJS); the location is the medoid of the results that agree (same country, within 100 km).
 - **Validator (7021):** the beacon-node API (PublicNode, ChainSafe Lodestar as fallback), head and finalized states.
 - **Onchain metric (7022):** balance and nonce at a block from two archive nodes of different providers that must agree exactly (the truth API's rule).
+- **Currency conversion (7032):** the amount times the FX miners' median rate per US dollar; a conversion between two other currencies uses the cross rate of the two medians.
+- **CVE CVSS (7033):** the CVE miner's lookup (the one 6477 served until 22 Dec): NVD's primary CVSS v3.1 score, then v3.0, the CNA's v3.x, v4.0 and v2, with CVE.org as the fallback record.
 - **US stock price (7026):** the median of the last regular-session trade from Nasdaq, CNBC, Robinhood, Webull and TradingView (15 minutes delayed); a service more than 1% from the others is dropped; company names resolved with Nasdaq's symbol search.
 - **Gas price (7027):** the median `eth_gasPrice` of two to seven public RPC endpoints per chain (16 EVM chains), each checked once with `eth_chainId`; the transfer fee is 21,000 gas at that price times the native coin's median US-dollar price.
 - **Token holder count (7028):** GeckoTerminal, with Ethplorer (Ethereum) or Binplorer (BNB Smart Chain) where they exist; GoPlus Security as a cross-check only; symbols and names resolved through the verified token table, then CoinGecko's coin search.
