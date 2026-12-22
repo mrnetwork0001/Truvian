@@ -7,7 +7,8 @@
  * Two NVIDIA-hosted models, each doing the narrow job it is good at:
  *   - nvidia/nemotron-3.5-bolt-e4b names the source language when the request
  *     does not (10 of 10 correct on our probe, German vs Dutch and Russian vs
- *     Ukrainian included, about 0.4 s)
+ *     Ukrainian included, about 0.4 s); when it does not answer within 4 s,
+ *     nvidia/nemotron-3.5-lightning-30b-a3b names it instead
  *   - nvidia/riva-translate-4b-instruct-v2 translates, its system message the
  *     language pair in lowercase; two non-English languages go through English
  *
@@ -35,7 +36,14 @@ const API = 'https://integrate.api.nvidia.com/v1/chat/completions';
 // higher in our benchmark (nvidia/econ: chrF 51.25 against Riva's 47.89).
 const TRANSLATE_MODEL = process.env.NIM_TRANSLATE_MODEL?.trim() || 'nvidia/riva-translate-4b-instruct-v2';
 const RIVA = TRANSLATE_MODEL.includes('riva-translate');
-const DETECT_MODEL = 'nvidia/nemotron-3.5-bolt-e4b';
+// NIM_DETECT_MODEL picks the model that names the source language (Bolt by default, about
+// 0.4 s when it answers). Since about 20 Dec 2026 Bolt has not answered at all (no response
+// in 30-60 s, from our server and a development machine alike) while other NVIDIA-hosted
+// models answer the same call in under a second. So Bolt gets DETECT_TIMEOUT_MS and then
+// Nemotron 3.5 Lightning, asked with thinking off, names the language instead.
+const DETECT_MODEL = process.env.NIM_DETECT_MODEL?.trim() || 'nvidia/nemotron-3.5-bolt-e4b';
+const DETECT_FALLBACK = 'nvidia/nemotron-3.5-lightning-30b-a3b';
+const DETECT_TIMEOUT_MS = 4_000;
 const MAX_CHARS = 4000;
 
 class MinerInputError extends Error {}
@@ -44,7 +52,7 @@ const BACKEND = selectBackend(process.env.TRANSLATE_BACKEND);
 let chatCloud: ChatBackend | null = null;
 const cloud = () => (chatCloud ??= chatBackend(BACKEND.id as Exclude<typeof BACKEND.id, 'nim'>));
 
-async function chat(model: string, messages: Array<{ role: string; content: string }>, maxTokens: number, extra: Record<string, unknown> = {}): Promise<{ text: string; tokens: number | null }> {
+async function chat(model: string, messages: Array<{ role: string; content: string }>, maxTokens: number, extra: Record<string, unknown> = {}, timeoutMs = 60_000): Promise<{ text: string; tokens: number | null }> {
   const key = process.env.NVIDIA_API_KEY?.trim();
   if (!key) throw new Error('NVIDIA_API_KEY is not set');
   let lastErr = '';
@@ -53,7 +61,7 @@ async function chat(model: string, messages: Array<{ role: string; content: stri
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0, ...extra }),
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (res.ok) {
       const d = (await res.json()) as { choices?: Array<{ message?: { content?: string } }>; usage?: { completion_tokens?: number } };
@@ -66,12 +74,24 @@ async function chat(model: string, messages: Array<{ role: string; content: stri
   throw new Error(lastErr);
 }
 
-async function detect(text: string): Promise<Language | null> {
-  const { text: code } = await chat(DETECT_MODEL, [
+/** The source language and the model that named it: DETECT_MODEL, or DETECT_FALLBACK when it fails or does not answer in time. */
+async function detect(text: string): Promise<{ language: Language | null; model: string }> {
+  const messages = [
     { role: 'system', content: 'Identify the language of the user text. Reply with its ISO 639-1 code only, lowercase, nothing else.' },
     { role: 'user', content: text.slice(0, 500) },
-  ], 8);
-  return findLanguage(code.replace(/[^a-z-]/gi, ''));
+  ];
+  let lastErr: unknown;
+  for (const model of DETECT_MODEL === DETECT_FALLBACK ? [DETECT_MODEL] : [DETECT_MODEL, DETECT_FALLBACK]) {
+    try {
+      // Bolt is asked as it always was; the reasoning models answer in `content` only with thinking off.
+      const extra = model.includes('bolt') ? {} : { chat_template_kwargs: { enable_thinking: false } };
+      const { text: code } = await chat(model, messages, 8, extra, model === DETECT_FALLBACK ? 60_000 : DETECT_TIMEOUT_MS);
+      return { language: findLanguage(code.replace(/[^a-z-]/gi, '')), model };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 export async function translate(input: { text: unknown; target_language: unknown; source_language?: unknown }) {
@@ -83,7 +103,8 @@ export async function translate(input: { text: unknown; target_language: unknown
   if (!target) throw new MinerInputError(`target_language "${String(input.target_language ?? '')}" is not a language this miner translates (GET /health lists them)`);
   const named = input.source_language !== undefined && input.source_language !== null && String(input.source_language).trim() !== '';
   if (BACKEND.id !== 'nim') return translateOnCloud(cloud(), text, target, named ? input.source_language : null, startedAt);
-  const source = named ? findLanguage(input.source_language) : await detect(text);
+  const detected = named ? null : await detect(text);
+  const source = detected ? detected.language : findLanguage(input.source_language);
   if (!source) throw new MinerInputError(named ? `source_language "${String(input.source_language)}" is not supported` : 'could not tell which language the text is in; name it in source_language');
 
   const steps = RIVA || source.code === target.code ? plan(source, target) : [{ system: `${source.name} to ${target.name}` }];
@@ -111,14 +132,14 @@ export async function translate(input: { text: unknown; target_language: unknown
     brief: brief(out),
     source_detected: !named,
     pivot_through_english: pivot,
-    models: { translate: TRANSLATE_MODEL, ...(named ? {} : { detect: DETECT_MODEL }) },
+    models: { translate: TRANSLATE_MODEL, ...(detected ? { detect: detected.model } : {}) },
     completion_tokens: tokens,
     latency_ms: Date.now() - startedAt,
     provenance: 'NVIDIA-hosted models (integrate.api.nvidia.com); temperature 0',
     // The node's signal_mapping fields
     signal: steps.length === 0 ? 'unchanged' : 'translated',
     confidence: 1,
-    source: named ? TRANSLATE_MODEL : `${DETECT_MODEL} (language), ${TRANSLATE_MODEL} (translation)`,
+    source: detected ? `${detected.model} (language), ${TRANSLATE_MODEL} (translation)` : TRANSLATE_MODEL,
   };
 }
 
@@ -175,7 +196,7 @@ export function buildTranslateMiner() {
   app.get('/translate', async (req, reply) => handle((req.query ?? {}) as Record<string, unknown>, reply));
   app.post('/translate', async (req, reply) => handle((req.body ?? {}) as Record<string, unknown>, reply));
   app.get('/health', async () => (BACKEND.id === 'nim'
-    ? { ok: true, models: [TRANSLATE_MODEL, DETECT_MODEL], languages: LANGUAGES.map((l) => l.name) }
+    ? { ok: true, models: [TRANSLATE_MODEL, DETECT_MODEL, DETECT_FALLBACK], languages: LANGUAGES.map((l) => l.name) }
     : { ok: true, backend: BACKEND.id, cloud: cloud().cloud, models: [cloud().model], languages: LANGUAGES.map((l) => l.name) }));
   return app;
 }
