@@ -6,16 +6,16 @@ Wallet for every Part 2 registration and pool submission: `0x5Eff20c89f0D7abE9A5
 Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b` (checked against
 <https://anjoman.ai/docs/protocol/addresses-and-params> before each transaction). Node: <https://devnode.telegraphprotocol.com>.
 
-Everything below was done between 17 and 20 December 2026. Status lines say what the node reports; check
+Everything below was done between 17 and 22 December 2026. Status lines say what the node reports; check
 `/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
 
-## 1. Miners (ten registrations, `truth.truvian.xyz`, code in `src/`)
+## 1. Miners (nineteen registrations, `truth.truvian.xyz`, code in `src/`)
 
-| Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status 20 Dec |
+| Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status |
 |---|---|---|---|---|---|---|
 | 6389 | `truvian-registry-truth` | `CORPORATE_REGISTRY_LOOKUP_GENERAL`, `VENDOR_VERIFY_GENERAL` | `src/registry/` | `telegraph/truvian-registry-miner.yaml` | `0xaf7b05f528669452f9d95a48aabe1d0b947f3f932e6e9e421c74a02565ec14e6` | active; registry validated 4/4, VAT inconclusive |
 | 6390 | `truvian-sanctions-truth` | `SANCTIONS_SCREENING_MATCH_GENERAL` | `src/sanctions/` | `telegraph/truvian-sanctions-miner.yaml` | `0x443654988559c9acad1f68491b8fdf4b63785749d99b69987e80c698c875441e` | active; validated 3/5 |
-| 6477 | `truvian-cve-truth` | `CVE_LOOKUP_CVSS` | `src/cve/` | `telegraph/truvian-cve-miner.yaml` (sha256 `ba151d7e45ad2dbf6117ec002927d25fec783abedba7cf671069868d2dea9467`) | `0x96bcfe3c8969a6b1e30ca2e4d31420c16422b7697380afa7771f0dc981e3bddd`; updateMiner `0xa397b51c…` (20 Dec 10:15) and `0x79fd07ddceb2a816546998d3fc61fa8e423015d37ff2b0b335f41dacd5df2a90` (20 Dec, NVD retry, no cached CVE.org fallback, CNA/CISA scores merged) | rejected: 10:15 UTC 1 of 3 matched (needs 2), 13:20 UTC re-validation asked all four keys: 4 answered, 1 of 4 matched (needs 3) although our 7.5 / 10 / 10 / 8.8 equal NVD v3.1, CNA, CISA ADP and NVD secondary. The node's four references look rotated by one key: only CVE-2021-44228 (10) matches; CVE-2024-3094 (ours 10), CVE-2014-0160 (7.5) and CVE-2017-0144 (8.8) do not. No miner returning the published CVSS scores can pass while the references are misaligned |
+| 6477 | `truvian-cve-truth` | `VULNERABILITY_TRIAGE_GENERAL` since 22 Dec (was `CVE_LOOKUP_CVSS`) | `src/live/vuln.ts` on `src/cve/` | `telegraph/truvian-vuln-triage-miner.yaml` (sha256 `542f4e63dc105cd07679619c40a6ff86a8ad3d9c0193578ad811b14e17ea15b0`); before: `telegraph/truvian-cve-miner.yaml` (sha256 `ba151d7e45ad2dbf6117ec002927d25fec783abedba7cf671069868d2dea9467`) | `0x96bcfe3c8969a6b1e30ca2e4d31420c16422b7697380afa7771f0dc981e3bddd`; updateMiner `0xa397b51c…` (20 Dec 10:15) and `0x79fd07ddceb2a816546998d3fc61fa8e423015d37ff2b0b335f41dacd5df2a90` (20 Dec, NVD retry, no cached CVE.org fallback, CNA/CISA scores merged); updateMiner `0x4ca6da0a55cf1ee1bc2460061d92b226da3cf83fe9977c4cac53c4bb02cbafcb` (22 Dec, moved to `VULNERABILITY_TRIAGE_GENERAL`, the documented retry for a rejected registration) | re-queued 22 Dec for `VULNERABILITY_TRIAGE_GENERAL`. `CVE_LOOKUP_CVSS` was rejected: 10:15 UTC 1 of 3 matched (needs 2), 13:20 UTC re-validation asked all four keys: 4 answered, 1 of 4 matched (needs 3) although our 7.5 / 10 / 10 / 8.8 equal NVD v3.1, CNA, CISA ADP and NVD secondary. The node's four references look rotated by one key: only CVE-2021-44228 (10) matches; CVE-2024-3094 (ours 10), CVE-2014-0160 (7.5) and CVE-2017-0144 (8.8) do not. No miner returning the published CVSS scores can pass while the references are misaligned. The node also lists that intent as not ready (`number field "cvss_score" has no decimals`) |
 | 6478 | `truvian-scholar` | `ACADEMIC_SEARCH_GENERAL` | `src/academic/` | `telegraph/truvian-scholar-miner.yaml` (sha256 `660c6dc991e4d4bc2c2707a267133334faf6edf0fb1aec26ba688358dc21c3d6`) | `0x4d0d4f25aac929d0716329176c65a1a18ed71c13ac2499b10e9212c085868adb` | active; validated 5/5 |
 | 6479 | `truvian-filings` | `REGULATORY_FILING_MONITOR_GENERAL` | `src/filings/` | `telegraph/truvian-filings-miner.yaml` (sha256 `64a54af600b95a956e12b687732c376325b5716c4027316b4e3b646cfcfaef74`) | `0x0ca55b36a323c9539df30225a54b7c6f37f1f088228f9606aa043d720ef0ff8f`; updateMiner `0xa77d604e5eac763bce7d8e3771e92bc859cc1ce8725f5e8ff6e38d266d3de831` and `0x1cc37adb18cf6674ad8ff3acac4d44e5c9e32e271dcbebf0e4e0bc8e4a286f68` (20 Dec, optional question/query param so a form named in the question filters the count) | active; validated 2/3 before the question-text update |
 | 6480 | `truvian-macro` | `MACRO_ECONOMIC_INDICATOR_GENERAL` | `src/macro/` | `telegraph/truvian-macro-miner.yaml` (sha256 `deb9e83fc116ac82195f84859e0c9f81613b3bbdd60460a916bbad436b6c2bd4`) | `0xa5d99be98916c7ba77445cf9c8ebcd28e34e9bf0d1f849cb43caf0585370fe31`; updateMiner `0x269852552d369d7f6f8fffe4b57d6f59b83417939a32c84b593633b4e27fd657` | active; validated 3/5 after the update |
@@ -23,6 +23,15 @@ Everything below was done between 17 and 20 December 2026. Status lines say what
 | 6561 | `truvian-dns` | `DNS_RECORD_LOOKUP_GENERAL` | `src/dns/` | `telegraph/truvian-dns-miner.yaml` (sha256 `01f617ec4a0f5bb0c17889c4d8868e6e331998606aa45efc231a2b52d5f8a86a`) | `0x2a7d63102be816bc9fce054e64f26cbc0ad274306572441c376551977c634de9` | active; validated 4/4 |
 | 6562 | `truvian-weather` | `WEATHER_FORECAST_VERIFY_GENERAL` | `src/weather/` | `telegraph/truvian-weather-miner.yaml` (sha256 `fa5fbb1b32755f68d5f36a5d77b2a808ab415feb09189c2f3c217bd780ba94d9`) | `0x9bf5ac68c082f9b6b9a20155f56e3aa076ff212ea9a91b64973af46675259cf5` | active; validated 20 Dec, 4 of 4 matched |
 | 6563 | `truvian-emailsec` | `EMAIL_SECURITY_GENERAL` | `src/emailsec/` | `telegraph/truvian-emailsec-miner.yaml` (sha256 `16dbcd97b7e8758c370577d4a45ed11374463f52f0c47ebf60725709618e8fc1`) | `0x1e95659eb17ec613f7aa040ead5cec18a64a3f8aabe5dfdd227dab9c12d59f54` | active; validated 20 Dec, 3 of 4 matched |
+| 7014 | `truvian-fx-eur` | `FX_NOW_EUR` | `src/live/fx.ts` | `telegraph/truvian-fx-eur-miner.yaml` (sha256 `981d3fa774dd6b9fc86cf57adca0152a1c28a976dbd372a165e964826c1eb521`) | `0x95c4ffb17d3e4ae32a20a1b609bb393768f60ce0601301917372a00681d90afe` | registered 22 Dec; validation pending |
+| 7015 | `truvian-fx-sek` | `FX_NOW_SEK` | `src/live/fx.ts` | `telegraph/truvian-fx-sek-miner.yaml` (sha256 `3731fca610a5577776f336821eceb4544d87abc59bc2db34f746d442f103fdcd`) | `0xca6f883ca288d3ccde71d146aaa1d365f262c08599586c4464cf0a3e697d40c2` | registered 22 Dec; validation pending |
+| 7016 | `truvian-fx-cad` | `FX_NOW_CAD` | `src/live/fx.ts` | `telegraph/truvian-fx-cad-miner.yaml` (sha256 `b92087be9d47402e0eb792d7a113d29cf60a6f14f458bf13d0760c20a96242b2`) | `0xa9e65bdf6c6fe87161ced618c0b2bef3876901b4b8e7478ec279c6220c374a87` | registered 22 Dec; validation pending |
+| 7017 | `truvian-crypto-price` | `CRYPTO_PRICE_USD` | `src/live/crypto.ts` | `telegraph/truvian-crypto-price-miner.yaml` (sha256 `c5d342956cfb03cec83380fc5e91c32cbb649b6e08c939f9b93119ef72d20277`) | `0x78bb61a9f09d716b19f649fc6e42197778a6aa8da45689f57f2eed667fffb2a9` | registered 22 Dec; validation pending |
+| 7018 | `truvian-temperature` | `WEATHER_CHECK_TEMPERATURE` | `src/live/weather.ts` | `telegraph/truvian-temperature-miner.yaml` (sha256 `d1507e47f5954efddb22683ce1140275065e6ab93c41d472ce4dc5dff9ec1084`) | `0x824c146e5222adbc7cc2391ff57915d1b38534aac62c2d305c37a16467049808` | registered 22 Dec; validation pending |
+| 7019 | `truvian-forecast` | `WEATHER_FORECAST_GENERAL` | `src/live/weather.ts` | `telegraph/truvian-forecast-miner.yaml` (sha256 `d5735ab251a957b79ab523ecf35b13573ff222e79908dc99116f2e20af1de6db`) | `0xbf8a2716ac7bc406016420b6560e7d7812c7dc2c9cc2c3ff5153e4c9f90fce9e` | registered 22 Dec; validation pending |
+| 7020 | `truvian-ipgeo` | `IP_GEOLOCATION_GENERAL` | `src/live/ipgeo.ts` | `telegraph/truvian-ipgeo-miner.yaml` (sha256 `30a98f533f66b9fc625f92b2027c8b0ffcb7081b55afe4c8f3a7db019c76b937`) | `0x59ad8030eef2ef83b46ab936912b488658e500f1b5e5305de79cb8a96c46c182` | registered 22 Dec; validation pending |
+| 7021 | `truvian-validator` | `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | `src/live/beacon.ts` | `telegraph/truvian-validator-miner.yaml` (sha256 `3a9b21d83add03a790da458a19326bf46815bc404cc3c8b3fc1d230ad8e06b2b`) | `0xd3efa744622c5bb054da21a81c4579d4fee9ef795d9ed8d2195916b8017132e7` | registered 22 Dec; validation pending |
+| 7022 | `truvian-onchain-metric` | `ONCHAIN_METRIC_VERIFY_GENERAL` | `src/live/onchain.ts on src/truth/` | `telegraph/truvian-onchain-metric-miner.yaml` (sha256 `7bad1425be95632d1a469b236d495a8ce40544cf0fa49109abe021a26177f300`) | `0xd2f8d255e55bf10ade61c3b225f00afc76144a0187bb55cd7490c1c6e4d50417` | registered 22 Dec; validation pending |
 
 Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
 38.49.209.147, the server that also runs Shield; before that they ran on the scorer VPS 38.9.97.25. They listen on the ports
@@ -30,6 +39,13 @@ in their code (8795–8802), except academic search, weather and email security,
 a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMAILSEC_MINER_PORT`, because pm2 miners on that
 server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
+
+The live-data miners (7014–7022, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
+(`src/live/miner.ts`, port 8815), run from the `/opt/truvian` git clone on the same server; nginx serves each
+registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
+`onchain`, `vuln`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
+intent, so one failed validation cannot take another down. Registered with `register-registry-miner.ts` after a
+`DRY_RUN=1` simulation of each; the bond charged was 0.07 test USDC per registration.
 
 ### What each one answers from
 
@@ -42,6 +58,14 @@ server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian
 - **SSL:** a live TLS handshake with the host on port 443, verified against the public trust store; the certificate is read even when invalid, so expired, self-signed, hostname-mismatch and untrusted verdicts name the issuer and expiry.
 - **DNS:** DNS-over-HTTPS (Cloudflare 1.1.1.1, Google 8.8.8.8 fallback) for A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV and PTR; `has_record` is NOERROR with at least one record of the requested type.
 - **Weather:** Open-Meteo historical weather (ERA5 reanalysis) for the recorded daily high, low, precipitation and condition at a place on a past date; Open-Meteo geocoding for the place, forecast-API past days as the fallback for the newest days.
+- **FX (7014–7016):** the median of ExchangeRate-API, the ECB (Frankfurter), the fawazahmed0 currency-api, Coinbase, FloatRates and Kraken, read live; a source more than 1% from the others is dropped.
+- **Crypto price (7017):** the median of US-dollar markets (Coinbase, Kraken, Bitstamp, Gemini, Binance.US) and CoinGecko; USDT books are not used.
+- **Current temperature (7018):** the median of Open-Meteo current conditions, MET Norway locationforecast and wttr.in.
+- **Forecast (7019):** Open-Meteo's hourly forecast over the next N hours: high, low, peak chance of precipitation, most severe condition.
+- **IP geolocation (7020):** six services (ipinfo.io, ipwho.is, ip-api.com, FreeIPAPI, ipapi.co, GeoJS); the location is the medoid of the results that agree (same country, within 100 km).
+- **Validator (7021):** the beacon-node API (PublicNode, ChainSafe Lodestar as fallback), head and finalized states.
+- **Onchain metric (7022):** balance and nonce at a block from two archive nodes of different providers that must agree exactly (the truth API's rule).
+- **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`, DKIM selectors probed), with the SPF record, DMARC policy, MX hosts and DKIM selectors in every answer; `lookup_ok` is DNS status NOERROR.
 
 ## 2. Evaluation-pool material (867 rows, 19 batches, plus 1 truth source)
