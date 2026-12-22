@@ -105,22 +105,31 @@ export function formsIn(text: string): FormFilter[] {
   return out;
 }
 
-export function splitEntity(raw: string): { name: string; forms: FormFilter[]; ticker: string | undefined } {
+export function splitEntity(raw: string): { name: string; forms: FormFilter[]; ticker: string | undefined; cik: string | undefined } {
   let s = ` ${raw} `;
-  // "Intel Corp (INTC)" and "TEXAS INSTRUMENTS INC (TXN)": an upper-case ticker in brackets is the exchange symbol.
+  // Identifiers given with the name: "Apple Inc. (CIK 0000320193, LEI HWUPKR0MPOU8FGXBT394)",
+  // "CISCO SYSTEMS, INC. (CSCO, CIK 0000858877)". A CIK names the SEC filer outright; an LEI is not an
+  // EDGAR key, so it is set aside rather than read as part of the name.
+  let cik: string | undefined;
+  const cikM = /\bCIK\s*[:#]?\s*0*(\d{1,10})\b/i.exec(s);
+  if (cikM && Number(cikM[1]) > 0) { cik = cikM[1]!; s = s.replace(cikM[0], ' '); }
+  s = s.replace(/\bLEI\s*[:#]?\s*[A-Z0-9]{20}\b/gi, ' ');
+  // "Intel Corp (INTC)", "TEXAS INSTRUMENTS INC (TXN)", "(NASDAQ: CSCO)": an upper-case ticker in brackets,
+  // alone or beside the identifiers above, is the exchange symbol.
   let ticker: string | undefined;
-  const tk = /\s*\(\s*(?:NASDAQ|NYSE|AMEX|NYSE American)?\s*:?\s*([A-Z][A-Z.\-]{0,5})\s*\)/.exec(raw);
-  if (tk && !/^(?:PLC|LTD|INC|CORP|LLC|LP|SA|AG|NV|BV|UK|US|USA|GB|EU)$/.test(tk[1]!)) {
-    ticker = tk[1]!.replace(/\.$/, '');
-    s = s.replace(tk[0], ' ');
+  for (const g of [...s.matchAll(/\(([^()]*)\)/g)]) {
+    const parts = g[1]!.split(/[,;]/).map((p) => p.trim().replace(/^(?:NASDAQ|NYSE American|NYSE|AMEX|ticker|symbol)\s*:?\s*/i, '').trim()).filter(Boolean);
+    const tk = parts.find((p) => /^[A-Z][A-Z.\-]{0,5}$/.test(p) && !/^(?:PLC|LTD|INC|CORP|LLC|LP|SA|AG|NV|BV|UK|US|USA|GB|EU)\.?$/.test(p));
+    if (tk && !ticker) ticker = tk.replace(/\.$/, '');
+    if (parts.every((p) => p === tk)) s = s.replace(g[0], ' ');
   }
   const forms: FormFilter[] = [];
   for (const { re, f } of FORMS) {
     if (re.test(s)) { forms.push(f); s = s.replace(new RegExp(re.source, 'gi'), ' '); }
   }
   s = s.replace(/\bp\.\s?l\.\s?c\.?/gi, 'plc').replace(/\b(filings?|reports?|on|sec|edgar|companies house|form|forms|its|the|of|by|for|from|latest|statutory|disclosures?)\b/gi, ' ').replace(/[,;:()]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!s && !ticker) throw new FilingInputError('entity is empty: name the company, ticker or Companies House number');
-  return { name: s, forms, ticker };
+  if (!s && !ticker && !cik) throw new FilingInputError('entity is empty: name the company, ticker or Companies House number');
+  return { name: s, forms, ticker, cik };
 }
 
 // ---------------------------------------------------------------- EDGAR
@@ -261,18 +270,19 @@ export async function monitorFilings(entityRaw: string, periodRaw: string, quest
   const split = splitEntity(entityRaw);
   const nameRaw = split.name;
   const ticker = split.ticker;
+  const cik = split.cik;
   // A form named only in the verbatim question ("How many 8-K filings did NVIDIA file...") still filters the count.
   const forms = split.forms.length ? split.forms : formsIn(questionRaw);
-  const name = nameRaw || ticker!;
+  const name = nameRaw || ticker || `CIK ${cik}`;
   const period = parsePeriod(periodRaw.trim() || questionRaw);
   const ukOnlyForms = forms.length > 0 && forms.every((f) => f.sec === null);
   const secOnlyForms = forms.length > 0 && forms.every((f) => f.ch === null);
-  const ukFirst = !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw) || UK_HINT.test(name));
+  const ukFirst = !cik && !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw) || UK_HINT.test(name));
 
   let res: Awaited<ReturnType<typeof edgar>> | null = null;
   // A register that has no such filer is not an answer: the other register is tried next.
   const orNull = async <T>(p: Promise<T>): Promise<T | null> => { try { return await p; } catch (err) { if (err instanceof FilingNotFoundError) return null; throw err; } };
-  const tryEdgar = async () => { const c = await resolveCik(ticker ?? name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
+  const tryEdgar = async () => { const c = await resolveCik(cik ?? ticker ?? name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
   const tryUk = async () => { const u = await resolveUk(name.replace(/\b(uk|united kingdom)\b/gi, '').trim() || name); return u ? companiesHouse(u.number, u.title, period, forms) : null; };
   for (const run of ukFirst ? [tryUk, tryEdgar] : [tryEdgar, tryUk]) {
     if ((ukOnlyForms && run === tryEdgar) || (secOnlyForms && run === tryUk)) continue;
