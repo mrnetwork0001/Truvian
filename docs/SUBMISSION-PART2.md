@@ -81,7 +81,7 @@ node's validation queue (one queue for every miner on the network) held them at 
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`), with the SPF record, DMARC policy, MX hosts and DKIM keys in every answer; `lookup_ok` is DNS status NOERROR. Since 22 Dec a DKIM question is the TXT lookup at `<selector>._domainkey.<domain>` across 40 selectors mail services use: `lookup_ok` is true when one returns a public key (with or without `v=DKIM1`, which RFC 6376 makes optional), and each key is listed with its service (named from the CNAME target), type and size.
 
-## 2. Evaluation-pool material (1,024 rows, 22 batches, plus 4 truth sources)
+## 2. Evaluation-pool material (1,070 rows, 23 batches, plus 4 truth sources)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
@@ -114,8 +114,9 @@ All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, ad
 | `DNS_RECORD_LOOKUP_GENERAL` | 1 | 55 | `2bed09cecadcb03382ab0eadba5290edf3e178ddda35d58b8ae0e3ae14ee3ead` |
 | `ONCHAIN_METRIC_VERIFY_GENERAL` | 1 | 41 | `925859ee9aaf3492d12444d330d1baabe1dfd18dfaad7a7e1d754e184d4cdb5d` |
 | `EMAIL_SECURITY_GENERAL` | 1 | 61 | `61df6d760cb6399556c427f50500092ee4ee050ae7af4f351fe6d47c55bbe9ed` |
+| `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | 1 | 46 | `d7d0d1b0d846b500cb61b2eec119eba7a4f6c4309cd4f5e6b2f194dd3bb852c3` |
 
-Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding,dns,onchain-metric,emailsec}-pool.ts`. Every truth was cross-checked
+Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding,dns,onchain-metric,emailsec,validator}-pool.ts`. Every truth was cross-checked
 against the raw upstream record and the live miner. The CVE truth source was accepted on 18 Dec (CVE truth sources
 14 → 15, submitters 9 → 10).
 
@@ -143,6 +144,12 @@ On 22 Dec the pool reached two intents our new miners serve, and three determini
   spoofed mail (softfail, hardfail, neutral and redirected SPF; DMARC none, quarantine, reject, pct and sp=none;
   DKIM keys at named selectors; non-existent and parked sender domains), each record agreed by Google and
   Cloudflare and confirmed by AdGuard. At upload the material check admitted 11 and held 5; 45 were waiting.
+- **Validator batch** (46 rows): an Ethereum validator's status, slashing history and effective balance at a
+  finalized slot, read on Lodestar (ChainSafe) and Nimbus (Status), which agree on every field and on the state
+  root, and confirmed by PublicNode; the worse answers cap a compounding validator at 32 ETH, quote the balance as
+  the effective balance, use the wrong unit, or have an exited, exiting, withdrawn or slashed validator still in good
+  standing. At upload the material check admitted 3 and held 13 (it cannot confirm an index from the text); 30 were
+  waiting.
 
 ## 3. Evaluator adapters (current MiniCheck foundation, `evaluator/adapter-ref/`)
 

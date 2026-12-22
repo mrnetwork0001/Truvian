@@ -1,4 +1,4 @@
-# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS, on-chain state and email authentication
+# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS, on-chain state, email authentication and beacon-chain validators
 
 Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
@@ -9,8 +9,10 @@ sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
 [`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts),
 [`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts),
 [`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts),
-[`build-dns-pool.ts`](../../src/scripts/build-dns-pool.ts) and
-[`build-onchain-metric-pool.ts`](../../src/scripts/build-onchain-metric-pool.ts) (all in `src/scripts/`),
+[`build-dns-pool.ts`](../../src/scripts/build-dns-pool.ts),
+[`build-onchain-metric-pool.ts`](../../src/scripts/build-onchain-metric-pool.ts),
+[`build-emailsec-pool.ts`](../../src/scripts/build-emailsec-pool.ts) and
+[`build-validator-pool.ts`](../../src/scripts/build-validator-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -605,3 +607,38 @@ rejected. Its reasons: a question that names SPF or DMARC but not the DNS record
 read from (TXT), a domain whose records "cannot be verified here", and a non-existent domain
 whose existence it could not confirm. 45 rows were waiting for the check.
 
+## Batch 23: `VALIDATOR_PERFORMANCE_VERIFY_GENERAL`, 22 Dec 2026
+
+46 rows, **attested**, body sha256 `d7d0d1b0…3bb852c3`. Built by
+[`build-validator-pool.ts`](../../src/scripts/build-validator-pool.ts): an Ethereum
+beacon-chain validator's status, slashing history and effective balance (the intent's scored
+field, in gwei) at slot 15,929,504, the first slot of epoch 497,797 (22 Dec 2026 22:21 UTC),
+finalized. Every record was read at that slot from `/eth/v1/beacon/states/{slot}/validators`
+on two beacon nodes that run different client software and are run by different
+organisations, ChainSafe's Lodestar and Status's Nimbus, which had to agree on every field of
+the record and on the state root (`0x0bfcaf48…2413bcf0`). PublicNode, read from another
+network, returned the same status, slashed flag, credential type, effective balance and
+balance for all 46, and the same finalized state root. Validators were found by sampling 3,000
+of the 2,425,657 indices in the state (salted hash, so the batch can be rebuilt) and, for
+slashed ones, with the API's status filter; indices sent to our validator miner were left out.
+Each row's source link is the validator's beaconcha.in page.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| Compounding (`0x02`) validator above 32 ETH (33 to 2,021 ETH) | 9 | caps the effective balance at 32 ETH |
+| `0x01` validator whose balance is above its effective balance | 8 | quotes the balance as the effective balance |
+| Active validator at 32 ETH | 7 | gives the amount in the wrong unit (32 "gwei", or the wei figure as gwei) |
+| Exited and fully withdrawn, effective balance 0 | 8 | has it still validating with 32 ETH |
+| Exit scheduled (`active_exiting`) | 8 | has it active with no exit scheduled |
+| Exited, balance not yet withdrawn | 5 | has it active and attesting |
+| Slashed (`active_slashed`), slashed in epoch 496,830 | 1 | says it was never slashed |
+
+The sample held no active validator below 32 ETH, so that planned case has no rows. Closest
+prompt pair: 77%.
+
+The node's material check took 16 rows at upload: 3 admitted and 13 held for review, none
+rejected. Its reasons: a validator index or slot it "cannot confirm from the question alone",
+a historical state that not every node keeps, effective balance being "only loosely aligned"
+with the metrics the intent lists (slashing history is one of them), and one question that
+did not name the network. 30 rows were waiting for the check. Later batches name Ethereum
+mainnet and the slot's UTC time in the question.
