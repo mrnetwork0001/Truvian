@@ -9,7 +9,7 @@ Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f9
 Everything below was done between 17 and 22 December 2026. Status lines say what the node reports; check
 `/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
 
-## 1. Miners (nineteen registrations, `truth.truvian.xyz`, code in `src/`)
+## 1. Miners (twenty-three registrations, `truth.truvian.xyz`, code in `src/`)
 
 | Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,10 @@ Everything below was done between 17 and 22 December 2026. Status lines say what
 | 7020 | `truvian-ipgeo` | `IP_GEOLOCATION_GENERAL` | `src/live/ipgeo.ts` | `telegraph/truvian-ipgeo-miner.yaml` (sha256 `30a98f533f66b9fc625f92b2027c8b0ffcb7081b55afe4c8f3a7db019c76b937`) | `0x59ad8030eef2ef83b46ab936912b488658e500f1b5e5305de79cb8a96c46c182` | registered 22 Dec; validation pending |
 | 7021 | `truvian-validator` | `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | `src/live/beacon.ts` | `telegraph/truvian-validator-miner.yaml` (sha256 `3a9b21d83add03a790da458a19326bf46815bc404cc3c8b3fc1d230ad8e06b2b`) | `0xd3efa744622c5bb054da21a81c4579d4fee9ef795d9ed8d2195916b8017132e7` | registered 22 Dec; validation pending |
 | 7022 | `truvian-onchain-metric` | `ONCHAIN_METRIC_VERIFY_GENERAL` | `src/live/onchain.ts on src/truth/` | `telegraph/truvian-onchain-metric-miner.yaml` (sha256 `7bad1425be95632d1a469b236d495a8ce40544cf0fa49109abe021a26177f300`) | `0xd2f8d255e55bf10ade61c3b225f00afc76144a0187bb55cd7490c1c6e4d50417` | registered 22 Dec; validation pending |
+| 7026 | `truvian-stock-price` | `STOCK_PRICE_US_EQUITY` | `src/live/stock.ts` | `telegraph/truvian-stock-price-miner.yaml` (sha256 `911add106af884b27bd5ffa4a2fefd0edefd07f3bf2e9aca70dd582324c0d815`) | `0x4ac2388af9f302241a3da2ad178541614c169569464a10716529a063cff7385f` | registered 22 Dec; validation pending |
+| 7027 | `truvian-gas-price` | `GAS_PRICE_GENERAL` | `src/live/gas.ts` | `telegraph/truvian-gas-price-miner.yaml` (sha256 `b9de51420653dc29fefcd1359eec5fc80b99c883369977e1e76ebdd7bd8bf1a1`) | `0x060e0b3cc8b916c5ecf22e57b91038007bb64c6d3c568b4ed5e8722db00977a1` | registered 22 Dec; validation pending |
+| 7028 | `truvian-token-holders` | `TOKEN_HOLDER_COUNT_GENERAL` | `src/live/holders.ts` | `telegraph/truvian-token-holders-miner.yaml` (sha256 `9deccadab81e60264c5600dbcecf56c7b4bebd79c9e26b2555399808c17c6ce4`) | `0x9709f6cac1ab0292b0e62fd8c9e8807ead15fa09d1cefc53b2c0d5c541b9f4da` | registered 22 Dec; validation pending |
+| 7029 | `truvian-financial-data` | `FINANCIAL_DATA_GENERAL` | `src/live/financial.ts` | `telegraph/truvian-financial-data-miner.yaml` (sha256 `b9a4f15163f57390b37b94969427b23f5e1c3d2274474c46ee848c65aefb2b1e`) | `0x381ad34453a98f596f3dbf0e3817fb7a3a3a567743055472f9c92f2f8fa4381f` | registered 22 Dec; validation pending |
 
 Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
 38.49.209.147, the server that also runs Shield; before that they ran on the scorer VPS 38.9.97.25. They listen on the ports
@@ -40,10 +44,10 @@ a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMA
 server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
-The live-data miners (7014–7022, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
+The live-data miners (7014–7022 and 7026–7029, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
 (`src/live/miner.ts`, port 8815), run from the `/opt/truvian` git clone on the same server; nginx serves each
 registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
-`onchain`, `vuln`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
+`onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. Each registration serves one
 intent, so one failed validation cannot take another down. Registered with `register-registry-miner.ts` after a
 `DRY_RUN=1` simulation of each; the bond charged was 0.07 test USDC per registration.
 
@@ -65,6 +69,10 @@ intent, so one failed validation cannot take another down. Registered with `regi
 - **IP geolocation (7020):** six services (ipinfo.io, ipwho.is, ip-api.com, FreeIPAPI, ipapi.co, GeoJS); the location is the medoid of the results that agree (same country, within 100 km).
 - **Validator (7021):** the beacon-node API (PublicNode, ChainSafe Lodestar as fallback), head and finalized states.
 - **Onchain metric (7022):** balance and nonce at a block from two archive nodes of different providers that must agree exactly (the truth API's rule).
+- **US stock price (7026):** the median of the last regular-session trade from Nasdaq, CNBC, Robinhood, Webull and TradingView (15 minutes delayed); a service more than 1% from the others is dropped; company names resolved with Nasdaq's symbol search.
+- **Gas price (7027):** the median `eth_gasPrice` of two to seven public RPC endpoints per chain (16 EVM chains), each checked once with `eth_chainId`; the transfer fee is 21,000 gas at that price times the native coin's median US-dollar price.
+- **Token holder count (7028):** GeckoTerminal, with Ethplorer (Ethereum) or Binplorer (BNB Smart Chain) where they exist; GoPlus Security as a cross-check only; symbols and names resolved through the verified token table, then CoinGecko's coin search.
+- **Market cap (7029):** a crypto asset from CoinGecko, CoinPaprika and CoinLore; a US company from Robinhood, Webull and TradingView, with Nasdaq's and CNBC's rounded figures as a check; the whole crypto market from the three crypto sources.
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`, DKIM selectors probed), with the SPF record, DMARC policy, MX hosts and DKIM selectors in every answer; `lookup_ok` is DNS status NOERROR.
 
