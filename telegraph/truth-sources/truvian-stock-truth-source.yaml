@@ -1,0 +1,124 @@
+version: "1"
+kind: miner
+slug: truth-truvian-stock-price
+protocol: generic
+name: Truvian US stock price truth source (median of five quote services)
+base_url: https://truth.truvian.xyz/stock
+description: >-
+  The current share price of a US-listed stock or ETF in US dollars: the
+  median of the last regular-session trade read live from five quote
+  services: Nasdaq's quote API, CNBC's quote service, Robinhood's public
+  quotes and Webull's quote gateway (real time) and TradingView's screener
+  (15 minutes delayed). A service more than 1% from the first-pass median is
+  dropped and the median taken again. In pre-market and after-hours trading
+  the price stays on the regular session (the official close once the market
+  has closed); the latest extended-hours trade is reported beside it. A
+  company name such as "Apple" is resolved to its ticker with Nasdaq's
+  symbol search; class shares are written BRK.B. The scored field is
+  `price_usd`; the answer lists every service's own price. Built for
+  STOCK_PRICE_US_EQUITY.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The ticker or company name may be at most 80 characters.
+    param: ticker
+    property: length
+    value_num: 80
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /price
+    external_path: /price
+    method: GET
+    intents: [STOCK_PRICE_US_EQUITY]
+    description: >-
+      STOCK_PRICE_US_EQUITY. Pass ?ticker= (a ticker such as AAPL, MSFT,
+      GOOGL, AMZN, NVDA or BRK.B, or a company name). Returns price_usd
+      (median of the live quote services), the company, each service's
+      price, any extended-hours trade and an answer sentence. HTTP 400 for
+      something that is not a ticker or name, 404 for a ticker no service
+      quotes, 502 when no service answered.
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: [STOCK_PRICE_US_EQUITY]
+            description: >-
+              Stock ticker, e.g. AAPL, or a company name.
+
+input_schema:
+  type: object
+  properties:
+    ticker:
+      type: string
+      minLength: 1
+      maxLength: 80
+      description: Stock ticker, e.g. AAPL.
+  required: [ticker]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The price, how it was formed and every quote service read.
+    brief:
+      type: string
+    ticker:
+      type: string
+    company:
+      type: [string, "null"]
+    price_usd:
+      type: number
+      description: Last regular-session trade, US dollars (median of the quote services).
+    last_price:
+      type: number
+      description: Same as price_usd.
+    extended_hours_price_usd:
+      type: [number, "null"]
+      description: Latest pre-market or after-hours trade, when the market is in that session.
+    market_status:
+      type: [string, "null"]
+    as_of:
+      type: [string, "null"]
+      description: Time of the last trade.
+    method:
+      type: string
+    sources:
+      type: array
+      description: Each quote service's own price.
+    source:
+      type: string
+    read_at:
+      type: string
+      description: When the services were read (UTC).
+  required: [answer, brief, ticker, price_usd]
+
+intent_mapping:
+  STOCK_PRICE_US_EQUITY:
+    endpoint: /price
+    input:
+      ticker:
+        from: ticker
+        how: The stock ticker as given, e.g. "AAPL".
+    output:
+      price_usd: { path: price_usd }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - STOCK_PRICE_US_EQUITY
