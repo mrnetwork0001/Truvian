@@ -73,11 +73,54 @@ export interface EmailResult {
   dmarc: string | null;
   dmarc_policy: string | null;
   dkim_selectors: string[];
+  dkim_keys: DkimKey[];
   mx: string[];
   source: string;
 }
 
-const DKIM_SELECTORS = ['default', 'google', 'selector1', 'selector2', 'k1', 's1'];
+/**
+ * DKIM keys sit at <selector>._domainkey.<domain>, and the selector is the sender's choice, so a
+ * DKIM question is answered by trying the selectors mail services use. A key record need not
+ * carry v=DKIM1 (RFC 6376 makes the tag optional: Mailchimp's and SendGrid's keys start
+ * "k=rsa"), so a record counts when it holds a non-empty public key (p=...). Many selectors are
+ * CNAMEs into the mail service's own zone, which names the service.
+ */
+export const DKIM_SELECTORS = [
+  'default', 'google', 'selector1', 'selector2', 'k1', 'k2', 'k3', 's1', 's2', 'dkim', 'dkim1', 'dkim2',
+  'mail', 'smtp', 'email', 'mx', 'mta', 'key1', 'key2', 'sig1', 'fm1', 'fm2', 'fm3', 'mandrill', 'mxvault',
+  'everlytickey1', 'cm', 'pm', 'zendesk1', 'zendesk2', 'smtpapi', 'protonmail', 'protonmail2', 'protonmail3',
+  's1024', 's2048', 'hs1', 'hs2', 'mailjet', 'qualtrics',
+];
+const DKIM_SERVICES: Array<[RegExp, string]> = [
+  [/onmicrosoft\.com$/, 'Microsoft 365'], [/mcsv\.net$/, 'Mailchimp'], [/sendgrid\.net$/, 'SendGrid'],
+  [/amazonses\.com$/, 'Amazon SES'], [/mandrillapp\.com$/, 'Mandrill'], [/hubspotemail\.net$/, 'HubSpot'],
+  [/zendesk\.com$/, 'Zendesk'], [/mailgun\.org$/, 'Mailgun'], [/protonmail\.ch$/, 'Proton Mail'],
+  [/messagingengine\.com$/, 'Fastmail'], [/mktomail\.com$/, 'Marketo'], [/exacttarget\.com$/, 'Salesforce Marketing Cloud'],
+  [/sparkpostmail\.com$/, 'SparkPost'], [/(mtasv\.net|postmarkapp\.com)$/, 'Postmark'], [/createsend\.com$/, 'Campaign Monitor'],
+  [/klaviyo\.com$/, 'Klaviyo'], [/mailjet\.com$/, 'Mailjet'], [/sendinblue\.com$|brevo\.com$/, 'Brevo'],
+];
+
+export interface DkimKey { selector: string; name: string; via: string | null; service: string | null; key_type: string; bits: number | null; testing: boolean }
+
+/** The DKIM key a selector lookup returned, or null when it holds none (absent, or revoked with an empty p=). */
+export function parseDkimKey(selector: string, domain: string, answers: Answer[]): DkimKey | null {
+  const via = answers.find((a) => a.type === 5)?.data.replace(/\.$/, '').toLowerCase() ?? null;
+  for (const a of answers.filter((x) => x.type === 16)) {
+    const txt = a.data.replace(/^"|"$/g, '').replace(/"\s*"/g, '');
+    const p = txt.match(/(?:^|;)\s*p=\s*([A-Za-z0-9+/=\s]*)/)?.[1]?.replace(/\s+/g, '') ?? '';
+    if (p.length < 8) continue;
+    const keyType = (txt.match(/(?:^|;)\s*k=\s*([a-z0-9]+)/i)?.[1] ?? 'rsa').toLowerCase();
+    const bytes = Math.floor((p.replace(/=+$/, '').length * 3) / 4);
+    const bits = keyType === 'ed25519' ? 256
+      : bytes <= 100 ? 512 : bytes <= 170 ? 1024 : bytes <= 300 ? 2048 : bytes <= 430 ? 3072 : bytes <= 560 ? 4096 : null;
+    const service = via ? DKIM_SERVICES.find(([re]) => re.test(via))?.[1] ?? null : selector === 'google' ? 'Google Workspace' : null;
+    const testing = /(?:^|;)\s*t=\s*[^;]*\by\b/i.test(txt);
+    return { selector, name: `${selector}._domainkey.${domain}`, via, service, key_type: keyType, bits, testing };
+  }
+  return null;
+}
+
+const describeKey = (k: DkimKey) => `${k.selector} (${[k.service, `${k.key_type.toUpperCase()}${k.bits ? ` ${k.bits}-bit` : ''}`, k.testing ? 'test mode' : null].filter(Boolean).join(', ')})`;
 
 export async function checkEmailSecurity(rawDomain: string, rawType: string): Promise<EmailResult> {
   const domain = normalizeDomain(rawDomain);
@@ -90,7 +133,7 @@ export async function checkEmailSecurity(rawDomain: string, rawType: string): Pr
   else if (record_type === 'BIMI') { primaryName = `default._bimi.${domain}`; primaryType = 'TXT'; }
   else if (record_type === 'MTA-STS') { primaryName = `_mta-sts.${domain}`; primaryType = 'TXT'; }
   else if (DNS_TYPE_NUMBER[record_type]) primaryType = record_type;
-  else primaryType = 'TXT'; // DKIM (selector unknown) and other names: the domain's TXT records
+  else primaryType = 'TXT'; // DKIM (answered from the selector lookups below) and other names: the domain's TXT records
 
   const [primary, txt, dmarcQ, mxQ, ...dkimQ] = await Promise.all([
     q(primaryName, primaryType),
@@ -107,31 +150,54 @@ export async function checkEmailSecurity(rawDomain: string, rawType: string): Pr
     const retry = await q(domain, 'TXT');
     if (retry) effective = retry;
   }
-  const status = effective.status;
-  const statusName = STATUS[status] ?? `STATUS ${status}`;
-  const lookup_ok = status === 0;
+  let status = effective.status;
+  let statusName = STATUS[status] ?? `STATUS ${status}`;
+  let lookup_ok = status === 0;
 
   const txtStrings = (txt?.answers ?? []).map((a) => a.data.replace(/^"|"$/g, '').replace(/"\s+"/g, ''));
   const spf = txtStrings.find((t) => /^v=spf1\b/i.test(t)) ?? null;
   const dmarcStrings = (dmarcQ?.answers ?? []).map((a) => a.data.replace(/^"|"$/g, '').replace(/"\s+"/g, ''));
   const dmarc = dmarcStrings.find((t) => /^v=DMARC1\b/i.test(t)) ?? null;
   const policy = dmarc ? (dmarc.match(/\bp=([a-z]+)/i)?.[1]?.toLowerCase() ?? null) : null;
-  // A selector with an empty key (v=DKIM1; p=) is a revoked placeholder, not a published key.
-  const selectors = DKIM_SELECTORS.filter((_, i) => (dkimQ[i]?.answers ?? []).some((a) => /v=DKIM1/i.test(a.data) && /\bp=\s*"?[A-Za-z0-9+/]{8,}/i.test(a.data)));
-  const mx = (mxQ?.answers ?? []).map((a) => a.data);
+  // A selector with an empty key (p=) is a revoked placeholder, not a published key.
+  const keys = DKIM_SELECTORS.map((sel, i) => parseDkimKey(sel, domain, dkimQ[i]?.answers ?? [])).filter((k): k is DkimKey => k !== null);
+  const selectors = keys.map((k) => k.selector);
+  const dkimAnswered = dkimQ.filter((x) => x !== null).length;
+  const mx = (mxQ?.answers ?? []).filter((a) => a.type === 15).map((a) => a.data.trim());
+  const nullMx = mx.length === 1 && /^0\s+\.$/.test(mx[0]!); // RFC 7505: the domain takes no email
   const primaryRecords = effective.answers.map((a) => a.data).slice(0, 25);
 
   const parts: string[] = [];
-  parts.push(
-    lookup_ok
-      ? `Yes. The ${record_type} lookup for ${domain} succeeded (DNS status NOERROR).`
-      : `No. The ${record_type} lookup for ${domain} did not succeed: DNS status ${statusName}.`,
-  );
-  if (primaryRecords.length) parts.push(`Records: ${primaryRecords.slice(0, 6).join('; ')}.`);
+  let queryName = primaryName;
+  let records = primaryRecords;
+  if (record_type === 'DKIM') {
+    // The DKIM lookup is the TXT lookup at <selector>._domainkey.<domain>: it succeeded when a
+    // selector returned a key. The domain's own TXT records are not DKIM records.
+    if (dkimAnswered === 0) throw new EmailUpstreamError(`no DNS-over-HTTPS resolver answered the DKIM selector lookups for ${domain}`);
+    lookup_ok = keys.length > 0;
+    if (lookup_ok) { status = 0; statusName = 'NOERROR'; }
+    queryName = lookup_ok ? keys[0]!.name : `<selector>._domainkey.${domain}`;
+    records = keys.map((k) => `${k.name}${k.via ? ` (CNAME ${k.via})` : ''}: ${k.key_type} key${k.bits ? ` ${k.bits}-bit` : ''}`);
+    parts.push(
+      lookup_ok
+        ? `Yes. ${domain} publishes DKIM keys at ${keys.length} of the ${DKIM_SELECTORS.length} common selectors checked: ${keys.map(describeKey).join('; ')}. Each TXT lookup at <selector>._domainkey.${domain} returned NOERROR with a public key.`
+        : status === 0
+          ? `No. No DKIM key was found for ${domain}: TXT lookups at ${DKIM_SELECTORS.length} common selectors (<selector>._domainkey.${domain}) returned none. A DKIM key can sit under any selector name, so mail may still be signed with one not on this list.`
+          : `No. The domain ${domain} does not resolve (DNS status ${statusName}), so it publishes no DKIM key.`,
+    );
+  } else {
+    parts.push(
+      lookup_ok
+        ? `Yes. The ${record_type} lookup for ${domain} succeeded (DNS status NOERROR).`
+        : `No. The ${record_type} lookup for ${domain} did not succeed: DNS status ${statusName}.`,
+    );
+    const shown = primaryRecords.slice(0, 6).join('; ');
+    if (primaryRecords.length) parts.push(`Records: ${shown}${shown.endsWith('.') ? '' : '.'}`);
+  }
   parts.push(spf ? `SPF: ${spf}.` : 'SPF: no v=spf1 record published.');
   parts.push(dmarc ? `DMARC: ${dmarc}${policy ? ` (policy ${policy})` : ''}.` : 'DMARC: no v=DMARC1 record at _dmarc.' + domain + '.');
-  parts.push(mx.length ? `MX: ${mx.slice(0, 4).join('; ')}.` : 'MX: no MX records.');
-  parts.push(selectors.length ? `DKIM selectors found: ${selectors.join(', ')}.` : 'DKIM: none of the common selectors (default, google, selector1, selector2, k1, s1) resolved.');
+  parts.push(nullMx ? 'MX: a null MX (0 .), so the domain accepts no email.' : mx.length ? `MX: ${mx.slice(0, 4).map((m) => m.replace(/\.$/, '')).join('; ')}.` : 'MX: no MX records.');
+  if (record_type !== 'DKIM') parts.push(keys.length ? `DKIM keys found at: ${keys.map(describeKey).join('; ')}.` : `DKIM: no key at the ${DKIM_SELECTORS.length} common selectors checked.`);
   parts.push(`Source: ${effective.source}, DNS-over-HTTPS.`);
 
   const brief = lookup_ok
@@ -146,13 +212,14 @@ export async function checkEmailSecurity(rawDomain: string, rawType: string): Pr
     lookup_ok,
     dns_status: statusName,
     dns_status_code: status,
-    query_name: primaryName,
+    query_name: queryName,
     query_type: primaryType,
-    records: primaryRecords,
+    records,
     spf,
     dmarc,
     dmarc_policy: policy,
     dkim_selectors: selectors,
+    dkim_keys: keys,
     mx,
     source: effective.source,
   };
