@@ -1,0 +1,69 @@
+{
+ "about": "Decisions from the cross-language audit of the names (22 Dec 2026), applied by src/scripts/build-language-names.ts. remove: a name, by its key as written, that also means another language somewhere, dropped wherever it comes from. asWritten: a folded key (accents dropped) under which names may not match, because folded it spells another language's word. notTranslated: names of languages the miners do not translate that CLDR does not have, by the language they are written in.",
+ "remove": {
+  "slovenskom": "Croatian (na) slovenskom, in Slovene, is also Slovak slovenskom, the locative of slovenský (Slovak)",
+  "希語": "a short form that may mean Greek (希臘語) or Hebrew (希伯來語)",
+  "ترکی": "Urdu for Turkish, but Persian for Azerbaijani and the Turkic languages",
+  "trung": "Vietnamese Trung alone is also central or middle (miền Trung) in other languages' names; Tiếng Trung stays"
+ },
+ "asWritten": {
+  "tay": "Turkish Tay (Thai); Vietnamese tây means Western, or French",
+  "slovenska": "Swedish slovenska (Slovene); Slovak slovenská (Slovak)",
+  "slovenske": "Danish and Norwegian slovenske (Slovene); Slovak slovenské (Slovak)",
+  "slovenski": "Croatian slovenski (Slovene); Slovak slovenskí (Slovak)",
+  "slovenskem": "Slovene slovenskem (in Slovene); Czech slovenském (in Slovak)",
+  "han ngu": "Vietnamese Hàn ngữ (Korean); Hán ngữ is Chinese",
+  "tieng han": "Vietnamese tiếng Hàn (Korean); tiếng Hán is Chinese",
+  "roman": "Hungarian román (Romanian); Turkish Roman is the Roma and their language",
+  "romanes": "Catalan romanès (Romanian); Romanes is the Romani language",
+  "ترکی": "Arabic تركي (Turkish); Persian ترکی also means Azerbaijani and the Turkic languages"
+ },
+ "notTranslated": {
+  "vi": {
+   "Do Thái": "Hebrew, Jewish; with \"do\" read as filler it would be Thái, Thai",
+   "Bạch Nga": "Belarusian, \"White Russian\"",
+   "Nga trắng": "Belarusian, \"White Russian\"",
+   "trung đại": "\"medieval\": a name with it is a language of the Middle Ages (\"tiếng Anh trung đại\")"
+  },
+  "es": {
+   "nuevo noruego": "Spanish for Nynorsk, which CLDR calls noruego nynorsk"
+  },
+  "en": {
+   "New Norwegian": "Nynorsk",
+   "Northern Thai": "Kham Mueang, not Thai",
+   "Southern Thai": "Pak Tai, not Thai",
+   "Early Modern English": "a historical stage of English"
+  },
+  "de": {
+   "Neunorwegisch": "Nynorsk",
+   "Neu-Norwegisch": "Nynorsk"
+  },
+  "tr": {
+   "Yeni Norveççe": "Nynorsk"
+  },
+  "id": {
+   "Norwegia Baru": "Nynorsk"
+  },
+  "ar": {
+   "الهولندية الأفريقية": "Afrikaans, \"African Dutch\""
+  },
+  "fi": {
+   "eteläafrikan hollanti": "Afrikaans, \"South African Dutch\""
+  },
+  "et": {
+   "lõuna-aafrika hollandi": "Afrikaans, \"South African Dutch\""
+  },
+  "lv": {
+   "Dienvidāfrikas holandiešu": "Afrikaans, \"South African Dutch\""
+  },
+  "lt": {
+   "Pietų Afrikos olandų": "Afrikaans, \"South African Dutch\""
+  },
+  "nl": {
+   "Wit-Russisch": "Belarusian, \"White Russian\""
+  },
+  "fr": {
+   "russe blanc": "Belarusian, \"White Russian\""
+  }
+ }
+}
