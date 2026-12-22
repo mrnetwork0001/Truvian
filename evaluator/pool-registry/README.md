@@ -1,4 +1,4 @@
-# Registry, VAT, sanctions, CVE and macro evaluation-pool material
+# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS and on-chain state
 
 Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
@@ -7,8 +7,10 @@ sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
 [`build-cve-pool.ts`](../../src/scripts/build-cve-pool.ts),
 [`build-macro-pool.ts`](../../src/scripts/build-macro-pool.ts),
 [`build-filings-pool.ts`](../../src/scripts/build-filings-pool.ts),
-[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts) and
-[`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts) (all in `src/scripts/`),
+[`build-scholar-pool.ts`](../../src/scripts/build-scholar-pool.ts),
+[`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts),
+[`build-dns-pool.ts`](../../src/scripts/build-dns-pool.ts) and
+[`build-onchain-metric-pool.ts`](../../src/scripts/build-onchain-metric-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -483,3 +485,86 @@ in time were left out. The batch keeps our share of the intent's pool under half
 | ID in neither NVD nor CVE.org | 3 |
 
 Closest prompt pair: 79% similar; closest to earlier batches: 76%.
+
+## Truth sources for three deterministic intents, 22 Dec 2026
+
+Three more **truth sources** were uploaded from the same wallet, one per deterministic intent a
+Truvian miner serves. Each is the miner's own YAML under a `truth-` slug, with the operational
+settings (rate limit, cache, circuit breaker) left out:
+
+| Intent | File | Endpoint | Scored field | Checked before upload against the intent's question keys |
+|---|---|---|---|---|
+| `SSL_VERIFICATION_CERT` | [`truvian-ssl-truth-source.yaml`](../../telegraph/truth-sources/truvian-ssl-truth-source.yaml) | `truth.truvian.xyz/ssl/verify` | `certificate_valid` | google.com true, github.com true, expired.badssl.com false, self-signed.badssl.com false |
+| `STOCK_PRICE_US_EQUITY` | [`truvian-stock-truth-source.yaml`](../../telegraph/truth-sources/truvian-stock-truth-source.yaml) | `truth.truvian.xyz/stock/price` | `price_usd` | AAPL, MSFT, GOOGL, AMZN, NVDA each answered (median of five quote services) |
+| `CURRENCY_EXCHANGE_CONVERT` | [`truvian-convert-truth-source.yaml`](../../telegraph/truth-sources/truvian-convert-truth-source.yaml) | `truth.truvian.xyz/convert/currency` | `converted_amount` | 100 USD in EUR, GBP and JPY each answered |
+
+All three were **admitted** on upload. These are the intents whose evaluation is
+`deterministic` with a comparator, so a truth source is what the node checks miners against.
+The judgment intents our other miners serve (gas, holders, market data, forecast, IP location,
+validator, on-chain metric, vulnerability triage, email security, DNS) do not use truth sources,
+so none was uploaded for them.
+
+## Batch 20: `DNS_RECORD_LOOKUP_GENERAL`, 22 Dec 2026
+
+55 rows, **attested**, body sha256 `2bed09ce…14ee3ead`. Built by
+[`build-dns-pool.ts`](../../src/scripts/build-dns-pool.ts). Every case was resolved over DNS over
+HTTPS by Google Public DNS and Cloudflare 1.1.1.1, which had to agree on the status code and on
+whether the answer section holds a record of the asked type (the scored `has_record`, as the DNS
+miner defines it). AdGuard's unfiltered resolver, a third operator, then agreed on all 55. A case
+whose lookup did not come out the way its kind needs would have been dropped, not relabelled;
+none was. Each truth leads with the verdict, lists the records and gives the date and the
+`dns.google` URL that reproduces it.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| No AAAA record (worldbank.org, who.int, bund.de, ...) | 8 | claims IPv6 |
+| AAAA records (europa.eu, kernel.org, ...) | 8 | "IPv4 only", quoting the A record |
+| Null MX `0 .` (RFC 7505) on example.com/.org/.net | 3 | "no MX record" |
+| `www` host with no MX of its own | 5 | gives the parent domain's MX hosts |
+| CAA records | 5 | "no CAA record" |
+| No CAA record | 5 | invents a Let's Encrypt-only CAA |
+| `www` host that is a CNAME of a CDN name | 6 | "not a CNAME", quoting the final A records |
+| Zone apex queried for CNAME | 3 | calls it an alias of its `www` host |
+| SOA at a `www` name (www.debian.org is its own zone; three others are not) | 4 | the reverse |
+| SRV service records (XMPP client and server, IMAPS, mail submission) | 4 | "no SRV record" |
+| PTR of public resolvers' addresses | 4 | "no PTR record" |
+
+Each prompt has its own scenario sentence, so no two share one; closest prompt pair: 73%.
+
+The node's material check took 18 rows at upload: 6 admitted, 12 held for review
+(`needs_review`). The reason it gave for one of them: the intent's description lists A, AAAA,
+CNAME, MX and TXT, so it read a CAA question as outside the intent. The intent's own request
+schema accepts `CAA`, `SOA`, `SRV`, `PTR` and `NS` in `record_type`, and the DNS miner serves
+them. Rows held this way wait for a person to approve or decline them; the other 37 were
+waiting for the check.
+
+## Batch 21: `ONCHAIN_METRIC_VERIFY_GENERAL`, 22 Dec 2026
+
+41 rows, **attested**, body sha256 `925859ee…4d4cdb5d`. Built by
+[`build-onchain-metric-pool.ts`](../../src/scripts/build-onchain-metric-pool.ts): the native
+balance (in gwei) or the nonce of an address at a stated block on Ethereum mainnet, Polygon PoS
+or Arbitrum One. Every value, the worse answer's included, was read at its block with
+`eth_getBalance` and `eth_getTransactionCount` from two state-archive endpoints run by different
+providers, which had to agree to the wei (`src/truth/balance.ts`, the code behind the truth API).
+A third provider then read each truth again: 38 of 41 agreed (dRPC, MEV Blocker, Nodies,
+Tatum's Polygon gateway, MeowRPC for Arbitrum) and none disagreed; for 3 Arbitrum rows no third
+archive answered, so they rest on the two agreeing providers. Historical state does not change,
+so these truths do not go stale. Addresses are public contracts, named, and busy externally
+owned accounts, not named.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| Balance at a block | 11 | the balance at a later block, given as the asked block's |
+| Unit | 10 | the right amount in the wrong unit (the ETH/POL figure, or the wei figure, labelled gwei) |
+| Polygon question | 6 | the same address and block number read on Ethereum |
+| Contract not yet deployed at the block (balance 0) | 5 | a later, non-zero balance |
+| Nonce (transactions sent) | 9 | the nonce at a later block |
+
+Three planned cases were dropped: a balance that did not change between the two blocks, a nonce
+that did not change, and one block where only one archive answered. Closest prompt pair: 82%.
+
+The node's material check took 16 rows at upload: 11 admitted, 4 held for review (its reason:
+the address's existence "cannot be verified from the text alone") and 1 rejected, a question
+about the native POL balance of the wrapped POL contract, which the check read as a token
+balance. Native-balance questions about wrapped-token contracts invite that reading; later
+batches should use other contracts. 25 rows were waiting for the check.
