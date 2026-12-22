@@ -1,0 +1,141 @@
+version: "1"
+kind: miner
+slug: truvian-currency-convert
+protocol: generic
+name: Truvian Currency Conversion (median of live FX sources)
+base_url: https://truth.truvian.xyz/convert
+description: >-
+  An amount in one currency converted to another at the mid-market rate now.
+  Each currency's rate against the US dollar is the median of independent
+  sources read live at request time: ExchangeRate-API's open endpoint
+  (open.er-api.com), Frankfurter (the ECB's daily reference rates), the
+  fawazahmed0 currency-api, Coinbase's exchange-rate table, FloatRates and,
+  for the major currencies, Kraken's spot FX books; a source more than 1%
+  from the first-pass median is dropped, then the median is taken again. A
+  conversion between two currencies other than the dollar uses the cross
+  rate of the two medians. Currencies are three-letter codes or common names
+  ("US dollars", "euros", "yen"). The scored field is `converted_amount`;
+  the answer gives the rate used and the sources behind it. Built for
+  CURRENCY_EXCHANGE_CONVERT.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /currency
+    external_path: /currency
+    method: GET
+    intents: [CURRENCY_EXCHANGE_CONVERT]
+    description: >-
+      CURRENCY_EXCHANGE_CONVERT. Pass ?from_currency=, ?to_currency= (codes
+      such as USD and EUR, or names) and optionally ?amount= (default 1).
+      Returns converted_amount, the rate and its inverse, the per-dollar
+      rate of each currency with its sources, and an answer sentence. HTTP
+      400 for a code or amount that cannot be read, 502 when no source
+      answered.
+    params:
+      query:
+        required:
+          - name: from_currency
+            type: string
+            intents: [CURRENCY_EXCHANGE_CONVERT]
+            description: >-
+              Currency to convert from, e.g. USD.
+          - name: to_currency
+            type: string
+            intents: [CURRENCY_EXCHANGE_CONVERT]
+            description: >-
+              Currency to convert to, e.g. EUR.
+        optional:
+          - name: amount
+            type: number
+            intents: [CURRENCY_EXCHANGE_CONVERT]
+            description: >-
+              Amount to convert, e.g. 100. Defaults to 1.
+
+input_schema:
+  type: object
+  properties:
+    from_currency:
+      type: string
+      minLength: 3
+      maxLength: 40
+      description: Currency to convert from, e.g. USD.
+    to_currency:
+      type: string
+      minLength: 3
+      maxLength: 40
+      description: Currency to convert to, e.g. EUR.
+    amount:
+      type: number
+      minimum: 0
+      description: Amount to convert (default 1).
+  required: [from_currency, to_currency]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The converted amount, the rate and its sources.
+    brief:
+      type: string
+    from_currency:
+      type: string
+    to_currency:
+      type: string
+    amount:
+      type: number
+    rate:
+      type: number
+      description: Units of to_currency per unit of from_currency (mid-market).
+    inverse_rate:
+      type: number
+    converted_amount:
+      type: number
+      description: The amount in to_currency.
+    method:
+      type: string
+    legs:
+      type: array
+      description: Each non-dollar currency's rate per US dollar and its sources.
+    source:
+      type: string
+    read_at:
+      type: string
+  required: [answer, brief, from_currency, to_currency, converted_amount]
+
+intent_mapping:
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: /currency
+    input:
+      from_currency:
+        from: from_currency
+        how: The currency the amount is in, as a code, e.g. "USD".
+      to_currency:
+        from: to_currency
+        how: The currency to convert into, as a code, e.g. "EUR".
+      amount:
+        from: amount
+        how: The amount to convert as a number, e.g. 100.
+    output:
+      converted_amount: { path: converted_amount }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - CURRENCY_EXCHANGE_CONVERT
