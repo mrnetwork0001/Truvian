@@ -104,6 +104,10 @@ await test('stock tickers and names', () => {
   assert.deepEqual(parseTicker('Apple'), { ticker: null, name: 'Apple' });
   assert.deepEqual(parseTicker('Tesla stock'), { ticker: null, name: 'Tesla' });
   assert.deepEqual(parseTicker('aapl'), { ticker: null, name: 'aapl' });
+  assert.deepEqual(parseTicker('Microsoft Corporation (MSFT)'), { ticker: 'MSFT', name: null });
+  assert.deepEqual(parseTicker('Apple Inc. (NASDAQ: AAPL)'), { ticker: 'AAPL', name: null });
+  assert.deepEqual(parseTicker('Berkshire Hathaway (BRK-B)'), { ticker: 'BRK.B', name: null });
+  assert.deepEqual(parseTicker('Vision 2030 (2030)'), { ticker: null, name: 'Vision 2030 (2030)' });
   assert.throws(() => parseTicker(''), LiveInputError);
   assert.throws(() => parseTicker('123'), LiveInputError);
 });
@@ -278,6 +282,16 @@ if (process.env.LIVE === '1') {
     assert.equal(nvda.asset_type, 'stock');
     const eth = await get('/financial/data?asset=ETH');
     assert.equal(eth.asset_type, 'crypto');
+    // A US-dollar pair is the crypto asset; a name with its symbol in brackets is crypto only under a crypto name.
+    for (const pair of ['ETH-USD', 'sol/usdt', 'XRPUSD']) {
+      const d = await get(`/financial/data?asset=${encodeURIComponent(pair)}`);
+      assert.equal(d.asset_type, 'crypto', pair);
+    }
+    const msft = await get(`/financial/data?asset=${encodeURIComponent('Microsoft Corporation (MSFT)')}`);
+    assert.equal(msft.symbol, 'MSFT');
+    const dogeNamed = await get(`/financial/data?asset=${encodeURIComponent('Dogecoin (DOGE)')}`);
+    assert.equal(dogeNamed.asset_type, 'crypto');
+    assert.equal(dogeNamed.symbol, 'DOGE');
     const market = await get('/financial/data?asset=total crypto market cap');
     assert.equal(market.asset_type, 'crypto market');
     assert.ok(market.market_cap_usd > btc.market_cap_usd);

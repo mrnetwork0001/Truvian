@@ -23,17 +23,23 @@ const NASDAQ_HEADERS = { 'User-Agent': BROWSER_UA, 'Accept-Language': 'en-US,en;
 const BROWSER = { 'User-Agent': BROWSER_UA };
 
 const TICKER = /^[A-Z]{1,5}(?:\.[A-Z]{1,2})?$/;
+/** "Intel Corporation (INTC)", "Apple Inc. (NASDAQ: AAPL)", "Litecoin (LTC)": the name, then the symbol. */
+export const BRACKETED = /^(.+?)\s*\(\s*(?:(?:NASDAQ|NYSE|NYSEARCA|NYSEAMERICAN|NYSEMKT|AMEX|ARCA|BATS|CBOE)\s*:\s*)?([A-Za-z0-9]{1,10}(?:[.\-/][A-Za-z]{1,2})?)\s*\)$/i;
 
 /**
  * Split what was asked into a ticker or a name to look up. "AAPL", "$aapl",
  * "NASDAQ:AAPL", "AAPL US", "brk-b", "BRK/B" and "BRK B" are tickers (AAPL,
- * BRK.B); "Apple", "Apple Inc." and "Tesla stock" are names.
+ * BRK.B), and so is the symbol in "Intel Corporation (INTC)" or "Apple Inc.
+ * (NASDAQ: AAPL)"; "Apple", "Apple Inc." and "Tesla stock" are names.
  */
 export function parseTicker(raw: unknown): { ticker: string | null; name: string | null } {
   let s = String(raw ?? '').trim();
   if (!s) throw new LiveInputError('ticker is required, e.g. AAPL');
   if (s.length > 80) throw new LiveInputError('the ticker or company name may be at most 80 characters');
   let marked = false;
+  // A name followed by its symbol in brackets: the symbol is the ticker.
+  const bracketed = BRACKETED.exec(s);
+  if (bracketed && TICKER.test(bracketed[2]!.toUpperCase().replace(/[-/]/, '.'))) { s = bracketed[2]!; marked = true; }
   if (/^\$/.test(s)) { s = s.slice(1); marked = true; }
   const ex = /^(?:NASDAQ|NYSE|NYSEARCA|NYSEAMERICAN|NYSEMKT|AMEX|ARCA|BATS|CBOE)\s*:\s*(.+)$/i.exec(s);
   if (ex) { s = ex[1]!; marked = true; }

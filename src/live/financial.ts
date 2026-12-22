@@ -13,20 +13,27 @@
  *    total market cap of all crypto assets from CoinGecko, CoinPaprika and
  *    CoinLore, outliers beyond 10% dropped (they track different asset sets).
  *
- * Which one an asset is: words such as "stock", "shares", "Inc" or "Corp"
- * make it a company; otherwise a symbol or name of one of the 500 largest
- * crypto assets (exact match) makes it crypto; otherwise it is a company,
- * found with Nasdaq's symbol search; a smaller crypto asset (CoinGecko's
- * coin search, exact match) is the last resort.
+ * Which one an asset is: a US-dollar pair ("LTC-USD", "ETH/USDT") is a
+ * crypto asset; words such as "stock", "shares", "Inc" or "Corp" make it a
+ * company; otherwise a symbol or name of one of the 500 largest crypto
+ * assets (exact match) makes it crypto; otherwise it is a company, found with
+ * Nasdaq's symbol search; a smaller crypto asset (CoinGecko's coin search,
+ * exact match) is the last resort. A name with its symbol in brackets
+ * ("Intel Corporation (INTC)", "Litecoin (LTC)") is crypto only when the name
+ * is a crypto asset's name; otherwise the bracketed symbol is the ticker.
  */
 import { BROWSER_UA, LiveInputError, LiveNotFoundError, LiveUpstreamError, TtlCache, gather, getJson, getListed, num, postJson, robustMedian, type SourceMiss, type SourceValue } from './common.js';
 import { GECKO, NAMES } from './crypto.js';
-import { resolveTicker } from './stock.js';
+import { BRACKETED, resolveTicker } from './stock.js';
 
 const BROWSER = { 'User-Agent': BROWSER_UA };
 const NASDAQ_HEADERS = { 'User-Agent': BROWSER_UA, 'Accept-Language': 'en-US,en;q=0.9', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/' };
 
 const MARKET = /^(?:the\s+)?(?:total\s+|global\s+|overall\s+|whole\s+|entire\s+)?(?:crypto(?:currency|currencies)?|cryptocurrency|digital\s+asset)s?\s*(?:market)?(?:\s+cap(?:italisation|italization)?)?$/i;
+/** "LTC-USD", "eth/usdt", "BTC USD": a crypto asset quoted in US dollars, as exchanges and quote sites write it. */
+const PAIR = /^([A-Za-z0-9]{2,10})(?:\s*[-/_:]\s*|\s+)(?:USD|USDT|USDC)$/i;
+/** "LTCUSD", "BTCUSDT": the same without a separator, read so only when the base is a crypto asset. */
+const JOINED_PAIR = /^([A-Za-z0-9]{2,10}?)(?:USDT|USDC|USD)$/i;
 const COMPANY_WORDS = /\b(?:stock|shares?|equity|inc\.?|incorporated|corp\.?|corporation|company|co\.|plc|ltd\.?|limited|holdings?|group|n\.?v\.?|s\.?a\.?|ag)$/i;
 
 /** "$1.2T", "4.965T", "640.004B", "3,240,000,000,000" → dollars. */
@@ -84,6 +91,14 @@ async function findTopCrypto(text: string): Promise<CryptoId | null> {
   if (hit) return { id: hit.id, symbol: hit.symbol.toUpperCase(), name: hit.name, rank: hit.market_cap_rank };
   if (GECKO[sym]) return { id: GECKO[sym]!, symbol: sym, name: sym, rank: null };
   return null;
+}
+
+/** "Litecoin (LTC)": the crypto asset the name names, or the one the symbol names when it carries that name. */
+async function bracketedCrypto(name: string, symbol: string): Promise<CryptoId | null> {
+  const [byName, bySymbol] = await Promise.all([findTopCrypto(name), findTopCrypto(symbol)]);
+  if (byName) return byName;
+  const flat = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return bySymbol && flat(bySymbol.name) === flat(name) ? bySymbol : null;
 }
 
 /** Any crypto asset CoinGecko's coin search matches exactly, best-ranked first. */
@@ -318,8 +333,23 @@ export async function financialData(raw: unknown): Promise<FinancialAnswer> {
     kind = 'crypto market';
   } else {
     const stripped = text.replace(/^\$/, '');
-    const companyWords = COMPANY_WORDS.test(stripped) || /^\$|^[A-Z]+\s*:/.test(text);
-    crypto = companyWords ? null : await findTopCrypto(stripped);
+    const pair = PAIR.exec(stripped);
+    const bracketed = pair ? null : BRACKETED.exec(stripped);
+    const name = bracketed ? bracketed[1]!.trim() : stripped;
+    const companyWords = COMPANY_WORDS.test(name) || /^\$|^[A-Z]+\s*:/.test(text) || (bracketed !== null && stripped.slice(bracketed[1]!.length).includes(':'));
+    if (pair) {
+      // A US-dollar pair is a crypto asset, never a company.
+      crypto = (await findTopCrypto(pair[1]!)) ?? (await searchCrypto(pair[1]!));
+      if (!crypto) throw new LiveNotFoundError(`"${text}" reads as a US-dollar pair, but CoinGecko lists no crypto asset ${pair[1]!.toUpperCase()}`);
+      resolvedFrom = `"${text}" read as ${crypto.name} (${crypto.symbol}) priced in US dollars`;
+    } else if (!companyWords) {
+      crypto = bracketed ? await bracketedCrypto(name, bracketed[2]!) : await findTopCrypto(stripped);
+      const joined = crypto || bracketed ? null : JOINED_PAIR.exec(stripped);
+      if (joined) {
+        crypto = await findTopCrypto(joined[1]!);
+        if (crypto) resolvedFrom = `"${text}" read as ${crypto.name} (${crypto.symbol}) priced in US dollars`;
+      }
+    }
     if (crypto) {
       kind = 'crypto';
     } else {
