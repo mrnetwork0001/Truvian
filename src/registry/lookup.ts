@@ -52,6 +52,8 @@ interface Lookup {
   name_given: string;
   name_match: NameMatch | null;
   other_matches: Array<Pick<RegistryRecord, 'legal_name' | 'registration_id' | 'active'>>;
+  /** Set when the company was found registered in another state or province of the country named. */
+  jurisdiction_note?: string;
 }
 
 function pickByName(name: string, rows: RegistryRecord[], where: string): Omit<Lookup, 'name_given'> {
@@ -170,7 +172,19 @@ export async function lookupCompany(companyRaw: unknown, jurisdictionRaw: unknow
   }
   const query = name || company;
   const rows = await byName(j, query);
-  return { ...pickByName(query, rows, registerName(j)), name_given: query };
+  try {
+    return { ...pickByName(query, rows, registerName(j)), name_given: query };
+  } catch (err) {
+    // A US state or Canadian province named for a company registered in another one ("Apple Inc." in
+    // Delaware: Apple is a California corporation). The country's other registrations are searched by the
+    // same exact-name rule, and the answer says where the company is registered. Not found anywhere in the
+    // country is still not found.
+    if (!(err instanceof NotFoundError) || !j.sub) throw err;
+    const wider = await gleifSearch({ name: query, country: j.country });
+    let found: Omit<Lookup, 'name_given'>;
+    try { found = pickByName(query, wider.filter((r) => r.jurisdiction !== j.sub), registerName(j)); } catch { throw err; }
+    return { ...found, name_given: query, jurisdiction_note: `${found.record.legal_name} is registered in ${found.record.jurisdiction}; no company of that name is registered in ${j.label === j.sub ? j.sub : `${j.label} (${j.sub})`}.` };
+  }
 }
 
 export interface CorporateAnswer {
@@ -188,6 +202,7 @@ export interface CorporateAnswer {
   matched_by: Lookup['matched_by'];
   name_given: string;
   other_matches: Lookup['other_matches'];
+  jurisdiction_note?: string;
   source: string;
   source_url: string;
   checked_on: string;
@@ -199,6 +214,7 @@ export function corporateAnswer(l: Lookup, today = new Date().toISOString().slic
   const verdict = r.active ? 'Active' : 'Not active';
   const parts = [
     `${verdict}: ${r.legal_name} (${idText}, ${countryName(r.jurisdiction.slice(0, 2))}${r.jurisdiction.length > 2 ? ` ${r.jurisdiction}` : ''}) is ${r.active ? 'active' : 'not active'} in the ${r.source}: ${r.status}.`,
+    l.jurisdiction_note ? `Note: ${l.jurisdiction_note}` : '',
     r.registered_address ? `Registered address: ${r.registered_address}.` : '',
     r.incorporated ? `Incorporated or registered ${r.incorporated}.` : '',
     l.name_given && l.name_match === 'different' ? `Note: the name given, "${l.name_given}", differs from the registered name.` : '',
@@ -220,6 +236,7 @@ export function corporateAnswer(l: Lookup, today = new Date().toISOString().slic
     matched_by: l.matched_by,
     name_given: l.name_given,
     other_matches: l.other_matches,
+    ...(l.jurisdiction_note ? { jurisdiction_note: l.jurisdiction_note } : {}),
     source: r.source,
     source_url: r.source_url,
     checked_on: today,
@@ -250,7 +267,7 @@ export async function verifyVendor(vendorRaw: unknown, vatRaw: unknown): Promise
   const vat = typeof vatRaw === 'string' ? vatRaw.trim() : '';
   if (!vat) throw new LookupInputError('vat_number is required, with its two-letter country prefix');
   if (Buffer.byteLength(vat) > 40 || Buffer.byteLength(vendor) > MAX_INPUT_BYTES) throw new LookupInputError('vendor or vat_number is too long');
-  const r = await checkVat(vat);
+  const r = await checkVat(vat, vendor);
   let name_match: VendorNameMatch = 'not_checked';
   if (r.valid && vendor) {
     if (!r.registered_name) name_match = 'not_disclosed';
@@ -269,9 +286,10 @@ export async function verifyVendor(vendorRaw: unknown, vatRaw: unknown): Promise
     not_disclosed: ` The ${r.country} authority does not disclose the registered name through VIES, so the name "${vendor}" could not be compared.`,
     not_checked: '',
   };
+  const inferred = r.country_inferred ? ` The number was given without its country prefix; its format places it in ${r.country}.` : '';
   const answer = r.valid
-    ? `Valid: ${r.vat_number} is a valid VAT registration${who} (${r.source}, checked ${day}).${nameNote[name_match]}`
-    : `Not valid: ${r.vat_number} is not a valid VAT registration according to ${r.source}, checked ${day}.${vendor ? ` It cannot be used to verify ${vendor}.` : ''}`;
+    ? `Valid: ${r.vat_number} is a valid VAT registration${who} (${r.source}, checked ${day}).${nameNote[name_match]}${inferred}`
+    : `Not valid: ${r.vat_number} is not a valid VAT registration according to ${r.source}, checked ${day}.${vendor ? ` It cannot be used to verify ${vendor}.` : ''}${inferred}`;
   return {
     answer,
     brief: (r.valid ? (name_match === 'different' ? `Valid, but registered to ${r.registered_name}` : `Valid VAT: ${r.vat_number}`) : `Not valid: ${r.vat_number}`).slice(0, 80),

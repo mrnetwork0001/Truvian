@@ -82,7 +82,82 @@ async function vies(country: string, number: string): Promise<VatResult> {
   throw new UpstreamError(`VIES could not check ${country}${number} right now (${lastErr}); the ${country} VAT database may be unavailable`);
 }
 
-export async function checkVat(raw: string): Promise<VatResult> {
+/**
+ * National VAT formats without the country prefix, for numbers given bare ("B16371072" is a Spanish CIF).
+ * Several countries share the plain-digit formats, so a bare number of digits is only placed when the
+ * vendor's legal form narrows it (NATIONAL_HINTS) to a few countries.
+ */
+const NATIONAL: Array<[string, RegExp]> = [
+  ['AT', /^U\d{8}$/],
+  ['ES', /^(?:[A-HJNP-SUVW]\d{7}[0-9A-J]|\d{8}[A-Z]|[KLMXYZ]\d{7}[A-Z])$/],
+  ['NL', /^\d{9}B\d{2}$/],
+  ['IE', /^(?:\d{7}[A-W][A-I]?|\d[A-Z+*]\d{5}[A-W])$/],
+  ['CY', /^\d{8}[A-Z]$/],
+  ['FR', /^[0-9A-HJ-NP-Z]{2}\d{9}$/],
+  ['BE', /^[01]\d{9}$/],
+  ['IT', /^\d{11}$/], ['HR', /^\d{11}$/], ['LV', /^\d{11}$/],
+  ['DE', /^\d{9}$/], ['PT', /^\d{9}$/], ['EL', /^\d{9}$/], ['EE', /^\d{9}$/], ['LT', /^(?:\d{9}|\d{12})$/], ['BG', /^\d{9,10}$/],
+  ['DK', /^\d{8}$/], ['FI', /^\d{8}$/], ['LU', /^\d{8}$/], ['HU', /^\d{8}$/], ['SI', /^\d{8}$/], ['MT', /^\d{8}$/], ['CZ', /^\d{8,10}$/],
+  ['PL', /^\d{10}$/], ['SK', /^\d{10}$/], ['RO', /^\d{2,10}$/], ['SE', /^\d{12}$/],
+];
+/** Legal forms that point to countries, to narrow a bare number. */
+const NATIONAL_HINTS: Array<[RegExp, string[]]> = [
+  [/\bS\.?\s?L\.?(?:U\.?|N\.?E\.?)?$|\bS\.?\s?A\.?U\.?$|\bS\.?\s?COOP\b|\bSOCIEDAD\b/i, ['ES']],
+  [/\bGMBH\b|\bAG$|\bKG\b|\bE\.\s?K\.?$|\bUG\b/i, ['DE', 'AT']],
+  [/\bB\.?\s?V\.?$|\bN\.?\s?V\.?$/i, ['NL', 'BE']],
+  [/\bS\.?\s?R\.?\s?L\.?$|\bS\.?\s?P\.?\s?A\.?$/i, ['IT', 'RO']],
+  [/\bSARL\b|\bSAS\b|\bEURL\b|\bSASU\b/i, ['FR', 'LU']],
+  [/\bSP\.?\s?Z\s?O\.?\s?O\.?/i, ['PL']],
+  [/\bAPS$|\bA\/S$|\bI\/S$/i, ['DK']],
+  [/\bOYJ?$/i, ['FI']],
+  [/\bAB$/i, ['SE']],
+  [/\bLDA\.?$|\bUNIPESSOAL\b/i, ['PT']],
+  [/\bS\.?\s?R\.?\s?O\.?$|\bA\.?\s?S\.?$/i, ['CZ', 'SK']],
+  [/\bKFT\.?$|\bZRT\.?$|\bNYRT\.?$/i, ['HU']],
+  [/\bD\.?\s?O\.?\s?O\.?$/i, ['SI', 'HR']],
+  [/\bOÜ$|\bOU$/i, ['EE']],
+  [/\bUAB$/i, ['LT']],
+  [/\bSIA$/i, ['LV']],
+  [/\bEOOD$|\bOOD$|\bEAD$/i, ['BG']],
+  [/\bLTD\.?$|\bLIMITED$|\bDAC$/i, ['IE', 'CY', 'MT']],
+];
+const MAX_GUESSES = 3;
+
+/** The countries a VAT number given without its prefix can belong to, most likely first; empty when it cannot be placed. */
+export function bareVatCountries(number: string, vendor = ''): string[] {
+  const fits = NATIONAL.filter(([, re]) => re.test(number)).map(([c]) => c);
+  if (fits.length <= MAX_GUESSES) return fits;
+  const hinted = NATIONAL_HINTS.find(([re]) => re.test(vendor.trim()))?.[1] ?? [];
+  const narrowed = fits.filter((c) => hinted.includes(c));
+  return narrowed.length && narrowed.length <= MAX_GUESSES ? narrowed : [];
+}
+
+export async function checkVat(raw: string, vendor = ''): Promise<VatResult & { country_inferred?: boolean }> {
+  const bare = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const prefixed = /^([A-Z]{2})[0-9A-Z]{2,14}$/.exec(bare);
+  if (!prefixed || !(VIES_PREFIXES.has(prefixed[1]!) || ['GR', 'NO', 'GB'].includes(prefixed[1]!))) {
+    // No country prefix: placed by its national format (and the vendor's legal form), then checked with each
+    // country's authority in turn. A number valid in one of them is that registration; none valid is "not valid"
+    // in the most likely country, and the answer says the country was inferred.
+    const countries = bareVatCountries(bare, vendor);
+    if (countries.length) {
+      // Each country's answer: a result, a malformed refusal (null), or an unreachable database (the error).
+      const outcomes: Array<VatResult | null | Error> = [];
+      for (const c of countries) {
+        try {
+          const r = await vies(c, bare);
+          if (r.valid) return { ...r, country_inferred: true };
+          outcomes.push(r);
+        } catch (err) {
+          outcomes.push(err instanceof VatInputError ? null : err instanceof Error ? err : new Error(String(err)));
+        }
+      }
+      // "Not valid" only when the most likely country that could be read says so; an unreachable one first is an error.
+      const first = outcomes.find((o) => o !== null);
+      if (first instanceof Error) throw first;
+      if (first) return { ...first, country_inferred: true };
+    }
+  }
   const { country, number } = parseVat(raw);
   if (VIES_PREFIXES.has(country)) return vies(country, number);
   if (country === 'NO') {
