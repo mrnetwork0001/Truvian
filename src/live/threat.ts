@@ -39,11 +39,11 @@
  */
 import { isIP } from 'node:net';
 import { LiveInputError, LiveUpstreamError } from './common.js';
+import { FeedCache, INTEL_UA as UA, capBrief, fetchText, joinAnd, plural, type FeedSnapshot, type Loaded } from './feeds.js';
 
-const UA = 'Truvian intelligence (+https://truvian.xyz)';
-const MAX_BYTES = 8 * 1024 * 1024;
+export type { FeedSnapshot } from './feeds.js';
+
 const MAX_ENTRIES = 400_000;
-const FETCH_TIMEOUT_MS = 25_000;
 const FAIL_TTL_MS = 30_000;
 const MIN = 60_000;
 
@@ -429,17 +429,6 @@ export interface FeedDataMap {
   blocklistde: IpSetData; tor_exit: IpSetData; openphish: OpenPhishData; sslbl_cert: SslblData; cisa_kev: KevData;
 }
 
-export interface FeedSnapshot {
-  id: string;
-  status: 'ok' | 'unavailable';
-  fetched_at: string | null;
-  last_modified?: string | null;
-  entries?: number;
-  hosts?: number;
-  data?: unknown;
-  error?: string;
-}
-
 // ---------------------------------------------------------------------------
 // Feed parsers (pure: text in, indexed data out; exported for the offline tests)
 // ---------------------------------------------------------------------------
@@ -644,28 +633,6 @@ export function parseKevJson(text: string): { data: KevData; entries: number } {
 // Fetching and the in-memory snapshot cache
 // ---------------------------------------------------------------------------
 
-async function fetchText(url: string, timeoutMs = FETCH_TIMEOUT_MS): Promise<{ text: string; lastModified: string | null }> {
-  let res: Response;
-  try {
-    res = await fetch(url, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
-  } catch (err) {
-    const msg = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
-    throw new Error(`fetch failed (${msg.slice(0, 100)})`);
-  }
-  if (!res.ok) {
-    const err = new Error(`HTTP ${res.status}`) as Error & { status?: number };
-    err.status = res.status;
-    throw err;
-  }
-  const len = Number(res.headers.get('content-length') ?? '');
-  if (Number.isFinite(len) && len > MAX_BYTES) throw new Error(`response too large (${len} bytes, cap ${MAX_BYTES})`);
-  const text = await res.text();
-  if (Buffer.byteLength(text, 'utf8') > MAX_BYTES) throw new Error(`response too large (over the ${MAX_BYTES}-byte cap)`);
-  return { text, lastModified: res.headers.get('last-modified') };
-}
-
-type Loaded = { data: unknown; entries: number; hosts?: number; lastModified: string | null };
-
 const LOADERS: { [K in FeedId]: () => Promise<Loaded> } = {
   feodo: async () => { const { text, lastModified } = await fetchText(FEED_META.feodo.url); const p = parseFeodoJson(text); return { ...p, lastModified }; },
   spamhaus_drop_v4: async () => { const { text, lastModified } = await fetchText(FEED_META.spamhaus_drop_v4.url); const p = parseDropJson(text); return { ...p, lastModified }; },
@@ -679,38 +646,27 @@ const LOADERS: { [K in FeedId]: () => Promise<Loaded> } = {
   cisa_kev: async () => { const { text, lastModified } = await fetchText(FEED_META.cisa_kev.url); const p = parseKevJson(text); return { ...p, lastModified }; },
 };
 
-const snapshots = new Map<string, { at: number; snap: FeedSnapshot }>();
-const inflight = new Map<string, Promise<FeedSnapshot>>();
+const cache = new FeedCache<FeedId>(
+  LOADERS,
+  (id) => FEED_META[id],
+  (id, message) => (id === 'tor_exit' && /HTTP 403/.test(message) ? 'HTTP 403 (the source allows one fetch every 30 minutes)' : message),
+);
 
 /** The cached snapshot of one feed; refreshes after the feed's TTL (or 30 s after a failure). */
-async function snapshot(id: FeedId): Promise<FeedSnapshot> {
-  const meta = FEED_META[id];
-  const hit = snapshots.get(id);
-  if (hit && Date.now() - hit.at < (hit.snap.status === 'ok' ? meta.ttlMs : meta.failTtlMs)) return hit.snap;
-  const running = inflight.get(id);
-  if (running) return running;
-  const p = (async (): Promise<FeedSnapshot> => {
-    const at = new Date().toISOString();
-    try {
-      const loaded = await LOADERS[id]();
-      const snap: FeedSnapshot = {
-        id, status: 'ok', fetched_at: at, last_modified: loaded.lastModified, entries: loaded.entries,
-        ...(loaded.hosts !== undefined ? { hosts: loaded.hosts } : {}), data: loaded.data,
-      };
-      snapshots.set(id, { at: Date.now(), snap });
-      return snap;
-    } catch (err) {
-      let message = err instanceof Error ? err.message : String(err);
-      if (id === 'tor_exit' && /HTTP 403/.test(message)) message = 'HTTP 403 (the source allows one fetch every 30 minutes)';
-      const snap: FeedSnapshot = { id, status: 'unavailable', fetched_at: at, error: message.slice(0, 220) };
-      snapshots.set(id, { at: Date.now(), snap });
-      return snap;
-    } finally {
-      inflight.delete(id);
-    }
-  })();
-  inflight.set(id, p);
-  return p;
+function snapshot(id: FeedId): Promise<FeedSnapshot> {
+  return cache.snapshot(id);
+}
+
+/** Name, URL and listing description of one feed, for other miners that reuse these feeds (urlscan.ts). */
+export function threatFeedInfo(id: FeedId): { id: FeedId; name: string; url: string; lists: string } {
+  const m = FEED_META[id];
+  return { id, name: m.name, url: m.url, lists: m.lists };
+}
+
+/** A source that needs an Auth-Key and is reported as not checked (URLhaus, ThreatFox, MalwareBazaar). */
+export function unavailableFeedInfo(id: UnavailableFeedId): { id: UnavailableFeedId; name: string; url: string; error: string; short: string } {
+  const u = UNAVAILABLE[id];
+  return { id, name: u.name, url: u.url, error: u.error, short: u.short };
 }
 
 /** Diagnostic accessor: the cached snapshot of one feed (loads it on first use, same cache as the handler). */
@@ -774,20 +730,9 @@ export interface ThreatAnswer {
 // Small text helpers
 // ---------------------------------------------------------------------------
 
-function joinAnd(xs: string[]): string {
-  if (xs.length === 0) return '';
-  if (xs.length === 1) return xs[0]!;
-  return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
-}
-function plural(n: number, one: string, many = `${one}s`): string {
-  return `${n} ${n === 1 ? one : many}`;
-}
 /** "a" or "an" before a word, for the answer text ("an Emotet command-and-control server"). */
 function article(word: string): string {
   return /^[aeiou]/i.test(word) ? 'an' : 'a';
-}
-function capBrief(s: string): string {
-  return s.length <= 80 ? s : `${s.slice(0, 77).trimEnd()}...`;
 }
 function feedReport(id: FeedId, snap: FeedSnapshot | undefined): FeedReport {
   const m = FEED_META[id];
@@ -827,7 +772,8 @@ export function planFor(parsed: ParsedIndicator): { ids: FeedId[]; unavailable: 
 // Matching helpers
 // ---------------------------------------------------------------------------
 
-function findDropRange(ranges: DropRange[], ipBig: bigint): DropRange | null {
+/** The Spamhaus DROP range containing an address (ranges sorted by start), or null. */
+export function findDropRange(ranges: DropRange[], ipBig: bigint): DropRange | null {
   // Ranges are sorted by start: binary search for the last range starting at or before the address.
   let lo = 0;
   let hi = ranges.length - 1;
