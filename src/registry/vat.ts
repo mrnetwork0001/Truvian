@@ -45,7 +45,17 @@ export function parseVat(raw: string): { country: string; number: string } {
   return { country, number };
 }
 
-const blank = (s: unknown) => (typeof s === 'string' && s.trim() && s.trim() !== '---' ? s.replace(/\s*\n\s*/g, ', ').replace(/\s+/g, ' ').trim() : null);
+/**
+ * A VIES text field on one line. VIES ends each address line with a newline, the last one
+ * included, so trim before joining: only the breaks between lines become ", " (a comma a line
+ * already ends with is not doubled).
+ */
+export const blank = (s: unknown): string | null => {
+  if (typeof s !== 'string') return null;
+  const t = s.trim();
+  if (!t || t === '---') return null;
+  return t.replace(/\s*,?\s*\n\s*/g, ', ').replace(/\s+/g, ' ').trim();
+};
 
 async function vies(country: string, number: string): Promise<VatResult> {
   let lastErr = '';
