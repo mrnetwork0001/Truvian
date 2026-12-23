@@ -25,6 +25,7 @@
  *   GET|POST /intel/soci/{sectors,classify}               SOCI Act and Cyber Security Act obligations (direct)
  *   GET|POST /intel/news/search?query=...                 NEWS_SEARCH_GENERAL
  *   GET|POST /intel/headlines/list?topic=Australia        NEWS_HEADLINES_GENERAL
+ *   GET|POST /intel/grid/price?node_or_zone=TH_NP15_GEN-APND&interval_start=2026-12-22T19:00:00Z   GRID_POWER_PRICE_GENERAL
  *   GET      /intel/yaml/<name>-<sha12>.yaml         the YAML descriptors of the /intel miners
  *   GET      /<prefix>/health, /health
  *
@@ -46,6 +47,7 @@ import { WeatherInputError, WeatherNotFoundError, WeatherUpstreamError } from '.
 import { validator } from './beacon.js';
 import { asxAnnouncements } from '../filings/asx.js';
 import { asxIndex, asxPrice, asxReaction } from './asx.js';
+import { gridPrice } from './grid.js';
 import { depsChanges, depsLookup, depsShared, depsVendor, runSweep } from './deps.js';
 import { ioImpact, ioIndustryQuery, ioScenarios } from './io.js';
 import { newsHeadlines, newsSearch } from './news.js';
@@ -203,6 +205,11 @@ const ROUTES: Route[] = [
     prefix: 'intel/headlines', path: 'list', intents: ['NEWS_HEADLINES_GENERAL'],
     sources: ['Google News RSS', 'Bing News RSS'],
     handle: (i) => newsHeadlines(i),
+  },
+  {
+    prefix: 'intel/grid', path: 'price', intents: ['GRID_POWER_PRICE_GENERAL'],
+    sources: ['California ISO OASIS PRC_LMP, day-ahead market (DAM)'],
+    handle: (i) => gridPrice({ node_or_zone: first(i, 'node_or_zone', 'node', 'zone', 'pnode', 'location', 'hub'), interval_start: first(i, 'interval_start', 'interval', 'datetime', 'time', 'start'), market: first(i, 'market', 'market_run_id') }),
   },
 ];
 

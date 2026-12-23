@@ -201,22 +201,26 @@ await test('health lists every miner', async () => {
   assert.equal(res.statusCode, 200);
   const d = res.json();
   const endpoints = d.miners.map((m: { endpoint: string }) => m.endpoint);
-  for (const e of ['/fx/rate', '/crypto/price', '/stock/price', '/gas/price', '/holders/count', '/financial/data', '/convert/currency', '/vuln/triage', '/intel/asx/price', '/intel/asx/index', '/intel/asx/reaction', '/intel/asx/announcements', '/intel/threat/indicator', '/intel/deps/lookup', '/intel/io/impact', '/intel/soci/classify', '/intel/news/search', '/intel/headlines/list']) {
+  for (const e of ['/fx/rate', '/crypto/price', '/stock/price', '/gas/price', '/holders/count', '/financial/data', '/convert/currency', '/vuln/triage', '/intel/asx/price', '/intel/asx/index', '/intel/asx/reaction', '/intel/asx/announcements', '/intel/threat/indicator', '/intel/deps/lookup', '/intel/io/impact', '/intel/soci/classify', '/intel/news/search', '/intel/headlines/list', '/intel/grid/price']) {
     assert.ok(endpoints.includes(e), `${e} missing from /health`);
   }
   assert.deepEqual(d.miners.find((m: { endpoint: string }) => m.endpoint === '/intel/asx/price').intents, ['STOCK_PRICE_ASX_EQUITY']);
   const asx = (await app.inject({ method: 'GET', url: '/intel/asx/health' })).json();
   assert.equal(asx.ok, true);
   assert.equal(asx.endpoints.length, 4); // price, index, reaction, announcements
+  const grid = (await app.inject({ method: 'GET', url: '/intel/grid/health' })).json();
+  assert.deepEqual(grid.intents, ['GRID_POWER_PRICE_GENERAL']);
 });
 
 await test('the app serves the /intel YAML descriptors byte for byte', async () => {
-  const local = readFileSync(new URL('../../telegraph/truvian-asx-price-miner.yaml', import.meta.url));
-  const sha12 = createHash('sha256').update(local).digest('hex').slice(0, 12);
-  const res = await app.inject({ method: 'GET', url: `/intel/yaml/truvian-asx-price-miner-${sha12}.yaml` });
-  assert.equal(res.statusCode, 200, `served copy for sha ${sha12} missing: copy the YAML to telegraph/served/`);
-  assert.match(String(res.headers['content-type']), /yaml/);
-  assert.equal(createHash('sha256').update(res.rawPayload).digest('hex').slice(0, 12), sha12);
+  for (const name of ['truvian-asx-price-miner', 'truvian-grid-price-miner']) {
+    const local = readFileSync(new URL(`../../telegraph/${name}.yaml`, import.meta.url));
+    const sha12 = createHash('sha256').update(local).digest('hex').slice(0, 12);
+    const res = await app.inject({ method: 'GET', url: `/intel/yaml/${name}-${sha12}.yaml` });
+    assert.equal(res.statusCode, 200, `served copy of ${name} for sha ${sha12} missing: copy the YAML to telegraph/served/`);
+    assert.match(String(res.headers['content-type']), /yaml/);
+    assert.equal(createHash('sha256').update(res.rawPayload).digest('hex').slice(0, 12), sha12);
+  }
   for (const url of ['/intel/yaml/..%2F..%2F.env', '/intel/yaml/truvian-asx-price-miner-000000000000.yaml', '/intel/yaml/x.yaml']) {
     assert.equal((await app.inject({ method: 'GET', url })).statusCode, 404, url);
   }
@@ -225,7 +229,8 @@ await test('the app serves the /intel YAML descriptors byte for byte', async () 
 await test('bad input is a 400 with an answer', async () => {
   for (const url of ['/fx/rate', '/crypto/price?symbol=', '/ipgeo/locate?ip=10.0.0.1', '/beacon/validator?validator_index=x', '/forecast/window?location=Lisbon&window_hours=999', '/onchain/metric?address=0x12&block=1', '/vuln/triage?cve_id=CVE-ABC',
     "/convert/currency?from_currency=USD&to_currency=EUR&amount=lots", '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=',
-    '/intel/asx/price?ticker=', '/intel/asx/price?ticker=XJO', '/intel/asx/price?ticker=1234', '/intel/asx/index?code=SPX', '/intel/asx/reaction?ticker=WOW&date=2099-01-01', '/intel/asx/reaction?ticker=WOW&date=14%20Dec', '/intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=500']) {
+    '/intel/asx/price?ticker=', '/intel/asx/price?ticker=XJO', '/intel/asx/price?ticker=1234', '/intel/asx/index?code=SPX', '/intel/asx/reaction?ticker=WOW&date=2099-01-01', '/intel/asx/reaction?ticker=WOW&date=14%20Dec', '/intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=500',
+    '/intel/grid/price?node_or_zone=NP15', '/intel/grid/price?node_or_zone=NP15&interval_start=2026-12-22']) {
     const res = await app.inject({ method: 'GET', url });
     assert.equal(res.statusCode, 400, `${url} → ${res.statusCode}`);
     assert.match(res.json().answer, /^Not answered/);
