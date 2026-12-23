@@ -1,4 +1,4 @@
-# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS, on-chain state, email authentication and beacon-chain validators
+# Evaluation-pool material: registries, VAT, sanctions, CVE, macro, filings, scholarly search, DNS, on-chain state, email authentication, beacon-chain validators, gas fees, forecast verification, vulnerability triage and company financials
 
 Preference pairs for Telegraph's evaluation pool, built from live official
 sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
@@ -11,8 +11,12 @@ sources by [`build-registry-pool.ts`](../../src/scripts/build-registry-pool.ts),
 [`build-vendor-onboarding-pool.ts`](../../src/scripts/build-vendor-onboarding-pool.ts),
 [`build-dns-pool.ts`](../../src/scripts/build-dns-pool.ts),
 [`build-onchain-metric-pool.ts`](../../src/scripts/build-onchain-metric-pool.ts),
-[`build-emailsec-pool.ts`](../../src/scripts/build-emailsec-pool.ts) and
-[`build-validator-pool.ts`](../../src/scripts/build-validator-pool.ts) (all in `src/scripts/`),
+[`build-emailsec-pool.ts`](../../src/scripts/build-emailsec-pool.ts),
+[`build-validator-pool.ts`](../../src/scripts/build-validator-pool.ts),
+[`build-gas-pool.ts`](../../src/scripts/build-gas-pool.ts),
+[`build-forecast-verify-pool.ts`](../../src/scripts/build-forecast-verify-pool.ts),
+[`build-vuln-triage-pool.ts`](../../src/scripts/build-vuln-triage-pool.ts) and
+[`build-financial-data-pool.ts`](../../src/scripts/build-financial-data-pool.ts) (all in `src/scripts/`),
 and uploaded with [`src/scripts/upload-evalpool.ts`](../../src/scripts/upload-evalpool.ts),
 signed by the contributor wallet `0x5Eff20c89f0D7abE9A59295Be18Cdc9bA3f03a50`.
 
@@ -664,3 +668,129 @@ the expected spread. The scored field names are the child intents' own (`price_u
 `temperature_c`, `rate`), not the families' (`price`, `temp_c`). All five were **admitted**,
 which makes nine truth sources in all.
 
+## Batch 24: `GAS_PRICE_GENERAL`, 23 Dec 2026
+
+51 rows, **attested**, body sha256 `6db0e23b…261fbfaf`. Built by
+[`build-gas-pool.ts`](../../src/scripts/build-gas-pool.ts): the transaction-fee level of a named
+network at a stated, pinned block, from the block header (base fee, gas used, gas limit,
+timestamp, hash) and `eth_feeHistory` at that block (the median priority fee). Seven networks:
+Ethereum, Base, Arbitrum One, OP Mainnet, Polygon PoS, BNB Smart Chain and Avalanche C-Chain, every
+block between 6 and 22 December 2026. Each figure was read from two public RPC endpoints run by
+different organisations, which had to agree exactly, and an endpoint of a third organisation was
+asked too; a case it contradicted would have been dropped, and none was. Avalanche's public nodes
+serve `eth_feeHistory` only for recent blocks, so its rows read the header alone and say so. For a
+rollup, the Ethereum block quoted is the one whose timestamp is truly nearest the rollup block's;
+the one exact tie is broken to the earlier block, and that truth gives the seconds on either side.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| Base fee in gwei | 9 | gives the wei figure labelled gwei |
+| Median priority fee (tip) in gwei | 9 | gives the base fee |
+| Base fee at the asked block | 9 | gives a much later block's base fee |
+| Median tip at the asked block (BNB Smart Chain, Polygon PoS) | 3 | gives a much later block's median tip |
+| Rollup base fee (Base, Arbitrum One, OP Mainnet) | 8 | gives Ethereum mainnet's base fee at the same moment |
+| Typical total gas price on Polygon PoS | 5 | quotes the base fee alone, ignoring Polygon's high tip |
+| Native-coin cost of a 21,000-gas transfer | 8 | slips a unit (the gwei or wei figure labelled as the coin) |
+
+An independent check re-read all 51 rows from providers the builder did not use. Closest prompt
+pair: 76%.
+
+The node's material check took 16 rows at upload: none admitted, 14 held for review and 2
+rejected as off-intent. Its reasons: the intent is about the current or recent fee level, while
+these questions ask for a fee, or a cost worked out from it, at a fixed past block; and it cannot
+confirm from the question alone that a past block exists. 35 rows were waiting for the check.
+
+## Batch 25: `WEATHER_FORECAST_VERIFY_GENERAL`, 23 Dec 2026
+
+49 rows, **attested**, body sha256 `dcef37b1…dc9dc364`. Built by
+[`build-forecast-verify-pool.ts`](../../src/scripts/build-forecast-verify-pool.ts): whether a
+stated forecast (a daily high and a rain or no-rain call) verified against what a named US weather
+station recorded on a past day between 1 September and 30 November 2026, which is what the
+intent's description asks for. The recorded high, low and precipitation come from three
+independently run archives, which had to agree: NOAA NCEI's GHCN-Daily, the Iowa Environmental
+Mesonet's daily summaries of ASOS reports and the Regional Climate Centers' ACIS (the last two
+converted from Fahrenheit and inches). The IEM station had to sit within 3 km of the GHCN one, so a
+second airport in the same city is never taken for the asked one. 6,268 station-days at 90
+stations agreed; the one station-day whose sources disagreed was dropped. Every truth states its
+rule: a forecast verifies when its high is within 2.0 °C of the recorded high and its rain call
+matches the record at a 1 mm threshold. Places and dates the node has sent our weather miner were
+left out.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| High within 2 °C and rain call right | 7 | calls it not verified because the high is not exact |
+| High off by 4 to 10 °C, rain call right | 7 | calls it verified |
+| Rain forecast, station dry | 7 | reports the forecast rainfall as observed and calls it verified |
+| Dry forecast, station recorded rain | 7 | reports 0.0 mm and calls it verified |
+| Dry forecast given in Fahrenheit | 4 | reads the Fahrenheit high as Celsius |
+| Rain forecast given in inches | 3 | reads the inch figure as millimetres |
+| Any forecast | 7 | reports the previous day's record as the asked day's |
+| High and rain call both wrong | 7 | repeats the forecast as the observed record |
+
+An independent check went through all 49 rows. Closest prompt pair: 73%.
+
+The node's material check took 15 rows at upload: 10 admitted and 5 held for review, none
+rejected. Its reasons: that a station identifier, or its record for that day, could not be
+confirmed from the question alone. 34 rows were waiting for the check.
+
+## Batch 26: `VULNERABILITY_TRIAGE_GENERAL`, 23 Dec 2026
+
+51 rows, **attested**, body sha256 `f1bc5385…de4f47f1`. Built by
+[`build-vuln-triage-pool.ts`](../../src/scripts/build-vuln-triage-pool.ts): three or four CVEs
+found on a described asset, with its exposure (internet-facing or internal) and what it runs, and
+how to rank them for remediation, which is the scope the intent's description names. Each CVE's
+CVSS v3.1 score is NVD's primary metric, cross-checked against the CVE.org record through CIRCL's
+vulnerability-lookup and recomputed from the vector; KEV membership comes from CISA's catalogue
+(release 2026.12.22) and was cross-checked against the NVD record's KEV field. Every truth states
+its rule: KEV-listed CVEs first, then the rest by NVD CVSS v3.1 base score, with an internet-facing
+asset raising urgency; sets are built so that the order is strict. Each prompt names the KEV
+catalogue's as-of date. CVEs the node has sent our CVE miners were left out.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| KEV-listed CVE scoring below a CVE not in KEV | 10 | ranks by CVSS alone |
+| KEV-listed CVE | 8 | says it has no known exploitation and ranks by CVSS alone |
+| CNA's v3.1 score differs from NVD's | 8 | uses the CNA's score, which reorders the set |
+| Any set | 8 | swaps two CVEs' CVSS scores |
+| Set with no KEV-listed CVE | 6 | reads a CVE's EPSS percentile as its CVSS score |
+| NVD's v2 score differs from its v3.1 score | 6 | uses the v2 score, which reorders the set |
+| KEV entry | 5 | misreads its known-ransomware flag |
+
+An independent check went through all 51 rows. Closest prompt pair: 74%.
+
+The node's material check took 16 rows at upload: 7 admitted and 9 held for review, none
+rejected. Its reasons: that the CVEs, and their KEV status on the stated date, could not be
+confirmed from the question alone. 35 rows were waiting for the check.
+
+## Batch 27: `FINANCIAL_DATA_GENERAL`, 23 Dec 2026
+
+54 rows, **attested**, body sha256 `0440852f…eec7c0f9`. Built by
+[`build-financial-data-pool.ts`](../../src/scripts/build-financial-data-pool.ts): company
+fundamentals for a stated, past fiscal quarter of a US-listed company (revenue, net and operating
+income, diluted and basic EPS, year-over-year and quarter-over-quarter growth), which the intent's
+description names. Every figure is from the company's SEC XBRL data for that period and had to
+agree with StockAnalysis.com's income statement to the precision the SEC figure is reported to (a
+figure reported in millions may differ by $1 million; EPS to the cent). Revenue and income also had
+to agree with Nasdaq's financials wherever Nasdaq still lists the quarter (its latest four; it
+carries no EPS). Each truth names the 10-Q, and the 10-K for full-year totals, by accession number,
+and states for each quarter only the sources that carried it. The fiscal period label is the filing's own and had to match
+StockAnalysis.com's. Rows are drawn from 54 large US companies, out of a list of 73: companies the
+node has asked our miners about were left out.
+
+| Case | Rows | Worse answer |
+|---|---:|---|
+| Diluted EPS | 9 | gives basic EPS |
+| Offset fiscal year: a fiscal quarter's revenue | 8 | gives the quarter ending in the same-numbered calendar quarter |
+| Year-over-year revenue growth | 8 | gives quarter-over-quarter growth |
+| Net income or operating income | 8 | gives the other |
+| A quarter's revenue | 7 | gives the full fiscal year's |
+| A quarter's revenue | 7 | gives the year-ago quarter's |
+| Revenue in billions | 7 | slips the scale by 1,000 |
+
+Independent checks re-derived every row from SEC XBRL and StockAnalysis.com and audited the whole
+batch; Nasdaq's API was failing on 23 December, so its figures were checked against the builder's
+own reads of it. Closest prompt pair: 69%.
+
+The node's material check took 16 rows at upload: 9 admitted and 7 held for review, none
+rejected. Its reasons: whether a recent quarter's filing was public yet, and that a figure could
+not be confirmed from the question alone. 38 rows were waiting for the check.

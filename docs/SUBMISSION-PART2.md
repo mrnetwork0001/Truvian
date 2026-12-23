@@ -81,7 +81,7 @@ node's validation queue (one queue for every miner on the network) held them at 
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`), with the SPF record, DMARC policy, MX hosts and DKIM keys in every answer; `lookup_ok` is DNS status NOERROR. Since 22 Dec a DKIM question is the TXT lookup at `<selector>._domainkey.<domain>` across 40 selectors mail services use: `lookup_ok` is true when one returns a public key (with or without `v=DKIM1`, which RFC 6376 makes optional), and each key is listed with its service (named from the CNAME target), type and size.
 
-## 2. Evaluation-pool material (1,070 rows, 23 batches, plus 9 truth sources)
+## 2. Evaluation-pool material (1,275 rows, 27 batches, plus 9 truth sources)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
@@ -120,8 +120,12 @@ All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, ad
 | `ONCHAIN_METRIC_VERIFY_GENERAL` | 1 | 41 | `925859ee9aaf3492d12444d330d1baabe1dfd18dfaad7a7e1d754e184d4cdb5d` |
 | `EMAIL_SECURITY_GENERAL` | 1 | 61 | `61df6d760cb6399556c427f50500092ee4ee050ae7af4f351fe6d47c55bbe9ed` |
 | `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | 1 | 46 | `d7d0d1b0d846b500cb61b2eec119eba7a4f6c4309cd4f5e6b2f194dd3bb852c3` |
+| `GAS_PRICE_GENERAL` | 1 | 51 | `6db0e23b01fec95f287d1631c0c8c58cd1e91425995bb2f46291d81e261fbfaf` |
+| `WEATHER_FORECAST_VERIFY_GENERAL` | 1 | 49 | `dcef37b18f071d6017130723bbd3d8fd55f76ba76a1aed07c96a81ffdc9dc364` |
+| `VULNERABILITY_TRIAGE_GENERAL` | 1 | 51 | `f1bc538567604038d4513e3e927f7671f39cab0a35cb52b4b6f5a12cde4f47f1` |
+| `FINANCIAL_DATA_GENERAL` | 1 | 54 | `0440852f3ca04b909c0662d0240258bda9ba24f2ddf047f52e702969eec7c0f9` |
 
-Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding,dns,onchain-metric,emailsec,validator}-pool.ts`. Every truth was cross-checked
+Builders: `src/scripts/build-{registry,vat,sanctions,cve,macro,filings,scholar,vendor-onboarding,dns,onchain-metric,emailsec,validator,gas,forecast-verify,vuln-triage,financial-data}-pool.ts`. Every truth was cross-checked
 against the raw upstream record and the live miner. The CVE truth source was accepted on 18 Dec (CVE truth sources
 14 → 15, submitters 9 → 10).
 
@@ -157,6 +161,31 @@ On 22 Dec the pool reached two intents our new miners serve, and three determini
   root, and confirmed by PublicNode; the worse answers cap a compounding validator at 32 ETH, quote the balance as
   the effective balance, use the wrong unit, or have an exited, exiting, withdrawn or slashed validator still in good
   standing. At upload the material check admitted 3 and held 13 (it cannot confirm an index from the text); 30 were
+  waiting.
+
+On 23 Dec the pool reached four more intents Truvian's miners serve. Companies, CVEs, places and dates the node has
+sent our miners were left out of each, every batch passed an independent check before upload, and each worse answer
+is a real mistake for its intent:
+
+- **Gas batch** (51 rows): the base fee, median tip and transfer cost at a pinned block on seven networks, from block
+  headers and `eth_feeHistory` read by two RPC providers that agree exactly, with a third provider asked too; the
+  worse answers slip a unit, give the base fee for the tip, give a later block's fee, or give Ethereum's fee for a
+  rollup's. At upload the material check admitted none, held 14 and rejected 2 as off-intent: the intent is about
+  the current or recent fee level, and these questions ask about a fixed past block. 35 were waiting.
+- **Forecast-verification batch** (49 rows): whether a stated forecast verified against a US weather station's
+  record, the record agreed by NOAA GHCN-Daily, the Iowa Environmental Mesonet and ACIS; the worse answers misjudge
+  the 2 °C rule or the 1 mm rain threshold, read Fahrenheit or inches as metric, use the previous day, or repeat
+  the forecast as the record. At upload the material check admitted 10 and held 5; 34 were waiting.
+- **Vulnerability-triage batch** (51 rows): ranking three or four CVEs on a described asset by CISA KEV status and
+  NVD's primary CVSS v3.1 score, each score cross-checked with the CVE.org record and recomputed from its vector;
+  the worse answers rank by CVSS alone, deny a KEV entry, use the CNA's or the v2 score, swap two scores, read an
+  EPSS percentile as a CVSS score, or misread the ransomware flag. At upload the material check admitted 7 and held
+  9; 35 were waiting.
+- **Financial-data batch** (54 rows): a US company's revenue, net or operating income, EPS or growth for a stated
+  past fiscal quarter, from its SEC XBRL filing data and agreed by StockAnalysis.com to the reported rounding (and by
+  Nasdaq for revenue and income in the quarters it still lists); the worse answers give basic for diluted EPS, the
+  calendar quarter for a fiscal one, quarter-over-quarter for year-over-year growth, net for operating income, the
+  full year or the year-ago quarter, or the wrong scale. At upload the material check admitted 9 and held 7; 38 were
   waiting.
 
 ## 3. Evaluator adapters (current MiniCheck foundation, `evaluator/adapter-ref/`)
