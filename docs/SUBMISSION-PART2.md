@@ -186,9 +186,12 @@ but not registered: 15/15 on the first captured public batch, 11/15 on the secon
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
 
 Claude Code 2.1.337 with `@telegraphprotocol/telegraph-protocol-mcp` 2.4.2 (key mode, escrow, caps $0.30/ask and
-$3/day). Ten paid asks with receipts on two UTC dates: five on 18 Dec (epoch 217) and five on 19 Dec (epoch 225),
-distinct inputs, covering the five active Part 2 miners. Two refused asks (GB VAT unsupported; macro schema only
-accepts `unemployment rate`) are recorded with their causes.
+$3/day). Thirty-six paid asks with receipts on five UTC dates: 18 Dec (epoch 217, 5), 19 Dec (225, 5), 20 Dec (234, 6),
+22 Dec (251, 10) and 23 Dec (253, 10), with new inputs on every date, covering all nine active Part 2 miners, plus two
+ranked asks that the node routed to other teams' miners. Three refused asks (GB VAT unsupported; the macro schema accepts
+only `unemployment rate`; "Norwegian" not read as a jurisdiction, fixed by 22 Dec) are recorded with their causes. The
+23 Dec answers were each checked against their primary source: every scored field was right, and the six faults found in
+answer text and source labels were fixed in the code the same day.
 
 ## 5. Smart contract security
 

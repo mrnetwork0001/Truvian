@@ -106,3 +106,54 @@ Findings from these asks:
 - **Scholar:** the first paper listed is the FLOW kidney trial, which matches through its heart
   failure outcomes; the list follows PubMed's relevance order rather than the question's main
   topic. The count and the filters (design, dates, peer review) are right.
+
+## 23 December 2026 (epoch 253)
+
+Fifth UTC date, new inputs again: ten asks to the nine active Truvian Part 2 miners, all paid, framed
+as one freight-forwarding supplier check (a forwarder's mail domain and website, a carrier's VAT number
+and mail servers, a sanctions screen before a freight payment, a weather-delay surcharge). They include
+the first DKIM ask to the email-security miner and the first Danish VAT number; the filings ask
+re-tests the form filter on the company whose 20 December count it got wrong.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | EMAIL_SECURITY_GENERAL, `domain=kuehne-nagel.com`, `record_type=DKIM` (can a forwarder's emailed invoices be authenticated?) | 6563 truvian-emailsec | `lookup_ok: true`; DKIM keys at selectors s1 and s2 (SendGrid, RSA 2048-bit), SPF `~all` through Proofpoint, DMARC `p=reject; pct=100`, MX on Retarus (Cloudflare DoH, NOERROR) | $0.01 | `0x85d95deb489ce89e52d11a5292a077be2316e9ccf226cc3013417670acb10476` |
+| `telegraph_ask_miner` | DNS_RECORD_LOOKUP_GENERAL, "What MX records does dsv.com have?" | 6561 truvian-dns | `has_record: true`, 2 MX records (10 mx1.dsv.c3s2.iphmx.com., 20 mx2.dsv.c3s2.iphmx.com.), Cloudflare DoH, NOERROR | $0.01 | `0x555d9b68bb149d1ac531804da8b04ff6f5930224791fd59f742ec0cc7aabd4bd` |
+| `telegraph_ask_miner` | SSL_VERIFICATION_CERT, "Is the TLS certificate for www.kuehne-nagel.com currently valid and trusted?" | 6560 truvian-ssl | `certificate_valid: true` (Amazon, valid to 2027-05-26, 154 days left; live TLS handshake) | $0.01 | `0x6c5719b12f3f589e84bda73aeb65cfc6234b8e2b5d8d595dd81cf9eb064b00cb` |
+| `telegraph_ask_miner` | VENDOR_VERIFY_GENERAL, `vendor=DSV A/S`, `vat_number=DK58233528` (accounts payable) | 6389 truvian-registry-truth | `valid: true`, registered to DSV A/S, Hovedgaden 630, 2640 Hedehusene; name match exact (EU VIES) | $0.01 | `0xa136d2f7543ad96a9ef9cde9c0f19deebe90c403d79c94dacf2c94a4bd94ad9e` |
+| `telegraph_ask_miner` | SANCTIONS_SCREENING_MATCH_GENERAL, `name=Islamic Republic of Iran Shipping Lines` (before paying a freight invoice) | 6390 truvian-sanctions-truth | `matched: true`, OFAC SDN 25396 (IRAN, NPWMD, IFSR, IFCA) and UK Sanctions List IRN0241; no UN entry; lists dated 17 Dec (OFAC), 22 Dec (UN, UK) | $0.01 | `0xb58435c4a5bbfa1b6f6246838f644b1f2f564b012438c75491ce4439b07f8e01` |
+| `telegraph_ask_miner` | CORPORATE_REGISTRY_LOOKUP_GENERAL, `company=Kongsberg Gruppen ASA`, `jurisdiction=NO` (supplier onboarding) | 6389 truvian-registry-truth | `active: true`, KONGSBERG GRUPPEN ASA, organisasjonsnummer 943753709, founded 1987-06-19 (Brønnøysund Enhetsregisteret) | $0.01 | `0x23ef9655fd483732022580632e856affbc319884fe149323a286c825a7b2ff7f` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, "How many 10-Q filings did NVIDIA file with the SEC between 2026-01-01 and 2026-12-20?" | 6479 truvian-filings | `filing_count: 3`, 10-Q only (filed 2026-05-20, 2026-08-26, 2026-12-09), each with its EDGAR URL | $0.01 | `0x5d338857044014393975452e9e8251725382e7148628dd63bbb6ce76b2149864` |
+| `telegraph_ask_miner` | MACRO_ECONOMIC_INDICATOR_GENERAL, `indicator=unemployment rate`, `country=Kenya`, `year=2024` | 6480 truvian-macro | `rate_pct: 5.487` (World Bank SL.UEM.TOTL.ZS, updated 2026-12-16) | $0.01 | `0xecd40ebacaeae065cc8f3b35a5fb8f7cf8a8c09728a16a321410d70e276fea46` |
+| `telegraph_ask_miner` | ACADEMIC_SEARCH_GENERAL, "Find randomised controlled trials of tirzepatide in obstructive sleep apnea published since 2023." | 6478 truvian-scholar | `total_matches: 6` in PubMed, randomised controlled trials, 2023-01-01 to 2026-12-23, peer reviewed; the SURMOUNT-OSA trial report (NEJM 2024) first | $0.01 | `0xa41ded66c0ef66b91ecba18b686288da6f42a9ba022626606dda7d49e6e15265` |
+| `telegraph_ask_miner` | WEATHER_FORECAST_VERIFY_GENERAL, `location=Antwerp`, `date=2026-12-21` (a carrier's invoice adds a weather-delay surcharge for that day) | 6562 truvian-weather | high 8.3 °C, low 3.5 °C, `precipitation_mm: 0.5`, light drizzle (Open-Meteo historical API) | $0.01 | `0x71878ed423ef28159803f246f9bc22e222e5ace960ea9baae9d5a116d19af11a` |
+
+Every answer was then checked against its primary source by reviewers who had not built the miners:
+DNS at the domains' authoritative nameservers and over Cloudflare and Google DoH, a TLS handshake,
+EU VIES, Brønnøysund, the OFAC, UK and UN list files, SEC EDGAR, the World Bank API, PubMed
+E-utilities and Open-Meteo. All ten scored fields are right. The findings are all in answer text and
+source labels, and each is fixed in the code (commits `e272b5c` to `901e98f`, with an offline test,
+`src/scripts/test-answer-text.ts`):
+
+- **Weather:** the source was labelled "Open-Meteo historical weather API (ERA5 reanalysis)", but ERA5
+  had not reached 21 December (it runs about five days behind and ended at 16 December when checked),
+  and the archive's default series is what Open-Meteo calls best match, ECMWF IFS and ERA5. A test
+  across dates found that series answering on the IFS 9 km grid, and for dates ERA5 already covers
+  still tracking IFS rather than ERA5. The answer also gave the requested point as the "grid point".
+  It now names the best-match series and the grid cell the API answered from.
+- **Sanctions:** the prose gave OFAC entry 25396's programs as "(IRAN, NPWMD)", where the list and the
+  answer's own `programs` field have IRAN, NPWMD, IFSR and IFCA. The prose now lists every program.
+  No UN match is right: the UN list restored in September 2025 carries IRISL affiliates, not IRISL.
+- **VAT:** the address read "Hovedgaden 630, 2640 Hedehusene," with a trailing comma, because VIES ends
+  the last address line with a newline and the line join turned it into a separator.
+- **Registry:** "Incorporated or registered 1987-06-19" mixed two dates. 1987-06-19 is the founding
+  date (stiftelsesdato); the company entered the Register of Business Enterprises on 1988-04-20. The
+  answer now says "Incorporated" or "Registered" to match the date it has.
+- **DNS:** a doubled full stop after the last MX record ("…iphmx.com.."), since MX data ends in the
+  root dot.
+- **Email security:** "DNS-over-HTTPS" twice in the source line, and a literal `<selector>` left in the
+  DKIM sentence.
+
+Also confirmed: the filings miner counted only the 10-Qs (NVIDIA's NT 10-Q of 4 December is rightly
+left out), and the scholar's list now leads with the SURMOUNT-OSA trial report itself, so the
+22 December ranking fix holds.
