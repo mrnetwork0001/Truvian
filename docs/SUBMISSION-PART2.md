@@ -64,7 +64,7 @@ node's validation queue (one queue for every miner on the network) held them at 
 - **Macro:** World Bank WDI (unemployment, inflation, GDP growth, exports share, government debt); FRED for the US federal funds rate; US Treasury Fiscal Data for total public debt.
 - **SSL:** a live TLS handshake with the host on port 443, verified against the public trust store; the certificate is read even when invalid, so expired, self-signed, hostname-mismatch and untrusted verdicts name the issuer and expiry.
 - **DNS:** DNS-over-HTTPS (Cloudflare 1.1.1.1, Google 8.8.8.8 fallback) for A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV and PTR; `has_record` is NOERROR with at least one record of the requested type.
-- **Weather:** Open-Meteo historical weather (ERA5 reanalysis) for the recorded daily high, low, precipitation and condition at a place on a past date; Open-Meteo geocoding for the place, forecast-API past days as the fallback for the newest days.
+- **Weather:** Open-Meteo historical weather (its best-match series, ECMWF IFS and ERA5) for the daily high, low, precipitation and condition at a place on a past date; Open-Meteo geocoding for the place, forecast-API past days as the fallback for the newest days.
 - **FX (7014–7016):** the median of ExchangeRate-API, the ECB (Frankfurter), the fawazahmed0 currency-api, Coinbase, FloatRates and Kraken, read live; a source more than 1% from the others is dropped.
 - **Crypto price (7017):** the median of US-dollar markets (Coinbase, Kraken, Bitstamp, Gemini, Binance.US) and CoinGecko; USDT books are not used.
 - **Current temperature (7018):** the median of Open-Meteo current conditions, MET Norway locationforecast and wttr.in.
