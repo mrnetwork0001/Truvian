@@ -13,10 +13,19 @@
  *                  exit list), which is reported as a separate fact and is
  *                  NOT counted as a malicious listing: Tor is anonymity
  *                  infrastructure, not evidence of malice.
- *   domains, URLs  OpenPhish public phishing feed (URLs; matched by host). On a
- *                  shared-hosting suffix (vercel.app, github.io, pages.dev,
- *                  ...) a listed tenant subdomain is reported as an observation
- *                  and does not make the suffix itself malicious.
+ *   domains, URLs  protective DNS: Quad9's threat-blocking resolver and
+ *                  Cloudflare's 1.1.1.1 for Families malware-blocking resolver,
+ *                  each compared with its unfiltered twin (a block counts only
+ *                  when the twin resolves the name); and the Phishing.Database
+ *                  ACTIVE phishing-domains list (host and parent domains) and
+ *                  ACTIVE phishing-links list (exact URL, then host), MIT
+ *                  License. These are the same checks URL_SCAN_VERDICT uses
+ *                  (hostintel.ts). On a shared host (vercel.app, github.io,
+ *                  IPFS gateways, ...) an entry for the shared host itself, or
+ *                  other tenants' URLs on it, is reported as an observation and
+ *                  not counted. OpenPhish was used here until 23 Dec 2026 and
+ *                  was removed because its terms require written consent for
+ *                  commercial use.
  *   SHA1           abuse.ch SSLBL certificate SHA1 blacklist (TLS certificate
  *                  fingerprints seen in botnet C2 traffic, not file hashes).
  *   CVE ids        CISA Known Exploited Vulnerabilities catalog.
@@ -41,7 +50,10 @@ import { isIP } from 'node:net';
 import { LiveInputError, LiveUpstreamError } from './common.js';
 import { FeedCache, INTEL_UA as UA, capBrief, fetchText, joinAnd, plural, type FeedSnapshot, type Loaded } from './feeds.js';
 
-import { ipv4ToBig, ipv4ToBytes, isSharedHostingSuffix, normalizeDomain, normalizeUrl } from './hostintel.js';
+import {
+  LISTS, PD_TERMS, PROTECTIVE, RESOLVERS, domainListMatches, ipv4ToBig, ipv4ToBytes, isDnsAnswer, isSharedHost, judgeResolver, listSnapshot,
+  normalizeDomain, normalizeUrl, queryAllResolvers, type DnsResult, type DomainListData, type LinkListData, type ListId, type ResolverId,
+} from './hostintel.js';
 
 export type { FeedSnapshot } from './feeds.js';
 // Host-name helpers live in hostintel.ts (shared with urlscan.ts); re-exported for existing importers.
@@ -255,14 +267,14 @@ export function parseIndicator(raw: unknown): ParsedIndicator {
 // Feed definitions
 // ---------------------------------------------------------------------------
 
-export type FeedId = 'feodo' | 'spamhaus_drop_v4' | 'spamhaus_drop_v6' | 'et_compromised' | 'cins' | 'blocklistde' | 'tor_exit' | 'openphish' | 'sslbl_cert' | 'cisa_kev';
+export type FeedId = 'feodo' | 'spamhaus_drop_v4' | 'spamhaus_drop_v6' | 'et_compromised' | 'cins' | 'blocklistde' | 'tor_exit' | 'sslbl_cert' | 'cisa_kev';
 export type UnavailableFeedId = 'threatfox' | 'urlhaus' | 'malwarebazaar';
 
 interface FeedMeta {
   id: FeedId;
   name: string;
   url: string;
-  kind: 'ip' | 'cidr' | 'domain_url' | 'cert_sha1' | 'cve';
+  kind: 'ip' | 'cidr' | 'cert_sha1' | 'cve';
   role: 'malicious' | 'anonymity';
   ttlMs: number;
   /** How long a failed fetch is remembered before the feed is tried again. */
@@ -299,10 +311,6 @@ const FEED_META: Record<FeedId, FeedMeta> = {
   tor_exit: {
     id: 'tor_exit', name: 'Tor exit list (dan.me.uk mirror)', url: 'https://www.dan.me.uk/torlist/?exit', kind: 'ip', role: 'anonymity', ttlMs: 40 * MIN, failTtlMs: 15 * MIN,
     lists: 'Tor exit relay addresses (anonymity infrastructure; membership is not by itself a malicious listing)',
-  },
-  openphish: {
-    id: 'openphish', name: 'OpenPhish public phishing feed', url: 'https://openphish.com/feed.txt', kind: 'domain_url', role: 'malicious', ttlMs: 30 * MIN, failTtlMs: FAIL_TTL_MS,
-    lists: 'URLs of live phishing sites (OpenPhish community feed; the endpoint redirects to OpenPhish\'s public_feed repository on GitHub)',
   },
   sslbl_cert: {
     id: 'sslbl_cert', name: 'SSLBL certificate SHA1 blacklist', url: 'https://sslbl.abuse.ch/blacklist/sslblacklist.csv', kind: 'cert_sha1', role: 'malicious', ttlMs: 30 * MIN, failTtlMs: FAIL_TTL_MS,
@@ -365,8 +373,6 @@ export interface DropData { ranges: DropRange[]; copyright: string | null; terms
 
 export interface IpSetData { set: Set<string> }
 
-export interface OpenPhishData { urls: Map<string, string>; hosts: Map<string, string[]> }
-
 export interface SslblEntry { listed_at: string; reason: string }
 export interface SslblData { bySha1: Map<string, SslblEntry>; byActor: Map<string, Array<{ sha1: string; listed_at: string; reason: string }>> }
 
@@ -378,7 +384,7 @@ export interface KevData { byCve: Map<string, KevEntry>; catalogVersion: string 
 
 export interface FeedDataMap {
   feodo: FeodoData; spamhaus_drop_v4: DropData; spamhaus_drop_v6: DropData; et_compromised: IpSetData; cins: IpSetData;
-  blocklistde: IpSetData; tor_exit: IpSetData; openphish: OpenPhishData; sslbl_cert: SslblData; cisa_kev: KevData;
+  blocklistde: IpSetData; tor_exit: IpSetData; sslbl_cert: SslblData; cisa_kev: KevData;
 }
 
 // ---------------------------------------------------------------------------
@@ -543,24 +549,6 @@ export function parseTorList(text: string): { data: IpSetData; entries: number }
   return { data: { set }, entries: capEntries(set.size, 'Tor exit list') };
 }
 
-export function parseOpenPhish(text: string): { data: OpenPhishData; entries: number; hosts: number } {
-  const urls = new Map<string, string>();
-  const hosts = new Map<string, string[]>();
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#')) continue;
-    const u = normalizeUrl(line);
-    if (!u) continue;
-    urls.set(u.key, u.url);
-    const list = hosts.get(u.host) ?? [];
-    list.push(u.url);
-    hosts.set(u.host, list);
-  }
-  for (const [h, list] of hosts) hosts.set(h, [...new Set(list)].sort());
-  const entries = capEntries(urls.size, 'OpenPhish');
-  return { data: { urls, hosts }, entries, hosts: hosts.size };
-}
-
 export function parseKevJson(text: string): { data: KevData; entries: number } {
   const d = JSON.parse(text) as Record<string, unknown>;
   const arr = Array.isArray(d.vulnerabilities) ? (d.vulnerabilities as Array<Record<string, unknown>>) : null;
@@ -593,7 +581,6 @@ const LOADERS: { [K in FeedId]: () => Promise<Loaded> } = {
   cins: async () => { const { text, lastModified } = await fetchText(FEED_META.cins.url); const p = parseIpList(text); return { ...p, lastModified }; },
   blocklistde: async () => { const { text, lastModified } = await fetchText(FEED_META.blocklistde.url); const p = parseIpList(text); return { ...p, lastModified }; },
   tor_exit: async () => { const { text, lastModified } = await fetchText(FEED_META.tor_exit.url); const p = parseTorList(text); return { ...p, lastModified }; },
-  openphish: async () => { const { text, lastModified } = await fetchText(FEED_META.openphish.url); const p = parseOpenPhish(text); return { ...p, lastModified }; },
   sslbl_cert: async () => { const { text, lastModified } = await fetchText(FEED_META.sslbl_cert.url); const p = parseSslblCsv(text); return { ...p, lastModified }; },
   cisa_kev: async () => { const { text, lastModified } = await fetchText(FEED_META.cisa_kev.url); const p = parseKevJson(text); return { ...p, lastModified }; },
 };
@@ -704,14 +691,17 @@ function unavailableFeedReport(id: UnavailableFeedId): FeedReport {
   return { id: u.id, name: u.name, url: u.url, kind: 'feed', role: 'malicious', status: 'unavailable', entries: null, fetched_at: null, error: u.error };
 }
 
-/** The feeds whose membership indexes an indicator type; `unavailable` lists the keyless-blocked sources that also cover it. */
-export function planFor(parsed: ParsedIndicator): { ids: FeedId[]; unavailable: UnavailableFeedId[]; tor: boolean } {
+/**
+ * The feeds whose membership indexes an indicator type; `unavailable` lists the keyless-blocked sources that also cover it;
+ * `host` marks domains and URLs, which are checked with hostintel.ts (protective DNS and the Phishing.Database lists).
+ */
+export function planFor(parsed: ParsedIndicator): { ids: FeedId[]; unavailable: UnavailableFeedId[]; tor: boolean; host?: true } {
   switch (parsed.type) {
     case 'ipv4': return { ids: ['feodo', 'spamhaus_drop_v4', 'et_compromised', 'cins', 'blocklistde', 'tor_exit'], unavailable: ['threatfox'], tor: true };
     case 'ipv6': return { ids: ['spamhaus_drop_v6', 'tor_exit'], unavailable: ['threatfox'], tor: true };
     case 'cidr': return { ids: [parsed.family === 6 ? 'spamhaus_drop_v6' : 'spamhaus_drop_v4'], unavailable: [], tor: false };
-    case 'domain': return { ids: ['openphish'], unavailable: ['urlhaus', 'threatfox'], tor: false };
-    case 'url': return { ids: ['openphish'], unavailable: ['urlhaus', 'threatfox'], tor: false };
+    case 'domain': return { ids: [], unavailable: ['urlhaus', 'threatfox'], tor: false, host: true };
+    case 'url': return { ids: [], unavailable: ['urlhaus', 'threatfox'], tor: false, host: true };
     case 'sha1': return { ids: ['sslbl_cert'], unavailable: ['malwarebazaar'], tor: false };
     case 'md5':
     case 'sha256': return { ids: [], unavailable: ['malwarebazaar'], tor: false };
@@ -738,27 +728,6 @@ export function findDropRange(ranges: DropRange[], ipBig: bigint): DropRange | n
   return null;
 }
 
-interface HostMatch { listed_host: string; match: 'exact' | 'subdomain_of_listed' | 'listed_subdomain'; urls: string[] }
-
-/** OpenPhish hosts that cover `host`: the host itself first, then parent domains it sits under, then its listed subdomains. */
-export function openPhishHostMatches(data: OpenPhishData, host: string): HostMatch[] {
-  const exact = data.hosts.get(host);
-  if (exact) return [{ listed_host: host, match: 'exact', urls: exact }];
-  const out: HostMatch[] = [];
-  const labels = host.split('.');
-  for (let i = 1; i < labels.length - 1; i++) {
-    const parent = labels.slice(i).join('.');
-    const urls = data.hosts.get(parent);
-    if (urls) out.push({ listed_host: parent, match: 'subdomain_of_listed', urls });
-  }
-  const sub: HostMatch[] = [];
-  for (const [h, urls] of data.hosts) {
-    if (h.endsWith(`.${host}`)) sub.push({ listed_host: h, match: 'listed_subdomain', urls });
-  }
-  sub.sort((a, b) => a.listed_host.localeCompare(b.listed_host));
-  return [...out, ...sub];
-}
-
 function sampleUrls(urls: string[], max = 3): string {
   const shown = urls.slice(0, max).join(', ');
   return urls.length > max ? `${shown} and ${urls.length - max} more` : shown;
@@ -780,10 +749,15 @@ function describeFeodoEntry(e: FeodoEntry): string {
 
 /**
  * Build the answer from already-loaded feed snapshots. `snaps` maps feed ids
- * to snapshots (a missing id counts as unavailable). Throws LiveUpstreamError
- * when no feed that indexes this indicator type could be read.
+ * to snapshots (a missing id counts as unavailable); for domains and URLs it
+ * also holds the Phishing.Database lists as `pd_domains` and `pd_links`, and
+ * `dns` holds the four resolvers' answers for the host. Throws
+ * LiveUpstreamError when no source that indexes this indicator type could be
+ * read.
  */
-export function evaluateThreat(parsed: ParsedIndicator, snaps: Record<string, FeedSnapshot | undefined>, readAt: string): ThreatAnswer {
+export function evaluateThreat(
+  parsed: ParsedIndicator, snaps: Record<string, FeedSnapshot | undefined>, readAt: string, dns: Partial<Record<ResolverId, DnsResult>> = {},
+): ThreatAnswer {
   const plan = planFor(parsed);
   const feeds: FeedReport[] = [];
   const sources: SourceReport[] = [];
@@ -960,73 +934,148 @@ export function evaluateThreat(parsed: ParsedIndicator, snaps: Record<string, Fe
   }
 
   if (type === 'domain' || type === 'url') {
-    const s = okSnap('openphish');
     const host = parsed.host!;
-    // On a shared-hosting suffix (vercel.app, github.io, pages.dev, ...) each subdomain is a separate
-    // tenant: a listed subdomain is reported as an observation but does not list the suffix itself.
-    const sharedSuffix = isSharedHostingSuffix(host);
-    let tenantMatches: HostMatch[] = [];
-    if (s) {
-      const allMatches = openPhishHostMatches(s.data, host);
-      tenantMatches = sharedSuffix ? allMatches.filter((m) => m.match === 'listed_subdomain') : [];
-      const hostMatches = sharedSuffix ? allMatches.filter((m) => m.match !== 'listed_subdomain') : allMatches;
-      const tenantUrls = tenantMatches.reduce((n, m) => n + m.urls.length, 0);
-      const notListedValue = `not listed (${s.entries ?? 0} URLs on ${s.hosts ?? '?'} hosts)`
-        + (tenantMatches.length ? `; OpenPhish lists ${plural(tenantUrls, 'live phishing URL')} on ${plural(tenantMatches.length, 'subdomain')} of this shared-hosting suffix (separate tenants, not a listing of the suffix itself)` : '');
-      if (type === 'url') {
-        const exact = s.data.urls.get(value);
-        if (exact) {
-          const summary = `OpenPhish's public phishing feed (${FEED_META.openphish.url}) lists this exact URL as a live phishing URL (host ${host})`;
-          record('openphish', true, `listed: exact URL (host ${host})`, {
-            feed: 'openphish', name: FEED_META.openphish.name, url: FEED_META.openphish.url, kind: 'phishing_url', summary,
-            details: { match: 'exact_url', host, listed_url: exact, urls: [exact], url_count: 1 },
-          });
-        } else if (hostMatches.length) {
-          const m = hostMatches[0]!;
-          const summary = describeHostMatch(m, host, 'OpenPhish\'s public phishing feed') + `; this exact URL is not among the listed URLs on ${m.listed_host}`;
-          record('openphish', true, `listed: ${plural(m.urls.length, 'phishing URL')} on host ${m.listed_host} (this exact URL not listed)`, {
-            feed: 'openphish', name: FEED_META.openphish.name, url: FEED_META.openphish.url, kind: 'phishing_url', summary,
-            details: { match: 'host_only', host, listed_host: m.listed_host, urls: m.urls.slice(0, 3), url_count: m.urls.length },
-          });
-        } else record('openphish', false, notListedValue);
-      } else {
-        if (hostMatches.length) {
-          const m = hostMatches[0]!;
-          const summary = describeHostMatch(m, host, 'OpenPhish\'s public phishing feed');
-          record('openphish', true, `listed: ${plural(m.urls.length, 'phishing URL')} on ${m.listed_host} (${m.match})`, {
-            feed: 'openphish', name: FEED_META.openphish.name, url: FEED_META.openphish.url, kind: 'phishing_url', summary,
-            details: { match: m.match, host, listed_host: m.listed_host, urls: m.urls.slice(0, 3), url_count: m.urls.length },
-          });
-        } else record('openphish', false, notListedValue);
+    const hostType: 'domain' | 'ipv4' | 'other' = ipv4ToBytes(host) ? 'ipv4' : normalizeDomain(host) === host ? 'domain' : 'other';
+    const what = type === 'url' ? 'URL' : 'domain';
+    const observations: string[] = [];
+    const recordHost = (feed: FeedReport, status: SourceReport['status'], sourceValue: string, listing?: Listing) => {
+      feeds.push(feed);
+      sources.push({ name: feed.name, status, value: sourceValue, url: feed.url });
+      if (status === 'unavailable') { failures.push(`${feed.name}: ${feed.error ?? sourceValue}`); return; }
+      checked++;
+      checkedNames.push(feed.name);
+      if (status === 'listed') { if (listing) listings.push(listing); } else notListedNames.push(feed.name);
+    };
+    const listFeed = (id: ListId, snap: FeedSnapshot | undefined, kind: string): FeedReport => {
+      const m = LISTS[id];
+      if (snap && snap.status === 'ok') {
+        return {
+          id, name: m.name, url: m.url, kind, role: 'malicious', status: 'ok', entries: snap.entries ?? null,
+          ...(snap.hosts !== undefined ? { hosts: snap.hosts } : {}), fetched_at: snap.fetched_at, last_modified: snap.last_modified ?? null,
+        };
       }
-    } else record('openphish', false, 'unavailable');
+      return { id, name: m.name, url: m.url, kind, role: 'malicious', status: 'unavailable', entries: null, fetched_at: snap?.fetched_at ?? null, error: snap?.error ?? 'list was not read' };
+    };
+
+    // 1-2. Protective DNS: Quad9 and Cloudflare 1.1.1.2, each against its unfiltered twin (domain hosts only).
+    let resolves: boolean | null = null;
+    if (hostType === 'domain') {
+      const baselines = [dns.quad9_unfiltered, dns.cloudflare].filter(isDnsAnswer);
+      if (baselines.length > 0 && baselines.every((b) => b.rcode === 3)) resolves = false;
+      else if (baselines.some((b) => b.rcode === 0)) resolves = true;
+      for (const kind of ['quad9', 'cloudflare'] as const) {
+        const id = PROTECTIVE[kind].filtered;
+        const m = RESOLVERS[id];
+        const j = judgeResolver(kind, dns[id], dns[PROTECTIVE[kind].baseline], host);
+        const base = { id, name: m.name, url: m.url, kind: 'protective_dns', role: 'malicious' as const, entries: null, fetched_at: readAt };
+        if (j.status === 'blocked' || j.status === 'not_blocked') {
+          const listing: Listing | undefined = j.block
+            ? { feed: id, name: m.name, url: m.url, kind: 'protective_dns_block', summary: j.block.summary, details: { match: 'dns_block', host, ...j.block.details } }
+            : undefined;
+          recordHost({ ...base, status: 'ok' }, j.status === 'blocked' ? 'listed' : 'not_listed', j.value, listing);
+        } else {
+          const err = j.value.replace(/^unavailable: /, '');
+          recordHost({ ...base, status: 'unavailable', error: err }, 'unavailable', j.value);
+        }
+      }
+    }
+
+    // 3. Phishing.Database ACTIVE phishing domains: the host and each parent domain.
+    {
+      const m = LISTS.pd_domains;
+      const snap = snaps.pd_domains;
+      const feed = listFeed('pd_domains', snap, 'phishing_domain_list');
+      if (feed.status !== 'ok') recordHost(feed, 'unavailable', `unavailable: ${feed.error}`);
+      else {
+        const data = snap!.data as DomainListData;
+        const matches = hostType === 'other' ? [] : domainListMatches(data, host, hostType);
+        const real = matches.find((x) => !x.shared);
+        for (const x of matches.filter((x) => x.shared)) {
+          observations.push(`The ${m.name} list includes ${x.listed}, a shared host where many unrelated people publish; that entry is about some tenant's content there and is not counted as a listing of ${host}.`);
+        }
+        if (real) {
+          const where = real.match === 'exact' ? `lists ${host}` : `lists ${real.listed}, the parent domain of ${host},`;
+          recordHost(feed, 'listed', `listed: ${real.match === 'exact' ? host : `parent domain ${real.listed}`}`, {
+            feed: m.id, name: m.name, url: m.url, kind: 'phishing_domain',
+            summary: `the ${m.name} list (${m.url}) ${where} as an active phishing domain`,
+            details: { match: real.match, host, listed: real.listed },
+          });
+        } else {
+          recordHost(feed, 'not_listed', `not listed (${data.set.size} domains${data.origin ? `, read from ${data.origin}` : ''}${matches.length ? '; only a shared-host entry matched, see the answer' : ''})`);
+        }
+      }
+    }
+
+    // 4. Phishing.Database ACTIVE phishing links: the exact URL (scheme ignored), then URLs on the host.
+    {
+      const m = LISTS.pd_links;
+      const snap = snaps.pd_links;
+      const feed = listFeed('pd_links', snap, 'phishing_url_list');
+      if (feed.status !== 'ok') recordHost(feed, 'unavailable', `unavailable: ${feed.error}`);
+      else {
+        const data = snap!.data as LinkListData;
+        const exact = type === 'url' ? data.byKey.get(value.replace(/^https?:\/\//, '')) : undefined;
+        const onHost = data.hosts.get(host) ?? [];
+        const shared = isSharedHost(host);
+        const counts = `${data.byKey.size} URLs on ${data.hosts.size} hosts${data.origin ? `, read from ${data.origin}` : ''}`;
+        if (exact) {
+          recordHost(feed, 'listed', 'listed: this exact URL', {
+            feed: m.id, name: m.name, url: m.url, kind: 'phishing_url',
+            summary: `the ${m.name} list (${m.url}) lists this exact URL as an active phishing page`,
+            details: { match: 'exact_url', host, listed_url: exact, urls_on_host: onHost.length },
+          });
+        } else if (onHost.length && !shared) {
+          recordHost(feed, 'listed', `listed: ${plural(onHost.length, 'phishing URL')} on this host${type === 'url' ? ' (this exact URL not listed)' : ''}`, {
+            feed: m.id, name: m.name, url: m.url, kind: 'phishing_host',
+            summary: `the ${m.name} list (${m.url}) lists ${plural(onHost.length, 'active phishing URL')} on ${host}: ${sampleUrls(onHost, 3)}${type === 'url' ? '; this exact URL is not among them' : ''}`,
+            details: { match: 'host', host, urls_on_host: onHost.length, sample: onHost.slice(0, 3) },
+          });
+        } else {
+          if (onHost.length) {
+            observations.push(`The ${m.name} list has ${plural(onHost.length, 'phishing URL')} on ${host}, a shared host where many unrelated people publish; ${type === 'url' ? 'this exact URL is not among them, so they are' : 'those are other tenants\' pages and are'} not counted as a listing of ${type === 'url' ? 'this URL' : host}.`);
+          }
+          recordHost(feed, 'not_listed', `not listed (${counts})${onHost.length ? `; ${plural(onHost.length, 'URL')} of other tenants on this shared host, see the answer` : ''}`);
+        }
+      }
+    }
+
     for (const id of plan.unavailable) recordUnavailable(id);
-    if (checked === 0) throw new LiveUpstreamError(`none of the feeds that index ${type === 'domain' ? 'domains' : 'URLs'} could be read: ${failures.join('; ')}`);
+    if (checked === 0) throw new LiveUpstreamError(`none of the sources that index ${type === 'domain' ? 'domains' : 'URLs'} could be read: ${failures.join('; ')}`);
     const malicious = listings.length > 0;
     const unavailSentence = unavailableSentence(plan.unavailable);
     const failSentence = failedSentence(feeds, plan.unavailable);
-    const what = type === 'url' ? 'URL' : 'domain';
-    const tenantUrls = tenantMatches.reduce((n, m) => n + m.urls.length, 0);
-    const tenantSentence = tenantMatches.length
-      ? ` OpenPhish does list ${plural(tenantUrls, 'live phishing URL')} on ${plural(tenantMatches.length, 'subdomain')} of ${host} (${sampleUrls(tenantMatches.map((m) => m.listed_host), 3)}); those subdomains are separate tenant sites on a shared-hosting suffix, so they are not a listing of ${host} itself.`
+    const obsSentence = observations.length ? ` ${observations.join(' ')}` : '';
+    const dnsSentence = hostType === 'domain'
+      ? resolves === false ? ` ${host} does not resolve (NXDOMAIN at both unfiltered resolvers), so protective DNS has nothing to block; that is a fact about the name, not a threat finding.` : ''
+      : ' Protective DNS was not queried because the host is an IP address, not a domain name.';
+    const hostNote = type === 'url'
+      ? ` The DNS and domain checks judge the host ${host}; a malicious page at another path on a legitimate host is caught only if that exact URL is on the Phishing.Database links list.`
       : '';
-    const answer = malicious
-      ? `${value} is reported as malicious in the ${plural(checked, 'feed')} checked: ${listings.map((l) => l.summary).join('; ')}.${unavailSentence}${failSentence} A listing is the feed's claim about the ${what}; it is not an independent confirmation that the site is malicious today.`
-      : `${value} is not reported as malicious in the ${plural(checked, 'feed')} checked (${joinAnd(checkedNames)}${s ? `: ${plural(s.entries ?? 0, 'URL')} on ${s.hosts ?? '?'} hosts` : ''}).${tenantSentence}${unavailSentence}${failSentence} Not being listed is not a statement that the ${what} is safe.`;
-    const kind = malicious ? String(listings[0]!.details.match) : '';
-    const brief = malicious
-      ? (kind === 'exact_url' ? 'Malicious: OpenPhish lists this exact phishing URL'
-        : kind === 'subdomain_of_listed' ? 'Malicious: OpenPhish lists phishing URLs on its parent domain'
-        : kind === 'listed_subdomain' ? 'Malicious: OpenPhish lists phishing URLs on a subdomain'
-        : 'Malicious: OpenPhish lists phishing URLs on this host')
-      : tenantMatches.length
-        ? `Not listed itself; OpenPhish lists ${plural(tenantUrls, 'phishing URL')} on subdomains`
-        : `Not reported in OpenPhish (${plural(checked, 'feed')} checked)`;
+    let answer: string;
+    let brief: string;
+    if (malicious) {
+      answer = `${value} is reported as malicious in ${listings.length} of the ${plural(checked, 'source')} checked: ${listings.map((l) => l.summary).join('; ')}.`
+        + (notListedNames.length ? ` The other ${plural(notListedNames.length, 'source')} checked did not list it: ${joinAnd(notListedNames)}.` : '')
+        + `${dnsSentence}${obsSentence}${unavailSentence}${failSentence} A protective-DNS block or a list entry is that source's own membership test for the ${what}, made from its threat data; it is not an independent confirmation that the site is malicious today, nor a verdict on whoever owns the ${type === 'url' ? 'host' : 'domain'}.`;
+      const dnsBlocks = listings.filter((l) => l.kind === 'protective_dns_block');
+      const first = listings[0]!;
+      if (dnsBlocks.length === listings.length) {
+        brief = dnsBlocks.length === 2 ? 'Malicious: Quad9 and Cloudflare protective DNS block this domain' : `Malicious: ${first.feed === 'quad9' ? 'Quad9' : 'Cloudflare'} protective DNS blocks this domain`;
+      } else if (listings.length === 1 && first.kind === 'phishing_url') brief = 'Malicious: Phishing.Database lists this exact phishing URL';
+      else if (listings.length === 1 && first.kind === 'phishing_domain') brief = first.details.match === 'exact' ? 'Malicious: Phishing.Database lists it as an active phishing domain' : 'Malicious: Phishing.Database lists its parent domain as phishing';
+      else if (listings.length === 1 && first.kind === 'phishing_host') brief = 'Malicious: Phishing.Database lists phishing URLs on this host';
+      else brief = `Malicious: flagged by ${listings.length} of ${plural(checked, 'source')} checked`;
+    } else {
+      answer = `${value} is not reported as malicious in the ${plural(checked, 'source')} checked (${joinAnd(checkedNames)}).${dnsSentence}${obsSentence}${hostNote}${unavailSentence}${failSentence} Not being listed is not a statement that the ${what} is safe.`;
+      brief = `Not reported in ${plural(checked, 'source')} checked`;
+    }
     return {
       answer, brief: capBrief(brief), indicator: value, input: parsed.raw, type, malicious, tor_exit: null,
       feeds_checked: checked, feeds_unavailable: feeds.filter((f) => f.status === 'unavailable').length,
       listings, sources, feeds,
-      method: `Type: ${type}. Lookup: ${type === 'url' ? 'exact normalised URL match, then host match' : 'host match (the host itself, parent domains, and listed subdomains)'} against the OpenPhish public phishing feed (${FEED_META.openphish.url}), fetched on demand and cached 30 min with User-Agent "${UA}"; a feed that fails is listed as unavailable and never as not listed. Subdomains of a shared-hosting suffix (e.g. vercel.app, github.io, pages.dev) are separate tenant sites: a listed subdomain is reported but does not make the suffix itself malicious. OpenPhish's Terms of Use restrict the public feed to personal, academic or independent research use and require written consent for commercial use.`,
+      method: `Type: ${type}. Lookup: protective DNS, an A query for the host over DNS over HTTPS (RFC 8484 wire format) to Quad9's threat-blocking resolver (dns.quad9.net, blocks with NXDOMAIN, asked over HTTP/2) and its unfiltered twin (dns10.quad9.net), and to Cloudflare's malware-blocking resolver (security.cloudflare-dns.com, blocks with 0.0.0.0) and its unfiltered twin (cloudflare-dns.com); a block counts only when the unfiltered twin resolves the name, so a domain that does not exist is not a block; answers cached 5 min; not queried for an IP-address host.`
+        + ` Lists: the host and each parent domain against the Phishing.Database ACTIVE phishing-domains list; ${type === 'url' ? 'the exact normalised URL (scheme ignored), then the host' : 'URLs listed on the host'} against its ACTIVE phishing-links list (${PD_TERMS}; read from the repository on GitHub, or the project's phish.co.za server when GitHub fails; cached 60 min).`
+        + ` On shared hosts (hosting suffixes such as vercel.app or github.io, IPFS gateways, user-file hosts) an entry for the shared host itself, or other tenants' URLs on it, is reported in the answer and not counted. A source that fails is listed as unavailable and never as not listed. Requests carry User-Agent "${UA}".`,
       read_at: readAt,
     };
   }
@@ -1156,14 +1205,6 @@ function unavailableSentence(ids: UnavailableFeedId[]): string {
   return ` Not checked: ${joinAnd(ids.map((id) => UNAVAILABLE[id].name))}: abuse.ch file exports require an Auth-Key since 21 Oct 2026.`;
 }
 
-function describeHostMatch(m: HostMatch, host: string, feedLabel: string): string {
-  const urls = sampleUrls(m.urls, 3);
-  const count = plural(m.urls.length, 'live phishing URL');
-  if (m.match === 'exact') return `${feedLabel} (${FEED_META.openphish.url}) lists ${count} on this host: ${urls}`;
-  if (m.match === 'subdomain_of_listed') return `${feedLabel} (${FEED_META.openphish.url}) lists ${count} on ${m.listed_host}, the parent domain of the queried host ${host}: ${urls}`;
-  return `${feedLabel} (${FEED_META.openphish.url}) lists ${count} on ${m.listed_host}, a subdomain of the queried domain ${host}: ${urls}`;
-}
-
 // ---------------------------------------------------------------------------
 // The handler
 // ---------------------------------------------------------------------------
@@ -1184,9 +1225,18 @@ export async function threatIndicator(input: ThreatInput | string | null | undef
   else raw = undefined;
   const parsed = parseIndicator(raw);
   const plan = planFor(parsed);
-  const loaded = await Promise.all(plan.ids.map((id) => snapshot(id)));
   const snaps: Record<string, FeedSnapshot> = {};
+  let dns: Partial<Record<ResolverId, DnsResult>> = {};
+  if (plan.host) {
+    const host = parsed.host!;
+    const isDomainHost = !ipv4ToBytes(host) && normalizeDomain(host) === host;
+    const [d, pdDomains, pdLinks] = await Promise.all([isDomainHost ? queryAllResolvers(host) : Promise.resolve({}), listSnapshot('pd_domains'), listSnapshot('pd_links')]);
+    dns = d;
+    snaps.pd_domains = pdDomains;
+    snaps.pd_links = pdLinks;
+  }
+  const loaded = await Promise.all(plan.ids.map((id) => snapshot(id)));
   plan.ids.forEach((id, i) => { snaps[id] = loaded[i]!; });
   const readAt = new Date().toISOString();
-  return evaluateThreat(parsed, snaps, readAt);
+  return evaluateThreat(parsed, snaps, readAt, dns);
 }

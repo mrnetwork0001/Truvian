@@ -180,7 +180,7 @@ const ROUTES: Route[] = [
   },
   {
     prefix: 'intel/threat', path: 'indicator', intents: ['THREAT_INTELLIGENCE_INDICATOR'],
-    sources: ['abuse.ch (Feodo Tracker, SSLBL, URLhaus, ThreatFox, MalwareBazaar)', 'Spamhaus DROP', 'OpenPhish', 'CINS Army', 'blocklist.de', 'Emerging Threats', 'Tor exit list', 'CISA KEV'],
+    sources: ['abuse.ch (Feodo Tracker, SSLBL, URLhaus, ThreatFox, MalwareBazaar)', 'Spamhaus DROP', 'Quad9 and Cloudflare protective DNS (vs. unfiltered twins)', 'Phishing.Database ACTIVE phishing domains and links', 'CINS Army', 'blocklist.de', 'Emerging Threats', 'Tor exit list', 'CISA KEV'],
     handle: (i) => threatIndicator(i),
   },
   {

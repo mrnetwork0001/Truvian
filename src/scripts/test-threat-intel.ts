@@ -4,17 +4,25 @@
  *   npx tsx src/scripts/test-threat-intel.ts          offline: parsing, feed parsers, wording and edge cases on synthetic fixtures
  *   LIVE=1 npx tsx src/scripts/test-threat-intel.ts   also against the live feeds (examples picked from the live lists at run time)
  *
- * The offline fixtures below are synthetic (RFC 5737 / RFC 3849 documentation
- * addresses and example.com names); no live feed entry is hardcoded.
+ * The offline feed fixtures below are synthetic (RFC 5737 / RFC 3849
+ * documentation addresses and example.* names); no live feed entry is
+ * hardcoded. Domain and URL tests reuse src/scripts/fixtures/urlscan-dns.json,
+ * raw DoH responses Truvian captured on 2026-12-23 for its own test names
+ * (malware.wicar.org, example.com and a name that does not exist).
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { LiveInputError, LiveUpstreamError } from '../live/common.js';
 import {
-  actorLookupKeys, canonicalIPv6, evaluateThreat, feedSnapshot, normalizeActor, normalizeDomain, normalizeUrl, openPhishHostMatches,
-  parseCidr, parseDropJson, parseFeodoJson, parseIndicator, parseIpList, parseKevJson, parseOpenPhish, parseSslblCsv, parseTorList, refang,
+  actorLookupKeys, canonicalIPv6, evaluateThreat, feedSnapshot, normalizeActor, normalizeDomain, normalizeUrl,
+  parseCidr, parseDropJson, parseFeodoJson, parseIndicator, parseIpList, parseKevJson, parseSslblCsv, parseTorList, planFor, refang,
   threatIndicator,
-  type FeedSnapshot, type IpSetData, type KevData, type OpenPhishData, type ParsedIndicator, type SslblData, type ThreatAnswer,
+  type FeedSnapshot, type IpSetData, type KevData, type ParsedIndicator, type SslblData, type ThreatAnswer,
 } from '../live/threat.js';
+import {
+  isSharedHost, listSnapshot, parseDnsResponse, parseDomainList, parseLinkList,
+  type DnsResult, type DomainListData, type LinkListData, type ResolverId,
+} from '../live/hostintel.js';
 
 let passed = 0;
 const failures: string[] = [];
@@ -47,10 +55,13 @@ const ET_TXT = '# compromised\n192.0.2.10\n192.0.2.11\n';
 const CINS_TXT = '192.0.2.20\n192.0.2.21\n';
 const BLDE_TXT = '# blocklist.de\n192.0.2.30\n192.0.2.31\n';
 const TOR_TXT = '192.0.2.40\n192.0.2.41\n2001:0db8:0000:0000:0000:0000:0000:00aa\n';
-const OPENPHISH_TXT = [
+const PD_DOMAINS_TXT = ['phish.example.com', 'bad-parent.example', 'tenant1.vercel.app', 'dweb.link', 'sites.google.com', ''].join('\n');
+const PD_LINKS_TXT = [
   'http://phish.example.com/login',
-  'https://www.phish.example.com/verify?id=1',
-  'http://other.example.com/x',
+  'http://listed-host.example.net/verify/account.php',
+  'http://listed-host.example.net/other',
+  'https://sites.google.com/view/some-tenant-page',
+  'http://203.0.113.50/login',
   'not a url',
 ].join('\n');
 const SSLBL_CSV = [
@@ -70,6 +81,22 @@ const KEV_JSON = JSON.stringify({
 });
 
 const READ_AT = '2026-12-23T00:00:00.000Z';
+const DNS_FIXTURE = JSON.parse(readFileSync(new URL('./fixtures/urlscan-dns.json', import.meta.url), 'utf8')) as { responses: Record<string, Record<ResolverId, string>> };
+
+/** The four resolvers' captured DoH answers for one of Truvian's test names. */
+function capturedDns(name: string): Partial<Record<ResolverId, DnsResult>> {
+  const r = DNS_FIXTURE.responses[name];
+  if (!r) throw new Error(`no captured DNS for ${name}`);
+  const out: Partial<Record<ResolverId, DnsResult>> = {};
+  for (const [id, hex] of Object.entries(r)) out[id as ResolverId] = parseDnsResponse(Buffer.from(hex, 'hex'));
+  return out;
+}
+
+/** DNS where every resolver resolves the name normally to one address. */
+function plainDns(ip = '192.0.2.80'): Partial<Record<ResolverId, DnsResult>> {
+  const a = { rcode: 0, addresses: [ip], cname: [] };
+  return { quad9: a, quad9_unfiltered: a, cloudflare_security: a, cloudflare: a };
+}
 
 function buildSnaps(overrides: Record<string, FeedSnapshot | undefined> = {}): Record<string, FeedSnapshot | undefined> {
   const ok = (id: string, parsed: { data: unknown; entries: number; hosts?: number }): FeedSnapshot => ({
@@ -83,7 +110,8 @@ function buildSnaps(overrides: Record<string, FeedSnapshot | undefined> = {}): R
     cins: ok('cins', parseIpList(CINS_TXT)),
     blocklistde: ok('blocklistde', parseIpList(BLDE_TXT)),
     tor_exit: ok('tor_exit', parseTorList(TOR_TXT)),
-    openphish: ok('openphish', parseOpenPhish(OPENPHISH_TXT)),
+    pd_domains: ok('pd_domains', parseDomainList(PD_DOMAINS_TXT)),
+    pd_links: ok('pd_links', parseLinkList(PD_LINKS_TXT)),
     sslbl_cert: ok('sslbl_cert', parseSslblCsv(SSLBL_CSV)),
     cisa_kev: ok('cisa_kev', parseKevJson(KEV_JSON)),
   };
@@ -91,8 +119,11 @@ function buildSnaps(overrides: Record<string, FeedSnapshot | undefined> = {}): R
   return snaps;
 }
 
-function ev(input: string, overrides: Record<string, FeedSnapshot | undefined> = {}): ThreatAnswer {
-  return evaluateThreat(parseIndicator(input), buildSnaps(overrides), READ_AT);
+/** Domains and URLs get DNS where every resolver answers normally unless `dns` is given. */
+function ev(input: string, overrides: Record<string, FeedSnapshot | undefined> = {}, dns?: Partial<Record<ResolverId, DnsResult>>): ThreatAnswer {
+  const parsed = parseIndicator(input);
+  const domainHost = (parsed.type === 'domain' || parsed.type === 'url') && normalizeDomain(parsed.host!) === parsed.host;
+  return evaluateThreat(parsed, buildSnaps(overrides), READ_AT, dns ?? (domainHost ? plainDns() : {}));
 }
 
 function unavailableSnap(id: string, error = 'HTTP 503'): FeedSnapshot {
@@ -112,7 +143,11 @@ function commonChecks(a: ThreatAnswer, label: string) {
   }
   for (const f of a.feeds) {
     assert.ok(f.name && f.url && f.id, `${label}: feed missing fields`);
-    if (f.status === 'ok') {
+    if (f.status === 'ok' && f.kind === 'protective_dns') {
+      // A resolver is a live query, not a list: no entry count.
+      assert.equal(f.entries, null);
+      assert.equal(typeof f.fetched_at, 'string');
+    } else if (f.status === 'ok') {
       assert.equal(typeof f.entries, 'number');
       assert.equal(typeof f.fetched_at, 'string');
       assert.ok((f.entries ?? 0) > 0);
@@ -123,6 +158,9 @@ function commonChecks(a: ThreatAnswer, label: string) {
   }
   // Determinism: the same inputs give byte-identical output.
   assert.ok(!/random|Math\.random/.test(a.answer));
+  // OpenPhish was removed on 23 Dec 2026 (its terms require consent for commercial use).
+  assert.ok(!/openphish/i.test(JSON.stringify(a)), `${label}: mentions OpenPhish`);
+  assert.ok(!/verified (clean|safe)/i.test(a.answer), `${label}: says verified`);
 }
 
 // ---------------------------------------------------------------- parsing
@@ -223,10 +261,13 @@ await test('parsers: synthetic feeds', () => {
   assert.ok(tor.data.set.has('192.0.2.40'));
   assert.ok(tor.data.set.has('2001:db8::aa'));
 
-  const op = parseOpenPhish(OPENPHISH_TXT);
-  assert.equal(op.entries, 3);
-  assert.equal(op.hosts, 3);
-  assert.ok(op.data.hosts.get('phish.example.com')!.includes('http://phish.example.com/login'));
+  const pdd = parseDomainList(PD_DOMAINS_TXT);
+  assert.equal(pdd.entries, 5);
+  assert.ok(pdd.data.set.has('bad-parent.example'));
+  const pdl = parseLinkList(PD_LINKS_TXT);
+  assert.equal(pdl.entries, 5);
+  assert.equal(pdl.hosts, 4);
+  assert.deepEqual(pdl.data.hosts.get('listed-host.example.net'), ['http://listed-host.example.net/other', 'http://listed-host.example.net/verify/account.php']);
 
   const ssl = parseSslblCsv(SSLBL_CSV);
   assert.equal(ssl.entries, 3);
@@ -246,15 +287,15 @@ await test('parsers: synthetic feeds', () => {
   assert.equal(normalizeActor('PureRAT C&C'), 'purerat');
 });
 
-await test('host matching: exact, parent and listed subdomain', () => {
-  const data = parseOpenPhish(OPENPHISH_TXT).data as OpenPhishData;
-  assert.equal(openPhishHostMatches(data, 'phish.example.com')[0]!.match, 'exact');
-  assert.equal(openPhishHostMatches(data, 'www.phish.example.com')[0]!.match, 'exact');
-  assert.equal(openPhishHostMatches(data, 'sub.phish.example.com')[0]!.match, 'subdomain_of_listed');
-  assert.equal(openPhishHostMatches(data, 'sub.phish.example.com')[0]!.listed_host, 'phish.example.com');
-  const parent = openPhishHostMatches(data, 'example.com');
-  assert.ok(parent.length >= 2 && parent.every((m) => m.match === 'listed_subdomain'));
-  assert.equal(openPhishHostMatches(data, 'clean.example.org').length, 0);
+await test('plan: domains and URLs use the host checks, with URLhaus and ThreatFox not checked', () => {
+  for (const i of ['example.com', 'https://example.com/x']) {
+    const plan = planFor(parseIndicator(i));
+    assert.deepEqual(plan.ids, []);
+    assert.equal(plan.host, true);
+    assert.deepEqual(plan.unavailable, ['urlhaus', 'threatfox']);
+  }
+  assert.equal(planFor(parseIndicator('8.8.8.8')).host, undefined);
+  assert.ok(isSharedHost('vercel.app') && isSharedHost('dweb.link') && !isSharedHost('tenant1.vercel.app'));
 });
 
 // ---------------------------------------------------------------- IPv4 wording and rules
@@ -389,96 +430,162 @@ await test('CIDR input: overlap with DROP', () => {
 
 // ---------------------------------------------------------------- domain / URL
 
-await test('domain listed by OpenPhish (exact host)', () => {
-  const a = ev('phish.example.com');
-  commonChecks(a, 'domain');
+await test('domain: Quad9 and Cloudflare protective DNS block malware.wicar.org (captured DoH)', () => {
+  const a = ev('malware.wicar.org', {}, capturedDns('malware.wicar.org'));
+  commonChecks(a, 'wicar');
+  assert.equal(a.type, 'domain');
   assert.equal(a.malicious, true);
-  assert.equal(a.listings[0]!.feed, 'openphish');
-  assert.equal(a.listings[0]!.details.match, 'exact');
-  assert.equal(a.listings[0]!.details.url_count, 1);
-  assert.ok(a.answer.includes('http://phish.example.com/login'));
-  assert.ok(a.answer.includes('https://openphish.com/feed.txt'));
-  assert.ok(a.answer.includes('Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch)'));
-  assert.ok(a.brief.includes('OpenPhish'));
-});
-
-await test('domain parent of a listed host and subdomain of a listed domain', () => {
-  const parent = ev('example.com');
-  assert.equal(parent.malicious, true);
-  assert.equal(parent.listings[0]!.details.match, 'listed_subdomain');
-  assert.ok(parent.answer.includes('a subdomain of the queried domain example.com'));
-  const sub = ev('sub.phish.example.com');
-  assert.equal(sub.malicious, true);
-  assert.equal(sub.listings[0]!.details.match, 'subdomain_of_listed');
-  assert.equal(sub.listings[0]!.details.listed_host, 'phish.example.com');
-  assert.ok(sub.answer.includes('the parent domain of the queried host'));
-});
-
-await test('shared-hosting suffix: tenant subdomains are reported, not counted as a listing of the suffix', () => {
-  const shared = parseOpenPhish([
-    OPENPHISH_TXT,
-    'http://tenant1.vercel.app/login',
-    'http://tenant2.vercel.app/x',
-    'http://someone.github.io/spotify-clone',
-    'http://pages.dev/',
-  ].join('\n'));
-  const snap: FeedSnapshot = { id: 'openphish', status: 'ok', fetched_at: READ_AT, last_modified: null, entries: shared.entries, hosts: shared.hosts, data: shared.data };
-  const evs = (i: string) => evaluateThreat(parseIndicator(i), buildSnaps({ openphish: snap }), READ_AT);
-  const suffix = evs('vercel.app');
-  commonChecks(suffix, 'suffix');
-  assert.equal(suffix.malicious, false);
-  assert.equal(suffix.listings.length, 0);
-  assert.equal(suffix.brief, 'Not listed itself; OpenPhish lists 2 phishing URLs on subdomains');
-  assert.ok(suffix.answer.includes('list 2 live phishing URLs on 2 subdomains of vercel.app'));
-  assert.ok(suffix.answer.includes('separate tenant sites on a shared-hosting suffix'));
-  assert.ok(suffix.answer.includes('not a listing of vercel.app itself'));
-  assert.ok(suffix.sources[0]!.value.includes('shared-hosting suffix'));
-  assert.equal(suffix.sources[0]!.status, 'not_listed');
-  // The tenant subdomain itself is listed.
-  const tenant = evs('tenant1.vercel.app');
-  assert.equal(tenant.malicious, true);
-  assert.equal(tenant.brief, 'Malicious: OpenPhish lists phishing URLs on this host');
-  // A URL whose host is the suffix itself is not a listing of the suffix either.
-  const url = evs('http://vercel.app/other');
-  assert.equal(url.malicious, false);
-  assert.ok(url.answer.includes('not a listing of vercel.app itself'));
-  // The suffix itself listed in the feed is a direct match.
-  assert.equal(evs('pages.dev').malicious, true);
-  assert.equal(evs('pages.dev').listings[0]!.details.match, 'exact');
-  // A registrable parent (not a shared suffix) keeps the subdomain match, with an accurate brief.
-  const parent = evs('example.com');
-  assert.equal(parent.malicious, true);
-  assert.ok(parent.brief.includes('on a subdomain'));
-  const sub = evs('sub.phish.example.com');
-  assert.ok(sub.brief.includes('its parent domain'));
-});
-
-await test('domain not listed: false and narrow-coverage caveat', () => {
-  const a = ev('clean.example.org');
-  commonChecks(a, 'domain-clean');
-  assert.equal(a.malicious, false);
-  assert.equal(a.feeds_checked, 1);
+  assert.equal(a.tor_exit, null);
+  assert.deepEqual(a.listings.map((l) => l.feed), ['quad9', 'cloudflare_security']);
+  assert.ok(a.listings.every((l) => l.kind === 'protective_dns_block' && l.details.match === 'dns_block'));
+  assert.equal(a.listings[0]!.details.answer, 'NXDOMAIN');
+  assert.equal(a.listings[1]!.details.answer, '0.0.0.0');
+  assert.equal(a.brief, 'Malicious: Quad9 and Cloudflare protective DNS block this domain');
+  assert.equal(a.feeds_checked, 4);
   assert.equal(a.feeds_unavailable, 2);
-  assert.ok(a.answer.startsWith('clean.example.org is not reported as malicious in the 1 feed checked'));
-  assert.ok(a.answer.includes('Not being listed is not a statement that the domain is safe.'));
+  assert.deepEqual(a.feeds.map((f) => f.id), ['quad9', 'cloudflare_security', 'pd_domains', 'pd_links', 'urlhaus', 'threatfox']);
+  assert.deepEqual(a.sources.map((s) => s.status), ['listed', 'listed', 'not_listed', 'not_listed', 'unavailable', 'unavailable']);
+  assert.ok(a.sources[0]!.value.startsWith('blocked: dns.quad9.net answered NXDOMAIN while Quad9 unfiltered resolver (9.9.9.10) resolves it'));
+  assert.equal(a.sources[0]!.url, 'https://dns.quad9.net/dns-query');
+  assert.ok(a.answer.startsWith('malware.wicar.org is reported as malicious in 2 of the 4 sources checked: Quad9 threat-blocking resolver (9.9.9.9): a protective resolver blocks this domain'));
+  assert.ok(a.answer.includes('The other 2 sources checked did not list it: Phishing.Database ACTIVE phishing domains and Phishing.Database ACTIVE phishing links.'));
+  assert.ok(a.answer.includes('Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch)'));
+  assert.ok(a.answer.includes("membership test for the domain"));
+  assert.ok(a.answer.includes('nor a verdict on whoever owns the domain'));
+  assert.ok(a.method.includes('a block counts only when the unfiltered twin resolves the name'));
+  assert.ok(a.method.includes('MIT License'));
 });
 
-await test('URL: exact, host-only and not listed', () => {
-  const exact = ev('http://phish.example.com/login');
+await test('domain: example.com and a name that does not exist (captured DoH) are not reported', () => {
+  const a = ev('example.com', {}, capturedDns('example.com'));
+  commonChecks(a, 'example.com');
+  assert.equal(a.malicious, false);
+  assert.equal(a.brief, 'Not reported in 4 sources checked');
+  assert.ok(a.answer.startsWith('example.com is not reported as malicious in the 4 sources checked (Quad9 threat-blocking resolver (9.9.9.9), '));
+  assert.ok(a.answer.endsWith('Not being listed is not a statement that the domain is safe.'));
+  assert.ok(a.sources[0]!.value.startsWith('not blocked: resolves normally'));
+  const nx = ev('nonexistent-zz-truvian-test.com', {}, capturedDns('nonexistent-zz-truvian-test.com'));
+  commonChecks(nx, 'nxdomain');
+  assert.equal(nx.malicious, false, 'NXDOMAIN at the protective resolver is not a block when the unfiltered twin agrees');
+  assert.equal(nx.sources[0]!.status, 'not_listed');
+  assert.ok(nx.sources[0]!.value.includes('the domain does not exist'));
+  assert.ok(nx.answer.includes('does not resolve (NXDOMAIN at both unfiltered resolvers), so protective DNS has nothing to block'));
+});
+
+await test('domain: Phishing.Database domain list (exact and parent) and links on the host', () => {
+  const a = ev('phish.example.com');
+  commonChecks(a, 'pd-exact');
+  assert.equal(a.malicious, true);
+  assert.deepEqual(a.listings.map((l) => l.kind), ['phishing_domain', 'phishing_host']);
+  assert.equal(a.listings[0]!.details.match, 'exact');
+  assert.ok(a.answer.includes('the Phishing.Database ACTIVE phishing domains list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE) lists phish.example.com as an active phishing domain'));
+  assert.ok(a.answer.includes('lists 1 active phishing URL on phish.example.com: http://phish.example.com/login'));
+  assert.equal(a.brief, 'Malicious: flagged by 2 of 4 sources checked');
+  const parent = ev('sub.bad-parent.example');
+  assert.equal(parent.malicious, true);
+  assert.equal(parent.listings[0]!.details.match, 'parent');
+  assert.equal(parent.listings[0]!.details.listed, 'bad-parent.example');
+  assert.ok(parent.answer.includes('lists bad-parent.example, the parent domain of sub.bad-parent.example, as an active phishing domain'));
+  assert.equal(parent.brief, 'Malicious: Phishing.Database lists its parent domain as phishing');
+  assert.equal(ev('bad-parent.example').brief, 'Malicious: Phishing.Database lists it as an active phishing domain');
+  // A listed domain that no longer resolves stays listed, and the answer says it does not resolve.
+  const gone = ev('bad-parent.example', {}, capturedDns('nonexistent-zz-truvian-test.com'));
+  assert.equal(gone.malicious, true);
+  assert.ok(gone.answer.includes('bad-parent.example does not resolve (NXDOMAIN at both unfiltered resolvers)'));
+  const host = ev('listed-host.example.net');
+  assert.equal(host.malicious, true);
+  assert.equal(host.brief, 'Malicious: Phishing.Database lists phishing URLs on this host');
+  assert.equal(host.listings[0]!.details.urls_on_host, 2);
+  // A listed subdomain does not list its parent: example.com is not flagged by phish.example.com.
+  const up = ev('example.com');
+  assert.equal(up.malicious, false);
+  const clean = ev('clean.example.org');
+  assert.equal(clean.malicious, false);
+  assert.equal(clean.feeds_checked, 4);
+  assert.equal(clean.feeds_unavailable, 2);
+});
+
+await test('URL: exact listed URL, other path on a listed host, DNS block of the host, IP host', () => {
+  const exact = ev('http://listed-host.example.net/verify/account.php');
   commonChecks(exact, 'url-exact');
   assert.equal(exact.type, 'url');
   assert.equal(exact.malicious, true);
+  assert.equal(exact.listings.length, 1);
   assert.equal(exact.listings[0]!.details.match, 'exact_url');
-  assert.ok(exact.brief.includes('exact'));
-  // Same host, a URL that is not on the feed: the host is listed, the exact URL is not.
-  const hostOnly = ev('http://phish.example.com/some-other-path');
-  assert.equal(hostOnly.malicious, true);
-  assert.equal(hostOnly.listings[0]!.details.match, 'host_only');
-  assert.ok(hostOnly.answer.includes('this exact URL is not among the listed URLs on phish.example.com'));
-  // Case and default port are normalised.
-  assert.equal(ev('HTTP://PHISH.EXAMPLE.COM:80/login').listings[0]!.details.match, 'exact_url');
+  assert.equal(exact.brief, 'Malicious: Phishing.Database lists this exact phishing URL');
+  // Scheme, case and default port are normalised before the exact match.
+  assert.equal(ev('HTTPS://LISTED-HOST.EXAMPLE.NET:443/other').listings[0]!.details.match, 'exact_url');
+  const other = ev('http://listed-host.example.net/new');
+  assert.equal(other.malicious, true);
+  assert.equal(other.listings[0]!.kind, 'phishing_host');
+  assert.ok(other.answer.includes('this exact URL is not among them'));
+  assert.ok(other.sources.find((s) => s.name.endsWith('links'))!.value.includes('(this exact URL not listed)'));
+  const dns = ev('https://malware.wicar.org/data/eicar.com', {}, capturedDns('malware.wicar.org'));
+  assert.equal(dns.malicious, true);
+  assert.equal(dns.brief, 'Malicious: Quad9 and Cloudflare protective DNS block this domain');
+  assert.ok(dns.answer.includes('membership test for the URL'));
+  assert.ok(dns.answer.includes('nor a verdict on whoever owns the host'));
   const none = ev('http://clean.example.org/');
+  commonChecks(none, 'url-clean');
   assert.equal(none.malicious, false);
+  assert.ok(none.answer.includes('The DNS and domain checks judge the host clean.example.org'));
+  assert.ok(none.answer.includes('Not being listed is not a statement that the URL is safe.'));
+  // An IP-address host: no DNS query, the two lists only.
+  const ip = ev('http://203.0.113.50/login');
+  commonChecks(ip, 'url-ip');
+  assert.equal(ip.malicious, true);
+  assert.equal(ip.listings[0]!.details.match, 'exact_url');
+  assert.ok(!ip.feeds.some((f) => f.kind === 'protective_dns'));
+  const ipClean = ev('http://203.0.113.99/');
+  assert.equal(ipClean.malicious, false);
+  assert.equal(ipClean.feeds_checked, 2);
+  assert.ok(ipClean.answer.includes('Protective DNS was not queried because the host is an IP address'));
+});
+
+await test('shared hosts: entries for the shared host or other tenants are reported, not counted', () => {
+  const ipfs = ev('dweb.link');
+  commonChecks(ipfs, 'dweb');
+  assert.equal(ipfs.malicious, false);
+  assert.ok(ipfs.answer.includes('includes dweb.link, a shared host where many unrelated people publish'));
+  assert.ok(ipfs.sources.find((s) => s.name.endsWith('domains'))!.value.includes('only a shared-host entry matched'));
+  const google = ev('sites.google.com');
+  assert.equal(google.malicious, false);
+  assert.ok(google.answer.includes("those are other tenants' pages"));
+  const tenantPage = ev('https://sites.google.com/view/some-tenant-page');
+  assert.equal(tenantPage.malicious, true);
+  assert.equal(tenantPage.listings[0]!.details.match, 'exact_url');
+  const otherPage = ev('https://sites.google.com/view/another-page');
+  assert.equal(otherPage.malicious, false);
+  assert.ok(otherPage.answer.includes('this exact URL is not among them, so they are not counted as a listing of this URL'));
+  // A listed tenant of a hosting suffix is flagged; the suffix itself is not.
+  assert.equal(ev('tenant1.vercel.app').malicious, true);
+  assert.equal(ev('login.tenant1.vercel.app').listings[0]!.details.listed, 'tenant1.vercel.app');
+  assert.equal(ev('vercel.app').malicious, false);
+});
+
+await test('domain sources failing: unavailable, inconclusive, and still answered from the rest', () => {
+  const wicar = capturedDns('malware.wicar.org');
+  // Quad9 down; Cloudflare's block still counts.
+  const q9down = ev('malware.wicar.org', {}, { ...wicar, quad9: { error: 'TimeoutError: no answer in 6000 ms' } });
+  commonChecks(q9down, 'quad9-down');
+  assert.equal(q9down.malicious, true);
+  assert.equal(q9down.brief, 'Malicious: Cloudflare protective DNS blocks this domain');
+  assert.equal(q9down.feeds_checked, 3);
+  assert.equal(q9down.feeds_unavailable, 3);
+  assert.ok(q9down.answer.includes('Unavailable and not checked: Quad9 threat-blocking resolver (9.9.9.9): TimeoutError: no answer in 6000 ms.'));
+  assert.equal(q9down.sources[0]!.status, 'unavailable');
+  // Quad9 blocks but its unfiltered twin cannot be read: inconclusive, never a block.
+  const incon = ev('malware.wicar.org', {}, { ...wicar, quad9_unfiltered: { error: 'HTTP 502' } });
+  assert.equal(incon.listings.filter((l) => l.feed === 'quad9').length, 0);
+  assert.equal(incon.sources[0]!.status, 'unavailable');
+  assert.ok(incon.sources[0]!.value.startsWith('inconclusive: dns.quad9.net answered NXDOMAIN, but Quad9 unfiltered resolver (9.9.9.10) could not be read'));
+  // Lists down: DNS alone answers, and the lists are named as unavailable.
+  const listsDown = ev('example.com', { pd_domains: unavailableSnap('pd_domains', 'GitHub: HTTP 403; phish.co.za: HTTP 503'), pd_links: unavailableSnap('pd_links', 'HTTP 503') }, capturedDns('example.com'));
+  commonChecks(listsDown, 'lists-down');
+  assert.equal(listsDown.malicious, false);
+  assert.equal(listsDown.feeds_checked, 2);
+  assert.ok(listsDown.answer.includes('Phishing.Database ACTIVE phishing domains: GitHub: HTTP 403; phish.co.za: HTTP 503'));
+  assert.equal(listsDown.sources[2]!.status, 'unavailable');
 });
 
 // ---------------------------------------------------------------- SHA1, CVE, actor
@@ -589,7 +696,9 @@ await test('all applicable feeds failing: LiveUpstreamError', () => {
     spamhaus_drop_v4: unavailableSnap('spamhaus_drop_v4'), et_compromised: unavailableSnap('et_compromised'),
     cins: unavailableSnap('cins'), blocklistde: unavailableSnap('blocklistde'), tor_exit: unavailableSnap('tor_exit'), feodo: unavailableSnap('feodo'),
   }), LiveUpstreamError);
-  assert.throws(() => ev('clean.example.org', { openphish: unavailableSnap('openphish', 'HTTP 500') }), LiveUpstreamError);
+  const dnsDown: Partial<Record<ResolverId, DnsResult>> = { quad9: { error: 'TimeoutError' }, quad9_unfiltered: { error: 'TimeoutError' }, cloudflare_security: { error: 'HTTP 500' }, cloudflare: { error: 'HTTP 500' } };
+  assert.throws(() => ev('clean.example.org', { pd_domains: unavailableSnap('pd_domains', 'HTTP 500'), pd_links: unavailableSnap('pd_links', 'HTTP 500') }, dnsDown), LiveUpstreamError);
+  assert.throws(() => ev('http://203.0.113.99/', { pd_domains: unavailableSnap('pd_domains'), pd_links: unavailableSnap('pd_links') }), LiveUpstreamError);
   assert.throws(() => ev('CVE-2024-0001', { cisa_kev: unavailableSnap('cisa_kev') }), LiveUpstreamError);
   assert.throws(() => ev('a'.repeat(40), { sslbl_cert: unavailableSnap('sslbl_cert') }), LiveUpstreamError);
   assert.throws(() => ev('QakBot', { feodo: unavailableSnap('feodo'), sslbl_cert: unavailableSnap('sslbl_cert') }), LiveUpstreamError);
@@ -603,15 +712,16 @@ await test('MD5 and SHA256: no keyless feed, LiveUpstreamError that says why', (
 });
 
 await test('determinism: identical inputs give identical JSON', () => {
-  for (const i of ['8.8.8.8', '203.0.113.10', '203.0.114.55', '192.0.2.40', 'phish.example.com', 'QakBot', 'CVE-2026-99999']) {
+  for (const i of ['8.8.8.8', '203.0.113.10', '203.0.114.55', '192.0.2.40', 'phish.example.com', 'http://listed-host.example.net/other', 'QakBot', 'CVE-2026-99999']) {
     const a = JSON.stringify(ev(i));
     const b = JSON.stringify(ev(i));
     assert.equal(a, b, i);
   }
+  assert.equal(JSON.stringify(ev('malware.wicar.org', {}, capturedDns('malware.wicar.org'))), JSON.stringify(ev('malware.wicar.org', {}, capturedDns('malware.wicar.org'))));
 });
 
 await test('brief is at most 80 characters across cases', () => {
-  for (const i of ['8.8.8.8', '203.0.113.10', '203.0.114.55', '192.0.2.40', '192.0.2.10', '192.0.2.20', '192.0.2.30', '2001:db8:1::5', '2001:db8::aa', '203.0.113.128/25', '198.51.100.128/25', 'phish.example.com', 'clean.example.org', 'http://phish.example.com/login', 'http://phish.example.com/x', 'a'.repeat(40), 'd'.repeat(40), 'CVE-2026-99999', 'CVE-2024-0001', 'QakBot', 'Lazarus Group']) {
+  for (const i of ['8.8.8.8', '203.0.113.10', '203.0.114.55', '192.0.2.40', '192.0.2.10', '192.0.2.20', '192.0.2.30', '2001:db8:1::5', '2001:db8::aa', '203.0.113.128/25', '198.51.100.128/25', 'phish.example.com', 'clean.example.org', 'bad-parent.example', 'sub.bad-parent.example', 'listed-host.example.net', 'dweb.link', 'http://phish.example.com/login', 'http://phish.example.com/x', 'http://listed-host.example.net/new', 'http://203.0.113.50/login', 'a'.repeat(40), 'd'.repeat(40), 'CVE-2026-99999', 'CVE-2024-0001', 'QakBot', 'Lazarus Group']) {
     const a = ev(i);
     assert.ok(a.brief.length <= 80, `${i}: ${a.brief.length} ${a.brief}`);
   }
@@ -670,21 +780,47 @@ if (process.env.LIVE === '1') {
     console.log(`  live ${ip} (Tor exit): malicious=${a.malicious} listings=${a.listings.map((l) => l.feed).join(',') || 'none'} brief="${a.brief}"`);
   });
 
-  await test('live: a domain and URL from the OpenPhish feed at run time', async () => {
-    const snap = await feedSnapshot('openphish');
-    assert.equal(snap.status, 'ok', `OpenPhish unavailable: ${snap.error}`);
-    const data = snap.data as OpenPhishData;
-    const host = [...data.hosts.keys()].find((h) => !/^\d+\.\d+\.\d+\.\d+$/.test(h))!;
-    const url = data.hosts.get(host)![0]!;
-    const d = await live(host);
-    assert.equal(d.malicious, true, `${host} not listed: ${JSON.stringify(d.sources)}`);
-    assert.equal(d.listings[0]!.feed, 'openphish');
-    const u = await live(url);
-    assert.equal(u.malicious, true, `${url} not listed`);
-    assert.ok(u.listings[0]!.details.match === 'exact_url' || u.listings[0]!.details.match === 'host_only');
-      assert.ok(d.brief.length <= 80 && u.brief.length <= 80);
-    console.log(`  live ${host}: malicious=${d.malicious} brief="${d.brief}"`);
-    console.log(`  live ${url}: malicious=${u.malicious} match=${String(u.listings[0]!.details.match)} brief="${u.brief}"`);
+  await test("live: the intent's public question keys", async () => {
+    const out: Record<string, ThreatAnswer> = {};
+    for (const key of ['8.8.8.8', '1.1.1.1', '185.220.101.4', 'malware.wicar.org']) {
+      const a = await live(key);
+      out[key] = a;
+      assert.ok(a.brief.length <= 80);
+      console.log(`  live ${key}: malicious=${a.malicious} listings=[${a.listings.map((l) => l.feed).join(', ') || 'none'}] tor_exit=${a.tor_exit} brief="${a.brief}"`);
+    }
+    const w = out['malware.wicar.org']!;
+    assert.equal(w.malicious, true, `malware.wicar.org: ${JSON.stringify(w.sources)}`);
+    assert.ok(w.listings.some((l) => l.feed === 'quad9' || l.feed === 'cloudflare_security'), 'malware.wicar.org should be blocked by protective DNS');
+    assert.ok(!/openphish/i.test(JSON.stringify(w)));
+  });
+
+  await test('live: example.com, and a domain and URL from the Phishing.Database lists at run time', async () => {
+    const ex = await live('example.com');
+    assert.equal(ex.malicious, false, `example.com: ${JSON.stringify(ex.listings)}`);
+    assert.ok(ex.feeds_checked >= 3, `example.com: only ${ex.feeds_checked} sources read: ${JSON.stringify(ex.feeds.filter((f) => f.status !== 'ok'))}`);
+    console.log(`  live example.com: malicious=${ex.malicious} checked=${ex.feeds_checked} brief="${ex.brief}"`);
+    const dom = await listSnapshot('pd_domains');
+    assert.equal(dom.status, 'ok', `Phishing.Database domains unavailable: ${dom.error}`);
+    const domain = [...(dom.data as DomainListData).set].find((d) => normalizeDomain(d) === d && !isSharedHost(d))!;
+    const d = await live(domain);
+    assert.equal(d.malicious, true, `${domain}: ${JSON.stringify(d.sources)}`);
+    assert.ok(d.listings.some((l) => l.feed === 'pd_domains'));
+    console.log(`  live ${domain} (Phishing.Database domain): malicious=${d.malicious} listings=[${d.listings.map((l) => l.feed).join(', ')}] brief="${d.brief}"`);
+    const links = await listSnapshot('pd_links');
+    assert.equal(links.status, 'ok', `Phishing.Database links unavailable: ${links.error}`);
+    let url: string | undefined;
+    for (const [key, listed] of (links.data as LinkListData).byKey) {
+      try {
+        const p = parseIndicator(listed);
+        if (p.type === 'url' && p.value.replace(/^https?:\/\//, '') === key && !isSharedHost(p.host!)) { url = listed; break; }
+      } catch { /* a listed line that is not a usable indicator: try the next */ }
+    }
+    assert.ok(url, 'no usable URL in the links list');
+    const u = await live(url!);
+    assert.equal(u.malicious, true, `${url}: ${JSON.stringify(u.sources)}`);
+    assert.ok(u.listings.some((l) => l.details.match === 'exact_url'));
+    assert.ok(d.brief.length <= 80 && u.brief.length <= 80);
+    console.log(`  live ${url} (Phishing.Database link): malicious=${u.malicious} listings=[${u.listings.map((l) => l.feed).join(', ')}] brief="${u.brief}"`);
   });
 
   await test('live: a KEV CVE at run time and a non-KEV CVE', async () => {

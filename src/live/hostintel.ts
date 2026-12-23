@@ -87,7 +87,7 @@ export function normalizeUrl(input: string): NormalizedUrl | null {
  * someone.vercel.app) is not a listing of the suffix itself (vercel.app), so
  * matches on subdomains of these are reported as an observation and do not
  * make the queried suffix malicious. Partial list: shared-hosting platforms
- * seen in the OpenPhish feed on 2026-12-23 plus common country-code
+ * seen in public phishing feeds on 2026-12-23 plus common country-code
  * second-level suffixes (where the registrable domain is one label further left).
  */
 const SHARED_HOSTING_SUFFIXES = new Set<string>([
@@ -400,7 +400,7 @@ export function listSnapshot(id: ListId, opts: { maxAgeMs?: number } = {}): Prom
 /**
  * Hosts where many unrelated people publish under one name (IPFS gateways,
  * user-file hosts, publishing platforms), seen as whole-host entries in the
- * Phishing.Database lists on 2026-12-23, in addition to threat.ts's
+ * Phishing.Database lists on 2026-12-23, in addition to the
  * shared-hosting suffixes. A listing of one of these hosts, or of phishing
  * URLs on it, is about one tenant's content: it is reported as an
  * observation and does not flag every page on the host.
