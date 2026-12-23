@@ -5,6 +5,9 @@
  *   LIVE=1 npx tsx src/scripts/test-live.ts   also every endpoint against the live sources
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { marketStatus, parseAsxCode } from '../live/asx.js';
 import { parseValidator } from '../live/beacon.js';
 import { LiveInputError, median, robustMedian } from '../live/common.js';
 import { parseSymbol } from '../live/crypto.js';
@@ -150,6 +153,35 @@ await test('money strings', () => {
   assert.equal(words(640004000000), '640.00 billion');
 });
 
+await test('ASX codes and names', () => {
+  for (const raw of ['BHP', 'ASX:BHP', 'asx: bhp', 'BHP.AX', 'bhp.au', 'BHP AU', '$BHP', 'BHP Group Limited (ASX:BHP)', 'BHP Group (BHP)']) {
+    assert.deepEqual(parseAsxCode(raw), { code: 'BHP', name: null, index: null }, raw);
+  }
+  // Lower-case or longer words may be a code or a name: both are tried.
+  assert.deepEqual(parseAsxCode('wow'), { code: 'WOW', name: 'wow', index: null });
+  assert.deepEqual(parseAsxCode('QANTAS'), { code: 'QANTAS', name: 'QANTAS', index: null });
+  assert.deepEqual(parseAsxCode('Woolworths'), { code: null, name: 'Woolworths', index: null });
+  assert.deepEqual(parseAsxCode('BHP Group shares'), { code: null, name: 'BHP Group', index: null });
+  for (const raw of ['XJO', '^AXJO', 'S&P/ASX 200', 'asx200']) assert.equal(parseAsxCode(raw).index, 'XJO', raw);
+  for (const raw of ['', '1234', 'x'.repeat(81)]) assert.throws(() => parseAsxCode(raw), LiveInputError, raw);
+});
+
+await test('ASX market status by the Sydney clock and trading calendar', () => {
+  const at = (iso: string) => marketStatus(new Date(iso)).status;
+  assert.equal(at('2026-12-23T01:00:00Z'), 'open');      // Wed 12:00 AEDT
+  assert.equal(at('2026-12-22T22:30:00Z'), 'pre-open');  // Wed 09:30 AEDT
+  assert.equal(at('2026-12-23T05:05:00Z'), 'closing');   // Wed 16:05 AEDT, closing auction
+  assert.equal(at('2026-12-23T06:00:00Z'), 'closed');    // Wed 17:00 AEDT
+  assert.equal(at('2026-12-24T03:00:00Z'), 'open');      // Thu 24 Dec 14:00 AEDT, early close at 14:10
+  assert.equal(at('2026-12-24T03:15:00Z'), 'closed');    // Thu 24 Dec 14:15 AEDT
+  assert.equal(at('2026-12-25T01:00:00Z'), 'closed');    // Christmas Day
+  assert.equal(at('2026-12-28T01:00:00Z'), 'closed');    // Boxing Day holiday, observed Monday
+  assert.equal(at('2026-12-26T01:00:00Z'), 'closed');    // Saturday
+  assert.equal(at('2026-12-29T01:00:00Z'), 'open');      // Tue 29 Dec 12:00 AEDT
+  assert.equal(at('2027-06-14T02:00:00Z'), 'closed');    // King's Birthday, 12:00 AEST
+  assert.equal(at('2027-06-15T02:00:00Z'), 'open');      // 12:00 AEST (UTC+10 in winter)
+});
+
 await test('median and outlier guard', () => {
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([4, 1, 3, 2]), 2.5);
@@ -168,12 +200,32 @@ await test('health lists every miner', async () => {
   const res = await app.inject({ method: 'GET', url: '/health' });
   assert.equal(res.statusCode, 200);
   const d = res.json();
-  assert.equal(d.miners.length, 13);
+  const endpoints = d.miners.map((m: { endpoint: string }) => m.endpoint);
+  for (const e of ['/fx/rate', '/crypto/price', '/stock/price', '/gas/price', '/holders/count', '/financial/data', '/convert/currency', '/vuln/triage', '/intel/asx/price', '/intel/asx/index', '/intel/asx/reaction']) {
+    assert.ok(endpoints.includes(e), `${e} missing from /health`);
+  }
+  assert.deepEqual(d.miners.find((m: { endpoint: string }) => m.endpoint === '/intel/asx/price').intents, ['STOCK_PRICE_ASX_EQUITY']);
+  const asx = (await app.inject({ method: 'GET', url: '/intel/asx/health' })).json();
+  assert.equal(asx.ok, true);
+  assert.equal(asx.endpoints.length, 3);
+});
+
+await test('the app serves the /intel YAML descriptors byte for byte', async () => {
+  const local = readFileSync(new URL('../../telegraph/truvian-asx-price-miner.yaml', import.meta.url));
+  const sha12 = createHash('sha256').update(local).digest('hex').slice(0, 12);
+  const res = await app.inject({ method: 'GET', url: `/intel/yaml/truvian-asx-price-miner-${sha12}.yaml` });
+  assert.equal(res.statusCode, 200, `served copy for sha ${sha12} missing: copy the YAML to telegraph/served/`);
+  assert.match(String(res.headers['content-type']), /yaml/);
+  assert.equal(createHash('sha256').update(res.rawPayload).digest('hex').slice(0, 12), sha12);
+  for (const url of ['/intel/yaml/..%2F..%2F.env', '/intel/yaml/truvian-asx-price-miner-000000000000.yaml', '/intel/yaml/x.yaml']) {
+    assert.equal((await app.inject({ method: 'GET', url })).statusCode, 404, url);
+  }
 });
 
 await test('bad input is a 400 with an answer', async () => {
   for (const url of ['/fx/rate', '/crypto/price?symbol=', '/ipgeo/locate?ip=10.0.0.1', '/beacon/validator?validator_index=x', '/forecast/window?location=Lisbon&window_hours=999', '/onchain/metric?address=0x12&block=1', '/vuln/triage?cve_id=CVE-ABC',
-    "/convert/currency?from_currency=USD&to_currency=EUR&amount=lots", '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=']) {
+    "/convert/currency?from_currency=USD&to_currency=EUR&amount=lots", '/stock/price?ticker=', '/gas/price?chain=bitcoin', '/holders/count?token=0x12&chain=ethereum', '/holders/count?token=ETH&chain=ethereum', '/financial/data?asset=',
+    '/intel/asx/price?ticker=', '/intel/asx/price?ticker=XJO', '/intel/asx/price?ticker=1234', '/intel/asx/index?code=SPX', '/intel/asx/reaction?ticker=WOW&date=2099-01-01', '/intel/asx/reaction?ticker=WOW&date=14%20Dec', '/intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=500']) {
     const res = await app.inject({ method: 'GET', url });
     assert.equal(res.statusCode, 400, `${url} → ${res.statusCode}`);
     assert.match(res.json().answer, /^Not answered/);
@@ -295,6 +347,41 @@ if (process.env.LIVE === '1') {
     const market = await get('/financial/data?asset=total crypto market cap');
     assert.equal(market.asset_type, 'crypto market');
     assert.ok(market.market_cap_usd > btc.market_cap_usd);
+  });
+  await test('live ASX share prices', async () => {
+    for (const t of ['BHP', 'CBA', 'CSL', 'NAB', 'WBC', 'WOW']) {
+      const d = await get(`/intel/asx/price?ticker=${t}`);
+      assert.equal(d.asx_code, t);
+      assert.equal(d.currency, 'AUD');
+      assert.ok(d.price_aud > 1 && d.price_aud < 1000, `${t} ${d.price_aud}`);
+      assert.equal(d.price_aud, d.last_price);
+      assert.ok(d.sources.length >= 3, `${t} only ${d.sources.length} services: ${JSON.stringify(d.missed)}`);
+      assert.ok(['open', 'pre-open', 'closing', 'closed'].includes(d.market_status));
+    }
+    const byName = await get('/intel/asx/price?ticker=Woolworths');
+    assert.equal(byName.asx_code, 'WOW');
+    assert.match(byName.resolved_from, /Woolworths/);
+    const marked = await get(`/intel/asx/price?ticker=${encodeURIComponent('BHP Group Limited (ASX:BHP)')}`);
+    assert.equal(marked.asx_code, 'BHP');
+    const missing = await app.inject({ method: 'GET', url: '/intel/asx/price?ticker=ZZZ' });
+    assert.equal(missing.statusCode, 404, missing.body.slice(0, 200));
+    const idx = await get('/intel/asx/index');
+    assert.ok(idx.level_points > 4000 && idx.level_points < 20000, String(idx.level_points));
+  });
+  await test('live ASX reactions, trading halts included', async () => {
+    // Woolworths after its second intrusion (8 Dec 2026): the 14 Dec close against the 11 Dec close.
+    const wow = await get('/intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=1,5');
+    assert.equal(wow.base.date, '2026-12-11');
+    assert.equal(wow.event_day.date, '2026-12-14');
+    assert.equal(wow.windows[0].return_pct, -4.72);
+    assert.equal(wow.first_trade, null);
+    // Medibank disclosed its cyber incident on 13 Oct 2022 and was in a trading halt that day and the next.
+    const mpl = await get('/intel/asx/reaction?ticker=MPL&date=2022-10-13&windows=1,5,20');
+    assert.equal(mpl.event_day.traded, false);
+    assert.equal(mpl.first_trade.date, '2022-10-17');
+    assert.equal(mpl.first_trade.return_pct, -3.41);
+    assert.ok(mpl.no_trade_days.includes('2022-10-14'));
+    assert.match(mpl.answer, /did not trade on 2022-10-13/);
   });
   await test('live vulnerability triage', async () => {
     const d = await get('/vuln/triage?cve_id=CVE-2021-44228');
