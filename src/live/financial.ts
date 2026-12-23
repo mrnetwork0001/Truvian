@@ -17,7 +17,7 @@
  * crypto asset; words such as "stock", "shares", "Inc" or "Corp" make it a
  * company; otherwise a symbol or name of one of the 500 largest crypto
  * assets (exact match) makes it crypto; otherwise it is a company, found with
- * Nasdaq's symbol search; a smaller crypto asset (CoinGecko's coin search,
+ * Nasdaq's symbol search (Yahoo Finance's search as the fallback); a smaller crypto asset (CoinGecko's coin search,
  * exact match) is the last resort. A name with its symbol in brackets
  * ("Intel Corporation (INTC)", "Litecoin (LTC)") is crypto only when the name
  * is a crypto asset's name; otherwise the bracketed symbol is the ticker.
@@ -361,7 +361,7 @@ export async function financialData(raw: unknown): Promise<FinancialAnswer> {
       } catch (err) {
         if (!(err instanceof LiveNotFoundError) || companyWords) throw err;
         crypto = await searchCrypto(stripped);
-        if (!crypto) throw new LiveNotFoundError(`"${text}" is neither a US-listed company (Nasdaq symbol search) nor a crypto asset (CoinGecko coin search)`);
+        if (!crypto) throw new LiveNotFoundError(`"${text}" is neither a US-listed company (Nasdaq's and Yahoo Finance's symbol searches) nor a crypto asset (CoinGecko coin search)`);
         kind = 'crypto';
       }
     }

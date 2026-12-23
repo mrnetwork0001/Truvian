@@ -12,7 +12,8 @@
  * it, not in it.
  *
  * A company name ("Apple", "microsoft") is resolved to its ticker with
- * Nasdaq's symbol search. Class shares are written with a dot (BRK.B).
+ * Nasdaq's symbol search, or Yahoo Finance's search when Nasdaq finds nothing or
+ * cannot be read. Class shares are written with a dot (BRK.B).
  */
 import {
   BROWSER_UA, LiveInputError, LiveNotFoundError, LiveUpstreamError, TtlCache, gather, getListed, num, postJson, robustMedian, sig,
@@ -52,18 +53,45 @@ export function parseTicker(raw: unknown): { ticker: string | null; name: string
   return { ticker: null, name: s.replace(/\s+/g, ' ') };
 }
 
-const symbolCache = new TtlCache<{ ticker: string; name: string; asset: string } | null>(24 * 3600_000, 2000);
+type Lookup = { ticker: string; name: string; asset: string; by: string };
+const symbolCache = new TtlCache<Lookup | null>(24 * 3600_000, 2000);
 
 /** Nasdaq's symbol search: the listing whose ticker is the text itself, else the first stock or ETF it suggests. */
-export async function lookupTicker(name: string): Promise<{ ticker: string; name: string; asset: string } | null> {
-  const key = name.toLowerCase();
-  if (symbolCache.get(key) !== undefined) return symbolCache.get(key)!;
+async function nasdaqLookup(name: string): Promise<Lookup | null> {
   const d = await getListed(`https://api.nasdaq.com/api/autocomplete/slookup/10?search=${encodeURIComponent(name)}`, { timeoutMs: 6_000, headers: NASDAQ_HEADERS });
   const rows: Array<{ symbol?: string; name?: string; asset?: string }> = Array.isArray(d?.data) ? d.data : [];
   const usable = rows.filter((r) => r.symbol && /^(STOCKS|ETF)$/i.test(String(r.asset ?? '')));
   const exact = usable.find((r) => r.symbol!.toUpperCase() === name.toUpperCase());
   const pick = exact ?? usable[0];
-  const out = pick ? { ticker: pick.symbol!.toUpperCase().replace('/', '.'), name: String(pick.name ?? ''), asset: String(pick.asset ?? '') } : null;
+  return pick ? { ticker: pick.symbol!.toUpperCase().replace('/', '.'), name: String(pick.name ?? ''), asset: String(pick.asset ?? ''), by: "Nasdaq's symbol search" } : null;
+}
+
+/** Yahoo Finance's exchange codes for US listings: Nasdaq (NMS, NGM, NCM, NAS), NYSE (NYQ), NYSE American (ASE), NYSE Arca (PCX), Cboe BZX (BTS). */
+const YAHOO_US = new Set(['NMS', 'NGM', 'NCM', 'NAS', 'NYQ', 'ASE', 'PCX', 'BTS']);
+
+/** Yahoo Finance's search, US-listed stocks and ETFs only (class shares come back as BRK-B). */
+async function yahooLookup(name: string): Promise<Lookup | null> {
+  const d = await getListed(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(name)}&quotesCount=8&newsCount=0`, { timeoutMs: 6_000, headers: { 'User-Agent': 'Truvian intelligence (+https://truvian.xyz)' } });
+  const rows: Array<{ symbol?: string; exchange?: string; quoteType?: string; longname?: string; shortname?: string }> = Array.isArray(d?.quotes) ? d.quotes : [];
+  const usable = rows.filter((r) => YAHOO_US.has(String(r.exchange ?? '')) && /^(EQUITY|ETF)$/i.test(String(r.quoteType ?? '')) && /^[A-Z]{1,5}(?:-[A-Z]{1,2})?$/.test(String(r.symbol ?? '')));
+  const exact = usable.find((r) => r.symbol!.replace('-', '.') === name.toUpperCase());
+  const pick = exact ?? usable[0];
+  return pick ? { ticker: pick.symbol!.replace('-', '.'), name: String(pick.longname ?? pick.shortname ?? ''), asset: /ETF/i.test(String(pick.quoteType)) ? 'ETF' : 'STOCKS', by: "Yahoo Finance's search" } : null;
+}
+
+/** A company name to its US ticker: Nasdaq's symbol search, then Yahoo Finance's when Nasdaq finds nothing or cannot be read. Throws only when neither can be read. */
+export async function lookupTicker(name: string): Promise<Lookup | null> {
+  const key = name.toLowerCase();
+  if (symbolCache.get(key) !== undefined) return symbolCache.get(key)!;
+  const errors: string[] = [];
+  let out: Lookup | null = null;
+  for (const [label, fn] of [["Nasdaq's symbol search", nasdaqLookup], ["Yahoo Finance's search", yahooLookup]] as const) {
+    try {
+      out = await fn(name);
+      if (out) break;
+    } catch (err) { errors.push(`${label}: ${err instanceof Error ? err.message : String(err)}`); }
+  }
+  if (!out && errors.length === 2) throw new Error(errors.join('; '));
   symbolCache.set(key, out);
   return out;
 }
@@ -78,11 +106,11 @@ export async function resolveTicker(raw: unknown): Promise<{ ticker: string; res
   } catch (err) {
     // The symbol search is down: a lower-case ticker ("aapl") can still be read as written.
     if (TICKER.test(name!.toUpperCase())) return { ticker: name!.toUpperCase(), resolvedFrom: null };
-    throw new LiveUpstreamError(`Nasdaq's symbol search could not be read to find "${name}": ${err instanceof Error ? err.message : String(err)}`);
+    throw new LiveUpstreamError(`no symbol search could be read to find "${name}": ${err instanceof Error ? err.message : String(err)}`);
   }
-  if (found) return { ticker: found.ticker, resolvedFrom: `"${name}" resolved to ${found.ticker} (${found.name}) by Nasdaq's symbol search` };
+  if (found) return { ticker: found.ticker, resolvedFrom: `"${name}" resolved to ${found.ticker} (${found.name}) by ${found.by}` };
   if (TICKER.test(name!.toUpperCase())) return { ticker: name!.toUpperCase(), resolvedFrom: null };
-  throw new LiveNotFoundError(`no US listing found for "${name}" (Nasdaq symbol search)`);
+  throw new LiveNotFoundError(`no US listing found for "${name}" (Nasdaq's symbol search and Yahoo Finance's search)`);
 }
 
 interface Quote { value: number; as_of?: string | null; name?: string | null; extended?: number | null; extendedSession?: string | null; status?: string | null }
