@@ -1,0 +1,143 @@
+version: "1"
+kind: miner
+slug: truvian-url-verdict
+protocol: generic
+name: Truvian URL Verdict (protective DNS and phishing lists, safe to visit)
+base_url: https://truth.truvian.xyz/intel/url
+description: >-
+  Whether a URL is safe to visit, with no phishing or malware, from keyless
+  public sources checked on demand: Quad9's threat-blocking resolver and
+  Cloudflare's 1.1.1.1 for Families malware-blocking resolver, each compared
+  with its own unfiltered resolver so that only a real block counts (a
+  domain that does not exist is not a block); the Phishing.Database ACTIVE
+  phishing-domains list (host and parent domains) and ACTIVE phishing-links
+  list (exact URL, then host); and the host's IPv4 addresses against Feodo
+  Tracker's botnet C2 IP blocklist and Spamhaus DROP. The scored field is
+  `safe`: false only when at least one source flags the URL; otherwise true,
+  worded as "no listed threat found in" the sources checked, never as a
+  verification. DNS and domain checks judge the host, so a malicious path on
+  an otherwise legitimate host is caught only when that exact URL is listed;
+  on shared hosts (IPFS gateways, page builders, user-file hosts) only the
+  exact URL counts. Every source's own result and URL is listed; a source
+  that fails is reported as unavailable, never as not flagged. URLhaus (needs
+  an abuse.ch Auth-Key), OpenPhish (terms require consent for commercial use)
+  and Google Safe Browsing (API key, non-commercial use) are listed as not
+  checked. Built for URL_SCAN_VERDICT.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The url may be at most 2048 characters.
+    param: url
+    property: length
+    value_num: 2048
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /verdict
+    external_path: /verdict
+    method: GET
+    intents: [URL_SCAN_VERDICT]
+    description: >-
+      URL_SCAN_VERDICT. Pass ?url= (an http or https URL; a URL without a
+      scheme is read as http://, and defanged forms such as hxxp:// and [.]
+      are accepted). Returns safe (false when at least one source flags the
+      URL: a protective resolver blocks the domain, a phishing list lists the
+      domain, the exact URL or the host, or an address of the host is a
+      listed botnet C2 or inside a Spamhaus DROP netblock), the flags with
+      their sources, observations about shared hosts, the DNS facts
+      (resolves, addresses, CNAMEs), every source's status and URL, and an
+      answer sentence that leads with the verdict. HTTP 400 for something
+      that is not a URL, 502 only when no source at all could be read.
+    params:
+      query:
+        required:
+          - name: url
+            type: string
+            intents: [URL_SCAN_VERDICT]
+            description: >-
+              The URL to check, e.g. https://example.com/path.
+
+input_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      minLength: 1
+      maxLength: 2048
+      description: The URL to check.
+  required: [url]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first ("Yes, safe to visit" or "No, not safe to visit"), then which sources flagged the URL and how, which did not, which could not be read, and which were not checked.
+    brief:
+      type: string
+    safe:
+      type: boolean
+      description: Whether the URL is safe to visit (false only when at least one source flags it).
+    url:
+      type: string
+      description: The normalised URL checked (lowercase scheme and host, default port and fragment dropped).
+    input:
+      type: string
+      description: The URL as given.
+    host:
+      type: string
+    sources_checked:
+      type: integer
+      description: Sources read successfully and applicable to this URL.
+    sources_flagged:
+      type: integer
+    flags:
+      type: array
+      description: Each source that flags the URL, with its kind, a summary sentence and details.
+    observations:
+      type: array
+      description: Facts reported but not counted, such as listings of another tenant on a shared host.
+    dns:
+      type: object
+      description: resolves (true, false, or null when unknown or the host is an IP), the IPv4 addresses and CNAMEs from the unfiltered resolvers.
+    sources:
+      type: array
+      description: Each source with its status (flagged, not_flagged, inconclusive, not_applicable, unavailable, not_checked), value and URL.
+    method:
+      type: string
+    read_at:
+      type: string
+      description: When the answer was formed (UTC).
+  required: [answer, brief, safe, url]
+
+intent_mapping:
+  URL_SCAN_VERDICT:
+    endpoint: /verdict
+    input:
+      url:
+        from: url
+        how: The URL as given.
+    output:
+      safe: { path: safe }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - URL_SCAN_VERDICT

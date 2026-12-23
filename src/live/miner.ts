@@ -20,6 +20,7 @@
  *   GET|POST /intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=1,5,20   share-price reaction (direct)
  *   GET|POST /intel/asx/announcements?company=Woolworths&from=2026-12-01&to=2026-12-31&topic=cyber   ASX announcements (direct)
  *   GET|POST /intel/threat/indicator?indicator=1.2.3.4   THREAT_INTELLIGENCE_INDICATOR
+ *   GET|POST /intel/url/verdict?url=https://example.com/   URL_SCAN_VERDICT
  *   GET|POST /intel/deps/{lookup,vendor,shared,changes}   third-party dependencies seen on public sites (direct)
  *   GET|POST /intel/io/{industry,impact,scenarios}        ABS input-output consequences between industries (direct)
  *   GET|POST /intel/soci/{sectors,classify}               SOCI Act and Cyber Security Act obligations (direct)
@@ -53,6 +54,7 @@ import { ioImpact, ioIndustryQuery, ioScenarios } from './io.js';
 import { newsHeadlines, newsSearch } from './news.js';
 import { sociClassify, sociSectors } from './soci.js';
 import { threatIndicator } from './threat.js';
+import { urlScanVerdict, warmUrlScanFeeds } from './urlscan.js';
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
 import { cryptoPrice } from './crypto.js';
 import { financialData } from './financial.js';
@@ -181,6 +183,11 @@ const ROUTES: Route[] = [
     sources: ['abuse.ch (Feodo Tracker, SSLBL, URLhaus, ThreatFox, MalwareBazaar)', 'Spamhaus DROP', 'OpenPhish', 'CINS Army', 'blocklist.de', 'Emerging Threats', 'Tor exit list', 'CISA KEV'],
     handle: (i) => threatIndicator(i),
   },
+  {
+    prefix: 'intel/url', path: 'verdict', intents: ['URL_SCAN_VERDICT'],
+    sources: ['Quad9 threat-blocking DNS (vs. unfiltered 9.9.9.10)', 'Cloudflare 1.1.1.1 for Families malware-blocking DNS (vs. unfiltered 1.1.1.1)', 'Phishing.Database ACTIVE phishing domains and links', 'Feodo Tracker', 'Spamhaus DROP'],
+    handle: (i) => urlScanVerdict({ url: first(i, 'url', 'link', 'uri', 'query', 'value') }),
+  },
   ...(['lookup', 'vendor', 'shared', 'changes'] as const).map((path) => ({
     prefix: 'intel/deps', path, intents: [] as string[],
     sources: ['live HTTPS fetch of the public site', 'DNS over HTTPS (Cloudflare, Google)', 'TLS certificate', 'dated sweep snapshots of the watchlist'],
@@ -256,6 +263,11 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const app = buildLiveMiner();
   const port = Number(process.env.LIVE_MINER_PORT ?? 8815);
   await app.listen({ port, host: process.env.LIVE_MINER_HOST ?? '127.0.0.1' });
+  // Keep the URL verdict's lists loaded (the phishing-domains list is about 11 MB), so a request
+  // after a start or a TTL expiry does not wait for the download (reloads copies older than 45 min; TTL 60 min).
+  const warm = () => { warmUrlScanFeeds().catch((err) => app.log.error({ err: err instanceof Error ? err.message : String(err) }, 'url verdict feed warm-up failed')); };
+  setTimeout(warm, 5_000).unref();
+  setInterval(warm, 40 * 60_000).unref();
   // Dependency sweeps of the watchlist, so /intel/deps/vendor and /changes read fresh dated snapshots
   // (DEPS_SWEEP_HOURS=0 turns them off). The first runs two minutes after start; one runs at a time.
   const hours = Number(process.env.DEPS_SWEEP_HOURS ?? 6);
