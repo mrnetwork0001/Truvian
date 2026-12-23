@@ -15,19 +15,29 @@
  *   GET|POST /gas/price?chain=ethereum              GAS_PRICE_GENERAL
  *   GET|POST /holders/count?token=USDT&chain=ethereum   TOKEN_HOLDER_COUNT_GENERAL
  *   GET|POST /financial/data?asset=Apple            FINANCIAL_DATA_GENERAL
+ *   GET|POST /intel/asx/price?ticker=BHP             STOCK_PRICE_ASX_EQUITY
+ *   GET|POST /intel/asx/index?code=XJO               S&P/ASX 200 level (direct)
+ *   GET|POST /intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=1,5,20   share-price reaction (direct)
+ *   GET      /intel/yaml/<name>-<sha12>.yaml         the YAML descriptors of the /intel miners
  *   GET      /<prefix>/health, /health
  *
  * Every response leads with `answer`. 400 for an unusable input, 404 for
  * something the sources do not hold, 502 when the sources could not be read.
- * nginx serves each prefix at https://truth.truvian.xyz/<prefix>/.
+ * nginx serves each prefix at https://truth.truvian.xyz/<prefix>/; everything under /intel/
+ * (the Cascade-era miners) goes through one nginx location, and this app serves
+ * their YAML descriptors itself from telegraph/served/ (immutable, hash-named copies).
  *
  *   npx tsx src/live/miner.ts   (port LIVE_MINER_PORT, default 8815)
  */
 import 'dotenv/config';
+import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import Fastify from 'fastify';
 import { CveInputError, CveNotFoundError } from '../cve/lookup.js';
 import { WeatherInputError, WeatherNotFoundError, WeatherUpstreamError } from '../weather/verify.js';
 import { validator } from './beacon.js';
+import { asxIndex, asxPrice, asxReaction } from './asx.js';
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
 import { cryptoPrice } from './crypto.js';
 import { financialData } from './financial.js';
@@ -131,10 +141,30 @@ const ROUTES: Route[] = [
     sources: ['CoinGecko', 'CoinPaprika', 'CoinLore', 'Robinhood fundamentals', 'Webull', 'Nasdaq', 'CNBC', 'TradingView screener'],
     handle: (i) => financialData(first(i, 'asset', 'company', 'token', 'ticker', 'symbol', 'query')),
   },
+  {
+    prefix: 'intel/asx', path: 'price', intents: ['STOCK_PRICE_ASX_EQUITY'],
+    sources: ['ASX market data API (asx.com.au)', 'CNBC quote service', 'TradingView Australian screener', 'Yahoo Finance chart API', 'TradingView and Yahoo Finance search (names)'],
+    handle: (i) => asxPrice({ ticker: first(i, 'ticker', 'symbol', 'code', 'asx_code', 'company', 'stock', 'query') }),
+  },
+  {
+    prefix: 'intel/asx', path: 'index', intents: [],
+    sources: ['ASX market data API (asx.com.au)', 'CNBC quote service', 'Yahoo Finance chart API'],
+    handle: (i) => asxIndex({ code: first(i, 'code', 'index', 'symbol', 'ticker') || 'XJO' }),
+  },
+  {
+    prefix: 'intel/asx', path: 'reaction', intents: [],
+    sources: ['CNBC daily price history', 'Yahoo Finance daily price history', 'ASX market data API (shares on issue)'],
+    handle: (i) => asxReaction({ ticker: first(i, 'ticker', 'symbol', 'code', 'asx_code', 'company'), date: first(i, 'date', 'event_date', 'on'), windows: first(i, 'windows', 'window', 'days'), note: first(i, 'note', 'event') }),
+  },
 ];
+
+/** Hash-named YAML copies served for the /intel miners (telegraph/served/<name>-<sha12>.yaml). */
+const SERVED_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'telegraph', 'served');
+const SERVED_NAME = /^[a-z0-9][a-z0-9-]{2,80}-[0-9a-f]{12}\.yaml$/;
 
 export function buildLiveMiner(opts: { logger?: boolean } = {}) {
   const app = Fastify({ logger: opts.logger ?? true });
+  const byPrefix = new Map<string, Route[]>();
   for (const r of ROUTES) {
     const run = async (input: Input, reply: Reply) => {
       try {
@@ -145,8 +175,24 @@ export function buildLiveMiner(opts: { logger?: boolean } = {}) {
     };
     app.get(`/${r.prefix}/${r.path}`, async (req, reply) => run((req.query ?? {}) as Input, reply));
     app.post(`/${r.prefix}/${r.path}`, async (req, reply) => run({ ...((req.query ?? {}) as Input), ...((req.body ?? {}) as Input) }, reply));
-    app.get(`/${r.prefix}/health`, async () => ({ ok: true, endpoint: `/${r.prefix}/${r.path}`, intents: r.intents, sources: r.sources }));
+    byPrefix.set(r.prefix, [...(byPrefix.get(r.prefix) ?? []), r]);
   }
+  for (const [prefix, rs] of byPrefix) {
+    // One route: the same body as before. Several: each endpoint with its intents and sources.
+    app.get(`/${prefix}/health`, async () => (rs.length === 1
+      ? { ok: true, endpoint: `/${prefix}/${rs[0]!.path}`, intents: rs[0]!.intents, sources: rs[0]!.sources }
+      : { ok: true, endpoints: rs.map((r) => ({ endpoint: `/${prefix}/${r.path}`, intents: r.intents, sources: r.sources })) }));
+  }
+  app.get('/intel/yaml/:file', async (req, reply) => {
+    const file = String((req.params as { file?: string }).file ?? '');
+    if (!SERVED_NAME.test(file)) return reply.status(404).send({ error: 'NOT_FOUND', message: 'no such descriptor' });
+    try {
+      const body = await readFile(join(SERVED_DIR, file));
+      return reply.type('text/yaml; charset=utf-8').send(body);
+    } catch {
+      return reply.status(404).send({ error: 'NOT_FOUND', message: 'no such descriptor' });
+    }
+  });
   app.get('/health', async () => ({ ok: true, miners: ROUTES.map((r) => ({ endpoint: `/${r.prefix}/${r.path}`, intents: r.intents })) }));
   return app;
 }
