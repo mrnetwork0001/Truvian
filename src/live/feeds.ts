@@ -69,10 +69,12 @@ export class FeedCache<Id extends string> {
     private describeError: (id: Id, message: string) => string = (_id, m) => m,
   ) {}
 
-  async snapshot(id: Id): Promise<FeedSnapshot> {
+  /** `maxAgeMs` lowers the TTL for this call (a background refresh uses it to reload before requests see an expired copy). */
+  async snapshot(id: Id, opts: { maxAgeMs?: number } = {}): Promise<FeedSnapshot> {
     const t = this.timing(id);
     const hit = this.snapshots.get(id);
-    if (hit && Date.now() - hit.at < (hit.snap.status === 'ok' ? t.ttlMs : t.failTtlMs)) return hit.snap;
+    const ttl = hit?.snap.status === 'ok' ? Math.min(t.ttlMs, opts.maxAgeMs ?? Infinity) : t.failTtlMs;
+    if (hit && Date.now() - hit.at < ttl) return hit.snap;
     const running = this.inflight.get(id);
     if (running) return running;
     const p = (async (): Promise<FeedSnapshot> => {
