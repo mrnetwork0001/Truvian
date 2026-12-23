@@ -98,8 +98,9 @@ export async function lookupRecord(rawName: string, rawType: string): Promise<Dn
 
   let answer: string;
   if (has_record) {
-    const shown = records.slice(0, 6).join('; ');
-    answer = `Yes. ${name} has ${matching.length} ${record_type} record${matching.length === 1 ? '' : 's'}: ${shown}${matching.length > 6 ? `; and ${matching.length - 6} more` : ''}. Source: ${source}, DNS status ${statusName}.`;
+    // MX, NS, CNAME and PTR data end in the root dot, which already closes the sentence.
+    const list = `${records.slice(0, 6).join('; ')}${matching.length > 6 ? `; and ${matching.length - 6} more` : ''}`;
+    answer = `Yes. ${name} has ${matching.length} ${record_type} record${matching.length === 1 ? '' : 's'}: ${list}${list.endsWith('.') ? '' : '.'} Source: ${source}, DNS status ${statusName}.`;
   } else if (status === 0) {
     answer = `No. ${name} exists (DNS status NOERROR) but has no ${record_type} record. Source: ${source}.`;
   } else {
