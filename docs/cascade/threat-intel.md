@@ -9,6 +9,7 @@ One module, `src/live/threat.ts`, serves one Telegraph miner: it answers whether
 Files:
 
 - `src/live/threat.ts` — the handler, the indicator parser, the feed parsers and the in-memory feed cache.
+- `src/live/hostintel.ts` — the domain and URL checks shared with `URL_SCAN_VERDICT` (protective DNS over DoH and the Phishing.Database lists), with their own cache.
 - `telegraph/truvian-threat-intel-miner.yaml` — the miner descriptor (input `indicator`, scored output `malicious`).
 - `src/scripts/test-threat-intel.ts` — offline tests on synthetic fixtures, and a live smoke suite with `LIVE=1`.
 - `docs/cascade/threat-intel.md` — this document.
@@ -49,7 +50,10 @@ Each feed is downloaded on demand from its public URL with User-Agent `Truvian i
 | `cins` | CINS Army ci-badguys | `https://cinsscore.com/list/ci-badguys.txt` | IPv4 | IPv4 addresses with recent attack activity seen by CINS's network of Sentinel IPS sensors | 30 min |
 | `blocklistde` | blocklist.de all | `https://lists.blocklist.de/lists/all.txt` | IPv4 | IPv4 addresses reported for attacks on SSH, mail, FTP, web and other services; the export page titles `all.txt` "Export all Attacker-IPs from the last 48 Hours" | 30 min |
 | `tor_exit` | Tor exit list (dan.me.uk mirror) | `https://www.dan.me.uk/torlist/?exit` | IPv4, IPv6 (reported separately) | Tor exit relay addresses. **Anonymity infrastructure: reported as a fact, never counted as a malicious listing** | 40 min |
-| `openphish` | OpenPhish public phishing feed | `https://openphish.com/feed.txt` | domain, URL | URLs of live phishing sites; the endpoint redirects (HTTP 302) to `https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt` | 30 min |
+| `quad9` | Quad9 threat-blocking resolver (9.9.9.9) | `https://dns.quad9.net/dns-query` | domain, URL (host) | Not a list: an A query for the host over DNS over HTTPS (RFC 8484), compared with Quad9's unfiltered resolver `https://dns10.quad9.net/dns-query` (9.9.9.10). Quad9 blocks by answering NXDOMAIN; a block counts only when 9.9.9.10 resolves the name. Asked over HTTP/2 (Quad9's DoH servers answer HTTP 505 to HTTP/1.1) | 5 min per answer |
+| `cloudflare_security` | Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2) | `https://security.cloudflare-dns.com/dns-query` | domain, URL (host) | Not a list: the same query, compared with Cloudflare's unfiltered `https://cloudflare-dns.com/dns-query` (1.1.1.1). 1.1.1.2 blocks by answering 0.0.0.0; a block counts only when 1.1.1.1 resolves the name | 5 min per answer |
+| `pd_domains` | Phishing.Database ACTIVE phishing domains | `https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE` | domain, URL (host) | domains of phishing sites that the project's automated tests found active (393,298 entries at 22:13 UTC on 2026-12-23); read from the repository's part files on GitHub, or the project's `phish.co.za` mirror when GitHub fails | 60 min |
+| `pd_links` | Phishing.Database ACTIVE phishing links | `https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE` | URL, domain (URLs on the host) | URLs of phishing pages that the project's automated tests found active (60,569 URLs on 39,296 hosts at the same time) | 60 min |
 | `sslbl_cert` | SSLBL certificate SHA1 blacklist | `https://sslbl.abuse.ch/blacklist/sslblacklist.csv` | SHA1, actor | SHA1 fingerprints of TLS certificates seen on botnet command-and-control servers, with listing date and listing reason (e.g. `PureRAT C&C`) | 30 min |
 | `cisa_kev` | CISA Known Exploited Vulnerabilities catalog | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | CVE | CVEs that CISA has evidence of being exploited in the wild, with vendor, product, date added and ransomware-use flag | 60 min |
 
@@ -68,7 +72,7 @@ On 21 October 2026 abuse.ch moved its file exports behind a free Auth-Key. Probe
 These three are therefore listed in every applicable response under `feeds` and `sources` with `status: "unavailable"` and the reason. Third-party mirrors of URLhaus data were **not** used, so as not to route around abuse.ch's access control. The consequences are stated plainly in the answers:
 
 - **MD5 and SHA256 hashes**: no keyless feed available here indexes them (MalwareBazaar needs a key; SSLBL is SHA1-only), so the handler throws `LiveUpstreamError` (HTTP 502) with a message saying exactly that. It does not answer `malicious: false`.
-- **Domains and URLs**: OpenPhish is the only feed read; URLhaus and ThreatFox are named as not checked.
+- **Domains and URLs**: protective DNS (Quad9, Cloudflare 1.1.1.2) and the Phishing.Database lists are read; URLhaus and ThreatFox are named as not checked.
 - **Actors**: Feodo Tracker's malware labels and SSLBL listing reasons are the attributions read; ThreatFox (the main malware-family attribution feed) is named as not checked.
 
 Also checked and not used: abuse.ch SSLBL "Botnet C2 IP Blacklist" CSV (`https://sslbl.abuse.ch/blacklist/sslipblacklist.csv`) still answers HTTP 200 but contains only a header saying the list was deprecated on 2025-01-03; `https://sslbl.abuse.ch/blacklist/sslipblacklist.json` is 404. `https://www.spamhaus.org/drop/edrop.txt` and `drop_v4.json` have merged EDROP into DROP (the EDROP file says so). `https://rules.emergingthreats.net/block/compromised-ips.txt` is 404; the working path is `/blockrules/compromised-ips.txt`.
@@ -82,8 +86,8 @@ Also checked and not used: abuse.ch SSLBL "Botnet C2 IP Blacklist" CSV (`https:/
 | `ipv4` | Feodo (exact IP), Spamhaus DROP IPv4 (IP inside a listed CIDR), Emerging Threats compromised IPs, CINS Army, blocklist.de (exact IP) | at least one of those five lists the address | not listed in the N of those five feeds that were read |
 | `ipv6` | Spamhaus DROP IPv6 (IP inside a listed CIDR) | inside a listed DROP netblock | not inside any of the DROP IPv6 netblocks read (the other IP feeds are IPv4-only) |
 | `cidr` | Spamhaus DROP (IPv4 or IPv6 by family) | the queried block overlaps at least one listed netblock (overlap, not full containment) | no overlap with the DROP netblocks read |
-| `domain` | OpenPhish (host match: the host itself, a parent domain of it, or a listed subdomain of it) | OpenPhish lists at least one live phishing URL on the host or a related host; the answer says which relationship matched. **Exception:** when the queried domain is a shared-hosting suffix (vercel.app, github.io, pages.dev, blogspot.com, …) or a public suffix (co.uk, com.au, …), a listed tenant subdomain is reported in the answer and in `sources[0].value` but does not count as a listing of the suffix itself, so `malicious` stays `false` | not listed in OpenPhish (the only feed read); for a shared-hosting suffix, any listed tenant subdomains are named |
-| `url` | OpenPhish (exact normalised URL, else host match) | the exact URL is listed, or its host is listed (the answer says when only the host matched); the shared-hosting exception applies when the URL's host is the suffix itself | neither the URL nor its host is listed in OpenPhish |
+| `domain` | Quad9 and Cloudflare 1.1.1.2 (a block of the domain that the unfiltered twin does not share); Phishing.Database ACTIVE domains (the domain itself or a parent domain of it); Phishing.Database ACTIVE links (phishing URLs listed on the domain) | at least one of those four blocks or lists it; the answer names each one and how it matched. **Exception:** an entry for a shared host (hosting suffixes such as vercel.app, github.io, pages.dev, public suffixes such as co.uk, and shared hosts such as IPFS gateways, sites.google.com or user-file hosts), or other tenants' URLs on it, is reported in the answer but not counted | not blocked or listed by the sources read; a domain that does not resolve is said to not resolve |
+| `url` | the same four, on the URL's host, with the links list matched on the exact normalised URL (scheme ignored) first, then on the host | a protective resolver blocks the host, the host or a parent is on the domains list, or the exact URL or other URLs on the host are on the links list (the answer says when only the host matched). On a shared host only the exact URL counts. For an IP-address host the DNS checks do not apply and only the two lists are read | none of the sources read blocks or lists the URL or its host |
 | `sha1` | SSLBL certificate blacklist (exact SHA1) | the SHA1 is a TLS certificate fingerprint on SSLBL's botnet C2 list | not among the SSLBL certificate fingerprints read |
 | `md5`, `sha256` | none available | — (throws `LiveUpstreamError`) | — |
 | `cve` | CISA KEV (exact CVE id) | listed in KEV as **exploited in the wild**; the answer gives the date added, vendor and product | not listed in the KEV catalog that was read; not being in KEV does not mean not exploited |
@@ -91,7 +95,8 @@ Also checked and not used: abuse.ch SSLBL "Botnet C2 IP Blacklist" CSV (`https:/
 
 Rules that hold for every type:
 
-- **Shared-hosting suffixes are not marked malicious because of their tenants.** On a shared-hosting suffix or public suffix (`vercel.app`, `github.io`, `pages.dev`, `blogspot.com`, `workers.dev`, `co.uk`, `com.au`, …) every subdomain is a separate tenant, so a phishing URL on `someone.github.io` does not list `github.io` itself. Such matches are reported in the answer ("OpenPhish does list N live phishing URLs on M subdomains of …; those subdomains are separate tenant sites …") and in `sources[0].value`, with `malicious: false` and `listings: []`. The tenant subdomain itself (`someone.github.io`) and URLs on it are still listed. The suffix list is embedded in `src/live/threat.ts` (`SHARED_HOSTING_SUFFIXES`) and is partial (see limitations).
+- **Shared hosts are not marked malicious because of their tenants.** On a shared-hosting suffix, public suffix or other shared host (`vercel.app`, `github.io`, `pages.dev`, `blogspot.com`, `co.uk`, `dweb.link`, `sites.google.com`, …) every subdomain or path is a separate tenant. A Phishing.Database entry for the shared host itself, or listed URLs of other tenants on it, is reported in the answer ("… a shared host where many unrelated people publish; … not counted as a listing of …") and `malicious` stays `false` unless another source flags the indicator. A listed tenant (`someone.vercel.app`) and the exact listed URL on a shared host are still flagged. A listed subdomain never flags its parent: `example.com` is not flagged because `phish.example.com` is listed. The lists are `SHARED_HOSTING_SUFFIXES` and `EXTRA_SHARED_HOSTS` in `src/live/hostintel.ts` and are partial (see limitations).
+- **A protective-DNS block counts only against a resolving twin.** NXDOMAIN from Quad9 (or 0.0.0.0 from 1.1.1.2) is a block only when the unfiltered resolver of the same operator resolves the name; NXDOMAIN from both means the domain does not exist and is reported as not blocked. A protective answer whose twin could not be read is reported as unavailable with an `inconclusive:` value, never as a block.
 - **Tor exit membership is never a malicious listing.** For IPv4 and IPv6 the Tor exit list is tested separately and reported in `tor_exit` and in the answer ("It is also a Tor exit node … reported as a fact, not counted as a malicious listing" or "It is not a Tor exit node"). An address that is a Tor exit and is also on blocklist.de or another malicious-activity feed gets `malicious: true` from that feed, and both facts are stated.
 - **`false` is worded as "not reported in the N feeds checked"**, with the feed names, and the answer says "Not being listed is not a statement that the address is safe" (or domain/URL/hash equivalent). The word "safe" never appears as a verdict.
 - **A feed that fails is listed as unavailable, never as "not listed".** Its error (e.g. `HTTP 503`, `HTTP 403 (the source allows one fetch every 30 minutes)`, `fetch failed (TimeoutError: …)`, `response too large`) goes into `feeds[].error`, `sources[].value`, and the answer ("Unavailable and not checked: …"), and it is excluded from `feeds_checked`.
@@ -105,16 +110,16 @@ The `answer` leads with the result and the count, then the evidence with the fee
 
 - Listed IP: `50.16.16.211 is reported as malicious in 1 of the 5 malicious-activity feeds checked: Feodo Tracker's botnet C2 IP blocklist (https://feodotracker.abuse.ch/downloads/ipblocklist.json) lists it as a QakBot command-and-control server (port 443, status online, first seen 2025-12-30 13:56:31 UTC, last online 2026-03-12, AS14618 AMAZON-AES, US). It is not a Tor exit node. The other 4 feeds checked did not list it: …`
 - Not listed IP: `8.8.8.8 is not reported as malicious in the 5 malicious-activity feeds checked (Feodo Tracker botnet C2 IP blocklist, Spamhaus DROP IPv4, Emerging Threats compromised IPs, CINS Army ci-badguys and blocklist.de all). It is not a Tor exit node. Not checked: ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. Not being listed is not a statement that the address is safe.`
-- Listed domain: `… is reported as malicious in the 1 feed checked: OpenPhish's public phishing feed (https://openphish.com/feed.txt) lists 1 live phishing URL on this host: … Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A listing is the feed's claim about the domain; it is not an independent confirmation that the site is malicious today.`
+- Blocked domain: `malware.wicar.org is reported as malicious in 2 of the 4 sources checked: Quad9 threat-blocking resolver (9.9.9.9): a protective resolver blocks this domain (dns.quad9.net answered NXDOMAIN for malware.wicar.org, while Quad9 unfiltered resolver (9.9.9.10) resolves it); Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2): … The other 2 sources checked did not list it: Phishing.Database ACTIVE phishing domains and Phishing.Database ACTIVE phishing links. Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A protective-DNS block or a list entry is that source's own membership test for the domain, made from its threat data; it is not an independent confirmation that the site is malicious today, nor a verdict on whoever owns the domain.`
 - CVE in KEV: `CVE-2026-138442 is listed in CISA's Known Exploited Vulnerabilities catalog as exploited in the wild: the catalog (…; catalog version 2026.12.22, 1863 entries, released 2026-12-22T17:44:22.387Z) lists CVE-2026-138442: added 2026-12-22, ServiceNow ServiceNow AI Platform ("ServiceNow AI Platform Unsafe Reflection Vulnerability"); a KEV listing means CISA has evidence the vulnerability has been exploited in the wild, not that any particular organisation was affected.`
 - Actor with attributed IOCs: `The feeds checked carry IOCs attributed to "QakBot": Feodo Tracker's … carries 4 botnet C2 IP addresses attributed to QakBot: …; SSLBL's certificate blacklist (…) carries 292 certificate SHA1 fingerprints with listing reason "Quakbot C&C": … For an actor or malware family name, malicious: true means feeds attribute malicious infrastructure to this name; it is not a claim about any particular campaign, victim or current activity.`
 
-`brief` is one plain sentence of at most 80 characters (e.g. `Malicious: Feodo lists it as QakBot C2 (online)`, `Not reported in 5 malicious feeds; not a Tor exit`, `In CISA KEV: exploited in the wild (added 2026-12-22)`). For OpenPhish matches the brief names the relationship: `Malicious: OpenPhish lists this exact phishing URL`, `Malicious: OpenPhish lists phishing URLs on this host`, `Malicious: OpenPhish lists phishing URLs on its parent domain` (the queried host is a subdomain of a listed host) or `Malicious: OpenPhish lists phishing URLs on a subdomain` (a listed host is a subdomain of the queried domain); a shared-hosting suffix with listed tenants gets `Not listed itself; OpenPhish lists 48 phishing URLs on subdomains`.
+`brief` is one plain sentence of at most 80 characters (e.g. `Malicious: Feodo lists it as QakBot C2 (online)`, `Not reported in 5 malicious feeds; not a Tor exit`, `In CISA KEV: exploited in the wild (added 2026-12-22)`). For domains and URLs: `Malicious: Quad9 and Cloudflare protective DNS block this domain`, `Malicious: Quad9 protective DNS blocks this domain` (or Cloudflare), `Malicious: Phishing.Database lists this exact phishing URL`, `Malicious: Phishing.Database lists it as an active phishing domain`, `Malicious: Phishing.Database lists its parent domain as phishing`, `Malicious: Phishing.Database lists phishing URLs on this host`, `Malicious: flagged by 2 of 4 sources checked` when several sources flag it, and `Not reported in 4 sources checked` when none does.
 
 ### 5. Determinism and caching
 
-- Feed snapshots are cached per process (`snaps` map) with the TTLs above; failed fetches are cached for 30 seconds (Tor list: 15 minutes). Concurrent first requests share one in-flight fetch per feed.
-- Entries, listings, sources and feeds are emitted in a fixed feed order (Feodo, Spamhaus DROP, Emerging Threats, CINS, blocklist.de, Tor exit list, OpenPhish, SSLBL, CISA KEV, then the key-required abuse.ch sources); multi-entry details are sorted (Feodo entries by first seen then port then family; OpenPhish URLs alphabetically; SSLBL actor samples newest first then SHA1; actor names alphabetically).
+- Feed snapshots are cached per process (`snaps` map) with the TTLs above; failed fetches are cached for 30 seconds (Tor list: 15 minutes; Phishing.Database lists: 2 minutes). Concurrent first requests share one in-flight fetch per feed. DNS answers (including NXDOMAIN) are cached 5 minutes per resolver and name; DNS failures are not cached. The Phishing.Database lists share one cache with `URL_SCAN_VERDICT`, which `src/live/miner.ts` refreshes every 40 minutes, so a domain request does not normally wait for the 11 MB domains download.
+- Entries, listings, sources and feeds are emitted in a fixed feed order (Feodo, Spamhaus DROP, Emerging Threats, CINS, blocklist.de, Tor exit list, SSLBL, CISA KEV; for domains and URLs Quad9, Cloudflare 1.1.1.2, Phishing.Database domains, Phishing.Database links; then the key-required abuse.ch sources); multi-entry details are sorted (Feodo entries by first seen then port then family; DNS addresses numerically; Phishing.Database URLs on a host alphabetically; SSLBL actor samples newest first then SHA1; actor names alphabetically).
 - For identical upstream data the response is byte-identical apart from `read_at` (and `fetched_at`/`last_modified` in `feeds`, which change only when a snapshot is refreshed). There is no randomness and no timestamp-of-now in any scored or evidence field.
 
 ## Calling it
@@ -151,9 +156,9 @@ Every field of the response object:
 | `tor_exit` | boolean or null | For IPv4/IPv6: whether the Tor exit list lists the address; `null` when the Tor list was unavailable or the type is not an IP. |
 | `feeds_checked` | integer | Malicious-activity feeds read successfully and applicable to this type (the N in "not reported in the N feeds checked"). The Tor exit list is not counted here. |
 | `feeds_unavailable` | integer | Entries in `feeds` with `status: "unavailable"` (failed fetches, the Tor list when unreadable, and the key-required abuse.ch sources). |
-| `listings` | array | One object per feed that lists the indicator, in feed order: `feed` (feed id), `name`, `url` (the feed's own URL), `kind` (`botnet_c2_ip`, `cidr_block`, `compromised_ip`, `attack_source_ip`, `phishing_url`, `certificate_sha1`, `known_exploited_vulnerability`, `attributed_iocs`), `summary` (the sentence used in `answer`), `details`. |
+| `listings` | array | One object per feed that lists the indicator, in feed order: `feed` (feed id), `name`, `url` (the feed's own URL), `kind` (`botnet_c2_ip`, `cidr_block`, `compromised_ip`, `attack_source_ip`, `protective_dns_block`, `phishing_domain`, `phishing_url`, `phishing_host`, `certificate_sha1`, `known_exploited_vulnerability`, `attributed_iocs`), `summary` (the sentence used in `answer`), `details`. |
 | `sources` | array | One object per source read or named as unavailable: `name`, `status` (`listed`, `not_listed`, `unavailable`), `value` (the source's own result, e.g. `listed: QakBot C2, port 443, status online, …`, `not listed (1769 netblocks)`, `unavailable: HTTP 410 …`), `url`. Includes the Tor exit list for IPs. |
-| `feeds` | array | One object per feed: `id`, `name`, `url`, `kind`, `role` (`malicious` or `anonymity`), `status` (`ok` or `unavailable`), `entries` (entry count parsed, or null), `hosts` (OpenPhish only: distinct hosts), `fetched_at` (ISO UTC of the fetch or the failed attempt; null for the key-required static sources), `last_modified` (the HTTP `Last-Modified` header of the feed response, or null), `error` (when unavailable). |
+| `feeds` | array | One object per feed: `id`, `name`, `url`, `kind`, `role` (`malicious` or `anonymity`), `status` (`ok` or `unavailable`), `entries` (entry count parsed, or null; always null for the two resolvers, which are live queries, not lists), `hosts` (Phishing.Database links only: distinct hosts), `fetched_at` (ISO UTC of the fetch or the failed attempt, for a resolver the answer time; null for the key-required static sources), `last_modified` (the HTTP `Last-Modified` header of the feed response, or null), `error` (when unavailable). |
 | `method` | string | How the lookup was formed: indicator type, which indexes were tested, cache TTLs, User-Agent, and counts. |
 | `read_at` | string | ISO UTC time the answer was formed. |
 
@@ -164,16 +169,19 @@ Every field of the response object:
 | `botnet_c2_ip` (Feodo) | `entries`: array of `{ port, status, hostname, as_number, as_name, country, first_seen, last_online, malware }` (all entries for the IP, sorted by first seen) |
 | `cidr_block` (Spamhaus DROP) | `cidr`, `sblid`, `rir`, `copyright` (for a CIDR query: `overlap_count` and `overlaps` — up to 20 `{ cidr, sblid, rir }` — instead of `cidr`) |
 | `compromised_ip` (Emerging Threats) / `attack_source_ip` (CINS, blocklist.de) | `ip` |
-| `phishing_url` (OpenPhish) | `match` (`exact`, `subdomain_of_listed`, `listed_subdomain`, `exact_url`, `host_only`), `host`, `listed_host`, `urls` (up to 3 sample URLs), `url_count`; for `exact_url` also `listed_url` |
+| `protective_dns_block` (Quad9, Cloudflare 1.1.1.2) | `match` (`dns_block`), `host`, `resolver` (the protective DoH URL), `answer` (`NXDOMAIN` or `0.0.0.0`), `unfiltered_resolver`, `unfiltered_addresses`, `unfiltered_cname` |
+| `phishing_domain` (Phishing.Database domains) | `match` (`exact` or `parent`), `host`, `listed` (the listed domain) |
+| `phishing_url` (Phishing.Database links) | `match` (`exact_url`), `host`, `listed_url` (as listed), `urls_on_host` |
+| `phishing_host` (Phishing.Database links) | `match` (`host`), `host`, `urls_on_host`, `sample` (up to 3 listed URLs on the host) |
 | `certificate_sha1` (SSLBL) | `sha1`, `listed_at`, `reason` |
 | `known_exploited_vulnerability` (CISA KEV) | `cveID`, `vendorProject`, `product`, `vulnerabilityName`, `dateAdded`, `shortDescription`, `requiredAction`, `knownRansomwareCampaignUse`, `notes`, `catalogVersion`, `dateReleased` |
 | `attributed_iocs` (actor) | Feodo: `malware`: array of `{ name, entries, ips (up to 20), first_seen, last_online }`; SSLBL: `reasons`, `count`, `sample` (up to 5 `{ sha1, listed_at, reason }`) |
 
 ## Live examples
 
-Captured on 2026-12-23 between 08:02 and 08:32 UTC (Example 5b at 08:37 UTC) by calling `threatIndicator({ indicator })` from `src/live/threat.ts` directly in one Node process against the live feeds. After the shared-hosting-suffix handling and the CIDR error-message fix were added later that morning (UTC), Examples 5, 6 and 11 were re-run against the live feeds and matched the module's current output (their `method` strings below are the current ones); the IP, CVE, SHA1 and actor examples were unaffected by that change. The public route `https://truth.truvian.xyz/intel/threat/indicator` returned HTTP 404 when probed that day (not mounted on the production server yet), so the examples show the handler's output, which is what the route will return.
+Captured on 2026-12-23 between 08:02 and 08:32 UTC by calling `threatIndicator({ indicator })` from `src/live/threat.ts` directly in one Node process against the live feeds. The domain and URL examples (5, 6, 6b and 11) were captured at 22:13 UTC the same day, after OpenPhish was replaced by protective DNS and the Phishing.Database lists; the IP, CVE, SHA1 and actor examples were unaffected by that change. The public route `https://truth.truvian.xyz/intel/threat/indicator` returned HTTP 404 when probed that day (not mounted on the production server yet), so the examples show the handler's output, which is what the route will return.
 
-Feed entry counts, dates and the picked indicators are those of that run and change as the feeds change; nothing below is hardcoded in the module or the tests (the live tests pick their own examples at run time). To keep the document readable: Example 1 shows the complete response including the whole `feeds` array; in the other examples `feeds[]` is trimmed to `id`, `status`, `entries`, `url`, `fetched_at` and any `error` (the full entries also carry `name`, `kind`, `role`, `last_modified` and, for OpenPhish, `hosts`), and strings longer than 300 characters inside `listings[].details` are cut with `…`. Nothing else is altered. Handler times are in-process times; the first IPv4 request of a fresh process also downloads the feeds (about 1.1 s for the five IPv4 feeds on the build host, measured in the last example below).
+Feed entry counts, dates and the picked indicators are those of that run and change as the feeds change; nothing below is hardcoded in the module or the tests (the live tests pick their own examples at run time). To keep the document readable: Example 1 shows the complete response including the whole `feeds` array; in the other examples `feeds[]` is trimmed to `id`, `status`, `entries`, `url`, `fetched_at` and any `error` (the full entries also carry `name`, `kind`, `role`, `last_modified` and, for the Phishing.Database links list, `hosts`), and strings longer than 300 characters inside `listings[].details` are cut with `…`. Nothing else is altered. Handler times are in-process times; the first IPv4 request of a fresh process also downloads the feeds (about 1.1 s for the five IPv4 feeds on the build host, measured in the last example below).
 
 ### Example 1: `8.8.8.8` (a public resolver, not listed)
 
@@ -739,53 +747,87 @@ Queried in the same process as Example 4. It is a Tor exit node (so `tor_exit: t
 }
 ```
 
-### Example 5: `www.verification-protection-center.vercel.app` (a domain on the live OpenPhish list at run time)
+### Example 5: `malware.wicar.org` (the intent's public test domain, blocked by both protective resolvers)
 
-Picked at run time as the first non-IP host in the OpenPhish feed. `feeds` trimmed.
-
-Request:
-
-```
-GET /intel/threat/indicator?indicator=www.verification-protection-center.vercel.app
-```
-
-Response (malicious = `true`; handler time under 1 ms, feeds already in the in-process cache):
+The WICAR malware test host from the intent's public question keys. Quad9 answers NXDOMAIN while its unfiltered twin resolves the name, and Cloudflare 1.1.1.2 answers 0.0.0.0 while 1.1.1.1 resolves it; neither Phishing.Database list carries it (it is a malware test host, not phishing). `feeds` trimmed. Captured at 22:13 UTC on 2026-12-23 (handler time 1276 ms, cold cache: the first domain request of the process downloads both Phishing.Database lists).
 
 ```json
 {
-  "answer": "www.verification-protection-center.vercel.app is reported as malicious in the 1 feed checked: OpenPhish's public phishing feed (https://openphish.com/feed.txt) lists 1 live phishing URL on this host: http://www.verification-protection-center.vercel.app/. Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A listing is the feed's claim about the domain; it is not an independent confirmation that the site is malicious today.",
-  "brief": "Malicious: OpenPhish lists phishing URLs on this host",
-  "indicator": "www.verification-protection-center.vercel.app",
-  "input": "www.verification-protection-center.vercel.app",
+  "answer": "malware.wicar.org is reported as malicious in 2 of the 4 sources checked: Quad9 threat-blocking resolver (9.9.9.9): a protective resolver blocks this domain (dns.quad9.net answered NXDOMAIN for malware.wicar.org, while Quad9 unfiltered resolver (9.9.9.10) resolves it); Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2): a protective resolver blocks this domain (security.cloudflare-dns.com answered 0.0.0.0, its documented block answer, for malware.wicar.org, while Cloudflare unfiltered resolver (1.1.1.1) resolves it). The other 2 sources checked did not list it: Phishing.Database ACTIVE phishing domains and Phishing.Database ACTIVE phishing links. Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A protective-DNS block or a list entry is that source's own membership test for the domain, made from its threat data; it is not an independent confirmation that the site is malicious today, nor a verdict on whoever owns the domain.",
+  "brief": "Malicious: Quad9 and Cloudflare protective DNS block this domain",
+  "indicator": "malware.wicar.org",
+  "input": "malware.wicar.org",
   "type": "domain",
   "malicious": true,
   "tor_exit": null,
-  "feeds_checked": 1,
+  "feeds_checked": 4,
   "feeds_unavailable": 2,
   "listings": [
     {
-      "feed": "openphish",
-      "name": "OpenPhish public phishing feed",
-      "url": "https://openphish.com/feed.txt",
-      "kind": "phishing_url",
-      "summary": "OpenPhish's public phishing feed (https://openphish.com/feed.txt) lists 1 live phishing URL on this host: http://www.verification-protection-center.vercel.app/",
+      "feed": "quad9",
+      "name": "Quad9 threat-blocking resolver (9.9.9.9)",
+      "url": "https://dns.quad9.net/dns-query",
+      "kind": "protective_dns_block",
+      "summary": "Quad9 threat-blocking resolver (9.9.9.9): a protective resolver blocks this domain (dns.quad9.net answered NXDOMAIN for malware.wicar.org, while Quad9 unfiltered resolver (9.9.9.10) resolves it)",
       "details": {
-        "match": "exact",
-        "host": "www.verification-protection-center.vercel.app",
-        "listed_host": "www.verification-protection-center.vercel.app",
-        "urls": [
-          "http://www.verification-protection-center.vercel.app/"
+        "match": "dns_block",
+        "host": "malware.wicar.org",
+        "resolver": "https://dns.quad9.net/dns-query",
+        "answer": "NXDOMAIN",
+        "unfiltered_resolver": "https://dns10.quad9.net/dns-query",
+        "unfiltered_addresses": [
+          "208.94.116.246"
         ],
-        "url_count": 1
+        "unfiltered_cname": [
+          "wicarmalware.nfshost.com"
+        ]
+      }
+    },
+    {
+      "feed": "cloudflare_security",
+      "name": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2)",
+      "url": "https://security.cloudflare-dns.com/dns-query",
+      "kind": "protective_dns_block",
+      "summary": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2): a protective resolver blocks this domain (security.cloudflare-dns.com answered 0.0.0.0, its documented block answer, for malware.wicar.org, while Cloudflare unfiltered resolver (1.1.1.1) resolves it)",
+      "details": {
+        "match": "dns_block",
+        "host": "malware.wicar.org",
+        "resolver": "https://security.cloudflare-dns.com/dns-query",
+        "answer": "0.0.0.0",
+        "unfiltered_resolver": "https://cloudflare-dns.com/dns-query",
+        "unfiltered_addresses": [
+          "208.94.116.246"
+        ],
+        "unfiltered_cname": [
+          "wicarmalware.nfshost.com"
+        ]
       }
     }
   ],
   "sources": [
     {
-      "name": "OpenPhish public phishing feed",
+      "name": "Quad9 threat-blocking resolver (9.9.9.9)",
       "status": "listed",
-      "value": "listed: 1 phishing URL on www.verification-protection-center.vercel.app (exact)",
-      "url": "https://openphish.com/feed.txt"
+      "value": "blocked: dns.quad9.net answered NXDOMAIN while Quad9 unfiltered resolver (9.9.9.10) resolves it (NOERROR, 1 address)",
+      "url": "https://dns.quad9.net/dns-query"
+    },
+    {
+      "name": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2)",
+      "status": "listed",
+      "value": "blocked: security.cloudflare-dns.com answered 0.0.0.0, its documented block answer, while Cloudflare unfiltered resolver (1.1.1.1) resolves it (NOERROR, 1 address)",
+      "url": "https://security.cloudflare-dns.com/dns-query"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing domains",
+      "status": "not_listed",
+      "value": "not listed (393298 domains, read from GitHub)",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing links",
+      "status": "not_listed",
+      "value": "not listed (60569 URLs on 39296 hosts, read from GitHub)",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE"
     },
     {
       "name": "URLhaus (abuse.ch)",
@@ -802,62 +844,108 @@ Response (malicious = `true`; handler time under 1 ms, feeds already in the in-p
   ],
   "feeds": [
     {
-      "id": "openphish",
+      "id": "quad9",
       "status": "ok",
-      "entries": 300,
-      "url": "https://openphish.com/feed.txt",
-      "fetched_at": "2026-12-23T08:32:03.455Z"
+      "entries": null,
+      "url": "https://dns.quad9.net/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.724Z"
+    },
+    {
+      "id": "cloudflare_security",
+      "status": "ok",
+      "entries": null,
+      "url": "https://security.cloudflare-dns.com/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.724Z"
+    },
+    {
+      "id": "pd_domains",
+      "status": "ok",
+      "entries": 393298,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
+    },
+    {
+      "id": "pd_links",
+      "status": "ok",
+      "entries": 60569,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
     },
     {
       "id": "urlhaus",
       "status": "unavailable",
       "entries": null,
       "url": "https://urlhaus.abuse.ch/api/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key;…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     },
     {
       "id": "threatfox",
       "status": "unavailable",
       "entries": null,
       "url": "https://threatfox.abuse.ch/export/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; p…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     }
   ],
-  "method": "Type: domain. Lookup: host match (the host itself, parent domains, and listed subdomains) against the OpenPhish public phishing feed (https://openphish.com/feed.txt), fetched on demand and cached 30 min with User-Agent \"Truvian intelligence (+https://truvian.xyz)\"; a feed that fails is listed as unavailable and never as not listed. Subdomains of a shared-hosting suffix (e.g. vercel.app, github.io, pages.dev) are separate tenant sites: a listed subdomain is reported but does not make the suffix itself malicious. OpenPhish's Terms of Use restrict the public feed to personal, academic or independent research use and require written consent for commercial use.",
-  "read_at": "2026-12-23T08:32:04.165Z"
+  "method": "Type: domain. Lookup: protective DNS, an A query for the host over DNS over HTTPS (RFC 8484 wire format) to Quad9's threat-blocking resolver (dns.quad9.net, blocks with NXDOMAIN, asked over HTTP/2) and its unfiltered twin (dns10.quad9.net), and to Cloudflare's malware-blocking resolver (security.cloudflare-dns.com, blocks with 0.0.0.0) and its unfiltered twin (cloudflare-dns.com); a block counts only when the unfiltered twin resolves the name, so a domain that does not exist is not a block; answers cached 5 min; not queried for an IP-address host. Lists: the host and each parent domain against the Phishing.Database ACTIVE phishing-domains list; URLs listed on the host against its ACTIVE phishing-links list (Phishing.Database (github.com/Phishing-Database/Phishing.Database), MIT License; read from the repository on GitHub, or the project's phish.co.za server when GitHub fails; cached 60 min). On shared hosts (hosting suffixes such as vercel.app or github.io, IPFS gateways, user-file hosts) an entry for the shared host itself, or other tenants' URLs on it, is reported in the answer and not counted. A source that fails is listed as unavailable and never as not listed. Requests carry User-Agent \"Truvian intelligence (+https://truvian.xyz)\".",
+  "read_at": "2026-12-23T22:13:06.724Z"
 }
 ```
 
-### Example 5b: `vercel.app` (a shared-hosting suffix whose tenant subdomains are listed)
+### Example 6: `00000000000000000000000000000000000000000.xyz` (a domain taken from the Phishing.Database ACTIVE domains list at run time)
 
-`vercel.app` is a shared-hosting platform: every `*.vercel.app` subdomain is a separate tenant. OpenPhish lists 48 live phishing URLs on 27 `*.vercel.app` subdomains but none on `vercel.app` itself, so `malicious` is `false` and the tenant subdomains are reported as an observation, not as a listing of the suffix. `feeds` trimmed. Captured at 08:37 UTC on 2026-12-23 (handler time 285 ms, cold cache).
-
-Request:
-
-```
-GET /intel/threat/indicator?indicator=vercel.app
-```
-
-Response (malicious = `false`):
+Picked at run time as the first entry of the ACTIVE phishing-domains list that is a valid domain and not a shared host. The list carries it, but both resolver pairs answer NXDOMAIN, so protective DNS has nothing to block and is reported as not blocked; the answer says the name does not resolve. `feeds` trimmed. Captured at 22:13 UTC on 2026-12-23 (handler time 46 ms).
 
 ```json
 {
-  "answer": "vercel.app is not reported as malicious in the 1 feed checked (OpenPhish public phishing feed: 300 URLs on 257 hosts). OpenPhish does list 48 live phishing URLs on 27 subdomains of vercel.app (amazon-shopping-website.vercel.app, binance-pnl.vercel.app, coinbasewalletsupport.vercel.app and 24 more); those subdomains are separate tenant sites on a shared-hosting suffix, so they are not a listing of vercel.app itself. Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. Not being listed is not a statement that the domain is safe.",
-  "brief": "Not listed itself; OpenPhish lists 48 phishing URLs on subdomains",
-  "indicator": "vercel.app",
-  "input": "vercel.app",
+  "answer": "00000000000000000000000000000000000000000.xyz is reported as malicious in 1 of the 4 sources checked: the Phishing.Database ACTIVE phishing domains list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE) lists 00000000000000000000000000000000000000000.xyz as an active phishing domain. The other 3 sources checked did not list it: Quad9 threat-blocking resolver (9.9.9.9), Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2) and Phishing.Database ACTIVE phishing links. 00000000000000000000000000000000000000000.xyz does not resolve (NXDOMAIN at both unfiltered resolvers), so protective DNS has nothing to block; that is a fact about the name, not a threat finding. Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A protective-DNS block or a list entry is that source's own membership test for the domain, made from its threat data; it is not an independent confirmation that the site is malicious today, nor a verdict on whoever owns the domain.",
+  "brief": "Malicious: Phishing.Database lists it as an active phishing domain",
+  "indicator": "00000000000000000000000000000000000000000.xyz",
+  "input": "00000000000000000000000000000000000000000.xyz",
   "type": "domain",
-  "malicious": false,
+  "malicious": true,
   "tor_exit": null,
-  "feeds_checked": 1,
+  "feeds_checked": 4,
   "feeds_unavailable": 2,
-  "listings": [],
+  "listings": [
+    {
+      "feed": "pd_domains",
+      "name": "Phishing.Database ACTIVE phishing domains",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "kind": "phishing_domain",
+      "summary": "the Phishing.Database ACTIVE phishing domains list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE) lists 00000000000000000000000000000000000000000.xyz as an active phishing domain",
+      "details": {
+        "match": "exact",
+        "host": "00000000000000000000000000000000000000000.xyz",
+        "listed": "00000000000000000000000000000000000000000.xyz"
+      }
+    }
+  ],
   "sources": [
     {
-      "name": "OpenPhish public phishing feed",
+      "name": "Quad9 threat-blocking resolver (9.9.9.9)",
       "status": "not_listed",
-      "value": "not listed (300 URLs on 257 hosts); OpenPhish lists 48 live phishing URLs on 27 subdomains of this shared-hosting suffix (separate tenants, not a listing of the suffix itself)",
-      "url": "https://openphish.com/feed.txt"
+      "value": "not blocked: NXDOMAIN from both dns.quad9.net and dns10.quad9.net (the domain does not exist)",
+      "url": "https://dns.quad9.net/dns-query"
+    },
+    {
+      "name": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2)",
+      "status": "not_listed",
+      "value": "not blocked: NXDOMAIN from both security.cloudflare-dns.com and cloudflare-dns.com (the domain does not exist)",
+      "url": "https://security.cloudflare-dns.com/dns-query"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing domains",
+      "status": "listed",
+      "value": "listed: 00000000000000000000000000000000000000000.xyz",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing links",
+      "status": "not_listed",
+      "value": "not listed (60569 URLs on 39296 hosts, read from GitHub)",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE"
     },
     {
       "name": "URLhaus (abuse.ch)",
@@ -874,11 +962,32 @@ Response (malicious = `false`):
   ],
   "feeds": [
     {
-      "id": "openphish",
+      "id": "quad9",
       "status": "ok",
-      "entries": 300,
-      "url": "https://openphish.com/feed.txt",
-      "fetched_at": "2026-12-23T08:37:03.626Z"
+      "entries": null,
+      "url": "https://dns.quad9.net/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.824Z"
+    },
+    {
+      "id": "cloudflare_security",
+      "status": "ok",
+      "entries": null,
+      "url": "https://security.cloudflare-dns.com/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.824Z"
+    },
+    {
+      "id": "pd_domains",
+      "status": "ok",
+      "entries": 393298,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
+    },
+    {
+      "id": "pd_links",
+      "status": "ok",
+      "entries": 60569,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
     },
     {
       "id": "urlhaus",
@@ -886,7 +995,7 @@ Response (malicious = `false`):
       "entries": null,
       "url": "https://urlhaus.abuse.ch/api/",
       "fetched_at": null,
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)…"
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     },
     {
       "id": "threatfox",
@@ -894,61 +1003,80 @@ Response (malicious = `false`):
       "entries": null,
       "url": "https://threatfox.abuse.ch/export/",
       "fetched_at": null,
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)…"
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     }
   ],
-  "method": "Type: domain. Lookup: host match (the host itself, parent domains, and listed subdomains) against the OpenPhish public phishing feed (https://openphish.com/feed.txt), fetched on demand and cached 30 min with User-Agent \"Truvian intelligence (+https://truvian.xyz)\"; a feed that fails is listed as unavailable and never as not listed. Subdomains of a shared-hosting suffix (e.g. vercel.app, github.io, pages.dev) are separate tenant sites: a listed subdomain is reported but does not make the suffix itself malicious. OpenPhish's Terms of Use restrict the public feed to personal, academic or independent research use and require written consent for commercial use.",
-  "read_at": "2026-12-23T08:37:03.916Z"
+  "method": "Type: domain. Lookup: protective DNS, an A query for the host over DNS over HTTPS (RFC 8484 wire format) to Quad9's threat-blocking resolver (dns.quad9.net, blocks with NXDOMAIN, asked over HTTP/2) and its unfiltered twin (dns10.quad9.net), and to Cloudflare's malware-blocking resolver (security.cloudflare-dns.com, blocks with 0.0.0.0) and its unfiltered twin (cloudflare-dns.com); a block counts only when the unfiltered twin resolves the name, so a domain that does not exist is not a block; answers cached 5 min; not queried for an IP-address host. Lists: the host and each parent domain against the Phishing.Database ACTIVE phishing-domains list; URLs listed on the host against its ACTIVE phishing-links list (Phishing.Database (github.com/Phishing-Database/Phishing.Database), MIT License; read from the repository on GitHub, or the project's phish.co.za server when GitHub fails; cached 60 min). On shared hosts (hosting suffixes such as vercel.app or github.io, IPFS gateways, user-file hosts) an entry for the shared host itself, or other tenants' URLs on it, is reported in the answer and not counted. A source that fails is listed as unavailable and never as not listed. Requests carry User-Agent \"Truvian intelligence (+https://truvian.xyz)\".",
+  "read_at": "2026-12-23T22:13:06.824Z"
 }
 ```
 
-### Example 6: `http://www.verification-protection-center.vercel.app/` (the URL listed for that host)
+### Example 6b: `http://00000000000000000update.emy.ba` (a URL taken from the Phishing.Database ACTIVE links list at run time)
 
-The same host's first listed URL; it matches OpenPhish exactly (`match: "exact_url"`). `feeds` trimmed.
-
-Request:
-
-```
-GET /intel/threat/indicator?indicator=http://www.verification-protection-center.vercel.app/
-```
-
-Response (malicious = `true`; handler time under 1 ms, feeds already in the in-process cache):
+Picked at run time as the first entry of the ACTIVE phishing-links list whose normalised form matches its own list key and whose host is not a shared host. The exact URL is on the links list and its host is on the domains list; both resolvers resolve it normally. `feeds` trimmed. Captured at 22:13 UTC on 2026-12-23 (handler time 55 ms).
 
 ```json
 {
-  "answer": "http://www.verification-protection-center.vercel.app/ is reported as malicious in the 1 feed checked: OpenPhish's public phishing feed (https://openphish.com/feed.txt) lists this exact URL as a live phishing URL (host www.verification-protection-center.vercel.app). Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A listing is the feed's claim about the URL; it is not an independent confirmation that the site is malicious today.",
-  "brief": "Malicious: OpenPhish lists this exact phishing URL",
-  "indicator": "http://www.verification-protection-center.vercel.app/",
-  "input": "http://www.verification-protection-center.vercel.app/",
+  "answer": "http://00000000000000000update.emy.ba/ is reported as malicious in 2 of the 4 sources checked: the Phishing.Database ACTIVE phishing domains list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE) lists 00000000000000000update.emy.ba as an active phishing domain; the Phishing.Database ACTIVE phishing links list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE) lists this exact URL as an active phishing page. The other 2 sources checked did not list it: Quad9 threat-blocking resolver (9.9.9.9) and Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2). Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. A protective-DNS block or a list entry is that source's own membership test for the URL, made from its threat data; it is not an independent confirmation that the site is malicious today, nor a verdict on whoever owns the host.",
+  "brief": "Malicious: flagged by 2 of 4 sources checked",
+  "indicator": "http://00000000000000000update.emy.ba/",
+  "input": "http://00000000000000000update.emy.ba",
   "type": "url",
   "malicious": true,
   "tor_exit": null,
-  "feeds_checked": 1,
+  "feeds_checked": 4,
   "feeds_unavailable": 2,
   "listings": [
     {
-      "feed": "openphish",
-      "name": "OpenPhish public phishing feed",
-      "url": "https://openphish.com/feed.txt",
+      "feed": "pd_domains",
+      "name": "Phishing.Database ACTIVE phishing domains",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "kind": "phishing_domain",
+      "summary": "the Phishing.Database ACTIVE phishing domains list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE) lists 00000000000000000update.emy.ba as an active phishing domain",
+      "details": {
+        "match": "exact",
+        "host": "00000000000000000update.emy.ba",
+        "listed": "00000000000000000update.emy.ba"
+      }
+    },
+    {
+      "feed": "pd_links",
+      "name": "Phishing.Database ACTIVE phishing links",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE",
       "kind": "phishing_url",
-      "summary": "OpenPhish's public phishing feed (https://openphish.com/feed.txt) lists this exact URL as a live phishing URL (host www.verification-protection-center.vercel.app)",
+      "summary": "the Phishing.Database ACTIVE phishing links list (https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE) lists this exact URL as an active phishing page",
       "details": {
         "match": "exact_url",
-        "host": "www.verification-protection-center.vercel.app",
-        "listed_url": "http://www.verification-protection-center.vercel.app/",
-        "urls": [
-          "http://www.verification-protection-center.vercel.app/"
-        ],
-        "url_count": 1
+        "host": "00000000000000000update.emy.ba",
+        "listed_url": "http://00000000000000000update.emy.ba",
+        "urls_on_host": 1
       }
     }
   ],
   "sources": [
     {
-      "name": "OpenPhish public phishing feed",
+      "name": "Quad9 threat-blocking resolver (9.9.9.9)",
+      "status": "not_listed",
+      "value": "not blocked: resolves normally (NOERROR, 1 address)",
+      "url": "https://dns.quad9.net/dns-query"
+    },
+    {
+      "name": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2)",
+      "status": "not_listed",
+      "value": "not blocked: resolves normally (NOERROR, 1 address)",
+      "url": "https://security.cloudflare-dns.com/dns-query"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing domains",
       "status": "listed",
-      "value": "listed: exact URL (host www.verification-protection-center.vercel.app)",
-      "url": "https://openphish.com/feed.txt"
+      "value": "listed: 00000000000000000update.emy.ba",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing links",
+      "status": "listed",
+      "value": "listed: this exact URL",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE"
     },
     {
       "name": "URLhaus (abuse.ch)",
@@ -965,29 +1093,52 @@ Response (malicious = `true`; handler time under 1 ms, feeds already in the in-p
   ],
   "feeds": [
     {
-      "id": "openphish",
+      "id": "quad9",
       "status": "ok",
-      "entries": 300,
-      "url": "https://openphish.com/feed.txt",
-      "fetched_at": "2026-12-23T08:32:03.455Z"
+      "entries": null,
+      "url": "https://dns.quad9.net/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.878Z"
+    },
+    {
+      "id": "cloudflare_security",
+      "status": "ok",
+      "entries": null,
+      "url": "https://security.cloudflare-dns.com/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.878Z"
+    },
+    {
+      "id": "pd_domains",
+      "status": "ok",
+      "entries": 393298,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
+    },
+    {
+      "id": "pd_links",
+      "status": "ok",
+      "entries": 60569,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
     },
     {
       "id": "urlhaus",
       "status": "unavailable",
       "entries": null,
       "url": "https://urlhaus.abuse.ch/api/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key;…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     },
     {
       "id": "threatfox",
       "status": "unavailable",
       "entries": null,
       "url": "https://threatfox.abuse.ch/export/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; p…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     }
   ],
-  "method": "Type: url. Lookup: exact normalised URL match, then host match against the OpenPhish public phishing feed (https://openphish.com/feed.txt), fetched on demand and cached 30 min with User-Agent \"Truvian intelligence (+https://truvian.xyz)\"; a feed that fails is listed as unavailable and never as not listed. Subdomains of a shared-hosting suffix (e.g. vercel.app, github.io, pages.dev) are separate tenant sites: a listed subdomain is reported but does not make the suffix itself malicious. OpenPhish's Terms of Use restrict the public feed to personal, academic or independent research use and require written consent for commercial use.",
-  "read_at": "2026-12-23T08:32:04.165Z"
+  "method": "Type: url. Lookup: protective DNS, an A query for the host over DNS over HTTPS (RFC 8484 wire format) to Quad9's threat-blocking resolver (dns.quad9.net, blocks with NXDOMAIN, asked over HTTP/2) and its unfiltered twin (dns10.quad9.net), and to Cloudflare's malware-blocking resolver (security.cloudflare-dns.com, blocks with 0.0.0.0) and its unfiltered twin (cloudflare-dns.com); a block counts only when the unfiltered twin resolves the name, so a domain that does not exist is not a block; answers cached 5 min; not queried for an IP-address host. Lists: the host and each parent domain against the Phishing.Database ACTIVE phishing-domains list; the exact normalised URL (scheme ignored), then the host against its ACTIVE phishing-links list (Phishing.Database (github.com/Phishing-Database/Phishing.Database), MIT License; read from the repository on GitHub, or the project's phish.co.za server when GitHub fails; cached 60 min). On shared hosts (hosting suffixes such as vercel.app or github.io, IPFS gateways, user-file hosts) an entry for the shared host itself, or other tenants' URLs on it, is reported in the answer and not counted. A source that fails is listed as unavailable and never as not listed. Requests carry User-Agent \"Truvian intelligence (+https://truvian.xyz)\".",
+  "read_at": "2026-12-23T22:13:06.878Z"
 }
 ```
 
@@ -1312,36 +1463,46 @@ Response (malicious = `true`; handler time under 1 ms, feeds already in the in-p
 }
 ```
 
-### Example 11: `example.com` (a domain not on the live OpenPhish list)
+### Example 11: `example.com` (a domain not listed or blocked anywhere)
 
-The only feed read for a domain is OpenPhish; URLhaus and ThreatFox are named as not checked. `feeds` trimmed.
-
-Request:
-
-```
-GET /intel/threat/indicator?indicator=example.com
-```
-
-Response (malicious = `false`; handler time 1 ms, feeds already in the in-process cache):
+All four domain sources read and none lists or blocks it; URLhaus and ThreatFox are named as not checked. `feeds` trimmed. Captured at 22:13 UTC on 2026-12-23 (handler time 53 ms).
 
 ```json
 {
-  "answer": "example.com is not reported as malicious in the 1 feed checked (OpenPhish public phishing feed: 300 URLs on 257 hosts). Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. Not being listed is not a statement that the domain is safe.",
-  "brief": "Not reported in OpenPhish (1 feed checked)",
+  "answer": "example.com is not reported as malicious in the 4 sources checked (Quad9 threat-blocking resolver (9.9.9.9), Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2), Phishing.Database ACTIVE phishing domains and Phishing.Database ACTIVE phishing links). Not checked: URLhaus (abuse.ch) and ThreatFox (abuse.ch): abuse.ch file exports require an Auth-Key since 21 Oct 2026. Not being listed is not a statement that the domain is safe.",
+  "brief": "Not reported in 4 sources checked",
   "indicator": "example.com",
   "input": "example.com",
   "type": "domain",
   "malicious": false,
   "tor_exit": null,
-  "feeds_checked": 1,
+  "feeds_checked": 4,
   "feeds_unavailable": 2,
   "listings": [],
   "sources": [
     {
-      "name": "OpenPhish public phishing feed",
+      "name": "Quad9 threat-blocking resolver (9.9.9.9)",
       "status": "not_listed",
-      "value": "not listed (300 URLs on 257 hosts)",
-      "url": "https://openphish.com/feed.txt"
+      "value": "not blocked: resolves normally (NOERROR, 2 addresses)",
+      "url": "https://dns.quad9.net/dns-query"
+    },
+    {
+      "name": "Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2)",
+      "status": "not_listed",
+      "value": "not blocked: resolves normally (NOERROR, 2 addresses)",
+      "url": "https://security.cloudflare-dns.com/dns-query"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing domains",
+      "status": "not_listed",
+      "value": "not listed (393298 domains, read from GitHub)",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE"
+    },
+    {
+      "name": "Phishing.Database ACTIVE phishing links",
+      "status": "not_listed",
+      "value": "not listed (60569 URLs on 39296 hosts, read from GitHub)",
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE"
     },
     {
       "name": "URLhaus (abuse.ch)",
@@ -1358,29 +1519,52 @@ Response (malicious = `false`; handler time 1 ms, feeds already in the in-proces
   ],
   "feeds": [
     {
-      "id": "openphish",
+      "id": "quad9",
       "status": "ok",
-      "entries": 300,
-      "url": "https://openphish.com/feed.txt",
-      "fetched_at": "2026-12-23T08:32:03.455Z"
+      "entries": null,
+      "url": "https://dns.quad9.net/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.777Z"
+    },
+    {
+      "id": "cloudflare_security",
+      "status": "ok",
+      "entries": null,
+      "url": "https://security.cloudflare-dns.com/dns-query",
+      "fetched_at": "2026-12-23T22:13:06.777Z"
+    },
+    {
+      "id": "pd_domains",
+      "status": "ok",
+      "entries": 393298,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-domains-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
+    },
+    {
+      "id": "pd_links",
+      "status": "ok",
+      "entries": 60569,
+      "url": "https://github.com/Phishing-Database/Phishing.Database/tree/master/phishing-links-ACTIVE",
+      "fetched_at": "2026-12-23T22:13:05.464Z"
     },
     {
       "id": "urlhaus",
       "status": "unavailable",
       "entries": null,
       "url": "https://urlhaus.abuse.ch/api/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key;…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /downloads/csv_online/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     },
     {
       "id": "threatfox",
       "status": "unavailable",
       "entries": null,
       "url": "https://threatfox.abuse.ch/export/",
-      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; p…"
+      "fetched_at": null,
+      "error": "not keyless: abuse.ch file exports require an Auth-Key since 21 Oct 2026 (legacy /export/json/recent/ returned HTTP 410; API returned HTTP 401 without a key; probed 2026-12-23)"
     }
   ],
-  "method": "Type: domain. Lookup: host match (the host itself, parent domains, and listed subdomains) against the OpenPhish public phishing feed (https://openphish.com/feed.txt), fetched on demand and cached 30 min with User-Agent \"Truvian intelligence (+https://truvian.xyz)\"; a feed that fails is listed as unavailable and never as not listed. Subdomains of a shared-hosting suffix (e.g. vercel.app, github.io, pages.dev) are separate tenant sites: a listed subdomain is reported but does not make the suffix itself malicious. OpenPhish's Terms of Use restrict the public feed to personal, academic or independent research use and require written consent for commercial use.",
-  "read_at": "2026-12-23T08:32:04.166Z"
+  "method": "Type: domain. Lookup: protective DNS, an A query for the host over DNS over HTTPS (RFC 8484 wire format) to Quad9's threat-blocking resolver (dns.quad9.net, blocks with NXDOMAIN, asked over HTTP/2) and its unfiltered twin (dns10.quad9.net), and to Cloudflare's malware-blocking resolver (security.cloudflare-dns.com, blocks with 0.0.0.0) and its unfiltered twin (cloudflare-dns.com); a block counts only when the unfiltered twin resolves the name, so a domain that does not exist is not a block; answers cached 5 min; not queried for an IP-address host. Lists: the host and each parent domain against the Phishing.Database ACTIVE phishing-domains list; URLs listed on the host against its ACTIVE phishing-links list (Phishing.Database (github.com/Phishing-Database/Phishing.Database), MIT License; read from the repository on GitHub, or the project's phish.co.za server when GitHub fails; cached 60 min). On shared hosts (hosting suffixes such as vercel.app or github.io, IPFS gateways, user-file hosts) an entry for the shared host itself, or other tenants' URLs on it, is reported in the answer and not counted. A source that fails is listed as unavailable and never as not listed. Requests carry User-Agent \"Truvian intelligence (+https://truvian.xyz)\".",
+  "read_at": "2026-12-23T22:13:06.777Z"
 }
 ```
 
@@ -1510,20 +1694,21 @@ Response (malicious = `false`; handler time 1061 ms, including the first downloa
 
 ## How answers are verified
 
-- **Direct membership tests.** Each feed is parsed from its own published format (Feodo JSON, Spamhaus NDJSON with CIDR arithmetic on 32-bit/128-bit integers, plain-text IP lists, OpenPhish URL list, SSLBL CSV, CISA KEV JSON) and the indicator is looked up in the resulting index. Nothing is inferred from WHOIS, ASN, hosting provider or shared infrastructure: an address is listed only if a feed itself lists it (or, for Spamhaus DROP, if it lies inside a netblock Spamhaus itself lists).
-- **Every source reports its own result.** `sources[]` gives `listed` / `not_listed` / `unavailable` per feed with the entry details; `feeds[]` gives each feed's URL, entry count parsed, fetch time and HTTP `Last-Modified`. A reader can re-fetch the same URL and repeat the lookup by hand; for example `curl -s https://feodotracker.abuse.ch/downloads/ipblocklist.json | grep 50.16.16.211`, `curl -s https://urlhaus.abuse.ch/…` (needs a key), or the CISA KEV JSON search.
+- **Direct membership tests.** Each feed is parsed from its own published format (Feodo JSON, Spamhaus NDJSON with CIDR arithmetic on 32-bit/128-bit integers, plain-text IP lists, the Phishing.Database domain and URL lists, SSLBL CSV, CISA KEV JSON) and the indicator is looked up in the resulting index; for domains the protective resolvers' own DNS answers are compared with their unfiltered twins'. Nothing is inferred from WHOIS, ASN, hosting provider or shared infrastructure: an address is listed only if a feed itself lists it (or, for Spamhaus DROP, if it lies inside a netblock Spamhaus itself lists).
+- **Every source reports its own result.** `sources[]` gives `listed` / `not_listed` / `unavailable` per feed with the entry details; `feeds[]` gives each feed's URL, entry count parsed, fetch time and HTTP `Last-Modified`. A reader can re-fetch the same URL and repeat the lookup by hand; for example `curl -s https://feodotracker.abuse.ch/downloads/ipblocklist.json | grep 50.16.16.211`, `dig @9.9.9.9 malware.wicar.org` against `dig @9.9.9.10 malware.wicar.org`, `curl -s https://urlhaus.abuse.ch/…` (needs a key), or the CISA KEV JSON search.
 - **Failures are visible.** A feed that times out, is rate-limited or returns nothing appears as `unavailable` with its error and is excluded from the count; when nothing applicable could be read the call is a 502, not a `false`.
-- **Offline tests** (`npx tsx src/scripts/test-threat-intel.ts`) exercise the parsers, type detection, every verdict path, the wording rules, failure handling and determinism on synthetic fixtures (documentation addresses and `example.com` names); they hardcode no live feed entry. **Live tests** (`LIVE=1`) pick the Feodo IP, Tor exit, OpenPhish host/URL, KEV CVE, SSLBL SHA1 and malware family from the live lists at run time and check the verdicts; 8.8.8.8 and 1.1.1.1 are checked as not listed. If `dan.me.uk` answers 403 (rate limit) the Tor live check prints a visible `SKIPPED` line rather than failing silently.
+- **Offline tests** (`npx tsx src/scripts/test-threat-intel.ts`) exercise the parsers, type detection, every verdict path, the wording rules, failure handling and determinism on synthetic fixtures (documentation addresses and `example.*` names) and, for domains and URLs, on raw DoH responses Truvian captured on 2026-12-23 for its own test names (`src/scripts/fixtures/urlscan-dns.json`: malware.wicar.org, example.com and a name that does not exist); they hardcode no live feed entry. **Live tests** (`LIVE=1`) pick the Feodo IP, Tor exit, Phishing.Database domain and URL, KEV CVE, SSLBL SHA1 and malware family from the live lists at run time and check the verdicts; 8.8.8.8 and 1.1.1.1 are checked as not listed, the intent's public question keys are run, `malware.wicar.org` must come out malicious from protective DNS, and `example.com` must not. If `dan.me.uk` answers 403 (rate limit) the Tor live check prints a visible `SKIPPED` line rather than failing silently.
 
 ## Known limitations and unresolved issues
 
-- **Coverage is uneven by type.** IPv4 has five malicious-activity feeds plus the Tor list; IPv6 has only Spamhaus DROP IPv6 (the other IP lists are IPv4-only); domains and URLs have only OpenPhish because URLhaus and ThreatFox now require an Auth-Key; SHA1 has only SSLBL (certificate fingerprints, not file hashes); MD5 and SHA256 have no keyless feed and return 502. The answers state the count and the feeds not checked.
-- **Not listed is not a verdict of good.** These are blocklists of specific observed things (C2 IPs, DROP netblocks, compromised hosts, attack sources, phishing URLs, C2 certificate fingerprints, KEV entries). A newly malicious host, a private or internal address, a domain not yet on OpenPhish, or a malware file hash will be `malicious: false` or 502. The wording says so; consumers should treat `false` as "no listing found in these feeds".
+- **Coverage is uneven by type.** IPv4 has five malicious-activity feeds plus the Tor list; IPv6 has only Spamhaus DROP IPv6 (the other IP lists are IPv4-only); domains and URLs have two protective resolvers and two Phishing.Database lists (URLhaus and ThreatFox now require an Auth-Key); SHA1 has only SSLBL (certificate fingerprints, not file hashes); MD5 and SHA256 have no keyless feed and return 502. The answers state the count and the feeds not checked.
+- **Not listed is not a verdict of good.** These are blocklists of specific observed things (C2 IPs, DROP netblocks, compromised hosts, attack sources, phishing URLs, C2 certificate fingerprints, KEV entries). A newly malicious host, a private or internal address, a domain not yet blocked by Quad9 or Cloudflare or listed by Phishing.Database, or a malware file hash will be `malicious: false` or 502. The wording says so; consumers should treat `false` as "no listing found in these feeds".
 - **Feodo Tracker looks stale.** Its page states "Our Feodo Tracker datasets are currently empty", yet `ipblocklist.json` still served 5 entries on 2026-12-23 (1 Emotet, 4 QakBot; 1 `online`, 4 `offline`; `last_online` dates from 2026-02-18 to 2026-03-12), with HTTP `Last-Modified: Tue, 30 Jun 2026 04:53:05 GMT`. The response reports the file's own `last_modified` and each entry's `status` and `last_online`; treat a Feodo hit as historical C2 attribution unless the entry says `online`.
 - **Tor list is a third-party mirror.** `check.torproject.org` and the other Tor Project hosts were unreachable from the build host (connection timeouts) on 2026-12-23, so the handler reads `dan.me.uk/torlist/?exit`. The list is cached 40 minutes and backed off 15 minutes after a failure because the source permits one fetch per 30 minutes; a fresh process started within 30 minutes of another fetch from the same IP will get HTTP 403 and report the Tor list as unavailable (`tor_exit: null`). This has not been tested from the production server; verify reachability of both `dan.me.uk` and, if it is reachable there, consider the Tor Project's own endpoints.
-- **Domain matching is host-based.** A domain query matches OpenPhish by the exact host, a parent domain of a listed host, or a listed subdomain; it does not resolve the domain to an IP and does not test the domain against the IP feeds. A URL query tests OpenPhish only: the exact normalised URL, else its host. A URL whose host is an IP is not checked against the IP feeds.
-- **Shared-hosting suffix list is partial.** `SHARED_HOSTING_SUFFIXES` in `src/live/threat.ts` is an embedded list of 111 shared-hosting platforms and public suffixes (vercel.app, github.io, pages.dev, workers.dev, blogspot.com, wasmer.app, cpanel.site, gitbook.io, netlify.app, weebly.com, co.uk, com.au, …), not the full Public Suffix List. A hosting platform or country-code second-level suffix that is not on the list falls back to the general rule: a listed subdomain makes the queried domain `malicious: true`, with the answer saying it matched a subdomain. Add the suffix to the list if a new platform shows up.
-- **Parent-domain and subdomain matches are a judgement.** Querying `plat-forme.com` when OpenPhish lists `kraken.plat-forme.com` returns `malicious: true` (the answer says "a subdomain of the queried domain"); querying `api.kraken.plat-forme.com` when `kraken.plat-forme.com` is listed also returns `true` ("the parent domain of the queried host"). Only shared-hosting/public suffixes are excluded from the first rule. A consumer that wants exact-host-only matching should read `listings[0].details.match` (`exact` / `exact_url` / `host_only` vs `subdomain_of_listed` / `listed_subdomain`).
+- **Domain matching is host-based.** A domain query is checked by the two protective resolvers and matched against the Phishing.Database domains list by the host and its parent domains, and against the links list by URLs on the host; listed subdomains of the queried domain are not counted. The domain is not tested against the IP feeds. A URL query adds the exact normalised URL (scheme ignored) on the links list; a malicious page at another path on a legitimate host is caught only if that exact URL is listed. A URL whose host is an IP gets no DNS check and is not checked against the IP feeds.
+- **Two DNS opinions, per location.** Quad9 and Cloudflare decide what they block from their own threat data, and 1.1.1.2 blocks malware and phishing categories; a newly registered malicious domain may not be blocked yet. The resolvers are anycast, so answers can differ between the build host and the server and over time. Answers are cached 5 minutes.
+- **The ACTIVE lists include names that no longer resolve.** Phishing.Database's ACTIVE lists are refreshed by the project's own tests, and an entry can be NXDOMAIN at both unfiltered resolvers by the time it is queried (Example 6). The listing still counts, and the answer says the name does not resolve.
+- **Shared-host lists are partial.** `SHARED_HOSTING_SUFFIXES` (111 hosting platforms and public suffixes) and `EXTRA_SHARED_HOSTS` (IPFS gateways, user-file hosts) in `src/live/hostintel.ts` are embedded lists, not the full Public Suffix List. A shared host missing from them is treated as an ordinary host, so a whole-host entry for it would flag it. Add the host if a new platform shows up.
 - **IPv4-mapped IPv6 addresses are treated as IPv6.** `::ffff:164.79.0.7` (canonical `::ffff:a44f:7`) is classified `ipv6` and checked only against Spamhaus DROP IPv6 and the Tor list, so it is not matched to the IPv4 netblock `164.79.0.0/16` that contains `164.79.0.7`. Pass the plain IPv4 address instead.
 - **blocklist.de carries some IPv6 lines that are ignored.** On 2026-12-23 `all.txt` had 30,498 lines: 29,589 unique IPv4 addresses (the `entries` count reported) and 909 IPv6 addresses. `parseIpList` keeps IPv4 only and IPv6 queries do not consult blocklist.de, so an IPv6 address listed there returns `malicious: false` against Spamhaus DROP IPv6 alone.
 - **Single-label names are read as actor names.** `localhost`, `intranet` or any other single word is not a domain (a domain needs a dot and an alphabetic TLD here), so it is checked as an actor/malware family name and returns `malicious: false` ("No IOCs attributed to …") rather than an IP lookup or a 400.
@@ -1531,7 +1716,7 @@ Response (malicious = `false`; handler time 1061 ms, including the first downloa
 - **CIDR queries test overlap, not containment.** A CIDR input returns `malicious: true` if any listed Spamhaus DROP netblock overlaps the queried block, which may be only part of it; `details.overlaps` shows which netblocks.
 - **Cache and freshness.** A feed refreshed within its TTL (30–60 minutes) is not re-read per query, so a very recent addition to a list appears only after the TTL. `read_at` is the time of the answer, `fetched_at` the time of the underlying fetch. The cache is per process; a restart re-downloads.
 - **Sizes.** The in-memory cap is 400,000 entries and 8 MiB per feed response. No current feed is near it (the largest is SSLBL at about 11,400 entries and 860 KB; CISA KEV at about 1,860 entries and 2 MB), but a feed that grows past the cap is reported unavailable rather than truncated.
-- **Licensing of OpenPhish is a blocker for commercial use** (see below): the public feed is the only domain/URL source here, and its Terms of Use require OpenPhish's prior written consent for commercial use. Before this miner is offered commercially, either obtain that consent or replace the OpenPhish feed (for example with an abuse.ch Auth-Key export of URLhaus/ThreatFox, which also restores domain, URL, MD5/SHA256 and actor coverage).
+- **URLhaus and ThreatFox would widen domain and URL coverage** (malware URLs as well as phishing); both need an abuse.ch Auth-Key and are not read. An Auth-Key export would also restore MD5/SHA256 and actor coverage.
 - **Not done / open:** the handler is not mounted on the production server yet (`https://truth.truvian.xyz/intel/threat/indicator` answered HTTP 404 on 2026-12-23; `src/live/miner.ts`, which owns the route table, was outside this package), and reachability of the ten feed hosts from the production host has not been tested; no per-IP rate limiting beyond the miner's generic settings; no feed-health endpoint. `telegraph/served/` has no hash-named copy of the descriptor yet (the server's `/intel/yaml/` route serves copies from that directory).
 
 ## Licensing and terms notes on the sources
@@ -1540,7 +1725,10 @@ Checked on 2026-12-23. This is a summary of what the source pages say, not legal
 
 | Source | Terms as published |
 |---|---|
-| OpenPhish (`openphish.com/feed.txt`) | **Restrictive.** Terms of Use (`https://openphish.com/terms.html`): the Services are "provided solely for your personal use"; use is allowed "for academic, independent, or personal research, provided that such research does not support your organization's business operations"; users agree "not to use any part of the Services for any commercial purposes, including, but not limited to, security operations, threat intelligence, detection, enrichment, product development, automation, customer protection, or other business functions of any organization you are affiliated with without the prior written consent of OpenPhish". The endpoint `openphish.com/feed.txt` redirects to OpenPhish's `public_feed` repository on GitHub (300 URLs on 2026-12-23). This miner's responses include this note in `method` for domain and URL queries. |
+| OpenPhish (`openphish.com/feed.txt`) | **Removed on 23 Dec 2026.** Its Terms of Use (`https://openphish.com/terms.html`) forbid using the Services "for any commercial purposes, including, but not limited to, security operations, threat intelligence, detection, enrichment, product development, automation, customer protection, or other business functions" without OpenPhish's prior written consent. This miner read the public feed for domains and URLs until that day; it was removed because its terms require consent for commercial use, and protective DNS and the Phishing.Database lists replaced it. |
+| Quad9 | FAQ: "Is Quad9 free to use? Yes! Quad9 is completely free for everyone! ISPs, service providers, and other large organizations are encouraged to contact us with details about their infrastructure and DNS traffic volume before sending large-scale DNS traffic to Quad9." The FAQ documents 9.9.9.10 as "DNS resolution without security blocking". If volume grows, contact Quad9 as the FAQ asks. |
+| Cloudflare 1.1.1.1 / 1.1.1.1 for Families | A free public resolver service; the 1.1.1.1 docs describe 1.1.1.2 as "Block malware" and state the 0.0.0.0 block answer. Use is under Cloudflare's general terms; no key or registration. |
+| Phishing.Database | MIT License (Copyright 2018-2026 Mitchell Krog, Nissar Chababy and Phishing.Database Contributors), which permits commercial use with the copyright and permission notice kept. Attribution is given in every domain and URL response (`sources[].name` and `url`, and `method`). |
 | Feodo Tracker, SSLBL (abuse.ch) | abuse.ch Terms of Use (effective 4 Nov 2025, updated 21 Oct 2026): the platforms are provided free of charge "subject to the fair use principles"; abuse.ch may restrict access where fair use is not respected; operated in collaboration with Spamhaus Technology as primary licensee. SSLBL's page asks that the certificate blacklist not be fetched more often than every 5 minutes (this miner caches 30 minutes). Feodo Tracker's page links "Terms Of Use: https://feodotracker.abuse.ch/blocklist/". |
 | ThreatFox, URLhaus, MalwareBazaar (abuse.ch) | Same abuse.ch Terms of Use; exports now require a free Auth-Key from `https://auth.abuse.ch/`. Not used here (not keyless). |
 | Spamhaus DROP | Spamhaus says DROP is provided free of charge to anyone; "We do ask, when used in a product, credit must be given to Spamhaus Project, and the date and © text should remain with the file and data." The JSON metadata line carries `copyright: "(c) 2026 The Spamhaus Project SLU"` and the terms URL; the response keeps it in `listings[].details.copyright` and names Spamhaus as the source. |
