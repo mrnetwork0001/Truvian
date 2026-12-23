@@ -41,7 +41,11 @@ import { isIP } from 'node:net';
 import { LiveInputError, LiveUpstreamError } from './common.js';
 import { FeedCache, INTEL_UA as UA, capBrief, fetchText, joinAnd, plural, type FeedSnapshot, type Loaded } from './feeds.js';
 
+import { ipv4ToBig, ipv4ToBytes, isSharedHostingSuffix, normalizeDomain, normalizeUrl } from './hostintel.js';
+
 export type { FeedSnapshot } from './feeds.js';
+// Host-name helpers live in hostintel.ts (shared with urlscan.ts); re-exported for existing importers.
+export { ipv4ToBig, ipv4ToBytes, isSharedHostingSuffix, normalizeDomain, normalizeUrl, type NormalizedUrl } from './hostintel.js';
 
 const MAX_ENTRIES = 400_000;
 const FAIL_TTL_MS = 30_000;
@@ -74,26 +78,6 @@ export function refang(s: string): string {
     .replace(/hxxp(?=:\/\/)/gi, 'http')
     .replace(/\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)/gi, '.')
     .replace(/\[:\]|\(:\)/g, ':');
-}
-
-/** Four decimal octets, no leading zeros; null otherwise. */
-export function ipv4ToBytes(ip: string): number[] | null {
-  const parts = ip.split('.');
-  if (parts.length !== 4) return null;
-  const out: number[] = [];
-  for (const p of parts) {
-    if (!/^(?:0|[1-9]\d{0,2})$/.test(p)) return null;
-    const n = Number(p);
-    if (n > 255) return null;
-    out.push(n);
-  }
-  return out;
-}
-
-export function ipv4ToBig(ip: string): bigint | null {
-  const b = ipv4ToBytes(ip);
-  if (!b) return null;
-  return (BigInt(b[0]!) << 24n) | (BigInt(b[1]!) << 16n) | (BigInt(b[2]!) << 8n) | BigInt(b[3]!);
 }
 
 function bigToIPv4(v: bigint): string {
@@ -193,38 +177,6 @@ export function parseCidr(input: string): CidrRange | null {
   let t = start;
   for (let i = 0; i < 8; i++) { netWords.unshift(Number(t & 0xffffn)); t >>= 16n; }
   return { family: 6, start, end: start + (1n << hostBits) - 1n, network: formatIPv6(netWords), prefix };
-}
-
-/** Lowercase host name without a trailing dot, or null when it is not a syntactically valid domain. */
-export function normalizeDomain(input: string): string | null {
-  const d = input.trim().toLowerCase().replace(/^\*\./, '').replace(/\.$/, '');
-  if (!d || d.length > 253 || d.includes('..')) return null;
-  const labels = d.split('.');
-  if (labels.length < 2) return null;
-  for (const l of labels) {
-    if (l.length > 63 || !/^[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9])?$/.test(l)) return null;
-  }
-  const tld = labels[labels.length - 1]!;
-  if (!/^(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(tld)) return null;
-  return d;
-}
-
-export interface NormalizedUrl { key: string; host: string; url: string }
-
-/** Normalise a URL for comparison: lowercase scheme and host, default port dropped, fragment dropped. */
-export function normalizeUrl(input: string): NormalizedUrl | null {
-  try {
-    const raw = input.trim();
-    const u = new URL(raw);
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
-    const host = u.hostname.toLowerCase().replace(/\.$/, '');
-    if (!host) return null;
-    const port = u.port && !((u.protocol === 'http:' && u.port === '80') || (u.protocol === 'https:' && u.port === '443')) ? `:${u.port}` : '';
-    const path = u.pathname || '/';
-    return { key: `${u.protocol}//${host}${port}${path}${u.search}`, host, url: raw };
-  } catch {
-    return null;
-  }
 }
 
 /**
@@ -805,36 +757,6 @@ export function openPhishHostMatches(data: OpenPhishData, host: string): HostMat
   }
   sub.sort((a, b) => a.listed_host.localeCompare(b.listed_host));
   return [...out, ...sub];
-}
-
-/**
- * Multi-label public suffixes and shared-hosting domains where each subdomain
- * is a separate tenant. A phishing URL on a tenant subdomain (for example
- * someone.vercel.app) is not a listing of the suffix itself (vercel.app), so
- * matches on subdomains of these are reported as an observation and do not
- * make the queried suffix malicious. Partial list: shared-hosting platforms
- * seen in the OpenPhish feed on 2026-12-23 plus common country-code
- * second-level suffixes (where the registrable domain is one label further left).
- */
-const SHARED_HOSTING_SUFFIXES = new Set<string>([
-  'vercel.app', 'now.sh', 'netlify.app', 'netlify.com', 'github.io', 'githubusercontent.com', 'gitlab.io', 'bitbucket.io',
-  'pages.dev', 'workers.dev', 'web.app', 'firebaseapp.com', 'appspot.com', 'azurewebsites.net', 'azurestaticapps.net',
-  'cloudfront.net', 'amazonaws.com', 'weebly.com', 'weeblysite.com', 'wixsite.com', 'squarespace.com', 'wordpress.com',
-  'blogspot.com', 'blogspot.com.au', 'myshopify.com', 'gitbook.io', 'herokuapp.com', 'onrender.com', 'glitch.me',
-  'r2.dev', 'trycloudflare.com', 'duckdns.org', 'ngrok.io', 'ngrok-free.app', 'ngrok.app', 'serveo.net', 'loca.lt',
-  '000webhostapp.com', 'infinityfreeapp.com', 'epizy.com', 'rf.gd', 'free.nf', 'hopto.org', 'zapto.org', 'myftp.org',
-  'byethost.com', 'hostinger.site', 'webflow.io', 'framer.app', 'framer.website', 'carrd.co', 'notion.site',
-  'strikingly.com', 'jimdofree.com', 'yolasite.com', 'webnode.page', 'godaddysites.com', 'mystrikingly.com', 'canva.site',
-  'sites.google.com', 'telegra.ph', 'wasmer.app', 'cpanel.site', 'craftum.io', 'freehosting.dev', 'sharemyhtml.com',
-  'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'me.uk', 'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au', 'asn.au', 'id.au',
-  'co.nz', 'net.nz', 'org.nz', 'com.br', 'com.cn', 'com.hk', 'com.sg', 'com.my', 'co.in', 'co.za', 'co.jp', 'or.jp', 'ne.jp',
-  'com.mx', 'com.tr', 'com.tw', 'co.kr', 'com.ar', 'com.co', 'com.pe', 'com.ph', 'com.vn', 'co.id', 'co.th', 'com.pk',
-  'com.ng', 'com.eg', 'com.sa', 'com.ua', 'com.et', 'com.ss', 'com.gr', 'com.pt',
-]);
-
-/** True when the host is a shared-hosting suffix or a public suffix whose subdomains are separate registrants. */
-export function isSharedHostingSuffix(host: string): boolean {
-  return SHARED_HOSTING_SUFFIXES.has(host.toLowerCase().replace(/\.$/, ''));
 }
 
 function sampleUrls(urls: string[], max = 3): string {
