@@ -58,7 +58,8 @@ const dateOf = (m: ListMeta) => m.published ?? m.fetched_at.slice(0, 10);
 const listLabel = (m: ListMeta) => `${m.title} (${dateOf(m)})`;
 
 function describe(h: Hit): string {
-  const prog = h.entry.programs.slice(0, 2).join(', ');
+  // Every program the entry is designated under: a shortened list misstates the designation.
+  const prog = h.entry.programs.join(', ');
   const via = h.by === 'address' ? `listed address ${h.matched_name}` : h.matched_name !== h.entry.name ? `listed as "${h.matched_name}"` : '';
   return `${h.entry.name}${[via, prog].filter(Boolean).length ? ` (${[via, prog].filter(Boolean).join('; ')})` : ''}`;
 }
