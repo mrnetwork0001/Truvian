@@ -1,0 +1,155 @@
+version: "1"
+kind: miner
+slug: truvian-news-search
+protocol: generic
+name: Truvian News Search (multi-feed coverage with outlets, dates and links)
+base_url: https://truth.truvian.xyz/intel/news
+description: >-
+  Live news coverage of a topic, entity or event, merged from several keyless
+  feeds: Google News RSS search (Australian locale en-AU when the query
+  concerns Australia or an Australian organisation, otherwise en-US), Bing
+  News RSS, ABC News (Australia) RSS and Guardian Australia RSS for Australian
+  queries, and Hacker News (Algolia) for technology and cyber queries. Items
+  are de-duplicated by normalised title, kept to a stated window (past 7 days,
+  widened to 30 days only when fewer than 3 items are found) and ordered
+  newest first. The answer leads with what the latest coverage reports, as
+  headline facts attributed to their outlets with dates ("ABC News reported on
+  22 Dec 2026 that ..."), never as verified claims. result_count is the number
+  of distinct outlets the answer cites and sources lists the URLs it cites.
+  Google News article links are Google redirect URLs and are kept as given;
+  Bing links are resolved to the publisher's article URL from Bing's redirect.
+  Every item keeps its publisher, publication time in UTC and feed. An empty
+  result is an honest 200 answer saying no coverage was found in the window;
+  502 means no feed could be read. Built for NEWS_SEARCH_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The query may be at most 200 characters.
+    param: query
+    property: length
+    value_num: 200
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /search
+    external_path: /search
+    method: GET
+    intents: [NEWS_SEARCH_GENERAL]
+    description: >-
+      NEWS_SEARCH_GENERAL. Pass ?query= (a topic, entity or event, e.g.
+      "Woolworths cyber attack" or "Australia Post data breach"). Returns
+      answer (the latest coverage as attributed headline facts with dates),
+      result_count (distinct outlets cited), sources (URLs cited), brief, the
+      merged items with publisher, published_at and URL, the window used and
+      each feed's status. HTTP 400 for an empty or over-long query, 502 when
+      no feed could be read; a valid query with no items is a 200 answer
+      saying no coverage was found.
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: [NEWS_SEARCH_GENERAL]
+            description: >-
+              Topic, entity or event to search news coverage for, e.g.
+              Woolworths cyber attack.
+
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: Topic, entity or event to search news coverage for.
+  required: [query]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The latest coverage as headline facts attributed to their outlets with dates, then how it was formed and from which feeds.
+    brief:
+      type: string
+      maxLength: 80
+    query:
+      type: string
+    result_count:
+      type: integer
+      description: How many distinct outlets the answer cites.
+    sources:
+      type: array
+      items: { type: string }
+      description: URLs of the items the answer cites, in citation order (Google News redirect URLs where the feed gave one).
+    cited:
+      type: array
+      items: { type: object }
+      description: The cited items with title, publisher, published_at and url.
+    items:
+      type: array
+      items: { type: object }
+      description: Up to 25 merged items, newest first, each with title, url, publisher, published_at (UTC), link_type, feed and snippet.
+    item_count:
+      type: integer
+      description: Items in the window after de-duplication.
+    outlet_count:
+      type: integer
+      description: Distinct outlets among all items in the window.
+    window:
+      type: string
+      description: '"past 7 days" or "past 30 days".'
+    window_widened:
+      type: boolean
+    window_start:
+      type: string
+    window_end:
+      type: string
+    locale:
+      type: string
+      description: Google News locale used, en-AU or en-US.
+    method:
+      type: string
+    source_checks:
+      type: array
+      items: { type: object }
+      description: Each feed read, its URL, status, items returned and items in the window.
+    read_at:
+      type: string
+      description: When the feeds were read (UTC).
+  required: [answer, brief, query, result_count, sources, window, read_at]
+
+intent_mapping:
+  NEWS_SEARCH_GENERAL:
+    endpoint: /search
+    input:
+      query:
+        from: query
+        how: The topic, entity or event as given, e.g. "Woolworths cyber attack".
+    output:
+      answer: { path: answer }
+      result_count: { path: result_count }
+      sources: { path: sources }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - NEWS_SEARCH_GENERAL

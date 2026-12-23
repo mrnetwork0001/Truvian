@@ -1,0 +1,162 @@
+version: "1"
+kind: miner
+slug: truvian-news-headlines
+protocol: generic
+name: Truvian News Headlines (current headlines for a topic or region, newest first)
+base_url: https://truth.truvian.xyz/intel/headlines
+description: >-
+  Current news headlines for a topic or a region, as an ordered list with each
+  headline's source URL. A region name (Australia, New Zealand, United States,
+  United Kingdom, Canada, India, Ireland, Singapore, South Africa) is served
+  from Google News RSS top stories for that country's locale, plus ABC News
+  (Australia) Top Stories and Just In for Australia. Any other topic is
+  searched in Google News RSS (Australian locale en-AU when the topic concerns
+  Australia or an Australian organisation, otherwise en-US), Bing News RSS,
+  ABC News and Guardian Australia RSS for Australian topics, and Hacker News
+  (Algolia) for technology and cyber topics. Items are de-duplicated by
+  normalised title, kept to a stated window (past 24 hours, widened to 7 days
+  only when fewer than 3 items are found) and ordered newest first. headlines
+  and urls are aligned in the same order, top_headline is the first headline
+  as written, and window says which window was used. Google News article
+  links are Google redirect URLs and are kept as given; Bing links are
+  resolved to the publisher's article URL. An empty result is an honest 200
+  answer saying no headlines were found; 502 means no feed could be read.
+  Built for NEWS_HEADLINES_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The topic may be at most 120 characters.
+    param: topic
+    property: length
+    value_num: 120
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /list
+    external_path: /list
+    method: GET
+    intents: [NEWS_HEADLINES_GENERAL]
+    description: >-
+      NEWS_HEADLINES_GENERAL. Pass ?topic= (a region such as Australia, or a
+      topic such as "Australia cyber security"). Returns topic, headlines
+      (up to 10 titles, newest first), urls (source URLs in the same order),
+      window ("past 24 hours" or "past 7 days"), top_headline (the first
+      headline as written), answer, brief, the merged items with publisher
+      and publication time, and each feed's status. HTTP 400 for an empty or
+      over-long topic, 502 when no feed could be read; a valid topic with no
+      items is a 200 answer saying no headlines were found.
+    params:
+      query:
+        required:
+          - name: topic
+            type: string
+            intents: [NEWS_HEADLINES_GENERAL]
+            description: >-
+              A region (e.g. Australia, United Kingdom) or a topic (e.g.
+              Australia cyber security).
+
+input_schema:
+  type: object
+  properties:
+    topic:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: A region name or a topic to list current headlines for.
+  required: [topic]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The top headline and the next few, each attributed to its outlet with a date, then how the list was formed and from which feeds.
+    brief:
+      type: string
+      maxLength: 80
+    topic:
+      type: string
+    top_headline:
+      type: [string, "null"]
+      description: The first headline as written, or null when no headline was found.
+    headlines:
+      type: array
+      items: { type: string }
+      description: Headline titles in the order listed, newest first (up to 10).
+    urls:
+      type: array
+      items: { type: string }
+      description: Source URLs in the same order as headlines.
+    window:
+      type: string
+      description: '"past 24 hours" or "past 7 days".'
+    window_widened:
+      type: boolean
+    window_start:
+      type: string
+    window_end:
+      type: string
+    kind:
+      type: string
+      description: '"region" or "topic".'
+    region:
+      type: [string, "null"]
+      description: Region code when the topic was a region (AU, NZ, US, GB, CA, IN, IE, SG, ZA).
+    locale:
+      type: string
+      description: Google News locale used, e.g. en-AU or en-US.
+    items:
+      type: array
+      items: { type: object }
+      description: The listed headlines with url, publisher, published_at (UTC), link_type, feed and snippet.
+    item_count:
+      type: integer
+      description: Items in the window after de-duplication.
+    outlet_count:
+      type: integer
+    method:
+      type: string
+    sources:
+      type: array
+      items: { type: object }
+      description: Each feed read, its URL, status, items returned and items in the window.
+    read_at:
+      type: string
+      description: When the feeds were read (UTC).
+  required: [answer, brief, topic, headlines, urls, window, top_headline, read_at]
+
+intent_mapping:
+  NEWS_HEADLINES_GENERAL:
+    endpoint: /list
+    input:
+      topic:
+        from: topic
+        how: The region or topic as given, e.g. "Australia" or "Australia cyber security".
+    output:
+      topic: { path: topic }
+      headlines: { path: headlines }
+      urls: { path: urls }
+      window: { path: window }
+      top_headline: { path: top_headline }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - NEWS_HEADLINES_GENERAL
