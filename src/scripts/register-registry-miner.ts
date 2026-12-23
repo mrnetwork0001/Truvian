@@ -64,6 +64,15 @@ async function send(label: string, from: ReturnType<typeof account>, req: any) {
   const rc = await pub.waitForTransactionReceipt({ hash, timeout: 300_000 });
   console.log(JSON.stringify({ step: label, hash, block: rc.blockNumber.toString(), status: rc.status }));
   if (rc.status !== 'success') throw new Error(`${label} reverted`);
+  if (label === 'registerMiner') {
+    // The simulated id is a prediction: another registration mined first takes it (23 Dec: predicted 7055, got 7056).
+    // The Diamond's registration events carry the real id as their first indexed topic.
+    const log = rc.logs.find((l) => l.address.toLowerCase() === DIAMOND.toLowerCase() && l.topics.length > 1);
+    if (!log?.topics[1]) throw new Error('registerMiner succeeded but no Diamond event carried the registration id: read it from the receipt');
+    const real = BigInt(log.topics[1]);
+    if (sim.result !== undefined && real !== BigInt(sim.result)) console.log(JSON.stringify({ note: `simulation predicted ${String(sim.result)}; the receipt says ${real}` }));
+    return real;
+  }
   return sim.result;
 }
 
