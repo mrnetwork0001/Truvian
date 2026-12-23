@@ -97,6 +97,13 @@ The matched response says which path was used and, for aliases and ANZSIC classe
 
 Some queries are deliberately ambiguous and say so: `electricity` matches 2601 Electricity generation and 2605 Electricity transmission, distribution, on selling and electricity market operation at the same score. `ioIndustry` returns both in `matches` (best first); `ioImpact` and `ioScenarios` need one industry and answer 400 listing the candidates until a code or more specific name is given. **Company names are not mapped**: `woolworths` returns 404 rather than guessing which of Woolworths' businesses (supermarkets, wholesale, hotels, fuel) is meant. Queries that are only part of an alias rank below an IOIG name that starts with the query ("retail" picks 3901 Retail trade, not 6201 Finance via "retail bank").
 
+### ANZSIC06 divisions (A to S)
+
+A division letter is accepted on all three routes: `G`, `Division G`, `ANZSIC division G` or `ANZSIC06 G` (case-insensitive). A class belongs to the division of its two-digit subdivision (ANZSIC 2006, ABS 1292.0: A = 01-05, B = 06-10, C = 11-25, D = 26-29, E = 30-32, F = 33-38, G = 39-43, H = 44-45, I = 46-53, J = 54-60, K = 62-64, L = 66-67, M = 69-70, N = 72-73, O = 75-77, P = 80-82, Q = 84-87, R = 89-92, S = 94-96), and an IOIG industry is in a division when its concordance classes are; it is "whole" when all of them are. Every one of the 115 IOIG industries falls in some division.
+
+* A division that is one whole IOIG industry resolves to it everywhere: `G` is **3901 Retail trade** (match `anzsic_division`), on `/industry`, `/impact` and `/scenarios`.
+* A division spanning several IOIG industries returns a division overview on `/intel/io/industry` (`division`, `industries` with output, FTE and whole/partial, `output_of_whole_industries_aud_m` summing only whole industries, and `next_step`). `/impact` and `/scenarios` answer 400 listing the industries, because the spread is calculated per IOIG industry and a division-wide loss would need an assumption about how it splits. Example: `C` (Manufacturing) spans 51 IOIG industries with AUD 487,047.0 million of output in 2023-24; `K` (Financial and Insurance Services) spans 3.
+
 ## 5. Method, assumptions, limitations
 
 ### 5.1 Multipliers (Truvian derivation, not ABS)

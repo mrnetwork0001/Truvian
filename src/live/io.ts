@@ -295,7 +295,7 @@ function numberField(obj: InputObject, keys: string[], label: string): NumberRea
 // ---------------------------------------------------------------------------
 // Matching an industry: IOIG code, IOIG name, colloquial alias, ANZSIC06 class
 // ---------------------------------------------------------------------------
-export type MatchKind = 'code' | 'name' | 'alias' | 'anzsic_class' | 'code_prefix';
+export type MatchKind = 'code' | 'name' | 'alias' | 'anzsic_class' | 'anzsic_division' | 'code_prefix';
 
 interface AnzsicClass { code: string; name: string; ioigs: number[] }
 
@@ -343,7 +343,7 @@ export interface IndustryMatch {
   anzsic_class: { code: string; name: string } | null;
 }
 
-const KIND_RANK: Record<MatchKind, number> = { code: 0, name: 1, alias: 2, anzsic_class: 3, code_prefix: 4 };
+const KIND_RANK: Record<MatchKind, number> = { code: 0, name: 1, alias: 2, anzsic_class: 3, anzsic_division: 4, code_prefix: 5 };
 
 function scoreName(nname: string, q: string, qWords: string[]): number {
   if (nname === q) return 95;
@@ -456,6 +456,16 @@ function matchView(m: IndustryMatch): { code: string; name: string; match: Match
 
 /** Resolve to exactly one industry for the impact and scenario endpoints; ambiguous names are a 400. */
 function resolveOne(raw: string): { index: number; match: IndustryMatch; matches: IndustryMatch[] } {
+  const div = parseDivision(raw);
+  if (div) {
+    const list = divisionIndustries(div);
+    if (list.length === 1 && list[0]!.whole) {
+      const x = list[0]!;
+      const match: IndustryMatch = { index: x.index, code: x.code, name: x.name, score: 100, match: 'anzsic_division', via: `Division ${div.letter} ${div.name}`, anzsic_class: null };
+      return { index: x.index, match, matches: [match] };
+    }
+    throw new LiveInputError(`ANZSIC06 Division ${div.letter} ${div.name} spans ${list.length} IOIG industries in the ABS input-output tables (${divisionListText(list)}); give the 4-digit IOIG code of the one the loss falls on`);
+  }
   const matches = matchIndustries(raw);
   if (!matches.length) throw noMatchError(raw);
   const top = matches[0]!;
@@ -468,6 +478,81 @@ function resolveOne(raw: string): { index: number; match: IndustryMatch; matches
     throw new LiveInputError(`"${raw.slice(0, 60)}" is not specific enough to pick one IOIG industry; give a 4-digit IOIG code or an industry name such as "Retail trade"`);
   }
   return { index: top.index, match: top, matches };
+}
+
+// ---------------------------------------------------------------------------
+// ANZSIC06 divisions (A to S). The division of a class is fixed by its first two
+// digits (its subdivision), per ABS 1292.0 ANZSIC 2006 (Revision 2.0).
+// ---------------------------------------------------------------------------
+interface DivisionDef { letter: string; name: string; from: number; to: number }
+
+const DIVISIONS: DivisionDef[] = [
+  { letter: 'A', name: 'Agriculture, Forestry and Fishing', from: 1, to: 5 },
+  { letter: 'B', name: 'Mining', from: 6, to: 10 },
+  { letter: 'C', name: 'Manufacturing', from: 11, to: 25 },
+  { letter: 'D', name: 'Electricity, Gas, Water and Waste Services', from: 26, to: 29 },
+  { letter: 'E', name: 'Construction', from: 30, to: 32 },
+  { letter: 'F', name: 'Wholesale Trade', from: 33, to: 38 },
+  { letter: 'G', name: 'Retail Trade', from: 39, to: 43 },
+  { letter: 'H', name: 'Accommodation and Food Services', from: 44, to: 45 },
+  { letter: 'I', name: 'Transport, Postal and Warehousing', from: 46, to: 53 },
+  { letter: 'J', name: 'Information Media and Telecommunications', from: 54, to: 60 },
+  { letter: 'K', name: 'Financial and Insurance Services', from: 62, to: 64 },
+  { letter: 'L', name: 'Rental, Hiring and Real Estate Services', from: 66, to: 67 },
+  { letter: 'M', name: 'Professional, Scientific and Technical Services', from: 69, to: 70 },
+  { letter: 'N', name: 'Administrative and Support Services', from: 72, to: 73 },
+  { letter: 'O', name: 'Public Administration and Safety', from: 75, to: 77 },
+  { letter: 'P', name: 'Education and Training', from: 80, to: 82 },
+  { letter: 'Q', name: 'Health Care and Social Assistance', from: 84, to: 87 },
+  { letter: 'R', name: 'Arts and Recreation Services', from: 89, to: 92 },
+  { letter: 'S', name: 'Other Services', from: 94, to: 96 },
+];
+
+/** The division a class code belongs to ("141" -> 0141 -> subdivision 01 -> A). */
+function divisionOfClass(code: string): DivisionDef | undefined {
+  const sub = Number(code.padStart(4, '0').slice(0, 2));
+  return DIVISIONS.find((d) => sub >= d.from && sub <= d.to);
+}
+
+export interface DivisionIndustry { index: number; code: string; name: string; classes_in_division: number; classes_total: number; whole: boolean }
+
+/** IOIG industries with at least one ANZSIC06 class in the division, largest output first. */
+function divisionIndustries(d: DivisionDef): DivisionIndustry[] {
+  const out: DivisionIndustry[] = [];
+  for (let i = 0; i < N; i++) {
+    const classes = CONC.ioigs[CODES[i]!]!.anzsic_classes;
+    const inDiv = classes.filter((c) => divisionOfClass(c.code)?.letter === d.letter).length;
+    if (inDiv > 0) out.push({ index: i, code: CODES[i]!, name: NAMES[i]!, classes_in_division: inDiv, classes_total: classes.length, whole: inDiv === classes.length });
+  }
+  return out.sort((a, b) => OUTPUT[b.index]! - OUTPUT[a.index]! || a.index - b.index);
+}
+
+/** "G", "Division G", "ANZSIC division G", "ANZSIC06 G" -> the division; anything else -> undefined. */
+export function parseDivision(raw: string): DivisionDef | undefined {
+  const m = /^\s*(?:anzsic\s*(?:0?6|2006)?\s*)?(?:division\s*)?([a-s])\s*$/i.exec(String(raw ?? ''));
+  if (!m) return undefined;
+  return DIVISIONS.find((d) => d.letter === m[1]!.toUpperCase());
+}
+
+function divisionListText(list: DivisionIndustry[], max = 8): string {
+  const shown = list.slice(0, max).map((x) => `${x.code} ${x.name}${x.whole ? '' : ' (partly)'}`).join('; ');
+  return `${shown}${list.length > max ? `; and ${list.length - max} more` : ''}`;
+}
+
+export interface IoDivisionAnswer {
+  answer: string;
+  brief: string;
+  query: string;
+  division: { letter: string; name: string; subdivisions: string };
+  industries: Array<{ code: string; name: string; total_output_aud_m: number; fte_thousand: number; classes_in_division: number; classes_total: number; whole: boolean }>;
+  output_of_whole_industries_aud_m: number;
+  fte_thousand_of_whole_industries: number;
+  next_step: string;
+  method: string;
+  limitations: string[];
+  sources: unknown[];
+  data: unknown;
+  read_at: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -659,6 +744,9 @@ function industrySummary(m: IndustryMatch) {
 function classificationNote(m: IndustryMatch): string {
   const j = m.index;
   const classes = CONC.ioigs[CODES[j]!]!.anzsic_classes;
+  if (m.match === 'anzsic_division') {
+    return `ANZSIC06 ${m.via} is a single IOIG industry, ${CODES[j]} ${NAMES[j]}, in the ABS IOIG(2022) to ANZSIC06 concordance (all ${classes.length} of its ANZSIC06 classes are in the division).`;
+  }
   if (m.anzsic_class) {
     const base = classNote(m.anzsic_class, j);
     const others = classes.length - 1;
@@ -668,11 +756,56 @@ function classificationNote(m: IndustryMatch): string {
   return `IOIG ${CODES[j]} ${NAMES[j]} is one of 115 industries in the ABS IOIG(2022) classification and covers ${classes.length} ANZSIC06 ${plural(classes.length, 'class', 'classes')} in the ABS concordance, including ${shown}${classes.length > 4 ? '; ...' : ''}.`;
 }
 
+function divisionAnswer(raw: string, div: DivisionDef, list: DivisionIndustry[]): IoDivisionAnswer {
+  const whole = list.filter((x) => x.whole);
+  const partial = list.filter((x) => !x.whole);
+  const outWhole = aud(whole.reduce((t, x) => t + OUTPUT[x.index]!, 0));
+  const fteWhole = round(whole.reduce((t, x) => t + FTE[x.index]!, 0), 1);
+  const subs = `${String(div.from).padStart(2, '0')} to ${String(div.to).padStart(2, '0')}`;
+  const top = list[0];
+  const answer =
+    `ANZSIC06 Division ${div.letter} ${div.name} (subdivisions ${subs}) spans ${list.length} of the 115 IOIG industries in the ABS 2023-24 input-output tables (released ${RELEASE_TEXT}). `
+    + (whole.length ? `The ${whole.length} ${plural(whole.length, 'industry', 'industries')} wholly inside it produced AUD ${fmt(outWhole)} million of output and employed ${fmt(fteWhole)} thousand full-time-equivalent people (sum of the published ABS figures). ` : '')
+    + (partial.length ? `${partial.length} more ${plural(partial.length, 'industry mixes', 'industries mix')} classes from this and other divisions, so ${partial.length === 1 ? 'its output is' : 'their output is'} not counted in that total: ${divisionListText(partial, 5)}. ` : '')
+    + (top ? `The largest is IOIG ${top.code} ${top.name} at AUD ${fmt(OUTPUT[top.index]!)} million. ` : '')
+    + 'The spread is calculated per IOIG industry: ask again with one 4-digit IOIG code for its suppliers, customers and multipliers.';
+  return {
+    answer,
+    brief: makeBrief(`Division ${div.letter} ${div.name}: ${list.length} IOIG industries`),
+    query: raw,
+    division: { letter: div.letter, name: div.name, subdivisions: subs },
+    industries: list.map((x) => ({ code: x.code, name: x.name, total_output_aud_m: OUTPUT[x.index]!, fte_thousand: FTE[x.index]!, classes_in_division: x.classes_in_division, classes_total: x.classes_total, whole: x.whole })),
+    output_of_whole_industries_aud_m: outWhole,
+    fte_thousand_of_whole_industries: fteWhole,
+    next_step: `GET /intel/io/industry?q=<IOIG code>, for example q=${top?.code ?? '3901'}`,
+    method: `Division membership from ANZSIC 2006 (ABS 1292.0): a class belongs to the division of its two-digit subdivision. Each IOIG industry's ANZSIC06 classes come from the ABS IOIG(2022) to ANZSIC06 concordance; an industry is "whole" when every class it covers is in the division. Output (Table 5 Australian production) and FTE (Table 20) are as published; totals add only whole industries. ${METHOD_INDUSTRY}`,
+    limitations: LIMITATIONS,
+    sources: sourceEntries(['table5', 'table20', 'concordance']),
+    data: DATA_INFO,
+    read_at: readAt(),
+  };
+}
+
+/**
+ * The /intel/io/industry route: an ANZSIC06 division letter that spans several IOIG
+ * industries gets the division overview; everything else is ioIndustry.
+ */
+export function ioIndustryQuery(input: unknown): IoIndustryAnswer | IoDivisionAnswer {
+  const raw = textField(asObject(input), ['q', 'query', 'code', 'industry', 'name']);
+  const div = raw ? parseDivision(raw) : undefined;
+  if (div) {
+    const list = divisionIndustries(div);
+    if (!(list.length === 1 && list[0]!.whole)) return divisionAnswer(raw!, div, list);
+  }
+  return ioIndustry(input);
+}
+
+/** One IOIG industry. A division letter resolves only when the division is one whole IOIG industry. */
 export function ioIndustry(input: unknown): IoIndustryAnswer {
   const obj = asObject(input);
   const raw = textField(obj, ['q', 'query', 'code', 'industry', 'name']);
   if (!raw) throw new LiveInputError('q is required: an IOIG code such as 3901, an industry name such as "Retail trade", or an everyday name such as "supermarkets"');
-  const matches = matchIndustries(raw);
+  const matches = parseDivision(raw) ? resolveOne(raw).matches : matchIndustries(raw);
   if (!matches.length) throw noMatchError(raw);
   const top = matches[0]!;
   const s = industrySummary(top);

@@ -17,7 +17,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LiveInputError, LiveNotFoundError } from '../live/common.js';
-import { DEFAULT_SCENARIO_PARAMETERS, ioImpact, ioIndustry, ioScenarios, matchIndustries } from '../live/io.js';
+import { DEFAULT_SCENARIO_PARAMETERS, ioImpact, ioIndustry, ioIndustryQuery, ioScenarios, matchIndustries, parseDivision } from '../live/io.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DATA = resolve(ROOT, 'data/abs-io/2023-24');
@@ -274,6 +274,32 @@ const idx = (code: string): number => codes.indexOf(code);
 }
 
 // ---------------------------------------------------------------------------
+// 6b. ANZSIC06 divisions (A to S)
+{
+  check('division: "G", "Division G", "ANZSIC division g" and "ANZSIC06 G" parse to G', ['G', 'Division G', 'ANZSIC division g', 'ANZSIC06 G'].every((q) => parseDivision(q)?.letter === 'G'));
+  check('division: "T", "GG", "Retail" and "3901" are not division letters', ['T', 'GG', 'Retail', '3901'].every((q) => parseDivision(q) === undefined));
+  const g = ioIndustryQuery({ q: 'G' }) as any;
+  check('division G (one whole IOIG) resolves to 3901 Retail trade', g.industry?.code === '3901' && g.matched?.match === 'anzsic_division', JSON.stringify(g.matched));
+  check('division G answer says it is a single IOIG industry', /Division G Retail Trade is a single IOIG industry, 3901 Retail trade/.test(g.answer));
+  const c = ioIndustryQuery({ q: 'Division C' }) as any;
+  check('division C lists 51 IOIG industries, all whole', c.division?.letter === 'C' && c.industries.length === 51 && c.industries.every((x: any) => x.whole), `${c.industries?.length}`);
+  const sumC = c.industries.reduce((t: number, x: any) => t + x.total_output_aud_m, 0);
+  check('division C total equals the sum of its whole industries', Math.abs(c.output_of_whole_industries_aud_m - Math.round(sumC * 100) / 100) < 0.01, `${c.output_of_whole_industries_aud_m} vs ${sumC}`);
+  check('division C industries are ordered by output, largest first', c.industries.every((x: any, i: number, a: any[]) => i === 0 || a[i - 1].total_output_aud_m >= x.total_output_aud_m));
+  check('division C answer points to a 4-digit IOIG code for the spread', /ask again with one 4-digit IOIG code/.test(c.answer) && /for example q=\d{4}$/.test(c.next_step));
+  const covered = new Set<string>();
+  for (const L of 'ABCDEFGHIJKLMNOPQRS') {
+    const r = ioIndustryQuery({ q: L }) as any;
+    for (const x of r.industries ?? [{ code: r.industry.code }]) covered.add(x.code);
+  }
+  check('every one of the 115 IOIG industries falls in some division', covered.size === 115, `${covered.size}`);
+  check('ioImpact accepts division G (one IOIG)', ioImpact({ industry: 'G', loss_aud_m: 100 }).industry.code === '3901');
+  let err: unknown = null;
+  try { ioImpact({ industry: 'C', loss_aud_m: 100 }); } catch (e) { err = e; }
+  check('ioImpact rejects division C (51 IOIGs) with a 400 that lists them', err instanceof LiveInputError && /spans 51 IOIG industries/.test((err as Error).message));
+  check('ioIndustry (not the route) still answers a plain name unchanged', ioIndustry({ q: 'supermarkets' }).industry.code === '3901');
+}
+
 // 7. Live smoke (LIVE=1): the ABS files behind the data are still the ones built from
 // ---------------------------------------------------------------------------
 if (process.env.LIVE === '1') {

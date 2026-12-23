@@ -47,7 +47,7 @@ import { validator } from './beacon.js';
 import { asxAnnouncements } from '../filings/asx.js';
 import { asxIndex, asxPrice, asxReaction } from './asx.js';
 import { depsChanges, depsLookup, depsShared, depsVendor, runSweep } from './deps.js';
-import { ioImpact, ioIndustry, ioScenarios } from './io.js';
+import { ioImpact, ioIndustryQuery, ioScenarios } from './io.js';
 import { newsHeadlines, newsSearch } from './news.js';
 import { sociClassify, sociSectors } from './soci.js';
 import { threatIndicator } from './threat.js';
@@ -187,7 +187,7 @@ const ROUTES: Route[] = [
   ...(['industry', 'impact', 'scenarios'] as const).map((path) => ({
     prefix: 'intel/io', path, intents: [] as string[],
     sources: ['ABS Australian National Accounts: Input-Output Tables, 2023-24 (Tables 5, 6, 7 and 20)', 'ABS ANZSIC 2006 to IOIG concordance'],
-    handle: async (i: Input) => ({ industry: ioIndustry, impact: ioImpact, scenarios: ioScenarios })[path](i),
+    handle: async (i: Input) => ({ industry: ioIndustryQuery, impact: ioImpact, scenarios: ioScenarios })[path](i),
   })),
   ...(['sectors', 'classify'] as const).map((path) => ({
     prefix: 'intel/soci', path, intents: [] as string[],
