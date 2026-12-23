@@ -39,7 +39,7 @@ Built for Telegraph Protocol Season II (from Nov 1, 2026; development stays open
 
 ### Season II Part 2 miners
 
-Twenty-nine registrations, each serving one family from official or public sources, read live, with the source URL in every answer. They are registered separately because one rejected intent rejects a whole registration.
+Thirty registrations, each serving one family from official or public sources, read live, with the source URL in every answer. They are registered separately because one rejected intent rejects a whole registration.
 
 | Registration | Intent | Source | Try it | Node status (22 Dec) |
 | --- | --- | --- | --- | --- |
@@ -70,8 +70,9 @@ Twenty-nine registrations, each serving one family from official or public sourc
 | [7056](https://devnode.telegraphprotocol.com/api/miners/7056) | `THREAT_INTELLIGENCE_INDICATOR` (Telegraph Cascade) | abuse.ch feeds, Spamhaus DROP, OpenPhish, CINS, blocklist.de, Emerging Threats, the Tor exit list and CISA KEV, each feed's result listed | [`/intel/threat/indicator?indicator=QakBot`](https://truth.truvian.xyz/intel/threat/indicator?indicator=QakBot) | registered 23 Dec |
 | [7064](https://devnode.telegraphprotocol.com/api/miners/7064) | `NEWS_SEARCH_GENERAL` (Telegraph Cascade) | Google News and Bing News RSS, items ranked by how many query words a headline covers | [`/intel/news/search?query=Woolworths cyber attack`](https://truth.truvian.xyz/intel/news/search?query=Woolworths%20cyber%20attack) | registered 23 Dec |
 | [7065](https://devnode.telegraphprotocol.com/api/miners/7065) | `NEWS_HEADLINES_GENERAL` (Telegraph Cascade) | Google News and Bing News top headlines for nine English-language regions or a topic | [`/intel/headlines/list?topic=Australia`](https://truth.truvian.xyz/intel/headlines/list?topic=Australia) | registered 23 Dec |
+| [7067](https://devnode.telegraphprotocol.com/api/miners/7067) | `GRID_POWER_PRICE_GENERAL` | California ISO OASIS day-ahead LMP for a node and hour, with its components; hubs and DLAPs by everyday name | [`/intel/grid/price?node_or_zone=TH_NP15_GEN-APND&interval_start=2026-12-22T19:00:00Z`](https://truth.truvian.xyz/intel/grid/price?node_or_zone=TH_NP15_GEN-APND&interval_start=2026-12-22T19:00:00Z) | registered 23 Dec |
 
-The live-data miners (7014 to 7033, 7052, 7056, 7064, 7065, and 6477 since 22 Dec) are one pm2 app, [`src/live/`](src/live), one intent per registration. At 22:00 UTC on 22 Dec the node's validation queue, one queue for every miner on the network, held them at positions 431 to 457.
+The live-data miners (7014 to 7033, 7052, 7056, 7064, 7065, 7067, and 6477 since 22 Dec) are one pm2 app, [`src/live/`](src/live), one intent per registration. At 22:00 UTC on 22 Dec the node's validation queue, one queue for every miner on the network, held them at positions 431 to 457.
 
 Code: [`src/registry/`](src/registry), [`src/sanctions/`](src/sanctions), [`src/cve/`](src/cve), [`src/academic/`](src/academic), [`src/filings/`](src/filings), [`src/macro/`](src/macro), [`src/ssl/`](src/ssl), [`src/dns/`](src/dns), [`src/weather/`](src/weather), [`src/emailsec/`](src/emailsec), [`src/live/`](src/live); descriptors in [`telegraph/`](telegraph). Full inventory with every transaction and hash: [`docs/SUBMISSION-PART2.md`](docs/SUBMISSION-PART2.md). Evaluation-pool material for these intents: [`evaluator/pool-registry/`](evaluator/pool-registry/README.md). MCP usage evidence (Claude Code with the Telegraph MCP, paid asks with receipts): [`telegraph/mcp-evidence/`](telegraph/mcp-evidence/README.md).
 
