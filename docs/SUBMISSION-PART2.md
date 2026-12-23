@@ -9,7 +9,7 @@ Chain: Ethereum Sepolia (11155111). Diamond `0x72a70e949362670Bf8bceAd24eFC5b8f9
 Everything below was done between 17 and 22 December 2026. Status lines say what the node reports; check
 `/api/miners/<id>/validation` and `/api/wasm/<id>` for the live state.
 
-## 1. Miners (twenty-six registrations, `truth.truvian.xyz`, code in `src/`)
+## 1. Miners (twenty-seven registrations, `truth.truvian.xyz`, code in `src/`)
 
 | Registration | Slug | Canonical intent(s) | Code | YAML (sha256) | Registration tx | Status |
 |---|---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Everything below was done between 17 and 22 December 2026. Status lines say what
 | 7032 | `truvian-currency-convert` | `CURRENCY_EXCHANGE_CONVERT` | `src/live/fx.ts` | `telegraph/truvian-currency-convert-miner.yaml` (sha256 `7f3b4dcc2951582a26f7e3e1fd4adf8e7cfcd757589d285050942bd6c30b1181`) | `0xc78aef02ac27c7ec20a133a40d703531878b0f250076b188c2cd95d9154e31bf` | registered 22 Dec; validation pending |
 | 7033 | `truvian-cve-cvss` | `CVE_LOOKUP_CVSS` | `src/cve/` | `telegraph/truvian-cve-cvss-miner.yaml` (sha256 `040d94a1e9e14b37558d8ba464774d367cfec9bc69418a7cb09ab237db583ec4`) | `0x6f639e71b469c2798f3278de840a096c3bc87704f8410f44d72ef01eb5c26603` | registered 22 Dec; validation pending |
 | 7052 | `truvian-asx-price` | `STOCK_PRICE_ASX_EQUITY` | `src/live/asx.ts` | `telegraph/truvian-asx-price-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-asx-price-miner-7146bf31da4d.yaml`) | `0x4d4db7994cb297c7bfca126ed85196d005e57302c48cd40746a160ffb242c44e` | registered 23 Dec; validation pending |
+| 7055 | `truvian-threat-intel` | `THREAT_INTELLIGENCE_INDICATOR` | `src/live/threat.ts` | `telegraph/truvian-threat-intel-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-threat-intel-miner-b54914b4fb3f.yaml`) | `0x62e70358017815414a99e937787c37993ae0f4e025350d9f2e4e20cb6ebf2078` | registered 23 Dec; validation pending |
 
 Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
 38.49.209.147, the server that also runs Shield; before that they ran on the scorer VPS 38.9.97.25. They listen on the ports
@@ -47,7 +48,7 @@ a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMA
 server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
-The live-data miners (7014–7022, 7026–7029, 7032 and 7052, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
+The live-data miners (7014–7022, 7026–7029, 7032, 7052 and 7055, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
 (`src/live/miner.ts`, port 8815), run from the `/opt/truvian` git clone on the same server; nginx serves each
 registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
 `onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`, `convert`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. The Cascade miners (7052 onward) share one prefix, `truth.truvian.xyz/intel/`, and the app serves their YAMLs itself at `truth.truvian.xyz/intel/yaml/<file>-<sha12>.yaml` from `telegraph/served/`. Each registration serves one
