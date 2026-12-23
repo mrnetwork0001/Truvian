@@ -32,6 +32,11 @@ export interface RegistryRecord {
   jurisdiction: string;
   registered_address: string | null;
   incorporated: string | null;
+  /**
+   * What `incorporated` holds: the date the company was founded or incorporated (the default),
+   * or only the date it entered the register, where the register gives no founding date.
+   */
+  incorporated_kind?: 'incorporated' | 'registered';
   /** Also registered as, e.g. a national number behind an LEI. */
   registered_as?: string | null;
   source: string;
@@ -87,6 +92,7 @@ export function brregRecord(e: any): RegistryRecord {
     jurisdiction: 'NO',
     registered_address: address,
     incorporated: e.stiftelsesdato ?? e.registreringsdatoEnhetsregisteret ?? null,
+    incorporated_kind: e.stiftelsesdato ? 'incorporated' : 'registered',
     source: 'Brønnøysund Register Centre (Enhetsregisteret)',
     source_url: `https://data.brreg.no/enhetsregisteret/oppslag/enheter/${e.organisasjonsnummer}`,
   };
@@ -202,6 +208,7 @@ function prhRecord(c: any): RegistryRecord {
     jurisdiction: 'FI',
     registered_address: address || null,
     incorporated: c.businessId?.registrationDate ?? c.registrationDate ?? null,
+    incorporated_kind: 'registered',
     source: 'Finnish Patent and Registration Office (PRH/YTJ open data)',
     source_url: `https://tietopalvelu.ytj.fi/yritys/${c.businessId?.value}`,
   };

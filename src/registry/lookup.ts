@@ -216,7 +216,7 @@ export function corporateAnswer(l: Lookup, today = new Date().toISOString().slic
     `${verdict}: ${r.legal_name} (${idText}, ${countryName(r.jurisdiction.slice(0, 2))}${r.jurisdiction.length > 2 ? ` ${r.jurisdiction}` : ''}) is ${r.active ? 'active' : 'not active'} in the ${r.source}: ${r.status}.`,
     l.jurisdiction_note ? `Note: ${l.jurisdiction_note}` : '',
     r.registered_address ? `Registered address: ${r.registered_address}.` : '',
-    r.incorporated ? `Incorporated or registered ${r.incorporated}.` : '',
+    r.incorporated ? `${r.incorporated_kind === 'registered' ? 'Registered' : 'Incorporated'} ${r.incorporated}.` : '',
     l.name_given && l.name_match === 'different' ? `Note: the name given, "${l.name_given}", differs from the registered name.` : '',
     l.other_matches.length ? `Other entries with the same name: ${l.other_matches.map((o) => `${o.legal_name} (${o.registration_id}, ${o.active ? 'active' : 'not active'})`).join('; ')}.` : '',
     `Checked ${today}; ${r.source_url}`,
