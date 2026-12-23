@@ -1,11 +1,19 @@
 /**
  * Regulatory filings of an issuer over a period, from the regulator's own
  * index: SEC EDGAR for US-registered issuers (and foreign issuers that file
- * with the SEC), UK Companies House for UK companies.
+ * with the SEC), UK Companies House for UK companies, and ASX company
+ * announcements for Australian-listed issuers (src/filings/asx.ts).
  *
- *   entity: "Tesla", "TSLA", "Tesla 10-Q", "Apple annual reports",
- *           "Tesco PLC", "00445790 accounts"
- *   period: "last 12 months", "past 90 days", "2025", "Q3 2025",
+ * An ASX entity is an ASX code ("WOW", "ASX:WOW", "WOW.AX"), a name with the
+ * code ("Woolworths Group (ASX:WOW)"), or a company name that resolves to an
+ * ASX listing when the request mentions ASX or Australia, or when no SEC
+ * filer or UK company matches ("Medibank", "Qantas", "Woolworths Group").
+ * ASX queries are answered from ASX's announcements lists with the same
+ * fields: entity, filing_count, filings (titles, newest first), urls.
+ *
+ *   entity: "Amcor", "AMCR", "Amcor 10-Q", "Woolworths Group annual reports",
+ *           "Greggs PLC accounts", "ASX:WOW", "WOW"
+ *   period: "last 12 months", "past 90 days", "2025", "Q3 2025", "October-December 2022",
  *           "since 2025-06-01", "year to date", "between 2024-01-01 and 2024-06-30"
  *
  * A form named in the entity ("10-Q", "8-K", "annual report", "accounts",
@@ -14,8 +22,10 @@
  * and ownership filings included, as EDGAR lists them. The count is exact for
  * the window; the list shows the newest 25.
  */
+import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from '../live/common.js';
 import { compareNames } from '../registry/names.js';
 import { companiesHouseById, companiesHouseByName, ukCompanyNumber } from '../registry/sources.js';
+import { monitorAsxFilings, parseAsxMentions, planAsx, type AsxPlan } from './asx.js';
 
 const SEC_UA = process.env.SEC_USER_AGENT ?? 'Truvian truth API https://truvian.xyz';
 const CH = 'https://find-and-update.company-information.service.gov.uk';
@@ -63,6 +73,13 @@ export function parsePeriod(raw: string, now = new Date()): Period {
     const end = new Date(Date.UTC(y, 3 * q, 0));
     return { from, to: iso(end), label: `Q${q} ${y}`, assumed: false };
   }
+  if ((m = new RegExp(`\\b(${MONTHS.join('|')})\\s*(?:-|–|to|through|until|and)\\s*(${MONTHS.join('|')})\\s+(\\d{4})\\b`).exec(p))) {
+    const m1 = MONTHS.indexOf(m[1]!); const m2 = MONTHS.indexOf(m[2]!); const y = Number(m[3]);
+    if (m1 <= m2) {
+      const cap = (s: string) => `${s[0]!.toUpperCase()}${s.slice(1)}`;
+      return { from: iso(new Date(Date.UTC(y, m1, 1))), to: iso(new Date(Date.UTC(y, m2 + 1, 0))), label: `${cap(m[1]!)} to ${cap(m[2]!)} ${y}`, assumed: false };
+    }
+  }
   if ((m = new RegExp(`\\b(${MONTHS.join('|')})\\s+(\\d{4})\\b`).exec(p))) {
     const mo = MONTHS.indexOf(m[1]!); const y = Number(m[2]);
     return { from: iso(new Date(Date.UTC(y, mo, 1))), to: iso(new Date(Date.UTC(y, mo + 1, 0))), label: `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} ${y}`, assumed: false };
@@ -107,14 +124,13 @@ export function formsIn(text: string): FormFilter[] {
 
 export function splitEntity(raw: string): { name: string; forms: FormFilter[]; ticker: string | undefined; cik: string | undefined } {
   let s = ` ${raw} `;
-  // Identifiers given with the name: "Apple Inc. (CIK 0000320193, LEI HWUPKR0MPOU8FGXBT394)",
-  // "CISCO SYSTEMS, INC. (CSCO, CIK 0000858877)". A CIK names the SEC filer outright; an LEI is not an
-  // EDGAR key, so it is set aside rather than read as part of the name.
+  // Identifiers given with the name: "Amcor plc (CIK 0001748790)" or a CIK beside an LEI. A CIK names the
+  // SEC filer outright; an LEI is not an EDGAR key, so it is set aside rather than read as part of the name.
   let cik: string | undefined;
   const cikM = /\bCIK\s*[:#]?\s*0*(\d{1,10})\b/i.exec(s);
   if (cikM && Number(cikM[1]) > 0) { cik = cikM[1]!; s = s.replace(cikM[0], ' '); }
   s = s.replace(/\bLEI\s*[:#]?\s*[A-Z0-9]{20}\b/gi, ' ');
-  // "Intel Corp (INTC)", "TEXAS INSTRUMENTS INC (TXN)", "(NASDAQ: CSCO)": an upper-case ticker in brackets,
+  // "Amcor plc (AMCR)", "ATLASSIAN CORPORATION (TEAM)", "(NASDAQ: TEAM)": an upper-case ticker in brackets,
   // alone or beside the identifiers above, is the exchange symbol.
   let ticker: string | undefined;
   for (const g of [...s.matchAll(/\(([^()]*)\)/g)]) {
@@ -266,12 +282,30 @@ async function resolveUk(name: string): Promise<{ number: string; title: string 
 
 const UK_HINT = /\b(plc|ltd|limited|llp|companies house|uk|united kingdom|england|scotland|wales)\b|^\s*(?:[A-Z]{2}\d{6}|\d{7,8})\s*$/i;
 
+/** An ASX read error is reported through the filings miner's own error classes (400 / 404 / 502). */
+function asFilingError(err: unknown): never {
+  if (err instanceof LiveInputError) throw new FilingInputError(err.message);
+  if (err instanceof LiveNotFoundError) throw new FilingNotFoundError(err.message);
+  if (err instanceof LiveUpstreamError) throw new FilingUpstreamError(err.message);
+  throw err;
+}
+
 export async function monitorFilings(entityRaw: string, periodRaw: string, questionRaw = '') {
-  const split = splitEntity(entityRaw);
+  // ASX markers written in the entity ("ASX:WOW", "WOW.AX", "Woolworths Group (ASX:WOW)") are read first; every
+  // other entity is split exactly as before.
+  const mention = parseAsxMentions(entityRaw, questionRaw);
+  let split: ReturnType<typeof splitEntity>;
+  try {
+    split = mention.marked && mention.cleaned && mention.cleaned !== entityRaw ? splitEntity(mention.cleaned) : splitEntity(entityRaw);
+  } catch (err) {
+    // "ASX:WOW 8-K": once the code is set aside only the form is left, so read the raw entity for the forms.
+    if (mention.code && err instanceof FilingInputError) split = splitEntity(entityRaw);
+    else throw err;
+  }
   const nameRaw = split.name;
   const ticker = split.ticker;
   const cik = split.cik;
-  // A form named only in the verbatim question ("How many 8-K filings did NVIDIA file...") still filters the count.
+  // A form named only in the verbatim question ("How many 8-K filings did Amcor file...") still filters the count.
   const forms = split.forms.length ? split.forms : formsIn(questionRaw);
   const name = nameRaw || ticker || `CIK ${cik}`;
   const period = parsePeriod(periodRaw.trim() || questionRaw);
@@ -279,17 +313,63 @@ export async function monitorFilings(entityRaw: string, periodRaw: string, quest
   const secOnlyForms = forms.length > 0 && forms.every((f) => f.ch === null);
   const ukFirst = !cik && !secOnlyForms && (ukOnlyForms || UK_HINT.test(entityRaw) || UK_HINT.test(name));
 
+  // ---- ASX announcements (src/filings/asx.ts): codes (WOW, ASX:WOW, WOW.AX), names given with the code,
+  // and company names that resolve to an ASX listing when the request mentions ASX/Australia or when no SEC
+  // filer matches. SEC EDGAR and UK Companies House keep their behaviour for every other entity.
+  const usMarked = /\(\s*(?:NASDAQ|NYSE(?:\s*American)?|AMEX|ARCA|OTC|ticker|symbol)\s*:/i.test(entityRaw);
+  const asxAllowed = !cik && !secOnlyForms && !ukOnlyForms;
+  const tryAsx = async (opts: { explicit: boolean; allowCode: boolean; allowName: boolean }) => {
+    if (!asxAllowed && !(opts.explicit && (mention.code !== null || ticker !== undefined))) return null;
+    try {
+      const plan: AsxPlan | null = await planAsx({
+        code: opts.explicit ? mention.code : null,
+        ticker: opts.explicit && !usMarked ? ticker ?? null : null,
+        name: nameRaw,
+        mentionsAsx: mention.mentionsAsx,
+        secOnlyForms,
+        allowName: opts.allowName,
+        allowCode: opts.allowCode && asxAllowed,
+      });
+      if (!plan) return null;
+      return await monitorAsxFilings({ plan, period, question: questionRaw, entityRaw, formLabels: forms.map((f) => f.label) });
+    } catch (err) { return asFilingError(err); }
+  };
+  const asxFirst = await tryAsx({ explicit: true, allowCode: true, allowName: mention.mentionsAsx && !secOnlyForms });
+  if (asxFirst) return asxFirst;
+
   let res: Awaited<ReturnType<typeof edgar>> | null = null;
   // A register that has no such filer is not an answer: the other register is tried next.
   const orNull = async <T>(p: Promise<T>): Promise<T | null> => { try { return await p; } catch (err) { if (err instanceof FilingNotFoundError) return null; throw err; } };
   const tryEdgar = async () => { const c = await resolveCik(cik ?? ticker ?? name); return c ? orNull(edgar(c.cik, period, forms)) : null; };
   const tryUk = async () => { const u = await resolveUk(name.replace(/\b(uk|united kingdom)\b/gi, '').trim() || name); return u ? companiesHouse(u.number, u.title, period, forms) : null; };
+  // No SEC filer (or EDGAR could not be read): a company name may still be an ASX listing ("Qantas", "Medibank",
+  // "Woolworths Group"). Companies House is the last register tried for such names.
+  const asxFallback = async () => (asxAllowed ? tryAsx({ explicit: false, allowCode: true, allowName: true }) : null);
+  let edgarErr: FilingUpstreamError | null = null;
+  let asxTried = false;
   for (const run of ukFirst ? [tryUk, tryEdgar] : [tryEdgar, tryUk]) {
     if ((ukOnlyForms && run === tryEdgar) || (secOnlyForms && run === tryUk)) continue;
-    res = await run();
+    try {
+      res = await run();
+    } catch (err) {
+      if (run === tryEdgar && err instanceof FilingUpstreamError) { edgarErr = err; res = null; }
+      else throw err;
+    }
     if (res) break;
+    if (run === tryEdgar) {
+      asxTried = true;
+      const a = await asxFallback();
+      if (a) return a;
+      if (edgarErr) throw edgarErr;
+    }
   }
-  if (!res) throw new FilingNotFoundError(`no SEC filer or UK company matches "${name}"; give the exact legal name, a ticker, an SEC CIK or a Companies House number`);
+  if (!res && !asxTried) {
+    const a = await asxFallback();
+    if (a) return a;
+  }
+  if (!res) throw new FilingNotFoundError(mention.mentionsAsx
+    ? `no ASX-listed company, SEC filer or UK company matches "${name}"; give the exact legal name, an ASX code (e.g. WOW), a ticker, an SEC CIK or a Companies House number`
+    : `no SEC filer or UK company matches "${name}"; give the exact legal name, a ticker, an SEC CIK or a Companies House number`);
 
   const shown = res.filings.slice(0, LIST_MAX);
   const latest = res.filings[0];
