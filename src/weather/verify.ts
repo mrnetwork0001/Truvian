@@ -1,9 +1,14 @@
 /**
- * Weather observation for WEATHER_FORECAST_VERIFY_GENERAL: what was recorded at
- * a place on a past date, from Open-Meteo's historical weather API (ERA5/ERA5
- * reanalysis; the forecast API's past-days series as fallback for the last few
- * days before the archive catches up). The place is resolved with Open-Meteo's
- * geocoding API; "City, Country" and "City, ST" forms pick the matching place.
+ * Weather observation for WEATHER_FORECAST_VERIFY_GENERAL: the weather at a
+ * place on a past date, from Open-Meteo's historical weather API (its default
+ * "best match" series, which Open-Meteo describes as ECMWF IFS and ERA5: IFS at
+ * 9 km from 2017, updated every 6 hours with no delay; ERA5 daily, 5 days
+ * behind), with the forecast API's past-days series as fallback for the last
+ * few days before the archive catches up. Checked on 23 Dec 2026: the best-match
+ * series answers on the IFS 9 km grid cell, and for dates ERA5 already covers it
+ * still tracks IFS rather than switching to ERA5. The place is resolved with
+ * Open-Meteo's geocoding API; "City, Country" and "City, ST" forms pick the
+ * matching place.
  *
  * Scored field: temp_max_c, the recorded daily high in degrees Celsius, with
  * temp_min_c, precipitation_mm and the condition (WMO weather code) alongside.
@@ -17,6 +22,8 @@ const GEO = 'https://geocoding-api.open-meteo.com/v1/search';
 const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
 const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 const DAILY = 'temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code';
+/** The archive's default series, in Open-Meteo's own words ("Best match: ECMWF IFS & ERA5"). */
+const ARCHIVE_SOURCE = 'Open-Meteo historical weather API (best-match series: ECMWF IFS and ERA5)';
 
 async function getJson(url: string, what: string): Promise<any> {
   let last: unknown;
@@ -158,7 +165,12 @@ const WMO: Record<number, string> = {
   95: 'thunderstorm', 96: 'thunderstorm with slight hail', 99: 'thunderstorm with heavy hail',
 };
 
-interface Daily { temp_max: number | null; temp_min: number | null; precip: number | null; code: number | null; timezone: string | null; source: string }
+interface Daily {
+  temp_max: number | null; temp_min: number | null; precip: number | null; code: number | null; timezone: string | null;
+  /** Centre of the model grid cell the API answered from (its latitude/longitude), not the requested point. */
+  grid_lat: number | null; grid_lon: number | null;
+  source: string;
+}
 
 function readDaily(r: any, date: string): Daily | null {
   const d = r?.daily;
@@ -176,6 +188,8 @@ function readDaily(r: any, date: string): Daily | null {
     precip: num(d.precipitation_sum),
     code: num(d.weather_code),
     timezone: typeof r?.timezone === 'string' ? r.timezone : null,
+    grid_lat: typeof r?.latitude === 'number' && Number.isFinite(r.latitude) ? r.latitude : null,
+    grid_lon: typeof r?.longitude === 'number' && Number.isFinite(r.longitude) ? r.longitude : null,
     source: '',
   };
 }
@@ -188,7 +202,7 @@ async function dailyFor(lat: number, lon: number, date: string): Promise<Daily |
   if (hit && Date.now() - hit.at < 6 * 3600_000) return hit.value;
   const qs = `latitude=${lat}&longitude=${lon}&start_date=${date}&end_date=${date}&daily=${DAILY}&timezone=auto`;
   let value = readDaily(await getJson(`${ARCHIVE}?${qs}`, 'Open-Meteo historical weather'), date);
-  if (value) value.source = 'Open-Meteo historical weather API (ERA5 reanalysis)';
+  if (value) value.source = ARCHIVE_SOURCE;
   if (!value || value.temp_max == null) {
     // The archive lags a few days behind; the forecast API carries the last ~3 months of the same daily series.
     const fallback = readDaily(await getJson(`${FORECAST}?${qs}`, 'Open-Meteo forecast'), date);
@@ -236,9 +250,13 @@ export async function verifyWeather(rawLocation: string, rawDate: string, now = 
 
   let answer: string;
   if (d && temp_max_c != null) {
-    answer = `Recorded weather for ${locationName} on ${date}: high ${temp_max_c}°C, low ${temp_min_c}°C, precipitation ${precipitation_mm ?? 0} mm, ${condition ?? 'conditions recorded'}. A forecast for that day verifies when its claimed high, low or rainfall falls within the observed range reported here. Source: ${d.source}, grid point ${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}${d.timezone ? ` (${d.timezone})` : ''}.`;
+    // The grid cell the API reports is where the figures come from; the geocoded point is only the request.
+    const cell = d.grid_lat != null && d.grid_lon != null
+      ? `grid cell ${d.grid_lat.toFixed(2)}, ${d.grid_lon.toFixed(2)}`
+      : `requested point ${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}`;
+    answer = `Weather for ${locationName} on ${date}: high ${temp_max_c}°C, low ${temp_min_c}°C, precipitation ${precipitation_mm ?? 0} mm, ${condition ?? 'conditions recorded'}. A forecast for that day verifies when its claimed high, low or rainfall falls within the range reported here. Source: ${d.source}, ${cell}${d.timezone ? ` (${d.timezone})` : ''}.`;
   } else {
-    answer = `No recorded daily weather is published for ${locationName} on ${date} (${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}): the date is outside the range the historical weather archive covers. Source: Open-Meteo historical weather API.`;
+    answer = `No daily weather is published for ${locationName} on ${date} (${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}): the date is outside the range the historical weather archive covers. Source: ${ARCHIVE_SOURCE}.`;
   }
   const brief = temp_max_c != null
     ? `${locationName} ${date}: high ${temp_max_c}°C, low ${temp_min_c}°C, ${precipitation_mm ?? 0} mm`
@@ -258,7 +276,7 @@ export async function verifyWeather(rawLocation: string, rawDate: string, now = 
     longitude: place.longitude,
     timezone: d?.timezone ?? place.timezone ?? null,
     country: place.country ?? null,
-    source: d?.source ?? 'Open-Meteo historical weather API (ERA5 reanalysis)',
+    source: d?.source ?? ARCHIVE_SOURCE,
     source_url: sourceUrl,
   };
 }

@@ -57,7 +57,7 @@ export function buildWeatherMiner(opts: { logger?: boolean } = {}) {
 
   app.get('/verify', async (req, reply) => verify((req.query ?? {}) as Record<string, unknown>, reply));
   app.post('/verify', async (req, reply) => verify((req.body ?? {}) as Record<string, unknown>, reply));
-  app.get('/health', async () => ({ ok: true, intents: ['WEATHER_FORECAST_VERIFY_GENERAL'], sources: ['Open-Meteo geocoding API', 'Open-Meteo historical weather API (ERA5)', 'Open-Meteo forecast API (past days fallback)'] }));
+  app.get('/health', async () => ({ ok: true, intents: ['WEATHER_FORECAST_VERIFY_GENERAL'], sources: ['Open-Meteo geocoding API', 'Open-Meteo historical weather API (best-match series: ECMWF IFS and ERA5)', 'Open-Meteo forecast API (past days fallback)'] }));
   return app;
 }
 
