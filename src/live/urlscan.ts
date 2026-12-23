@@ -35,6 +35,7 @@
  * A source that fails is reported as unavailable, never as "not flagged";
  * when no source at all could be read the call throws LiveUpstreamError (502).
  */
+import { connect as h2connect } from 'node:http2';
 import { LiveInputError, LiveUpstreamError, TtlCache } from './common.js';
 import { FeedCache, capBrief, fetchText, joinAnd, plural, INTEL_UA, type FeedSnapshot, type Loaded } from './feeds.js';
 import {
@@ -194,18 +195,51 @@ export function parseDnsResponse(buf: Buffer): DnsAnswer {
 const DNS_TIMEOUT_MS = 6_000;
 const dnsCache = new TtlCache<DnsAnswer>(5 * MIN, 5000);
 
+/**
+ * GET over HTTP/2. Quad9's DoH endpoints answer HTTP 505 to HTTP/1.1 (checked 23 Dec 2026 with
+ * curl --http1.1 vs --http2), and Node's fetch speaks only HTTP/1.1, so Quad9 is asked this way.
+ */
+function h2Get(url: string, headers: Record<string, string>, timeoutMs: number): Promise<{ status: number; body: Buffer }> {
+  return new Promise((resolvePromise, reject) => {
+    const u = new URL(url);
+    const session = h2connect(u.origin);
+    const timer = setTimeout(() => { session.destroy(); reject(new Error(`TimeoutError: no answer in ${timeoutMs} ms`)); }, timeoutMs);
+    const done = (err: Error | null, out?: { status: number; body: Buffer }): void => {
+      clearTimeout(timer);
+      session.close();
+      if (err) reject(err); else resolvePromise(out!);
+    };
+    session.on('error', (err) => done(err));
+    const req = session.request({ ':method': 'GET', ':path': `${u.pathname}${u.search}`, ...headers });
+    let status = 0;
+    const chunks: Buffer[] = [];
+    req.on('response', (h) => { status = Number(h[':status'] ?? 0); });
+    req.on('data', (c: Buffer) => chunks.push(c));
+    req.on('end', () => done(null, { status, body: Buffer.concat(chunks) }));
+    req.on('error', (err) => done(err));
+    req.end();
+  });
+}
+
 /** One A query over DoH; answers (including NXDOMAIN) are cached 5 minutes, failures are not cached. */
 export async function dohQuery(resolver: ResolverId, name: string): Promise<DnsResult> {
   const key = `${resolver}|${name}`;
   const hit = dnsCache.get(key);
   if (hit) return hit;
   try {
-    const res = await fetch(`${RESOLVERS[resolver].url}?dns=${encodeDnsQuery(name)}`, {
-      headers: { Accept: 'application/dns-message', 'User-Agent': INTEL_UA },
-      signal: AbortSignal.timeout(DNS_TIMEOUT_MS),
-    });
-    if (!res.ok) return { error: `HTTP ${res.status}` };
-    const answer = parseDnsResponse(Buffer.from(await res.arrayBuffer()));
+    const url = `${RESOLVERS[resolver].url}?dns=${encodeDnsQuery(name)}`;
+    const headers = { accept: 'application/dns-message', 'user-agent': INTEL_UA };
+    let status: number;
+    let body: Buffer;
+    if (resolver === 'quad9' || resolver === 'quad9_unfiltered') {
+      ({ status, body } = await h2Get(url, headers, DNS_TIMEOUT_MS));
+    } else {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(DNS_TIMEOUT_MS) });
+      status = res.status;
+      body = Buffer.from(await res.arrayBuffer());
+    }
+    if (status < 200 || status > 299) return { error: `HTTP ${status}` };
+    const answer = parseDnsResponse(body);
     if (answer.rcode === 0 || answer.rcode === 3) dnsCache.set(key, answer);
     return answer;
   } catch (err) {
