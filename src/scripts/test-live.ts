@@ -201,13 +201,13 @@ await test('health lists every miner', async () => {
   assert.equal(res.statusCode, 200);
   const d = res.json();
   const endpoints = d.miners.map((m: { endpoint: string }) => m.endpoint);
-  for (const e of ['/fx/rate', '/crypto/price', '/stock/price', '/gas/price', '/holders/count', '/financial/data', '/convert/currency', '/vuln/triage', '/intel/asx/price', '/intel/asx/index', '/intel/asx/reaction']) {
+  for (const e of ['/fx/rate', '/crypto/price', '/stock/price', '/gas/price', '/holders/count', '/financial/data', '/convert/currency', '/vuln/triage', '/intel/asx/price', '/intel/asx/index', '/intel/asx/reaction', '/intel/asx/announcements', '/intel/threat/indicator', '/intel/deps/lookup', '/intel/io/impact', '/intel/soci/classify', '/intel/news/search', '/intel/headlines/list']) {
     assert.ok(endpoints.includes(e), `${e} missing from /health`);
   }
   assert.deepEqual(d.miners.find((m: { endpoint: string }) => m.endpoint === '/intel/asx/price').intents, ['STOCK_PRICE_ASX_EQUITY']);
   const asx = (await app.inject({ method: 'GET', url: '/intel/asx/health' })).json();
   assert.equal(asx.ok, true);
-  assert.equal(asx.endpoints.length, 3);
+  assert.equal(asx.endpoints.length, 4); // price, index, reaction, announcements
 });
 
 await test('the app serves the /intel YAML descriptors byte for byte', async () => {

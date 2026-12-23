@@ -18,6 +18,13 @@
  *   GET|POST /intel/asx/price?ticker=BHP             STOCK_PRICE_ASX_EQUITY
  *   GET|POST /intel/asx/index?code=XJO               S&P/ASX 200 level (direct)
  *   GET|POST /intel/asx/reaction?ticker=WOW&date=2026-12-14&windows=1,5,20   share-price reaction (direct)
+ *   GET|POST /intel/asx/announcements?company=Woolworths&from=2026-12-01&to=2026-12-31&topic=cyber   ASX announcements (direct)
+ *   GET|POST /intel/threat/indicator?indicator=1.2.3.4   THREAT_INTELLIGENCE_INDICATOR
+ *   GET|POST /intel/deps/{lookup,vendor,shared,changes}   third-party dependencies seen on public sites (direct)
+ *   GET|POST /intel/io/{industry,impact,scenarios}        ABS input-output consequences between industries (direct)
+ *   GET|POST /intel/soci/{sectors,classify}               SOCI Act and Cyber Security Act obligations (direct)
+ *   GET|POST /intel/news/search?query=...                 NEWS_SEARCH_GENERAL
+ *   GET|POST /intel/headlines/list?topic=Australia        NEWS_HEADLINES_GENERAL
  *   GET      /intel/yaml/<name>-<sha12>.yaml         the YAML descriptors of the /intel miners
  *   GET      /<prefix>/health, /health
  *
@@ -37,7 +44,13 @@ import Fastify from 'fastify';
 import { CveInputError, CveNotFoundError } from '../cve/lookup.js';
 import { WeatherInputError, WeatherNotFoundError, WeatherUpstreamError } from '../weather/verify.js';
 import { validator } from './beacon.js';
+import { asxAnnouncements } from '../filings/asx.js';
 import { asxIndex, asxPrice, asxReaction } from './asx.js';
+import { depsChanges, depsLookup, depsShared, depsVendor, runSweep } from './deps.js';
+import { ioImpact, ioIndustry, ioScenarios } from './io.js';
+import { newsHeadlines, newsSearch } from './news.js';
+import { sociClassify, sociSectors } from './soci.js';
+import { threatIndicator } from './threat.js';
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError } from './common.js';
 import { cryptoPrice } from './crypto.js';
 import { financialData } from './financial.js';
@@ -156,6 +169,41 @@ const ROUTES: Route[] = [
     sources: ['CNBC daily price history', 'Yahoo Finance daily price history', 'ASX market data API (shares on issue)'],
     handle: (i) => asxReaction({ ticker: first(i, 'ticker', 'symbol', 'code', 'asx_code', 'company'), date: first(i, 'date', 'event_date', 'on'), windows: first(i, 'windows', 'window', 'days'), note: first(i, 'note', 'event') }),
   },
+  {
+    prefix: 'intel/asx', path: 'announcements', intents: [],
+    sources: ["ASX historical announcements list (asx.com.au)", "ASX latest-announcements feed", 'TradingView and Yahoo Finance search (names)'],
+    handle: (i) => asxAnnouncements(i),
+  },
+  {
+    prefix: 'intel/threat', path: 'indicator', intents: ['THREAT_INTELLIGENCE_INDICATOR'],
+    sources: ['abuse.ch (Feodo Tracker, SSLBL, URLhaus, ThreatFox, MalwareBazaar)', 'Spamhaus DROP', 'OpenPhish', 'CINS Army', 'blocklist.de', 'Emerging Threats', 'Tor exit list', 'CISA KEV'],
+    handle: (i) => threatIndicator(i),
+  },
+  ...(['lookup', 'vendor', 'shared', 'changes'] as const).map((path) => ({
+    prefix: 'intel/deps', path, intents: [] as string[],
+    sources: ['live HTTPS fetch of the public site', 'DNS over HTTPS (Cloudflare, Google)', 'TLS certificate', 'dated sweep snapshots of the watchlist'],
+    handle: (i: Input) => ({ lookup: depsLookup, vendor: depsVendor, shared: depsShared, changes: depsChanges })[path](i),
+  })),
+  ...(['industry', 'impact', 'scenarios'] as const).map((path) => ({
+    prefix: 'intel/io', path, intents: [] as string[],
+    sources: ['ABS Australian National Accounts: Input-Output Tables, 2023-24 (Tables 5, 6, 7 and 20)', 'ABS ANZSIC 2006 to IOIG concordance'],
+    handle: async (i: Input) => ({ industry: ioIndustry, impact: ioImpact, scenarios: ioScenarios })[path](i),
+  })),
+  ...(['sectors', 'classify'] as const).map((path) => ({
+    prefix: 'intel/soci', path, intents: [] as string[],
+    sources: ['Security of Critical Infrastructure Act 2018 (Federal Register of Legislation)', 'SOCI (Definitions) Rules 2021', 'Cyber Security Act 2024 and Rules', 'Privacy Act 1988 Part IIIC'],
+    handle: (i: Input) => ({ sectors: sociSectors, classify: sociClassify })[path](i),
+  })),
+  {
+    prefix: 'intel/news', path: 'search', intents: ['NEWS_SEARCH_GENERAL'],
+    sources: ['Google News RSS', 'Bing News RSS'],
+    handle: (i) => newsSearch(i),
+  },
+  {
+    prefix: 'intel/headlines', path: 'list', intents: ['NEWS_HEADLINES_GENERAL'],
+    sources: ['Google News RSS', 'Bing News RSS'],
+    handle: (i) => newsHeadlines(i),
+  },
 ];
 
 /** Hash-named YAML copies served for the /intel miners (telegraph/served/<name>-<sha12>.yaml). */
@@ -201,4 +249,22 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const app = buildLiveMiner();
   const port = Number(process.env.LIVE_MINER_PORT ?? 8815);
   await app.listen({ port, host: process.env.LIVE_MINER_HOST ?? '127.0.0.1' });
+  // Dependency sweeps of the watchlist, so /intel/deps/vendor and /changes read fresh dated snapshots
+  // (DEPS_SWEEP_HOURS=0 turns them off). The first runs two minutes after start; one runs at a time.
+  const hours = Number(process.env.DEPS_SWEEP_HOURS ?? 6);
+  if (hours > 0) {
+    let running = false;
+    const sweep = async () => {
+      if (running) return;
+      running = true;
+      try {
+        const r = await runSweep({ log: () => {} });
+        app.log.info({ snapshot: r.snapshot_path, domains: r.domains_scanned, failed: r.failed_domains.length, ms: r.duration_ms }, 'dependency sweep done');
+      } catch (err) {
+        app.log.error({ err: err instanceof Error ? err.message : String(err) }, 'dependency sweep failed');
+      } finally { running = false; }
+    };
+    setTimeout(sweep, 120_000).unref();
+    setInterval(sweep, hours * 3600_000).unref();
+  }
 }
