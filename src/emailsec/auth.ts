@@ -178,9 +178,13 @@ export async function checkEmailSecurity(rawDomain: string, rawType: string): Pr
     if (lookup_ok) { status = 0; statusName = 'NOERROR'; }
     queryName = lookup_ok ? keys[0]!.name : `<selector>._domainkey.${domain}`;
     records = keys.map((k) => `${k.name}${k.via ? ` (CNAME ${k.via})` : ''}: ${k.key_type} key${k.bits ? ` ${k.bits}-bit` : ''}`);
+    const names = keys.map((k) => k.name);
+    const lookedUp = names.length === 1
+      ? `The TXT lookup at ${names[0]} returned NOERROR with a public key.`
+      : `The TXT lookups at ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} each returned NOERROR with a public key.`;
     parts.push(
       lookup_ok
-        ? `Yes. ${domain} publishes DKIM keys at ${keys.length} of the ${DKIM_SELECTORS.length} common selectors checked: ${keys.map(describeKey).join('; ')}. Each TXT lookup at <selector>._domainkey.${domain} returned NOERROR with a public key.`
+        ? `Yes. ${domain} publishes DKIM keys at ${keys.length} of the ${DKIM_SELECTORS.length} common selectors checked: ${keys.map(describeKey).join('; ')}. ${lookedUp}`
         : status === 0
           ? `No. No DKIM key was found for ${domain}: TXT lookups at ${DKIM_SELECTORS.length} common selectors (<selector>._domainkey.${domain}) returned none. A DKIM key can sit under any selector name, so mail may still be signed with one not on this list.`
           : `No. The domain ${domain} does not resolve (DNS status ${statusName}), so it publishes no DKIM key.`,
@@ -198,7 +202,8 @@ export async function checkEmailSecurity(rawDomain: string, rawType: string): Pr
   parts.push(dmarc ? `DMARC: ${dmarc}${policy ? ` (policy ${policy})` : ''}.` : 'DMARC: no v=DMARC1 record at _dmarc.' + domain + '.');
   parts.push(nullMx ? 'MX: a null MX (0 .), so the domain accepts no email.' : mx.length ? `MX: ${mx.slice(0, 4).map((m) => m.replace(/\.$/, '')).join('; ')}.` : 'MX: no MX records.');
   if (record_type !== 'DKIM') parts.push(keys.length ? `DKIM keys found at: ${keys.map(describeKey).join('; ')}.` : `DKIM: no key at the ${DKIM_SELECTORS.length} common selectors checked.`);
-  parts.push(`Source: ${effective.source}, DNS-over-HTTPS.`);
+  // The resolver label already names the protocol ("Cloudflare DNS-over-HTTPS (1.1.1.1)").
+  parts.push(`Source: ${effective.source}.`);
 
   const brief = lookup_ok
     ? `${domain} ${record_type} lookup OK${spf ? ', SPF' : ''}${dmarc ? ', DMARC' : ''}`
