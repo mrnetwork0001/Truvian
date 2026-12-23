@@ -39,7 +39,7 @@ Everything below was done between 17 and 22 December 2026. Status lines say what
 | 7032 | `truvian-currency-convert` | `CURRENCY_EXCHANGE_CONVERT` | `src/live/fx.ts` | `telegraph/truvian-currency-convert-miner.yaml` (sha256 `7f3b4dcc2951582a26f7e3e1fd4adf8e7cfcd757589d285050942bd6c30b1181`) | `0xc78aef02ac27c7ec20a133a40d703531878b0f250076b188c2cd95d9154e31bf` | registered 22 Dec; validation pending |
 | 7033 | `truvian-cve-cvss` | `CVE_LOOKUP_CVSS` | `src/cve/` | `telegraph/truvian-cve-cvss-miner.yaml` (sha256 `040d94a1e9e14b37558d8ba464774d367cfec9bc69418a7cb09ab237db583ec4`) | `0x6f639e71b469c2798f3278de840a096c3bc87704f8410f44d72ef01eb5c26603` | registered 22 Dec; validation pending |
 | 7052 | `truvian-asx-price` | `STOCK_PRICE_ASX_EQUITY` | `src/live/asx.ts` | `telegraph/truvian-asx-price-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-asx-price-miner-7146bf31da4d.yaml`) | `0x4d4db7994cb297c7bfca126ed85196d005e57302c48cd40746a160ffb242c44e` | registered 23 Dec; validation pending |
-| 7055 | `truvian-threat-intel` | `THREAT_INTELLIGENCE_INDICATOR` | `src/live/threat.ts` | `telegraph/truvian-threat-intel-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-threat-intel-miner-b54914b4fb3f.yaml`) | `0x62e70358017815414a99e937787c37993ae0f4e025350d9f2e4e20cb6ebf2078` | registered 23 Dec; validation pending |
+| 7056 | `truvian-threat-intel` | `THREAT_INTELLIGENCE_INDICATOR` | `src/live/threat.ts` | `telegraph/truvian-threat-intel-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-threat-intel-miner-b54914b4fb3f.yaml`) | `0x62e70358017815414a99e937787c37993ae0f4e025350d9f2e4e20cb6ebf2078` | registered 23 Dec; validation pending |
 | 7064 | `truvian-news-search` | `NEWS_SEARCH_GENERAL` | `src/live/news.ts` | `telegraph/truvian-news-search-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-news-search-miner-ba1853e778aa.yaml`) | `0xef0096abf66944ebf3e59021e82a7cde4936315ba7316f99e402185dfe6c3315` | registered 23 Dec; validation pending |
 | 7065 | `truvian-news-headlines` | `NEWS_HEADLINES_GENERAL` | `src/live/news.ts` | `telegraph/truvian-news-headlines-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-news-headlines-miner-ae8a0351aca3.yaml`) | `0x4c6e24970cec9b2dcfb9e6d95698717cf8730882aad97fc13613396d111c1654` | registered 23 Dec; validation pending |
 
@@ -50,7 +50,7 @@ a systemd drop-in that sets `ACADEMIC_MINER_PORT`, `WEATHER_MINER_PORT` and `EMA
 server already use 8798, 8803 and 8804. Their YAMLs are served at `truth.truvian.xyz/<name>/yaml/<file>-<sha256>.yaml`.
 `update-registry-miner.ts` sent the two updateMiner calls (same id, same slug).
 
-The live-data miners (7014–7022, 7026–7029, 7032, 7052, 7055, 7064 and 7065, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
+The live-data miners (7014–7022, 7026–7029, 7032, 7052, 7056, 7064 and 7065, and 6477 since its 22 Dec update) are one pm2 app, `truvian-live`
 (`src/live/miner.ts`, port 8815), run from the `/opt/truvian` git clone on the same server; nginx serves each
 registration's prefix at `truth.truvian.xyz/<prefix>/` (`fx`, `crypto`, `temperature`, `forecast`, `ipgeo`, `beacon`,
 `onchain`, `vuln`, `stock`, `gas`, `holders`, `financial`, `convert`) and its YAML at `truth.truvian.xyz/<prefix>/yaml/<file>-<sha256>.yaml`. The Cascade miners (7052 onward) share one prefix, `truth.truvian.xyz/intel/`, and the app serves their YAMLs itself at `truth.truvian.xyz/intel/yaml/<file>-<sha12>.yaml` from `telegraph/served/`. Each registration serves one
