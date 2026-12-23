@@ -12,7 +12,12 @@ description: >-
   blocklist, Spamhaus DROP IPv4 and IPv6 (CIDR ranges), Emerging Threats
   compromised IPs, CINS Army, blocklist.de and the Tor exit list for IP
   addresses (Tor exit membership is reported as a separate fact, not counted
-  as malicious); OpenPhish for domains and URLs; abuse.ch SSLBL certificate
+  as malicious); for domains and URLs, two protective DNS resolvers, each
+  compared with its unfiltered twin (Quad9 9.9.9.9 against 9.9.9.10, and
+  Cloudflare's 1.1.1.2 malware-blocking resolver against 1.1.1.1; a block
+  counts only when the twin resolves the name, so a domain that does not
+  exist is never reported as blocked), plus the Phishing.Database ACTIVE
+  phishing domains and links lists (MIT License); abuse.ch SSLBL certificate
   SHA1 fingerprints for SHA1; CISA's Known Exploited Vulnerabilities catalog
   for CVEs (exploited in the wild); and the malware family names carried by
   Feodo Tracker and SSLBL for actor names. The scored field is `malicious`:
@@ -21,7 +26,8 @@ description: >-
   source's own result, entry count, fetch time and URL is listed; a feed that
   fails is reported as unavailable and never as not listed. URLhaus, ThreatFox
   and MalwareBazaar exports require an abuse.ch Auth-Key and are listed as
-  unavailable. Built for THREAT_INTELLIGENCE_INDICATOR.
+  unavailable. OpenPhish is not used: its terms require consent for
+  commercial use. Built for THREAT_INTELLIGENCE_INDICATOR.
 
 docs:
   repository: https://github.com/mrnetwork0001/Truvian
