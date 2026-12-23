@@ -1,0 +1,194 @@
+{
+ "dataset": "ABS Australian National Accounts: Input-Output Tables, 2023-24 financial year",
+ "catalogue_number": "5209.0.55.001",
+ "release_date": "2026-03-25",
+ "release_datetime": "2026-03-25T11:30:00+11:00",
+ "next_release": "2027-03-24",
+ "release_page": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24",
+ "methodology_page": "https://www.abs.gov.au/methodologies/australian-national-accounts-input-output-tables-methodology/2023-24",
+ "units": "AUD million at basic prices; coefficients in dollars per $100 of output; employment in thousand persons",
+ "industry_classification": "IOIG(2022): 115 Input-Output Industry Groups (ANZSIC06 based)",
+ "sources": [
+  {
+   "key": "table5",
+   "name": "ABS Table 5. Industry by industry flow table (direct allocation of imports), 2023-24",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500105.xlsx",
+   "final_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500105.xlsx",
+   "http_status": 200,
+   "bytes": 328462,
+   "sha256": "158bb6273b29a12571627a942f73b79b63c69ef9e96d6b2f2b7add64152e516b",
+   "downloaded_at": "2026-12-23T07:37:52Z",
+   "release_date": "2026-03-25"
+  },
+  {
+   "key": "table6",
+   "name": "ABS Table 6. Direct requirement coefficients (direct allocation of imports), 2023-24",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500106.xlsx",
+   "final_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500106.xlsx",
+   "http_status": 200,
+   "bytes": 321172,
+   "sha256": "c6548af0c27756b8f4eec3af783be0885443b2cef1c139de462447a838da2a0f",
+   "downloaded_at": "2026-12-23T07:37:52Z",
+   "release_date": "2026-03-25"
+  },
+  {
+   "key": "table7",
+   "name": "ABS Table 7. Total requirement coefficients (direct allocation of imports), 2023-24",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500107.xlsx",
+   "final_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500107.xlsx",
+   "http_status": 200,
+   "bytes": 300042,
+   "sha256": "f529c52046fc3626cc99f1f49cc968be7dd57d2293b46e9fce99036c097532cb",
+   "downloaded_at": "2026-12-23T07:37:53Z",
+   "release_date": "2026-03-25"
+  },
+  {
+   "key": "table20",
+   "name": "ABS Table 20. Employment by industry, 2023-24",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500120.xlsx",
+   "final_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24/520905500120.xlsx",
+   "http_status": 200,
+   "bytes": 201561,
+   "sha256": "1b913fe692f92747d1263ef21ae5e9ff1a75618c998e76dba1016461f98d3210",
+   "downloaded_at": "2026-12-23T07:37:53Z",
+   "release_date": "2026-03-25"
+  },
+  {
+   "key": "concordance",
+   "name": "ABS Industry and Product Concordance Tables 2023-24: IOIG(2022) to ANZSIC06",
+   "url": "https://www.abs.gov.au/methodologies/australian-national-accounts-input-output-tables-methodology/2023-24/Industry%20and%20Product%20Concordance%20Tables%202023-24.xlsx",
+   "final_url": "https://www.abs.gov.au/methodologies/australian-national-accounts-input-output-tables-methodology/2023-24/Industry%20and%20Product%20Concordance%20Tables%202023-24.xlsx",
+   "http_status": 200,
+   "bytes": 531705,
+   "sha256": "5b8922628b58ac5a3e44722abc8030cf974b0ea2ef5173c5954051c10e700987",
+   "downloaded_at": "2026-12-23T07:37:54Z",
+   "release_date": "2026-03-25"
+  }
+ ],
+ "reference_pages": [
+  {
+   "key": "release_page",
+   "name": "ABS release page: Australian National Accounts: Input-Output Tables, 2023-24 financial year",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-input-output-tables/2023-24",
+   "http_status": 200,
+   "bytes": 136933,
+   "sha256": "cae13e1ca0138810caf4369dc0e0c6578681f70793902f41e1994294c0c08e43",
+   "downloaded_at": "2026-12-23T07:37:54Z"
+  },
+  {
+   "key": "methodology_page",
+   "name": "ABS methodology: Australian National Accounts: Input-Output Tables methodology, 2023-24 financial year",
+   "url": "https://www.abs.gov.au/methodologies/australian-national-accounts-input-output-tables-methodology/2023-24",
+   "http_status": 200,
+   "bytes": 238389,
+   "sha256": "14e406fbb52ef98862c144bd3f2987426bd26b421f0ae04c2444f91fc5f5d0c5",
+   "downloaded_at": "2026-12-23T07:37:54Z"
+  }
+ ],
+ "build": {
+  "script": "src/scripts/build_abs_io.py",
+  "built_at": "2026-12-23T07:41:17Z",
+  "python": "3.14.6",
+  "stdlib_only": true,
+  "outputs": [
+   "industries.json",
+   "table5_intermediate_flows_aud_m.json",
+   "table6_direct_requirements_pct.json",
+   "table7_total_requirements_pct.json",
+   "ioig_anzsic_concordance.json",
+   "aliases.json",
+   "provenance.json"
+  ]
+ },
+ "validation": {
+  "passed": true,
+  "table6_x_output_vs_table5_flow": {
+   "cells_checked": 13225,
+   "max_abs_diff_aud_m": 0.001744,
+   "max_abs_diff_at": "1501 Pulp, paper and paperboard manufacturing -> 3201 Construction services",
+   "max_rel_diff_where_flow_ge_1m": 0.00103775,
+   "max_rel_diff_at": "1302 Tanned leather, dressed fur and leather product manufacturing -> 3201 Construction services",
+   "note": "Table 6 coefficient / 100 x Table 5 Australian Production of the using industry, compared with the Table 5 intermediate flow. Differences are rounding in the published 6-decimal coefficients and whole-dollar output."
+  },
+  "leontief_inverse_vs_table7": {
+   "method": "Gauss-Jordan inversion with partial pivoting of (I - A), A = Table 6 / 100, computed in this script",
+   "max_abs_diff_percentage_points": 2e-06,
+   "max_abs_diff_at": "6901 Professional, scientific and technical services -> 0201 Aquaculture",
+   "max_rel_diff": 0.01004815,
+   "max_rel_diff_at": "6001 Library and other information services -> 9502 Other services",
+   "published_table7_at_max_rel_diff_pct": 7.5e-05,
+   "note": "Computed (I - A)^-1 x 100 compared with the published Table 7. Differences are rounding in Table 6 and Table 7 (6 decimals); the relative difference is largest where the published cell is tiny."
+  },
+  "table7_satisfies_L_equals_I_plus_AL": {
+   "max_abs_residual_dollars_per_dollar": 1.3e-08,
+   "max_abs_residual_at": "9501 Personal services -> 2701 Gas supply"
+  },
+  "table5_internal_sums_aud_m": {
+   "max_abs_diff_intermediate_rows_vs_T1": 0.0009,
+   "max_abs_diff_output_vs_T1_plus_P1_to_P6": 0.0001,
+   "max_abs_diff_value_added_vs_P1_P2_P4": 0.0,
+   "max_abs_diff_final_demand_sum_vs_total_final_uses": 0.0003,
+   "max_abs_diff_T1_plus_final_uses_vs_total_supply": 0.0,
+   "max_abs_diff_total_supply_vs_australian_production": 0.0
+  },
+  "table6_T1_row_vs_column_sums_pct": {
+   "max_abs_diff": 9e-06
+  },
+  "table20_fte_vs_fulltime_plus_half_parttime_thousand": {
+   "max_abs_diff": 0.001
+  },
+  "table7_diagonal_min_pct": 100.0,
+  "concordance": {
+   "ioigs_in_tables": 115,
+   "ioigs_with_anzsic_classes": 115,
+   "anzsic_classes_total": 507,
+   "merged_concordance_ioigs": [
+    "1203",
+    "1204"
+   ]
+  },
+  "aliases": {
+   "count": 161,
+   "terms": 928,
+   "all_checked_against_concordance": true
+  }
+ },
+ "derived": {
+  "note": "The ABS has not published input-output multipliers since the 1998-99 issue and does not plan to compile and reissue them. Every multiplier in the API is a Truvian derivation from the published tables, labelled as such in responses, with the ABS caveats listed below.",
+  "type_i_output_multiplier": {
+   "formula": "sum over industries i of Table 7[i][j] / 100 (column sum of the Leontief inverse)",
+   "unit": "dollars of Australian gross output across all industries per $1 of final demand for industry j",
+   "min": 1.1322,
+   "min_industry": "9502",
+   "max": 2.6194,
+   "max_industry": "2102",
+   "mean": 1.8828
+  },
+  "type_i_employment_multiplier": {
+   "formula": "sum over industries i of (Table 20 FTE_i x 1000 / Table 5 Australian Production_i) x Table 7[i][j] / 100",
+   "unit": "FTE (full-time equivalent persons) per AUD 1 million of final demand for industry j, direct plus indirect, Type I",
+   "min": 0.558,
+   "min_industry": "6700",
+   "max": 9.7036,
+   "max_industry": "1305",
+   "mean": 4.695
+  },
+  "direct_employment_coefficient": {
+   "formula": "Table 20 FTE_i x 1000 / Table 5 Australian Production_i",
+   "unit": "FTE per AUD 1 million of industry output",
+   "min": 0.0,
+   "min_industry": "6700",
+   "max": 8.0454,
+   "max_industry": "1305"
+  }
+ },
+ "abs_caveats": [
+  "ABS methodology, Input-Output multipliers: \"The ABS has not published I-O multipliers since the 1998-99 issue and does not plan to compile and reissue this table.\"",
+  "ABS methodology: inherent shortcomings of multipliers for economic impact analysis include lack of supply-side constraints, fixed prices, fixed ratios for intermediate inputs and production, no allowance for purchasers' marginal responses to change, absence of budget constraints (Type II), and not applicable for small regions; ABS says multipliers are likely to significantly overstate the impacts of projects or events and that CGE models are required to overcome these shortcomings.",
+  "ABS methodology: values less than $500,000 are assigned to different industries or products in compilation, so components may not sum exactly to reported totals; very small values may be estimated and their statistical accuracy cannot be verified.",
+  "ABS methodology (Confidentiality): data are confidentialised by suppression, perturbation and collapsing categories; IOIGs (and IOPGs) 1203 and 1204 were combined into 1205.",
+  "ABS methodology: the 2023-24 tables keep the SNA1968 treatment of transport margins ($46.8b adjustment); the ABS will move to the SNA2008 treatment in the 2024-25 release due March 2027.",
+  "ABS release page: 2023-24 I-O tables released 25 March 2026 11:30am AEDT; next release 24 March 2027. The concordance workbook header states a release time of 11.30am (Canberra time) 26 March 2026.",
+  "ABS uses the \"direct allocation of imports\" convention in Tables 5, 6 and 7: imports are allocated directly to using industries and appear as primary inputs, so the industry-by-industry coefficients and the Leontief inverse cover Australian industry output only."
+ ]
+}
