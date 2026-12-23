@@ -668,6 +668,20 @@ the expected spread. The scored field names are the child intents' own (`price_u
 `temperature_c`, `rate`), not the families' (`price`, `temp_c`). All five were **admitted**,
 which makes nine truth sources in all.
 
+## Truth source for `STOCK_PRICE_ASX_EQUITY`, 23 Dec 2026
+
+A tenth **truth source** went up at about 20:40 UTC from the same wallet, for the ASX share-price
+miner 7052:
+[`truvian-asx-price-truth-source.yaml`](../../telegraph/truth-sources/truvian-asx-price-truth-source.yaml),
+endpoint `truth.truvian.xyz/intel/asx/price`, scored field `price_aud`. Unlike the earlier ones it
+is the miner's YAML under the `truth-` slug with its rate-limit, cache and circuit-breaker
+settings kept as they are. Body sha256 `8329340f…f81b419d`. It was **admitted**.
+
+Read the way the node reads it, for the intent's five public question keys, in the pre-open on
+24 Dec (Sydney time), all four services (the ASX's own market-data API, CNBC, Yahoo Finance and
+TradingView) gave the same last close to the cent: BHP 57.81, CBA 160.47, CSL 199.09, NAB 35.50
+and WBC 33.72 Australian dollars.
+
 ## Batch 24: `GAS_PRICE_GENERAL`, 23 Dec 2026
 
 51 rows, **attested**, body sha256 `6db0e23b…261fbfaf`. Built by

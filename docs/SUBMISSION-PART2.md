@@ -85,7 +85,7 @@ node's validation queue (one queue for every miner on the network) held them at 
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`), with the SPF record, DMARC policy, MX hosts and DKIM keys in every answer; `lookup_ok` is DNS status NOERROR. Since 22 Dec a DKIM question is the TXT lookup at `<selector>._domainkey.<domain>` across 40 selectors mail services use: `lookup_ok` is true when one returns a public key (with or without `v=DKIM1`, which RFC 6376 makes optional), and each key is listed with its service (named from the CNAME target), type and size.
 
-## 2. Evaluation-pool material (1,275 rows, 27 batches, plus 9 truth sources)
+## 2. Evaluation-pool material (1,275 rows, 27 batches, plus 10 truth sources)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
@@ -120,6 +120,7 @@ All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, ad
 | `FX_NOW_CAD` | truth source | 1 | `1ef5da12b9552d590c27b371e89aa6f66b4a165a5c5ae4ee3a86a4805f9566eb` (`telegraph/truth-sources/truvian-fx-cad-truth-source.yaml`, median of live FX sources) |
 | `CRYPTO_PRICE_USD` | truth source | 1 | `4b89ea40cdd8e094778792988637ff1eb74180632197d0518b21c8e4c9233eb4` (`telegraph/truth-sources/truvian-crypto-price-truth-source.yaml`, median of US-dollar markets) |
 | `WEATHER_CHECK_TEMPERATURE` | truth source | 1 | `d1bd7dfead562ba8957c253a723ce8dedc5f889c2da9a36889ddb596c57c9348` (`telegraph/truth-sources/truvian-temperature-truth-source.yaml`, median of three weather services) |
+| `STOCK_PRICE_ASX_EQUITY` | truth source | 1 | `8329340f18f73a2053ee9f4f3ce9776643c17c1ddbc8112689a81c59f81b419d` (`telegraph/truth-sources/truvian-asx-price-truth-source.yaml`, median of four market data services) |
 | `DNS_RECORD_LOOKUP_GENERAL` | 1 | 55 | `2bed09cecadcb03382ab0eadba5290edf3e178ddda35d58b8ae0e3ae14ee3ead` |
 | `ONCHAIN_METRIC_VERIFY_GENERAL` | 1 | 41 | `925859ee9aaf3492d12444d330d1baabe1dfd18dfaad7a7e1d754e184d4cdb5d` |
 | `EMAIL_SECURITY_GENERAL` | 1 | 61 | `61df6d760cb6399556c427f50500092ee4ee050ae7af4f351fe6d47c55bbe9ed` |
