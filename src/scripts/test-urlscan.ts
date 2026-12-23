@@ -11,7 +11,9 @@
  * lists' own line formats.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 import { LiveInputError, LiveUpstreamError } from '../live/common.js';
 import type { FeedSnapshot } from '../live/feeds.js';
 import { buildLiveMiner } from '../live/miner.js';
@@ -326,7 +328,7 @@ await test('determinism: identical inputs give byte-identical answers', () => {
   assert.deepEqual(x.dns.addresses, ['192.0.2.9', '192.0.2.10', '192.0.2.80']);
 });
 
-// ---------------------------------------------------------------- the app
+// ---------------------------------------------------------------- the app and the YAML
 
 const app = buildLiveMiner({ logger: false });
 
@@ -344,6 +346,19 @@ await test('route: health and 400 with an answer for a bad url', async () => {
   }
   const all = (await app.inject({ method: 'GET', url: '/health' })).json();
   assert.deepEqual(all.miners.find((m: { endpoint: string }) => m.endpoint === '/intel/url/verdict').intents, ['URL_SCAN_VERDICT']);
+});
+
+await test('YAML: maps URL_SCAN_VERDICT to safe, and the served copy is byte for byte', async () => {
+  const local = readFileSync(new URL('../../telegraph/truvian-url-verdict-miner.yaml', import.meta.url));
+  const y = parseYaml(local.toString('utf8'));
+  assert.equal(y.slug, 'truvian-url-verdict');
+  assert.equal(y.base_url, 'https://truth.truvian.xyz/intel/url');
+  assert.equal(y.endpoints[0].path, '/verdict');
+  assert.deepEqual(y.intent_mapping.URL_SCAN_VERDICT.output, { safe: { path: 'safe' } });
+  const sha12 = createHash('sha256').update(local).digest('hex').slice(0, 12);
+  const res = await app.inject({ method: 'GET', url: `/intel/yaml/truvian-url-verdict-miner-${sha12}.yaml` });
+  assert.equal(res.statusCode, 200, `served copy for sha ${sha12} missing: copy the YAML to telegraph/served/`);
+  assert.equal(createHash('sha256').update(res.rawPayload).digest('hex').slice(0, 12), sha12);
 });
 
 // ---------------------------------------------------------------- live
