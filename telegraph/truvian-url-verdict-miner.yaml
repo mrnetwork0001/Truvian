@@ -59,9 +59,10 @@ endpoints:
       URL: a protective resolver blocks the domain, a phishing list lists the
       domain, the exact URL or the host, or an address of the host is a
       listed botnet C2 or inside a Spamhaus DROP netblock), the flags with
-      their sources, observations about shared hosts, the DNS facts
-      (resolves, addresses, CNAMEs), every source's status and URL, and an
-      answer sentence that leads with the verdict. HTTP 400 for something
+      their sources, observations about shared hosts, the limits of the
+      check (sources not used or unreadable), the DNS facts (resolves,
+      addresses, CNAMEs), every source's status and URL, and an answer that
+      states the verdict. HTTP 400 for something
       that is not a URL, 502 only when no source at all could be read.
     params:
       query:
@@ -87,7 +88,7 @@ output_schema:
   properties:
     answer:
       type: string
-      description: The verdict first ("Yes, safe to visit" or "No, not safe to visit"), then which sources flagged the URL and how, which did not, which could not be read, and which were not checked.
+      description: The verdict ("Yes, safe to visit" or "No, not safe to visit"), with the sources checked, or the sources that flagged the URL and how and those that did not. Caveats are in limits.
     brief:
       type: string
     safe:
@@ -112,6 +113,9 @@ output_schema:
     observations:
       type: array
       description: Facts reported but not counted, such as listings of another tenant on a shared host.
+    limits:
+      type: array
+      description: What the answer cannot show, such as sources that could not be read this time, sources not used and why, and what a host-level check misses.
     dns:
       type: object
       description: resolves (true, false, or null when unknown or the host is an IP), the IPv4 addresses and CNAMEs from the unfiltered resolvers.
