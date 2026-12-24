@@ -157,3 +157,39 @@ source labels, and each is fixed in the code (commits `e272b5c` to `901e98f`, wi
 Also confirmed: the filings miner counted only the 10-Qs (NVIDIA's NT 10-Q of 4 December is rightly
 left out), and the scholar's list now leads with the SURMOUNT-OSA trial report itself, so the
 22 December ranking fix holds.
+
+## 24 December 2026 (epoch 265)
+
+Sixth UTC date: one ask to each of the sixteen Part 2 miners that went active
+on 23 and 24 December, with inputs not used before, plus two asks to other
+teams' URL miners to compare answer wording after 7068 was rejected.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | FX_NOW_SEK, `currency=SEK` | 7015 truvian-fx-sek | `rate: 10.5133` SEK per USD, median of 5 live sources | $0.01 | `0x292deb8621a7edb963b6317542645607a657258b299c7d0ae0f2eb7709184af2` |
+| `telegraph_ask_miner` | FX_NOW_CAD, `currency=CAD` | 7016 truvian-fx-cad | `rate: 1.43653` CAD per USD, median of 6 live sources | $0.01 | `0x8971f262bfdf6c4b03ff1a2f0beba0e872cd2650b1664a19a5049cf45dcd6e36` |
+| `telegraph_ask_miner` | CRYPTO_PRICE_USD, `symbol=SOL` | 7017 truvian-crypto-price | `price_usd: 60.36`, median of 6 US-dollar markets | $0.01 | `0xc47db777b7d995b136515efd9c935b7a962ce37d6bc78232095642b31d511d3a` |
+| `telegraph_ask_miner` | WEATHER_CHECK_TEMPERATURE, `location=Sydney` | 7018 truvian-temperature | `temperature_c: 16`, median of Open-Meteo, MET Norway and wttr.in | $0.01 | `0x825849aab49d5d99be5da54a54449874547f00b6c95aab6676d22d31b367c783` |
+| `telegraph_ask_miner` | WEATHER_FORECAST_GENERAL, `location=Melbourne`, `window_hours=24` | 7019 truvian-forecast | `temp_max_c: 20.5`, low 14, 75% precipitation, light drizzle (Open-Meteo) | $0.01 | `0x56ce09622d14d28883950a16bc71abfc0675404b858d1c03e0ac9b79f6aa1cf9` |
+| `telegraph_ask_miner` | IP_GEOLOCATION_GENERAL, `ip=1.1.1.1` | 7020 truvian-ipgeo | Brisbane, AU, `latitude: -27.467937`, Cloudflare AS13335; 3 of 5 services agree within 100 km | $0.01 | `0x0ba4b798816767d30f24d28747a45eb3be3a43f18c1afe363190416d206a701f` |
+| `telegraph_ask_miner` | VALIDATOR_PERFORMANCE_VERIFY_GENERAL, `validator_index=1000` | 7021 truvian-validator | `effective_balance: 0`, status withdrawal_done (beacon-node API) | $0.01 | `0x6b2e1a7802d100305f1fc7ef5cbf5c05086d273e99065ea94617357a03e5a0c3` |
+| `telegraph_ask_miner` | ONCHAIN_METRIC_VERIFY_GENERAL, WETH `0xC02a…6Cc2`, `block=21000000`, `chain=ethereum` (after the fix below) | 7022 truvian-onchain-metric | `balance_gwei: 2958184688344113`, nonce 1; dRPC and Tenderly archives agree exactly | $0.01 | `0xb477615785b802cae4cf754790f5357eb67df4cd1f6e20b6cf12c86cfc19ac52` |
+| `telegraph_ask_miner` | STOCK_PRICE_US_EQUITY, `ticker=NVDA` | 7026 truvian-stock-price | `price_usd: 140.81`, median of 5 quote services | $0.01 | `0x8fbdce35a0c3a41d3b0a3b81f683491e5669c29f4155b4a22bdcfaaa75bda57b` |
+| `telegraph_ask_miner` | GAS_PRICE_GENERAL, `chain=base` | 7027 truvian-gas-price | `gas_price_gwei: 0.006`, median eth_gasPrice of 7 public RPCs | $0.01 | `0xb73ef6a89b715466e4b0c0cea69b8e124b2cb2c008c077bede5add68a74c1c40` |
+| `telegraph_ask_miner` | TOKEN_HOLDER_COUNT_GENERAL, UNI `0x1f98…F984`, `chain=ethereum` | 7028 truvian-token-holders | `holders_count: 407535` (GeckoTerminal 407,529, Ethplorer 407,541) | $0.01 | `0x2a554b955ab557f4207d55ced9734ffacfc27d25e4360398da09cf2ea42c6536` |
+| `telegraph_ask_miner` | FINANCIAL_DATA_GENERAL, `asset=ETH` | 7029 truvian-financial-data | `market_cap_usd: 191088152013`, median of CoinGecko, CoinPaprika, CoinLore | $0.01 | `0x116f708fcba2f4fbe87acd147f6701bf8072609a5913f3878eb97394b7a5b9ef` |
+| `telegraph_ask_miner` | CURRENCY_EXCHANGE_CONVERT, `250 AUD to USD` | 7032 truvian-currency-convert | `converted_amount: 162.6640467` at 0.650656 USD per AUD | $0.01 | `0x94ce5a3756e8e5b9a005a820bd01e32181b2dcb26a6422f55e1a9c89f19ebeaf` |
+| `telegraph_ask_miner` | CVE_LOOKUP_CVSS, "What is the CVSS base score of CVE-2023-4863?" | 7033 truvian-cve-cvss | `cvss_score: 8.8` (NVD, v3.1), in CISA KEV | $0.01 | `0x2d16b6df4b29eaf87b8abd56345492af2dce3d89b65b79caa8c1ad8230cb22a1` |
+| `telegraph_ask_miner` | STOCK_PRICE_ASX_EQUITY, `ticker=WES` | 7052 truvian-asx-price | `price_aud: 75.38`, closing price (early close), 4 services agree | $0.01 | `0xef05c7ce7dedc8e78f7fb6e51d4a2755f66c029115b3258924a7ee0557c32f5b` |
+| `telegraph_ask_miner` | NEWS_HEADLINES_GENERAL, `topic=Australian cyber security` | 7065 truvian-news-headlines | 10 headlines from the past 24 hours (52 items, 43 outlets, 6 feeds), newest first | $0.01 | `0x487720b4100f8ea0ea6424b142a8e3a200a9d7338cf52740f91645002a0181c5` |
+| `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=https://www.google.com/` (how a passing miner words its answer, after 7068's rejection) | 6927 asuraproof-url-verdict (another team) | `safe: true`, "is SAFE to visit with 0 phishing or malware feed detections" | $0.01 | `0x6e3185b956bf32f0f0389f08124694bcf9da5b14c71843e04538d697b6232b9e` |
+| `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=https://www.google.com/` (same comparison) | 6720 osuwon-url (another team) | `safe: true`, caveats kept in a separate `limits` field | $0.01 | `0x0f3e85fe589c7f88c0f3f1f2890a5ad4cb9da31eb0cc2f7f77268bc35400e97f` |
+
+Two asks to 7022 were refused before any payment:
+
+- `chain=base`: refused by the node, as the intent takes ethereum, polygon or arbitrum (our input).
+- `block=21000000` on Ethereum: refused by our miner with INVALID_BLOCK. The node forwards large numbers in
+  float form (`2.1e+07`) and the parser took digits only, so every real block number failed, a node ask
+  on Arbitrum earlier that day included. Fixed the same hour (commit `37efb0b`, `src/config/intParam.ts`:
+  scientific notation accepted only when it is a whole number exactly); the same ask then answered, above.
+  The validator index of 7021 had the same fault for indexes of a million or more and is fixed too.
