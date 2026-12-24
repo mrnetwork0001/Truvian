@@ -9,7 +9,8 @@
  * which the static widget page loads. CHECK_WIDGET_ONLY=1 only rebuilds it.
  *
  * Inputs (each labelled in the output):
- *  - url-phish:      a live phishing URL taken from the OpenPhish community feed at run time
+ *  - url-phish:      a live phishing URL taken from the Phishing.Database ACTIVE links list at run
+ *                    time (OpenPhish until 2026-12-24; dropped for its commercial-use terms)
  *  - url-control:    https://www.wikipedia.org/ (benign control)
  *  - claim-blackout: "A nationwide 90-day blackout will happen Nov. 17, 2026." Rated False by
  *                    PolitiFact (Maria Briceño, 16 Nov 2026), from TikTok posts of 14 Nov 2026
@@ -24,7 +25,8 @@ import { join, resolve } from 'node:path';
 import { signAnyMemo } from '../shield/memo.js';
 import { escrowLedger } from '../shield/telegraph.js';
 import { createBuyer } from '../treasury/buyer.js';
-import { readPhishFeed, runCheck, type CheckInput } from '../consumerCheck/check.js';
+import { runCheck, type CheckInput } from '../consumerCheck/check.js';
+import { LISTS, listSnapshot, type LinkListData } from '../live/hostintel.js';
 import { KNOWN_ISSUES } from '../consumerCheck/trust.js';
 import { writeWidgetData } from '../consumerCheck/widgetData.js';
 
@@ -38,11 +40,14 @@ if (process.env.CHECK_WIDGET_ONLY) {
 
 const BRANDS = /paypal|apple|microsoft|netflix|amazon|roblox|steam|coinbase|metamask|binance|wallet|bank|office|outlook|dhl|usps|royalmail|post/i;
 
-const feed = await readPhishFeed();
-const phish = [...feed.urls].find((u) => u.startsWith('https://') && BRANDS.test(new URL(u).hostname)) ?? [...feed.urls][0] ?? null;
+const links = await listSnapshot('pd_links');
+if (links.status !== 'ok') console.error(`Phishing.Database links list unavailable (${links.error}): url-phish skipped`);
+const listed = links.status === 'ok' ? [...(links.data as LinkListData).byKey.values()] : [];
+const host = (u: string) => { try { return new URL(u).hostname; } catch { return ''; } };
+const phish = listed.find((u) => u.startsWith('https://') && BRANDS.test(host(u))) ?? listed.find((u) => u.startsWith('https://')) ?? null;
 
 const INPUTS: Array<{ input: CheckInput; label: string; source: string }> = [
-  ...(phish ? [{ input: { kind: 'url', id: 'url-phish', url: phish } as CheckInput, label: 'Real phishing URL, live in the OpenPhish community feed at run time', source: `OpenPhish community feed, read ${feed.readAt}` }] : []),
+  ...(phish ? [{ input: { kind: 'url', id: 'url-phish', url: phish } as CheckInput, label: 'Real phishing URL, live in the Phishing.Database ACTIVE links list at run time', source: `${LISTS.pd_links.name}, read ${links.fetched_at}` }] : []),
   { input: { kind: 'url', id: 'url-control', url: 'https://www.wikipedia.org/' }, label: 'Benign control link', source: 'wikipedia.org' },
   { input: { kind: 'claim', id: 'claim-blackout', text: 'A nationwide 90-day blackout will happen Nov. 17, 2026.' }, label: 'Real misinformation claim (TikTok posts, 14 Nov 2026)', source: 'PolitiFact, rated False, Maria Briceño, 16 Nov 2026: https://politifact.com/factchecks/2026/nov/16/tiktok-posts/blackout-nov-17-trump-us-emergency/' },
   { input: { kind: 'claim', id: 'claim-eas-test', text: 'FEMA scheduled a nationwide Emergency Alert System test for November 17, 2026.' }, label: 'True control claim', source: 'Same PolitiFact article (16 Nov 2026): the 17 Nov event is a routine FEMA nationwide EAS test' },

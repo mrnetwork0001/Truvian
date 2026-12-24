@@ -9,7 +9,8 @@ import { strict as assert } from 'node:assert';
 import type { Bought } from '../treasury/buyer.js';
 import { createBuyer } from '../treasury/buyer.js';
 import type { TypedAnswer } from '../shield/telegraph.js';
-import { authUsable, evidenceFrom, factUsable, priceUsable, runCheck, urlUsable, verdictClaim, verdictProduct, verdictUrl, type Independent } from '../consumerCheck/check.js';
+import { authUsable, evidenceFrom, factUsable, linkFinding, priceUsable, readLinkCheck, runCheck, urlUsable, verdictClaim, verdictProduct, verdictUrl, type Independent } from '../consumerCheck/check.js';
+import type { UrlScanAnswer } from '../live/urlscan.js';
 import { knownIssue } from '../consumerCheck/trust.js';
 import { newestPerInput } from '../consumerCheck/widgetData.js';
 
@@ -33,16 +34,31 @@ await t('claim verdicts: none usable -> unknown; one -> tentative; two agreeing 
   assert.equal(verdictClaim([f, fact('True', ['https://c.d'], 'x', '7420')]).confidence, 'disputed');
 });
 
-const feed = (listed: boolean): Independent => ({ name: 'OpenPhish community feed', url: 'u', readAt: 't', ok: true, finding: listed ? 'listed as phishing' : 'not listed (300 URLs in the feed)' });
+const feed = (listed: boolean): Independent => ({ name: 'Truvian link lookup', url: 'u', readAt: 't', ok: true, finding: listed ? 'flagged by Phishing.Database ACTIVE phishing links (1 of 6 sources checked)' : 'not flagged (6 sources checked)' });
 const scan = (safe: boolean, miner = '11') => evidenceFrom(b('URL_SCAN_VERDICT', { safe }, miner), urlUsable);
 const safeG = (verdict: string) => evidenceFrom(b('URL_SAFE_GENERAL', { verdict }, '20260828'), urlUsable);
 
-await t('links: a feed listing is confident even when a miner says safe; no warning is never "safe"; disagreement is disputed', () => {
-  assert.equal(verdictUrl([scan(true), safeG('Malicious')], feed(true)).label, 'Dangerous: a known phishing link');
+await t('links: a lookup flag is confident even when a miner says safe; no warning is never "safe"; disagreement is disputed', () => {
+  assert.equal(verdictUrl([scan(true), safeG('Malicious')], feed(true)).label, 'Dangerous: a known phishing or malware link');
+  assert.equal(verdictUrl([scan(true)], { ...feed(true), ok: false, finding: 'could not be read: x' }).confidence, 'tentative');
   const clean = verdictUrl([scan(true), safeG('Safe')], feed(false));
   assert.equal(clean.confidence, 'tentative'); assert.match(clean.label, /not a guarantee/);
   assert.equal(verdictUrl([scan(true), safeG('Malicious')], feed(false)).confidence, 'disputed');
   assert.equal(verdictUrl([evidenceFrom(b('URL_SAFE_GENERAL', null), urlUsable)], null).confidence, 'unknown');
+});
+
+const answer = (safe: boolean): UrlScanAnswer => ({ answer: '', brief: '', safe, url: 'https://x.example/', input: 'x.example', host: 'x.example', sources_checked: 6, sources_flagged: safe ? 0 : 2,
+  flags: safe ? [] : [{ source: 'quad9', name: 'Quad9 protective DNS', kind: 'protective_dns_block', summary: '', details: {} }, { source: 'cloudflare', name: 'Cloudflare protective DNS', kind: 'protective_dns_block', summary: '', details: {} }],
+  observations: [], dns: { resolves: true, addresses: [], cname: [] }, sources: [], method: '', read_at: '2026-12-24T00:00:00.000Z' });
+
+await t('link lookup (the 7068 code, run locally): a flag names its sources; no flag is "not flagged"; a failed read is not ok and never a flag', async () => {
+  assert.deepEqual(linkFinding(answer(false)), { flagged: true, finding: 'flagged by Quad9 protective DNS, Cloudflare protective DNS (2 of 6 sources checked)' });
+  assert.deepEqual(linkFinding(answer(true)), { flagged: false, finding: 'not flagged (6 sources checked)' });
+  const ok = await readLinkCheck('https://x.example/', async () => answer(false));
+  assert.equal(ok.ok, true); assert.equal(ok.readAt, '2026-12-24T00:00:00.000Z');
+  const bad = await readLinkCheck('https://x.example/', async () => { throw new Error('none of the sources could be read'); });
+  assert.equal(bad.ok, false); assert.equal(bad.flagged, false); assert.match(bad.finding, /^could not be read: none of the sources/);
+  assert.equal(verdictUrl([], { name: 'n', url: 'u', readAt: bad.readAt, ok: bad.ok, finding: bad.finding }).confidence, 'unknown');
 });
 
 await t('known issues: miner 5001 on URL_SCAN_VERDICT (our run) and 302 on SKU_IN_STOCK (bounties#240) are not counted', () => {
@@ -63,10 +79,10 @@ await t('products: store page and a counted price -> confident; a known-issue pr
   assert.match(evidenceFrom(b('PRODUCT_AUTHENTICITY_GENERAL', { verdict: 'Inconclusive' }), authUsable).notUsable!, /no side/);
 });
 
-await t('runCheck on a link: two routed asks plus the feed; price is the receipts; widget keeps the newest result per input', async () => {
+await t('runCheck on a link: two routed asks plus the lookup; price is the receipts; widget keeps the newest result per input', async () => {
   const ans = (intent: string, fields: Record<string, unknown>): TypedAnswer => ({ intent, params: {}, ok: true, fields, fieldStatus: {}, minerId: '11', costUsd: 0.01, latencyMs: 1 });
   const buyer = createBuyer({ budgetUsd: 1, askFn: async (intent) => (intent === 'URL_SCAN_VERDICT' ? ans(intent, { safe: false }) : ans(intent, { verdict: 'Malicious' })) });
-  const r = await runCheck({ kind: 'url', id: 'u', url: 'https://bad.example/x' }, buyer, { readPhishFeed: async () => ({ urls: new Set(['https://bad.example/x']), readAt: 't', ok: true }) });
+  const r = await runCheck({ kind: 'url', id: 'u', url: 'https://bad.example/x' }, buyer, { readLinkCheck: async () => ({ readAt: 't', ok: true, flagged: true, finding: 'flagged by Quad9 (1 of 6 sources checked)' }) });
   assert.equal(r.verdict.confidence, 'confident'); assert.equal(r.priceUsd, 0.02); assert.equal(r.asks, 2);
   const cards = newestPerInput([
     { file: 'a', body: { report: { results: [{ ...r, checkedAt: '2026-12-01T18:00:00Z' }] } } },

@@ -11,7 +11,11 @@
  *             listing states a price at a Shopify store, LIVE_SHELF_PRICE_GENERAL
  *             {product, store}, routed.
  * What it reads itself (free, independent of every miner):
- *  - url:     membership in the OpenPhish community feed at check time;
+ *  - url:     Truvian's own link lookup, the code behind miner 7068 run
+ *             locally (Quad9 and Cloudflare protective DNS, the
+ *             Phishing.Database ACTIVE lists, Feodo Tracker, Spamhaus DROP).
+ *             OpenPhish was dropped on 2026-12-24: its terms require consent
+ *             for commercial use;
  *  - product: the store's own public product feed (/products/<handle>.js).
  *
  * The verdict is fixed rules (verdict*() below), never a model. It refuses a
@@ -24,6 +28,7 @@ import type { Bought, Buyer } from '../treasury/buyer.js';
 import { num } from '../treasury/buyer.js';
 import { readStore, type StoreRead } from '../shopper/store.js';
 import { knownIssue, type KnownIssue } from './trust.js';
+import { urlScanVerdict, type UrlScanAnswer } from '../live/urlscan.js';
 
 export type CheckInput =
   | { kind: 'claim'; id: string; text: string }
@@ -134,18 +139,25 @@ export function verdictClaim(ev: Evidence[]): Verdict {
 
 // ---------------------------------------------------------------- links
 
-/** OpenPhish's community feed (one URL per line), as GitHub serves it after openphish.com/feed.txt redirects. */
-export const OPENPHISH_FEED = 'https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt';
+/** Truvian's own link lookup: the URL verdict code behind miner 7068, run locally (nothing is bought). */
+export const LINK_CHECK_NAME = 'Truvian link lookup (Quad9 and Cloudflare protective DNS, Phishing.Database)';
+export const LINK_CHECK_URL = 'https://github.com/mrnetwork0001/Truvian/blob/main/docs/cascade/url-verdict.md';
 
-export async function readPhishFeed(fetchFn: typeof fetch = fetch): Promise<{ urls: Set<string>; readAt: string; ok: boolean; error?: string }> {
+export interface LinkRead { readAt: string; ok: boolean; flagged: boolean; finding: string }
+
+/** The lookup's reading of one URL as an Independent finding text. Pure. */
+export function linkFinding(a: UrlScanAnswer): { flagged: boolean; finding: string } {
+  if (!a.safe) return { flagged: true, finding: `flagged by ${a.flags.map((f) => f.name).join(', ')} (${a.sources_flagged} of ${a.sources_checked} sources checked)` };
+  return { flagged: false, finding: `not flagged (${a.sources_checked} sources checked)` };
+}
+
+export async function readLinkCheck(url: string, scan: (u: string) => Promise<UrlScanAnswer> = urlScanVerdict): Promise<LinkRead> {
   const readAt = new Date().toISOString();
   try {
-    const res = await fetchFn(OPENPHISH_FEED, { signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) return { urls: new Set(), readAt, ok: false, error: `http ${res.status}` };
-    const urls = new Set((await res.text()).split('\n').map((s) => s.trim()).filter(Boolean));
-    return { urls, readAt, ok: true };
+    const a = await scan(url);
+    return { readAt: a.read_at || readAt, ok: true, ...linkFinding(a) };
   } catch (err) {
-    return { urls: new Set(), readAt, ok: false, error: err instanceof Error ? err.message : String(err) };
+    return { readAt, ok: false, flagged: false, finding: `could not be read: ${err instanceof Error ? err.message : String(err)}` };
   }
 }
 
@@ -176,14 +188,14 @@ export function urlUsable(b: Bought): string | null {
   return urlWarning(b.intent, b.fields) === 0 ? 'no safe/unsafe reading in the answer' : null;
 }
 
-/** The link verdict: the public feed first, then the miners. Pure. */
+/** The link verdict: Truvian's own lookup first, then the miners. Pure. */
 export function verdictUrl(ev: Evidence[], feed: Independent | null): Verdict {
   const usable = ev.filter((e) => e.usable);
   const warns = usable.filter((e) => urlWarning(e.intent, e.answer) > 0);
   const clears = usable.filter((e) => urlWarning(e.intent, e.answer) < 0);
   const minerLine = usable.map((e) => `${e.intent} from miner ${e.minerId}: ${urlWarning(e.intent, e.answer) > 0 ? 'warns' : 'no warning'}`);
-  if (feed?.ok && feed.finding.startsWith('listed')) {
-    return { label: 'Dangerous: a known phishing link', confidence: 'confident', why: [`${feed.name}: ${feed.finding} (read ${feed.readAt})`, ...minerLine, ...(clears.length ? [`${clears.length} bought answer(s) found no warning: the feed listing overrides them`] : [])] };
+  if (feed?.ok && /^(listed|flagged)/.test(feed.finding)) {
+    return { label: 'Dangerous: a known phishing or malware link', confidence: 'confident', why: [`${feed.name}: ${feed.finding} (read ${feed.readAt})`, ...minerLine, ...(clears.length ? [`${clears.length} bought answer(s) found no warning: the listing overrides them`] : [])] };
   }
   if (usable.length === 0) return { label: 'Unknown: no usable link check', confidence: 'unknown', why: ['no bought answer gave a reading', ...(feed ? [`${feed.name}: ${feed.finding}`] : [])] };
   if (warns.length && clears.length) return { label: 'Caution: checks disagree', confidence: 'disputed', why: minerLine };
@@ -232,7 +244,7 @@ export function verdictProduct(input: Extract<CheckInput, { kind: 'product' }>, 
 // ---------------------------------------------------------------- orchestration
 
 export interface CheckDeps {
-  readPhishFeed?: typeof readPhishFeed;
+  readLinkCheck?: (url: string) => Promise<LinkRead>;
   readStore?: typeof readStore;
   /** Pinned second opinion for FACT_CHECK_GENERAL: preferred miners, in order */
   factSecond?: string[];
@@ -260,13 +272,12 @@ export async function runCheck(input: CheckInput, buyer: Buyer, deps: CheckDeps 
     verdict = verdictClaim(evidence);
   } else if (input.kind === 'url') {
     const [feed, scan, safe] = await Promise.all([
-      (deps.readPhishFeed ?? readPhishFeed)(),
+      (deps.readLinkCheck ?? readLinkCheck)(input.url),
       buyer.ask(`${input.id}-scan`, 'url scan', 'URL_SCAN_VERDICT', { url: input.url }),
       buyer.ask(`${input.id}-safe`, 'url safe', 'URL_SAFE_GENERAL', { url: input.url }),
     ]);
     bought.push(scan, safe);
-    const listed = feed.urls.has(input.url);
-    const feedEv: Independent = { name: 'OpenPhish community feed', url: OPENPHISH_FEED, readAt: feed.readAt, ok: feed.ok, finding: feed.ok ? (listed ? 'listed as phishing' : `not listed (${feed.urls.size} URLs in the feed)`) : `could not be read: ${feed.error}` };
+    const feedEv: Independent = { name: LINK_CHECK_NAME, url: LINK_CHECK_URL, readAt: feed.readAt, ok: feed.ok, finding: feed.finding };
     independent.push(feedEv);
     evidence = bought.map((b) => evidenceFrom(b, urlUsable));
     verdict = verdictUrl(evidence, feedEv);
