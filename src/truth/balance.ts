@@ -15,6 +15,7 @@ import { createPublicClient, formatUnits, getAddress, http, isAddress, type Publ
 import { arbitrum, mainnet, polygon } from 'viem/chains';
 import { chainMeta, type RpcClient, type SupportedChain } from '../config/chains.js';
 import { TruthError, twoAgree } from './agree.js';
+import { exactInteger } from '../config/intParam.js';
 
 export { TruthError };
 
@@ -106,8 +107,9 @@ export function parseBalanceQuery(raw: Record<string, unknown>): BalanceQuery {
   if (!isAddress(address, { strict: false })) {
     throw new TruthError(400, 'INVALID_ADDRESS', 'address must be 0x followed by 40 hexadecimal characters');
   }
-  const blockRaw = String(raw.block ?? raw.blockno ?? '').trim();
-  if (!/^\d{1,15}$/.test(blockRaw)) {
+  // The node sends large numbers as floats ("2.1e+07"); exactInteger takes them only when they are whole.
+  const blockRaw = exactInteger(raw.block ?? raw.blockno, 15);
+  if (blockRaw === null) {
     throw new TruthError(400, 'INVALID_BLOCK', 'block must be a decimal block number');
   }
   return { chain, address: getAddress(address), block: BigInt(blockRaw) };

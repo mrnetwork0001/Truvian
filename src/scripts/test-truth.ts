@@ -46,6 +46,11 @@ async function rules() {
     && parseBalanceQuery({ chain: '42161', address: ADDR, block: '1' }).chain === 'arbitrum'
     && parseBalanceQuery({ chain: 'eip155:1', address: ADDR, block: '1' }).chain === 'ethereum');
   check('chain defaults to ethereum, as the intent does', parseBalanceQuery({ address: ADDR, block: '1' }).chain === 'ethereum');
+  // The node sends block 21000000 as "2.1e+07" and 73467314 as "7.3467314e+07" (24 Dec 2026).
+  check('block in the node\'s float form is read exactly', parseBalanceQuery({ address: ADDR, block: '2.1e+07' }).block === 21000000n
+    && parseBalanceQuery({ address: ADDR, block: '7.3467314e+07' }).block === 73467314n
+    && parseBalanceQuery({ address: ADDR, block: 21000000 }).block === 21000000n);
+  check('a fractional block is still refused', (() => { try { parseBalanceQuery({ address: ADDR, block: '2.15e+00' }); return false; } catch (e) { return e instanceof TruthError && e.code === 'INVALID_BLOCK'; } })());
   check('blockno is accepted as an alias of block', parseBalanceQuery({ address: ADDR, blockno: '7' }).block === 7n);
   check('an unserved chain is refused', code(() => parseBalanceQuery({ chain: 'base', address: ADDR, block: '1' })) === '400 CHAIN_UNSUPPORTED');
   check('a malformed address is refused', code(() => parseBalanceQuery({ address: '0x123', block: '1' })) === '400 INVALID_ADDRESS');

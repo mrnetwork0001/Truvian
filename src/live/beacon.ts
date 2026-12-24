@@ -14,6 +14,7 @@
  * same number for the same state, so one answering node is enough.
  */
 import { LiveInputError, LiveNotFoundError, LiveUpstreamError, TtlCache, getJson } from './common.js';
+import { exactInteger } from '../config/intParam.js';
 
 const NODES = ['https://ethereum-beacon-api.publicnode.com', 'https://lodestar-mainnet.chainsafe.io'];
 const GWEI_PER_ETH = 1_000_000_000;
@@ -21,8 +22,10 @@ const GWEI_PER_ETH = 1_000_000_000;
 export function parseValidator(raw: unknown): string {
   const v = String(raw ?? '').trim();
   if (!v) throw new LiveInputError('validator_index is required, e.g. 1000');
-  if (/^\d{1,10}$/.test(v)) {
-    const n = Number(v);
+  // The node sends large numbers as floats ("1.2e+06"); exactInteger takes them only when they are whole.
+  const whole = exactInteger(v, 10);
+  if (whole !== null) {
+    const n = Number(whole);
     if (n > 1_000_000_000) throw new LiveInputError('validator_index is out of range');
     return String(n);
   }

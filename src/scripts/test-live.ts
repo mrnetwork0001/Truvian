@@ -92,6 +92,8 @@ await test('IP addresses', () => {
 await test('validator ids', () => {
   assert.equal(parseValidator('1000'), '1000');
   assert.equal(parseValidator(42), '42');
+  assert.equal(parseValidator('1.234567e+06'), '1234567'); // the node's float form of a large index
+  assert.throws(() => parseValidator('1.5e+00'), LiveInputError);
   assert.equal(parseValidator('0x' + 'a'.repeat(96)), '0x' + 'a'.repeat(96));
   assert.throws(() => parseValidator('-1'), LiveInputError);
   assert.throws(() => parseValidator('abc'), LiveInputError);
