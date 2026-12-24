@@ -145,6 +145,8 @@ export interface UrlScanAnswer {
   sources_flagged: number;
   flags: ScanFlag[];
   observations: string[];
+  /** What the answer cannot show (sources not used or unreadable, what a host check misses); kept out of the answer so the answer is the verdict. */
+  limits: string[];
   dns: { resolves: boolean | null; addresses: string[]; cname: string[] };
   sources: ScanSource[];
   method: string;
@@ -315,14 +317,14 @@ export function evaluateUrlScan(t: ScanTarget, obs: ScanObservations, readAt: st
   const safe = flags.length === 0;
   const checkedNames = checkedSources.map((s) => s.name);
   const unread = sources.filter((s) => s.status === 'unavailable' || s.status === 'inconclusive');
-  const unreadSentence = unread.length ? ` Could not be used this time: ${unread.map((s) => `${s.name} (${s.value})`).join('; ')}.` : '';
-  const notCheckedSentence = ` Not checked: URLhaus (needs an abuse.ch Auth-Key), OpenPhish (its terms require consent for commercial use) and Google Safe Browsing (API key, non-commercial use only).`;
+  const limits: string[] = [];
+  if (unread.length) limits.push(`Could not be used this time: ${unread.map((s) => `${s.name} (${s.value})`).join('; ')}.`);
+  limits.push('Not checked: URLhaus (needs an abuse.ch Auth-Key), OpenPhish (its terms require consent for commercial use) and Google Safe Browsing (API key, non-commercial use only).');
   const userinfoSentence = t.userinfo ? ` The URL has a user-name part before "@"; a browser goes to ${t.host}, the host after it, which is what was checked.` : '';
   const resolveSentence = isDomain
     ? resolves === false ? ` ${t.host} does not resolve (NXDOMAIN at the unfiltered resolvers), so there is no site there to visit right now; that is a fact about the domain, not a threat finding.`
       : resolves === null ? ' The unfiltered resolvers did not give a usable answer for the host, so its addresses were not checked.' : ''
     : '';
-  const obsSentence = observations.length ? ` ${observations.join(' ')}` : '';
 
   let answer: string;
   let brief: string;
@@ -330,8 +332,8 @@ export function evaluateUrlScan(t: ScanTarget, obs: ScanObservations, readAt: st
     const notFlagged = checkedSources.filter((s) => s.status === 'not_flagged').map((s) => s.name);
     answer = `No, not safe to visit: ${t.url} is flagged by ${flags.length} of the ${plural(checkedSources.length, 'source')} checked. ${flags.map((f) => f.summary).join('; ')}.`
       + (notFlagged.length ? ` Not flagged by: ${joinAnd(notFlagged)}.` : '')
-      + `${userinfoSentence}${obsSentence}${unreadSentence}${notCheckedSentence}`
-      + ' A flag is that source\'s own block or listing of the host or URL, made from its threat data.';
+      + userinfoSentence;
+    limits.push('A flag is that source\'s own block or listing of the host or URL, made from its threat data.');
     const dnsFlags = flags.filter((f) => f.kind === 'protective_dns_block');
     if (dnsFlags.length === 2 && flags.length === 2) brief = 'Not safe: Quad9 and Cloudflare protective DNS block this domain';
     else if (dnsFlags.length === flags.length) brief = `Not safe: ${dnsFlags[0]!.source === 'quad9' ? 'Quad9' : 'Cloudflare'} protective DNS blocks this domain`;
@@ -339,9 +341,9 @@ export function evaluateUrlScan(t: ScanTarget, obs: ScanObservations, readAt: st
     else if (flags.length === 1 && flags[0]!.kind === 'phishing_domain') brief = 'Not safe: listed as an active phishing domain';
     else brief = `Not safe: flagged by ${plural(flags.length, 'source')} of ${checkedSources.length} checked`;
   } else {
-    answer = `Yes, safe to visit as far as these sources show: no listed threat found in ${joinAnd(checkedNames)} for ${t.url}.`
-      + `${resolveSentence}${userinfoSentence}${obsSentence}${unreadSentence}${notCheckedSentence}`
-      + ` The DNS and domain checks judge the host ${t.host}; a malicious page or file at another path on a legitimate host (a compromised site, or a test page on a site that also serves safe content) is caught only if that exact URL is on the Phishing.Database links list, so this is the absence of a listing, not a guarantee.`;
+    answer = `Yes, safe to visit: ${t.url} has no phishing or malware listing in the ${plural(checkedSources.length, 'source')} checked (${joinAnd(checkedNames)}).`
+      + `${resolveSentence}${userinfoSentence}`;
+    limits.push(`The DNS and domain checks judge the host ${t.host}; a bad page or file at another path on a legitimate host (a compromised site, or a test page on a site that also serves safe content) is caught only if that exact URL is on the Phishing.Database links list, so this is the absence of a listing, not a guarantee.`);
     brief = `Safe: no listed threat found in ${plural(checkedSources.length, 'source')} checked`;
   }
 
@@ -351,7 +353,7 @@ export function evaluateUrlScan(t: ScanTarget, obs: ScanObservations, readAt: st
 
   return {
     answer, brief: capBrief(brief), safe, url: t.url, input: t.input, host: t.host,
-    sources_checked: checkedSources.length, sources_flagged: flags.length, flags, observations,
+    sources_checked: checkedSources.length, sources_flagged: flags.length, flags, observations, limits,
     dns: { resolves, addresses: isDomain ? addresses : [], cname }, sources, method, read_at: readAt,
   };
 }

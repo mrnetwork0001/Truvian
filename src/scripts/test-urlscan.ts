@@ -81,6 +81,9 @@ function ev(url: string, obs: Partial<ScanObservations> = {}): UrlScanAnswer {
   return evaluateUrlScan(t, { dns: obs.dns ?? (t.host_type === 'domain' ? plainDns() : {}), feeds: obs.feeds ?? feeds() }, READ_AT);
 }
 
+/** The answer with the fields that carry what it leaves out (observations, limits). */
+const full = (a: UrlScanAnswer) => [a.answer, ...a.observations, ...a.limits].join(' ');
+
 function commonChecks(a: UrlScanAnswer, label: string) {
   assert.ok(a.answer.length > 60, `${label}: answer too short`);
   assert.ok(a.brief.length > 0 && a.brief.length <= 80, `${label}: brief length ${a.brief.length}`);
@@ -89,14 +92,16 @@ function commonChecks(a: UrlScanAnswer, label: string) {
   assert.ok(a.method.length > 100);
   assert.ok(a.answer.startsWith(a.safe ? 'Yes, safe to visit' : 'No, not safe to visit'), `${label}: verdict not first`);
   assert.ok(!/verified safe/i.test(a.answer), `${label}: says verified safe`);
-  if (a.safe) assert.ok(a.answer.includes('no listed threat found in'), `${label}: safe wording`);
+  if (a.safe) assert.ok(a.answer.includes('has no phishing or malware listing in the'), `${label}: safe wording`);
+  // The answer is the verdict: caveats live in limits, never in the answer text.
+  assert.ok(!/not a guarantee|Not checked:|Could not be used/.test(a.answer), `${label}: caveat in the answer`);
   assert.equal(a.safe, a.flags.length === 0);
   assert.equal(a.sources_flagged, a.flags.length);
   assert.equal(a.sources_checked, a.sources.filter((s) => s.status === 'flagged' || s.status === 'not_flagged').length);
   for (const s of a.sources) assert.ok(s.id && s.name && s.value && /^https:\/\//.test(s.url), `${label}: source ${s.id} incomplete`);
   // URLhaus, OpenPhish and Google Safe Browsing are always listed as not checked.
   assert.deepEqual(a.sources.filter((s) => s.status === 'not_checked').map((s) => s.id), ['urlhaus', 'openphish', 'google_safe_browsing']);
-  assert.ok(a.answer.includes('Not checked: URLhaus'));
+  assert.ok(a.limits.some((l) => l.startsWith('Not checked: URLhaus')));
 }
 
 // ---------------------------------------------------------------- input
@@ -183,8 +188,8 @@ await test('verdict: www.google.com and example.com question keys are safe with 
     assert.equal(a.safe, true);
     assert.equal(a.sources_checked, 6);
     assert.equal(a.brief, 'Safe: no listed threat found in 6 sources checked');
-    assert.ok(a.answer.startsWith(`Yes, safe to visit as far as these sources show: no listed threat found in Quad9 threat-blocking resolver (9.9.9.9), Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2), Phishing.Database ACTIVE phishing domains, Phishing.Database ACTIVE phishing links, Feodo Tracker botnet C2 IP blocklist and Spamhaus DROP IPv4 for ${url}.`));
-    assert.ok(a.answer.includes(`judge the host ${name}; a malicious page or file at another path on a legitimate host`));
+    assert.equal(a.answer, `Yes, safe to visit: ${url} has no phishing or malware listing in the 6 sources checked (Quad9 threat-blocking resolver (9.9.9.9), Cloudflare 1.1.1.1 for Families malware-blocking resolver (1.1.1.2), Phishing.Database ACTIVE phishing domains, Phishing.Database ACTIVE phishing links, Feodo Tracker botnet C2 IP blocklist and Spamhaus DROP IPv4).`);
+    assert.ok(a.limits.some((l) => l.includes(`judge the host ${name}; a bad page or file at another path on a legitimate host`)));
   }
 });
 
@@ -214,7 +219,7 @@ await test('verdict: a block whose unfiltered twin is unreadable is inconclusive
   commonChecks(a, 'inconclusive');
   assert.equal(a.safe, true);
   assert.deepEqual(a.sources.slice(0, 2).map((s) => s.status), ['inconclusive', 'inconclusive']);
-  assert.ok(a.answer.includes('Could not be used this time: Quad9 threat-blocking resolver (9.9.9.9) (inconclusive: dns.quad9.net answered NXDOMAIN, but'));
+  assert.ok(full(a).includes('Could not be used this time: Quad9 threat-blocking resolver (9.9.9.9) (inconclusive: dns.quad9.net answered NXDOMAIN, but'));
   assert.equal(a.dns.resolves, null);
 });
 
@@ -224,7 +229,7 @@ await test('verdict: a resolver error or SERVFAIL is unavailable and named', () 
   assert.equal(a.safe, true);
   assert.deepEqual(a.sources.slice(0, 2).map((s) => s.value), ['unavailable: HTTP 502', 'unavailable: answered SERVFAIL']);
   assert.equal(a.sources_checked, 4);
-  assert.ok(a.answer.includes('Could not be used this time: Quad9'));
+  assert.ok(full(a).includes('Could not be used this time: Quad9'));
 });
 
 // ---------------------------------------------------------------- lists
@@ -309,8 +314,8 @@ await test('failures: a failed list is named; every source failing is LiveUpstre
   const part = ev('https://example.com/', { feeds: feeds({ pd_domains: down('pd_domains', 'HTTP 500'), feodo: undefined }) });
   commonChecks(part, 'partial');
   assert.equal(part.sources_checked, 4);
-  assert.ok(part.answer.includes('Phishing.Database ACTIVE phishing domains (unavailable: HTTP 500)'));
-  assert.ok(part.answer.includes('Feodo Tracker botnet C2 IP blocklist (unavailable: feed was not read)'));
+  assert.ok(full(part).includes('Phishing.Database ACTIVE phishing domains (unavailable: HTTP 500)'));
+  assert.ok(full(part).includes('Feodo Tracker botnet C2 IP blocklist (unavailable: feed was not read)'));
   const allDown = { pd_domains: down('pd_domains'), pd_links: down('pd_links'), feodo: down('feodo'), spamhaus_drop_v4: down('spamhaus_drop_v4') };
   const err = { error: 'fetch failed' };
   assert.throws(() => ev('https://example.com/', { dns: { quad9: err, quad9_unfiltered: err, cloudflare_security: err, cloudflare: err }, feeds: allDown }), LiveUpstreamError);

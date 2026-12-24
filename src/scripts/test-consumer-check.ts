@@ -49,7 +49,7 @@ await t('links: a lookup flag is confident even when a miner says safe; no warni
 
 const answer = (safe: boolean): UrlScanAnswer => ({ answer: '', brief: '', safe, url: 'https://x.example/', input: 'x.example', host: 'x.example', sources_checked: 6, sources_flagged: safe ? 0 : 2,
   flags: safe ? [] : [{ source: 'quad9', name: 'Quad9 protective DNS', kind: 'protective_dns_block', summary: '', details: {} }, { source: 'cloudflare', name: 'Cloudflare protective DNS', kind: 'protective_dns_block', summary: '', details: {} }],
-  observations: [], dns: { resolves: true, addresses: [], cname: [] }, sources: [], method: '', read_at: '2026-12-24T00:00:00.000Z' });
+  observations: [], limits: [], dns: { resolves: true, addresses: [], cname: [] }, sources: [], method: '', read_at: '2026-12-24T00:00:00.000Z' });
 
 await t('link lookup (the 7068 code, run locally): a flag names its sources; no flag is "not flagged"; a failed read is not ok and never a flag', async () => {
   assert.deepEqual(linkFinding(answer(false)), { flagged: true, finding: 'flagged by Quad9 protective DNS, Cloudflare protective DNS (2 of 6 sources checked)' });
