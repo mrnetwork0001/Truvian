@@ -8,7 +8,7 @@ Telegraph Season II, Mission 07 Consumer Platform ([bounties#195](https://github
 
 - **API module:** [`src/consumerCheck/check.ts`](../src/consumerCheck/check.ts), with `runCheck(input, buyer)` for `{kind:"claim"|"url"|"product"}`.
   - **Claim:** `FACT_CHECK_GENERAL {claim}`, routed, plus one pinned second opinion (FactWire 7420, then LiveCert 4433).
-  - **Link:** `URL_SCAN_VERDICT {url}` and `URL_SAFE_GENERAL {url}`, routed, plus Truvian's own lookup in the [OpenPhish community feed](https://github.com/openphish/public_feed).
+  - **Link:** `URL_SCAN_VERDICT {url}` and `URL_SAFE_GENERAL {url}`, routed, plus Truvian's own link lookup: the code behind URL miner 7068, run locally and not bought. It checks Quad9 and Cloudflare protective DNS, the [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database) ACTIVE domain and link lists (MIT), Feodo Tracker and Spamhaus DROP ([`docs/cascade/url-verdict.md`](../docs/cascade/url-verdict.md)). Until 24 Dec 2026 this was the OpenPhish community feed, which was dropped because its terms require consent for commercial use; the 1 Dec runs below used OpenPhish.
   - **Product:** `PRODUCT_AUTHENTICITY_GENERAL {product}` and, for a Shopify listing with a price, `LIVE_SHELF_PRICE_GENERAL {product, store}` plus Truvian's own read of the store's product feed.
   - Intent names and params are the exact live ones (`GET /engine/v1/intents/<name>`, 1 Dec 2026). `MEDIA_AUTHENTICITY_CHECK_GENERAL` is live, but this version has no media input yet.
 - **Rules:** these are fixed rules, not a model.

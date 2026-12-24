@@ -16,7 +16,7 @@ Files:
 
 For Cascade, this is the "is this indicator known-bad" check an analyst or agent can run before touching an email sender, a login domain, an IP in a log or a CVE in a vendor advisory. It is a **membership test against published blocklists**, not a scan, not a reputation score and not a judgement of whether a particular organisation was affected.
 
-**Status (2026-12-23):** the code is in the working tree (`src/live/threat.ts`, untracked) and has **not been deployed**. The public route `https://truth.truvian.xyz/intel/threat/indicator` returned HTTP 404 when probed that day because it is not mounted on the production server yet. The live examples below were captured by calling the exported `threatIndicator` handler directly in Node.
+**Status (2026-12-24):** deployed. The route `https://truth.truvian.xyz/intel/threat/indicator` is served by `truvian-live` on the main server (HTTP 200 on 24 Dec), and miner 7056 serves it on Telegraph: registered 23 Dec, then updated the same day (block 12398973) to drop OpenPhish.
 
 ## What it does
 
