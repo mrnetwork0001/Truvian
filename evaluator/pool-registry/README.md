@@ -808,3 +808,23 @@ own reads of it. Closest prompt pair: 69%.
 The node's material check took 16 rows at upload: 9 admitted and 7 held for review, none
 rejected. Its reasons: whether a recent quarter's filing was public yet, and that a figure could
 not be confirmed from the question alone. 38 rows were waiting for the check.
+
+## Truth sources for two Telegraph Cascade intents, 25 Dec 2026
+
+Two more **truth sources** went up at about 05:25 UTC from the same wallet, each the miner's served
+YAML under a `truth-` slug, as for the ASX one:
+
+| Intent | File | Endpoint | Scored field | Body sha256 | State |
+|---|---|---|---|---|---|
+| `URL_SCAN_VERDICT` | [`truvian-url-verdict-truth-source.yaml`](../../telegraph/truth-sources/truvian-url-verdict-truth-source.yaml) | `truth.truvian.xyz/intel/url/verdict` | `safe` | `69b5bdbd…3f4f1694e` | admitted |
+| `GRID_POWER_PRICE_GENERAL` | [`truvian-grid-price-truth-source.yaml`](../../telegraph/truth-sources/truvian-grid-price-truth-source.yaml) | `truth.truvian.xyz/intel/grid/price` | `lmp_usd_per_mwh` | `0917aadc…318e0d24` | admitted |
+
+Read the way the node reads it, the URL source answers the intent's three public question keys as
+expected: safe for `https://www.google.com/` and `https://example.com/`, not safe for
+`http://malware.wicar.org/data/eicar.com` (Quad9 and Cloudflare protective DNS block the host). The
+grid source reads CAISO OASIS's published day-ahead LMP for the node and hour.
+
+Held back: a truth source for `THREAT_INTELLIGENCE_INDICATOR`. On the public key `185.220.101.4` (a Tor
+exit) our miner says not malicious, as none of its feeds lists it, while another team's miner says
+malicious from IPsum (two or more of its source blocklists) and a third says not flagged. A reference
+should not take a side on a contested key until our feeds settle it.

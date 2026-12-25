@@ -1,0 +1,182 @@
+version: "1"
+kind: miner
+slug: truth-truvian-grid-price
+protocol: generic
+name: Truvian grid power price truth source (CAISO day-ahead LMP from OASIS)
+base_url: https://truth.truvian.xyz/intel/grid
+description: >-
+  The CAISO day-ahead locational marginal price (LMP) at a pricing node or
+  zone for one hourly settlement interval, in US dollars per MWh, read from
+  the California ISO's own public market data API (OASIS, PRC_LMP, market
+  DAM) and returned exactly as CAISO publishes it: the total LMP, never a
+  computed or estimated price, with its energy, congestion, loss and
+  greenhouse gas parts. Takes a CAISO node ID (trading hubs such as
+  TH_NP15_GEN-APND, TH_SP15_GEN-APND and TH_ZP26_GEN-APND, the DLAPs
+  DLAP_PGAE-APND, DLAP_SCE-APND, DLAP_SDGE-APND and DLAP_VEA-APND, or any
+  resource node) or an everyday name for a hub or DLAP (NP15, SP15 hub,
+  ZP26, PG&E, SCE, SDG&E, VEA), and an interval start as an ISO 8601 date
+  and time (UTC unless an offset is given). The answer gives the interval in
+  UTC and Pacific time, the operating day and hour ending (hour 25 when
+  daylight saving ends) and the OASIS query it was read from. The scored
+  field is `lmp_usd_per_mwh`. Built for GRID_POWER_PRICE_GENERAL.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The node or zone may be at most 120 characters.
+    param: node_or_zone
+    property: length
+    value_num: 120
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /price
+    external_path: /price
+    method: GET
+    intents: [GRID_POWER_PRICE_GENERAL]
+    description: >-
+      GRID_POWER_PRICE_GENERAL. Pass ?node_or_zone= (a CAISO pricing node or
+      zone, e.g. TH_NP15_GEN-APND or NP15) and ?interval_start= (the start of
+      the hourly settlement interval, ISO 8601, e.g. 2026-01-15T20:00:00Z).
+      Returns lmp_usd_per_mwh (the CAISO day-ahead LMP, USD per MWh, as
+      published), node_or_zone (the CAISO node ID priced), market
+      (day-ahead), interval_start and interval_end (UTC), currency (USD), the
+      price components, the Pacific operating day and hour ending, and an
+      answer sentence. HTTP 400 for a missing or unreadable input (a date
+      without an hour included), 404 for a node CAISO does not price or an
+      interval with no published day-ahead price, 502 when OASIS could not
+      be read.
+    params:
+      query:
+        required:
+          - name: node_or_zone
+            type: string
+            intents: [GRID_POWER_PRICE_GENERAL]
+            description: >-
+              CAISO pricing node or zone, e.g. TH_NP15_GEN-APND, NP15, SP15
+              or DLAP_PGAE-APND.
+          - name: interval_start
+            type: string
+            intents: [GRID_POWER_PRICE_GENERAL]
+            description: >-
+              Start of the hourly settlement interval, ISO 8601, e.g.
+              2026-01-15T20:00:00Z (UTC unless an offset is given).
+
+input_schema:
+  type: object
+  properties:
+    node_or_zone:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: CAISO pricing node or zone, e.g. TH_NP15_GEN-APND or NP15.
+    interval_start:
+      type: string
+      minLength: 10
+      maxLength: 40
+      description: Start of the hourly settlement interval, ISO 8601 (UTC unless an offset is given).
+  required: [node_or_zone, interval_start]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The price, the node, the market, the interval in UTC and Pacific time, the components and the source.
+    brief:
+      type: string
+      maxLength: 80
+    lmp_usd_per_mwh:
+      type: number
+      description: CAISO day-ahead locational marginal price for the interval, US dollars per MWh, as published (LMP_TYPE LMP).
+    node_or_zone:
+      type: string
+      description: The CAISO node ID priced.
+    market:
+      type: string
+      description: Always day-ahead (CAISO DAM).
+    interval_start:
+      type: string
+      description: Start of the hourly settlement interval (UTC, ISO 8601).
+    currency:
+      type: string
+      description: USD.
+    interval_end:
+      type: string
+    iso:
+      type: string
+    market_run_id:
+      type: string
+    node_label:
+      type: [string, "null"]
+      description: Plain name of a trading hub or DLAP.
+    lmp_published:
+      type: string
+      description: The price exactly as written in CAISO's file.
+    components_usd_per_mwh:
+      type: object
+      description: Energy, congestion, loss and greenhouse gas parts of the LMP.
+    operating_date:
+      type: string
+      description: CAISO operating day (Pacific).
+    operating_hour_ending:
+      type: integer
+      description: CAISO hour ending, 1 to 24 (25 for the repeated hour when daylight saving ends).
+    pacific_interval:
+      type: string
+    interpretation:
+      type: array
+      items: { type: string }
+      description: How an everyday name, a time without a zone or a time inside an hour was read.
+    method:
+      type: string
+    sources:
+      type: array
+      items: { type: object }
+      description: The OASIS query read, with its URL.
+    source:
+      type: string
+    terms:
+      type: string
+    read_at:
+      type: string
+      description: When OASIS was read (UTC).
+  required: [answer, brief, lmp_usd_per_mwh, node_or_zone, market, interval_start, currency]
+
+intent_mapping:
+  GRID_POWER_PRICE_GENERAL:
+    endpoint: /price
+    input:
+      node_or_zone:
+        from: node_or_zone
+        how: The pricing node or zone as given, e.g. "TH_NP15_GEN-APND".
+      interval_start:
+        from: interval_start
+        how: The interval start as given, ISO 8601, e.g. "2026-01-15T20:00:00Z".
+    output:
+      lmp_usd_per_mwh: { path: lmp_usd_per_mwh }
+      node_or_zone: { path: node_or_zone }
+      market: { path: market }
+      interval_start: { path: interval_start }
+      currency: { path: currency }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - GRID_POWER_PRICE_GENERAL

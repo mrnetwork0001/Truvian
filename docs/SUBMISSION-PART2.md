@@ -87,7 +87,7 @@ node's validation queue (one queue for every miner on the network) held them at 
 - **Vulnerability triage (6477):** NVD's primary CVSS v3.1 score (then v3.0, then the CNA's), CISA KEV, FIRST EPSS, on the CVE miner's lookup.
 - **Email security:** DNS-over-HTTPS lookup of the requested record type (SPF as the SPF RR type, DMARC at `_dmarc`), with the SPF record, DMARC policy, MX hosts and DKIM keys in every answer; `lookup_ok` is DNS status NOERROR. Since 22 Dec a DKIM question is the TXT lookup at `<selector>._domainkey.<domain>` across 40 selectors mail services use: `lookup_ok` is true when one returns a public key (with or without `v=DKIM1`, which RFC 6376 makes optional), and each key is listed with its service (named from the CNAME target), type and size.
 
-## 2. Evaluation-pool material (1,275 rows, 27 batches, plus 10 truth sources)
+## 2. Evaluation-pool material (1,275 rows, 27 batches, plus 12 truth sources)
 
 All uploaded signed by `0x5Eff…3a50` with `src/scripts/upload-evalpool.ts`, admitted as attested. Row files stay local
 (git-ignored); the batch id is the sha256 of the uploaded body. Tables: `evaluator/pool-registry/README.md`.
