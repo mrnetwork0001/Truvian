@@ -267,7 +267,7 @@ export function parseIndicator(raw: unknown): ParsedIndicator {
 // Feed definitions
 // ---------------------------------------------------------------------------
 
-export type FeedId = 'feodo' | 'spamhaus_drop_v4' | 'spamhaus_drop_v6' | 'et_compromised' | 'cins' | 'blocklistde' | 'tor_exit' | 'sslbl_cert' | 'cisa_kev';
+export type FeedId = 'feodo' | 'spamhaus_drop_v4' | 'spamhaus_drop_v6' | 'et_compromised' | 'cins' | 'blocklistde' | 'ipsum' | 'tor_exit' | 'sslbl_cert' | 'cisa_kev';
 export type UnavailableFeedId = 'threatfox' | 'urlhaus' | 'malwarebazaar';
 
 interface FeedMeta {
@@ -307,6 +307,10 @@ const FEED_META: Record<FeedId, FeedMeta> = {
   blocklistde: {
     id: 'blocklistde', name: 'blocklist.de all', url: 'https://lists.blocklist.de/lists/all.txt', kind: 'ip', role: 'malicious', ttlMs: 30 * MIN, failTtlMs: FAIL_TTL_MS,
     lists: 'IPv4 addresses reported for attacks on SSH, mail, FTP, web and other services',
+  },
+  ipsum: {
+    id: 'ipsum', name: 'IPsum (on 2 or more of its blocklists)', url: 'https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt', kind: 'ip', role: 'malicious', ttlMs: 60 * MIN, failTtlMs: FAIL_TTL_MS,
+    lists: 'IPv4 addresses that appear on two or more of the 30+ public blocklists IPsum aggregates, with the number of lists (github.com/stamparm/ipsum, updated daily; The Unlicense for IPsum\'s own work, each source list keeps its own terms)',
   },
   tor_exit: {
     id: 'tor_exit', name: 'Tor exit list (dan.me.uk mirror)', url: 'https://www.dan.me.uk/torlist/?exit', kind: 'ip', role: 'anonymity', ttlMs: 40 * MIN, failTtlMs: 15 * MIN,
@@ -372,6 +376,8 @@ export interface DropRange { start: bigint; end: bigint; cidr: string; sblid: st
 export interface DropData { ranges: DropRange[]; copyright: string | null; terms: string | null; timestamp: number | null }
 
 export interface IpSetData { set: Set<string> }
+/** IPsum: each address on at least IPSUM_MIN_LISTS of its source blocklists, with how many; updated = the file's own "Last update" line. */
+export interface IpCountData { counts: Map<string, number>; updated: string | null; all: number }
 
 export interface SslblEntry { listed_at: string; reason: string }
 export interface SslblData { bySha1: Map<string, SslblEntry>; byActor: Map<string, Array<{ sha1: string; listed_at: string; reason: string }>> }
@@ -384,7 +390,7 @@ export interface KevData { byCve: Map<string, KevEntry>; catalogVersion: string 
 
 export interface FeedDataMap {
   feodo: FeodoData; spamhaus_drop_v4: DropData; spamhaus_drop_v6: DropData; et_compromised: IpSetData; cins: IpSetData;
-  blocklistde: IpSetData; tor_exit: IpSetData; sslbl_cert: SslblData; cisa_kev: KevData;
+  blocklistde: IpSetData; ipsum: IpCountData; tor_exit: IpSetData; sslbl_cert: SslblData; cisa_kev: KevData;
 }
 
 // ---------------------------------------------------------------------------
@@ -536,6 +542,29 @@ export function parseIpList(text: string): { data: IpSetData; entries: number } 
   return { data: { set }, entries: capEntries(set.size, 'IP list') };
 }
 
+/** IPsum counts an address once per source blocklist; 2 or more is the level its author recommends for blocking. */
+export const IPSUM_MIN_LISTS = 2;
+
+/** IPsum's ipsum.txt: "# Last update: …" header, then "IP<tab>number of blacklists" per line. Keeps addresses at IPSUM_MIN_LISTS or more. */
+export function parseIpsum(text: string): { data: IpCountData; entries: number } {
+  const counts = new Map<string, number>();
+  let updated: string | null = null;
+  let all = 0;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line.startsWith('#')) { const m = /^#\s*Last update:\s*(.+)$/i.exec(line); if (m) updated = m[1]!.trim(); continue; }
+    const [tok, n] = line.split(/\s+/);
+    const b = ipv4ToBytes(tok ?? '');
+    const c = Number(n);
+    if (!b || !Number.isInteger(c) || c < 1) continue;
+    all++;
+    if (c >= IPSUM_MIN_LISTS) counts.set(b.join('.'), c);
+  }
+  if (!all) throw new Error('IPsum returned 0 entries');
+  return { data: { counts, updated, all }, entries: capEntries(counts.size, 'IPsum') };
+}
+
 export function parseTorList(text: string): { data: IpSetData; entries: number } {
   const set = new Set<string>();
   for (const rawLine of text.split(/\r?\n/)) {
@@ -580,6 +609,7 @@ const LOADERS: { [K in FeedId]: () => Promise<Loaded> } = {
   et_compromised: async () => { const { text, lastModified } = await fetchText(FEED_META.et_compromised.url); const p = parseIpList(text); return { ...p, lastModified }; },
   cins: async () => { const { text, lastModified } = await fetchText(FEED_META.cins.url); const p = parseIpList(text); return { ...p, lastModified }; },
   blocklistde: async () => { const { text, lastModified } = await fetchText(FEED_META.blocklistde.url); const p = parseIpList(text); return { ...p, lastModified }; },
+  ipsum: async () => { const { text, lastModified } = await fetchText(FEED_META.ipsum.url); const p = parseIpsum(text); return { ...p, lastModified }; },
   tor_exit: async () => { const { text, lastModified } = await fetchText(FEED_META.tor_exit.url); const p = parseTorList(text); return { ...p, lastModified }; },
   sslbl_cert: async () => { const { text, lastModified } = await fetchText(FEED_META.sslbl_cert.url); const p = parseSslblCsv(text); return { ...p, lastModified }; },
   cisa_kev: async () => { const { text, lastModified } = await fetchText(FEED_META.cisa_kev.url); const p = parseKevJson(text); return { ...p, lastModified }; },
@@ -697,7 +727,7 @@ function unavailableFeedReport(id: UnavailableFeedId): FeedReport {
  */
 export function planFor(parsed: ParsedIndicator): { ids: FeedId[]; unavailable: UnavailableFeedId[]; tor: boolean; host?: true } {
   switch (parsed.type) {
-    case 'ipv4': return { ids: ['feodo', 'spamhaus_drop_v4', 'et_compromised', 'cins', 'blocklistde', 'tor_exit'], unavailable: ['threatfox'], tor: true };
+    case 'ipv4': return { ids: ['feodo', 'spamhaus_drop_v4', 'et_compromised', 'cins', 'blocklistde', 'ipsum', 'tor_exit'], unavailable: ['threatfox'], tor: true };
     case 'ipv6': return { ids: ['spamhaus_drop_v6', 'tor_exit'], unavailable: ['threatfox'], tor: true };
     case 'cidr': return { ids: [parsed.family === 6 ? 'spamhaus_drop_v6' : 'spamhaus_drop_v4'], unavailable: [], tor: false };
     case 'domain': return { ids: [], unavailable: ['urlhaus', 'threatfox'], tor: false, host: true };
@@ -843,6 +873,13 @@ export function evaluateThreat(
           record(p.id, true, 'listed', { feed: p.id, name: FEED_META[p.id].name, url: FEED_META[p.id].url, kind: p.kind, summary: p.summary(FEED_META[p.id].url), details: { ip } });
         } else record(p.id, false, s ? `not listed (${s.set.size} IPs)` : 'unavailable');
       }
+      // IPsum: an address on IPSUM_MIN_LISTS or more of the public blocklists it aggregates.
+      const ips = okSnap('ipsum');
+      const n = ips ? ips.data.counts.get(ip) : undefined;
+      if (n !== undefined) {
+        const summary = `IPsum (${FEED_META.ipsum.url}${ips!.data.updated ? `, updated ${ips!.data.updated}` : ''}) lists it on ${n} of the public blocklists it aggregates (it lists addresses on ${IPSUM_MIN_LISTS} or more)`;
+        record('ipsum', true, `listed: on ${n} blocklists`, { feed: 'ipsum', name: FEED_META.ipsum.name, url: FEED_META.ipsum.url, kind: 'aggregated_blocklists', summary, details: { ip, blocklists: n, updated: ips!.data.updated } });
+      } else record('ipsum', false, ips ? `not listed (${ips.data.counts.size} IPs on ${IPSUM_MIN_LISTS}+ lists)` : 'unavailable');
     }
 
     // Tor exit list: a fact, not a malicious listing.

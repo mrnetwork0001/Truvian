@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { LiveInputError, LiveUpstreamError } from '../live/common.js';
 import {
   actorLookupKeys, canonicalIPv6, evaluateThreat, feedSnapshot, normalizeActor, normalizeDomain, normalizeUrl,
-  parseCidr, parseDropJson, parseFeodoJson, parseIndicator, parseIpList, parseKevJson, parseSslblCsv, parseTorList, planFor, refang,
+  parseCidr, parseDropJson, parseFeodoJson, parseIndicator, parseIpList, parseIpsum, parseKevJson, parseSslblCsv, parseTorList, planFor, refang,
   threatIndicator,
   type FeedSnapshot, type IpSetData, type KevData, type ParsedIndicator, type SslblData, type ThreatAnswer,
 } from '../live/threat.js';
@@ -54,6 +54,7 @@ const DROP_V6_JSON = [
 const ET_TXT = '# compromised\n192.0.2.10\n192.0.2.11\n';
 const CINS_TXT = '192.0.2.20\n192.0.2.21\n';
 const BLDE_TXT = '# blocklist.de\n192.0.2.30\n192.0.2.31\n';
+const IPSUM_TXT = '# IPsum Threat Intelligence Feed\n#\n# Last update: Fri, 25 Dec 2026 03:00:05 +0100\n#\n# IP\tnumber of blacklists\n#\n192.0.2.50\t3\n192.0.2.51\t1\nnot-an-ip\t4\n';
 const TOR_TXT = '192.0.2.40\n192.0.2.41\n2001:0db8:0000:0000:0000:0000:0000:00aa\n';
 const PD_DOMAINS_TXT = ['phish.example.com', 'bad-parent.example', 'tenant1.vercel.app', 'dweb.link', 'sites.google.com', ''].join('\n');
 const PD_LINKS_TXT = [
@@ -109,6 +110,7 @@ function buildSnaps(overrides: Record<string, FeedSnapshot | undefined> = {}): R
     et_compromised: ok('et_compromised', parseIpList(ET_TXT)),
     cins: ok('cins', parseIpList(CINS_TXT)),
     blocklistde: ok('blocklistde', parseIpList(BLDE_TXT)),
+    ipsum: ok('ipsum', parseIpsum(IPSUM_TXT)),
     tor_exit: ok('tor_exit', parseTorList(TOR_TXT)),
     pd_domains: ok('pd_domains', parseDomainList(PD_DOMAINS_TXT)),
     pd_links: ok('pd_links', parseLinkList(PD_LINKS_TXT)),
@@ -300,19 +302,19 @@ await test('plan: domains and URLs use the host checks, with URLhaus and ThreatF
 
 // ---------------------------------------------------------------- IPv4 wording and rules
 
-await test('IPv4 not listed: false, five feeds checked, Tor exit false', () => {
+await test('IPv4 not listed: false, six feeds checked, Tor exit false', () => {
   const a = ev('192.0.2.200');
   commonChecks(a, 'not-listed');
   assert.equal(a.malicious, false);
   assert.equal(a.tor_exit, false);
-  assert.equal(a.feeds_checked, 5);
+  assert.equal(a.feeds_checked, 6);
   assert.equal(a.feeds_unavailable, 1, 'only ThreatFox is unavailable in the synthetic set');
-  assert.ok(a.answer.startsWith('192.0.2.200 is not reported as malicious in the 5 malicious-activity feeds checked'));
+  assert.ok(a.answer.startsWith('192.0.2.200 is not reported as malicious in the 6 malicious-activity feeds checked'));
   assert.ok(a.answer.includes('It is not a Tor exit node.'));
   assert.ok(a.answer.includes('Not checked: ThreatFox (abuse.ch)'));
   assert.ok(a.answer.includes('Not being listed is not a statement that the address is safe.'));
   assert.equal(a.listings.length, 0);
-  assert.ok(a.brief.includes('Not reported in 5 malicious feeds'));
+  assert.ok(a.brief.includes('Not reported in 6 malicious feeds'));
 });
 
 await test('IPv4 in Feodo Tracker: true with family, first seen and feed URL', () => {
@@ -323,11 +325,11 @@ await test('IPv4 in Feodo Tracker: true with family, first seen and feed URL', (
   assert.equal(a.listings[0]!.feed, 'feodo');
   assert.equal(a.listings[0]!.url, 'https://feodotracker.abuse.ch/downloads/ipblocklist.json');
   assert.equal((a.listings[0]!.details.entries as Array<{ malware: string }>)[0]!.malware, 'QakBot');
-  assert.ok(a.answer.includes('reported as malicious in 1 of the 5 malicious-activity feeds checked'));
+  assert.ok(a.answer.includes('reported as malicious in 1 of the 6 malicious-activity feeds checked'));
   assert.ok(a.answer.includes('https://feodotracker.abuse.ch/downloads/ipblocklist.json'));
   assert.ok(a.answer.includes('QakBot command-and-control server'));
   assert.ok(a.answer.includes('first seen 2026-01-02 03:04:05 UTC'));
-  assert.ok(a.answer.includes('The other 4 feeds checked did not list it'));
+  assert.ok(a.answer.includes('The other 5 feeds checked did not list it'));
   assert.ok(a.brief.startsWith('Malicious: Feodo lists it as QakBot C2'));
   const src = a.sources.find((s) => s.name.startsWith('Feodo'))!;
   assert.equal(src.status, 'listed');
@@ -374,13 +376,31 @@ await test('IPv4 in Emerging Threats, CINS and blocklist.de', () => {
   assert.ok(bl.brief.includes('blocklist.de'));
 });
 
+await test('IPsum: kept at 2 or more lists, with the update line', () => {
+  const p = parseIpsum(IPSUM_TXT);
+  assert.equal(p.entries, 1, 'only 192.0.2.50 is on 2 or more lists');
+  assert.equal(p.data.all, 2, 'two valid address lines, the bad token skipped');
+  assert.equal(p.data.counts.get('192.0.2.50'), 3);
+  assert.equal(p.data.counts.has('192.0.2.51'), false);
+  assert.equal(p.data.updated, 'Fri, 25 Dec 2026 03:00:05 +0100');
+  assert.throws(() => parseIpsum('# header only\n'), /0 entries/);
+  const a = ev('192.0.2.50');
+  assert.equal(a.malicious, true);
+  assert.equal(a.listings[0]!.feed, 'ipsum');
+  assert.equal(a.listings[0]!.details.blocklists, 3);
+  assert.ok(a.answer.includes('on 3 of the public blocklists it aggregates'));
+  const one = ev('192.0.2.51');
+  assert.equal(one.malicious, false, 'one list only is below the IPsum level used');
+  assert.ok(one.sources.some((x) => x.name.startsWith('IPsum') && x.status === 'not_listed'));
+});
+
 await test('Tor exit alone: fact reported, malicious stays false', () => {
   const a = ev('192.0.2.40');
   commonChecks(a, 'tor');
   assert.equal(a.malicious, false);
   assert.equal(a.tor_exit, true);
   assert.equal(a.listings.length, 0);
-  assert.ok(a.answer.includes('is not reported as malicious in the 5 malicious-activity feeds checked'));
+  assert.ok(a.answer.includes('is not reported as malicious in the 6 malicious-activity feeds checked'));
   assert.ok(a.answer.includes('It is also a Tor exit node'));
   assert.ok(a.answer.includes('anonymity infrastructure'));
   assert.ok(a.brief.includes('Tor exit'));
@@ -662,10 +682,10 @@ await test('one feed failing: listed as unavailable, counted down, never as not 
   const a = ev('203.0.113.10', { feodo: unavailableSnap('feodo', 'HTTP 503') });
   commonChecks(a, 'feodo-down');
   assert.equal(a.malicious, false);
-  assert.equal(a.feeds_checked, 4);
+  assert.equal(a.feeds_checked, 5);
   assert.equal(a.feeds_unavailable, 2);
   assert.ok(a.answer.includes('Feodo Tracker botnet C2 IP blocklist: HTTP 503'));
-  assert.ok(a.answer.includes('in the 4 malicious-activity feeds checked'));
+  assert.ok(a.answer.includes('in the 5 malicious-activity feeds checked'));
   const f = a.feeds.find((x) => x.id === 'feodo')!;
   assert.equal(f.status, 'unavailable');
   assert.equal(f.error, 'HTTP 503');
@@ -681,7 +701,7 @@ await test('Tor list unavailable: tor_exit is null and the answer says so', () =
   commonChecks(a, 'tor-down');
   assert.equal(a.malicious, false);
   assert.equal(a.tor_exit, null);
-  assert.equal(a.feeds_checked, 5);
+  assert.equal(a.feeds_checked, 6);
   assert.ok(a.answer.includes('The Tor exit list could not be read (HTTP 403 (the source allows one fetch every 30 minutes)), so Tor exit membership was not checked.'));
   assert.ok(a.brief.includes('Tor list unavailable'));
   const t = a.sources.find((x) => x.name.startsWith('Tor exit'))!;
@@ -694,7 +714,7 @@ await test('Tor list unavailable: tor_exit is null and the answer says so', () =
 await test('all applicable feeds failing: LiveUpstreamError', () => {
   assert.throws(() => ev('192.0.2.200', {
     spamhaus_drop_v4: unavailableSnap('spamhaus_drop_v4'), et_compromised: unavailableSnap('et_compromised'),
-    cins: unavailableSnap('cins'), blocklistde: unavailableSnap('blocklistde'), tor_exit: unavailableSnap('tor_exit'), feodo: unavailableSnap('feodo'),
+    cins: unavailableSnap('cins'), blocklistde: unavailableSnap('blocklistde'), ipsum: unavailableSnap('ipsum'), tor_exit: unavailableSnap('tor_exit'), feodo: unavailableSnap('feodo'),
   }), LiveUpstreamError);
   const dnsDown: Partial<Record<ResolverId, DnsResult>> = { quad9: { error: 'TimeoutError' }, quad9_unfiltered: { error: 'TimeoutError' }, cloudflare_security: { error: 'HTTP 500' }, cloudflare: { error: 'HTTP 500' } };
   assert.throws(() => ev('clean.example.org', { pd_domains: unavailableSnap('pd_domains', 'HTTP 500'), pd_links: unavailableSnap('pd_links', 'HTTP 500') }, dnsDown), LiveUpstreamError);
@@ -731,7 +751,7 @@ await test('synthetic snapshots are never confused with the live cache', () => {
   // evaluateThreat takes snapshots as an argument and touches no network or module cache.
   const before = buildSnaps();
   const a = evaluateThreat(parseIndicator('203.0.113.10'), before, READ_AT);
-  assert.equal(a.feeds_checked, 5);
+  assert.equal(a.feeds_checked, 6);
   assert.equal(a.feeds.find((f) => f.id === 'feodo')!.fetched_at, READ_AT);
 });
 

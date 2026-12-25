@@ -10,8 +10,9 @@ description: >-
   The indicator type is detected and checked against keyless blocklists
   downloaded on demand and cached in memory: Feodo Tracker botnet C2 IP
   blocklist, Spamhaus DROP IPv4 and IPv6 (CIDR ranges), Emerging Threats
-  compromised IPs, CINS Army, blocklist.de and the Tor exit list for IP
-  addresses (Tor exit membership is reported as a separate fact, not counted
+  compromised IPs, CINS Army, blocklist.de, IPsum (an address on two or
+  more of the 30+ public blocklists it aggregates) and the Tor exit list for
+  IP addresses (Tor exit membership is reported as a separate fact, not counted
   as malicious); for domains and URLs, two protective DNS resolvers, each
   compared with its unfiltered twin (Quad9 9.9.9.9 against 9.9.9.10, and
   Cloudflare's 1.1.1.2 malware-blocking resolver against 1.1.1.1; a block
