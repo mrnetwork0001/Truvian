@@ -1,0 +1,187 @@
+version: "1"
+kind: miner
+slug: truvian-asx-price
+protocol: generic
+name: Truvian ASX Share Price (median of four market data services)
+base_url: https://truth.truvian.xyz/intel/asx
+description: >-
+  The current share price of an ASX-listed company in Australian dollars: the
+  median of the latest price read live from four market data services, each
+  with its own feed: the ASX's own market data API (the one asx.com.au
+  company pages call), CNBC's quote service, TradingView's Australian
+  screener and Yahoo Finance's chart API. A service more than 1% from the
+  first-pass median is dropped and the median taken again. Quotes are delayed
+  about 20 minutes during trading; after the close the price is the closing
+  price, and the answer says which (trading, pre-open, closing auction or
+  closed, from the clock in Sydney and the ASX trading calendar, early closes
+  and public holidays included). A company name such as "Woolworths" is
+  resolved to its ASX code with TradingView's screener, then Yahoo Finance's
+  search. The scored field is `price_aud`; the answer lists every service's
+  own price, the previous close and the day's change. Built for
+  STOCK_PRICE_ASX_EQUITY. A second endpoint, /reaction, reads past closes
+  for a date (direct calls only).
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 15
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The ASX code or company name may be at most 80 characters.
+    param: ticker
+    property: length
+    value_num: 80
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /price
+    external_path: /price
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      STOCK_PRICE_ASX_EQUITY. Pass ?ticker= (an ASX code such as BHP, CBA,
+      CSL, NAB, WBC or WOW, written BHP, ASX:BHP or BHP.AX, or a company
+      name). Returns price_aud (median of the live market data services), the
+      company, each service's price, the previous close, the day's change, the
+      market status and an answer sentence. HTTP 400 for something that is not
+      a code or a name (and for the S&P/ASX 200 index, which is not a
+      company), 404 for a code no service quotes, 502 when no service
+      answered.
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              ASX code, e.g. BHP, or a company name.
+  - path: /reaction
+    external_path: /reaction
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Past closes, for a direct call (the intent's scored answer stays
+      /price). Pass ?ticker= and ?date=YYYY-MM-DD: the close on the first
+      ASX trading day on or after that date, the last close before it, the
+      move between them against the S&P/ASX 200 the same day, and, with
+      ?windows=1,5,20, the close that many trading days later. Closes come
+      from the CNBC and Yahoo Finance daily histories, which must agree within
+      0.5% (the answer says when only one reaches the date). A price move
+      around a date shows what the market did, not why. HTTP 400 without a
+      date, 404 when no trading day on or after it is in the histories yet.
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              ASX code, e.g. WOW, or a company name.
+          - name: date
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The day to read, YYYY-MM-DD (Sydney date), e.g. 2026-12-14.
+        optional:
+          - name: windows
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Trading days after the date to read closes for, e.g. 1,5,20.
+
+input_schema:
+  type: object
+  properties:
+    ticker:
+      type: string
+      minLength: 1
+      maxLength: 80
+      description: ASX code, e.g. BHP, or a company name.
+  required: [ticker]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The price, how it was formed and every market data service read.
+    brief:
+      type: string
+    ticker:
+      type: string
+      description: The ASX code quoted.
+    asx_code:
+      type: string
+    company:
+      type: [string, "null"]
+    price_aud:
+      type: number
+      description: Latest price, Australian dollars (median of the market data services).
+    last_price:
+      type: number
+      description: Same as price_aud.
+    currency:
+      type: string
+    previous_close_aud:
+      type: [number, "null"]
+      description: Previous close, where at least two services agree on it within 0.2%.
+    day_change_pct:
+      type: [number, "null"]
+    market_status:
+      type: string
+      description: open, pre-open, closing or closed (Sydney time, ASX trading calendar).
+    market_status_note:
+      type: string
+    as_of:
+      type: [string, "null"]
+      description: Time of the latest trade a service reports (UTC).
+    delay:
+      type: string
+    method:
+      type: string
+    resolved_from:
+      type: [string, "null"]
+      description: How a company name was resolved to its ASX code, when a name was asked.
+    sources:
+      type: array
+      description: Each market data service's own price.
+    dropped:
+      type: array
+      description: Services left out as more than 1% from the others.
+    missed:
+      type: array
+      description: Services that did not answer, with the reason.
+    source:
+      type: string
+    read_at:
+      type: string
+      description: When the services were read (UTC).
+  required: [answer, brief, ticker, price_aud]
+
+intent_mapping:
+  STOCK_PRICE_ASX_EQUITY:
+    endpoint: /price
+    input:
+      ticker:
+        from: ticker
+        how: The ASX code as given, e.g. "BHP".
+    output:
+      price_aud: { path: price_aud }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - STOCK_PRICE_ASX_EQUITY

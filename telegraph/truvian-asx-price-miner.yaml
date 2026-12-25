@@ -18,7 +18,8 @@ description: >-
   resolved to its ASX code with TradingView's screener, then Yahoo Finance's
   search. The scored field is `price_aud`; the answer lists every service's
   own price, the previous close and the day's change. Built for
-  STOCK_PRICE_ASX_EQUITY.
+  STOCK_PRICE_ASX_EQUITY. A second endpoint, /reaction, reads past closes
+  for a date (direct calls only).
 
 docs:
   repository: https://github.com/mrnetwork0001/Truvian
@@ -65,6 +66,39 @@ endpoints:
             intents: [STOCK_PRICE_ASX_EQUITY]
             description: >-
               ASX code, e.g. BHP, or a company name.
+  - path: /reaction
+    external_path: /reaction
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Past closes, for a direct call (the intent's scored answer stays
+      /price). Pass ?ticker= and ?date=YYYY-MM-DD: the close on the first
+      ASX trading day on or after that date, the last close before it, the
+      move between them against the S&P/ASX 200 the same day, and, with
+      ?windows=1,5,20, the close that many trading days later. Closes come
+      from the CNBC and Yahoo Finance daily histories, which must agree within
+      0.5% (the answer says when only one reaches the date). A price move
+      around a date shows what the market did, not why. HTTP 400 without a
+      date, 404 when no trading day on or after it is in the histories yet.
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              ASX code, e.g. WOW, or a company name.
+          - name: date
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The day to read, YYYY-MM-DD (Sydney date), e.g. 2026-12-14.
+        optional:
+          - name: windows
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Trading days after the date to read closes for, e.g. 1,5,20.
 
 input_schema:
   type: object
