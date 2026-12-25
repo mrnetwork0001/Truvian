@@ -219,3 +219,8 @@ Christmas, and 7052 said so.
 | `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Woolworths Group (ASX:WOW) ASX announcements`, `period=2026-12-01 to 2026-12-24` | 6479 truvian-filings | `filing_count: 10`, 3 price-sensitive (cyber incident updates of 8, 14 and 16 Dec), each with its ASX PDF link | $0.01 | `0xfde2ea0f8b18e40ace06ce613709e7447418f94d112fd81884092ca50c8defa1` |
 | `telegraph_ask_miner` | NEWS_HEADLINES_GENERAL, `topic=ASX retail shares` | 7065 truvian-news-headlines | 10 headlines from the past 24 hours (71 items, 8 outlets) | $0.01 | `0x86210d519b1a3f9f6f06c5b0ce9b22311f966f311860bfb7df0acd6ce1118dfc` |
 | `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_SP15_GEN-APND`, `interval_start=2026-12-22T03:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 40.1053` (energy 49.2474, congestion −5.89669, losses −3.2454), CAISO OASIS day-ahead | $0.01 | `0xa717a06cbd66828fa66817576d3279922fc321f8244dbf11a4ed925425c7398d` |
+| `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=185.220.101.4` (a public question key; how other teams answer it) | 6719 osuwon-threat (another team) | `malicious: true`: on 2 or more of IPsum's source blocklists, and a Tor exit | $0.01 | `0x6a814be05cd3dfe52a6fb63fa27828496883e5d39a3c621a7c7187027e5c04c1` |
+| `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=185.220.101.4` (same comparison) | 6790 praman-threat-intel (another team) | `malicious: false`, not flagged in its 4 feeds | $0.01 | `0x641b287fdfb7b579e3ba5cec128c018dac005acf28ac3518fc6d2730ce2527ed` |
+
+Our 7056 answers `false` for this key (a Tor exit, listed by none of its malicious-activity feeds), so the
+network splits on it. IPsum is the difference; we have not added it yet.
