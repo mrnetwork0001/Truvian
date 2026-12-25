@@ -221,6 +221,11 @@ Christmas, and 7052 said so.
 | `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_SP15_GEN-APND`, `interval_start=2026-12-22T03:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 40.1053` (energy 49.2474, congestion −5.89669, losses −3.2454), CAISO OASIS day-ahead | $0.01 | `0xa717a06cbd66828fa66817576d3279922fc321f8244dbf11a4ed925425c7398d` |
 | `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=185.220.101.4` (a public question key; how other teams answer it) | 6719 osuwon-threat (another team) | `malicious: true`: on 2 or more of IPsum's source blocklists, and a Tor exit | $0.01 | `0x6a814be05cd3dfe52a6fb63fa27828496883e5d39a3c621a7c7187027e5c04c1` |
 | `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=185.220.101.4` (same comparison) | 6790 praman-threat-intel (another team) | `malicious: false`, not flagged in its 4 feeds | $0.01 | `0x641b287fdfb7b579e3ba5cec128c018dac005acf28ac3518fc6d2730ce2527ed` |
+| `telegraph_ask_miner` | `/research` (GET), `question=Where did customer spending go after the December 2026 Woolworths cyber attack?` (the question its author suggested in the Telegraph Cascade thread) | 7083 Spillway (another team) | A sourced answer: lost Woolworths sales put at about $180m, a Coles gain estimated, an Inghams EBIT estimate, and its unknowns listed. A POST with a JSON body was refused ("question is required"), not billed | $0.01 | `0x1f0f434f7263e01f88958460ca9fc26d8578e37a41e12ad09c57d82406ae912f` |
+| `telegraph_ask_miner` | `/reaction` (GET, the past-closes endpoint declared on 25 Dec), `ticker=WOW`, `date=2026-12-08`, `windows=1,5` | 7052 truvian-asx-price | A$40.68 on 8 Dec, −2.49% from A$41.72 on 7 Dec; −5.99% after 1 trading day, −9.92% after 5 (market-adjusted −2.42%, −5.36%, −6.60%); CNBC and Yahoo Finance agree | $0.01 | `0x987eacaddae0493078c81f1861af8888a07523c5e19e8490c7cfc75022e3fff0` |
 
 Our 7056 answers `false` for this key (a Tor exit, listed by none of its malicious-activity feeds), so the
 network splits on it. IPsum is the difference; we have not added it yet.
+
+Later on 25 December, updateMiner (tx `0xa26286bb…`) added IPsum to 7056 as a sixth IPv4 feed, so 7056 now answers `true`
+for this key. The same day 7052 declared `/reaction`. It was re-approved 5 of 5 at 06:53 UTC, and the WOW call above was made through it.
