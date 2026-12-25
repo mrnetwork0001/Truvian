@@ -193,3 +193,28 @@ Two asks to 7022 were refused before any payment:
   on Arbitrum earlier that day included. Fixed the same hour (commit `37efb0b`, `src/config/intParam.ts`:
   scientific notation accepted only when it is a whole number exactly); the same ask then answered, above.
   The validator index of 7021 had the same fault for indexes of a million or more and is fixed too.
+
+Three more paid asks on 24 December, at about 12:00 UTC, as direct endpoint calls to another team's
+miner (Osuwon's 7039, its `/footing` endpoint; the node refuses `organisation` and `depth` as params
+of DNS_RECORD_LOOKUP_GENERAL, so these went as direct calls):
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | `/footing`, `organisation=Optus` | 7039 osuwon-footing (another team) | not in its dataset of 40 Australian organisations | $0.01 | `0x7fc1f6cc74a23b4a779fc5db9016a9dd008444300dba9ee432259d434e6d8313` |
+| `telegraph_ask_miner` | `/footing`, `organisation=Yotpo` | 7039 osuwon-footing (another team) | not in its dataset | $0.01 | `0x5319db8630839e6e6b14cf28c8981d8d1e2cd12d57df8c979b9879901b91fee3` |
+| `telegraph_ask_miner` | `/footing`, `organisation=Woolworths Group`, `depth=2` (12:02 UTC) | 7039 osuwon-footing (another team) | recognised (LEI QNWEWQBS7HP85QHXQL92); Endeavour Group relies on it; RELEX Solutions, Pine Labs, KNAPP, Inghams and Google Cloud sell to it; effect "unknown" throughout | $0.01 | `0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d` |
+
+## 25 December 2026 (epoch 271)
+
+Seventh UTC date: one ask to each Telegraph Cascade miner, the three that went active late on 24 December
+(7056, 7064, 7068) included, all on the Woolworths incident or ASX names around it. ASX was closed for
+Christmas, and 7052 said so.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=CVE-2024-3400` | 7056 truvian-threat-intel | `malicious: true`: in CISA KEV (catalog 2026.12.23), added 2024-04-12, PAN-OS, known ransomware use | $0.01 | `0x1894e3a1c4817c5c4952bf45ebae6ec32ff9f6e6ec61a87d54c69cdf323ddd34` |
+| `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=https://www.woolworths.com.au/` | 7068 truvian-url-verdict | `safe: true`, 6 sources checked, none flagged; caveats in `limits`, not in the answer | $0.01 | `0xd4d3a5224f7e9232d7d4c32a0b052e032fde1f15cfce1e400dfbe04dd98e3a04` |
+| `telegraph_ask_miner` | NEWS_SEARCH_GENERAL, `query=Woolworths data breach` | 7064 truvian-news-search | `result_count: 5` of 43 items from 38 outlets in the past 7 days, 6 feeds | $0.01 | `0xedc12f9bb284c59b392a98c92f8eaf7e73675a70c49cfdb87112e4a2895c2e13` |
+| `telegraph_ask_miner` | STOCK_PRICE_ASX_EQUITY, `ticker=EDV` | 7052 truvian-asx-price | `price_aud: 3.18` (24 Dec close), 4 services agree; "the ASX is closed for a public holiday" | $0.01 | `0x9f746eee2fe1399328a8ac4c9fb7cd11391c2a1fe3b0454379002ad124e0ce53` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Woolworths Group (ASX:WOW) ASX announcements`, `period=2026-12-01 to 2026-12-24` | 6479 truvian-filings | `filing_count: 10`, 3 price-sensitive (cyber incident updates of 8, 14 and 16 Dec), each with its ASX PDF link | $0.01 | `0xfde2ea0f8b18e40ace06ce613709e7447418f94d112fd81884092ca50c8defa1` |
+| `telegraph_ask_miner` | NEWS_HEADLINES_GENERAL, `topic=ASX retail shares` | 7065 truvian-news-headlines | 10 headlines from the past 24 hours (71 items, 8 outlets) | $0.01 | `0x86210d519b1a3f9f6f06c5b0ce9b22311f966f311860bfb7df0acd6ce1118dfc` |
