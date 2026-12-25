@@ -42,7 +42,7 @@ Everything below was done between 17 and 22 December 2026. Status lines say what
 | 7056 | `truvian-threat-intel` | `THREAT_INTELLIGENCE_INDICATOR` | `src/live/threat.ts` | `telegraph/truvian-threat-intel-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-threat-intel-miner-22df490804b0.yaml` since the 23 Dec updateMiner that dropped OpenPhish, tx `0x269127cbd3e2cce8ffa9f036a275b51483ee7f2094f22004e8474b098d938390`; first registered with `…-b54914b4fb3f.yaml`) | `0x62e70358017815414a99e937787c37993ae0f4e025350d9f2e4e20cb6ebf2078` | active, 24 Dec (approved 4 of 4) |
 | 7064 | `truvian-news-search` | `NEWS_SEARCH_GENERAL` | `src/live/news.ts` | `telegraph/truvian-news-search-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-news-search-miner-ba1853e778aa.yaml`) | `0xef0096abf66944ebf3e59021e82a7cde4936315ba7316f99e402185dfe6c3315` | active, 24 Dec (approved 4 of 5 graded) |
 | 7065 | `truvian-news-headlines` | `NEWS_HEADLINES_GENERAL` | `src/live/news.ts` | `telegraph/truvian-news-headlines-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-news-headlines-miner-ae8a0351aca3.yaml`) | `0x4c6e24970cec9b2dcfb9e6d95698717cf8730882aad97fc13613396d111c1654` | active; validated 3/5 (24 Dec) |
-| 7067 | `truvian-grid-price` | `GRID_POWER_PRICE_GENERAL` | `src/live/grid.ts` | `telegraph/truvian-grid-price-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-grid-price-miner-b6a88752810a.yaml`) | `0xa38dc39e953403e1f2d44bc359b30a22a1490889308a5655bd22ad76bf7fbb3c` | registered 23 Dec; queued for validation |
+| 7067 | `truvian-grid-price` | `GRID_POWER_PRICE_GENERAL` | `src/live/grid.ts` | `telegraph/truvian-grid-price-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-grid-price-miner-b6a88752810a.yaml`) | `0xa38dc39e953403e1f2d44bc359b30a22a1490889308a5655bd22ad76bf7fbb3c` | active, 25 Dec (inconclusive: the node could not validate it within 24 h, cause "adapter"; routable) |
 | 7068 | `truvian-url-verdict` | `URL_SCAN_VERDICT` | `src/live/urlscan.ts` | `telegraph/truvian-url-verdict-miner.yaml` (served at `truth.truvian.xyz/intel/yaml/truvian-url-verdict-miner-21af20c4e792.yaml`; first registered with `…-0ae3ceb17f0a.yaml`) | `0x5d068204c92b130921373a7cd44e493c3bde41aa30352a4e0eae84a88a2827bc` | active, 24 Dec: approved 1 of 1 graded at 19:38 UTC after the resubmission (tx `0x66845df7…`); first submission rejected 0 of 1 that morning, before the answer text was cut to the verdict |
 
 Each miner runs as systemd unit `truvian-<name>`, proxied by `truth.truvian.xyz/<name>/`. Since 21 Dec 2026 they run on
@@ -222,8 +222,8 @@ but not registered: 15/15 on the first captured public batch, 11/15 on the secon
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
 
 Claude Code 2.1.337 with `@telegraphprotocol/telegraph-protocol-mcp` 2.4.2 (key mode, escrow, caps $0.30/ask and
-$3/day). Sixty-three paid asks with receipts on seven UTC dates: 18 Dec (epoch 217, 5), 19 Dec (225, 5), 20 Dec (234, 6),
-22 Dec (251, 10), 23 Dec (253, 10), 24 Dec (265, 21) and 25 Dec (271, 6), with new inputs on every date, covering every Part 2 miner
+$3/day). Sixty-four paid asks with receipts on seven UTC dates: 18 Dec (epoch 217, 5), 19 Dec (225, 5), 20 Dec (234, 6),
+22 Dec (251, 10), 23 Dec (253, 10), 24 Dec (265, 21) and 25 Dec (271, 7), with new inputs on every date, covering every Part 2 miner
 active on its date (the sixteen that went active on 23 and 24 Dec all answered on 24 Dec, and every Telegraph Cascade miner answered again on 25 Dec), plus seven asks to other
 teams' miners (two ranked, two to compare URL answers, three to Osuwon's supplier-links miner 7039). Five refused asks (GB VAT unsupported; the macro schema accepts
 only `unemployment rate`; "Norwegian" not read as a jurisdiction, fixed by 22 Dec; on 24 Dec an unsupported chain, and a block number the node sent

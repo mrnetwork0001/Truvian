@@ -207,7 +207,7 @@ of DNS_RECORD_LOOKUP_GENERAL, so these went as direct calls):
 ## 25 December 2026 (epoch 271)
 
 Seventh UTC date: one ask to each Telegraph Cascade miner, the three that went active late on 24 December
-(7056, 7064, 7068) included, all on the Woolworths incident or ASX names around it. ASX was closed for
+(7056, 7064, 7068) and 7067, active since 23:18 UTC, included, all on the Woolworths incident or ASX names around it. ASX was closed for
 Christmas, and 7052 said so.
 
 | Tool | Request | Miner | Result | Cost | Receipt |
@@ -218,3 +218,4 @@ Christmas, and 7052 said so.
 | `telegraph_ask_miner` | STOCK_PRICE_ASX_EQUITY, `ticker=EDV` | 7052 truvian-asx-price | `price_aud: 3.18` (24 Dec close), 4 services agree; "the ASX is closed for a public holiday" | $0.01 | `0x9f746eee2fe1399328a8ac4c9fb7cd11391c2a1fe3b0454379002ad124e0ce53` |
 | `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Woolworths Group (ASX:WOW) ASX announcements`, `period=2026-12-01 to 2026-12-24` | 6479 truvian-filings | `filing_count: 10`, 3 price-sensitive (cyber incident updates of 8, 14 and 16 Dec), each with its ASX PDF link | $0.01 | `0xfde2ea0f8b18e40ace06ce613709e7447418f94d112fd81884092ca50c8defa1` |
 | `telegraph_ask_miner` | NEWS_HEADLINES_GENERAL, `topic=ASX retail shares` | 7065 truvian-news-headlines | 10 headlines from the past 24 hours (71 items, 8 outlets) | $0.01 | `0x86210d519b1a3f9f6f06c5b0ce9b22311f966f311860bfb7df0acd6ce1118dfc` |
+| `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_SP15_GEN-APND`, `interval_start=2026-12-22T03:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 40.1053` (energy 49.2474, congestion −5.89669, losses −3.2454), CAISO OASIS day-ahead | $0.01 | `0xa717a06cbd66828fa66817576d3279922fc321f8244dbf11a4ed925425c7398d` |
