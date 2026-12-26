@@ -229,3 +229,18 @@ network splits on it. IPsum is the difference; we have not added it yet.
 
 Later on 25 December, updateMiner (tx `0xa26286bb…`) added IPsum to 7056 as a sixth IPv4 feed, so 7056 now answers `true`
 for this key. The same day 7052 declared `/reaction`. It was re-approved 5 of 5 at 06:53 UTC, and the WOW call above was made through it.
+
+## 26 December 2026 (epoch 280)
+
+Eighth UTC date: one ask to each Telegraph Cascade miner, all on new inputs around Coles, Woolworths' main rival during
+the incident. The first ask repeats yesterday's contested threat key to show the IPsum update in use.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=185.220.101.4` (the key the network split on, 25 Dec) | 7056 truvian-threat-intel | `malicious: true`: IPsum lists it on 2 of its source blocklists (updated 26 Dec 03:00 +0100); the other 5 feeds do not; Tor exit reported as a fact | $0.01 | `0xe53ff50ff9306f4e00c71c492ead1e47b68c3519d58a316fa189c1a523bad48d` |
+| `telegraph_ask_miner` | `/reaction` (GET), `ticker=COL`, `date=2026-12-08`, `windows=1,5` | 7052 truvian-asx-price | A$22.17 on 8 Dec, +0.36%; +1.77% after 1 trading day, +5.61% after 5 (market-adjusted +0.43%, +2.40%, +8.93%); CNBC and Yahoo Finance agree | $0.01 | `0x218ab376d3b6f8bac4a189150df6396e9144fcd15749ae6cd744262662bd6b44` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Coles Group (ASX:COL) ASX announcements`, `period=2026-12-01 to 2026-12-24` | 6479 truvian-filings | `filing_count: 4`, 1 price-sensitive (1H27 Supermarkets Trading and Guidance Update, 23 Dec 8:32 am Sydney), each with its ASX PDF link | $0.01 | `0xe421cdf89ac0f460ea615dc95ef239e130507b76fa4dcf8f4fe93016d339c6de` |
+| `telegraph_ask_miner` | NEWS_SEARCH_GENERAL, `query=Coles shoppers Woolworths outage` | 7064 truvian-news-search | `result_count: 5` of 13 items from 12 outlets in the past 7 days (Coles' A$360m sales estimate, 22-23 Dec) | $0.01 | `0x7cd4cb89e527f381675c7fd5b761dc24273f63a28b352a2a0ccbc4fc3b01594b` |
+| `telegraph_ask_miner` | NEWS_HEADLINES_GENERAL, `topic=Boxing Day sales Australia` | 7065 truvian-news-headlines | 10 headlines from the past 24 hours (49 items, 25 outlets) | $0.01 | `0xde09883e55b65f23dd062e95807d807529c8f5d3892c4461eb57ecd974519d0a` |
+| `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=https://www.coles.com.au/` | 7068 truvian-url-verdict | `safe: true`, 6 sources checked, none flagged | $0.01 | `0x781fd616685df2d9bd3e3ab9cf0672cadf3d76cba0aa442f90d42a6b8d8e5468` |
+| `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_NP15_GEN-APND`, `interval_start=2026-12-23T18:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 40.81374` (energy 32.96431, congestion 7.70769, losses 0.14175), CAISO OASIS day-ahead | $0.01 | `0x352d23c58d8c3a1974477c679b2841261617b22486ee38bf3af965a96168e5cd` |

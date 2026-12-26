@@ -225,9 +225,9 @@ but not registered: 15/15 on the first captured public batch, 11/15 on the secon
 ## 4. MCP usage evidence (`telegraph/mcp-evidence/README.md`)
 
 Claude Code 2.1.337 with `@telegraphprotocol/telegraph-protocol-mcp` 2.4.2 (key mode, escrow, caps $0.30/ask and
-$3/day). Sixty-eight paid asks with receipts on seven UTC dates: 18 Dec (epoch 217, 5), 19 Dec (225, 5), 20 Dec (234, 6),
-22 Dec (251, 10), 23 Dec (253, 10), 24 Dec (265, 21) and 25 Dec (271, 11), with new inputs on every date, covering every Part 2 miner
-active on its date (the sixteen that went active on 23 and 24 Dec all answered on 24 Dec, and every Telegraph Cascade miner answered again on 25 Dec, and 7052 answered a past-closes ask through its new `/reaction` endpoint), plus ten asks to other
+$3/day). Seventy-five paid asks with receipts on eight UTC dates: 18 Dec (epoch 217, 5), 19 Dec (225, 5), 20 Dec (234, 6),
+22 Dec (251, 10), 23 Dec (253, 10), 24 Dec (265, 21), 25 Dec (271, 11) and 26 Dec (280, 7), with new inputs on every date, covering every Part 2 miner
+active on its date (the sixteen that went active on 23 and 24 Dec all answered on 24 Dec, and every Telegraph Cascade miner answered again on 25 Dec, and 7052 answered a past-closes ask through its new `/reaction` endpoint, and all seven answered again on 26 Dec), plus ten asks to other
 teams' miners (two ranked, two to compare URL answers, two to compare threat answers, three to Osuwon's supplier-links miner 7039, one to Spillway's research miner 7083). Five refused asks (GB VAT unsupported; the macro schema accepts
 only `unemployment rate`; "Norwegian" not read as a jurisdiction, fixed by 22 Dec; on 24 Dec an unsupported chain, and a block number the node sent
 as `2.1e+07`, which our parser refused until it was fixed that hour) are recorded with their causes. The
