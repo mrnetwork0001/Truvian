@@ -245,3 +245,15 @@ the incident. The first ask repeats yesterday's contested threat key to show the
 | `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=https://www.coles.com.au/` | 7068 truvian-url-verdict | `safe: true`, 6 sources checked, none flagged | $0.01 | `0x781fd616685df2d9bd3e3ab9cf0672cadf3d76cba0aa442f90d42a6b8d8e5468` |
 | `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_NP15_GEN-APND`, `interval_start=2026-12-23T18:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 40.81374` (energy 32.96431, congestion 7.70769, losses 0.14175), CAISO OASIS day-ahead | $0.01 | `0x352d23c58d8c3a1974477c679b2841261617b22486ee38bf3af965a96168e5cd` |
 | `telegraph_ask_miner` | `/research` (POST, JSON body), `question=How did Coles' sales change during the December 2026 Woolworths cyber attack?` (a retest its author asked for after fixing JSON bodies) | 7083 Spillway (another team) | POST now accepted. The answer gives "1 confirmed, 3 estimated" and labels each figure with who made it (Coles' A$360m estimate, Woolworths' A$180m from its 14 Dec notice), and lists its unknowns | $0.01 | `0xdbd46e66eb85796c72f457621e2596b79ceafd25a706fd2c41c97759350cb554` |
+
+### 26 December 2026, 23:37 UTC (epoch 285): Cascade audit asks
+
+Edge cases for the Cascade audit ([docs/cascade/AUDIT.md](../../docs/cascade/AUDIT.md)). Five were paid. Three were refused by the miner and not billed: `/price QQZ` (not a listing), 6479 "Australia Post" (unlisted), and 7067 SP15 2027-02-01 (not published yet).
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | `/reaction` (GET), `ticker=MTS`, `date=2026-12-04`, `windows=1,5,20` | 7052 truvian-asx-price | Metcash −1.22% on the day, −10.40% after 1 session, −11.93% after 5 (market-adjusted −9.22%); 20-session window "not yet available" | $0.01 | `0x36bd01d4423890ca03653914a8e64022bd6efb5c2af29718664ef4ac3408996a` |
+| `telegraph_ask_miner` | REGULATORY_FILING_MONITOR_GENERAL, `entity=Praemium Limited (ASX:PPS)`, `period=2026-12-15 to 2026-12-26` | 6479 truvian-filings | 1 filing: "Important update regarding security incident for Powerwrap", 24 Dec, not price-sensitive | $0.01 | `0xd924fd4e93dce3bd8552012111437b1ab71483e1ea599400485c7d0073cb5070` |
+| `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=CVE-2024-3400` | 7056 truvian-threat-intel | `malicious: true`, in CISA KEV since 2024-04-12, known ransomware use | $0.01 | `0x81429475f7375c23122c196f2fcfce8dbf15d16bb1f0f9753b18b127829fe6fd` |
+| `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=http://malware.wicar.org/data/eicar.com` | 7068 truvian-url-verdict | `safe: false`, Quad9 and Cloudflare protective DNS block it | $0.01 | `0xeab78ca88ce0390e3bc8bd632e044a3e26947fd227c74133d2835c113b0774bf` |
+| `telegraph_ask_miner` | NEWS_SEARCH_GENERAL, `query=Praemium cyber incident` | 7064 truvian-news-search | 8 items from 8 outlets in 7 days | $0.01 | `0x9eba2b54580b7e9e84316a56d94889934cd9ac24ecd0ed2fa06c56229aa2b464` |
