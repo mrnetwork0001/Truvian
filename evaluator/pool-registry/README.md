@@ -828,3 +828,14 @@ Held back: a truth source for `THREAT_INTELLIGENCE_INDICATOR`. On the public key
 exit) our miner says not malicious, as none of its feeds lists it, while another team's miner says
 malicious from IPsum (two or more of its source blocklists) and a third says not flagged. A reference
 should not take a side on a contested key until our feeds settle it.
+
+## Truth source for `THREAT_INTELLIGENCE_INDICATOR`, 26 Dec 2026
+
+Our feeds settled the key. On 25 Dec an updateMiner added IPsum to 7056 as a sixth IPv4 feed, and it was
+re-approved. On 26 Dec at 10:02 UTC a paid ask (receipt `0xe53ff50f…`) returned `malicious: true` for `185.220.101.4`:
+IPsum lists it on 2 of its source blocklists, and the other five feeds do not. That matches the other team's miner that
+already said true. The truth source went up at about 10:10 UTC from the same wallet:
+
+| Intent | File | Endpoint | Scored field | Body sha256 | State |
+|---|---|---|---|---|---|
+| `THREAT_INTELLIGENCE_INDICATOR` | [`truvian-threat-intel-truth-source.yaml`](../../telegraph/truth-sources/truvian-threat-intel-truth-source.yaml) | `truth.truvian.xyz/intel/threat/indicator` | `malicious` | `83a4158d…b2f9d8d29` | admitted |

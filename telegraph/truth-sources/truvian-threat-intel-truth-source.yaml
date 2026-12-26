@@ -1,0 +1,152 @@
+version: "1"
+kind: miner
+slug: truth-truvian-threat-intel
+protocol: generic
+name: Truvian threat intelligence truth source (keyless public blocklists, indicator membership)
+base_url: https://truth.truvian.xyz/intel/threat
+description: >-
+  Whether an IP address, domain, URL, file hash, CVE id or actor/malware
+  family name is reported as malicious in public threat-intelligence feeds.
+  The indicator type is detected and checked against keyless blocklists
+  downloaded on demand and cached in memory: Feodo Tracker botnet C2 IP
+  blocklist, Spamhaus DROP IPv4 and IPv6 (CIDR ranges), Emerging Threats
+  compromised IPs, CINS Army, blocklist.de, IPsum (an address on two or
+  more of the 30+ public blocklists it aggregates) and the Tor exit list for
+  IP addresses (Tor exit membership is reported as a separate fact, not counted
+  as malicious); for domains and URLs, two protective DNS resolvers, each
+  compared with its unfiltered twin (Quad9 9.9.9.9 against 9.9.9.10, and
+  Cloudflare's 1.1.1.2 malware-blocking resolver against 1.1.1.1; a block
+  counts only when the twin resolves the name, so a domain that does not
+  exist is never reported as blocked), plus the Phishing.Database ACTIVE
+  phishing domains and links lists (MIT License); abuse.ch SSLBL certificate
+  SHA1 fingerprints for SHA1; CISA's Known Exploited Vulnerabilities catalog
+  for CVEs (exploited in the wild); and the malware family names carried by
+  Feodo Tracker and SSLBL for actor names. The scored field is `malicious`:
+  true only when at least one malicious-activity feed lists the indicator,
+  false only as "not reported in the N feeds checked", never "safe". Every
+  source's own result, entry count, fetch time and URL is listed; a feed that
+  fails is reported as unavailable and never as not listed. URLhaus, ThreatFox
+  and MalwareBazaar exports require an abuse.ch Auth-Key and are listed as
+  unavailable. OpenPhish is not used: its terms require consent for
+  commercial use. Built for THREAT_INTELLIGENCE_INDICATOR.
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+limitations:
+  - code: MAX_PARAM_SIZE
+    message: The indicator may be at most 2048 characters.
+    param: indicator
+    property: length
+    value_num: 2048
+    operator: lte
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /indicator
+    external_path: /indicator
+    method: GET
+    intents: [THREAT_INTELLIGENCE_INDICATOR]
+    description: >-
+      THREAT_INTELLIGENCE_INDICATOR. Pass ?indicator= (an IPv4 or IPv6
+      address, CIDR block, domain, URL, MD5/SHA1/SHA256 hash, CVE id, or
+      actor/malware family name; defanged forms such as 1.2.3[.]4 are
+      accepted). Returns malicious (true when at least one malicious-activity
+      feed lists the indicator; for a CVE, listed in CISA KEV as exploited in
+      the wild; for an actor, feeds carry IOCs attributed to the name),
+      tor_exit, the listings with entry details and feed URLs, every feed's
+      status, entry count, fetch time and URL, and an answer sentence. HTTP
+      400 for something that is not one of those indicator types, 502 when no
+      feed that indexes the indicator type could be read (including MD5 and
+      SHA256 hashes, whose only keyless-blocked feed is MalwareBazaar).
+    params:
+      query:
+        required:
+          - name: indicator
+            type: string
+            intents: [THREAT_INTELLIGENCE_INDICATOR]
+            description: >-
+              IP address, domain, URL, file hash, CVE id or actor/malware
+              family name, e.g. 8.8.8.8 or example.com.
+
+input_schema:
+  type: object
+  properties:
+    indicator:
+      type: string
+      minLength: 1
+      maxLength: 2048
+      description: IP address, domain, URL, file hash, CVE id or actor/malware family name.
+  required: [indicator]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then which feeds list it (with entry details and feed URLs), which were checked and which were unavailable.
+    brief:
+      type: string
+    indicator:
+      type: string
+      description: Normalised indicator (canonical IP, lowercase domain, normalised URL, lowercase hash, upper-case CVE id, or the name as given).
+    input:
+      type: string
+      description: The indicator as given.
+    type:
+      type: string
+      description: One of ipv4, ipv6, cidr, domain, url, md5, sha1, sha256, cve, actor.
+    malicious:
+      type: boolean
+      description: Whether the indicator is reported as malicious in threat-intelligence feeds (at least one malicious-activity feed lists it; for a CVE, listed in CISA KEV; for an actor, feeds carry IOCs attributed to it).
+    tor_exit:
+      type: [boolean, "null"]
+      description: For IP addresses, whether the Tor exit list lists it (anonymity infrastructure, not a malicious listing); null otherwise or when the Tor list was unavailable.
+    feeds_checked:
+      type: integer
+      description: Malicious-activity feeds read successfully and applicable to this indicator type.
+    feeds_unavailable:
+      type: integer
+    listings:
+      type: array
+      description: Each feed that lists the indicator, with its name, URL, kind, a summary sentence and entry details.
+    sources:
+      type: array
+      description: Each source with its own status (listed, not_listed, unavailable), value and URL.
+    feeds:
+      type: array
+      description: Each feed with status, entry count, fetch time, last-modified time, URL and any error.
+    method:
+      type: string
+    read_at:
+      type: string
+      description: When the answer was formed (UTC).
+  required: [answer, brief, indicator, malicious]
+
+intent_mapping:
+  THREAT_INTELLIGENCE_INDICATOR:
+    endpoint: /indicator
+    input:
+      indicator:
+        from: indicator
+        how: The IP address, domain, URL, hash, CVE id or actor name as given.
+    output:
+      malicious: { path: malicious }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - THREAT_INTELLIGENCE_INDICATOR
