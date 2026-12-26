@@ -15,7 +15,7 @@ Files:
 - `telegraph/truvian-url-verdict-miner.yaml` — the miner descriptor (input `url`, scored output `safe`); its served copy is `telegraph/served/truvian-url-verdict-miner-<sha12>.yaml`, at `/intel/yaml/<that name>`.
 - `src/scripts/test-urlscan.ts` and `src/scripts/fixtures/urlscan-dns.json` — offline tests on DoH responses captured on 2026-12-23, and live checks with `LIVE=1`.
 
-**Status (2026-12-23):** built and tested locally; not deployed and not registered.
+**Status (2026-12-27):** deployed and registered as miner 7068, active on Telegraph since 24 Dec (graded 1/1). Audit ask on 27 Dec: WICAR's EICAR test URL gives `safe: false` (Quad9 and Cloudflare protective DNS block it), receipt `0xeab78ca8…74bf`.
 
 ## The intent
 

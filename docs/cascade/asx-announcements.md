@@ -7,11 +7,10 @@ where the document is. This package reads that record live from ASX's public lis
 either as the answer to Telegraph's `REGULATORY_FILING_MONITOR_GENERAL` intent or as a structured
 list for Cascade's incident timelines.
 
-Status: the code is in the working tree (`src/filings/asx.ts`, `src/filings/monitor.ts`) and has
-**not been deployed**. The live filings miner (registration 6479) still answers "WOW" from UK
-Companies House. The examples below were captured on 2026-12-23 by calling the exported handlers
-directly; the public route `https://truth.truvian.xyz/intel/asx/announcements` returned HTTP 404
-when probed that day because it is not mounted yet.
+**Status (2026-12-27):** deployed. Miner 6479 (`truvian-filings`) answers ASX companies from ASX's own
+announcement lists on Telegraph (audit ask on 27 Dec: Praemium, ASX:PPS, 15-26 Dec, 1 filing, receipt
+`0xd924fd4e…5070`), and `https://truth.truvian.xyz/intel/asx/announcements` returns HTTP 200. The examples
+below were captured on 2026-12-23 by calling the exported handlers directly.
 
 ## What it serves
 
