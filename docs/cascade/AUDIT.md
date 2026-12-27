@@ -66,7 +66,7 @@ Direct capabilities, called at their public routes on 27 Dec:
 | I1 | `https://telegraph-cascade.vercel.app/` returned **HTTP 402** from Vercel at 23:37 UTC on 26 Dec | The live app is not reachable, which fails "the live application is accessible and operational" | critical, app owner |
 | I2 | Investor reaction (`api/_lib/markets.js`) reads Yahoo Finance directly and labels itself `routedThroughTelegraph: false`. The comment says "no Telegraph miner serves ASX price history yet". 7052 `/reaction` has served this through Telegraph since 25 Dec, which answers the request in `docs/PLAN.md` | Follow the Money and Replay are not using Telegraph for share prices | high; a fix is drafted (section 5) |
 | I3 | The app uses 2 of Truvian's 7 miners (7052 `/price`, 7065). It does not use 6479 (the ASX's own record of each incident), 7064, 7056 or 7068 | The app misses primary-source disclosure dates for Replay, and indicator checks | medium |
-| I4 | Dependencies (4.3), industry consequences (4.2, 4.4) and SOCI classification (4.10) are direct HTTP routes, not Telegraph endpoints | The app could only call them directly, which the brief asks us to avoid | high, Truvian (G1) |
+| I4 | Dependencies (4.3), industry consequences (4.2, 4.4) and SOCI classification (4.10) are direct HTTP routes, not Telegraph endpoints | The app could only call them directly, which the brief asks us to avoid | resolved 27 Dec (G1) |
 | I5 | The app's licence is now Apache-2.0, as is Truvian's repo | The licence point in the thread is resolved for both repos | resolved |
 
 ### Recheck, 27 Dec 17:40 UTC (app commit 29ba035, 39 commits after be64f9e)
@@ -75,12 +75,13 @@ Direct capabilities, called at their public routes on 27 Dec:
 - I2 still stands. `markets.js` still reads Yahoo directly, and the app's own `GAPS` list still names "ASX price history around a disclosure (event study)" as missing. 7052 `/reaction` already serves that through Telegraph. The section 5 patch applies cleanly to 29ba035. It now also removes that gap and updates the two README and DATA-SOURCES lines that describe it.
 - Disclosures now come from AdversarialEval's 7054. 6479 is still not used (I3).
 - All of Truvian's 32 registrations are active on the node.
+- Pull request opened on the app: <https://github.com/ace-coderr/telegraph-cascade/pull/2> (the section 5 patch).
 
 ## 4. Gaps in Truvian's own work, and fixes
 
 | # | Gap | Fix | Status |
 |---|---|---|---|
-| G1 | deps, io and soci cannot be reached through Telegraph | Declare them as extra endpoints on existing miners, as 7052 `/reaction` was. Example: `/deps/*` on 7068, `/io/*` and `/announcements` on 7052, `/soci/*` on 6479. Each needs a YAML change and an `updateMiner` transaction | ready to do; needs approval |
+| G1 | deps, io and soci cannot be reached through Telegraph | Declare them as extra endpoints on existing miners, as 7052 `/reaction` was. Example: `/deps/*` on 7068, `/io/*` and `/announcements` on 7052, `/soci/*` on 6479. Each needs a YAML change and an `updateMiner` transaction | done 27 Dec, on 7052 and 7068 instead (SOCI moved from 6479 to 7052, which runs in the same process as the routes): updateMiner `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2` and `0x0cba0776a5dbc0c7a60c70a760d8d71da7987226d0a9b537f2441fde403acb85` |
 | G2 | 6479 covers ASX-listed companies only; Australia Post, Home Affairs and other unlisted bodies get a 404 | Stated as a limit. Other builders' miners cover agency and registry sources | open |
 | G3 | `deps/shared` takes about 11 s for 2 domains | Cache per domain (each domain's sweep is already stored) | open |
 | G4 | News search picks the Australian locale from a word list, so "Praemium" got US feeds (results were still correct) | Also treat any ASX-listed company name as Australian | open |

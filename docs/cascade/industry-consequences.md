@@ -2,7 +2,7 @@
 
 Package `industry-consequences` for Cascade (multi-order consequences, scenarios and Follow the Money). It turns an industry and an assumed loss of sales into first-round supplier effects, total (Leontief) output effects by industry, an employment equivalent and explicit best/baseline/worst scenarios, using the Australian Bureau of Statistics (ABS) *Australian National Accounts: Input-Output Tables*, 2023-24 financial year (cat. 5209.0.55.001), released 25 March 2026.
 
-**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences, so this is a direct capability of the truth server. No YAML descriptor is shipped and nothing is registered as a miner.
+**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences. Since 27 Dec 2026 the three routes are declared as endpoints of miner 7052 (`/io/industry`, `/io/impact`, `/io/scenarios`, served at `/intel/asx/io/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`.
 
 | | |
 |---|---|
@@ -1041,7 +1041,7 @@ The same case under the default best / baseline / worst parameters (baseline = e
 
 ## 9. Known limitations and unresolved issues
 
-* **Routes are not mounted yet.** `src/live/io.ts` exports the handlers; `src/live/miner.ts` (owned by another package) does not include the `/intel/io/…` routes. The handler contract is a plain object in, response object out, with `LiveInputError` / `LiveNotFoundError` thrown for the server's error mapper. No Telegraph intent fits, so there is no YAML descriptor.
+* **Routes.** `src/live/miner.ts` mounts the handlers at `/intel/io/…` and again at `/intel/asx/io/…`, where 7052 declares them. The handler contract is a plain object in, response object out, with `LiveInputError` / `LiveNotFoundError` thrown for the server's error mapper.
 * **Not a forecast, and not a causal claim.** The model is a static accounting identity on 2023-24 national tables. It does not know which suppliers a specific firm uses, which other businesses absorb lost sales, or how prices, inventories, insurance, capacity, substitution, government support or recovery respond. ABS itself says multipliers are likely to overstate impacts.
 * **National, annual, 115-industry averages.** No state, city, firm or product detail; a store network or a single distribution centre is represented by the whole industry's input structure. An IOIG such as Retail trade mixes supermarkets with car dealers, fuel retailing and pharmacies.
 * **Recapture is a caller assumption.** It is treated as absorbed by other Australian businesses with the same input structure, so it produces no upstream effect; if the absorbing businesses buy differently, the true effect differs.

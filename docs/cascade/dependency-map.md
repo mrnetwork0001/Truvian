@@ -22,7 +22,10 @@ regulator or ASX notice) which this module does not produce. A conditional state
 `conditional_exposure` array from the evidence. Shared CDN, shared DNS, shared IP or a common
 script are never treated as a shared incident.
 
-No Telegraph intent fits this capability yet. It is a direct HTTP capability. If a future
+No Telegraph intent fits this capability yet. Since 27 Dec 2026 the four routes are declared as
+endpoints of miner 7068 (`/deps/lookup`, `/deps/shared`, `/deps/vendor`, `/deps/changes`, served at
+`/intel/url/deps/*`; updateMiner tx `0x0cba0776a5dbc0c7a60c70a760d8d71da7987226d0a9b537f2441fde403acb85`), so an agent can call them through Telegraph as direct
+endpoint calls (`telegraph_ask_miner` with `endpoint`). 7068's scored answer stays `/verdict`. If a future
 intent asks for third-party dependency or shared-infrastructure evidence, `depsLookup` /
 `depsShared` are the handler functions to wire to it.
 

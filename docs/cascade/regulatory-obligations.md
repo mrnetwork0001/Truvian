@@ -8,7 +8,7 @@ It is general information only, not legal advice. Whether a given asset is a cri
 
 ## Telegraph intent
 
-None. No Telegraph intent in the Season II list fits a static legal rule table, so this is a direct capability rather than a miner registration. There is no YAML descriptor.
+None. No Telegraph intent in the Season II list fits a static legal rule table. Since 27 Dec 2026 both routes are declared as endpoints of miner 7052 (`/soci/sectors`, `/soci/classify`, served at `/intel/asx/soci/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`.
 
 ## How to call it
 
