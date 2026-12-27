@@ -257,3 +257,15 @@ Edge cases for the Cascade audit ([docs/cascade/AUDIT.md](../../docs/cascade/AUD
 | `telegraph_ask_miner` | THREAT_INTELLIGENCE_INDICATOR, `indicator=CVE-2024-3400` | 7056 truvian-threat-intel | `malicious: true`, in CISA KEV since 2024-04-12, known ransomware use | $0.01 | `0x81429475f7375c23122c196f2fcfce8dbf15d16bb1f0f9753b18b127829fe6fd` |
 | `telegraph_ask_miner` | URL_SCAN_VERDICT, `url=http://malware.wicar.org/data/eicar.com` | 7068 truvian-url-verdict | `safe: false`, Quad9 and Cloudflare protective DNS block it | $0.01 | `0xeab78ca88ce0390e3bc8bd632e044a3e26947fd227c74133d2835c113b0774bf` |
 | `telegraph_ask_miner` | NEWS_SEARCH_GENERAL, `query=Praemium cyber incident` | 7064 truvian-news-search | 8 items from 8 outlets in 7 days | $0.01 | `0x9eba2b54580b7e9e84316a56d94889934cd9ac24ecd0ed2fa06c56229aa2b464` |
+
+## 27 December 2026 (epoch 290)
+
+Five paid asks at 16:37-16:38 UTC with new inputs: the four miners whose validation was inconclusive (no graded question reached them) and 7067. All came back complete, with every field `ok`.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | IP_GEOLOCATION_GENERAL, `ip=8.8.8.8` | 7020 truvian-ipgeo | Mountain View, US, Google LLC AS15169; 4 of 6 services agree within 100 km | $0.01 | `0x1ec18d9532daa32aaa5b4e8703c6233eee37c93dc3a9f9bc86c1de98f969ea50` |
+| `telegraph_ask_miner` | VALIDATOR_PERFORMANCE_VERIFY_GENERAL, `validator_index=500000` | 7021 truvian-validator | `effective_balance: 0`, status withdrawal_done, exit epoch 428813 (beacon-node API) | $0.01 | `0x7fab9039d9b25675a35c49d0867b55fb79114a6282b3c537ba83d34627c95fd3` |
+| `telegraph_ask_miner` | GAS_PRICE_GENERAL, `chain=ethereum` | 7027 truvian-gas-price | `gas_price_gwei: 0.049464`, median eth_gasPrice of 7 public RPCs (6 identical) | $0.01 | `0x168d903ee5d846c1fa06c69645dba9760715f5fe0481c1b3d39e261aa02e4954` |
+| `telegraph_ask_miner` | FINANCIAL_DATA_GENERAL, `asset=BTC` | 7029 truvian-financial-data | `market_cap_usd: 1003087636180`, median of CoinGecko, CoinPaprika, CoinLore | $0.01 | `0xce5ca52205943014b43c9abb75b07f6890e4bc810e1e25265c17d13350c2acd4` |
+| `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_SP15_GEN-APND`, `interval_start=2026-12-26T20:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 0.29955` (energy 23.23858, congestion −21.8352, losses −1.10383), CAISO OASIS day-ahead | $0.01 | `0x2522c32a0b326a48b88dcd9706456ef239ae9b6c5ada554fdd452b54739010c7` |
