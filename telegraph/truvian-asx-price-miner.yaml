@@ -18,8 +18,11 @@ description: >-
   resolved to its ASX code with TradingView's screener, then Yahoo Finance's
   search. The scored field is `price_aud`; the answer lists every service's
   own price, the previous close and the day's change. Built for
-  STOCK_PRICE_ASX_EQUITY. A second endpoint, /reaction, reads past closes
-  for a date (direct calls only).
+  STOCK_PRICE_ASX_EQUITY. Further endpoints, for direct calls only (the
+  scored answer stays /price): /reaction reads past closes for a date,
+  /announcements lists a company's ASX announcements, /io/* gives industry
+  consequences from the ABS Input-Output Tables, and /soci/* gives the
+  Australian critical-infrastructure and incident-reporting rules.
 
 docs:
   repository: https://github.com/mrnetwork0001/Truvian
@@ -99,6 +102,185 @@ endpoints:
             intents: [STOCK_PRICE_ASX_EQUITY]
             description: >-
               Trading days after the date to read closes for, e.g. 1,5,20.
+  - path: /announcements
+    external_path: /announcements
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      ASX company announcements for a direct call: the ASX's own announcement
+      list for a company and period, with dates, titles, price-sensitive flags
+      and links, optionally filtered by topic (e.g. cyber).
+    params:
+      query:
+        required:
+          - name: company
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              ASX code or company name, e.g. WOW or Woolworths.
+        optional:
+          - name: from
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Start date, YYYY-MM-DD.
+          - name: to
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              End date, YYYY-MM-DD.
+          - name: topic
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              A topic filter, e.g. cyber.
+  - path: /io/industry
+    external_path: /io/industry
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      An Australian industry in the ABS Input-Output Tables 2023-24 (115 IOIG
+      industries), for a direct call: its output, employment, largest
+      suppliers and customers, and Type I output and employment multipliers
+      (Truvian's derivation from ABS Tables 5, 7 and 20, labelled as such).
+      Everyday names are matched through the ABS concordance.
+    params:
+      query:
+        required:
+          - name: q
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Industry words or an IOIG code, e.g. supermarkets or 3901.
+  - path: /io/impact
+    external_path: /io/impact
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Industry consequences of a lost-output event (direct call): gross loss,
+      net loss after recapture, and the effects on supplying industries from
+      ABS Table 6 and Table 7 coefficients. An estimate with its assumptions
+      stated, not an observed loss.
+    params:
+      query:
+        required:
+          - name: industry
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              IOIG code or industry words, e.g. 3901.
+        optional:
+          - name: loss_aud_m
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Lost output, A$ millions, e.g. 180.
+          - name: days
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Duration in days, used with share instead of loss_aud_m.
+          - name: share
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Share of annual output affected, 0 to 1.
+          - name: recapture
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Share of the loss recovered by other suppliers, 0 to 1.
+  - path: /io/scenarios
+    external_path: /io/scenarios
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Best, baseline and worst cases for a lost-output event in one industry
+      (direct call), each the same calculation as /io/impact with that case's
+      stated parameters.
+    params:
+      query:
+        required:
+          - name: industry
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              IOIG code or industry words, e.g. 3901.
+        optional:
+          - name: loss_aud_m
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Lost output for the baseline, A$ millions.
+          - name: days
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Duration in days.
+          - name: share
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Share of annual output affected, 0 to 1.
+          - name: recapture
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Share recovered, 0 to 1.
+  - path: /soci/sectors
+    external_path: /soci/sectors
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      The 11 critical infrastructure sectors of the Security of Critical
+      Infrastructure Act 2018 (s 8D) and their asset classes, for a direct
+      call. General information, not legal advice.
+    params:
+      query:
+        optional:
+          - name: sector
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Sector words to filter by, e.g. energy; leave out for all 11.
+  - path: /soci/classify
+    external_path: /soci/classify
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Which Australian regimes may apply to an entity or asset after a cyber
+      incident (direct call): SOCI Act registration, risk management and cyber
+      incident reporting, Cyber Security Act 2024 ransomware payment
+      reporting, and the Privacy Act notifiable data breaches scheme, each
+      with its section and deadline, and the assumptions made. General
+      information, not legal advice; the Register of Critical Infrastructure
+      Assets is not public.
+    params:
+      query:
+        required:
+          - name: sector
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Sector or industry words, or an asset description, e.g.
+              supermarket.
+        optional:
+          - name: entity_type
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              company, partnership, trust, individual,
+              government_business_enterprise, and so on.
+          - name: annual_turnover_aud
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Annual turnover in Australian dollars.
+          - name: incident_type
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              e.g. ransomware_payment, data_breach, cyber_incident.
 
 input_schema:
   type: object

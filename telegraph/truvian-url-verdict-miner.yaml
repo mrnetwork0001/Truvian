@@ -22,7 +22,9 @@ description: >-
   that fails is reported as unavailable, never as not flagged. URLhaus (needs
   an abuse.ch Auth-Key), OpenPhish (terms require consent for commercial use)
   and Google Safe Browsing (API key, non-commercial use) are listed as not
-  checked. Built for URL_SCAN_VERDICT.
+  checked. Built for URL_SCAN_VERDICT. Further endpoints, for direct calls
+  only (the scored answer stays /verdict): /deps/* lists the third-party
+  dependencies observed on public sites and the vendors they share.
 
 docs:
   repository: https://github.com/mrnetwork0001/Truvian
@@ -72,6 +74,75 @@ endpoints:
             intents: [URL_SCAN_VERDICT]
             description: >-
               The URL to check, e.g. https://example.com/path.
+  - path: /deps/lookup
+    external_path: /deps/lookup
+    method: GET
+    intents: [URL_SCAN_VERDICT]
+    description: >-
+      Third-party dependencies of one public site, for a direct call (the
+      intent's scored answer stays /verdict): a live scan of the domain's
+      homepage, DNS (CNAME, NS, MX, TXT, SPF) and TLS certificate. Each vendor
+      is listed with its evidence tier: strong (a header, cookie, CNAME or
+      script host: "uses X"), medium (config token or DNS record, never "uses
+      X") or observation (certificate issuer, ASN). A shared vendor is
+      exposure, not evidence of compromise. HTTP 400 for something that is not
+      a domain; a bot-blocked homepage is reported as not observable, never as
+      no dependency.
+    params:
+      query:
+        required:
+          - name: domain
+            type: string
+            intents: [URL_SCAN_VERDICT]
+            description: >-
+              A domain, e.g. woolworths.com.au.
+  - path: /deps/shared
+    external_path: /deps/shared
+    method: GET
+    intents: [URL_SCAN_VERDICT]
+    description: >-
+      Vendors and infrastructure that two or more of the given sites share,
+      from a live scan of each (direct call). Shared infrastructure is
+      exposure, not evidence of a shared attack.
+    params:
+      query:
+        required:
+          - name: domains
+            type: string
+            intents: [URL_SCAN_VERDICT]
+            description: >-
+              Two to ten domains, comma-separated, e.g.
+              woolworths.com.au,coles.com.au.
+  - path: /deps/vendor
+    external_path: /deps/vendor
+    method: GET
+    intents: [URL_SCAN_VERDICT]
+    description: >-
+      Which domains on the Australian watchlist show a given vendor in the
+      latest dated sweep (direct call), with the evidence tier for each.
+    params:
+      query:
+        required:
+          - name: vendor
+            type: string
+            intents: [URL_SCAN_VERDICT]
+            description: >-
+              A vendor or provider name, e.g. Cloudflare or Salesforce.
+  - path: /deps/changes
+    external_path: /deps/changes
+    method: GET
+    intents: [URL_SCAN_VERDICT]
+    description: >-
+      Dependencies that appeared or disappeared on watchlist domains between
+      dated sweeps (direct call).
+    params:
+      query:
+        required:
+          - name: since
+            type: string
+            intents: [URL_SCAN_VERDICT]
+            description: >-
+              An ISO date or time, e.g. 2026-12-22.
 
 input_schema:
   type: object
