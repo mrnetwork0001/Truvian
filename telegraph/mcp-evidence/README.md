@@ -269,3 +269,14 @@ Five paid asks at 16:37-16:38 UTC with new inputs: the four miners whose validat
 | `telegraph_ask_miner` | GAS_PRICE_GENERAL, `chain=ethereum` | 7027 truvian-gas-price | `gas_price_gwei: 0.049464`, median eth_gasPrice of 7 public RPCs (6 identical) | $0.01 | `0x168d903ee5d846c1fa06c69645dba9760715f5fe0481c1b3d39e261aa02e4954` |
 | `telegraph_ask_miner` | FINANCIAL_DATA_GENERAL, `asset=BTC` | 7029 truvian-financial-data | `market_cap_usd: 1003087636180`, median of CoinGecko, CoinPaprika, CoinLore | $0.01 | `0xce5ca52205943014b43c9abb75b07f6890e4bc810e1e25265c17d13350c2acd4` |
 | `telegraph_ask_miner` | GRID_POWER_PRICE_GENERAL, `node_or_zone=TH_SP15_GEN-APND`, `interval_start=2026-12-26T20:00:00Z` | 7067 truvian-grid-price | `lmp_usd_per_mwh: 0.29955` (energy 23.23858, congestion −21.8352, losses −1.10383), CAISO OASIS day-ahead | $0.01 | `0x2522c32a0b326a48b88dcd9706456ef239ae9b6c5ada554fdd452b54739010c7` |
+
+### 27 December 2026, 17:00 UTC (epoch 290): first asks to the new Cascade endpoints
+
+The first direct endpoint calls through Telegraph after the 27 Dec updateMiner transactions (7068 `0x0cba0776…`, 7052 `0x76c51fd7…`). Before these, the three capabilities answered only at direct URLs.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | `/deps/lookup` (GET), `domain=coles.com.au` | 7068 truvian-url-verdict | Coles uses Imperva (Incapsula) on strong evidence (CNAME, header, cookies); 12 more providers on medium evidence only; homepage HTML not observable (timeout), stated as not a finding of no dependency | $0.01 | `0x8b9350c778eca02e2b121095a32ddad7640f12236043f3f485d8d414f2bb86e7` |
+| `telegraph_ask_miner` | `/io/scenarios` (GET), `industry=3901`, `loss_aud_m=180` | 7052 truvian-asx-price | Retail trade: best A$26.59m, baseline A$310.19m, worst A$1,861.16m total output effect; Type I multiplier 1.685 (Truvian derivation from ABS 2023-24 tables) | $0.01 | `0xa46a11f2f117387946c53a1187545b566cfb819143f3ffa7753c4028613819a3` |
+| `telegraph_ask_miner` | `/soci/classify` (GET), `sector=supermarket`, `entity_type=company`, `annual_turnover_aud=50000000`, `incident_type=ransomware_payment` | 7052 truvian-asx-price | Ransomware payment report applies (72 h, Cyber Security Act s 27(1)); may be a critical food and grocery asset (SOCI s 12K), so the register and CIRMP may apply | $0.01 | `0x34dbbbc8dc96f65d3a90bd22f76a5ad66b3931f9c4281076a5199e88b4029059` |
+
