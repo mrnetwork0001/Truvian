@@ -24,6 +24,8 @@
  *   GET|POST /intel/deps/{lookup,vendor,shared,changes}   third-party dependencies seen on public sites (direct)
  *   GET|POST /intel/io/{industry,impact,scenarios}        ABS input-output consequences between industries (direct)
  *   GET|POST /intel/soci/{sectors,classify}               SOCI Act and Cyber Security Act obligations (direct)
+ *   The same three sets also answer at /intel/url/deps/*, /intel/asx/io/* and /intel/asx/soci/*, where
+ *   miners 7068 and 7052 declare them as endpoints so the node can call them.
  *   GET|POST /intel/news/search?query=...                 NEWS_SEARCH_GENERAL
  *   GET|POST /intel/headlines/list?topic=Australia        NEWS_HEADLINES_GENERAL
  *   GET|POST /intel/grid/price?node_or_zone=TH_NP15_GEN-APND&interval_start=2026-12-22T19:00:00Z   GRID_POWER_PRICE_GENERAL
@@ -220,6 +222,17 @@ const ROUTES: Route[] = [
   },
 ];
 
+/**
+ * The same direct routes again under the base_url of a registered miner, so the node can reach
+ * them as declared endpoints of that miner (telegraph_ask_miner with endpoint): the dependency
+ * routes on 7068 (/intel/url/deps/*), the input-output and SOCI routes on 7052
+ * (/intel/asx/io/*, /intel/asx/soci/*). Same handlers, same answers; left out of /health.
+ */
+const ALIASES: Route[] = ROUTES.flatMap((r) => {
+  const to = ({ 'intel/deps': ['intel/url', 'deps'], 'intel/io': ['intel/asx', 'io'], 'intel/soci': ['intel/asx', 'soci'] } as Record<string, [string, string]>)[r.prefix];
+  return to ? [{ ...r, prefix: to[0], path: `${to[1]}/${r.path}` }] : [];
+});
+
 /** Hash-named YAML copies served for the /intel miners (telegraph/served/<name>-<sha12>.yaml). */
 const SERVED_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'telegraph', 'served');
 const SERVED_NAME = /^[a-z0-9][a-z0-9-]{2,80}-[0-9a-f]{12}\.yaml$/;
@@ -238,6 +251,17 @@ export function buildLiveMiner(opts: { logger?: boolean } = {}) {
     app.get(`/${r.prefix}/${r.path}`, async (req, reply) => run((req.query ?? {}) as Input, reply));
     app.post(`/${r.prefix}/${r.path}`, async (req, reply) => run({ ...((req.query ?? {}) as Input), ...((req.body ?? {}) as Input) }, reply));
     byPrefix.set(r.prefix, [...(byPrefix.get(r.prefix) ?? []), r]);
+  }
+  for (const r of ALIASES) {
+    const run = async (input: Input, reply: Reply) => {
+      try {
+        return await r.handle(input);
+      } catch (err) {
+        return fail(reply, err);
+      }
+    };
+    app.get(`/${r.prefix}/${r.path}`, async (req, reply) => run((req.query ?? {}) as Input, reply));
+    app.post(`/${r.prefix}/${r.path}`, async (req, reply) => run({ ...((req.query ?? {}) as Input), ...((req.body ?? {}) as Input) }, reply));
   }
   for (const [prefix, rs] of byPrefix) {
     // One route: the same body as before. Several: each endpoint with its intents and sources.
