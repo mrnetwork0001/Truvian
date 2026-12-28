@@ -295,7 +295,7 @@ function numberField(obj: InputObject, keys: string[], label: string): NumberRea
 // ---------------------------------------------------------------------------
 // Matching an industry: IOIG code, IOIG name, colloquial alias, ANZSIC06 class
 // ---------------------------------------------------------------------------
-export type MatchKind = 'code' | 'name' | 'alias' | 'anzsic_class' | 'anzsic_division' | 'code_prefix';
+export type MatchKind = 'code' | 'name' | 'alias' | 'anzsic_class' | 'anzsic_division' | 'code_prefix' | 'anzsic_activity';
 
 interface AnzsicClass { code: string; name: string; ioigs: number[] }
 
@@ -343,7 +343,7 @@ export interface IndustryMatch {
   anzsic_class: { code: string; name: string } | null;
 }
 
-const KIND_RANK: Record<MatchKind, number> = { code: 0, name: 1, alias: 2, anzsic_class: 3, anzsic_division: 4, code_prefix: 5 };
+const KIND_RANK: Record<MatchKind, number> = { code: 0, name: 1, alias: 2, anzsic_class: 3, anzsic_division: 4, code_prefix: 5, anzsic_activity: 6 };
 
 function scoreName(nname: string, q: string, qWords: string[]): number {
   if (nname === q) return 95;
@@ -1364,3 +1364,18 @@ export function ioScenarios(input: unknown): IoScenariosAnswer {
     read_at: readAt(),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Shared with ./chains.ts (situation, paths, chain, spillover): the same loaded
+// tables, matching and text, so every answer reads one copy of the ABS data.
+// ---------------------------------------------------------------------------
+export const IO_CORE = {
+  N, ALL, CODES, NAMES, INDUSTRIES, OUTPUT, FLOW, A, L, FTE_PER_AUD_M, OUT_MULT, EMP_MULT, CODE_INDEX,
+  FINAL_DEMAND_META, RELEASE_TEXT,
+};
+export type { IndustryMatch as IoIndustryMatch, SourceEntry as IoSourceEntry, ImpactCore as IoImpactCore };
+export {
+  resolveOne, matchView, computeImpact, sourceEntries, makeBrief, asObject, textField, numberField,
+  aud, coef, mult, pct, trim, plural, readAt,
+  DATA_INFO, STATUS_OF_NUMBERS, ASSUMPTIONS, LIMITATIONS, MULTIPLIER_NOTE,
+};

@@ -23,6 +23,7 @@
  *   GET|POST /intel/url/verdict?url=https://example.com/   URL_SCAN_VERDICT
  *   GET|POST /intel/deps/{lookup,vendor,shared,changes}   third-party dependencies seen on public sites (direct)
  *   GET|POST /intel/io/{industry,impact,scenarios}        ABS input-output consequences between industries (direct)
+ *   GET|POST /intel/io/{situation,chain,paths,spillover}  dependency chains in both directions, from a person's own words (direct)
  *   GET|POST /intel/soci/{sectors,classify}               SOCI Act and Cyber Security Act obligations (direct)
  *   The same three sets also answer at /intel/url/deps/*, /intel/asx/io/* and /intel/asx/soci/*, where
  *   miners 7068 and 7052 declare them as endpoints so the node can call them.
@@ -53,6 +54,7 @@ import { asxIndex, asxPrice, asxReaction } from './asx.js';
 import { gridPrice } from './grid.js';
 import { depsChanges, depsLookup, depsShared, depsVendor, runSweep } from './deps.js';
 import { ioImpact, ioIndustryQuery, ioScenarios } from './io.js';
+import { ioChain, ioPaths, ioSituation, ioSpillover } from './chains.js';
 import { newsHeadlines, newsSearch } from './news.js';
 import { sociClassify, sociSectors } from './soci.js';
 import { threatIndicator } from './threat.js';
@@ -195,10 +197,10 @@ const ROUTES: Route[] = [
     sources: ['live HTTPS fetch of the public site', 'DNS over HTTPS (Cloudflare, Google)', 'TLS certificate', 'dated sweep snapshots of the watchlist'],
     handle: (i: Input) => ({ lookup: depsLookup, vendor: depsVendor, shared: depsShared, changes: depsChanges })[path](i),
   })),
-  ...(['industry', 'impact', 'scenarios'] as const).map((path) => ({
+  ...(['industry', 'impact', 'scenarios', 'situation', 'chain', 'paths', 'spillover'] as const).map((path) => ({
     prefix: 'intel/io', path, intents: [] as string[],
     sources: ['ABS Australian National Accounts: Input-Output Tables, 2023-24 (Tables 5, 6, 7 and 20)', 'ABS ANZSIC 2006 to IOIG concordance'],
-    handle: async (i: Input) => ({ industry: ioIndustryQuery, impact: ioImpact, scenarios: ioScenarios })[path](i),
+    handle: async (i: Input) => ({ industry: ioIndustryQuery, impact: ioImpact, scenarios: ioScenarios, situation: ioSituation, chain: ioChain, paths: ioPaths, spillover: ioSpillover })[path](i),
   })),
   ...(['sectors', 'classify'] as const).map((path) => ({
     prefix: 'intel/soci', path, intents: [] as string[],
