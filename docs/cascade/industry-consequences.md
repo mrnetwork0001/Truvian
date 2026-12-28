@@ -2,7 +2,7 @@
 
 Package `industry-consequences` for Cascade (multi-order consequences, scenarios and Follow the Money). It turns an industry and an assumed loss of sales into first-round supplier effects, total (Leontief) output effects by industry, an employment equivalent and explicit best/baseline/worst scenarios, using the Australian Bureau of Statistics (ABS) *Australian National Accounts: Input-Output Tables*, 2023-24 financial year (cat. 5209.0.55.001), released 25 March 2026.
 
-**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences. Since 27 Dec 2026 the three routes are declared as endpoints of miner 7052 (`/io/industry`, `/io/impact`, `/io/scenarios`, served at `/intel/asx/io/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`. Since 28 Dec 2026 four more are declared on 7052: `/io/situation`, `/io/chain`, `/io/paths` and `/io/spillover` (updateMiner tx `0x5642a61ffb4ad24483f9629dbb470f562ce7b3c9d6b2daf86735991147ad09d6`, block 12432664); see section 11.
+**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences. Since 27 Dec 2026 the three routes are declared as endpoints of miner 7052 (`/io/industry`, `/io/impact`, `/io/scenarios`, served at `/intel/asx/io/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`. Since 28 Dec 2026 four more are declared on 7052: `/io/situation`, `/io/chain`, `/io/paths` and `/io/spillover` (updateMiner tx `0x5642a61ffb4ad24483f9629dbb470f562ce7b3c9d6b2daf86735991147ad09d6`, block 12432664, then `0xf77219a15545bbfff84b58c556affc2d58b1fec50af7b4725718ade1e3aa9dae`, block 12432702, which makes `/io/situation` a POST); see section 11.
 
 | | |
 |---|---|
@@ -1067,7 +1067,7 @@ Built for the Cascade asks of 28 Dec: let anyone describe their own circumstance
 
 | Route | Input | Answers |
 |---|---|---|
-| `/io/situation` | `text` (the person's own words); optional `grow_or_sell`, `activity_kind` (answers to follow-up questions) | What they sell, the services they use, suppliers at every order, who buys from them, a watchlist, and follow-up questions where the words fit more than one industry |
+| `/io/situation` (POST through Telegraph, so the words travel in the body; GET also works on the public route) | `text` (the person's own words); optional `grow_or_sell`, `activity_kind` (answers to follow-up questions) | What they sell, the services they use, suppliers at every order, who buys from them, a watchlist, and follow-up questions where the words fit more than one industry |
 | `/io/chain` | `industry` | Every order upstream and downstream until a further order adds under 0.5% of what remains; hidden dependencies (50% or more indirect) flagged; imports per dollar |
 | `/io/paths` | `from`, `to`; optional `loss_aud_m` | Total link from Table 7, split into direct and indirect and by chain length, the strongest chains step by step, the reverse link, and a loss example |
 | `/io/spillover` | `industry`; optional `share`, `recapture`, `spare`, `days` (top level or per case) | Extra work on the other providers when one stops, the part served on time, backlog and days to clear it, output lost where work cannot move (passed through Table 7), and who feels it |

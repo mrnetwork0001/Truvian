@@ -18,7 +18,7 @@ were called at their public routes. Nothing was mocked.
 | Current headlines for a topic or region | miner **7065** `truvian-news-headlines`, `NEWS_HEADLINES_GENERAL` | active | 4.6 discovery |
 | Observed third-party dependencies of a domain, and what two or more domains share | miner **7068**, `/deps/{lookup,shared,vendor,changes}` | declared 27 Dec, approved 28 Dec | 4.3 |
 | Industry consequences: ABS input-output supplier effects, Leontief totals, jobs, and best/baseline/worst cases | miner **7052**, `/io/{industry,impact,scenarios}` | declared 27 Dec, approved 28 Dec | 4.2, 4.4, 4.5 |
-| A person's own words read into what they rely on and who relies on them; every order of the supply chain both ways; how one industry reaches another chain by chain; substitution load when one provider stops | miner **7052**, `/io/{situation,chain,paths,spillover}` | declared 28 Dec (tx `0x5642a61f…09d6`) | 4.2, 4.4, 4.5 |
+| A person's own words read into what they rely on and who relies on them; every order of the supply chain both ways; how one industry reaches another chain by chain; substitution load when one provider stops | miner **7052**, `/io/{situation,chain,paths,spillover}` | declared 28 Dec (txs `0x5642a61f…09d6`, `0xf77219a1…9dae`; situation is a POST) | 4.2, 4.4, 4.5 |
 | SOCI Act sector and asset classes, and which reporting duties may apply | miner **7052**, `/soci/{sectors,classify}` | declared 27 Dec, approved 28 Dec | 4.10 |
 | Evaluation: 13 truth sources (three for Cascade intents: URL_SCAN_VERDICT, GRID_POWER_PRICE_GENERAL, THREAT_INTELLIGENCE_INDICATOR) and 1,275 pool rows on 15 intents | Telegraph eval pool | admitted | 4.9 |
 
@@ -88,7 +88,7 @@ Direct capabilities, called at their public routes on 27 Dec:
 | G3 | `deps/shared` takes about 11 s for 2 domains | Cache per domain (each domain's sweep is already stored) | open |
 | G4 | News search picks the Australian locale from a word list, so "Praemium" got US feeds (results were still correct) | Also treat any ASX-listed company name as Australian | open |
 | G5 | Status lines in two docs were out of date (asx-announcements, url-verdict) | Corrected in this commit | done |
-| G6 | Cascade's 28 Dec asks: plain-words situations, dependencies past the third order in both directions, substitution between providers, quantified cases with changeable assumptions | `/io/situation`, `/io/chain`, `/io/paths`, `/io/spillover` on 7052, deterministic from the ABS tables and ANZSIC activities; measured on 50 unseen descriptions (43 read correctly) | done 28 Dec (tx `0x5642a61f…09d6`) |
+| G6 | Cascade's 28 Dec asks: plain-words situations, dependencies past the third order in both directions, substitution between providers, quantified cases with changeable assumptions | `/io/situation`, `/io/chain`, `/io/paths`, `/io/spillover` on 7052, deterministic from the ABS tables and ANZSIC activities; measured on 50 unseen descriptions (43 read correctly) | done 28 Dec (txs `0x5642a61f…09d6`, `0xf77219a1…9dae`) |
 
 ## 5. Fix drafted for the shared app (I2)
 
