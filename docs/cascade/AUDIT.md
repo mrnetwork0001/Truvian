@@ -75,7 +75,7 @@ Direct capabilities, called at their public routes on 27 Dec:
 - I2 still stands. `markets.js` still reads Yahoo directly, and the app's own `GAPS` list still names "ASX price history around a disclosure (event study)" as missing. 7052 `/reaction` already serves that through Telegraph. The section 5 patch applies cleanly to 29ba035. It now also removes that gap and updates the two README and DATA-SOURCES lines that describe it.
 - Disclosures now come from AdversarialEval's 7054. 6479 is still not used (I3).
 - All of Truvian's 32 registrations are active on the node.
-- Pull request opened on the app: <https://github.com/ace-coderr/telegraph-cascade/pull/2> (the section 5 patch).
+- Pull request on the app: <https://github.com/ace-coderr/telegraph-cascade/pull/2> (the section 5 patch), merged by the owner 27 Dec 17:51 UTC: the app now reads market reactions through 7052 `/reaction` on Telegraph, with Yahoo as fallback.
 
 ## 4. Gaps in Truvian's own work, and fixes
 
