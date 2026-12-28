@@ -280,3 +280,15 @@ The first direct endpoint calls through Telegraph after the 27 Dec updateMiner t
 | `telegraph_ask_miner` | `/io/scenarios` (GET), `industry=3901`, `loss_aud_m=180` | 7052 truvian-asx-price | Retail trade: best A$26.59m, baseline A$310.19m, worst A$1,861.16m total output effect; Type I multiplier 1.685 (Truvian derivation from ABS 2023-24 tables) | $0.01 | `0xa46a11f2f117387946c53a1187545b566cfb819143f3ffa7753c4028613819a3` |
 | `telegraph_ask_miner` | `/soci/classify` (GET), `sector=supermarket`, `entity_type=company`, `annual_turnover_aud=50000000`, `incident_type=ransomware_payment` | 7052 truvian-asx-price | Ransomware payment report applies (72 h, Cyber Security Act s 27(1)); may be a critical food and grocery asset (SOCI s 12K), so the register and CIRMP may apply | $0.01 | `0x34dbbbc8dc96f65d3a90bd22f76a5ad66b3931f9c4281076a5199e88b4029059` |
 
+
+## 28 December 2026 (epoch 297)
+
+Five paid asks at 21:42 UTC, all to the Cascade endpoints declared on 27 Dec, after both miners passed revalidation (7068 and 7052 `approved`). All came back complete.
+
+| Tool | Request | Miner | Result | Cost | Receipt |
+|---|---|---|---|---|---|
+| `telegraph_ask_miner` | `/deps/vendor` (GET), `vendor=cloudflare` | 7068 truvian-url-verdict | 51 of 94 watched domains use Cloudflare on strong evidence, 3 medium only; 31 not observable, 24 of them with no other signal, so a dependency is not ruled out | $0.01 | `0x481404dcc10c7bdacc98b4641395efdf5385d1fe460043c5cbee9ba5fa89b52a` |
+| `telegraph_ask_miner` | `/deps/shared` (GET), `domains=woolworths.com.au,coles.com.au` | 7068 truvian-url-verdict | 9 shared vendors, all medium evidence (Akamai DNS, Microsoft 365, OneTrust, SAP SuccessFactors and 5 more); none strong; both homepages not observable (403, timeout); shared TLS issuer listed as observation only | $0.01 | `0x3ae0eb12e23bdf288d992df5a1dfddc6c9e2dee28eff4f418f1243897fdd8611` |
+| `telegraph_ask_miner` | `/soci/sectors` (GET), `sector=energy` | 7052 truvian-asx-price | SOCI s 8D(e) energy sector, 4 asset classes (electricity, gas, energy market operator, liquid fuel) with statutory tests and rule thresholds | $0.01 | `0x553f313b426d3871fe0a46fc8b1906f5a1c9e131e8b63e1ced19a2f0000d354d` |
+| `telegraph_ask_miner` | `/io/industry` (GET), `q=telecommunications` | 7052 truvian-asx-price | IOIG 5801 Telecommunication services: A$61,701m output, 51.6k FTE, Type I output multiplier 2.084 (Truvian derivation from ABS 2023-24 tables) | $0.01 | `0x60477e92646eee56b7265285c11c896cf463189c6e230d1672d98f6362a5b7c7` |
+| `telegraph_ask_miner` | STOCK_PRICE_ASX_EQUITY, Telstra (TLS) | 7052 truvian-asx-price | `price_aud: 5.3`, median of ASX, CNBC, Yahoo Finance, TradingView (all 5.30), market in pre-open | $0.01 | `0xdbbb3d57a623dc161009375dc3662ddfe73f40725ad3ecb0334116dc3bf5edda` |
