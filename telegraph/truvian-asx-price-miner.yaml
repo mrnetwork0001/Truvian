@@ -230,7 +230,7 @@ endpoints:
               Share recovered, 0 to 1.
   - path: /io/situation
     external_path: /io/situation
-    method: GET
+    method: POST
     intents: [STOCK_PRICE_ASX_EQUITY]
     description: >-
       A person's own words about their work (direct call), e.g. "I sell
@@ -239,9 +239,10 @@ endpoints:
       concordance and the 4,449 ANZSIC 2006 primary activities: what they
       sell, the services they use, their suppliers at every order of the ABS
       input-output chains and who buys from them. Asks a follow-up question
-      instead of guessing when the words fit more than one industry.
+      instead of guessing when the words fit more than one industry. POST, so
+      the person's words travel in the body, never in a URL.
     params:
-      query:
+      body:
         required:
           - name: text
             type: string
