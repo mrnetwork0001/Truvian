@@ -2,16 +2,16 @@
 
 Package `industry-consequences` for Cascade (multi-order consequences, scenarios and Follow the Money). It turns an industry and an assumed loss of sales into first-round supplier effects, total (Leontief) output effects by industry, an employment equivalent and explicit best/baseline/worst scenarios, using the Australian Bureau of Statistics (ABS) *Australian National Accounts: Input-Output Tables*, 2023-24 financial year (cat. 5209.0.55.001), released 25 March 2026.
 
-**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences. Since 27 Dec 2026 the three routes are declared as endpoints of miner 7052 (`/io/industry`, `/io/impact`, `/io/scenarios`, served at `/intel/asx/io/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`.
+**Telegraph intent: none.** No Telegraph intent asks for input-output multipliers or industry consequences. Since 27 Dec 2026 the three routes are declared as endpoints of miner 7052 (`/io/industry`, `/io/impact`, `/io/scenarios`, served at `/intel/asx/io/*`; updateMiner tx `0x76c51fd7f3aed63320bf0191f2b071b9cf8ff8245deb84610911cd41094bf8b2`), so they can be called through Telegraph as direct endpoint calls. 7052's scored answer stays `/price`. Since 28 Dec 2026 four more are declared on 7052: `/io/situation`, `/io/chain`, `/io/paths` and `/io/spillover` (updateMiner tx `0x5642a61ffb4ad24483f9629dbb470f562ce7b3c9d6b2daf86735991147ad09d6`, block 12432664); see section 11.
 
 | | |
 |---|---|
-| Module | `src/live/io.ts` (exports `ioIndustry`, `ioImpact`, `ioScenarios`, `matchIndustries`, `fmt`, `DEFAULT_SCENARIO_PARAMETERS`) |
-| Data | `data/abs-io/2023-24/` (JSON matrices, concordance, aliases, `provenance.json`) |
-| Builder | `src/scripts/build_abs_io.py` (stdlib only, run with `python3 -I`) |
-| Tests | `src/scripts/test-io.ts` (101 offline checks; `LIVE=1` adds 7 checks against the ABS URLs) |
-| Public routes | `GET https://truth.truvian.xyz/intel/io/industry?q=…`, `GET\|POST https://truth.truvian.xyz/intel/io/impact`, `GET\|POST https://truth.truvian.xyz/intel/io/scenarios` |
-| Wiring | The three handlers are exported from `src/live/io.ts` and take plain input objects (query or JSON body fields). `src/live/miner.ts` and its route table belong to another package and do **not** yet mount these routes; the route names above are the agreed public paths. |
+| Module | `src/live/io.ts` (exports `ioIndustry`, `ioImpact`, `ioScenarios`, `matchIndustries`, `fmt`, `DEFAULT_SCENARIO_PARAMETERS`); `src/live/chains.ts` (`ioSituation`, `ioChain`, `ioPaths`, `ioSpillover`); `src/live/activities.ts` (ANZSIC primary activities) |
+| Data | `data/abs-io/2023-24/` (JSON matrices, concordance, aliases, `provenance.json`); `data/anzsic/anzsic2006r2_activities.json` (4,449 primary activities for 506 ANZSIC classes) |
+| Builder | `src/scripts/build_abs_io.py` (stdlib only, run with `python3 -I`); `src/scripts/refresh_io_aliases.py` (aliases only, no downloads); `src/scripts/build_anzsic_activities.py` |
+| Tests | `src/scripts/test-io.ts` (113 offline checks; `LIVE=1` adds checks against the ABS URLs); `src/scripts/test-chains.ts` (232 offline checks); `src/scripts/eval-situation.ts` (two sets of 25 unseen descriptions) |
+| Public routes | `GET https://truth.truvian.xyz/intel/io/industry?q=…`, `GET\|POST https://truth.truvian.xyz/intel/io/impact`, `GET\|POST https://truth.truvian.xyz/intel/io/scenarios`, and `situation?text=…`, `chain?industry=…`, `paths?from=…&to=…`, `spillover?industry=…` under the same base |
+| Wiring | `src/live/miner.ts` mounts all seven routes under `/intel/io/*` and, for miner 7052, under `/intel/asx/io/*`. Handlers take plain input objects (query or JSON body fields). |
 
 ## 1. What it does
 
@@ -1060,3 +1060,33 @@ The same case under the default best / baseline / worst parameters (baseline = e
 * **ABS disclaimer**: the ABS does not warrant the accuracy of the data and the tables are estimates compiled with modelling; the caveats in section 5 are the ABS's own.
 * **Access**: static files on `www.abs.gov.au`, no API key, no sign-up, no bot-protection circumvention; requests use the User-Agent `Truvian intelligence (+https://truvian.xyz)`.
 * **Truvian's additions** (`aliases.json`, the derived multipliers, the impact and scenario arithmetic, the JSON matrices) are Truvian's own work built on the ABS tables and inherit the CC BY 4.0 attribution requirement for the underlying ABS data.
+
+## 11. Supply chains, situation reading and spillover (added 28 Dec 2026)
+
+Built for the Cascade asks of 28 Dec: let anyone describe their own circumstances in plain words, follow dependencies in both directions without stopping at the third order, show substitution pressure between providers, and quantify where the tables allow it. All four routes are deterministic (no network calls, no model) and run in 10-20 ms.
+
+| Route | Input | Answers |
+|---|---|---|
+| `/io/situation` | `text` (the person's own words); optional `grow_or_sell`, `activity_kind` (answers to follow-up questions) | What they sell, the services they use, suppliers at every order, who buys from them, a watchlist, and follow-up questions where the words fit more than one industry |
+| `/io/chain` | `industry` | Every order upstream and downstream until a further order adds under 0.5% of what remains; hidden dependencies (50% or more indirect) flagged; imports per dollar |
+| `/io/paths` | `from`, `to`; optional `loss_aud_m` | Total link from Table 7, split into direct and indirect and by chain length, the strongest chains step by step, the reverse link, and a loss example |
+| `/io/spillover` | `industry`; optional `share`, `recapture`, `spare`, `days` (top level or per case) | Extra work on the other providers when one stops, the part served on time, backlog and days to clear it, output lost where work cannot move (passed through Table 7), and who feels it |
+
+**How words become industries.** Two passes. First, the ABS IOIG names, ANZSIC class names and 189 checked everyday-name entries (1,184 terms, such as "roadside stall", "truckie", "FedEx", "GoDaddy", "Shopify", "laundromat"), each checked by `refresh_io_aliases.py` to sit in the IOIG the ABS concordance gives for its ANZSIC class. Second, for words left over, the 4,449 primary activities the ABS lists under the 506 ANZSIC 2006 Rev 2.0 classes (taken from the Internet Archive copy of the ABS publication of 6 Jan 2026, sha256 recorded in the JSON, because the ABS site is offline until 4 Jan 2027). Words after "on", "via", "by", "use" and similar are read as services the person uses, not their own work. Place and country names are set aside first (so "Gold Coast" is not gold mining). Products named with a shop are read as what the shop sells, and retail is measured as a margin, as the ABS does. When a product could be grown or bought in, or an activity fits several kinds, the answer asks instead of guessing.
+
+**How chains are counted.** With A from Table 6 (supplier i per dollar of buyer j), chains of exactly n steps sum to (A^n); their sum over all n is the Leontief inverse in Table 7, which the tests check order by order. Strongest chains are found by depth-first search over A, keeping chains that carry at least 0.2% of the link, up to 8 steps. Imports are outside the chains (Table 7 is domestic); imports per dollar are shown beside them.
+
+**Spillover arithmetic.** With the stopped provider's share s, the share of its customers who move r, the others' spare capacity c and the outage length d days: extra work on the others is s·r/(1−s); work beyond c becomes backlog, (extra−c)·d days of normal work, cleared at c a day. Work that does not move, s·(1−r) of the industry's output over d days, is a lost-output event passed through Table 7. Default cases: best s 0.1, r 0.8, c 0.15, d 2; baseline 0.3, 0.7, 0.1, 5; worst 0.5, 0.6, 0.05, 14. They are illustrative assumptions, stated in every answer, and the caller can replace any of them.
+
+**Captured answers (production, 28 Dec 2026).**
+
+* `situation?text=I sell apples and use FedEx`: Other agriculture ("apples"), using Postal and courier pick-up and delivery ("fedex"); 83.54 cents of other industries' output per dollar across 8 orders, largest Agriculture, forestry and fishing support services (12.85 cents); asks "Do you grow what you sell, or buy it in to sell?" and the state.
+* `situation?text=online store hosted on GoDaddy`: Retail trade ("online store"), using Internet service providers, internet publishing and broadcasting, websearch portals and data processing ("godaddy"), 1.02 cents per dollar directly; asks the state.
+* `situation?text=truck driver Sydney to Melbourne`: Road transport, in New South Wales and Victoria; 79.87 cents per dollar across 7 orders, 13 cents imported directly; 55% of output goes to final buyers.
+* `paths?from=telecommunications&to=retail&loss_aud_m=10`: 2.5 cents of telecommunications per dollar of retail, 1.48 direct and 1.01 indirect (40.6%); by chain length 1 step 59.4%, 2 steps 24.5%, 3 steps 9.2%, 4 steps 3.8%; a A$10m retail loss cuts telecommunications output by about A$0.25m.
+* `spillover?industry=postal`: baseline, other providers' work rises 30% against 10% spare capacity, about 33% of moved work served on time, 1 day of backlog taking about 10 days to clear; work that does not move (A$30.65m) passes upstream as A$61.44m; best case 8.9% more work, within capacity; worst 60%, 7.7 days of backlog.
+
+**Measured on unseen descriptions.** `eval-situation.ts` holds two sets of 25 descriptions written before the matcher saw them. First sight: 15 of 25 and 16 of 25. After fixes that were general (verbs, places, use cues, compounds), not per-example: 22 and 21. Remaining misses are listed in the script header (e.g. "coffee van", "racehorses", "t-shirts").
+
+**Limits.** National industry averages for 2023-24, not facts about one business or region; no capacity data exists in the tables, so spillover capacity is an assumption; the tables do not separate firms within an industry, so "one provider stops" is modelled as a share of the industry.
+
