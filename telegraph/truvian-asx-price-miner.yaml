@@ -21,7 +21,8 @@ description: >-
   STOCK_PRICE_ASX_EQUITY. Further endpoints, for direct calls only (the
   scored answer stays /price): /reaction reads past closes for a date,
   /announcements lists a company's ASX announcements, /io/* gives industry
-  consequences from the ABS Input-Output Tables, and /soci/* gives the
+  consequences, supply chains, situation reading and spillover from the ABS
+  Input-Output Tables, and /soci/* gives the
   Australian critical-infrastructure and incident-reporting rules.
 
 docs:
@@ -227,6 +228,122 @@ endpoints:
             intents: [STOCK_PRICE_ASX_EQUITY]
             description: >-
               Share recovered, 0 to 1.
+  - path: /io/situation
+    external_path: /io/situation
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      A person's own words about their work (direct call), e.g. "I sell
+      strawberries at a roadside stand in WA" or "online store hosted on
+      GoDaddy, shipping by FedEx", read into ABS industries through the ABS
+      concordance and the 4,449 ANZSIC 2006 primary activities: what they
+      sell, the services they use, their suppliers at every order of the ABS
+      input-output chains and who buys from them. Asks a follow-up question
+      instead of guessing when the words fit more than one industry.
+    params:
+      query:
+        required:
+          - name: text
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The person's own description, in plain words.
+        optional:
+          - name: grow_or_sell
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Answer to the follow-up question, grow or sell.
+          - name: activity_kind
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Answer to the follow-up question, e.g. make, retail or service.
+  - path: /io/chain
+    external_path: /io/chain
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Every order of an industry's supply chain in both directions (direct
+      call): what it needs upstream and who depends on it downstream, order
+      by order from ABS Table 6 until a further order adds under 0.5%, with
+      totals that match ABS Table 7, hidden dependencies (mostly indirect)
+      flagged, and imports per dollar.
+    params:
+      query:
+        required:
+          - name: industry
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              IOIG code or industry words, e.g. road transport.
+  - path: /io/paths
+    external_path: /io/paths
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      How a disruption in one industry reaches another (direct call): the
+      total link from ABS Table 7, split into direct and indirect and by chain
+      length, with the strongest chains step by step, and an optional loss
+      example.
+    params:
+      query:
+        required:
+          - name: from
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The disrupted industry, e.g. telecommunications.
+          - name: to
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The industry it reaches, e.g. retail.
+        optional:
+          - name: loss_aud_m
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Lost output in the disrupted industry, A$ millions.
+  - path: /io/spillover
+    external_path: /io/spillover
+    method: GET
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    description: >-
+      Substitution when one provider in an industry stops (direct call), e.g.
+      an Australia Post outage moving parcels to couriers: extra work on the
+      other providers, backlog and days to clear it, and the output lost when
+      work cannot move, in best, baseline and worst cases whose assumptions
+      the caller can change. Illustrative assumptions, not observed figures.
+    params:
+      query:
+        required:
+          - name: industry
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              IOIG code or industry words, e.g. postal.
+        optional:
+          - name: share
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              The stopped provider's share of the industry's work, 0 to 1.
+          - name: recapture
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Share of its customers who move to other providers, 0 to 1.
+          - name: spare
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Spare capacity of the other providers, 0 to 1.
+          - name: days
+            type: string
+            intents: [STOCK_PRICE_ASX_EQUITY]
+            description: >-
+              Outage length in days.
   - path: /soci/sectors
     external_path: /soci/sectors
     method: GET
