@@ -295,3 +295,108 @@ Executors `truvian-scorer-ssm2b-v1` (port 8100) and `truvian-scorer-crl2c-v1` (8
 38.49.209.147, started on demand by the gate; gate backup `adapter-gate.py.bak-20261222`.
 The node was judging adapters again that day (1807 won FACT_CHECK at 19:48 UTC), though the
 RAM-budget fault still rejected some (one at 20:53 UTC).
+
+## 29 Dec 2026: FINANCIAL_DATA, THREAT_IP_REPUTATION, WEATHER_FORECAST, SANCTIONS v3
+
+The seats on the node at 18:00 UTC on 29 Dec (`/api/wasm`):
+
+| Family | Champion | What a challenger needs |
+|---|---|---|
+| SANCTIONS_SCREENING_MATCH | 2100 (`0xb3fb`), 28 of 30, replaced our 1982 (26) at 13:27 UTC | 2 more pairs than 2100 on the same sample, so 30 of 30 if it scores 28 again |
+| FINANCIAL_DATA | none; the foundation alone scored 29/30, 26/29 and 23/30 in three rounds | at least the foundation plus 2 pairs (plus 1 when the foundation has 29 of 30) |
+| WEATHER_FORECAST (both children) | 2059 (`0xb3fb`), 27 of 29 (14 forecast pairs, 15 verify pairs) | 2 more than 2059: 29 of 29 |
+| THREAT_IP_REPUTATION | none; the foundation alone scored 27/30, 24/24, 22/24, 25/28 | the foundation plus 2 pairs |
+
+An adapter for the verify child goes on the family: the node rejected 1925 and 2025, registered
+on WEATHER_FORECAST_VERIFY, with "served by family WEATHER_FORECAST: register the adapter on
+WEATHER_FORECAST". Pending rivals at the time: sanctions 2417 and 2449; FINANCIAL_DATA 2385 and
+2479; WEATHER_FORECAST 2413 and 2446; THREAT_IP_REPUTATION 2556, 2490, 2364 and 2152. The node's
+queue was about 18 hours behind the registrations (234 pending entries).
+
+Bar for registering: on our held-out sets the adapter beats the opponent it will meet (the
+foundation for an empty seat, the champion otherwise) by at least 6.7 points (2 pairs in 30),
+and is at least level with it on our own pool rows where we have some (they are never trained
+on). Rival packages were downloaded into their own directories and scored locally only, as the
+incumbents were before. Every held-out set was first checked against the node's own verdicts
+on rivals (a rival the node ranked below the foundation must rank below it here too).
+
+### Generators
+
+| File | What it writes |
+|---|---|
+| `gen_financial.py` | invented US-listed companies (including offset fiscal years) and tokens with consistent figures; the worse answer gives basic for diluted EPS, adjusted for GAAP EPS, the calendar quarter for an offset fiscal quarter, quarter-over-quarter for year-over-year growth, operating for net income, the full year or year-ago quarter, a 1,000x scale slip, a loss as a profit, enterprise value or a stale figure for market cap, the earnings yield for the P/E, operating for gross margin; for tokens fully diluted value or volume for market cap, 7-day for 24-hour volume, the wrapped token. Answers are prose, a line, bullets or the intent's response fields |
+| `gen_threat_ip.py` | IPv4 reputation records (abuse score, reports, categories, blocklists, ASN, last seen) for attackers, botnet C2s, Tor exits, benign research scanners, public resolvers, clean, stale and non-routable addresses; the worse answer flips the verdict, takes another address's record, gets the score, category, list or ASN wrong, calls a Tor exit, scanner or resolver an attacker, reports old activity as current, rates a private address, contradicts itself or hedges |
+| `gen_weather.py` | both children: forecasts (Fahrenheit reported as Celsius, high and low swapped, another day, a same-named place elsewhere, rain amount as probability, a condition that contradicts the figures) and forecast verification under a stated tolerance (a strict reading that fails a forecast within it, a loose one, the forecast rain as observed, Fahrenheit or inches misread, the previous day, the forecast repeated as the record, the low compared) |
+| `gen_sanctions3.py` | `gen_sanctions2.py` plus matched queries whose reference is wrong or empty (a terse "No", an unchecked "not listed", a chat-model disclaimer) while the better answer reports the real listing, and one-letter misspellings of listed names |
+
+All four training files pass the kit's dataset gate:
+
+| Training file (4,000 pairs) | surface probe | length shortcut | held-out leak | unique negatives |
+|---|---:|---:|---:|---:|
+| FINANCIAL_DATA | 64.8% | 51.7% | 0.2% | 100% |
+| THREAT_IP_REPUTATION | 63.9% | 54.2% | 0.3% | 99.6% |
+| WEATHER_FORECAST | 61.5% | 51.4% | 0.0% | 100% |
+| SANCTIONS v3 | 63.0% | 52.4% | 8.2% | 94.9% |
+
+Training as before: kit `train_adapter`, rank 8, alpha 16, all four attention projections,
+lr 2e-4, batch 4 x 4, seed 7, 3 epochs with early stopping on val loss, every epoch kept, on
+the M5 Pro GPU (fp32, MPS). Train and test use disjoint companies, tokens, addresses, places or
+queries (split by hash).
+
+### FINANCIAL_DATA
+
+| Model | fd-test 400 | fd-test2 400 (another seed and style mix, 40% tokens) | our 54 pool rows |
+|---|---:|---:|---:|
+| foundation | 351 (87.75%) | 343 (85.75%) | 48 |
+| 2010 (lost on the node at 27 vs the foundation's 29) | 324 (81.00%) | | 36 |
+| 2385 (`0x4cde`, pending) | 351 (87.75%) | 339 (84.75%) | 53 |
+| 2479 (`0x8b22`, pending) | 352 (88.00%) | 352 (88.00%) | 51 |
+| fd1 epoch 0 / 1 | 380 / 380 | 379 (epoch 1) | 53 / 54 |
+| **fd1 (epoch 2, best val loss 0.0868)** | **382 (95.50%)** | **378 (94.50%)** | **54** |
+
+The held-out set agrees with the node on 2010 (below the foundation). The foundation's misses on
+our pool rows are the offset-fiscal-year and diluted-EPS rows; fd1 orders all 54. Package
+`judgment`, 194 tensors, 6,316,992 bytes, keccak `0x2e2a2db4…f67b`, checked by `adapterbuild
+lora` from a scratch copy of the kit whose offline catalog lists FINANCIAL_DATA,
+THREAT_IP_REPUTATION and WEATHER_FORECAST as judgment (the node classes them so; the released
+catalog does not list them). The hosted executor echoes the hash and returned the same margins
+as PyTorch (13.314, 11.810, 4.356) on three held-out pairs, bit-identical on a second call.
+
+| Id | Tx | Block | Package URL | Runnable URL |
+|---:|---|---:|---|---|
+| 2576 | `0xba15299c30682fa92880c4d7314f63fa9bb0e346553532a422c476245708c18d` | 12438407 | https://truth.truvian.xyz/pkg/fd-v1.safetensors | https://scorer.truvian.xyz/v3/fd/runnable |
+
+Registered on 29 Dec (node `registered_at` 19:26:31 UTC) from 0x5Eff (bond 0.10 test USDC, dry run first, Diamond
+`0x72a7…a08b` confirmed on the addresses page). Executor `truvian-scorer-fd-v1` on port 8102;
+gate backup `adapter-gate.py.bak-20261229`.
+
+### THREAT_IP_REPUTATION
+
+We have no pool rows for this intent, so besides two generated held-out sets there is a small
+hand-written set (16 pairs, `tip-hand`, kept local) in formats the generator never writes
+(AbuseIPDB-style JSON, GreyNoise wording, a Tor exit whose reference says high risk, Cloudflare
+anycast, Emotet C2 on Feodo Tracker).
+
+| Model | tip-test 400 | tip-test2 400 (another seed and style mix) | tip-hand 16 |
+|---|---:|---:|---:|
+| foundation | 311 (77.75%) | 324 (81.00%) | 13 |
+| 2279 (`0x4cde`; on the node 28 vs the foundation's 27) | 324 (81.00%) | 332 (83.00%) | 14 |
+| 1728 (`0x8b22`; tied the foundation, lost the tie-break) | 297 (74.25%) | 318 (79.50%) | |
+| 2556 (`0x4cde`, pending) | 334 (83.50%) | 342 (85.50%) | 15 |
+| tip1 epoch 0 | 374 (93.50%) | 369 (92.25%) | 14 |
+| **tip1 epoch 1 (registered)** | **372 (93.00%)** | **374 (93.50%)** | **15** |
+| tip1 epoch 2 (best val loss) | 372 (93.00%) | 374 (93.50%) | 14 |
+
+The held-out sets order the rivals as the node did (2279 a little above the foundation, 1728 a
+little below), and the gaps are of the node's size (2279: +3.25 points here, +1 pair in 30
+there). Epoch 1 was taken over epoch 2 for the hand-written set (same synthetic scores). Package
+keccak `0xae133e29…e992`, 6,317,000 bytes, checked by the scratch `adapterbuild lora`; the
+executor echoes the hash and gave PyTorch's margins (-0.105, 9.906, 11.640) on three held-out
+pairs, identically on a second call.
+
+| Id | Tx | Block | Package URL | Runnable URL |
+|---:|---|---:|---|---|
+| 2635 | `0xb1a8043d01d12e76972db583d9fb05ce02ac41cbeeb43c14abfa21b4e93e079e` | 12438681 | https://truth.truvian.xyz/pkg/tip-v1.safetensors | https://scorer.truvian.xyz/v3/tip/runnable |
+
+Registered on 29 Dec (node `registered_at` 20:24:19 UTC) from 0x5Eff, after a dry run. Executor `truvian-scorer-tip-v1`
+on port 8103.
