@@ -114,7 +114,26 @@ export interface ActivityHit {
  * Match one word (or two-word phrase) of the person's text against the published activities.
  * context is the words around it; its cues choose between growing, making, selling and services.
  */
-export function matchActivity(phrase: string, context: string): ActivityHit | null {
+/** Stems of a class's title, for reading the rest of the person's sentence against. */
+const titleStems = (e: Entry): Set<string> => new Set(e.cls.title.toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/[\s-]+/).filter((w) => w.length >= 4 && !SKIP.has(w)).map(stem));
+
+/**
+ * How many other words of the person's sentence the class names ("plumbing" in "a plumbing business
+ * that buys pipes" names "Plumbing Goods Wholesaling", not "Cigarette and Tobacco Product Manufacturing").
+ */
+function overlap(e: Entry, others: string[]): number {
+  if (!others.length) return 0;
+  const t = titleStems(e);
+  let n = 0;
+  for (const o of others) if (t.has(o)) n++;
+  return n;
+}
+
+/**
+ * bought: the phrase is something the person buys in ("buy flour from a mill"), so the class that makes
+ * or grows it is meant, not one that sells it or a machine that handles it.
+ */
+export function matchActivity(phrase: string, context: string, sentence: string[] = [], bought = false): ActivityHit | null {
   const parts = phrase.toLowerCase().split(/\s+/).filter(Boolean);
   if (!parts.length || parts.some((p) => SKIP.has(p))) return null;
   const isCue = (p: string): boolean => VERBS.has(p);
@@ -135,22 +154,39 @@ export function matchActivity(phrase: string, context: string): ActivityHit | nu
   const all = (INDEX.get(stems[0]!) ?? []).filter((e) => stems.every((s) => e.nouns.includes(s)));
   const strict = all.filter((e) => stems.length > 1 ? e.nouns.join(' ').includes(stems.join(' ')) : e.head === stems[0] || e.nouns.length === 1);
   // fall back to activities that mention the word anywhere ("cattle" in "Beef cattle farming")
-  const pool = strict.length ? strict : stems.length === 1 ? all.filter((e) => e.nouns.length <= 3) : [];
+  // a bought good is meant as the good itself, so every activity that makes or grows it counts
+  // ("Wheaten flour manufacturing" for flour, not only activities that start with the word)
+  const goodsPool = bought && stems.length === 1 ? all.filter((e) => (e.kind === 'make' || e.kind === 'grow') && e.nouns.length <= 4) : [];
+  const pool = goodsPool.length ? goodsPool : strict.length ? strict : stems.length === 1 ? all.filter((e) => e.nouns.length <= 3) : [];
   if (!pool.length) return null;
   context = `${context} ${extraCue}`;
   const cues = CUES.filter(([re]) => re.test(context)).map(([, k]) => k);
+  const others = [...new Set(sentence.map((w) => w.toLowerCase()).filter((w) => w.length >= 4 && !isVagueWord(w)).map(stem))].filter((w) => !stems.includes(w));
+  const fit = new Map<Entry, number>(pool.map((e) => [e, overlap(e, others)]));
+  // how many of a class's published activities name the word: "cable" is five activities of Electric
+  // Cable and Wire Manufacturing and one of Rope, Cordage and Twine, so the first is its everyday sense
+  const perClass = new Map<string, number>();
+  for (const e of pool) perClass.set(e.cls.code, (perClass.get(e.cls.code) ?? 0) + 1);
+  const weight = (e: Entry): number => perClass.get(e.cls.code)!;
   const byKind = new Map<ActivityKind, Entry>();
   for (const e of pool) {
     const k = e.kind ?? 'service';
     const cur = byKind.get(k);
-    const better = !cur || (e.head === stems[0] && cur.head !== stems[0]) || (e.nouns.length < cur.nouns.length && (e.head === stems[0]) === (cur.head === stems[0]));
+    const fe = fit.get(e)!; const fc = cur ? fit.get(cur)! : -1;
+    const we = weight(e); const wc = cur ? weight(cur) : -1;
+    const better = !cur || fe > fc || (fe === fc && (we > wc || (we === wc && ((e.head === stems[0] && cur.head !== stems[0]) || (e.nouns.length < cur.nouns.length && (e.head === stems[0]) === (cur.head === stems[0]))))));
     if (better) byKind.set(k, e);
   }
   const kinds = [...byKind.keys()];
   const order: ActivityKind[] = ['grow', 'make', 'retail', 'wholesale', 'service'];
-  const cuedKinds = [...new Set(cues.filter((c) => byKind.has(c)))];
+  const kindFit = (k: ActivityKind): number => fit.get(byKind.get(k)!)!;
+  // the rest of the sentence names one kind's class and no other: that kind, unless a cue says otherwise
+  const best = Math.max(...kinds.map(kindFit));
+  const fitted = best > 0 && kinds.filter((k) => kindFit(k) === best).length === 1 ? kinds.find((k) => kindFit(k) === best)! : null;
+  const cuedKinds = [...new Set(cues.filter((c) => byKind.has(c)))].sort((a, b) => kindFit(b) - kindFit(a));
   const cued = cuedKinds[0] ?? null;
-  const pick = cued ?? (kinds.length === 1 ? kinds[0]! : null) ?? order.find((k) => byKind.has(k))!;
+  const goods = bought ? (['make', 'grow'] as ActivityKind[]).filter((k) => byKind.has(k)).sort((a, b) => kindFit(b) - kindFit(a))[0] ?? null : null;
+  const pick = goods ?? (fitted && (!cuedKinds.length || cuedKinds.includes(fitted)) ? fitted : null) ?? cued ?? (kinds.length === 1 ? kinds[0]! : null) ?? fitted ?? order.find((k) => byKind.has(k))!;
   const chosen = byKind.get(pick)!;
   return {
     word: phrase,
@@ -164,7 +200,7 @@ export function matchActivity(phrase: string, context: string): ActivityHit | nu
       const e = byKind.get(k)!;
       return { kind: k, class_code: e.cls.code, class_title: e.cls.title, ioig: e.cls.ioigs[0]!, activity: e.activity };
     }),
-    decided: cuedKinds.length === 1 || kinds.length === 1,
+    decided: goods !== null || cuedKinds.length === 1 || kinds.length === 1 || (fitted !== null && pick === fitted),
     confidence: strict.length ? 'high' : 'low',
   };
 }

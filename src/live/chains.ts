@@ -440,10 +440,25 @@ const USE_CUES = /\b(use|uses|using|used|through|via|with|on|by|hosted|host|host
 const SELL_CUES = /\b(sell|sells|selling|sold|retail|stand|stall|shop|store)\b/i;
 const STOP = new Set(['i', 'im', "i'm", 'we', 'our', 'my', 'a', 'an', 'the', 'and', 'or', 'at', 'in', 'on', 'for', 'to', 'of', 'from', 'between', 'is', 'am', 'are', 'be', 'it', 'its', 'that', 'this', 'as', 'me', 'us', 'run', 'own', 'small', 'little', 'local', 'business', 'company', 'operating', 'operate', 'work', 'job']);
 
-/** A phrase is a service you use when one of the two words before it is "use", "via", "on", "by" and so on. */
+/** Verbs of buying: what follows them, up to the next verb of the person's own work, is bought in. */
+const BUY_VERBS = /^(buy|buys|buying|bought|purchase|purchases|purchasing|purchased|order|orders|ordering|ordered|source|sources|sourcing|sourced)$/;
+/** Verbs of the person's own work, which end a run of bought things ("buy flour and bake bread"). */
+const OWN_VERBS = /^(sell|sells|selling|sold|make|makes|making|made|grow|grows|growing|grew|bake|bakes|baking|brew|brews|cook|cooks|build|builds|install|installs|repair|repairs|fix|fixes|run|runs|drive|drives|deliver|delivers|supply|supplies|provide|provides|offer|offers|manufacture|manufactures|produce|produces|farm|farms|raise|raises|export|exports|import|imports|resell|resells)$/;
+
+/**
+ * A phrase is a service you use when one of the two words before it is "use", "via", "on", "by" and so on,
+ * or when the nearest earlier verb in its sentence is one of buying ("buy pipes and fittings from a
+ * wholesaler": pipes, fittings and the wholesaler are all bought in).
+ */
 function roleOf(words: string[], s: number): 'what_you_do' | 'what_you_use' {
   const prev = words.slice(Math.max(0, s - 2), s).join(' ');
-  return USE_CUES.test(prev) && !SELL_CUES.test(words[s - 1] ?? '') ? 'what_you_use' : 'what_you_do';
+  if (USE_CUES.test(prev) && !SELL_CUES.test(words[s - 1] ?? '')) return 'what_you_use';
+  for (let k = s - 1; k >= Math.max(0, s - 8); k--) {
+    const w = words[k]!;
+    if (OWN_VERBS.test(w)) return 'what_you_do';
+    if (BUY_VERBS.test(w)) return 'what_you_use';
+  }
+  return 'what_you_do';
 }
 
 interface Understood { phrase: string; role: 'what_you_do' | 'what_you_use' | 'what_you_sell'; index: number; match: IoIndustryMatch; hit?: ActivityHit }
@@ -484,11 +499,11 @@ function understand(text: string): { found: Understood[]; unmatched: string[] } 
         const gram = words.slice(s, s + n);
         if (gram.some((w) => STOP.has(w)) || STATES.some((st) => st.words.test(gram.join(' ')))) continue;
         const context = [...words.slice(Math.max(0, s - 4), s), ...words.slice(s + n, s + n + 4)].join(' ');
-        const hit = matchActivity(gram.join(' '), context);
+        const role = roleOf(words, s);
+        const hit = matchActivity(gram.join(' '), context, words.filter((w, k) => k < s || k >= s + n), role === 'what_you_use');
         if (!hit) continue;
         const index = CODE_INDEX.get(hit.ioig);
         if (index === undefined) continue;
-        const role = roleOf(words, s);
         for (let k = s; k < s + n; k++) taken[k] = true;
         const match: IoIndustryMatch = { index, code: code(index), name: name(index), score: 80, match: 'anzsic_activity', via: `${hit.class_code} ${hit.class_title}: "${hit.activity}"`, anzsic_class: { code: hit.class_code, name: hit.class_title } };
         found.push({ phrase: gram.join(' '), role, index, match, hit });

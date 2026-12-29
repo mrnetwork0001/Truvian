@@ -185,6 +185,15 @@ const sit = (text: string, extra: Record<string, unknown> = {}) => ioSituation({
   check('import and sell asks which kind', kq.questions.some((q) => q.id === 'activity_kind'));
   const ka = sit('I import clothing and sell it on Shopify', { activity_kind: 'import, wholesale or distribute' });
   check('answering the kind switches to wholesale', ka.understood.activities.some((x) => x.industry.code === '3301') && !ka.questions.some((q) => q.id === 'activity_kind'));
+  // things bought in are inputs, read as the industry that makes them, not as what the person sells
+  const plumb = sit('I run a small plumbing business in Brisbane and buy pipes and fittings from a hardware wholesaler');
+  check('bought pipes are not what a plumber sells', !plumb.understood.activities.some((x) => x.kind === 'what_you_sell') && plumb.understood.activities.some((x) => x.industry.code === '3201'));
+  check('bought pipes read as plastic pipe, not tobacco', plumb.understood.services_you_use.some((x) => x.industry.code === '1901') && !plumb.understood.services_you_use.some((x) => x.industry.code === '1205'));
+  check('bought fittings read as fabricated metal', plumb.understood.services_you_use.some((x) => x.industry.code === '2204'));
+  check('ordered cable reads as electric cable', sit('I am an electrician and order cable from a supplier in Perth').understood.services_you_use.some((x) => x.industry.code === '2403'));
+  check('bought flour reads as grain mill, not machinery', sit('We bake bread and buy flour from a mill').understood.services_you_use.some((x) => x.industry.code === '1106'));
+  check('bought timber reads as sawmill products', sit('I make furniture and buy timber from a timber yard').understood.services_you_use.some((x) => x.industry.code === '1401'));
+  check('import is the person\'s own trade, not a purchase', !sit('I import clothing and sell it on Shopify').understood.services_you_use.some((x) => x.industry.code === '1301' || x.industry.code === '1302'));
   const low = sit('We have a cattle station in the Kimberley');
   check('cattle station reads beef cattle farming', low.understood.activities.some((x) => x.industry.code === '0101'));
   const none = sit('hello there');
