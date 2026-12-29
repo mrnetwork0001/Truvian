@@ -190,6 +190,7 @@ const sit = (text: string, extra: Record<string, unknown> = {}) => ioSituation({
   check('bought pipes are not what a plumber sells', !plumb.understood.activities.some((x) => x.kind === 'what_you_sell') && plumb.understood.activities.some((x) => x.industry.code === '3201'));
   check('bought pipes read as plastic pipe, not tobacco', plumb.understood.services_you_use.some((x) => x.industry.code === '1901') && !plumb.understood.services_you_use.some((x) => x.industry.code === '1205'));
   check('bought fittings read as fabricated metal', plumb.understood.services_you_use.some((x) => x.industry.code === '2204'));
+  check('a supplier named after your own trade is not an input', !sit('I am a plumber and buy fittings from a plumbing supply store').understood.services_you_use.some((x) => x.industry.code === '3201'));
   check('ordered cable reads as electric cable', sit('I am an electrician and order cable from a supplier in Perth').understood.services_you_use.some((x) => x.industry.code === '2403'));
   check('bought flour reads as grain mill, not machinery', sit('We bake bread and buy flour from a mill').understood.services_you_use.some((x) => x.industry.code === '1106'));
   check('bought timber reads as sawmill products', sit('I make furniture and buy timber from a timber yard').understood.services_you_use.some((x) => x.industry.code === '1401'));

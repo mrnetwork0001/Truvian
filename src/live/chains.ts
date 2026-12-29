@@ -539,7 +539,9 @@ export function ioSituation(input: unknown) {
   // Answers to earlier follow-up questions, passed back by the caller
   const grows = textField(obj, ['grow_or_sell', 'grows']);
   let does = found.filter((f) => f.role === 'what_you_do');
-  const uses = found.filter((f) => f.role === 'what_you_use');
+  // a bought-in phrase that names the person's own industry ("a plumbing supply store" for a plumber)
+  // describes the seller, not a separate input
+  const uses = found.filter((f) => f.role === 'what_you_use' && !found.some((d) => d.role === 'what_you_do' && d.index === f.index));
   const isFarm = (i: number) => code(i).startsWith('01') || code(i).startsWith('02') || code(i).startsWith('03');
   const sells = /\b(sell|sells|selling|sold|stand|stall|shop|market)\b/i.test(text);
   const TRADE = new Set(['3901', '3301']);
