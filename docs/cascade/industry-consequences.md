@@ -9,7 +9,7 @@ Package `industry-consequences` for Cascade (multi-order consequences, scenarios
 | Module | `src/live/io.ts` (exports `ioIndustry`, `ioImpact`, `ioScenarios`, `matchIndustries`, `fmt`, `DEFAULT_SCENARIO_PARAMETERS`); `src/live/chains.ts` (`ioSituation`, `ioChain`, `ioPaths`, `ioSpillover`); `src/live/activities.ts` (ANZSIC primary activities) |
 | Data | `data/abs-io/2023-24/` (JSON matrices, concordance, aliases, `provenance.json`); `data/anzsic/anzsic2006r2_activities.json` (4,449 primary activities for 506 ANZSIC classes) |
 | Builder | `src/scripts/build_abs_io.py` (stdlib only, run with `python3 -I`); `src/scripts/refresh_io_aliases.py` (aliases only, no downloads); `src/scripts/build_anzsic_activities.py` |
-| Tests | `src/scripts/test-io.ts` (113 offline checks; `LIVE=1` adds checks against the ABS URLs); `src/scripts/test-chains.ts` (232 offline checks); `src/scripts/eval-situation.ts` (two sets of 25 unseen descriptions) |
+| Tests | `src/scripts/test-io.ts` (113 offline checks; `LIVE=1` adds checks against the ABS URLs); `src/scripts/test-chains.ts` (240 offline checks); `src/scripts/eval-situation.ts` (two sets of 25 unseen descriptions and one of 15 on what a business buys) |
 | Public routes | `GET https://truth.truvian.xyz/intel/io/industry?q=…`, `GET\|POST https://truth.truvian.xyz/intel/io/impact`, `GET\|POST https://truth.truvian.xyz/intel/io/scenarios`, and `situation?text=…`, `chain?industry=…`, `paths?from=…&to=…`, `spillover?industry=…` under the same base |
 | Wiring | `src/live/miner.ts` mounts all seven routes under `/intel/io/*` and, for miner 7052, under `/intel/asx/io/*`. Handlers take plain input objects (query or JSON body fields). |
 
@@ -1087,6 +1087,13 @@ Built for the Cascade asks of 28 Dec: let anyone describe their own circumstance
 * `spillover?industry=postal`: baseline, other providers' work rises 30% against 10% spare capacity, about 33% of moved work served on time, 1 day of backlog taking about 10 days to clear; work that does not move (A$30.65m) passes upstream as A$61.44m; best case 8.9% more work, within capacity; worst 60%, 7.7 days of backlog.
 
 **Measured on unseen descriptions.** `eval-situation.ts` holds two sets of 25 descriptions written before the matcher saw them. First sight: 15 of 25 and 16 of 25. After fixes that were general (verbs, places, use cues, compounds), not per-example: 22 and 21. Remaining misses are listed in the script header (e.g. "coffee van", "racehorses", "t-shirts").
+
+**What a business buys in (added 29 Dec 2026).** A paid ask on 29 Dec ("I run a small plumbing business in Brisbane and buy pipes and fittings from a hardware wholesaler") read the pipes and fittings as things the plumber sells, and "pipes" as tobacco pipes. Three general changes fixed it (commits `0ecd021`, `4eaaf41`):
+* a phrase is bought in when the nearest earlier verb in its sentence is one of buying (buy, purchase, order, source), up to the next verb of the person's own work; importing stays the person's own trade;
+* the rest of the sentence is read against each candidate ANZSIC class's title ("plumbing" names Plumbing Goods Wholesaling, not Cigarette and Tobacco Product Manufacturing);
+* a bought good is the class that makes or grows it, weighted by how many of the class's published activities name the word ("cable" is five activities of Electric Cable and Wire Manufacturing and one of Rope, Cordage and Twine).
+
+A third set of 15 descriptions of buying, written with expected IOIGs before its first run, scored 0 of 15 with the 28 Dec reader and 8 of 15 with the new one; sets 1 and 2 are unchanged at 22 and 21. Its misses are mostly about the person's own work, not about what they buy (a builder read as wholesale trade, a boat builder as motor vehicles, a hair salon as health care), and a two-word good such as "copper pipe" is still read word by word.
 
 **Limits.** National industry averages for 2023-24, not facts about one business or region; no capacity data exists in the tables, so spillover capacity is an assumption; the tables do not separate firms within an industry, so "one provider stops" is modelled as a share of the industry.
 
