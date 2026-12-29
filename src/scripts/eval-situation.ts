@@ -5,6 +5,8 @@
  *
  * Two sets of 25 descriptions, each written before it was first run, with the expected IOIG checked
  * against the ABS concordance. Scores on first sight (28 Dec 2026): set 1 15/25, set 2 16/25.
+ * Set 3 (what a business buys in, 15 descriptions) on first sight, 29 Dec 2026: 8/15 with the buying
+ * reader, 0/15 with the reader of 28 Dec.
  * The reader was then improved using their misses, so later scores on these sets are no longer
  * held-out numbers; a new set is needed for that. A description counts as read when any industry it
  * names is one of the expected IOIGs.
@@ -66,6 +68,42 @@ const SET2: Array<[string, string[]]> = [
   ['I drive a school bus', ['4601']],
   ['I sell fish at the docks', ['3901', '0401']],
 ];
+
+/**
+ * Set 3 (29 Dec 2026): what a business buys in. Fifteen descriptions written, with their expected IOIGs
+ * checked against the ABS concordance, before the first run. One counts as read when an industry it
+ * names as the person's work is expected, and a thing it names as bought in (services_you_use) is
+ * expected too, and nothing bought is read as what the person sells.
+ */
+const SET3: Array<[string, string[], string[]]> = [
+  ['I run a pizza shop and buy cheese from a supplier', ['4501', '3901'], ['1103']],
+  ['We are a winery and buy grapes from growers in the Barossa', ['1205'], ['0103']],
+  ['I am a builder and order bricks from a brickworks', ['3001', '3201'], ['2002']],
+  ['I run a butcher shop and buy carcasses from an abattoir', ['3901'], ['1101']],
+  ['We make beer and buy hops and malt from suppliers', ['1202'], ['0103', '1106']],
+  ['I am a mechanic and order spare parts from a dealer', ['9401'], ['2301', '3301', '3901']],
+  ['I own a bakery and purchase sugar from a refinery', ['1107', '3901'], ['1108']],
+  ['We run a furniture store and buy sofas from a factory', ['3901'], ['2501']],
+  ['I make jewellery and buy silver from a refiner', ['2502'], ['2102']],
+  ['I run a printing business and buy paper from a paper mill', ['1601'], ['1501']],
+  ['We are a dairy farm and buy fertiliser from a supplier', ['0101'], ['1803']],
+  ['I run a restaurant and source fish from a fishing co-op', ['4501'], ['0401', '1102']],
+  ['I am a painter and buy paint from a hardware store', ['3201'], ['1901']],
+  ['We build boats and order aluminium from a mill', ['2302'], ['2102']],
+  ['I run a hair salon and buy shampoo from a wholesaler', ['9501'], ['1804']],
+];
+{
+  let ok = 0;
+  for (const [text, doExp, useExp] of SET3) {
+    const r = ioSituation({ text });
+    const does = r.understood.activities.filter((a) => a.kind !== 'what_you_sell').map((a) => a.industry.code);
+    const sold = r.understood.activities.filter((a) => a.kind === 'what_you_sell').map((a) => a.industry.code);
+    const used = r.understood.services_you_use.map((u) => u.industry.code);
+    const pass = does.some((c) => doExp.includes(c)) && used.some((c) => useExp.includes(c)) && !sold.some((c) => useExp.includes(c));
+    if (pass) ok++; else console.log(`MISS set 3: ${text} -> does ${does.join(',') || '-'}; sells ${sold.join(',') || '-'}; buys ${used.join(',') || '-'}`);
+  }
+  console.log(`set 3: ${ok}/${SET3.length}`);
+}
 
 for (const [label, set] of [['set 1', SET1], ['set 2', SET2]] as const) {
   let ok = 0;
