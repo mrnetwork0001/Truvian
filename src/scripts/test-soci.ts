@@ -60,6 +60,9 @@ await test('incident types: aliases, default, unknown', async () => {
   assert.deepEqual(parseIncidentType('outage'), { type: 'availability', stated: true });
   assert.deepEqual(parseIncidentType('tampering'), { type: 'integrity', stated: true });
   assert.deepEqual(parseIncidentType('other'), { type: 'other', stated: true });
+  // The descriptor lists cyber_incident as an example, so it must be accepted.
+  assert.deepEqual(parseIncidentType('cyber_incident'), { type: 'other', stated: true });
+  assert.deepEqual(parseIncidentType('Cyber Attack'), { type: 'other', stated: true });
   assert.throws(() => parseIncidentType('meteor'), LiveInputError);
   assert.equal(INCIDENT_TYPES.length, 5);
 });

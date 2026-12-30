@@ -477,6 +477,9 @@ const INCIDENT_ALIASES: Record<string, IncidentType> = {
   availability: 'availability', outage: 'availability', downtime: 'availability', 'availability outage': 'availability', disruption: 'availability', ddos: 'availability',
   integrity: 'integrity', tampering: 'integrity', modification: 'integrity', corruption: 'integrity', 'integrity attack': 'integrity',
   other: 'other', unknown: 'other', unspecified: 'other', none: 'other',
+  // The descriptor's own example: a cyber security incident of no named kind. Every SOCI regime that does not turn on
+  // ransomware, a data breach, availability or integrity still applies, as with "other".
+  cyber_incident: 'other', 'cyber incident': 'other', 'cyber security incident': 'other', 'cybersecurity incident': 'other', 'cyber attack': 'other', cyberattack: 'other',
 };
 
 /** Incident type from the input; defaults to "other" and says so. */
