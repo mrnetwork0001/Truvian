@@ -400,3 +400,47 @@ pairs, identically on a second call.
 
 Registered on 29 Dec (node `registered_at` 20:24:19 UTC) from 0x5Eff, after a dry run. Executor `truvian-scorer-tip-v1`
 on port 8103.
+
+### Node results for 2576 and 2635 (checked 30 Dec, 20:30 UTC)
+
+| Id | Intent | Node result |
+|---:|---|---|
+| 2576 | FINANCIAL_DATA | rejected at the public-pair check, 9 of 15 (60%) against the 70% floor (30 Dec, 07:01 UTC) |
+| 2635 | THREAT_IP_REPUTATION | passed the public pairs, then lost the hidden round: 20 wins after 24 of 30 pairs, early-eliminated against the foundation's 27 of 30 (epoch 305) |
+
+Both adapters clearly beat the foundation on our held-out sets (+7.75 and +8.75 points on
+FINANCIAL_DATA, +15.25 and +12.5 on THREAT_IP_REPUTATION). The node's corpora disagreed, so these
+generated sets do not predict the node for these intents, even though they put the rivals in
+the right order. As a local dev check only, never used for training, we scored the public batch
+each executor received:
+
+| Public batch (15 pairs) | foundation | ours | rival |
+|---|---:|---:|---:|
+| FINANCIAL_DATA | 12 | 9 | 2479: 11 |
+| THREAT_IP_REPUTATION | 11 | 14 | 2556: 12, 2490: 13 |
+
+Our score_tokens.py reproduces the node's 9 of 15 for 2576. On THREAT_IP_REPUTATION the 14 of 15
+public score still gave no edge on the hidden 30.
+
+Seats on 30 Dec: FINANCIAL_DATA went to 2479 (`0x8b22`, 29 vs the foundation's 27);
+THREAT_IP_REPUTATION is still empty (2556 and 2490 each won 28 against the foundation's 27);
+WEATHER_FORECAST is held by 2654 (`0xb3fb`, 28 vs 26); SANCTIONS_SCREENING_MATCH by 2417
+(`0x8b22`, 28 vs 2100's 25).
+
+### WEATHER_FORECAST (not registered)
+
+| Model | wf-test 400 | wf-test2 400 | wf-hand 12 | 49 forecast pool rows |
+|---|---:|---:|---:|---:|
+| foundation | 338 (84.50%) | 355 (88.75%) | 11 | 49 |
+| 980 | 308 | 309 | 11 | 49 |
+| 2059 (champion until 2654) | 359 (89.75%) | 360 (90.00%) | 11 | 49 |
+| 2654 (champion since 30 Dec) | | 360 (90.00%) | | |
+| 2446 | 356 | 355 | 10 | |
+| wf1 epoch 0 | 373 | 368 | 11 | 49 |
+| wf1 epoch 1 | 387 (96.75%) | 377 (94.25%) | 11 | 49 |
+
+The seat has a champion, so a challenger needs 2 pairs more than it on the same 30 (6.7
+points). wf1 epoch 1 is 4.25 points over 2654 on wf-test2 and level on the hand-written pairs.
+That misses the bar, and 2576 and 2635 showed that a lead on our generated sets can vanish on
+the node, so wf1 was not registered. The remaining misses are close calls (forecast for the
+next or previous day, a value just off). The run was stopped during epoch 2.
