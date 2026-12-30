@@ -444,3 +444,24 @@ points). wf1 epoch 1 is 4.25 points over 2654 on wf-test2 and level on the hand-
 That misses the bar, and 2576 and 2635 showed that a lead on our generated sets can vanish on
 the node, so wf1 was not registered. The remaining misses are close calls (forecast for the
 next or previous day, a value just off). The run was stopped during epoch 2.
+
+### SANCTIONS_SCREENING_MATCH v3 (not registered)
+
+ssm3 was trained on gen_sanctions3 (seed 23; held out: seed 77) with the same recipe as the
+other adapters. All three epochs improved validation loss (0.2066, 0.0805, 0.0639); epoch 2 is the
+final adapter. The seat now belongs to 2417 (`0x8b22`, 28 of 30), so a challenger needs 30 of 30.
+
+| Model | ssm2-test 400 | ssm3-test 400 | pool batch 1 / 2 (55 / 48) | 3 public node batches (45 pairs, dev check only) |
+|---|---:|---:|---:|---:|
+| foundation | 314 | | 54 / 48 | 36 |
+| ssm2 (= 1982) | 393 | | 55 / 48 | 36 |
+| 2100 | 329 | | 48 / 45 | 41 |
+| 2417 (champion) | 296 | 280 | 55 / 48 | 37 |
+| ssm3 epoch 1 | | | | 41 |
+| **ssm3 epoch 2** | **392** | **396** | **55 / 48** | **41** |
+
+The generated sets already favour our adapters over 2417, which beat 2100 on the node, so on
+those sets ssm3 only repeats what 1982 showed. That makes the public node batches the only signal
+that has followed the node. There ssm3 adds the unreliable-reference cases and reaches 2100's 41
+of 45, below the bar we set (44 of 45, the level a 30-of-30 hidden round would need). The
+inputs of these batches stay local: they were scored, never trained on. Not registered.
