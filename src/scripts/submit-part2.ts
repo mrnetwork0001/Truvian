@@ -43,11 +43,11 @@ function readAsks(): Ask[] {
   let date = '';
   for (const line of readFileSync('telegraph/mcp-evidence/README.md', 'utf8').split('\n')) {
     const h = line.match(/^## (.+)$/);
-    if (h) { date = h[1].trim(); continue; }
+    if (h) { date = h[1]!.trim(); continue; }
     if (!line.startsWith('| `telegraph_ask')) continue;
     const c = line.split('|').slice(1, -1).map((s) => s.trim());
     if (c.length < 6) continue;
-    asks.push({ date, tool: c[0], request: c[1], miner: c[2], result: c[3], receipt: c[5] });
+    asks.push({ date, tool: c[0]!, request: c[1]!, miner: c[2]!, result: c[3]!, receipt: c[5]! });
   }
   return asks;
 }
@@ -158,7 +158,7 @@ function howToRun(m: MinerDef): string {
 async function nodeMiner(id: number) {
   const r = await fetch(`${NODE}/api/miners/${id}`);
   if (!r.ok) throw new Error(`node miner ${id}: HTTP ${r.status}`);
-  return (await r.json()).miner as {
+  return ((await r.json()) as any).miner as {
     registration_id: number; slug: string; miner_address: string; activation_status: string; yaml_url: string; yaml_hash: string;
     supported_intents: string[]; min_price_usdc: number; registered_at: string; updated_at: string;
     validation: { intent_id: string; state: string; basis: string; asked: number; graded: number; passed: number; decided_at: string; routable: boolean }[];
@@ -182,7 +182,7 @@ async function minerEntry(m: MinerDef) {
       `YAML ${n.yaml_url} (sha256 ${n.yaml_hash}); registered ${n.registered_at}, last updated ${n.updated_at}. One intent per registration, so one validation cannot take another down.`,
     ),
     mcp: MCP_SIBLING[m.id]
-      ? clip(`${MCP_SIBLING[m.id].note}\n${mcpFor((a) => a.miner.startsWith(`${MCP_SIBLING[m.id].id} `))}`)
+      ? clip(`${MCP_SIBLING[m.id]!.note}\n${mcpFor((a) => a.miner.startsWith(`${MCP_SIBLING[m.id]!.id} `))}`)
       : mcpFor((a) => a.miner.startsWith(`${m.id} `)),
   };
   if (m.consumption) details.consumption = clip(m.consumption);
@@ -220,7 +220,7 @@ const WASMS: WasmDef[] = [
 
 async function wasmEntry(w: WasmDef) {
   const r = await fetch(`${NODE}/api/wasm/${w.id}`);
-  const d = (await r.json()).wasm;
+  const d = ((await r.json()) as any).wasm;
   if (d.author_address.toLowerCase() !== WALLET.toLowerCase()) throw new Error(`${w.id} is not ours`);
   const row = docRow(w.id);
   const family = d.intent_id as string;
@@ -271,7 +271,7 @@ async function evalEntries() {
   const out = [];
   for (const intent of POOL_INTENTS) {
     const r = await fetch(`${NODE}/api/evalpool/submissions/mine?submitter=${WALLET}&intent_id=${intent}`);
-    const rows = ((await r.json()).rows ?? []) as { row_hash: string; status: string; provenance_class: string; created_at: string }[];
+    const rows = (((await r.json()) as any).rows ?? []) as { row_hash: string; status: string; provenance_class: string; created_at: string }[];
     const fam = intent.replace(/_GENERAL$/, '');
     const mcp = mcpFor((a) => a.request.includes(intent) || a.request.includes(fam));
     for (const row of rows.filter((x) => x.status === 'eligible')) {
