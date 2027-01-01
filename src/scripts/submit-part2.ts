@@ -56,7 +56,7 @@ const ASKS = readAsks();
 const MCP_CLIENT =
   'Client: Claude Code 2.1.337 with @telegraphprotocol/telegraph-protocol-mcp 2.4.2 (key mode, escrow, caps $0.30 per ask and $3 per day). ' +
   'Network: Telegraph V2 on Ethereum Sepolia (11155111), node devnode.telegraphprotocol.com. ' +
-  `Full record: ${REPO}/blob/main/telegraph/mcp-evidence/README.md (103 paid asks with receipts on eleven UTC dates, 18 to 29 Dec 2026).`;
+  `Full record: ${REPO}/blob/main/telegraph/mcp-evidence/README.md (113 paid asks with receipts on twelve UTC dates, 18 Dec 2026 to 1 Jan 2027).`;
 
 function fmtAsk(a: Ask): string {
   return `${a.date}: ${a.tool.replace(/`/g, '')}, ${a.request.replace(/`/g, '')} -> ${a.miner.replace(/`/g, '')}: ${a.result.replace(/`/g, '')}. Cost $0.01, receipt ${a.receipt.replace(/`/g, '')}.`;
@@ -204,7 +204,7 @@ async function minerEntry(m: MinerDef) {
   if (n.miner_address.toLowerCase() !== WALLET.toLowerCase()) throw new Error(`${m.id} is not ours`);
   const row = docRow(m.id);
   const intents = n.supported_intents.join(', ');
-  const pairs = n.validation.map((v) =>
+  const pairs = (n.validation ?? []).map((v) =>
     `${n.slug} (registration ${m.id}) x ${v.intent_id}: ${v.state}` +
     (v.graded ? `, ${v.passed} of ${v.graded} graded asks passed` : ', no graded question reached it (the node lists it inconclusive and routable)') +
     `, routable ${v.routable}, decided ${v.decided_at}.`).join('\n') ||
@@ -216,9 +216,9 @@ async function minerEntry(m: MinerDef) {
       `Availability and serving conditions: endpoint ${T}/${m.path}/, served around the clock from our own server; minimum price ${n.min_price_usdc / 1e6} USDC per ask; ` +
       `YAML ${n.yaml_url} (sha256 ${n.yaml_hash}); registered ${n.registered_at}, last updated ${n.updated_at}. One intent per registration, so one validation cannot take another down.`,
     ),
-    mcp: NEW_REG[m.id]
+    mcp: NEW_REG[m.id] && !ASKS.some((a) => a.miner.startsWith(`${m.id} `))
       ? clip(`${m.id} was registered on 1 Jan 2027, after Telegraph opened its intent; no MCP ask had reached it at filing. It runs on the same server and code base as ${NEW_REG[m.id]!.sibling}, ${NEW_REG[m.id]!.sibling === 7017 ? 'whose US-dollar market median it reuses' : 'whose public RPC list per chain (src/live/gas.ts) it reuses'}; MCP asks to ${NEW_REG[m.id]!.sibling} are below.\n${mcpFor((a) => a.miner.startsWith(`${NEW_REG[m.id]!.sibling} `))}`)
-      : MCP_SIBLING[m.id]
+      : MCP_SIBLING[m.id] && !ASKS.some((a) => a.miner.startsWith(`${m.id} `))
       ? clip(`${MCP_SIBLING[m.id]!.note}\n${mcpFor((a) => a.miner.startsWith(`${MCP_SIBLING[m.id]!.id} `))}`)
       : mcpFor((a) => a.miner.startsWith(`${m.id} `)),
   };
@@ -388,19 +388,21 @@ async function main() {
   let sent = 0;
   for (const e of entries) {
     const key = `${e.track}:${e.item}`;
-    if (saved[key]?.id) continue;
+    const EDIT = process.env.EDIT === '1';
+    if (EDIT ? !saved[key]?.id || saved[key]!.id === 'already-submitted' || e.track === 'EVAL' : saved[key]?.id) continue;
     if (sent >= LIMIT) break;
-    const message = ['Telegraph Hackathon S2P2', 'Action: submit', `Track: ${e.track}`, `Item: ${e.item}`, `Account: ${account}`, `Issued: ${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}`].join('\n');
+    const message = ['Telegraph Hackathon S2P2', `Action: ${EDIT ? 'edit' : 'submit'}`, `Track: ${e.track}`, `Item: ${e.item}`, `Account: ${account}`, `Issued: ${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}`].join('\n');
     const signature = await wallet.signMessage({ message });
     let res: Response;
     for (;;) {
-      res = await fetch(`${API}${e.path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, signature, ...CONTACT, ...e.body }) });
+      res = await fetch(EDIT ? `${API}/hackathon/signed/submissions/${saved[key]!.id}` : `${API}${e.path}`, { method: EDIT ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, signature, ...CONTACT, ...e.body }) });
       if (res.status !== 429) break;
       await new Promise((r) => setTimeout(r, 15000));
     }
     const text = await res.text();
     let json: any; try { json = JSON.parse(text); } catch { json = { raw: text.slice(0, 300) }; }
     const id = json?.id ?? json?.submission?.id ?? json?.entry?.id;
+    if (EDIT) { console.log(res.status, key, 'edit', res.ok ? 'ok' : text.slice(0, 200)); sent++; await new Promise((r) => setTimeout(r, 2100)); continue; }
     saved[key] = res.ok ? { id: String(id ?? 'ok'), status: res.status } : { status: res.status, note: String(json?.error ?? json?.message ?? json?.raw ?? '').slice(0, 300) };
     if (res.status === 409) saved[key] = { id: 'already-submitted', status: 409 };
     console.log(res.status, key, saved[key].id ?? saved[key].note);
