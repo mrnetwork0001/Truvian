@@ -132,6 +132,22 @@ const MINERS: MinerDef[] = [
   { id: 7068, dir: 'src/live', path: 'intel/url', missions: BC, example: `${T}/intel/url/verdict?url=https://www.google.com/`,
     sources: 'Protective DNS resolvers and public phishing and malware lists for the verdict; declared /deps/* endpoints for third-party dependencies seen on public sites.',
     consumption: "Countersign's Cascade app calls 7068 /deps/shared over Telegraph (30 Dec, woolworths.com.au and coles.com.au: 9 medium-evidence shared vendors): signal 0x313a655323c0f2c1232b45b5699d677595ba8f158367db02866e17c7830d2371, receipt 0x7561891022e554c37ca0da47093ecf926a8eb1e66046743d29d4a13c32b0d270." },
+  { id: 7997, dir: 'src/live', path: 'intel/peg', missions: BC, example: `${T}/intel/peg/verify?stablecoin=USDC`,
+    sources: "Median of live US-dollar markets (Coinbase, Kraken, Bitstamp, Gemini, Binance.US, CoinGecko), one outlier dropped, against the peg; deviation in basis points." },
+  { id: 7998, dir: 'src/live', path: 'intel/token', missions: BC, example: `${T}/intel/token/security?token=USDC&chain=base`,
+    sources: "GoPlus token security read on demand (honeypot, mint, blacklist, pause, taxes, hidden owner) with the chain itself (code and the EIP-1967 proxy slot) from public RPCs." },
+  { id: 7999, dir: 'src/live', path: 'intel/address', missions: BC, example: `${T}/intel/address/risk?address=0x8589427373D6D84E98730D7795D8f6f8731FDA16&chain=ethereum`,
+    sources: "GoPlus address security, the addresses named in OFAC actions (Tornado Cash, Ronin exploiter) and the chain itself (code, EIP-7702 delegation, nonce)." },
+  { id: 8000, dir: 'src/live', path: 'intel/poison', missions: BC, example: `${T}/intel/poison/check?address=0xd8da00000000000000000000000000000aa96045&intended_address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&chain=ethereum`,
+    sources: "Exact comparison with the intended address (shared leading and trailing characters), or a search of the wallet's Ethereum history (Routescan) where zero-value-only look-alikes are the planted ones." },
+  { id: 8001, dir: 'src/live', path: 'intel/destination', missions: BC, example: `${T}/intel/destination/verify?address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&recipient=vitalik.eth&chain=base&asset=USDC`,
+    sources: "ENS resolution on Ethereum mainnet compared exactly with the destination, its code and history on the target chain, GoPlus flags and a look-alike warning." },
+  { id: 8002, dir: 'src/live', path: 'intel/simulate', missions: BC, example: `${T}/intel/simulate/tx?chain=base&transaction=%7B%22from%22%3A%220xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045%22%2C%22to%22%3A%220x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913%22%2C%22data%22%3A%220xa9059cbb000000000000000000000000000000000000000000000000000000000000dead00000000000000000000000000000000000000000000000000000000000f4240%22%7D`,
+    sources: "eth_call and eth_estimateGas on public RPCs at the latest block, revert reasons decoded, approvals, permits and transfers decoded from the calldata." },
+  { id: 8003, dir: 'src/live', path: 'intel/signing', missions: BC, example: `${T}/intel/signing/risk?chain=ethereum&origin=app.uniswap.org&payload=%7B%22to%22%3A%220xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48%22%2C%22data%22%3A%220x095ea7b3000000000000000000000000111111125421ca6dc452d289314280a0f8842a65ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff%22%7D`,
+    sources: "Rules on the payload (EIP-712 permits and Permit2, marketplace orders, unlimited approvals, setApprovalForAll, eth_sign hashes, seed-phrase requests) with GoPlus checks on every spender and the requesting site." },
+  { id: 8004, dir: 'src/live', path: 'intel/funds', missions: BC, example: `${T}/intel/funds/trace?subject=0x1Db3439a222C519ab44bb1144fC28167b4Fa6EE6&chain=ethereum`,
+    sources: "The largest incoming ETH transfer per hop (Routescan, up to four hops), each address labelled from known exchange and bridge addresses, OFAC-named addresses and GoPlus flags." },
 ];
 
 // Two registrations have no MCP ask of their own on record: the node refused to route any ask on 31 Dec 23:30 UTC (503).
@@ -165,15 +181,34 @@ async function nodeMiner(id: number) {
   };
 }
 
+// Registered 1 Jan 2027 for the eight wallet-safety intents: when the node has not indexed one yet,
+// the entry is built from the registration (tx, served YAML and its hash) instead.
+const NEW_REG: Record<number, { slug: string; intent: string; yaml: string; tx: string; sibling: number }> = JSON.parse(process.env.NEW_REG ?? '{}');
+async function minerOrRegistration(id: number) {
+  const r = await fetch(`${NODE}/api/miners/${id}`).catch(() => null);
+  const j: any = r?.ok ? await r.json().catch(() => null) : null;
+  if (j?.miner?.slug) return j.miner as Awaited<ReturnType<typeof nodeMiner>>;
+  const nr = NEW_REG[id];
+  if (!nr) return nodeMiner(id);
+  const body = await (await fetch(nr.yaml)).arrayBuffer();
+  const { createHash } = await import('node:crypto');
+  return {
+    registration_id: id, slug: nr.slug, miner_address: WALLET, activation_status: `registered on chain 1 Jan 2027 (tx ${nr.tx}); the node had not indexed it yet at filing`,
+    yaml_url: nr.yaml, yaml_hash: `0x${createHash('sha256').update(Buffer.from(body)).digest('hex')}`, supported_intents: [nr.intent], min_price_usdc: 10000,
+    registered_at: '2027-01-01', updated_at: '2027-01-01', validation: [],
+  };
+}
+
 async function minerEntry(m: MinerDef) {
-  const n = await nodeMiner(m.id);
+  const n = await minerOrRegistration(m.id);
   if (n.miner_address.toLowerCase() !== WALLET.toLowerCase()) throw new Error(`${m.id} is not ours`);
   const row = docRow(m.id);
   const intents = n.supported_intents.join(', ');
   const pairs = n.validation.map((v) =>
     `${n.slug} (registration ${m.id}) x ${v.intent_id}: ${v.state}` +
     (v.graded ? `, ${v.passed} of ${v.graded} graded asks passed` : ', no graded question reached it (the node lists it inconclusive and routable)') +
-    `, routable ${v.routable}, decided ${v.decided_at}.`).join('\n');
+    `, routable ${v.routable}, decided ${v.decided_at}.`).join('\n') ||
+    n.supported_intents.map((i) => `${n.slug} (registration ${m.id}) x ${i}: registered ${n.registered_at}, validation by the node pending at filing.`).join('\n');
   const details: Record<string, string> = {
     pairs: clip(
       `Miner identity: ${n.slug}, registration ${m.id}, wallet ${WALLET}, status ${n.activation_status} (node, checked ${new Date().toISOString().slice(0, 10)}).\n${pairs}\n` +
@@ -181,7 +216,9 @@ async function minerEntry(m: MinerDef) {
       `Availability and serving conditions: endpoint ${T}/${m.path}/, served around the clock from our own server; minimum price ${n.min_price_usdc / 1e6} USDC per ask; ` +
       `YAML ${n.yaml_url} (sha256 ${n.yaml_hash}); registered ${n.registered_at}, last updated ${n.updated_at}. One intent per registration, so one validation cannot take another down.`,
     ),
-    mcp: MCP_SIBLING[m.id]
+    mcp: NEW_REG[m.id]
+      ? clip(`${m.id} was registered on 1 Jan 2027, after Telegraph opened its intent; no MCP ask had reached it at filing. It runs on the same server and code base as ${NEW_REG[m.id]!.sibling}, ${NEW_REG[m.id]!.sibling === 7017 ? 'whose US-dollar market median it reuses' : 'whose public RPC list per chain (src/live/gas.ts) it reuses'}; MCP asks to ${NEW_REG[m.id]!.sibling} are below.\n${mcpFor((a) => a.miner.startsWith(`${NEW_REG[m.id]!.sibling} `))}`)
+      : MCP_SIBLING[m.id]
       ? clip(`${MCP_SIBLING[m.id]!.note}\n${mcpFor((a) => a.miner.startsWith(`${MCP_SIBLING[m.id]!.id} `))}`)
       : mcpFor((a) => a.miner.startsWith(`${m.id} `)),
   };

@@ -28,7 +28,7 @@ const YAML_FILE = process.env.YAML_FILE ?? 'telegraph/truvian-registry-miner.yam
 const INTENTS = (process.env.INTENTS ?? 'CORPORATE_REGISTRY_LOOKUP_GENERAL,VENDOR_VERIFY_GENERAL').split(',').map((s) => s.trim()).filter(Boolean);
 const DRY_RUN = process.env.DRY_RUN === '1';
 const MIN_PRICE = 10_000n; // $0.01, the protocol floor
-const USDC_AMOUNT = 2_000_000n; // 2 test USDC; the bond for two intents is 1.10
+const USDC_AMOUNT = BigInt(process.env.USDC_AMOUNT ?? "2000000"); // default 2 test USDC
 const GAS_FLOOR = parseEther('0.01');
 const GAS_TOPUP = parseEther('0.02');
 
