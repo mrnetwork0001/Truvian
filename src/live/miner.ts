@@ -70,6 +70,7 @@ import { onchainMetric } from './onchain.js';
 import { stockPrice } from './stock.js';
 import { triage } from './vuln.js';
 import { forecastWindow, temperatureNow } from './weather.js';
+import { addressRisk, destinationVerify, fundsTrace, pegVerify, poisonCheck, signingRisk, simulateTx, tokenSecurity } from './wallet.js';
 
 type Reply = { status: (n: number) => { send: (b: unknown) => unknown } };
 type Input = Record<string, unknown>;
@@ -217,6 +218,14 @@ const ROUTES: Route[] = [
     sources: ['Google News RSS', 'Bing News RSS'],
     handle: (i) => newsHeadlines(i),
   },
+  { prefix: 'intel/peg', path: 'verify', intents: ['STABLECOIN_PEG_VERIFY_GENERAL'], sources: ['Coinbase', 'Kraken', 'Bitstamp', 'Gemini', 'Binance.US', 'CoinGecko', 'ExchangeRate-API (EUR pegs)'], handle: (i) => pegVerify(i) },
+  { prefix: 'intel/token', path: 'security', intents: ['TOKEN_SECURITY_VERIFY_GENERAL'], sources: ['GoPlus token security', 'public RPC (code, EIP-1967 implementation slot)'], handle: (i) => tokenSecurity(i) },
+  { prefix: 'intel/address', path: 'risk', intents: ['BLOCKCHAIN_ADDRESS_RISK_GENERAL'], sources: ['GoPlus address security', 'OFAC-named addresses', 'public RPC (code, nonce)'], handle: (i) => addressRisk(i) },
+  { prefix: 'intel/poison', path: 'check', intents: ['ADDRESS_POISONING_DETECTION_GENERAL'], sources: ['exact comparison with the intended address', 'Blockscout wallet history'], handle: (i) => poisonCheck(i) },
+  { prefix: 'intel/destination', path: 'verify', intents: ['PAYMENT_DESTINATION_VERIFY_GENERAL'], sources: ['ENS (Ethereum mainnet)', 'public RPC (code, nonce)', 'GoPlus address security'], handle: (i) => destinationVerify(i) },
+  { prefix: 'intel/simulate', path: 'tx', intents: ['TRANSACTION_SIMULATION_GENERAL'], sources: ['eth_call and eth_estimateGas on public RPCs', 'calldata decoding'], handle: (i) => simulateTx(i) },
+  { prefix: 'intel/signing', path: 'risk', intents: ['TRANSACTION_SIGNING_RISK_GENERAL'], sources: ['payload rules (approvals, permits, orders, eth_sign)', 'GoPlus address security', 'GoPlus phishing sites'], handle: (i) => signingRisk(i) },
+  { prefix: 'intel/funds', path: 'trace', intents: ['SOURCE_OF_FUNDS_TRACE_GENERAL'], sources: ['Blockscout transactions and address labels', 'OFAC-named addresses'], handle: (i) => fundsTrace(i) },
   {
     prefix: 'intel/grid', path: 'price', intents: ['GRID_POWER_PRICE_GENERAL'],
     sources: ['California ISO OASIS PRC_LMP, day-ahead market (DAM)'],
