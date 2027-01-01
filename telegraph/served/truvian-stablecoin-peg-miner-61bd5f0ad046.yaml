@@ -1,0 +1,97 @@
+version: "1"
+kind: miner
+slug: truvian-stablecoin-peg
+protocol: generic
+name: "Truvian Stablecoin Peg (live USD markets, deviation in bps)"
+base_url: https://truth.truvian.xyz/intel/peg
+description: "Whether a stablecoin holds its peg now: the median of live US-dollar markets (Coinbase, Kraken, Bitstamp, Gemini, Binance.US, CoinGecko; one outlier dropped), compared with the peg (1 USD, or the live EUR/USD rate for EURC and EURS). deviation_bps is the distance from the peg; peg_status is on_peg within 50 bps, minor_deviation to 200 bps, depegged beyond. Scored field price_usd. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for STABLECOIN_PEG_VERIFY_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /verify
+    external_path: /verify
+    method: GET
+    intents: [STABLECOIN_PEG_VERIFY_GENERAL]
+    description: "STABLECOIN_PEG_VERIFY_GENERAL. Whether a stablecoin holds its peg now: the median of live US-dollar markets (Coinbase, Kraken, Bitstamp, Gemini, Binance.US, CoinGecko; one outlier dropped), compared with the peg (1 USD, or the live EUR/USD rate for EURC and EURS). deviation_bps is the distance from the peg; peg_status is on_peg within 50 bps, minor_deviation to 200 bps, depegged beyond. Scored field price_usd. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: stablecoin
+            type: string
+            intents: [STABLECOIN_PEG_VERIFY_GENERAL]
+            description: "Stablecoin symbol (USDC, USDT, DAI, PYUSD, USDE, EURC...) or a known contract address"
+        optional:
+          - name: chain
+            type: string
+            intents: [STABLECOIN_PEG_VERIFY_GENERAL]
+            description: "Chain (informational; the price is the market price)"
+
+input_schema:
+  type: object
+  properties:
+    stablecoin:
+      type: string
+      description: "Stablecoin symbol (USDC, USDT, DAI, PYUSD, USDE, EURC...) or a known contract address"
+    chain:
+      type: string
+      description: "Chain (informational; the price is the market price)"
+  required: [stablecoin]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    price_usd:
+      type: number
+      description: "price usd"
+    deviation_bps:
+      type: number
+      description: "deviation bps"
+    peg_status:
+      type: string
+      description: "peg status"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, price_usd]
+
+intent_mapping:
+  STABLECOIN_PEG_VERIFY_GENERAL:
+    endpoint: /verify
+    input:
+      stablecoin:
+        from: stablecoin
+        how: "Stablecoin symbol (USDC, USDT, DAI, PYUSD, USDE, EURC...) or a known contract address"
+      chain:
+        from: chain
+        how: "Chain (informational; the price is the market price)"
+    output:
+      price_usd: { path: price_usd }
+      deviation_bps: { path: deviation_bps }
+      peg_status: { path: peg_status }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - STABLECOIN_PEG_VERIFY_GENERAL

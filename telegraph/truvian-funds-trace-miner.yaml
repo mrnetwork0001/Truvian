@@ -1,0 +1,111 @@
+version: "1"
+kind: miner
+slug: truvian-funds-trace
+protocol: generic
+name: "Truvian Source of Funds Trace (Ethereum history, labelled origins)"
+base_url: https://truth.truvian.xyz/intel/funds
+description: "Where a wallet's or transaction's funds came from on Ethereum: the largest incoming ETH transfer among the latest 100 transactions (Routescan), followed hop by hop up to four hops, each address labelled from known exchange and bridge addresses, the OFAC-named addresses and GoPlus flags (mixer, sanctioned, exploit). The trace stops at the first labelled origin; source_category is exchange, mixer, bridge, exploit, sanctioned, wallet (unlabelled) or unknown. confirmed says whether a stated source (or any labelled origin) is on the path. Scored field confirmed. ERC-20 and internal transfers are not followed. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for SOURCE_OF_FUNDS_TRACE_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /trace
+    external_path: /trace
+    method: GET
+    intents: [SOURCE_OF_FUNDS_TRACE_GENERAL]
+    description: "SOURCE_OF_FUNDS_TRACE_GENERAL. Where a wallet's or transaction's funds came from on Ethereum: the largest incoming ETH transfer among the latest 100 transactions (Routescan), followed hop by hop up to four hops, each address labelled from known exchange and bridge addresses, the OFAC-named addresses and GoPlus flags (mixer, sanctioned, exploit). The trace stops at the first labelled origin; source_category is exchange, mixer, bridge, exploit, sanctioned, wallet (unlabelled) or unknown. confirmed says whether a stated source (or any labelled origin) is on the path. Scored field confirmed. ERC-20 and internal transfers are not followed. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: subject
+            type: string
+            intents: [SOURCE_OF_FUNDS_TRACE_GENERAL]
+            description: "Wallet address or transaction hash to trace"
+          - name: chain
+            type: string
+            intents: [SOURCE_OF_FUNDS_TRACE_GENERAL]
+            description: "Chain (ethereum)"
+        optional:
+          - name: source
+            type: string
+            intents: [SOURCE_OF_FUNDS_TRACE_GENERAL]
+            description: "Origin to check for, e.g. Coinbase"
+
+input_schema:
+  type: object
+  properties:
+    subject:
+      type: string
+      description: "Wallet address or transaction hash to trace"
+    chain:
+      type: string
+      description: "Chain (ethereum)"
+    source:
+      type: string
+      description: "Origin to check for, e.g. Coinbase"
+  required: [subject, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    confirmed:
+      type: boolean
+      description: "confirmed"
+    source_category:
+      type: string
+      description: "source category"
+    hops:
+      type: integer
+      description: "hops"
+    path:
+      type: array
+      description: "path"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, confirmed]
+
+intent_mapping:
+  SOURCE_OF_FUNDS_TRACE_GENERAL:
+    endpoint: /trace
+    input:
+      subject:
+        from: subject
+        how: "Wallet address or transaction hash to trace"
+      chain:
+        from: chain
+        how: "Chain (ethereum)"
+      source:
+        from: source
+        how: "Origin to check for, e.g. Coinbase"
+    output:
+      confirmed: { path: confirmed }
+      source_category: { path: source_category }
+      hops: { path: hops }
+      path: { path: path }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - SOURCE_OF_FUNDS_TRACE_GENERAL

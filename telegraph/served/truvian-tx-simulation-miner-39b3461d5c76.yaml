@@ -1,0 +1,96 @@
+version: "1"
+kind: miner
+slug: truvian-tx-simulation
+protocol: generic
+name: "Truvian Transaction Simulation (eth_call on public RPCs)"
+base_url: https://truth.truvian.xyz/intel/simulate
+description: "What an unsigned transaction would do if sent now: eth_call and eth_estimateGas at the latest block on public RPCs of the chain, the revert reason decoded (Error(string) and panic codes), the native value leaving the sender, and approvals, permits and transfers decoded from the calldata (ERC-20 and ERC-721). The transaction is JSON with from, to, data and value, or plain text naming them. Scored field success. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for TRANSACTION_SIMULATION_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /tx
+    external_path: /tx
+    method: GET
+    intents: [TRANSACTION_SIMULATION_GENERAL]
+    description: "TRANSACTION_SIMULATION_GENERAL. What an unsigned transaction would do if sent now: eth_call and eth_estimateGas at the latest block on public RPCs of the chain, the revert reason decoded (Error(string) and panic codes), the native value leaving the sender, and approvals, permits and transfers decoded from the calldata (ERC-20 and ERC-721). The transaction is JSON with from, to, data and value, or plain text naming them. Scored field success. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: transaction
+            type: string
+            intents: [TRANSACTION_SIMULATION_GENERAL]
+            description: "The unsigned transaction: JSON {from, to, data, value} or text naming them"
+          - name: chain
+            type: string
+            intents: [TRANSACTION_SIMULATION_GENERAL]
+            description: "Chain, e.g. ethereum or base"
+
+input_schema:
+  type: object
+  properties:
+    transaction:
+      type: string
+      description: "The unsigned transaction: JSON {from, to, data, value} or text naming them"
+    chain:
+      type: string
+      description: "Chain, e.g. ethereum or base"
+  required: [transaction, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    success:
+      type: boolean
+      description: "success"
+    revert_reason:
+      type: string
+      description: "revert reason"
+    asset_changes:
+      type: array
+      description: "asset changes"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, success]
+
+intent_mapping:
+  TRANSACTION_SIMULATION_GENERAL:
+    endpoint: /tx
+    input:
+      transaction:
+        from: transaction
+        how: "The unsigned transaction: JSON {from, to, data, value} or text naming them"
+      chain:
+        from: chain
+        how: "Chain, e.g. ethereum or base"
+    output:
+      success: { path: success }
+      revert_reason: { path: revert_reason }
+      asset_changes: { path: asset_changes }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - TRANSACTION_SIMULATION_GENERAL

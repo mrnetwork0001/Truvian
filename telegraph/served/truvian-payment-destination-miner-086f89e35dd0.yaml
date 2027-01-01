@@ -1,0 +1,117 @@
+version: "1"
+kind: miner
+slug: truvian-payment-destination
+protocol: generic
+name: "Truvian Payment Destination Check (ENS, the chain, GoPlus)"
+base_url: https://truth.truvian.xyz/intel/destination
+description: "Whether a destination is the intended recipient's and can receive the asset: the recipient's ENS name resolved on Ethereum mainnet (or the recipient given as an address) compared exactly with the destination, the destination's code and history on the target chain, GoPlus address flags, a look-alike warning when the two share leading and trailing characters, and a refusal when the destination is the token contract itself. A plain name that is not ENS cannot be checked and is reported so. Scored field verified. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for PAYMENT_DESTINATION_VERIFY_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /verify
+    external_path: /verify
+    method: GET
+    intents: [PAYMENT_DESTINATION_VERIFY_GENERAL]
+    description: "PAYMENT_DESTINATION_VERIFY_GENERAL. Whether a destination is the intended recipient's and can receive the asset: the recipient's ENS name resolved on Ethereum mainnet (or the recipient given as an address) compared exactly with the destination, the destination's code and history on the target chain, GoPlus address flags, a look-alike warning when the two share leading and trailing characters, and a refusal when the destination is the token contract itself. A plain name that is not ENS cannot be checked and is reported so. Scored field verified. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents: [PAYMENT_DESTINATION_VERIFY_GENERAL]
+            description: "Destination address or ENS name"
+          - name: recipient
+            type: string
+            intents: [PAYMENT_DESTINATION_VERIFY_GENERAL]
+            description: "Who the address should belong to: an ENS name or an address"
+          - name: chain
+            type: string
+            intents: [PAYMENT_DESTINATION_VERIFY_GENERAL]
+            description: "Chain, e.g. ethereum or base"
+        optional:
+          - name: asset
+            type: string
+            intents: [PAYMENT_DESTINATION_VERIFY_GENERAL]
+            description: "Token symbol or contract to be sent"
+
+input_schema:
+  type: object
+  properties:
+    address:
+      type: string
+      description: "Destination address or ENS name"
+    recipient:
+      type: string
+      description: "Who the address should belong to: an ENS name or an address"
+    chain:
+      type: string
+      description: "Chain, e.g. ethereum or base"
+    asset:
+      type: string
+      description: "Token symbol or contract to be sent"
+  required: [address, recipient, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    verified:
+      type: boolean
+      description: "verified"
+    is_contract:
+      type: boolean
+      description: "is contract"
+    resolved_address:
+      type: string
+      description: "resolved address"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, verified]
+
+intent_mapping:
+  PAYMENT_DESTINATION_VERIFY_GENERAL:
+    endpoint: /verify
+    input:
+      address:
+        from: address
+        how: "Destination address or ENS name"
+      recipient:
+        from: recipient
+        how: "Who the address should belong to: an ENS name or an address"
+      chain:
+        from: chain
+        how: "Chain, e.g. ethereum or base"
+      asset:
+        from: asset
+        how: "Token symbol or contract to be sent"
+    output:
+      verified: { path: verified }
+      is_contract: { path: is_contract }
+      resolved_address: { path: resolved_address }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - PAYMENT_DESTINATION_VERIFY_GENERAL

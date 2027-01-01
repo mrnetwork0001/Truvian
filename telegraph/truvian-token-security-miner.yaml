@@ -1,0 +1,104 @@
+version: "1"
+kind: miner
+slug: truvian-token-security
+protocol: generic
+name: "Truvian Token Security (GoPlus and the chain itself)"
+base_url: https://truth.truvian.xyz/intel/token
+description: "Whether a token contract is safe to hold or trade: GoPlus token security (honeypot simulation, mint, blacklist, pause, whitelist, hidden owner, taxes, verified source) read on demand, with the chain itself (contract code and the EIP-1967 implementation slot for upgradeable proxies) from public RPCs. Symbols resolve for the main tokens per chain (USDC, USDT, DAI, WETH...). risk_level is LOW, MEDIUM, HIGH or CRITICAL; issuer powers of a listed regulated token (USDC's proxy) stay LOW. Scored field can_freeze. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for TOKEN_SECURITY_VERIFY_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /security
+    external_path: /security
+    method: GET
+    intents: [TOKEN_SECURITY_VERIFY_GENERAL]
+    description: "TOKEN_SECURITY_VERIFY_GENERAL. Whether a token contract is safe to hold or trade: GoPlus token security (honeypot simulation, mint, blacklist, pause, whitelist, hidden owner, taxes, verified source) read on demand, with the chain itself (contract code and the EIP-1967 implementation slot for upgradeable proxies) from public RPCs. Symbols resolve for the main tokens per chain (USDC, USDT, DAI, WETH...). risk_level is LOW, MEDIUM, HIGH or CRITICAL; issuer powers of a listed regulated token (USDC's proxy) stay LOW. Scored field can_freeze. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: token
+            type: string
+            intents: [TOKEN_SECURITY_VERIFY_GENERAL]
+            description: "Token contract address or symbol"
+          - name: chain
+            type: string
+            intents: [TOKEN_SECURITY_VERIFY_GENERAL]
+            description: "Chain, e.g. ethereum or base"
+
+input_schema:
+  type: object
+  properties:
+    token:
+      type: string
+      description: "Token contract address or symbol"
+    chain:
+      type: string
+      description: "Chain, e.g. ethereum or base"
+  required: [token, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    can_freeze:
+      type: boolean
+      description: "can freeze"
+    can_mint:
+      type: boolean
+      description: "can mint"
+    honeypot:
+      type: boolean
+      description: "honeypot"
+    risk_level:
+      type: string
+      description: "risk level"
+    findings:
+      type: array
+      description: "findings"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, can_freeze]
+
+intent_mapping:
+  TOKEN_SECURITY_VERIFY_GENERAL:
+    endpoint: /security
+    input:
+      token:
+        from: token
+        how: "Token contract address or symbol"
+      chain:
+        from: chain
+        how: "Chain, e.g. ethereum or base"
+    output:
+      can_freeze: { path: can_freeze }
+      can_mint: { path: can_mint }
+      honeypot: { path: honeypot }
+      risk_level: { path: risk_level }
+      findings: { path: findings }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - TOKEN_SECURITY_VERIFY_GENERAL

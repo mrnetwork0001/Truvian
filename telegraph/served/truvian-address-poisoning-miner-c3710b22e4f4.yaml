@@ -1,0 +1,117 @@
+version: "1"
+kind: miner
+slug: truvian-address-poisoning
+protocol: generic
+name: "Truvian Address Poisoning Check (exact comparison, wallet history)"
+base_url: https://truth.truvian.xyz/intel/poison
+description: "Whether a destination is an address-poisoning look-alike: compared exactly with the intended address (poisoned when the two differ but share at least 3 leading and 3 trailing hex characters, what wallets display), or, given only a wallet, searched against the counterparties in its recent Ethereum history (Routescan), where a look-alike that reached the wallet only through zero-value transfers is the planted one. Scored field poisoned. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for ADDRESS_POISONING_DETECTION_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /check
+    external_path: /check
+    method: GET
+    intents: [ADDRESS_POISONING_DETECTION_GENERAL]
+    description: "ADDRESS_POISONING_DETECTION_GENERAL. Whether a destination is an address-poisoning look-alike: compared exactly with the intended address (poisoned when the two differ but share at least 3 leading and 3 trailing hex characters, what wallets display), or, given only a wallet, searched against the counterparties in its recent Ethereum history (Routescan), where a look-alike that reached the wallet only through zero-value transfers is the planted one. Scored field poisoned. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents: [ADDRESS_POISONING_DETECTION_GENERAL]
+            description: "Address to check"
+          - name: chain
+            type: string
+            intents: [ADDRESS_POISONING_DETECTION_GENERAL]
+            description: "Chain, e.g. ethereum or base"
+        optional:
+          - name: intended_address
+            type: string
+            intents: [ADDRESS_POISONING_DETECTION_GENERAL]
+            description: "The address it should be"
+          - name: wallet
+            type: string
+            intents: [ADDRESS_POISONING_DETECTION_GENERAL]
+            description: "Wallet whose history to search (Ethereum)"
+
+input_schema:
+  type: object
+  properties:
+    address:
+      type: string
+      description: "Address to check"
+    intended_address:
+      type: string
+      description: "The address it should be"
+    wallet:
+      type: string
+      description: "Wallet whose history to search (Ethereum)"
+    chain:
+      type: string
+      description: "Chain, e.g. ethereum or base"
+  required: [address, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    poisoned:
+      type: boolean
+      description: "poisoned"
+    matched_address:
+      type: string
+      description: "matched address"
+    signals:
+      type: array
+      description: "signals"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, poisoned]
+
+intent_mapping:
+  ADDRESS_POISONING_DETECTION_GENERAL:
+    endpoint: /check
+    input:
+      address:
+        from: address
+        how: "Address to check"
+      intended_address:
+        from: intended_address
+        how: "The address it should be"
+      wallet:
+        from: wallet
+        how: "Wallet whose history to search (Ethereum)"
+      chain:
+        from: chain
+        how: "Chain, e.g. ethereum or base"
+    output:
+      poisoned: { path: poisoned }
+      matched_address: { path: matched_address }
+      signals: { path: signals }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - ADDRESS_POISONING_DETECTION_GENERAL

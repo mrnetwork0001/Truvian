@@ -1,0 +1,96 @@
+version: "1"
+kind: miner
+slug: truvian-address-risk
+protocol: generic
+name: "Truvian Address Risk (GoPlus, OFAC-named addresses, the chain)"
+base_url: https://truth.truvian.xyz/intel/address
+description: "How risky it is to deal with a wallet or contract: GoPlus address security (cybercrime, phishing, stealing attacks, mixers, sanctions, money laundering, malicious contracts) read on demand, the addresses named in US Treasury OFAC actions (Tornado Cash, Ronin exploiter), and the chain itself (code, EIP-7702 delegation, nonce). risk_level LOW to CRITICAL with a 0-1 risk_score. An address with no record is reported as not proven safe. Every source is listed with its status; a source that cannot be read is reported as unavailable, never as a clean result. Built for BLOCKCHAIN_ADDRESS_RISK_GENERAL."
+
+docs:
+  repository: https://github.com/mrnetwork0001/Truvian
+
+auth:
+  type: none
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+errors:
+  message_path: message
+  code_path: error
+
+endpoints:
+  - path: /risk
+    external_path: /risk
+    method: GET
+    intents: [BLOCKCHAIN_ADDRESS_RISK_GENERAL]
+    description: "BLOCKCHAIN_ADDRESS_RISK_GENERAL. How risky it is to deal with a wallet or contract: GoPlus address security (cybercrime, phishing, stealing attacks, mixers, sanctions, money laundering, malicious contracts) read on demand, the addresses named in US Treasury OFAC actions (Tornado Cash, Ronin exploiter), and the chain itself (code, EIP-7702 delegation, nonce). risk_level LOW to CRITICAL with a 0-1 risk_score. An address with no record is reported as not proven safe. HTTP 400 for an unusable input, 404 for something the sources do not hold, 502 when the sources could not be read."
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents: [BLOCKCHAIN_ADDRESS_RISK_GENERAL]
+            description: "Wallet or contract address"
+          - name: chain
+            type: string
+            intents: [BLOCKCHAIN_ADDRESS_RISK_GENERAL]
+            description: "Chain, e.g. ethereum or base"
+
+input_schema:
+  type: object
+  properties:
+    address:
+      type: string
+      description: "Wallet or contract address"
+    chain:
+      type: string
+      description: "Chain, e.g. ethereum or base"
+  required: [address, chain]
+
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: The verdict first, then the evidence and sources.
+    brief:
+      type: string
+    risk_level:
+      type: string
+      description: "risk level"
+    risk_score:
+      type: number
+      description: "risk score"
+    signals:
+      type: array
+      description: "signals"
+    summary:
+      type: string
+      description: "summary"
+  required: [answer, brief, risk_level]
+
+intent_mapping:
+  BLOCKCHAIN_ADDRESS_RISK_GENERAL:
+    endpoint: /risk
+    input:
+      address:
+        from: address
+        how: "Wallet or contract address"
+      chain:
+        from: chain
+        how: "Chain, e.g. ethereum or base"
+    output:
+      risk_level: { path: risk_level }
+      risk_score: { path: risk_score }
+      signals: { path: signals }
+      summary: { path: summary }
+
+semantics:
+  signal_mapping:
+    label_field: brief
+    reason_field: answer
+  supported_intents:
+    - BLOCKCHAIN_ADDRESS_RISK_GENERAL
